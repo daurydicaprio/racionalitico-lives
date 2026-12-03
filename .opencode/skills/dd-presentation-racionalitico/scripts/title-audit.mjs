@@ -58,7 +58,7 @@ function visibleTitle(slide) {
   return '';
 }
 
-function issuesFor(deck, slideNumber, key, field, title, sub) {
+function issuesFor(deck, slideNumber, key, field, title, sub, type = '') {
   const issues = [];
   const text = String(title || '').trim();
   if (!text) return issues;
@@ -69,7 +69,10 @@ function issuesFor(deck, slideNumber, key, field, title, sub) {
   const opens = (text.match(/¿/g) || []).length;
   if (questions > 1 || opens > 1) issues.push('doble pregunta');
   const letters = text.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g, '');
-  if (letters.length > 10 && letters === letters.toUpperCase()) issues.push('titular completo en mayúsculas');
+  const display = type === 'cover' || type === 'thesis';
+  if (!display && letters.length > 10 && letters === letters.toUpperCase()) {
+    issues.push('titular completo en mayúsculas');
+  }
   for (const pattern of CLICKBAIT) {
     if (pattern.test(text)) issues.push('frase de clickbait');
   }
@@ -83,7 +86,7 @@ function canonicalTitles(deck) {
     const tag = match[0];
     const title = decode((tag.match(/\bdata-title="([^"]*)"/) || [])[1]);
     const key = decode((tag.match(/\bdata-key="([^"]*)"/) || [])[1]);
-    return { number: i + 1, key, title, sub: '' };
+    return { number: i + 1, key, title, sub: '', type: '' };
   });
 }
 
@@ -95,7 +98,7 @@ function main() {
   for (const deck of decks) {
     if (deck.canonical) {
       for (const row of canonicalTitles(deck)) {
-        all.push(...issuesFor(`${deck.number}-${deck.slug}`, row.number, row.key, 'data-title', row.title, row.sub));
+        all.push(...issuesFor(`${deck.number}-${deck.slug}`, row.number, row.key, 'data-title', row.title, row.sub, row.type));
       }
       continue;
     }
@@ -107,9 +110,10 @@ function main() {
       const visible = visibleTitle(slide);
       const internal = plain(slide.title || '');
       const sub = slide.copy && slide.copy.sub;
-      all.push(...issuesFor(`${deck.number}-${deck.slug}`, number, key, 'title', internal, sub));
+      const type = slide.type || '';
+      all.push(...issuesFor(`${deck.number}-${deck.slug}`, number, key, 'title', internal, sub, type));
       if (visible && visible !== internal) {
-        all.push(...issuesFor(`${deck.number}-${deck.slug}`, number, key, 'visible', visible, sub));
+        all.push(...issuesFor(`${deck.number}-${deck.slug}`, number, key, 'visible', visible, null, type));
       }
       if (internal) {
         if (seen.has(internal)) {

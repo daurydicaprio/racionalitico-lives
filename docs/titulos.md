@@ -20,7 +20,8 @@ o a hilo de redes, sobra.
 7. **Sin clickbait.** Prohibido “el verdadero”, “la trampa”, “lo que nadie te
    dice”, “esto es lo que pasa”.
 8. **Sin mayúsculas de énfasis.** Sentence case. Las siglas se quedan en
-   mayúscula.
+   mayúscula. Excepción: portada y tesis (`cover`, `thesis`) pueden usar
+   mayúsculas como recurso de display; el resto de láminas, no.
 9. **La bajada no repite el titular.** Aporta unidad, corte o advertencia.
 10. **El `title` interno también se escribe llano.** Es el tooltip del dot y
     aparece en `guion.md`.
