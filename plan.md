@@ -54,8 +54,8 @@
 - [x] Añadir `.github/workflows/ci.yml`.
 - [x] Añadir `.github/workflows/pages.yml`.
 - [x] Implementar `site:build` con índice de decks.
-- [ ] Crear repo público y hacer push.
-- [ ] Verificar Pages.
+- [x] Crear repo público y hacer push.
+- [x] Verificar Pages.
 
 ## Fase 7 — Pulido
 
@@ -69,5 +69,5 @@
 - [x] `npm run deck:all` construye y valida los decks generados.
 - [x] `npm run deck:check -- 001` valida el canónico.
 - [x] `npm run site:build` genera el índice.
-- [ ] Los cinco decks abren desde GitHub Pages.
+- [x] Los cinco decks abren desde GitHub Pages.
 - [x] No hay PDFs, `.qa/` ni `site/` en el historial de git.
