@@ -200,10 +200,11 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     gráfico o una tabla (p. ej. el nombre de una serie), nunca un adorno encima
     o debajo del título.
 20. **Titular → una bajada → datos → fuente.** Una línea de contexto, no dos.
-    La bajada debe caber en una línea a 1366×768 (≤100 caracteres); si de
-    verdad necesita una segunda línea, debe aportar unidad, corte o advertencia
-    esencial. **No se pone un segundo párrafo después del gráfico**: `copy.note`
-    y `copy.insight` se funden con la bajada, con el titular o se eliminan.
+    La bajada puede llegar a 140 caracteres, pero debe caber en una línea a
+    1366×768; si de verdad necesita una segunda línea, debe aportar unidad,
+    corte o advertencia esencial. **No se pone un segundo párrafo después del
+    gráfico**: `copy.note` y `copy.insight` se funden con la bajada, con el
+    titular o se eliminan.
     La fuente también va en una línea (≤110 caracteres): cita mínima en la
     lámina, metodología y URL en `FUENTES.md`. Modelo: lámina 14 de muertes en
     acción policial. `build-deck.mjs` advierte si se rompe cualquiera de estas

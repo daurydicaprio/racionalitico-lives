@@ -160,9 +160,10 @@ Reglas duras:
 - La 02–06 no lleva `footnote`, `stmt-foot`, kicker ni microcopy. La 01 solo
   puede llevar el dato de portada.
 - Patrón de contenido: **titular → una bajada → datos → footnote**. La bajada
-  va en una línea (≤100 caracteres). No se agrega `copy.note` ni `copy.insight`
-  después del gráfico; si aportan, se funden con la bajada o el titular.
-- `build-deck.mjs` advierte por bajada >100, footnote >110 y nota posterior a
+  va en una línea (≤140 caracteres, y debe caber a 1366×768). No se agrega
+  `copy.note` ni `copy.insight` después del gráfico; si aportan, se funden con
+  la bajada o el titular.
+- `build-deck.mjs` advierte por bajada >140, footnote >110 y nota posterior a
   los datos. `check-deck.mjs` verifica las teclas de la apertura.
 
 ### Texto enriquecido

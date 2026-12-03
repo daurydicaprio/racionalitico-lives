@@ -198,8 +198,8 @@ export function validateSpec(spec) {
     const copy = slide.copy || {};
     const sub = typeof copy.sub === 'string' ? copy.sub : '';
     const note = typeof copy.note === 'string' ? copy.note : '';
-    if (slide.index > 6 && sub.length > 100) {
-      warnings.push(`${label}: subtítulo de ${sub.length} caracteres; debe caber en una línea (máx. 100).`);
+    if (slide.index > 6 && sub.length > 140) {
+      warnings.push(`${label}: subtítulo de ${sub.length} caracteres; debe caber en una línea (máx. 140).`);
     }
     if (slide.index > 6 && note && sub && slide.type !== 'raw') {
       warnings.push(`${label}: "note" después de los datos; fusiónalo con el subtítulo o elimínalo.`);

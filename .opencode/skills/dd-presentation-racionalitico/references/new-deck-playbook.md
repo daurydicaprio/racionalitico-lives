@@ -247,7 +247,7 @@ modal de atajos y los rangos se recalculan desde el spec: no los edites a mano.
 - [ ] 10–20 fichas en `sources`.
 - [ ] 40–47 láminas en `slides`, con `key` única.
 - [ ] Blueprint adaptado.
-- [ ] Cada bajada en una línea (≤100 caracteres).
+- [ ] Cada bajada en una línea (≤140 caracteres, y que quepa a 1366×768).
 - [ ] Sin `copy.note` ni `copy.insight` después del gráfico.
 - [ ] Footnotes de una línea (≤110 caracteres), con URL en `FUENTES.md`.
 - [ ] Fecha de emisión planeada en `meta.emission.planned`, no en las láminas.

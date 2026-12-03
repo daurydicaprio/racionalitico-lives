@@ -12,7 +12,7 @@
  *   - Sin titular completamente en mayúsculas.
  *   - Sin frases de clickbait (“el verdadero”, “la trampa”, “lo que nadie”).
  *   - Sin títulos duplicados en el mismo deck.
- *   - La bajada no debe superar 100 caracteres.
+ *   - La bajada no debe superar 140 caracteres.
  */
 
 import { readFileSync } from 'node:fs';
@@ -58,6 +58,24 @@ function visibleTitle(slide) {
   return '';
 }
 
+function stripHtml(value) {
+  const text = String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  return plain(decode(text));
+}
+
+// En las láminas `raw` el texto visible vive en `slide.html`, no en `copy`.
+// Si solo se leyera `copy`, la auditoría daría por bueno un HTML desactualizado.
+function htmlCopy(slide) {
+  const html = String(slide.html || '');
+  if (!html) return null;
+  const h2 = html.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);
+  const sub = html.match(/<p\b[^>]*class="[^"]*\b(?:sub|ed-context|statement)\b[^"]*"[^>]*>([\s\S]*?)<\/p>/i);
+  return {
+    title: h2 ? stripHtml(h2[1]) : '',
+    sub: sub ? stripHtml(sub[1]) : '',
+  };
+}
+
 function issuesFor(deck, slideNumber, key, field, title, sub, type = '') {
   const issues = [];
   const text = String(title || '').trim();
@@ -76,7 +94,7 @@ function issuesFor(deck, slideNumber, key, field, title, sub, type = '') {
   for (const pattern of CLICKBAIT) {
     if (pattern.test(text)) issues.push('frase de clickbait');
   }
-  if (sub && plain(sub).length > 100) issues.push(`bajada de ${plain(sub).length} caracteres (máx. 100)`);
+  if (sub && plain(sub).length > 140) issues.push(`bajada de ${plain(sub).length} caracteres (máx. 140)`);
   return issues.map((reason) => ({ deck, slide: slideNumber, key, field, title: text, reason }));
 }
 
@@ -107,13 +125,16 @@ function main() {
     for (const slide of slides) {
       const number = slide.index || slides.indexOf(slide) + 1;
       const key = slide.key || '';
-      const visible = visibleTitle(slide);
-      const internal = plain(slide.title || '');
-      const sub = slide.copy && slide.copy.sub;
       const type = slide.type || '';
-      all.push(...issuesFor(`${deck.number}-${deck.slug}`, number, key, 'title', internal, sub, type));
-      if (visible && visible !== internal) {
-        all.push(...issuesFor(`${deck.number}-${deck.slug}`, number, key, 'visible', visible, null, type));
+      const internal = plain(slide.title || '');
+      const fromHtml = type === 'raw' ? htmlCopy(slide) : null;
+      const visible = fromHtml ? fromHtml.title : visibleTitle(slide);
+      const sub = fromHtml ? fromHtml.sub : slide.copy && slide.copy.sub;
+      const hasVisible = Boolean(visible);
+      const sameTitle = hasVisible && visible.replace(/\.$/, '') === internal.replace(/\.$/, '');
+      all.push(...issuesFor(`${deck.number}-${deck.slug}`, number, key, 'title', internal, sameTitle || !hasVisible ? sub : null, type));
+      if (hasVisible && !sameTitle) {
+        all.push(...issuesFor(`${deck.number}-${deck.slug}`, number, key, 'visible', visible, sub, type));
       }
       if (internal) {
         if (seen.has(internal)) {

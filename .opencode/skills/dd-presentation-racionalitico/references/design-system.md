@@ -97,9 +97,10 @@ Reglas:
 1. **Titular → una bajada → datos → fuente.** Ese es el patrón de la lámina
    bien resuelta (modelo: lámina 14 de muertes en acción policial). No se
    intercala un segundo párrafo entre los datos y la fuente.
-2. **La bajada va en una línea.** Máximo ~100 caracteres a 1366×768. Si de
-   verdad hace falta una segunda línea, debe aportar información esencial
-   (unidad, corte o advertencia), no decoración ni una frase de relleno.
+2. **La bajada va en una línea.** Hasta ~140 caracteres, pero debe caber a
+   1366×768. Si de verdad hace falta una segunda línea, debe aportar
+   información esencial (unidad, corte o advertencia), no decoración ni una
+   frase de relleno.
 3. **Prohibido `copy.note` después del gráfico.** Si la nota aporta, se funde
    con la bajada o con el titular; si no, se elimina. `copy.insight` sigue la
    misma regla. `build-deck.mjs` advierte cuando hay nota + bajada.

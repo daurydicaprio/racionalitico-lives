@@ -37,5 +37,5 @@ npm run title:audit -- --only 005
 ```
 
 El auditor marca longitud, dos puntos, doble pregunta, mayúsculas completas,
-clickbait, títulos repetidos y bajadas de más de 100 caracteres. No sustituye
+clickbait, títulos repetidos y bajadas de más de 140 caracteres. No sustituye
 la lectura humana.
