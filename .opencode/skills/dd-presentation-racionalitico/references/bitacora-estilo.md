@@ -184,3 +184,36 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   lectura, no de estilo. Comparar totales de gestiones desiguales sesga el
   resultado. El audit debe medir lo que se ve, no una concatenación interna.
 - **Regla:** `SKILL.md` §3 reglas 29–30; `deck-spec.md` §3.21; esta bitácora.
+
+---
+
+## 2026-12-03 — 005: el 45% incluye noviembre y el SVG se mide efectivo
+
+- **Decks:** 005.
+- **Dato corregido:** la lámina 9 decía que septiembre y octubre concentraban
+  el 45%. La suma es 55+41+31 = 127 sobre 284 = 44.7%: incluye septiembre,
+  octubre y noviembre. Se corrigió la bajada y se actualizó el guion.
+- **Títulos:** la 11 pasó de «El delito era propiedad, no homicidio» a «El
+  robo pesa más que el homicidio»: 17 de 26 casos eran robo, pero 6 sí eran
+  homicidio y el título anterior los negaba. La 18 pasó de pregunta a «6,340
+  muertes en 27 años»; la bajada ya no repite el total.
+- **Sobrantes:** se quitó la columna de población de la 15 (la tasa se lee sin
+  ella), los deltas de la 22 (las barras ya comparan 347, 163 y 162), el
+  «6,074 del brief» de la 23 y el `note` de la 27. Los pies de 17 y 21 quedaron
+  como fuente; el de 21 ya no repite la suma de las barras.
+- **Amnistía:** la fuente es de 2011, pero documenta el cambio de categoría
+  desde 2009. La cita visible dice «Amnistía 2011, desde 2009» para no atribuir
+  a 2011 un cambio que ocurrió antes.
+- **Medición SVG:** el audit leía el `font-size` del atributo, no el tamaño
+  renderizado. Ahora multiplica por la escala del `getScreenCTM()`; un `10.5`
+  en un `viewBox` de 800 dibujado a 1120 px mide 14.7 px. Con la medición
+  correcta, 003, 004 y 005 quedaron en 0 y aparecieron 38 hallazgos en 001 y
+  92 en 002: eran deuda real, no falsos positivos.
+- **Renderer:** los ticks de `line`, `bars`, `waterfall`, `timeline` y los
+  valores de serie subieron a 10.5 unidades. Los detalles del waterfall que
+  repetían el valor de la barra se eliminaron: el valor ya está arriba.
+- **Motivo:** un porcentaje que no cuadra con su suma y un título que niega
+  parte de los casos son errores de dato. Un audit que mide el atributo y no
+  lo que se ve deja pasar texto ilegible. Los pies son citas, no conclusiones.
+- **Regla:** `SKILL.md` §3 reglas 26–30; `legibilidad.md` (medición efectiva y
+  baseline SVG); esta bitácora.

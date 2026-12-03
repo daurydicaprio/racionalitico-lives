@@ -10,7 +10,7 @@
 - **Láminas:** 30
 - **Tema por defecto:** light
 - **Duración estimada:** 24 min (1410 s)
-- **Fuentes:** 15
+- **Fuentes:** 14
 
 ## Mapa de teclas
 
@@ -26,14 +26,14 @@
 | 08 | `3` | Radiografía 2026 | metrics | El hallazgo 2026 | 50 |
 | 09 | `4` | Serie mensual 2026 | bars | El hallazgo 2026 | 50 |
 | 10 | `5` | Geografía de noviembre | hbars | El hallazgo 2026 | 45 |
-| 11 | `6` | Perfil de los casos | hbars | El hallazgo 2026 | 45 |
+| 11 | `6` | El robo pesa más que el homicidio | hbars | El hallazgo 2026 | 45 |
 | 12 | `7` | Brecha de transparencia | metrics | El hallazgo 2026 | 40 |
 | 13 | `0` | Delincuencia 2016–2026 | table | La delincuencia en contexto | 80 |
 | 14 | `c` | La caída comparable | line | La delincuencia en contexto | 55 |
 | 15 | `e` | Comparación regional | hbars | La delincuencia en contexto | 50 |
 | 16 | `h` | Intervención legal | stackbar | La delincuencia en contexto | 55 |
 | 17 | `8` | Homicidios y acción policial | panel | El caso y la serie | 55 |
-| 18 | `9` | ¿Cómo se ven 6,340 muertes en 27 años? | line | El caso y la serie | 60 |
+| 18 | `9` | 6,340 muertes en 27 años | line | El caso y la serie | 60 |
 | 19 | `w` | Serie completa 2000–2026 | table | El caso y la serie | 85 |
 | 20 | `g` | El peso de cada gobierno | circles | El caso y la serie | 65 |
 | 21 | `l` | 44 de cada 100 muertes ocurrieron con Leonel Fernández | sharebar | El caso y la serie | 45 |
@@ -151,7 +151,7 @@
 - **Tecla:** `4` · **Tipo:** `bars` · **Duración:** 50 s
 - **Objetivo:** Mostrar la forma real del año: no es una línea plana ni un promedio.
 - **Titular:** El año se rompe en septiembre.
-- **Contexto:** Muertes por mes en 2026; septiembre y octubre concentran el 45%.
+- **Contexto:** Muertes por mes en 2026; septiembre, octubre y noviembre concentran el 45%.
 - **Series:** Ene 19 · Feb 17 · Mar 20 · Abr 25 · May 35 · Jun 26 · Jul 4 · Ago 11 · Sep 55 · Oct 41 · Nov* 31
 - **Datos:** Ene 19, feb 17, mar 20, abr 25, may 35, jun 26, jul 4, ago 11, sep 55, oct 41, nov 1–20: 31.
 - **Visual:** Barras verticales mensuales; septiembre en acento.
@@ -172,11 +172,11 @@
 - **Fuente:** `DL-DIC-2026`
 - **Footnote:** Recuento de prensa sobre partes de la PN, 1–20 nov 2026; no sustituye el dato oficial.
 
-### 11 · Perfil de los casos
+### 11 · El robo pesa más que el homicidio
 
 - **Tecla:** `6` · **Tipo:** `hbars` · **Duración:** 45 s
 - **Objetivo:** Mostrar que la mayoría de los casos documentados no eran homicidios.
-- **Titular:** El delito era propiedad, no homicidio.
+- **Titular:** El robo pesa más que el homicidio.
 - **Contexto:** Motivo en 26 casos; en 14 la propiedad fue la única causa. Categorías no excluyentes.
 - **Barras:** Robo, atraco o asalto 17 · Porte ilegal de arma 8 · Homicidio o asesinato 6 · Sin delito atribuido 6
 - **Datos:** 17 robo/atraco; 8 porte ilegal; 6 homicidio; 6 sin delito atribuido (26 casos).
@@ -236,11 +236,11 @@
 - **Titular:** RD, por debajo de la mediana.
 - **Contexto:** Tasa de homicidios por 100,000 habitantes, 2025.
 - **Barras:** Haití 68.0 · Ecuador 50.9 · Colombia 25.8 · Honduras 23.2 · Costa Rica 16.8 · México 15.4 · Puerto Rico 14.5 · Uruguay 10.3 · República Dominicana 8.7 · Paraguay 6.1 · Chile 5.4 · Argentina 3.7 · El Salvador 1.3
-- **Datos:** Tasas 2025: Haití 68.0; Ecuador 50.9; Colombia 25.8; Honduras 23.2; Costa Rica 16.8; México 15.4; Puerto Rico 14.5; Uruguay 10.3; RD 8.7; Paraguay 6.1; Chile 5.4; Argentina 3.7; El Salvador 1.3. Población 2024 por país.
+- **Datos:** Tasas 2025: Haití 68.0; Ecuador 50.9; Colombia 25.8; Honduras 23.2; Costa Rica 16.8; México 15.4; Puerto Rico 14.5; Uruguay 10.3; RD 8.7; Paraguay 6.1; Chile 5.4; Argentina 3.7; El Salvador 1.3.
 - **Visual:** Ranking horizontal de 13 países latinoamericanos con población total y tasa; RD en acento.
 - **Animación:** Filas entran escalonadas; RD queda en acento y late.
-- **Fuente:** `INSIGHT-2025`, `WB-POP-2024`
-- **Footnote:** InSight Crime 2025; población BM 2024. Mediana 17.6; El Salvador usa definición más estrecha.
+- **Fuente:** `INSIGHT-2025`
+- **Footnote:** InSight Crime 2025. Mediana 17.6; El Salvador usa una definición más estrecha.
 - **Notas:** No decir que RD es el país más seguro de la región: Argentina (3.7) y El Salvador (1.3) tienen tasas menores. La comparación es de mediana, no de ranking absoluto. El Salvador excluye cuerpos en fosas, muertes en prisión y muertes por policía; su 1.3 no es comparable sin esa advertencia.
 
 ### 16 · Intervención legal
@@ -269,14 +269,14 @@
 - **Visual:** Panel de acento a sangre con dos líneas y tres métricas.
 - **Animación:** Entrada estándar.
 - **Fuente:** `CADSECI-2025`, `ONE-ANUARIO-2024`
-- **Footnote:** Dos fenómenos: homicidios bajan; acción policial sube. CADSECI 2025; ONE 2024.
+- **Footnote:** Fuente: CADSECI 2025 (homicidios); ONE 2024 (acción policial o militar).
 
-### 18 · ¿Cómo se ven 6,340 muertes en 27 años?
+### 18 · 6,340 muertes en 27 años
 
 - **Tecla:** `9` · **Tipo:** `line` · **Duración:** 60 s
 - **Objetivo:** Recorrer la serie anual y mostrar el pico de 2008, el mínimo de 2021, el rebote de 2026 y el acumulado de 6,340.
-- **Titular:** ¿Cómo se ven 6,340 muertes en 27 años?
-- **Contexto:** Muertes anuales: 455 en 2008, 77 en 2021 y 284 al 20 de noviembre; 6,340 en total.
+- **Titular:** 6,340 muertes en 27 años.
+- **Contexto:** Muertes anuales: 455 en 2008, 77 en 2021 y 284 al 20 de noviembre.
 - **Datos:** 2008: 455; 2021: 77; 2026: 284; suma 6,340.
 - **Visual:** Línea anual con banda de estimaciones 2000–04, tres callouts y un punto que recorre la serie.
 - **Animación:** Punto viajero con año, muertes y acumulado; se repite mientras la lámina está activa.
@@ -322,7 +322,7 @@
 - **Visual:** Barra de participación de 6,340 muertes por presidente; Abinader en acento.
 - **Animación:** La barra entra por tramos; líneas guía alinean cada cifra con su tramo.
 - **Fuente:** `DL-SEP-2026`, `DL-DIC-2026`
-- **Footnote:** Suma de bloques: Mejía 1,001; Fernández 2,787; Medina 1,380; Abinader 1,172.
+- **Footnote:** Fuente: PGR/MEPyD/ONE/PN, serie 2000–2026; bloques por toma de posesión.
 - **Notas:** No atribuir causalidad personal: es la suma de las muertes ocurridas durante cada gobierno. Los años de transición se asignan al gobierno entrante, como en la lámina 20.
 
 ### 22 · Promedios por gestión
@@ -341,15 +341,15 @@
 ### 23 · Los siete tramos suman 6,340 muertes
 
 - **Tecla:** `y` · **Tipo:** `waterfall` · **Duración:** 60 s
-- **Objetivo:** Mostrar que la suma de los siete tramos cierra en 6,340 y que el 6,074 no se reproduce.
+- **Objetivo:** Mostrar que la suma de los siete tramos cierra en 6,340.
 - **Titular:** Los siete tramos suman 6,340 muertes.
-- **Contexto:** La suma de los siete tramos cierra en 6,340; el 6,074 del brief no se reproduce.
+- **Contexto:** Siete tramos, de 2000 a 2026; el total cierra en 6,340.
 - **Datos:** 2000–04: 1361 · 2005–11: 2427 · 2012–19: 1380 · 2020–21: 157 · 2022–24: 544 · 2025: 187 · 2026: 284 · Total: 6340
 - **Datos:** 1,361 + 2,427 + 1,380 + 157 + 544 + 187 + 284 = 6,340.
 - **Visual:** Cascada de bloques con el total en acento.
 - **Animación:** Cascada entra por tramos; el total de 6,340 late.
 - **Fuente:** `DL-SEP-2026`, `DL-DIC-2026`, `ELDIA-2025`
-- **Footnote:** Suma: 1,361+2,427+1,380+157+544+187+284 = 6,340. El 6,074 no cuadra.
+- **Footnote:** Suma: 1,361+2,427+1,380+157+544+187+284 = 6,340.
 
 ### 24 · Fechas que cambian la lectura
 
@@ -361,7 +361,7 @@
 - **Visual:** Timeline de cinco puntos con el último en acento.
 - **Animación:** Puntos escalonados con pulso final.
 - **Fuente:** `DL-SEP-2026`, `AMNESTY-2011`, `DL-DIC-2026`
-- **Footnote:** 2008 PGR; 2021 PGR/MEPyD; 2022 ONE; 2026 PN. Cambio de nombre: Amnistía 2009.
+- **Footnote:** 2008 PGR; 2021 PGR/MEPyD; 2022 ONE; 2026 PN. Categoría: Amnistía 2011, desde 2009.
 
 ## Acto · Auditoría, debate y cierre
 
@@ -396,7 +396,6 @@
 - **Objetivo:** Separar el hecho constitucional, la regla de debido proceso y mi posición personal sobre la pena de muerte.
 - **Titular:** No hay pena de muerte. Tampoco ejecuciones sin juicio.
 - **Contexto:** Una cosa es debatir una ley; otra es aceptar que un parte policial decida quién vive.
-- **Nota:** Una ley se debate. Un «intercambio» no.
 - **Datos:** Art. 37: prohibida. Yo digo: solo por ley, con debate y debido proceso.
 - **Visual:** Dos tarjetas de decisión: hecho constitucional y «Yo digo», con remate sobre el debido proceso.
 - **Animación:** Entrada escalonada del título, las tarjetas y el remate.

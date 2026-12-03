@@ -53,7 +53,9 @@ está calibrado. Si el texto no se lee sin acercarse, no es texto: es ruido.
 - Etiquetas de series, leyendas y anotaciones ≥12 px.
 - Números dentro de barras y columnas ≥12 px.
 - El texto del SVG escala con el `viewBox`; mide el tamaño **efectivo** en la
-  lámina, no el atributo `font-size`.
+  lámina, no el atributo `font-size`. El audit multiplica el `font-size` por la
+  escala del `getScreenCTM()`: un `10.5` dentro de un `viewBox` de 800 que se
+  dibuja a 1120 px mide 14.7 px reales, no 10.5.
 - La auditoría excluye SVG por defecto. Para revisarlo:
   `npm run legibility:audit -- 002 --include-svg`.
 
@@ -91,12 +93,25 @@ debajo de 12 px** a 1366×768, excluyendo fuentes al pie y SVG:
 | 004-economia-y-deuda-rd | 0 |
 | 005-muertes-accion-policial-rd | 0 |
 
+Con `--include-svg` la medición cambió: al pasar a tamaño efectivo, los
+gráficos de 001 y 002 quedaron por debajo del piso. Es deuda pendiente, no una
+excepción:
+
+| Deck | Hallazgos SVG <12 px |
+|---|---:|
+| 001-sector-electrico | 38 |
+| 002-combustibles-en-rd | 92 |
+| 003-costo-estudiante-rd | 0 |
+| 004-economia-y-deuda-rd | 0 |
+| 005-muertes-accion-policial-rd | 0 |
+
 Cuando aparezca un hallazgo nuevo, se corrige en el deck y se actualiza esta
 tabla. No se acepta un deck con texto funcional por debajo del piso.
 
 ## Checklist antes de emitir
 
-- [ ] `npm run legibility:audit -- <deck>` en 0 (o excepciones documentadas).
+- [ ] `npm run legibility:audit -- <deck> --include-svg` en 0 (o excepciones
+      documentadas).
 - [ ] `npm run deck:qa -- <deck> --no-shots` sin overflow en 1366×768 y
       1920×1080, light y dark.
 - [ ] Capturas de las láminas de tabla, gráfico y cierre revisadas a 1366×768.

@@ -88,7 +88,13 @@ function measureScript(threshold, includeSvg) {
         if (!visible(el)) continue;
         const text = directText(el);
         if (!text) continue;
-        const px = parseFloat(getComputedStyle(el).fontSize);
+        let px = parseFloat(getComputedStyle(el).fontSize);
+        // En SVG el font-size va en unidades del viewBox. Lo que se lee es el
+        // tamaño efectivo: hay que multiplicarlo por la escala del CTM.
+        if (el.closest('svg')) {
+          const ctm = el.getScreenCTM();
+          if (ctm) px *= Math.hypot(ctm.a, ctm.b);
+        }
         if (!Number.isFinite(px) || px >= THRESHOLD) continue;
         rows.push({ tag, cls: el.getAttribute('class') || '', px: Math.round(px * 10) / 10, text: text.slice(0, 120) });
       }

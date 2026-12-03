@@ -625,7 +625,7 @@ function bars(slide) {
       const loopDelay = item.loop ? ' --delay: 1.6s;' : '';
       rects.push(`            <rect class="svg-bar${loop}" style="--d: ${delay}s;${loopDelay}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}"/>`);
       const labelY = pos ? y - 6 : y + h + 13;
-      rects.push(`            <text x="${(x + barW / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${fill}" font-size="9.5" font-weight="800" class="mono">${esc(formatNum(val))}${c.unit ? esc(c.unit) : ''}</text>`);
+      rects.push(`            <text x="${(x + barW / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${fill}" font-size="10.5" font-weight="800" class="mono">${esc(formatNum(val))}${c.unit ? esc(c.unit) : ''}</text>`);
     });
     labels.push(`            <text x="${(left + gi * groupW + groupW / 2).toFixed(1)}" y="${H - 22}" text-anchor="middle" fill="var(--text-sec)" font-size="10.5" class="mono">${esc(item.label)}</text>`);
   });
@@ -634,7 +634,7 @@ function bars(slide) {
     const gv = max - span * t;
     const gy = topY + t * usable;
     return `            <line x1="${left}" y1="${gy.toFixed(1)}" x2="${W - right}" y2="${gy.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 6"/>
-            <text x="${left - 10}" y="${(gy + 3).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="9.5" class="mono">${esc(formatNum(gv))}</text>`;
+            <text x="${left - 10}" y="${(gy + 3).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">${esc(formatNum(gv))}</text>`;
   }).join('\n');
 
   const zeroLabel = c.zeroLabel
@@ -828,7 +828,7 @@ function waterfall(slide) {
     bars.push(`            <text x="${(x + barW / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${fill}" font-size="10.5" font-weight="900" class="mono">${esc(display)}</text>`);
     labels.push(`            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 26}" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">${esc(step.label || '')}</text>`);
     if (step.detail) {
-      labels.push(`            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="8.5" class="mono">${esc(step.detail)}</text>`);
+      labels.push(`            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">${esc(step.detail)}</text>`);
     }
     if (i < steps.length - 1) {
       const nextX = left + (i + 1) * groupW + (groupW - barW) / 2;
@@ -841,7 +841,7 @@ function waterfall(slide) {
     const gv = max - span * t;
     const gy = top + t * (H - top - bottom);
     return `            <line x1="${left}" y1="${gy.toFixed(1)}" x2="${W - right}" y2="${gy.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 6"/>
-            <text x="${left - 10}" y="${(gy + 3).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="9.5" class="mono">${esc(formatNum(gv))}</text>`;
+            <text x="${left - 10}" y="${(gy + 3).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">${esc(formatNum(gv))}</text>`;
   }).join('\n');
 
   return {
@@ -1207,7 +1207,7 @@ function axisGrid(g, unit) {
     const gy = g.top + t * (g.H - g.top - g.bottom);
     const unitLabel = t === 0 && unit ? (unit === '%' ? '%' : ` ${unit}`) : '';
     return `            <line x1="${g.left}" y1="${gy.toFixed(1)}" x2="${g.W - g.right}" y2="${gy.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 6"/>
-            <text x="${g.left - 10}" y="${(gy + 3).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="9.5" class="mono">${esc(formatNum(gv))}${esc(unitLabel)}</text>`;
+            <text x="${g.left - 10}" y="${(gy + 3).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">${esc(formatNum(gv))}${esc(unitLabel)}</text>`;
   }).join('\n');
 }
 
@@ -1234,7 +1234,7 @@ function lineAnnotations(c, g) {
       const w = Math.abs(to - from);
       parts.push(`            <rect x="${x.toFixed(1)}" y="${g.top}" width="${Math.max(2, w).toFixed(1)}" height="${(g.H - g.top - g.bottom).toFixed(1)}" fill="var(--accent)" opacity="${band.opacity ?? 0.08}" rx="4"/>`);
       if (band.label) {
-        parts.push(`            <text x="${(x + Math.max(2, w) / 2).toFixed(1)}" y="${(g.top + 14).toFixed(1)}" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="800" class="mono">${esc(band.label)}</text>`);
+        parts.push(`            <text x="${(x + Math.max(2, w) / 2).toFixed(1)}" y="${(g.top + 14).toFixed(1)}" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="800" class="mono">${esc(band.label)}</text>`);
       }
     }
   }
@@ -1244,7 +1244,7 @@ function lineAnnotations(c, g) {
     const ty = g.y(n(t.value));
     parts.push(`            <line x1="${g.left}" y1="${ty.toFixed(1)}" x2="${g.W - g.right}" y2="${ty.toFixed(1)}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 5"/>`);
     if (t.label) {
-      parts.push(`            <text x="${(g.left + 4).toFixed(1)}" y="${Math.max(g.top + 11, ty - 7).toFixed(1)}" text-anchor="start" fill="var(--accent)" font-size="10" font-weight="800" class="mono">${esc(t.label)}</text>`);
+      parts.push(`            <text x="${(g.left + 4).toFixed(1)}" y="${Math.max(g.top + 11, ty - 7).toFixed(1)}" text-anchor="start" fill="var(--accent)" font-size="10.5" font-weight="800" class="mono">${esc(t.label)}</text>`);
     }
   }
 
@@ -1254,7 +1254,7 @@ function lineAnnotations(c, g) {
       parts.push(`            <line x1="${ex.toFixed(1)}" y1="${g.top}" x2="${ex.toFixed(1)}" y2="${g.H - g.bottom + 10}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>`);
       parts.push(`            <text x="${ex.toFixed(1)}" y="${g.H - 34}" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="900" class="mono">${esc(event.label || '')}</text>`);
       if (event.date) {
-        parts.push(`            <text x="${ex.toFixed(1)}" y="${g.H - 18}" text-anchor="middle" fill="var(--muted)" font-size="9.5" class="mono">${esc(event.date)}</text>`);
+        parts.push(`            <text x="${ex.toFixed(1)}" y="${g.H - 18}" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">${esc(event.date)}</text>`);
       }
     }
   }
@@ -1323,7 +1323,7 @@ function line(slide) {
       if (c.endLabels && isLast) return '';
       if (!showAll && !(multi && isLast)) return '';
       const isHi = (highlight >= 0 && i === highlight) || (multi && isLast && si === highlightSeries);
-      return `            <text x="${g.x(i).toFixed(1)}" y="${(g.y(v) - 12).toFixed(1)}" text-anchor="middle" fill="${isHi ? 'var(--accent)' : 'var(--text)'}" font-size="${isHi ? 12 : 10}" font-weight="${isHi ? 900 : 800}" class="mono" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
+      return `            <text x="${g.x(i).toFixed(1)}" y="${(g.y(v) - 12).toFixed(1)}" text-anchor="middle" fill="${isHi ? 'var(--accent)' : 'var(--text)'}" font-size="${isHi ? 12 : 10.5}" font-weight="${isHi ? 900 : 800}" class="mono" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
     }).filter(Boolean).join('\n');
   }).join('\n');
 
@@ -1365,7 +1365,7 @@ function line(slide) {
       ? `            <text x="${(g.x(series.values.length - 1) + 10).toFixed(1)}" y="${(g.y(v) - 4 + dy).toFixed(1)}" fill="${toneColor(series.tone, si)}" font-size="11" font-weight="900" class="mono">${esc(series.label)}</text>\n`
       : '';
     const valueY = (series.label ? g.y(v) + 10 : g.y(v) + 4) + dy;
-    return `${label}            <text x="${(g.x(series.values.length - 1) + 10).toFixed(1)}" y="${valueY.toFixed(1)}" fill="var(--muted)" font-size="10" class="mono">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
+    return `${label}            <text x="${(g.x(series.values.length - 1) + 10).toFixed(1)}" y="${valueY.toFixed(1)}" fill="var(--muted)" font-size="10.5" class="mono">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
   }).join('\n');
 
   const legend = multi
@@ -1436,7 +1436,7 @@ function step(slide) {
       ? `            <text x="${(g.x(i) + 10).toFixed(1)}" y="${(g.y(v) - 4).toFixed(1)}" fill="${toneColor(series.tone, si)}" font-size="11" font-weight="900" class="mono">${esc(series.label)}</text>\n`
       : '';
     const valueY = series.label ? g.y(v) + 10 : g.y(v) + 4;
-    return `${label}            <text x="${(g.x(i) + 10).toFixed(1)}" y="${valueY.toFixed(1)}" fill="var(--muted)" font-size="10" class="mono">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
+    return `${label}            <text x="${(g.x(i) + 10).toFixed(1)}" y="${valueY.toFixed(1)}" fill="var(--muted)" font-size="10.5" class="mono">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
   }).join('\n');
 
   const legend = multi

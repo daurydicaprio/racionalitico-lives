@@ -37,7 +37,6 @@
 | `INSIGHT-2025` | InSight Crime | InSight Crime's 2025 Homicide Round-Up | 2025 | 2025 | 2 dic 2026 | B | 15 |
 | `UNODC-BM` | Banco Mundial / UNODC | Homicidios intencionales (por cada 100,000 habitantes) — República Dominicana | 2016–2023 | 2023 | 2 dic 2026 | B | 13, 14 |
 | `PN-TASAS` | Policía Nacional / Data Acento | La tasa de homicidios baja a 7.26 por cada 100 mil habitantes, según la Policía | 2022–6 nov 2026 | 6 nov 2026 | 2 dic 2026 | B | 13, 14 |
-| `WB-POP-2024` | Banco Mundial | Población total, 2024 — Indicador SP.POP.TOTL | 2024 | 2024 | 2 dic 2026 | A | 15 |
 | `MUMMOLO-2018` | PNAS / Jonathan Mummolo | Militarization fails to enhance police safety or reduce local crime | 2018 | 2018 | 3 dic 2026 | B | 25 |
 | `IGARAPE-2018` | Igarapé Institute / UNFPA / PBSO | Mano Dura: The costs and benefits of repressive criminal justice for young people in Latin America | 2018 | abr 2018 | 3 dic 2026 | B | 25 |
 | `NASEM-2018` | National Academies of Sciences, Engineering, and Medicine | Proactive Policing: Effects on Crime and Communities | 2018 | 2018 | 3 dic 2026 | A | 25 |
@@ -55,7 +54,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Serie anual 1996–2026; promedios por gestión sobre años completos; excluye años de transición (2004, 2012 y 2020).
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 07 · Cinco formas de contar; 18 · ¿Cómo se ven 6,340 muertes en 27 años?; 19 · Serie completa 2000–2026; 20 · El peso de cada gobierno; 21 · 44 de cada 100 muertes ocurrieron con Leonel Fernández; 22 · Promedios por gestión; 23 · Los siete tramos suman 6,340 muertes; 24 · Fechas que cambian la lectura
+- **Láminas:** 01 · Portada; 07 · Cinco formas de contar; 18 · 6,340 muertes en 27 años; 19 · Serie completa 2000–2026; 20 · El peso de cada gobierno; 21 · 44 de cada 100 muertes ocurrieron con Leonel Fernández; 22 · Promedios por gestión; 23 · Los siete tramos suman 6,340 muertes; 24 · Fechas que cambian la lectura
 - **Notas:** Reportaje de Omar Santana. Publica la serie 1996–2026 y los totales 2,427 (2005–11), 1,144 (2013–19) y 808 (2021–25). Cita PGR, MEPyD, ONE, CIDH y CNDH. 2026: al menos 180 al 21 sep. También documenta 951 homicidios intencionales y tasa 8.7 en 2025 (CADSECI).
 
 ### DL-DIC-2026 · Diario Libre
@@ -69,7 +68,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Conteo oficial de la Policía Nacional por mes; 284 = 19+17+20+25+35+26+4+11+55+41+31.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 07 · Cinco formas de contar; 08 · Radiografía 2026; 09 · Serie mensual 2026; 10 · Geografía de noviembre; 11 · Perfil de los casos; 12 · Brecha de transparencia; 18 · ¿Cómo se ven 6,340 muertes en 27 años?; 19 · Serie completa 2000–2026; 20 · El peso de cada gobierno; 21 · 44 de cada 100 muertes ocurrieron con Leonel Fernández; 23 · Los siete tramos suman 6,340 muertes; 24 · Fechas que cambian la lectura
+- **Láminas:** 01 · Portada; 07 · Cinco formas de contar; 08 · Radiografía 2026; 09 · Serie mensual 2026; 10 · Geografía de noviembre; 11 · El robo pesa más que el homicidio; 12 · Brecha de transparencia; 18 · 6,340 muertes en 27 años; 19 · Serie completa 2000–2026; 20 · El peso de cada gobierno; 21 · 44 de cada 100 muertes ocurrieron con Leonel Fernández; 23 · Los siete tramos suman 6,340 muertes; 24 · Fechas que cambian la lectura
 - **Notas:** Reportaje de Indhira Suero Acosta. Cifra oficial PN: 284; desglose mensual 19, 17, 20, 25, 35, 26, 4, 11, 55, 41 y 31 (nov al día 20). Documenta 26 de 31 casos de noviembre: 9 en Gran Santo Domingo, 6 en Santiago, 6 en el Este; 17 con robo/atraco; 6 con homicidio; familiares cuestionan varios partes. Sep: 55 oficiales frente a 37 identificados caso por caso.
 
 ### ELDIA-2025 · Periódico El Día
@@ -197,20 +196,6 @@
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 13 · Delincuencia 2016–2026; 14 · La caída comparable
 - **Notas:** Resumen ejecutivo de criminalidad 173 de la PN, recogido por Data Acento. La tasa 2026 es acumulada, no cierre anual.
-
-### WB-POP-2024 · Banco Mundial
-
-- **Qué mide:** Población total, 2024 — Indicador SP.POP.TOTL
-- **URL:** https://api.worldbank.org/v2/country/ARG;SLV;PRI;URY;PRY;HTI;ECU;COL;HND;CRI;MEX;CHL;DOM/indicator/SP.POP.TOTL?date=2024&format=json
-- **Período:** 2024
-- **Corte:** 2024
-- **Acceso:** 2 dic 2026
-- **Unidad:** habitantes
-- **Geografía:** Países seleccionados de América Latina y el Caribe
-- **Fórmula / tabla:** Población total (SP.POP.TOTL) para 2024, último año completo disponible en la API del Banco Mundial.
-- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 15 · Comparación regional
-- **Notas:** Poblaciones usadas en la columna «Población 2024» de la lámina 15: Haití 11,772,557; Ecuador 18,135,478; Colombia 52,886,363; Honduras 10,825,703; Costa Rica 5,129,910; México 130,861,007; Puerto Rico 3,202,521; Uruguay 3,386,588; RD 11,427,557; Paraguay 6,929,153; Chile 19,764,771; Argentina 45,696,159; El Salvador 6,338,193.
 
 ### MUMMOLO-2018 · PNAS / Jonathan Mummolo
 

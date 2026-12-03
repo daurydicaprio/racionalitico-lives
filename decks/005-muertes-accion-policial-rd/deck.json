@@ -230,20 +230,6 @@
       "notes": "Resumen ejecutivo de criminalidad 173 de la PN, recogido por Data Acento. La tasa 2026 es acumulada, no cierre anual."
     },
     {
-      "id": "WB-POP-2024",
-      "org": "Banco Mundial",
-      "title": "Población total, 2024 — Indicador SP.POP.TOTL",
-      "url": "https://api.worldbank.org/v2/country/ARG;SLV;PRI;URY;PRY;HTI;ECU;COL;HND;CRI;MEX;CHL;DOM/indicator/SP.POP.TOTL?date=2024&format=json",
-      "period": "2024",
-      "cut": "2024",
-      "accessed": "2 dic 2026",
-      "unit": "habitantes",
-      "geography": "Países seleccionados de América Latina y el Caribe",
-      "formula": "Población total (SP.POP.TOTL) para 2024, último año completo disponible en la API del Banco Mundial.",
-      "confidence": "A",
-      "notes": "Poblaciones usadas en la columna «Población 2024» de la lámina 15: Haití 11,772,557; Ecuador 18,135,478; Colombia 52,886,363; Honduras 10,825,703; Costa Rica 5,129,910; México 130,861,007; Puerto Rico 3,202,521; Uruguay 3,386,588; RD 11,427,557; Paraguay 6,929,153; Chile 19,764,771; Argentina 45,696,159; El Salvador 6,338,193."
-    },
-    {
       "id": "MUMMOLO-2018",
       "org": "PNAS / Jonathan Mummolo",
       "title": "Militarization fails to enhance police safety or reduce local crime",
@@ -588,7 +574,7 @@
       "notes": "",
       "copy": {
         "title": "El año se rompe **en septiembre**.",
-        "sub": "Muertes por mes en 2026; septiembre y octubre concentran el 45%.",
+        "sub": "Muertes por mes en 2026; septiembre, octubre y noviembre concentran el 45%.",
         "max": 60,
         "items": [
           {
@@ -692,7 +678,7 @@
     },
     {
       "key": "6",
-      "title": "Perfil de los casos",
+      "title": "El robo pesa más que el homicidio",
       "type": "hbars",
       "act": "El hallazgo 2026",
       "objective": "Mostrar que la mayoría de los casos documentados no eran homicidios.",
@@ -706,7 +692,7 @@
       "footnote": "Diario Libre sobre 26 de los 31 casos oficiales; las categorías se solapan.",
       "notes": "",
       "copy": {
-        "title": "El delito era **propiedad**, no homicidio.",
+        "title": "El robo pesa más **que el homicidio**.",
         "sub": "Motivo en 26 casos; en 14 la propiedad fue la única causa. Categorías no excluyentes.",
         "max": 26,
         "bars": [
@@ -981,14 +967,13 @@
       "act": "La delincuencia en contexto",
       "objective": "Ubicar la tasa dominicana frente a la mediana y a los países seleccionados de la región.",
       "duration": 50,
-      "data": "Tasas 2025: Haití 68.0; Ecuador 50.9; Colombia 25.8; Honduras 23.2; Costa Rica 16.8; México 15.4; Puerto Rico 14.5; Uruguay 10.3; RD 8.7; Paraguay 6.1; Chile 5.4; Argentina 3.7; El Salvador 1.3. Población 2024 por país.",
+      "data": "Tasas 2025: Haití 68.0; Ecuador 50.9; Colombia 25.8; Honduras 23.2; Costa Rica 16.8; México 15.4; Puerto Rico 14.5; Uruguay 10.3; RD 8.7; Paraguay 6.1; Chile 5.4; Argentina 3.7; El Salvador 1.3.",
       "visual": "Ranking horizontal de 13 países latinoamericanos con población total y tasa; RD en acento.",
       "animation": "Filas entran escalonadas; RD queda en acento y late.",
       "source": [
-        "INSIGHT-2025",
-        "WB-POP-2024"
+        "INSIGHT-2025"
       ],
-      "footnote": "InSight Crime 2025; población BM 2024. Mediana 17.6; El Salvador usa definición más estrecha.",
+      "footnote": "InSight Crime 2025. Mediana 17.6; El Salvador usa una definición más estrecha.",
       "notes": "No decir que RD es el país más seguro de la región: Argentina (3.7) y El Salvador (1.3) tienen tasas menores. La comparación es de mediana, no de ranking absoluto. El Salvador excluye cuerpos en fosas, muertes en prisión y muertes por policía; su 1.3 no es comparable sin esa advertencia.",
       "copy": {
         "title": "RD, **por debajo de la mediana**.",
@@ -997,88 +982,74 @@
         "header": true,
         "compact": true,
         "labelLabel": "País",
-        "metaLabel": "Población 2024",
         "valueLabel": "Tasa 2025",
         "bars": [
           {
             "label": "Haití",
             "value": 68,
-            "display": "68.0",
-            "meta": "11,772,557"
+            "display": "68.0"
           },
           {
             "label": "Ecuador",
             "value": 50.9,
-            "display": "50.9",
-            "meta": "18,135,478"
+            "display": "50.9"
           },
           {
             "label": "Colombia",
             "value": 25.8,
-            "display": "25.8",
-            "meta": "52,886,363"
+            "display": "25.8"
           },
           {
             "label": "Honduras",
             "value": 23.2,
-            "display": "23.2",
-            "meta": "10,825,703"
+            "display": "23.2"
           },
           {
             "label": "Costa Rica",
             "value": 16.8,
-            "display": "16.8",
-            "meta": "5,129,910"
+            "display": "16.8"
           },
           {
             "label": "México",
             "value": 15.4,
-            "display": "15.4",
-            "meta": "130,861,007"
+            "display": "15.4"
           },
           {
             "label": "Puerto Rico",
             "value": 14.5,
-            "display": "14.5",
-            "meta": "3,202,521"
+            "display": "14.5"
           },
           {
             "label": "Uruguay",
             "value": 10.3,
-            "display": "10.3",
-            "meta": "3,386,588"
+            "display": "10.3"
           },
           {
             "label": "República Dominicana",
             "value": 8.7,
             "display": "8.7",
-            "meta": "11,427,557",
             "accent": true,
             "loop": true
           },
           {
             "label": "Paraguay",
             "value": 6.1,
-            "display": "6.1",
-            "meta": "6,929,153"
+            "display": "6.1"
           },
           {
             "label": "Chile",
             "value": 5.4,
-            "display": "5.4",
-            "meta": "19,764,771"
+            "display": "5.4"
           },
           {
             "label": "Argentina",
             "value": 3.7,
-            "display": "3.7",
-            "meta": "45,696,159"
+            "display": "3.7"
           },
           {
             "label": "El Salvador",
             "value": 1.3,
-            "display": "1.3",
-            "meta": "6,338,193"
+            "display": "1.3"
           }
         ]
       }
@@ -1165,7 +1136,7 @@
         "CADSECI-2025",
         "ONE-ANUARIO-2024"
       ],
-      "footnote": "Dos fenómenos: homicidios bajan; acción policial sube. CADSECI 2025; ONE 2024.",
+      "footnote": "Fuente: CADSECI 2025 (homicidios); ONE 2024 (acción policial o militar).",
       "notes": "",
       "copy": {
         "lines": [
@@ -1196,7 +1167,7 @@
     },
     {
       "key": "9",
-      "title": "¿Cómo se ven 6,340 muertes en 27 años?",
+      "title": "6,340 muertes en 27 años",
       "type": "line",
       "act": "El caso y la serie",
       "objective": "Recorrer la serie anual y mostrar el pico de 2008, el mínimo de 2021, el rebote de 2026 y el acumulado de 6,340.",
@@ -1211,8 +1182,8 @@
       "footnote": "Serie anual; 2000–04 con asterisco por compilación; 2026 al 20 nov. Suma: 6,340.",
       "notes": "",
       "copy": {
-        "title": "¿Cómo se ven **6,340 muertes en 27 años**?",
-        "sub": "Muertes anuales: 455 en 2008, 77 en 2021 y 284 al 20 de noviembre; 6,340 en total.",
+        "title": "6,340 muertes **en 27 años**.",
+        "sub": "Muertes anuales: 455 en 2008, 77 en 2021 y 284 al 20 de noviembre.",
         "min": 0,
         "max": 500,
         "labels": [
@@ -1562,7 +1533,7 @@
         "DL-SEP-2026",
         "DL-DIC-2026"
       ],
-      "footnote": "Suma de bloques: Mejía 1,001; Fernández 2,787; Medina 1,380; Abinader 1,172.",
+      "footnote": "Fuente: PGR/MEPyD/ONE/PN, serie 2000–2026; bloques por toma de posesión.",
       "notes": "No atribuir causalidad personal: es la suma de las muertes ocurridas durante cada gobierno. Los años de transición se asignan al gobierno entrante, como en la lámina 20.",
       "copy": {
         "title": "**44 de cada 100 muertes** ocurrieron con Leonel Fernández.",
@@ -1626,25 +1597,20 @@
             "label": "2005–2011",
             "sub": "2,427 muertes",
             "value": 347,
-            "display": "347",
-            "delta": "+185",
-            "up": true
+            "display": "347"
           },
           {
             "label": "2013–2019",
             "sub": "1,144 muertes",
             "value": 163,
-            "display": "163",
-            "delta": "+1",
-            "up": true
+            "display": "163"
           },
           {
             "label": "2021–2025",
             "sub": "808 muertes",
             "value": 162,
             "display": "162",
-            "accent": true,
-            "delta": "base"
+            "accent": true
           }
         ]
       }
@@ -1654,7 +1620,7 @@
       "title": "Los siete tramos suman 6,340 muertes",
       "type": "waterfall",
       "act": "El caso y la serie",
-      "objective": "Mostrar que la suma de los siete tramos cierra en 6,340 y que el 6,074 no se reproduce.",
+      "objective": "Mostrar que la suma de los siete tramos cierra en 6,340.",
       "duration": 60,
       "data": "1,361 + 2,427 + 1,380 + 157 + 544 + 187 + 284 = 6,340.",
       "visual": "Cascada de bloques con el total en acento.",
@@ -1664,47 +1630,40 @@
         "DL-DIC-2026",
         "ELDIA-2025"
       ],
-      "footnote": "Suma: 1,361+2,427+1,380+157+544+187+284 = 6,340. El 6,074 no cuadra.",
+      "footnote": "Suma: 1,361+2,427+1,380+157+544+187+284 = 6,340.",
       "notes": "",
       "copy": {
         "title": "Los siete tramos suman **6,340 muertes**.",
-        "sub": "La suma de los siete tramos cierra en 6,340; el 6,074 del brief no se reproduce.",
+        "sub": "Siete tramos, de 2000 a 2026; el total cierra en 6,340.",
         "items": [
           {
             "label": "2000–04",
             "value": 1361,
-            "type": "start",
-            "detail": "1,361"
+            "type": "start"
           },
           {
             "label": "2005–11",
-            "value": 2427,
-            "detail": "2,427"
+            "value": 2427
           },
           {
             "label": "2012–19",
-            "value": 1380,
-            "detail": "1,380"
+            "value": 1380
           },
           {
             "label": "2020–21",
-            "value": 157,
-            "detail": "157"
+            "value": 157
           },
           {
             "label": "2022–24",
-            "value": 544,
-            "detail": "544"
+            "value": 544
           },
           {
             "label": "2025",
-            "value": 187,
-            "detail": "187"
+            "value": 187
           },
           {
             "label": "2026",
-            "value": 284,
-            "detail": "284"
+            "value": 284
           },
           {
             "label": "Total",
@@ -1731,7 +1690,7 @@
         "AMNESTY-2011",
         "DL-DIC-2026"
       ],
-      "footnote": "2008 PGR; 2021 PGR/MEPyD; 2022 ONE; 2026 PN. Cambio de nombre: Amnistía 2009.",
+      "footnote": "2008 PGR; 2021 PGR/MEPyD; 2022 ONE; 2026 PN. Categoría: Amnistía 2011, desde 2009.",
       "notes": "",
       "copy": {
         "title": "Cinco fechas **cambian la lectura**.",
@@ -1854,8 +1813,7 @@
             "headline": "Con ley y juicio.",
             "text": "Para delitos sin remedio, debería poder aplicarse. Pero solo por una ley, con debate y debido proceso. Nunca a diestra y siniestra. Nunca por un parte policial."
           }
-        ],
-        "note": "Una ley se debate. Un «intercambio» no."
+        ]
       },
       "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\">No hay pena de muerte. <span class=\"accent\">Tampoco ejecuciones sin juicio.</span></h2>\n        <div class=\"choice-grid anim d1\">\n          <div class=\"choice\">\n            <div class=\"choice-label\">Hecho · Artículo 37</div>\n            <div class=\"choice-num\" style=\"font-size: clamp(1.9rem, 2.8vw, 2.7rem);\">Prohibida.</div>\n            <p style=\"margin-top: 14px; font-size: clamp(1rem, 1.25vw, 1.16rem); color: var(--text); line-height: 1.45;\">«No podrá establecerse, pronunciarse ni aplicarse, en ningún caso, la pena de muerte.»</p>\n            <p>Constitución de 2024. Ninguna muerte de esta serie es una sentencia.</p>\n          </div>\n          <div class=\"choice choice--accent\">\n            <div class=\"choice-label\">Yo digo</div>\n            <div class=\"choice-num\" style=\"font-size: clamp(1.9rem, 2.8vw, 2.7rem); color: var(--text);\">Con ley y juicio.</div>\n            <p style=\"margin-top: 14px; font-size: clamp(1rem, 1.25vw, 1.16rem); color: var(--text); line-height: 1.45;\">Para delitos sin remedio, debería poder aplicarse. Pero solo por una ley, con debate y debido proceso.</p>\n            <p>Nunca a diestra y siniestra. Nunca por un parte policial.</p>\n          </div>\n        </div>\n        <div class=\"statement anim d2\" style=\"margin-top: clamp(22px, 3.2vh, 36px); font-size: clamp(1.35rem, 2.1vw, 1.9rem); max-width: none;\">\n          Una ley se debate. <span class=\"accent\">Un «intercambio» no.</span>\n        </div>\n        <p class=\"footnote anim d3\">Constitución de la República Dominicana (2024), art. 37. La posición es mía y no se deriva de la serie.</p>\n      </div>\n"
     },
