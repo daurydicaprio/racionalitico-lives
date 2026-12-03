@@ -21,7 +21,7 @@
 | 03 | `~` | Método | statement | Apertura y método | 25 |
 | 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
 | 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
-| 06 | `j` | La posverdad no miente: te enseña lo que ya crees verdad | toy | Apertura y método | 40 |
+| 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 40 |
 | 07 | `z` | Cómo medir la deuda | circles | Apertura y método | 50 |
 | 08 | `3` | Radiografía 2026 | metrics | Radiografía 2026 | 60 |
 | 09 | `4` | Dos bolsas distintas | sharebar | Radiografía 2026 | 45 |
@@ -34,7 +34,7 @@
 | 16 | `5` | Línea Tiempo 2020 | timeline | Quién se endeudó más | 45 |
 | 17 | `6` | Isla y Choques | raw | Quién se endeudó más | 45 |
 | 18 | `d` | Qué explica cada salto | timeline | Quién se endeudó más | 55 |
-| 19 | `y` | Comportamiento del SPNF | bars | Quién se endeudó más | 50 |
+| 19 | `y` | El salto del Gobierno de 2012 a 2020 | bars | Quién se endeudó más | 50 |
 | 20 | `o` | Reformulado nov. 2026 | panel | Reglas y presiones | 45 |
 | 21 | `g` | Reglas fiscales en tensión | hbars | Reglas y presiones | 50 |
 | 22 | `l` | La vulnerabilidad real | ranges | Reglas y presiones | 55 |
@@ -81,7 +81,7 @@
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente a la manipulación y los datos sesgados.
-- **Líneas:** De la manipulación. / De los datos sesgados. / De las mentiras viles. / De la ignorancia colectiva.
+- **Líneas:** De la manipulación. / De los datos sesgados. / De la ignorancia colectiva.
 - **Datos:** —
 - **Visual:** Lámina noir (se invierte con el tema) con lockup Toy' Jalto.
 - **Animación:** Entrada estándar.
@@ -98,12 +98,12 @@
 - **Animación:** Entrada estándar.
 - **Fuente:** —
 
-### 06 · La posverdad no miente: te enseña lo que ya crees verdad
+### 06 · La posverdad no miente, te enseña lo que ya crees verdad
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 40 s
 - **Objetivo:** Explicar en una sola idea qué es la posverdad y por qué el dato deja de importar.
-- **Titular:** La posverdad no miente:
-- **Contexto:** No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice. Ese es el sesgo de confirmación.
+- **Titular:** La posverdad no miente,
+- **Contexto:** No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.
 - **Datos:** Posverdad: la emoción y la identidad pesan más que el hecho. MIT/Science 2018: las noticias falsas se difunden ~6 veces más rápido y son 70% más probables de ser compartidas. UNESCO/Ipsos 2023: 85% está preocupado por la desinformación en línea.
 - **Visual:** Noir stack: título en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre. Sin rojo; se invierte con el tema.
 - **Animación:** Entrada escalonada del título, la definición, las tres cifras y el cierre.
@@ -185,7 +185,7 @@
 
 - **Tecla:** `9` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Fijar la deducción clave sobre denominador y numerador antes de entrar al comparativo histórico.
-- **Líneas:** Deber más dólares y bajar el % del PIB / no es una contradicción: / es el tamaño de la economía.
+- **Líneas:** Más deuda en dólares. / Menos % del PIB. / Creció la economía.
 - **Datos:** —
 - **Visual:** Declaración a sangre.
 - **Animación:** Entrada estándar.
@@ -272,11 +272,11 @@
 - **Fuente:** `SERIE-HISTORICA-2000-2026`, `DIGEPRES-PRES-2026`
 - **Footnote:** Contexto macroeconómico de los movimientos en la razón Deuda / PIB.
 
-### 19 · Comportamiento del SPNF
+### 19 · El salto del Gobierno de 2012 a 2020
 
 - **Tecla:** `y` · **Tipo:** `bars` · **Duración:** 50 s
 - **Objetivo:** Mostrar que sin el Banco Central, la gestión 2020–2026 también baja el SPNF/PIB (-3.1 pts).
-- **Titular:** Solo Gobierno: el salto de 2012–2020.
+- **Titular:** El salto del Gobierno de 2012 a 2020.
 - **Contexto:** Pasó de 30.6% a 49.7% (+19.1 pts); entre 2020 y oct. 2026 cedió a 46.6% (−3.1 pts).
 - **Series:** 2000–2004 19.5/28.8 · 2004–2012 28.8/30.6 · 2012–2020 30.6/49.7 · 2020–2026 49.7/46.6
 - **Datos:** SPNF inicio vs corte: 2000–2004 (19.5%→28.8%); 2004–2012 (28.8%→30.6%); 2012–2020 (30.6%→49.7%); 2020–2026 (49.7%→46.6%).

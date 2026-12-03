@@ -262,8 +262,7 @@
         "lines": [
           "De la manipulación.",
           "De los datos sesgados.",
-          "De las mentiras viles.",
-          "De la ignorancia colectiva."
+          "**De la ignorancia colectiva.**"
         ]
       }
     },
@@ -306,7 +305,7 @@
     },
     {
       "key": "j",
-      "title": "La posverdad no miente: te enseña lo que ya crees verdad",
+      "title": "La posverdad no miente, te enseña lo que ya crees verdad",
       "type": "toy",
       "act": "Apertura y método",
       "objective": "Explicar en una sola idea qué es la posverdad y por qué el dato deja de importar.",
@@ -322,10 +321,10 @@
       "notes": "La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor: buscamos lo que nos da la razón y descartamos lo que nos contradice. Las cifras no adoctrinan; muestran que el problema es de todos. Cierre: una mentira se desmiente con un dato; el sesgo de confirmación la hace verdad otra vez.",
       "copy": {
         "variant": "posttruth",
-        "title": "La posverdad no miente:",
+        "title": "La posverdad no miente,",
         "titleLead": "",
         "titleDim": "te enseña lo que ya crees verdad.",
-        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice. Ese es el sesgo de confirmación.",
+        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.",
         "stats": [
           {
             "value": "6×",
@@ -561,9 +560,9 @@
       "footnote": "Primera deducción objetiva del análisis.",
       "copy": {
         "lines": [
-          "Deber más dólares y bajar el % del PIB",
-          "no es una contradicción:",
-          "es el tamaño de la economía."
+          "Más deuda en dólares.",
+          "Menos % del PIB.",
+          "**Creció la economía.**"
         ]
       }
     },
@@ -857,7 +856,7 @@
     },
     {
       "key": "y",
-      "title": "Comportamiento del SPNF",
+      "title": "El salto del Gobierno de 2012 a 2020",
       "type": "bars",
       "act": "Quién se endeudó más",
       "objective": "Mostrar que sin el Banco Central, la gestión 2020–2026 también baja el SPNF/PIB (-3.1 pts).",
@@ -871,7 +870,7 @@
       ],
       "footnote": "Deuda del Sector Público No Financiero (% del PIB). Fuente: DGCP.",
       "copy": {
-        "title": "Solo Gobierno: **el salto de 2012–2020**.",
+        "title": "El salto del Gobierno de 2012 a 2020.",
         "sub": "Pasó de 30.6% a 49.7% (+19.1 pts); entre 2020 y oct. 2026 cedió a 46.6% (−3.1 pts).",
         "unit": "%",
         "series": [
