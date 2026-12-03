@@ -13,6 +13,7 @@
 
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve, dirname, join, basename } from 'node:path';
+import { resolveDeck } from './lib/decks.mjs';
 
 function parseArgs(argv) {
   const opts = {};
@@ -33,10 +34,19 @@ try {
   process.exit(2);
 }
 
-const file = parsed.positional[0];
+let file = parsed.positional[0];
 if (!file) {
-  console.error('Uso: node check-deck.mjs <deck.html> [--spec deck.json]');
+  console.error('Uso: node check-deck.mjs <deck.html|número|slug> [--spec deck.json]');
   process.exit(2);
+}
+
+if (!file.endsWith('.html')) {
+  try {
+    file = resolveDeck(file).htmlFile;
+  } catch (err) {
+    console.error(`\n✖ ${err.message}\n`);
+    process.exit(2);
+  }
 }
 
 let html;
@@ -346,8 +356,12 @@ if (existsSync(specFile)) {
   }
   if (spec) {
     info.push(`Spec: ${specFile}`);
+    const canonical = Boolean(spec.canonical);
+    if (canonical) {
+      info.push('Modo canónico: deck.json solo lleva metadata; no se cruza con las láminas.');
+    }
 
-    if (Array.isArray(spec.slides)) {
+    if (!canonical && Array.isArray(spec.slides)) {
       if (spec.slides.length !== slides.length) {
         errors.push(`deck.json tiene ${spec.slides.length} láminas y el HTML tiene ${slides.length}. Reconstruye.`);
       }

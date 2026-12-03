@@ -60,6 +60,8 @@ export function normalizeSpec(raw, file = null) {
     lang: raw.lang || 'es',
     theme: raw.theme === 'dark' ? 'dark' : 'light',
     footer: raw.footer || DEFAULT_FOOTER,
+    canonical: Boolean(raw.canonical),
+    html: raw.html || '',
     meta: raw.meta || {},
     acts: Array.isArray(raw.acts) ? raw.acts : [],
     sources: Array.isArray(raw.sources) ? raw.sources : [],

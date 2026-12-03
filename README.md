@@ -1,0 +1,80 @@
+# Racionalítico Lives
+
+Presentaciones live de **Racionalítico**: un solo archivo HTML por deck,
+offline, en español es-DO, con teclado, temas claro/oscuro y gráficos SVG
+animados. Cada cifra es rastreable y cada deck tiene ciclo de vida, historial y
+emisión.
+
+> **El dato vence al relato.**
+
+- **Sitio:** https://daurydicaprio.github.io/racionalitico-lives/
+- **Repositorio:** https://github.com/daurydicaprio/racionalitico-lives
+- **Contacto:** Daury DiCaprio
+
+## Decks
+
+| # | Deck | Estado | Láminas | Período |
+|---|---|---|---|---|
+| 001 | [Sector Eléctrico RD](decks/001-sector-electrico/) | En revisión | 47 | 2019–2026 |
+| 002 | [Combustibles RD](decks/002-combustibles-en-rd/) | En revisión | 33 | 2019–2026 |
+| 003 | [El costo real del estudiante público](decks/003-costo-estudiante-rd/) | En revisión | 39 | 2025–2026 |
+| 004 | [Economía y Deuda RD](decks/004-economia-y-deuda-rd/) | En revisión | 25 | 2000–2026 |
+| 005 | [Muertes por acción policial RD](decks/005-muertes-accion-policial-rd/) | En revisión | 30 | 2000–2026 |
+
+Cada deck vive en `decks/<NNN>-<slug>/`. La fuente de verdad de un deck
+generado es `deck.json`; el HTML, `guion.md`, `FUENTES.md`, `README.md` e
+`HISTORIAL.md` se regeneran. La única excepción es `001-sector-electrico`, que
+es canónico: su HTML se edita a mano y su `deck.json` solo lleva metadata.
+
+## Estructura
+
+```text
+racionalitico-lives/
+├── decks/                 # un directorio por deck, numerado
+├── assets/
+│   ├── brand/             # logos, isotipos, wordmarks
+│   └── shared/            # mapas e iconos reutilizables
+├── docs/                  # estructura, ciclo de vida, títulos, publicación
+├── .opencode/skills/      # skills del proyecto
+├── AGENTS.md              # reglas para agentes
+└── package.json           # comandos del pipeline
+```
+
+## Comandos
+
+Requiere Node.js 20 o superior. No hay dependencias externas.
+
+```bash
+npm run decks                 # estado de todos los decks
+npm run decks:due             # decks que tocan revisión
+npm run deck:new -- 006-slug "Título" --period "2026–2027"
+npm run deck:build -- 002
+npm run deck:check -- 002
+npm run deck:qa -- 002 --shots 1,4
+npm run deck:issue -- 002 --date 2026-12-10 --platform YouTube
+npm run deck:revise -- 002 --note "Ajuste de cifra" --slides 14
+npm run deck:all
+npm run repo:check
+npm run title:audit
+npm run site:build
+```
+
+## Documentación
+
+- [`docs/estructura.md`](docs/estructura.md) — árbol, nombres y archivos.
+- [`docs/ciclo-de-vida.md`](docs/ciclo-de-vida.md) — estados, versiones y emisión.
+- [`docs/titulos.md`](docs/titulos.md) — voz y títulos llanos.
+- [`docs/publicacion.md`](docs/publicacion.md) — GitHub Pages y releases.
+- [`AGENTS.md`](AGENTS.md) — reglas no negociables para agentes.
+- [`.opencode/skills/dd-presentation-racionalitico/SKILL.md`](.opencode/skills/dd-presentation-racionalitico/SKILL.md) — sistema visual y pipeline.
+
+## Licencia
+
+- **Código y scripts:** MIT. Ver [`LICENSE`](LICENSE).
+- **Contenido editorial** (textos, guiones, presentaciones, gráficos y datos
+  derivados): CC BY-NC-SA 4.0. Ver [`LICENSE-CONTENT`](LICENSE-CONTENT).
+- **Marca, logos e identidad visual:** todos los derechos reservados. Ver
+  [`NOTICE`](NOTICE).
+
+Las opiniones editoriales pertenecen a su autor y no constituyen asesoría
+legal, financiera ni política.

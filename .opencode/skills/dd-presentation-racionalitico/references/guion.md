@@ -1,6 +1,6 @@
 # Guion — Sector Eléctrico RD (2019–2026)
 
-**Deck canónico:** `sector-electrico/racionalitico-electrico.html`
+**Deck canónico:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`
 **Láminas:** 47 en el HTML canónico · **Actos:** 6 · **Idioma:** español es-DO
 **Promesa:** cada cifra se puede rastrear en `FUENTES.md`.
 

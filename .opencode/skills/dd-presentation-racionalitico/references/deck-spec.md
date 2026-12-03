@@ -6,18 +6,31 @@ se generan:
 - `racionalitico-<slug>.html` — un solo archivo, offline.
 - `guion.md` — hoja de rodaje lámina por lámina.
 - `FUENTES.md` — ledger de fuentes y cobertura.
+- `README.md` — ficha del deck y estado.
+- `HISTORIAL.md` — emisiones y correcciones.
 
 El CSS, el JS, el teclado, los temas y las animaciones **no** se escriben en el
 spec: se extraen del deck canónico en cada build.
 
 ```
-<slug>/
-├── deck.json
+decks/00X-<slug>/
+├── deck.json                   ← fuente única de verdad
 ├── racionalitico-<slug>.html   ← generado
 ├── guion.md                    ← generado
 ├── FUENTES.md                  ← generado
-└── data/                       ← originales y notas
+├── README.md                   ← generado
+├── HISTORIAL.md                ← generado
+├── NOTAS.md                    ← manual, opcional
+├── AUDITORIA.md                ← manual, opcional
+└── data/                       ← evidencia
+    ├── README.md               ← procedencia y SHA-256
+    ├── raw/                    ← originales, ignorados por git
+    ├── processed/              ← CSV versionados
+    └── notes/                  ← fórmulas y metodología
 ```
+
+El deck `001-sector-electrico` es canónico: su HTML se edita a mano y su
+`deck.json` solo lleva metadata (`canonical: true`). El resto se genera.
 
 Esquema formal: `references/deck.schema.json`. Para elegir el renderer según la
 pregunta de la lámina, ver `references/chart-library.md`.
@@ -34,6 +47,20 @@ pregunta de la lámina, ver `references/chart-library.md`.
   "lang": "es",
   "theme": "light",
   "footer": "Todas las fuentes en la descripción.",
+  "meta": {
+    "number": "006",
+    "status": "draft",
+    "version": "0.1.0",
+    "created": "2026-12-03",
+    "updated": "2026-12-03",
+    "period": "2019–2026",
+    "summary": "Una frase con la tesis del deck.",
+    "emission": { "planned": "2026-12-17", "published": null, "platform": null, "url": null },
+    "nextReview": null,
+    "history": [
+      { "type": "created", "date": "2026-12-03", "version": "0.1.0", "note": "Creación del deck.", "slides": [] }
+    ]
+  },
   "acts": [
     { "name": "Apertura", "from": 1, "to": 6 },
     { "name": "Evidencia", "from": 4, "to": 12 },
@@ -53,9 +80,33 @@ pregunta de la lámina, ver `references/chart-library.md`.
 | `lang` | `es` por defecto. |
 | `theme` | `light` o `dark`; es el tema inicial. |
 | `footer` | Remate por defecto de cierre y fuentes. |
+| `canonical` | Si es `true`, el HTML no se reconstruye. |
+| `html` | Nombre del HTML; obligatorio si `canonical` es `true`. |
+| `meta.number` | Número de tres dígitos; coincide con la carpeta. |
+| `meta.status` | `draft`, `review`, `ready`, `published` o `archived`. |
+| `meta.version` | Semver: `0.x` antes de emitir, `1.0.0` en la emisión. |
+| `meta.created` / `updated` | Fechas ISO `YYYY-MM-DD`. |
+| `meta.emission` | Fecha planeada, publicada, plataforma y URL. |
+| `meta.nextReview` | Fecha ISO o `null`. |
+| `meta.history` | Eventos de creación, migración, emisión y corrección. |
+| `meta.slideCount` | Solo canónico: número de láminas del HTML hecho a mano. |
 | `acts` | Rangos para el modal de atajos y los encabezados del guion. |
 | `sources` | Fichas de fuentes. |
-| `slides` | Láminas en orden. |
+| `slides` | Láminas en orden. Vacío solo en el canónico. |
+
+---
+
+## 1.1 Ciclo de vida
+
+Los estados y las reglas de versión viven en `docs/ciclo-de-vida.md`. En
+resumen:
+
+- `deck:issue` cambia `status` a `published`, fija `emission.published`, sube a
+  `1.0.0` si aún estaba en `0.x` y añade un evento `emission`.
+- `deck:revise` sube el patch, registra un evento `correction` con las láminas
+  afectadas y deja el deck en `review` solo si no estaba publicado.
+- `deck-list` muestra estado, versión, emisión y próxima revisión.
+- `decks:due` filtra los que están en `draft`/`review` o con revisión vencida.
 
 ---
 
@@ -831,30 +882,27 @@ Reglas:
 ## 5. Comandos
 
 ```bash
-# 1. Crear carpeta + spec + HTML inicial
-node .opencode/skills/dd-presentation-racionalitico/scripts/new-deck.mjs \
-  sector-salud "Racionalítico — Salud RD (2019–2026)" --period "2019–2026"
+# 1. Crear carpeta numerada + spec + HTML inicial
+npm run deck:new -- sector-salud "Racionalítico — Salud RD (2019–2026)" \
+  --period "2019–2026" --emission 2026-12-17 --status draft
 
-# 2. Editar deck.json y reconstruir
-node .opencode/skills/dd-presentation-racionalitico/scripts/build-deck.mjs sector-salud
+# 2. Editar decks/00X-sector-salud/deck.json y reconstruir
+npm run deck:build -- 006
 
-# 3. Validar
-node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs \
-  sector-salud/racionalitico-sector-salud.html
+# 3. Validar estructura y cross-check con el spec
+npm run deck:check -- 006
 
 # 4. QA de overflow + capturas
-node .opencode/skills/dd-presentation-racionalitico/scripts/qa-deck.mjs \
-  sector-salud/racionalitico-sector-salud.html --shots 1,4,last
+npm run deck:qa -- 006 --shots 1,4,last
+
+# 5. Emitir y corregir
+npm run deck:issue -- 006 --date 2026-12-17 --platform YouTube --url ...
+npm run deck:revise -- 006 --note "Ajuste de cifra" --slides 14
 ```
 
-Con `package.json`:
-
-```bash
-npm run deck:new -- sector-salud "Racionalítico — Salud RD"
-npm run deck:build -- sector-salud
-npm run deck:check -- sector-salud/racionalitico-sector-salud.html
-npm run deck:qa -- sector-salud/racionalitico-sector-salud.html --shots 1,4
-```
+El resolvedor acepta número (`006`), slug (`sector-salud`) o rutas. Sin
+`package.json`, los scripts funcionan igual con `node
+.opencode/skills/dd-presentation-racionalitico/scripts/...`.
 
 ---
 

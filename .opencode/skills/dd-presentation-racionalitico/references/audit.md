@@ -245,7 +245,7 @@ Severidad:
 2. Revisar prefijos de moneda en 24, 30 y 32.
 3. Añadir footnote `†` en 21 si queda algún dagger.
 4. Igualar `max-width` de los SVG al ancho de su `viewBox` (fix rápido de P0-5).
-5. Ejecutar `node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs sector-electrico/racionalitico-electrico.html` y dejar el reporte en cero errores.
+5. Ejecutar `node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs decks/001-sector-electrico/racionalitico-sector-electrico.html` y dejar el reporte en cero errores.
 6. Verificar `4` abre 10 (`10 / 45`) y `=` abre 45 (`45 / 45`).
 
 ## Preguntas abiertas

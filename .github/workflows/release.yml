@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "deck-*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Rebuild deck documents
+        run: |
+          TAG="${GITHUB_REF_NAME}"
+          NUMBER="$(echo "$TAG" | sed -E 's/^deck-([0-9]{3})-v.*/\1/')"
+          if [ -z "$NUMBER" ] || [ "$NUMBER" = "$TAG" ]; then
+            echo "Tag con formato inesperado: $TAG"
+            exit 1
+          fi
+          echo "DECK_NUMBER=$NUMBER" >> "$GITHUB_ENV"
+          npm run deck:build -- "$NUMBER"
+
+      - name: Prepare release assets
+        run: |
+          DIR="$(find decks -maxdepth 1 -type d -name "${DECK_NUMBER}-*" | head -1)"
+          if [ -z "$DIR" ]; then
+            echo "No encuentro decks/${DECK_NUMBER}-*"
+            exit 1
+          fi
+          echo "DECK_DIR=$DIR" >> "$GITHUB_ENV"
+          mkdir -p release
+          cp "$DIR"/*.html release/
+          cp "$DIR"/FUENTES.md release/ 2>/dev/null || true
+          cp "$DIR"/guion.md release/ 2>/dev/null || true
+          cp "$DIR"/HISTORIAL.md release/ 2>/dev/null || true
+          ls -la release
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Deck ${{ env.DECK_NUMBER }} · ${{ github.ref_name }}"
+          body: |
+            Emisión del deck `${{ env.DECK_NUMBER }}`.
+
+            - HTML autocontenido, offline.
+            - `FUENTES.md`, `guion.md` e `HISTORIAL.md` adjuntos.
+            - Sitio: https://daurydicaprio.github.io/racionalitico-lives/
+          files: release/*
+          generate_release_notes: true

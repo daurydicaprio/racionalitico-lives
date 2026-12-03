@@ -1,0 +1,82 @@
+{
+  "$schema": "../../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json",
+  "slug": "sector-electrico",
+  "title": "Racionalítico — Sector Eléctrico RD (2019–2026)",
+  "shortTitle": "Sector Eléctrico RD",
+  "subtitle": "Del apagón de 2020 al costo del kWh: cómo se produce, se compra y se paga la electricidad en República Dominicana.",
+  "lang": "es",
+  "theme": "light",
+  "footer": "Todas las fuentes en la descripción.",
+  "canonical": true,
+  "html": "racionalitico-sector-electrico.html",
+  "meta": {
+    "author": "Racionalítico",
+    "series": "Racionalítico Lives",
+    "number": "001",
+    "status": "review",
+    "version": "0.9.0",
+    "created": "2026-11-29",
+    "updated": "2026-12-03",
+    "emission": {
+      "planned": null,
+      "published": null,
+      "platform": null,
+      "url": null
+    },
+    "nextReview": null,
+    "history": [
+      {
+        "type": "created",
+        "date": "2026-11-29",
+        "version": "0.9.0",
+        "note": "Creación del deck.",
+        "slides": []
+      },
+      {
+        "type": "migration",
+        "date": "2026-12-03",
+        "version": "0.9.0",
+        "note": "Migración a decks/00X, metadata y ciclo de vida.",
+        "slides": []
+      }
+    ],
+    "slideCount": 47,
+    "summary": "Anatomía del sector eléctrico dominicano: generación, compra, pérdidas, subsidio y decisiones (2019–2026).",
+    "period": "2019–2026",
+    "description": "Del apagón de 2020 al costo del kWh: generación, compra, pérdidas, subsidio y decisiones en el sector eléctrico dominicano."
+  },
+  "acts": [
+    {
+      "name": "Apertura y método",
+      "from": 1,
+      "to": 9
+    },
+    {
+      "name": "El giro de 2020",
+      "from": 10,
+      "to": 15
+    },
+    {
+      "name": "Contexto y decisiones",
+      "from": 16,
+      "to": 22
+    },
+    {
+      "name": "Anatomía del precio",
+      "from": 23,
+      "to": 32
+    },
+    {
+      "name": "Quién paga",
+      "from": 33,
+      "to": 39
+    },
+    {
+      "name": "Decisión y cierre",
+      "from": 40,
+      "to": 47
+    }
+  ],
+  "sources": [],
+  "slides": []
+}

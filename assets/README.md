@@ -1,16 +1,15 @@
-# Assets de marca
+# Assets
 
-Coloca aquí el logo real cuando esté listo. El deck sigue siendo un solo
-archivo: estos assets se embeben (SVG inline o base64) al integrarlos.
+Recursos compartidos por todos los decks.
 
-## Archivos esperados
+## Estructura
 
-| Archivo | Uso | Formato | Tamaño |
-|---|---|---|---|
-| `logo-mark.svg` | Símbolo cuadrado (topbar y cierre) | SVG, fondo transparente | 1:1, mínimo 64×64 |
-| `logo-wordmark.svg` | Logotipo completo con texto | SVG | horizontal |
-| `favicon.svg` | Pestaña del navegador | SVG | 32×32 |
-| `logo-light.svg` | Variante para tema claro (si aplica) | SVG | — |
+- `brand/` — logos, isotipos, wordmarks y lockups de Racionalítico y Toy' Jalto.
+- `shared/` — mapas, iconos y recursos reutilizables que no son marca.
+
+Los assets específicos de un deck viven en `decks/00X-<slug>/assets/` y no se
+cargan aquí. El build embebe los assets de marca como data-URI para que cada
+HTML siga siendo un solo archivo offline.
 
 ## Reglas
 
@@ -19,9 +18,11 @@ archivo: estos assets se embeben (SVG inline o base64) al integrarlos.
 - Área de respeto: ≥ 25% del ancho del símbolo.
 - No incluir sombras ni degradados que dependan del fondo.
 - Si el rojo de marca no contrasta en light, incluir variante monocroma.
+- No duplicar rutas SVG a mano en las láminas; usa los assets del deck.
 
-## Puntos de integración en el deck
+## Uso en el deck
 
-- Topbar: `.brand-lockup` (20×20 + wordmark).
-- Cierre: `#brandLogoSlot` (72×72).
-- Favicon: `<link rel="icon">` en `<head>`.
+- Topbar: isotipo monocromo según tema.
+- Cierre: wordmark completo `RACIONALÍTICO`.
+- Pie noir: isotipo + texto y lockup Toy' Jalto.
+- Favicon: isotipo a color.

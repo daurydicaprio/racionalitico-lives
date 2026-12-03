@@ -9,6 +9,48 @@ function md(value) {
   return plain(value).replace(/\|/g, '\\|').replace(/\n/g, '<br>');
 }
 
+const STATUS_LABEL = {
+  draft: 'Borrador',
+  review: 'En revisión',
+  ready: 'Listo para emitir',
+  published: 'Emitido',
+  archived: 'Archivado',
+};
+
+function statusLabel(status) {
+  return STATUS_LABEL[status] || status || 'Sin estado';
+}
+
+function emissionLabel(meta) {
+  const emission = (meta && meta.emission) || {};
+  if (emission.published) return `Emitido ${emission.published}${emission.platform ? ` · ${emission.platform}` : ''}`;
+  if (emission.planned) return `Emisión planeada ${emission.planned}`;
+  return 'Emisión por definir';
+}
+
+function lifecycleLines(spec) {
+  const meta = spec.meta || {};
+  const number = meta.number ? `Deck ${meta.number}` : 'Deck';
+  const version = meta.version ? `v${meta.version}` : 'v0.0.0';
+  const slideCount = meta.slideCount || spec.slides.length;
+  const lines = [
+    `- **${number}** · **${statusLabel(meta.status)}** · **${version}** · ${slideCount} láminas`,
+    `- **Período:** ${meta.period || '—'} · **Actualizado:** ${meta.updated || '—'}`,
+    `- **${emissionLabel(meta)}**`,
+  ];
+  if (meta.nextReview) lines.push(`- **Próxima revisión:** ${meta.nextReview}`);
+  return lines;
+}
+
+function historyRows(meta) {
+  const history = Array.isArray(meta.history) ? meta.history : [];
+  return history.map((event) => {
+    const slides = Array.isArray(event.slides) ? event.slides.join(', ') : '';
+    const detail = [event.note, event.platform, event.url].filter(Boolean).join(' · ');
+    return `| ${md(event.date || '—')} | ${md(event.type || '—')} | ${md(event.version || '—')} | ${md(detail || '—')} | ${md(slides || '—')} |`;
+  });
+}
+
 function copyDetail(slide) {
   const c = slide.copy || {};
   const lines = [];
@@ -70,6 +112,7 @@ export function buildGuion(spec) {
   out.push('> Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:');
   out.push('> cambia el spec y vuelve a construir.');
   out.push('');
+  out.push(...lifecycleLines(spec));
   out.push(`- **Slug:** \`${spec.slug}\``);
   out.push(`- **Láminas:** ${spec.slides.length}`);
   out.push(`- **Tema por defecto:** ${spec.theme}`);
@@ -124,6 +167,8 @@ export function buildFuentes(spec) {
   out.push('');
   out.push('> Generado por `build-deck.mjs` desde `deck.json` → `sources`.');
   out.push('> Cada cifra publicada debe tener ficha aquí o footnote en su lámina.');
+  out.push('');
+  out.push(...lifecycleLines(spec));
   out.push('');
   out.push('## Cobertura');
   out.push('');
@@ -209,6 +254,107 @@ export function buildFuentes(spec) {
   out.push('3. Las proyecciones se marcan (`~`, `*`) y se explican.');
   out.push('4. Si una cifra cambia, se actualizan todas sus apariciones y esta ficha.');
   out.push('5. La última lámina dice: “Todas las fuentes en la descripción.”');
+  out.push('');
+  return out.join('\n');
+}
+
+export function buildReadme(spec) {
+  const meta = spec.meta || {};
+  const number = meta.number || '—';
+  const version = meta.version || '0.0.0';
+  const slug = spec.slug;
+  const slideCount = meta.slideCount || spec.slides.length;
+  const out = [];
+  out.push(`# ${spec.title}`);
+  out.push('');
+  out.push(`> Deck ${number} · ${statusLabel(meta.status)} · v${version} · ${slideCount} láminas · ${meta.period || 'período por definir'}`);
+  out.push(`> ${emissionLabel(meta)} · Actualizado ${meta.updated || '—'}`);
+  out.push('');
+  if (meta.summary) {
+    out.push(meta.summary);
+    out.push('');
+  } else if (spec.subtitle) {
+    out.push(spec.subtitle);
+    out.push('');
+  }
+  out.push('## Enlaces');
+  out.push('');
+  out.push(`- **Deck:** \`racionalitico-${slug}.html\``);
+  out.push('- **Guion:** `guion.md`');
+  out.push('- **Fuentes:** `FUENTES.md`');
+  out.push('- **Historial:** `HISTORIAL.md`');
+  out.push('- **Datos:** `data/README.md`');
+  if (meta.status === 'published' && meta.emission && meta.emission.url) {
+    out.push(`- **Emisión:** ${meta.emission.url}`);
+  }
+  out.push('');
+  out.push('## Estado');
+  out.push('');
+  out.push('| Campo | Valor |');
+  out.push('|---|---|');
+  out.push(`| Número | ${number} |`);
+  out.push(`| Estado | ${statusLabel(meta.status)} |`);
+  out.push(`| Versión | ${version} |`);
+  out.push(`| Período | ${meta.period || '—'} |`);
+  out.push(`| Emisión | ${emissionLabel(meta)} |`);
+  out.push(`| Actualizado | ${meta.updated || '—'} |`);
+  out.push(`| Próxima revisión | ${meta.nextReview || '—'} |`);
+  out.push('');
+  if (Array.isArray(spec.acts) && spec.acts.length) {
+    out.push('## Estructura');
+    out.push('');
+    out.push('| Acto | Láminas |');
+    out.push('|---|---|');
+    for (const act of spec.acts) {
+      out.push(`| ${md(act.name)} | ${act.from}–${act.to} |`);
+    }
+    out.push('');
+  }
+  out.push('## Comandos');
+  out.push('');
+  out.push('```bash');
+  out.push(`npm run deck:build -- ${number}`);
+  out.push(`npm run deck:check -- ${number}`);
+  out.push(`npm run deck:qa -- ${number} --shots 1,4`);
+  out.push('```');
+  out.push('');
+  out.push('## Reglas');
+  out.push('');
+  out.push('- Una idea por lámina; sin líneas decorativas.');
+  out.push('- Cada cifra rastreable en `FUENTES.md` o en un footnote.');
+  out.push('- Un bucle por lámina como máximo; `A` pausa; reduced motion deja todo quieto.');
+  out.push('- El HTML conserva el CSS y el JS del deck canónico; no se bifurcan estilos.');
+  out.push('');
+  return out.join('\n');
+}
+
+export function buildHistorial(spec) {
+  const meta = spec.meta || {};
+  const out = [];
+  out.push(`# Historial — ${spec.title}`);
+  out.push('');
+  out.push('> Generado desde `deck.json` → `meta.history`. No editar a mano:');
+  out.push('> usa `npm run deck:issue` o `npm run deck:revise`.');
+  out.push('');
+  out.push(`- **Deck:** ${meta.number || '—'}`);
+  out.push(`- **Estado:** ${statusLabel(meta.status)}`);
+  out.push(`- **Versión:** ${meta.version || '0.0.0'}`);
+  out.push(`- **Emisión:** ${emissionLabel(meta)}`);
+  out.push('');
+  out.push('| Fecha | Tipo | Versión | Detalle | Láminas |');
+  out.push('|---|---|---|---|---|');
+  const rows = historyRows(meta);
+  if (rows.length === 0) {
+    out.push('| — | — | — | Sin eventos registrados | — |');
+  } else {
+    out.push(...rows);
+  }
+  out.push('');
+  out.push('## Convención de versiones');
+  out.push('');
+  out.push('- **Major:** rediseño o reestructuración profunda.');
+  out.push('- **Minor:** láminas nuevas o cambios de argumento.');
+  out.push('- **Patch:** corrección de dato, título o footnote.');
   out.push('');
   return out.join('\n');
 }

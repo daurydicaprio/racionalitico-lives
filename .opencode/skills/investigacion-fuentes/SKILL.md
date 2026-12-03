@@ -7,7 +7,7 @@ description: Research, verify and update figures with reliable primary sources. 
 
 Skill de **solo investigación**: no diseña láminas, no edita el deck y no
 inventa copy. Su salida es una ficha verificable que luego alimenta
-`sector-electrico/FUENTES.md` y las láminas.
+`decks/001-sector-electrico/FUENTES.md` y las láminas.
 
 ## 0. Regla de oro
 
@@ -27,7 +27,7 @@ Toda cifra debe poder responder cinco preguntas:
 
 El deck canónico tiene un guion narrativo de 45 láminas:
 
-- `sector-electrico/guion.md` — fuente de verdad del orden y del mensaje.
+- `decks/001-sector-electrico/guion.md` — fuente de verdad del orden y del mensaje.
 - `references/guion-sector-electrico.md` — copia de consulta de esta skill.
 
 Úsalo para saber **dónde vive cada cifra** y **qué lámina se ve afectada** antes
@@ -195,8 +195,8 @@ pdftotext -layout /tmp/opencode/fuentes/informe.pdf - | less
 
 ## 12. Integración con el deck
 
-- Cada cifra publicada debe existir en `sector-electrico/FUENTES.md`.
-- El guion (`sector-electrico/guion.md`) dice en qué lámina vive cada cifra.
+- Cada cifra publicada debe existir en `decks/001-sector-electrico/FUENTES.md`.
+- El guion (`decks/001-sector-electrico/guion.md`) dice en qué lámina vive cada cifra.
 - La lámina final dice: “Todas las fuentes en la descripción.”
 - Si una cifra cambia: primero `FUENTES.md`, luego la lámina, luego el guion y
   todas sus repeticiones (tabla, gráfico, footnote, láminas relacionadas).

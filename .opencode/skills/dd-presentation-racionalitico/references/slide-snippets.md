@@ -80,8 +80,8 @@ Sin `stmt-foot`: la apertura 02–06 no lleva remate ni footline.
 Estas tres láminas se copian del canónico sin cambios de copy ni de layout. En
 `deck.json` son `type: "toy"` con `variant: "manifesto"`, `"lie"` y
 `"posttruth"`. No llevan rojo, kicker ni footline, y se invierten con el tema.
-El copy canónico vive en `sector-electrico/racionalitico-electrico.html`
-(láminas 04–06) y en `muertes-accion-policial-rd/deck.json`; no lo reescribas
+El copy canónico vive en `decks/001-sector-electrico/racionalitico-sector-electrico.html`
+(láminas 04–06) y en `decks/005-muertes-accion-policial-rd/deck.json`; no lo reescribas
 por tema.
 
 ## 4. Tabla maestra

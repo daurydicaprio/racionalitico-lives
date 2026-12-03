@@ -17,8 +17,7 @@
  * Solo se reemplazan las láminas y el chrome que depende de ellas.
  */
 
-import { resolve, dirname, join, basename } from 'node:path';
-import { existsSync } from 'node:fs';
+import { resolve, dirname, join } from 'node:path';
 import {
   projectRoot,
   rel,
@@ -26,12 +25,12 @@ import {
   writeFile,
   ensureDir,
   canonicalPath,
-  pad2,
 } from './lib/util.mjs';
 import { loadSpec, validateSpec } from './lib/spec.mjs';
 import { loadShell, composeDeck } from './lib/shell.mjs';
 import { renderSlides } from './lib/renderers.mjs';
-import { buildGuion, buildFuentes } from './lib/docs.mjs';
+import { buildGuion, buildFuentes, buildReadme, buildHistorial } from './lib/docs.mjs';
+import { resolveDeck } from './lib/decks.mjs';
 
 function parseArgs(argv) {
   const opts = { docs: true, strict: false, quiet: false };
@@ -50,17 +49,6 @@ function parseArgs(argv) {
   return { opts, positional };
 }
 
-function resolveSpec(target) {
-  if (!target) {
-    throw new Error('Uso: node scripts/build-deck.mjs <slug|deck.json> [opciones]');
-  }
-  const direct = resolve(target);
-  if (existsSync(direct) && direct.endsWith('.json')) return direct;
-  const bySlug = join(projectRoot, target, 'deck.json');
-  if (existsSync(bySlug)) return bySlug;
-  throw new Error(`No encuentro el spec: ${target} (busqué ${direct} y ${bySlug})`);
-}
-
 function main() {
   let parsed;
   try {
@@ -71,16 +59,29 @@ function main() {
   }
   const { opts, positional } = parsed;
 
-  let specFile;
+  let resolved;
   try {
-    specFile = resolveSpec(positional[0]);
+    resolved = resolveDeck(positional[0]);
   } catch (err) {
     console.error(`\n✖ ${err.message}\n`);
     process.exit(2);
   }
 
-  const { spec } = loadSpec(specFile);
-  const deckDir = dirname(specFile);
+  const { spec } = loadSpec(resolved.specFile);
+  const deckDir = resolved.dir;
+
+  if (spec.canonical) {
+    if (opts.docs) {
+      writeFile(join(deckDir, 'README.md'), buildReadme(spec));
+      writeFile(join(deckDir, 'HISTORIAL.md'), buildHistorial(spec));
+    }
+    if (!opts.quiet) {
+      console.log(`\n↷ ${rel(resolved.htmlFile)} es canónico: no se reconstruye.`);
+      console.log('  Metadata, README e HISTORIAL actualizados.\n');
+    }
+    return;
+  }
+
   const { errors, warnings } = validateSpec(spec);
 
   if (errors.length) {
@@ -91,7 +92,9 @@ function main() {
   }
 
   const shell = loadShell(opts.canonical ? resolve(opts.canonical) : canonicalPath());
-  const assetsDir = opts.assets ? resolve(opts.assets) : join(projectRoot, 'assets');
+  const assetsDir = opts.assets
+    ? resolve(opts.assets)
+    : join(projectRoot, 'assets', 'brand');
   const assetCache = new Map();
   const ctx = {
     spec,
@@ -106,9 +109,7 @@ function main() {
   const slidesHtml = renderSlides(spec, ctx);
   const html = composeDeck(shell, spec, slidesHtml);
 
-  const outFile = opts.out
-    ? resolve(opts.out)
-    : join(deckDir, `racionalitico-${spec.slug}.html`);
+  const outFile = opts.out ? resolve(opts.out) : resolved.htmlFile;
 
   ensureDir(dirname(outFile));
   writeFile(outFile, html);
@@ -117,9 +118,13 @@ function main() {
   if (opts.docs) {
     const guionFile = join(deckDir, 'guion.md');
     const fuentesFile = join(deckDir, 'FUENTES.md');
+    const readmeFile = join(deckDir, 'README.md');
+    const historialFile = join(deckDir, 'HISTORIAL.md');
     writeFile(guionFile, buildGuion(spec));
     writeFile(fuentesFile, buildFuentes(spec));
-    generated.push(guionFile, fuentesFile);
+    writeFile(readmeFile, buildReadme(spec));
+    writeFile(historialFile, buildHistorial(spec));
+    generated.push(guionFile, fuentesFile, readmeFile, historialFile);
   }
 
   if (!opts.quiet) {

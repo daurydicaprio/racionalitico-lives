@@ -6,54 +6,54 @@
 
 ## Fase 0 — Seguridad
 
-- [ ] Crear `plan.md`.
-- [ ] Crear `.gitignore`, `README.md`, `AGENTS.md`, `LICENSE`, `LICENSE-CONTENT`, `NOTICE`.
-- [ ] Inicializar git y hacer commit del estado actual sin `.qa/`, PDFs ni `site/`.
-- [ ] Guardar copia temporal de PDFs y `.qa/` fuera del repo.
+- [x] Crear `plan.md`.
+- [x] Crear `.gitignore`, `README.md`, `AGENTS.md`, `LICENSE`, `LICENSE-CONTENT`, `NOTICE`.
+- [x] Inicializar git y hacer commit del estado actual sin `.qa/`, PDFs ni `site/`.
+- [x] Guardar copia temporal de PDFs y `.qa/` fuera del repo.
 
 ## Fase 1 — Limpieza
 
-- [ ] Borrar los 7 PDFs sueltos de la raíz.
-- [ ] Purgar `.qa/` raíz y `.qa/` internos de cada deck.
-- [ ] Reorganizar `assets/` en `assets/brand/` y `assets/shared/`.
-- [ ] Crear `data/raw/`, `data/processed/` y `data/README.md` por deck.
-- [ ] Mover PDFs de datos a `data/raw/` (ignorados por git).
-- [ ] Mover CSV/XLSX a `data/processed/` (versionados).
+- [x] Borrar los 7 PDFs sueltos de la raíz.
+- [x] Purgar `.qa/` raíz y `.qa/` internos de cada deck.
+- [x] Reorganizar `assets/` en `assets/brand/` y `assets/shared/`.
+- [x] Crear `data/raw/`, `data/processed/` y `data/README.md` por deck.
+- [x] Mover PDFs de datos a `data/raw/` (ignorados por git).
+- [x] Mover CSV/XLSX a `data/processed/` (versionados).
 
 ## Fase 2 — Numeración y rutas
 
-- [ ] Renombrar carpetas a `decks/001-sector-electrico` … `decks/005-muertes-accion-policial-rd`.
-- [ ] Renombrar `racionalitico-electrico.html` a `racionalitico-sector-electrico.html`.
-- [ ] Actualizar `$schema`, scripts, READMEs, skills y referencias.
-- [ ] Actualizar `canonicalPath()` y el resolvedor de decks.
+- [x] Renombrar carpetas a `decks/001-sector-electrico` … `decks/005-muertes-accion-policial-rd`.
+- [x] Renombrar `racionalitico-electrico.html` a `racionalitico-sector-electrico.html`.
+- [x] Actualizar `$schema`, scripts, READMEs, skills y referencias.
+- [x] Actualizar `canonicalPath()` y el resolvedor de decks.
 
 ## Fase 3 — Metadata y ciclo de vida
 
-- [ ] Añadir `meta.number`, `status`, `version`, `emission`, `history`, `nextReview`.
-- [ ] Marcar `001` como `canonical: true`.
-- [ ] Generar `README.md` y `HISTORIAL.md` por deck.
-- [ ] Implementar `deck-list`, `deck-issue`, `deck-revise`, `deck-all`, `repo-check`.
-- [ ] Actualizar `package.json` con todos los comandos.
+- [x] Añadir `meta.number`, `status`, `version`, `emission`, `history`, `nextReview`.
+- [x] Marcar `001` como `canonical: true`.
+- [x] Generar `README.md` y `HISTORIAL.md` por deck.
+- [x] Implementar `deck-list`, `deck-issue`, `deck-revise`, `deck-all`, `repo-check`.
+- [x] Actualizar `package.json` con todos los comandos.
 
 ## Fase 4 — Títulos y datos
 
-- [ ] Crear `docs/titulos.md` y `references/titles.md`.
-- [ ] Implementar `title-audit.mjs`.
-- [ ] Estandarizar `data/README.md` con procedencia y SHA-256.
-- [ ] Añadir `NOTAS.md` donde haya contenido manual que preservar.
+- [x] Crear `docs/titulos.md` y `references/titles.md`.
+- [x] Implementar `title-audit.mjs`.
+- [x] Estandarizar `data/README.md` con procedencia y SHA-256.
+- [x] Añadir `NOTAS.md` donde haya contenido manual que preservar.
 
 ## Fase 5 — Documentación y skills
 
-- [ ] Actualizar `SKILL.md` con estructura, ciclo de vida y títulos.
-- [ ] Actualizar `references/replication.md`, `deck-spec.md`, `deck.schema.json`.
-- [ ] Actualizar `investigacion-fuentes` con las nuevas rutas.
-- [ ] Añadir `docs/estructura.md`, `docs/ciclo-de-vida.md`, `docs/publicacion.md`.
+- [x] Actualizar `SKILL.md` con estructura, ciclo de vida y títulos.
+- [x] Actualizar `references/replication.md`, `deck-spec.md`, `deck.schema.json`.
+- [x] Actualizar `investigacion-fuentes` con las nuevas rutas.
+- [x] Añadir `docs/estructura.md`, `docs/ciclo-de-vida.md`, `docs/publicacion.md`.
 
 ## Fase 6 — Online
 
-- [ ] Añadir `.github/workflows/ci.yml`.
-- [ ] Añadir `.github/workflows/pages.yml`.
-- [ ] Implementar `site:build` con índice de decks.
+- [x] Añadir `.github/workflows/ci.yml`.
+- [x] Añadir `.github/workflows/pages.yml`.
+- [x] Implementar `site:build` con índice de decks.
 - [ ] Crear repo público y hacer push.
 - [ ] Verificar Pages.
 
@@ -65,9 +65,9 @@
 
 ## Criterios de cierre
 
-- [ ] `npm run repo:check` pasa.
-- [ ] `npm run deck:all` construye y valida los decks generados.
-- [ ] `npm run deck:check -- 001` valida el canónico.
-- [ ] `npm run site:build` genera el índice.
+- [x] `npm run repo:check` pasa.
+- [x] `npm run deck:all` construye y valida los decks generados.
+- [x] `npm run deck:check -- 001` valida el canónico.
+- [x] `npm run site:build` genera el índice.
 - [ ] Los cinco decks abren desde GitHub Pages.
-- [ ] No hay PDFs, `.qa/` ni `site/` en el historial de git.
+- [x] No hay PDFs, `.qa/` ni `site/` en el historial de git.

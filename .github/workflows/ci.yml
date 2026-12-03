@@ -1,0 +1,40 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Validate repository
+        run: npm run repo:check
+
+      - name: Build and check all decks
+        run: npm run deck:all
+
+      - name: Audit titles
+        run: npm run title:audit
+        continue-on-error: true
+
+      - name: Fail if generated files are stale
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "Hay archivos generados o cambios sin commitear:"
+            git status --porcelain
+            git diff
+            exit 1
+          fi

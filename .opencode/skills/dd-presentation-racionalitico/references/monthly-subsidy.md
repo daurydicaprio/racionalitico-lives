@@ -176,6 +176,6 @@ los meses y que `checks`/`validation` apunten a esas keys.
 
 ## 7. Ejemplo vivo
 
-`combustibles-en-rd/deck.json`, lámina `u` (20): 12 meses, 10 columnas, total
+`decks/002-combustibles-en-rd/deck.json`, lámina `u` (20): 12 meses, 10 columnas, total
 anual, octubre resaltado y septiembre/octubre/noviembre anclados a apoyos
 publicados. Es la referencia para copiar el patrón, no las cifras.

@@ -1,7 +1,7 @@
 # Guía de replicación — nuevos temas
 
 Objetivo: producir un deck nuevo con la misma calidad, sin bifurcar el sistema.
-El deck canónico es `sector-electrico/racionalitico-electrico.html`; **no se
+El deck canónico es `decks/001-sector-electrico/racionalitico-sector-electrico.html`; **no se
 edita ni se copia a mano para crear otro tema**. El pipeline extrae su shell
 (CSS + JS + chrome) y recompone las láminas desde un `deck.json`.
 
@@ -16,13 +16,15 @@ edita ni se copia a mano para crear otro tema**. El pipeline extrae su shell
 ## 0. Ruta del pipeline
 
 ```
-new-deck.mjs   → <slug>/deck.json + data/ + README + primer HTML
+new-deck.mjs   → decks/00X-<slug>/deck.json + data/ + README + primer HTML
       ↓
-editar deck.json (acts → sources → slides)
+editar deck.json (meta → acts → sources → slides)
       ↓
-build-deck.mjs → HTML único + guion.md + FUENTES.md
+build-deck.mjs → HTML único + guion.md + FUENTES.md + README.md + HISTORIAL.md
       ↓
 check-deck.mjs (HTML ↔ deck.json)  +  qa-deck.mjs (overflow y capturas)
+      ↓
+deck:issue (emisión, tag)  ·  deck:revise (corrección, patch)
 ```
 
 El CSS, el JS, el teclado, los temas y las animaciones **no** se editan por
@@ -33,27 +35,34 @@ se añade como renderer en `scripts/lib/renderers.mjs`.
 
 ```
 racionalitico-lives/
-├── sector-electrico/
-│   ├── racionalitico-electrico.html      ← canónico (shell)
-│   ├── guion.md
-│   └── FUENTES.md
-├── sector-salud/
-│   ├── deck.json
-│   ├── racionalitico-salud.html          ← generado
-│   ├── guion.md                          ← generado
-│   ├── FUENTES.md                        ← generado
-│   └── data/
-├── sector-educacion/
-│   └── …
-└── _archive/
-    └── 2026-11_sector-electrico_v1.html
+├── decks/
+│   ├── 001-sector-electrico/
+│   │   ├── racionalitico-sector-electrico.html   ← canónico (shell)
+│   │   ├── deck.json                             ← solo metadata
+│   │   ├── guion.md
+│   │   └── FUENTES.md
+│   ├── 002-combustibles-en-rd/
+│   ├── …
+│   └── 00X-<slug>/
+│       ├── deck.json
+│       ├── racionalitico-<slug>.html             ← generado
+│       ├── guion.md                              ← generado
+│       ├── FUENTES.md                            ← generado
+│       ├── README.md                             ← generado
+│       ├── HISTORIAL.md                          ← generado
+│       └── data/
+├── assets/
+│   ├── brand/
+│   └── shared/
+└── docs/
 ```
 
-- Carpeta: `<tema-slug>` en kebab-case.
-- Archivo generado: `racionalitico-<tema-slug>.html`.
+- Carpeta: `decks/<NNN>-<slug>/`, tres dígitos y kebab-case.
+- Archivo generado: `racionalitico-<slug>.html`.
 - Sin espacios ni acentos en rutas.
-- Versiones: sufijo `_v2`, `_v3` o carpeta `_archive/` con fecha. No sobrescribir
-  una versión presentada en vivo.
+- El número no se repite en el HTML; vive en la carpeta y en `meta.number`.
+- Las versiones viven en `meta.history` y en tags de git (`deck-00X-v1.0.1`).
+  No se duplican HTML por versión.
 
 ## 2. Proceso en 7 pasos
 
@@ -66,11 +75,12 @@ Sin tesis, no empezar.
 
 ### Paso 1 · Crear el spec y el primer HTML
 ```bash
-node .opencode/skills/dd-presentation-racionalitico/scripts/new-deck.mjs \
-  sector-<tema> "Racionalítico — <Tema> RD (<período>)" --period "<período>"
+npm run deck:new -- sector-<tema> "Racionalítico — <Tema> RD (<período>)" \
+  --period "<período>" --emission 2026-12-17 --status draft
 ```
-El scaffolder crea `deck.json` con 9 láminas de arranque, `data/`, `README.md` y
-construye un primer HTML. **No** copia las 47 láminas del canónico.
+El scaffolder crea `decks/00X-<slug>/deck.json` con 9 láminas de arranque,
+metadata de ciclo de vida, `data/`, `README.md` y construye un primer HTML.
+**No** copia las 47 láminas del canónico.
 
 A partir de aquí, el HTML es un artefacto: se regenera, no se edita.
 
@@ -112,18 +122,26 @@ fusiona o se elimina, y crear la lámina correspondiente en `slides`.
   `chart-library.md`.
 
 ### Paso 6 · Marca
-- Los logos se embeben automáticamente desde `assets/`: no hay que tocar rutas.
+- Los logos se embeben automáticamente desde `assets/brand/`: no hay que tocar rutas.
 - El cierre (`type: closing`) y las fuentes (`type: sources`) se generan.
 - Verifica favicon, topbar y cierre en dark y light.
 
 ### Paso 7 · Reconstruir y hacer QA
-- `node .opencode/skills/dd-presentation-racionalitico/scripts/build-deck.mjs <slug>`.
-- `node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs <slug>/racionalitico-<slug>.html`.
-- `node .opencode/skills/dd-presentation-racionalitico/scripts/qa-deck.mjs <slug>/racionalitico-<slug>.html --shots 1,4,last`.
+- `npm run deck:build -- 00X`.
+- `npm run deck:check -- 00X`.
+- `npm run deck:qa -- 00X --shots 1,4,last`.
+- `npm run title:audit -- --only 00X`.
 - Checklist de `SKILL.md` §10.
 - Ensayo real en el equipo del live, dark y light, 1920×1080 y 1366×768.
 - Verificar animación final tras 2–3 s, `A` y reduced motion.
 - Grabar un pase completo y revisar ritmo.
+
+### Paso 8 · Emitir y mantener vivo
+- `npm run deck:issue -- 00X --date 2026-12-17 --platform YouTube --url ...`
+  marca `published`, sube a `1.0.0` y crea el tag `deck-00X-v1.0.0`.
+- Cada corrección posterior: `npm run deck:revise -- 00X --note "..." --slides 14`
+  sube el patch y escribe el evento en `HISTORIAL.md`.
+- `npm run decks` y `npm run decks:due` dicen qué toca revisar.
 
 ## 3. Blueprint reutilizable (base de 47 láminas)
 

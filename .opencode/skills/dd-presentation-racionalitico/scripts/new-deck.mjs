@@ -35,9 +35,10 @@ import {
   writeFile,
   ensureDir,
 } from './lib/util.mjs';
+import { listDeckDirs } from './lib/decks.mjs';
 
 function parseArgs(argv) {
-  const opts = { force: false, build: true, theme: 'light' };
+  const opts = { force: false, build: true, theme: 'light', status: 'draft' };
   const positional = [];
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -46,6 +47,10 @@ function parseArgs(argv) {
     else if (arg === '--theme') opts.theme = argv[++i];
     else if (arg === '--period') opts.period = argv[++i];
     else if (arg === '--subtitle') opts.subtitle = argv[++i];
+    else if (arg === '--number') opts.number = argv[++i];
+    else if (arg === '--status') opts.status = argv[++i];
+    else if (arg === '--emission') opts.emission = argv[++i];
+    else if (arg === '--platform') opts.platform = argv[++i];
     else if (arg === '--canonical') opts.canonical = argv[++i];
     else if (arg.startsWith('--')) throw new Error(`Opción desconocida: ${arg}`);
     else positional.push(arg);
@@ -58,10 +63,15 @@ function fail(message) {
   process.exit(1);
 }
 
-function starterSpec({ slug, title, theme, period, subtitle }) {
+function todayISO() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+function starterSpec({ slug, title, theme, period, subtitle, number, status, emission, platform }) {
   const short = title.replace(/^Racionalítico\s*[—–-]\s*/i, '');
+  const today = todayISO();
   return {
-    $schema: '../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json',
+    $schema: '../../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json',
     slug,
     title,
     shortTitle: short,
@@ -71,8 +81,29 @@ function starterSpec({ slug, title, theme, period, subtitle }) {
     footer: 'Todas las fuentes en la descripción.',
     meta: {
       author: 'Racionalítico',
+      number,
+      status,
+      version: '0.1.0',
+      created: today,
+      updated: today,
       period: period || '',
       description: subtitle || title,
+      emission: {
+        planned: emission || null,
+        published: null,
+        platform: platform || null,
+        url: null,
+      },
+      nextReview: null,
+      history: [
+        {
+          type: 'created',
+          date: today,
+          version: '0.1.0',
+          note: 'Creación del deck.',
+          slides: [],
+        },
+      ],
     },
     acts: [
       { name: 'Apertura', from: 1, to: 6 },
@@ -318,8 +349,11 @@ function starterSpec({ slug, title, theme, period, subtitle }) {
   };
 }
 
-function readme({ slug, title }) {
+function readme({ slug, title, number }) {
   return `# ${title}
+
+> Deck ${number} · Borrador · v0.1.0
+> Emisión por definir.
 
 Deck Racionalítico generado desde \`deck.json\`. El HTML es un solo archivo,
 offline y sin build en producción.
@@ -330,7 +364,8 @@ offline y sin build en producción.
 - \`racionalitico-${slug}.html\` — deck generado. No editar a mano.
 - \`guion.md\` — hoja de rodaje generada desde el spec.
 - \`FUENTES.md\` — ledger de fuentes generado desde el spec.
-- \`data/\` — CSV, XLSX, PDF y notas originales.
+- \`HISTORIAL.md\` — emisiones y correcciones.
+- \`data/\` — originales, procesados y notas.
 
 ## Ruta crítica
 
@@ -343,14 +378,9 @@ offline y sin build en producción.
 ## Comandos
 
 \`\`\`bash
-# Construir HTML + guion + fuentes
-node .opencode/skills/dd-presentation-racionalitico/scripts/build-deck.mjs ${slug}
-
-# Validar estructura
-node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs ${slug}/racionalitico-${slug}.html
-
-# QA de overflow + capturas
-node .opencode/skills/dd-presentation-racionalitico/scripts/qa-deck.mjs ${slug}/racionalitico-${slug}.html --shots 1,4 --sizes 1366x768,1920x1080 --themes light,dark
+npm run deck:build -- ${number}
+npm run deck:check -- ${number}
+npm run deck:qa -- ${number} --shots 1,4
 \`\`\`
 
 ## Reglas que no se tocan
@@ -366,13 +396,27 @@ node .opencode/skills/dd-presentation-racionalitico/scripts/qa-deck.mjs ${slug}/
 function dataReadme(title) {
   return `# Datos — ${title}
 
-Guarda aquí los originales que respaldan las cifras: CSV, XLSX, PDF, capturas
-de API o notas de cálculo. El deck es autocontenido, pero esta carpeta conserva
-la evidencia y permite reconstruir cualquier número.
+El deck es autocontenido, pero esta carpeta conserva la evidencia y permite
+reconstruir cualquier número.
+
+## Estructura
+
+- \`raw/\` — originales pesados (PDF, XLSX, capturas). **Ignorado por git.**
+- \`processed/\` — CSV y derivados que sí se versionan.
+- \`notes/\` — notas de cálculo, metodología y transformaciones.
+
+## Procedencia
+
+| Archivo | Qué es | Fuente | URL | Corte | Acceso | Confianza | Láminas | SHA-256 |
+|---|---|---|---|---|---|---|---|---|
+| — | — | — | — | — | — | — | — | — |
+
+## Reglas
 
 - Un archivo por fuente cuando sea posible.
-- No edites los originales: agrega una nota de transformación.
+- No edites los originales: agrega una nota de transformación en \`notes/\`.
 - Toda cifra publicada debe estar en \`FUENTES.md\` y, si aplica, aquí.
+- Los PDFs no se versionan; si se borran, se recuperan por URL y hash.
 `;
 }
 
@@ -388,7 +432,7 @@ function main() {
   const title = titleParts.join(' ').trim();
 
   if (!slug || !title) {
-    fail('Uso: node scripts/new-deck.mjs <slug> "<Título>" [--theme dark|light] [--period "2019–2026"] [--force]');
+    fail('Uso: node scripts/new-deck.mjs <slug> "<Título>" [--number 006] [--theme dark|light] [--period "2019–2026"] [--emission 2026-12-10] [--status draft] [--force]');
   }
   if (!/^[a-z0-9][a-z0-9-]*$/.test(slug)) {
     fail('El slug debe ser minúsculo, sin espacios: letras, números y guiones.');
@@ -396,15 +440,34 @@ function main() {
   if (!['light', 'dark'].includes(opts.theme)) {
     fail('--theme debe ser "light" o "dark".');
   }
+  if (!['draft', 'review', 'ready', 'published', 'archived'].includes(opts.status)) {
+    fail('--status debe ser draft, review, ready, published o archived.');
+  }
 
-  const deckDir = join(projectRoot, slug);
+  const existing = listDeckDirs();
+  const nextNumber = opts.number
+    ? String(opts.number).padStart(3, '0')
+    : String(Math.max(0, ...existing.map((d) => Number(d.number))) + 1).padStart(3, '0');
+  if (!/^\d{3}$/.test(nextNumber)) {
+    fail('--number debe ser un número de tres dígitos (001, 002, ...).');
+  }
+  if (existing.some((d) => d.number === nextNumber)) {
+    fail(`El número ${nextNumber} ya está ocupado por ${existing.find((d) => d.number === nextNumber).folder}.`);
+  }
+  if (existing.some((d) => d.slug === slug)) {
+    fail(`Ya existe un deck con el slug "${slug}".`);
+  }
+
+  const deckDir = join(projectRoot, 'decks', `${nextNumber}-${slug}`);
   const specFile = join(deckDir, 'deck.json');
   if (existsSync(specFile) && !opts.force) {
     fail(`Ya existe ${rel(specFile)}. Usa --force para sobrescribir el spec.`);
   }
 
   ensureDir(deckDir);
-  ensureDir(join(deckDir, 'data'));
+  ensureDir(join(deckDir, 'data', 'raw'));
+  ensureDir(join(deckDir, 'data', 'processed'));
+  ensureDir(join(deckDir, 'data', 'notes'));
 
   const spec = starterSpec({
     slug,
@@ -412,10 +475,14 @@ function main() {
     theme: opts.theme,
     period: opts.period,
     subtitle: opts.subtitle,
+    number: nextNumber,
+    status: opts.status,
+    emission: opts.emission,
+    platform: opts.platform,
   });
 
   writeFile(specFile, `${JSON.stringify(spec, null, 2)}\n`);
-  writeFile(join(deckDir, 'README.md'), readme({ slug, title }));
+  writeFile(join(deckDir, 'README.md'), readme({ slug, title, number: nextNumber }));
   writeFile(join(deckDir, 'data', 'README.md'), dataReadme(title));
 
   console.log(`\n✔ Carpeta creada: ${rel(deckDir)}`);

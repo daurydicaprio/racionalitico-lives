@@ -23,35 +23,45 @@ cinco piezas que siempre viajan juntas:
 Un deck nuevo **no se copia a mano**. Se genera desde un `deck.json`:
 
 ```bash
-# 1. Crear carpeta, spec, data/ y primer HTML
-node .opencode/skills/dd-presentation-racionalitico/scripts/new-deck.mjs \
-  sector-salud "Racionalítico — Salud RD (2019–2026)" --period "2019–2026"
+# 1. Crear carpeta numerada, spec, data/ y primer HTML
+npm run deck:new -- sector-salud "Racionalítico — Salud RD (2019–2026)" \
+  --period "2019–2026" --emission 2026-12-17 --status draft
 
-# 2. Editar sector-salud/deck.json y reconstruir
-node .opencode/skills/dd-presentation-racionalitico/scripts/build-deck.mjs sector-salud
+# 2. Editar decks/00X-sector-salud/deck.json y reconstruir
+npm run deck:build -- 006
 
 # 3. Validar estructura + spec
-node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs \
-  sector-salud/racionalitico-sector-salud.html
+npm run deck:check -- 006
 
 # 4. QA visual (overflow, dark/light, 1366×768 y 1920×1080)
-node .opencode/skills/dd-presentation-racionalitico/scripts/qa-deck.mjs \
-  sector-salud/racionalitico-sector-salud.html --shots 1,4,last
+npm run deck:qa -- 006 --shots 1,4,last
+
+# 5. Emitir y registrar correcciones
+npm run deck:issue -- 006 --date 2026-12-17 --platform YouTube --url ...
+npm run deck:revise -- 006 --note "Ajuste de cifra" --slides 14
 ```
 
 El build **extrae el CSS, el JS, el teclado, los temas y las animaciones del deck
 canónico** y los recompone con las láminas del spec. No hay dos copias del
 sistema visual. El resultado sigue siendo un solo HTML offline.
 
-Archivos generados por deck:
+Archivos por deck:
 
 ```
-<slug>/
-├── deck.json                    ← fuente única de verdad
+decks/00X-<slug>/
+├── deck.json                    ← fuente única de verdad (metadata + láminas)
 ├── racionalitico-<slug>.html    ← generado
 ├── guion.md                     ← generado
 ├── FUENTES.md                   ← generado
-└── data/                        ← originales y notas
+├── README.md                    ← generado
+├── HISTORIAL.md                 ← generado
+├── NOTAS.md                     ← manual, opcional
+├── AUDITORIA.md                 ← manual, opcional
+└── data/
+    ├── README.md                ← procedencia y SHA-256
+    ├── raw/                     ← originales, ignorados por git
+    ├── processed/               ← CSV versionados
+    └── notes/                   ← fórmulas y metodología
 ```
 
 El catálogo de campos y renderers está en `references/deck-spec.md`; el esquema
@@ -60,12 +70,12 @@ lámina, en `references/chart-library.md`.
 
 ## 1. Deck canónico
 
-- Ruta (desde esta skill): `../../../sector-electrico/racionalitico-electrico.html`
-- Ruta absoluta: `/home/daury/projects/racionalitico-lives/sector-electrico/racionalitico-electrico.html`
+- Ruta (desde esta skill): `../../../decks/001-sector-electrico/racionalitico-sector-electrico.html`
+- Ruta absoluta: `/home/daury/projects/racionalitico-lives/decks/001-sector-electrico/racionalitico-sector-electrico.html`
 - 47 láminas · 6 actos · un archivo · offline · español es-DO.
 - Título: `Racionalítico — Sector Eléctrico RD (2019–2026)`.
-- Guion: `sector-electrico/guion.md` (copia en `references/guion.md`).
-- Fuentes: `sector-electrico/FUENTES.md`.
+- Guion: `decks/001-sector-electrico/guion.md` (copia en `references/guion.md`).
+- Fuentes: `decks/001-sector-electrico/FUENTES.md`.
 
 Este deck es la **referencia viva**. La skill describe su estado actual y sus
 deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
@@ -88,13 +98,21 @@ deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
 | `references/guion-template.md` | Plantilla de guion por lámina. | Como referencia de campos; el guion real se genera del spec. |
 | `references/fuentes-template.md` | Plantilla de ficha de fuente y de `FUENTES.md`. | Como referencia de campos; el ledger real se genera del spec. |
 | `references/slide-snippets.md` | Fragmentos HTML de los componentes existentes (portada, tesis, tabla, barras, timeline, donas, cierre…). | Para el renderer `raw` o para extender el canónico. |
-| `scripts/new-deck.mjs` | Crea `<slug>/deck.json`, `data/README.md`, `README.md` y construye el primer HTML. | Al iniciar un deck nuevo. |
-| `scripts/build-deck.mjs` | `deck.json` → HTML único + `guion.md` + `FUENTES.md`, reutilizando el shell canónico. | En cada cambio de contenido. |
+| `scripts/new-deck.mjs` | Crea `decks/00X-<slug>/deck.json`, `data/`, metadata y primer HTML. | Al iniciar un deck nuevo. |
+| `scripts/build-deck.mjs` | `deck.json` → HTML único + `guion.md` + `FUENTES.md` + `README.md` + `HISTORIAL.md`, reutilizando el shell canónico. | En cada cambio de contenido. |
 | `scripts/check-deck.mjs` | Validador estructural y cross-check HTML ↔ `deck.json`: teclas, contador, modal, `goTo(0)`, fuentes, SVG. | Después de cada build. |
 | `scripts/qa-deck.mjs` | Overflow y capturas con Chromium headless en 1366×768 y 1920×1080, light y dark. | Antes de publicar. |
-| `scripts/lib/*.mjs` | Librería del pipeline: `util`, `spec`, `renderers`, `shell`, `docs`. | Al extender el pipeline. |
+| `scripts/deck-list.mjs` | Tabla de estado, emisión y revisión de todos los decks. | Para saber qué falta o qué toca revisar. |
+| `scripts/deck-issue.mjs` | Marca emisión, sube versión, crea tag y reconstruye documentos. | Al publicar un deck. |
+| `scripts/deck-revise.mjs` | Registra una corrección con fecha, versión y láminas. | Después de emitir. |
+| `scripts/deck-all.mjs` | Build + check de todos los decks. | Antes de commit o push. |
+| `scripts/repo-check.mjs` | Valida estructura, metadata, assets y limpieza de git. | Antes de publicar el repo. |
+| `scripts/title-audit.mjs` | Auditoría de títulos llanos. | Antes de emitir o al pulir copy. |
+| `scripts/build-site.mjs` | Genera el índice de GitHub Pages y copia los decks. | En CI o al publicar. |
+| `scripts/lib/*.mjs` | Librería del pipeline: `util`, `decks`, `spec`, `renderers`, `shell`, `docs`. | Al extender el pipeline. |
+| `references/titles.md` | Reglas de voz y títulos llanos. | Antes de escribir o corregir un titular. |
 | `assets/map-la-espanola.svg` | Mapa reutilizable de La Española (640×360). | Lámina de contexto geográfico. |
-| `package.json` (raíz) | Atajos `npm run deck:new/build/check/qa`. | Para ejecutar el pipeline. |
+| `package.json` (raíz) | Atajos `npm run decks/deck:*/repo:check/title:audit/site:build`. | Para ejecutar el pipeline. |
 | Skill `investigacion-fuentes` | Verificación y fichas de cifras. | Antes de publicar cualquier dato nuevo. |
 
 ## 3. Preferencias del autor (no negociables)
@@ -121,7 +139,7 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
    día.** No significa clientes sin servicio. No volver a introducir esa
    lectura.
 6. **Cada cifra es rastreable.** Toda cifra publicada debe existir en
-   `sector-electrico/FUENTES.md` o en un footnote de la lámina. La lámina final
+   `decks/001-sector-electrico/FUENTES.md` o en un footnote de la lámina. La lámina final
    dice: “Todas las fuentes en la descripción.”
 7. **Marca:** usar las 5 imágenes de `assets/` embebidas como data-URI. No
    duplicar paths SVG a mano.
@@ -271,7 +289,7 @@ escribir o reescribir 47 láminas sin perder el hilo.
 ### 5.2 Guion
 
 Es la **hoja de rodaje lámina por lámina**. En el canónico vive en
-`sector-electrico/guion.md` y en `references/guion.md` (copia). En un deck nuevo
+`decks/001-sector-electrico/guion.md` y en `references/guion.md` (copia). En un deck nuevo
 lo genera `build-deck.mjs` desde `deck.json`: **no se edita a mano**. Cada fila
 responde:
 
@@ -291,7 +309,7 @@ Regla: si una lámina no se puede explicar en una frase, sobra o falta contexto.
 
 ### 5.3 Fuentes
 
-Es la **trazabilidad**. En el canónico vive en `sector-electrico/FUENTES.md`; en
+Es la **trazabilidad**. En el canónico vive en `decks/001-sector-electrico/FUENTES.md`; en
 un deck nuevo lo genera `build-deck.mjs` desde `deck.json → sources`. La skill
 `investigacion-fuentes` produce las fichas que entran al spec. Cada cifra debe
 responder:
@@ -380,38 +398,64 @@ rápida y consistente.
 
 ### C. Crear un deck de otro tema
 
-1. Ejecuta `npm run deck:new -- <slug> "Racionalítico — <Tema>" --period "…"`.
-   Crea `<slug>/deck.json`, `data/`, `README.md` y el primer HTML de 12 láminas,
-   ya con la apertura, Toy' Jalto, la posverdad, el cierre con logo y las fuentes.
+1. Ejecuta `npm run deck:new -- <slug> "Racionalítico — <Tema>" --period "…" --emission AAAA-MM-DD`.
+   Crea `decks/00X-<slug>/deck.json` con metadata de ciclo de vida, `data/`,
+   `README.md` y el primer HTML de 12 láminas, ya con la apertura, Toy' Jalto,
+   la posverdad, el cierre con logo y las fuentes.
 2. Escribe la narrativa (tesis, audiencia, acts) con `narrative.md` como guía.
 3. Completa `deck.json` **antes** de pelear con el HTML:
-   - `acts` y `sources` primero;
+   - `meta` (número, estado, versión, fechas, emisión, revisión) y `acts`;
+   - `sources`;
    - luego `slides`, cada una con `objective`, `data`, `visual`, `animation`,
      `source`/`footnote` y su `copy`.
    El catálogo está en `deck-spec.md`; el esquema, en `deck.schema.json`; la
    elección de gráfico, en `chart-library.md` §1.
    Para una serie mensual de precio/subsidio/volumen usa `type: "monthly"` y
    sigue `monthly-subsidy.md`; declara `checks` y `validation` en la lámina.
-4. Reconstruye con `npm run deck:build -- <slug>`. Esto regenera HTML, `guion.md`
-   y `FUENTES.md` sin tocar el CSS ni el JS del canónico.
+4. Reconstruye con `npm run deck:build -- 00X`. Esto regenera HTML, `guion.md`,
+   `FUENTES.md`, `README.md` e `HISTORIAL.md` sin tocar el CSS ni el JS del
+   canónico.
 5. Reutiliza `investigacion-fuentes` para toda cifra nueva y actualízala en
    `sources`.
 6. Apunta a 40–47 láminas y conserva el esqueleto obligatorio: portada → tesis
    → método → Toy' Jalto + posverdad (04–06) → contenido → prescripción →
    cierre con logo → fuentes. Ajusta el arco de `replication.md`, no lo improvises lámina a lámina.
-7. Pasa `check-deck.mjs` y el QA visual completo (`qa-deck.mjs`).
+7. Pasa `npm run deck:check -- 00X`, `npm run title:audit -- --only 00X` y el QA
+   visual completo (`npm run deck:qa -- 00X`).
+8. Al emitir: `npm run deck:issue -- 00X --date AAAA-MM-DD --platform ... --url ...`.
+   Cada corrección posterior: `npm run deck:revise -- 00X --note "..." --slides 14`.
 
 Nunca copies a mano las 47 láminas del canónico ni bifurques el CSS. Si un
 componente nuevo hace falta, nace en el canónico y se convierte en renderer.
 
 ### D. Auditar / afinar
 
-- Reconstruye antes de validar: `npm run deck:build -- <slug>`.
-- Ejecuta `npm run deck:check -- <slug>/racionalitico-<slug>.html`.
+- Reconstruye antes de validar: `npm run deck:build -- 00X`.
+- Ejecuta `npm run deck:check -- 00X`.
+- Ejecuta `npm run title:audit -- --only 00X` y corrige los hallazgos graves.
 - Corrige primero los P0 de `references/audit.md`.
-- Ejecuta `npm run deck:qa -- <slug>/…html --shots 1,4,last` y revisa overflow,
+- Ejecuta `npm run deck:qa -- 00X --shots 1,4,last` y revisa overflow,
   capturas y contraste en 1920×1080 y 1366×768, dark y light.
 - Prueba `A` (pausa), `prefers-reduced-motion` y el estado final tras 2–3 s.
+- Si es una corrección de una emisión publicada, registra el cambio con
+  `npm run deck:revise` y revisa `HISTORIAL.md`.
+
+### E. Ciclo de vida y emisión
+
+Estados: `draft → review → ready → published → archived`.
+
+| Comando | Qué hace |
+|---|---|
+| `npm run decks` | Tabla de estado, versión, emisión y próxima revisión. |
+| `npm run decks:due` | Filtra los que están en borrador/revisión o vencidos. |
+| `npm run deck:issue -- 00X --date …` | Marca emisión, fija `published`, sube a `1.0.0`, crea tag. |
+| `npm run deck:revise -- 00X --note "…" --slides 14` | Sube patch, registra corrección y láminas. |
+| `npm run repo:check` | Valida estructura, metadata, assets y limpieza de git. |
+| `npm run site:build` | Genera el índice de GitHub Pages. |
+
+Reglas de versión: `0.x` antes de emitir; `1.0.0` en la primera emisión;
+`1.x.0` para láminas nuevas o cambio de argumento; `1.0.x` para corregir un
+dato, título o footnote. Detalle en `docs/ciclo-de-vida.md`.
 
 ## 7. Animación (resumen operativo)
 
@@ -441,7 +485,7 @@ Puntos de marca en el deck:
 | Pie noir (05) | `.noir-sign__rac` + `.noir-sign__toy` | clamp | Isotipo + texto y lockup Toy' Jalto, invertidos con el tema |
 | Favicon | `<link rel="icon">` | 64×64 | Isotipo a color embebido |
 
-Regla: los PNG de `assets/` se embeben como data-URI para mantener el archivo
+Regla: los PNG de `assets/brand/` se embeben como data-URI para mantener el archivo
 único. El topbar usa `isotipo-dark.png` en dark e `isotipo-light.png` en light.
 El cierre usa `logo-white.png` en dark y `logo-black.png` en light: es el
 wordmark completo, sin isotipo ni texto HTML adicional. El pie de la 05 usa
@@ -449,13 +493,13 @@ isotipo + texto junto al lockup Toy' Jalto. El favicon sale de
 `isotipo-black-and-red.png`. No dupliques paths SVG a mano.
 
 El mapa de la lámina 15 está guardado como asset reutilizable en
-`assets/map-la-espanola.svg` (640×360, tokens con fallback, etiquetas
-`REPÚBLICA DOMINICANA` y los 4 choques). Se copia el bloque en la lámina; no se
-redibuja.
+`.opencode/skills/dd-presentation-racionalitico/assets/map-la-espanola.svg`
+(640×360, tokens con fallback, etiquetas `REPÚBLICA DOMINICANA` y los 4
+choques). Se copia el bloque en la lámina; no se redibuja.
 
 ## 9. QA visual y distribución
 
-- **QA automático:** `npm run deck:qa -- <deck.html> [--shots 1,4,last]`.
+- **QA automático:** `npm run deck:qa -- 00X [--shots 1,4,last]`.
   Mide overflow en 1366×768 y 1920×1080, light y dark, y guarda capturas y
   reporte en `.qa/<slug>/`. No necesita Playwright.
 - **Solo medir:** añade `--no-shots`. **Todos los tamaños de lámina:**
@@ -464,14 +508,14 @@ redibuja.
   final de cada gráfico, bucle sutil, `A` y reduced motion.
 - Servir en vivo con `Cache-Control: no-store`; para iPad usar LAN/Tailscale,
   no `file://`.
-- Checker del canónico:
-  `node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs sector-electrico/racionalitico-electrico.html`.
+- Checker del canónico: `npm run deck:check -- 001`.
 
 ## 10. Checklist de verificación
 
-- [ ] `npm run deck:build -- <slug>` reconstruye sin errores.
-- [ ] `npm run deck:check -- <slug>/racionalitico-<slug>.html` sin errores.
-- [ ] `qa-deck.mjs` sin overflow a 1366×768 y 1920×1080, light y dark.
+- [ ] `npm run deck:build -- 00X` reconstruye sin errores.
+- [ ] `npm run deck:check -- 00X` sin errores.
+- [ ] `npm run title:audit -- --only 00X` sin hallazgos graves.
+- [ ] `npm run deck:qa -- 00X` sin overflow a 1366×768 y 1920×1080, light y dark.
 - [ ] Las láminas se alcanzan con flechas **y** con su tecla, sin usar `T/B/F/M/A`.
 - [ ] Contador correcto en la primera y la última (`01 / NN`, `NN / NN`).
 - [ ] Esqueleto obligatorio: portada, tesis, método, Toy' Jalto (`¬` y `§`),

@@ -1,13 +1,34 @@
 {
   "name": "racionalitico-lives",
-  "version": "1.0.0",
-  "private": true,
+  "version": "2.0.0",
+  "private": false,
   "type": "module",
-  "description": "Decks Racionalítico: HTML único, offline, generado desde deck.json.",
+  "description": "Decks Racionalítico: HTML único, offline, generado desde deck.json, con ciclo de vida y publicación.",
+  "license": "MIT",
+  "author": "Racionalítico / Daury DiCaprio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/daurydicaprio/racionalitico-lives.git"
+  },
+  "homepage": "https://daurydicaprio.github.io/racionalitico-lives/",
+  "bugs": {
+    "url": "https://github.com/daurydicaprio/racionalitico-lives/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
+    "decks": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-list.mjs",
+    "decks:due": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-list.mjs --due",
     "deck:new": "node .opencode/skills/dd-presentation-racionalitico/scripts/new-deck.mjs",
     "deck:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-deck.mjs",
     "deck:check": "node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs",
-    "deck:qa": "node .opencode/skills/dd-presentation-racionalitico/scripts/qa-deck.mjs"
+    "deck:qa": "node .opencode/skills/dd-presentation-racionalitico/scripts/qa-deck.mjs",
+    "deck:issue": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-issue.mjs",
+    "deck:revise": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-revise.mjs",
+    "deck:all": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-all.mjs",
+    "repo:check": "node .opencode/skills/dd-presentation-racionalitico/scripts/repo-check.mjs",
+    "title:audit": "node .opencode/skills/dd-presentation-racionalitico/scripts/title-audit.mjs",
+    "site:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs"
   }
 }

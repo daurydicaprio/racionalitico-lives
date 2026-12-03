@@ -1,6 +1,6 @@
 # Mapa del deck — Sector Eléctrico RD (2019–2026)
 
-Referencia canónica: `../../../sector-electrico/racionalitico-electrico.html`
+Referencia canónica: `../../../decks/001-sector-electrico/racionalitico-sector-electrico.html`
 (**47 láminas**). 6 actos, teclado + dark/light + SVG inline.
 Guion narrativo: `guion.md` (qué comunica cada lámina).
 
@@ -421,7 +421,7 @@ Reglas:
 | Metro L1+L2A | ~RD$126B hoy | 39 | OPRET/prensa |
 | Reclamos 2025 | 90,589 · 38% a favor | 36, 37 | SIE/PROTECOM |
 
-Para el detalle de cada cifra, ver `sector-electrico/FUENTES.md` §3, §9, §10,
+Para el detalle de cada cifra, ver `decks/001-sector-electrico/FUENTES.md` §3, §9, §10,
 §13 y §14.
 
 ---

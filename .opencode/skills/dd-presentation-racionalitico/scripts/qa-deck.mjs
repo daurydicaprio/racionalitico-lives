@@ -23,6 +23,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, statSync } 
 import { resolve, join, dirname, basename } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { projectRoot, rel, pad2, slugify } from './lib/util.mjs';
+import { resolveDeck } from './lib/decks.mjs';
 
 function parseArgs(argv) {
   const opts = {
@@ -318,11 +319,20 @@ function main() {
   const { opts, positional } = parsed;
   const fileArg = positional[0];
   if (!fileArg) {
-    console.error('Uso: node qa-deck.mjs <deck.html> [--sizes 1366x768,1920x1080] [--themes light,dark] [--shots 1,last]');
+    console.error('Uso: node qa-deck.mjs <deck.html|número|slug> [--sizes 1366x768,1920x1080] [--themes light,dark] [--shots 1,last]');
     process.exit(2);
   }
 
-  const file = resolve(fileArg);
+  let file = fileArg;
+  if (!file.endsWith('.html')) {
+    try {
+      file = resolveDeck(file).htmlFile;
+    } catch (err) {
+      console.error(`\n✖ ${err.message}\n`);
+      process.exit(2);
+    }
+  }
+  file = resolve(file);
   if (!existsSync(file)) {
     console.error(`\n✖ No existe ${file}\n`);
     process.exit(2);

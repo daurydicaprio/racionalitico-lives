@@ -97,7 +97,12 @@ export function exists(file) {
 export function canonicalPath() {
   return (
     process.env.RACIONALITICO_CANONICAL ||
-    join(projectRoot, 'sector-electrico', 'racionalitico-electrico.html')
+    join(
+      projectRoot,
+      'decks',
+      '001-sector-electrico',
+      'racionalitico-sector-electrico.html'
+    )
   );
 }
 
@@ -114,7 +119,7 @@ const MIME = {
  * Devuelve un data-URI de un asset del proyecto.
  * `assets/` es la fuente de verdad de logos e isotipos.
  */
-export function assetDataUri(name, baseDir = join(projectRoot, 'assets')) {
+export function assetDataUri(name, baseDir = join(projectRoot, 'assets', 'brand')) {
   const file = resolve(baseDir, name);
   if (!existsSync(file)) {
     throw new Error(`No existe el asset: ${file}`);

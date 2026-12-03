@@ -16,16 +16,18 @@ y QA. No empieces por el HTML; empieza por la tesis y las fuentes.
 
 ## 0. Resultado esperado
 
-- Carpeta `<slug>/` con:
-  - `deck.json` — fuente única de verdad.
+- Carpeta `decks/00X-<slug>/` con:
+  - `deck.json` — fuente única de verdad: metadata, fuentes y láminas.
   - `racionalitico-<slug>.html` — deck único, generado.
   - `guion.md` — hoja de rodaje, generada.
   - `FUENTES.md` — ledger de fuentes, generado.
-  - `data/` — originales y notas.
+  - `README.md` e `HISTORIAL.md` — ficha y ciclo de vida, generados.
+  - `data/raw/`, `data/processed/`, `data/notes/` — evidencia.
 - 40–47 láminas, 6 actos, apertura fija 01–06.
 - Un archivo, sin red, sin build en producción.
 - QA a 1920×1080 y 1366×768, dark/light, sin overflow.
 - Animaciones sutiles, un bucle por lámina como máximo, `A` para pausar.
+- Fecha de emisión planeada y estado en `meta`, no en las láminas.
 
 ---
 
@@ -159,22 +161,24 @@ estilos nuevos dentro de `deck.json`.
 ### 6.1 Crear la carpeta y el spec
 
 ```bash
-node .opencode/skills/dd-presentation-racionalitico/scripts/new-deck.mjs \
-  salud "Racionalítico — Salud RD (2019–2026)" --period "2019–2026"
+npm run deck:new -- salud "Racionalítico — Salud RD (2019–2026)" \
+  --period "2019–2026" --emission 2026-12-17 --status draft
 ```
 
-Crea `salud/deck.json` con 9 láminas de arranque, `salud/data/`, `README.md` y
-construye un primer HTML. Es un esqueleto: avisa que el deck aún no está
-completo.
+Crea `decks/00X-salud/deck.json` con 9 láminas de arranque, metadata de ciclo
+de vida (`number`, `status`, `version`, `emission`, `history`), `data/`,
+`README.md` y construye un primer HTML. Es un esqueleto: avisa que el deck aún
+no está completo.
 
 ### 6.2 Completar `deck.json`
 
 Orden recomendado:
 
-1. `title`, `shortTitle`, `subtitle`, `theme`, `footer`.
-2. `acts` con los rangos reales.
-3. `sources` con las fichas verificadas.
-4. `slides`: apertura, evidencia, cierre.
+1. `meta`: número, estado, versión, fechas, emisión y próxima revisión.
+2. `title`, `shortTitle`, `subtitle`, `theme`, `footer`.
+3. `acts` con los rangos reales.
+4. `sources` con las fichas verificadas.
+5. `slides`: apertura, evidencia, cierre.
 
 Para cada lámina:
 
@@ -246,13 +250,15 @@ modal de atajos y los rangos se recalculan desde el spec: no los edites a mano.
 - [ ] Cada bajada en una línea (≤100 caracteres).
 - [ ] Sin `copy.note` ni `copy.insight` después del gráfico.
 - [ ] Footnotes de una línea (≤110 caracteres), con URL en `FUENTES.md`.
-- [ ] `new-deck.mjs` ejecutado.
+- [ ] Fecha de emisión planeada en `meta.emission.planned`, no en las láminas.
+- [ ] `deck:new` ejecutado.
 - [ ] `deck.json` completo.
-- [ ] `build-deck.mjs` sin errores.
-- [ ] `guion.md` y `FUENTES.md` revisados.
+- [ ] `deck:build` sin errores.
+- [ ] `guion.md`, `FUENTES.md`, `README.md` e `HISTORIAL.md` revisados.
 - [ ] Animación mapeada y un bucle por lámina como máximo.
-- [ ] `check-deck.mjs` sin errores.
-- [ ] `qa-deck.mjs` sin overflow.
+- [ ] `deck:check` sin errores.
+- [ ] `deck:qa` sin overflow.
+- [ ] `title:audit` sin hallazgos graves.
 - [ ] `file://` sin red.
 - [ ] Sin errores de consola.
 
