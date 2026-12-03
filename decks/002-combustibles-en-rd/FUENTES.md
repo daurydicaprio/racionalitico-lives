@@ -74,7 +74,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Precios oficiales por galón; subsidio semanal y acumulado del año
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 03 · Método; 07 · El barril subió 70%; el surtidor local, 17–25%; 09 · El crudo en pesos; 10 · El país importa casi todo el combustible; 11 · La factura petrolera subió 78% desde 2019; 12 · No compramos barriles; compramos galones; 15 · ¿Por qué no refinamos nosotros la gasolina?; 16 · ¿Cuánto costaría ampliar Refidomsa?; 17 · La baja del barril llega tarde; 18 · ¿Por qué la gasolina no baja en República Dominicana?; 19 · Gasolina ene–dic 2026; 20 · La gasolina mes a mes: lo que costó no pagarla; 21 · La serie 2019–2026; 24 · La regular subió 17%; en EE.UU., 47%; 25 · El precio se congela; la cuenta no; 26 · Subsidio: la cifra; 27 · Subsidio: qué se deja de hacer; 28 · El subsidio, en obras; 29 · El costo de oportunidad del subsidio de 2026: alcanza para una sola de estas tres obras; 30 · 14 de cada 100 pesos de Educación
+- **Láminas:** 03 · Método; 07 · El barril subió 70%; el surtidor local, 17–25%; 09 · El crudo en pesos; 10 · El país importa casi todo el combustible; 11 · La factura petrolera subió 78% desde 2019; 12 · No compramos barriles; compramos galones; 15 · ¿Por qué no refinamos nosotros la gasolina?; 16 · ¿Cuánto costaría ampliar Refidomsa?; 17 · La baja del barril llega tarde; 18 · ¿Por qué la gasolina no baja en República Dominicana?; 19 · Gasolina ene–dic 2026; 20 · La gasolina mes a mes. Lo que costó no pagarla; 21 · La serie 2019–2026; 24 · La regular subió 17%; en EE.UU., 47%; 25 · El precio se congela; la cuenta no; 26 · El subsidio en una cifra; 27 · Qué se deja de hacer con el subsidio; 28 · El subsidio, en obras; 29 · El subsidio de 2026 alcanza para una sola de estas tres obras; 30 · 14 de cada 100 pesos de Educación
 - **Notas:** Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Subsidio semanal RD$402.4M; acumulado RD$46,145M; tope RD$1,500M/semana; congelamiento hasta 7 ene 2027.
 
 ### MICM-AVISO-2026 · MICM
@@ -102,7 +102,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Factura petrolera = valor de las importaciones de crudo y derivados
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 03 · Método; 11 · La factura petrolera subió 78% desde 2019; 27 · Subsidio: qué se deja de hacer
+- **Láminas:** 03 · Método; 11 · La factura petrolera subió 78% desde 2019; 27 · Qué se deja de hacer con el subsidio
 - **Notas:** Ene–sep 2026: US$4,737.4M (+34.5% interanual). Proyección 2026: US$6,316.5M (oct–dic US$1,580M). 2019: US$3,557.6M; 2020: US$1,954.4M.
 
 ### EIA-WTI-2026 · EIA
@@ -116,7 +116,7 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Promedio anual del precio spot WTI
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 07 · El barril subió 70%; el surtidor local, 17–25%; 09 · El crudo en pesos; 11 · La factura petrolera subió 78% desde 2019; 12 · No compramos barriles; compramos galones; 13 · La gasolina refinada cuesta 46% más; 14 · El crudo no explica todo: la prima de refino se disparó; 19 · Gasolina ene–dic 2026; 21 · La serie 2019–2026; 23 · Seis años de choques
+- **Láminas:** 07 · El barril subió 70%; el surtidor local, 17–25%; 09 · El crudo en pesos; 11 · La factura petrolera subió 78% desde 2019; 12 · No compramos barriles; compramos galones; 13 · La gasolina refinada cuesta 46% más; 14 · El crudo no explica todo. La prima de refino se disparó; 19 · Gasolina ene–dic 2026; 21 · La serie 2019–2026; 23 · Seis años de choques
 - **Notas:** Promedios anuales: 2017 50.80; 2018 65.23; 2019 56.99; 2020 39.16; 2021 68.13; 2022 94.90; 2023 77.58; 2024 76.63; 2025 65.39; 2026 (ene–oct) 87.02. Serie mensual 2026 (ene–oct): 60.04, 64.51, 91.38, 100.32, 102.13, 84.81, 80.46, 83.90, 97.31, 102.07. La referencia del 27 nov es US$84.91.
 
 ### BCRD-TC-2026 · BCRD
@@ -130,7 +130,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Promedio de las publicaciones diarias del BCRD; 2026 = TC de la semana 28 nov–4 dic
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 09 · El crudo en pesos; 13 · La gasolina refinada cuesta 46% más; 16 · ¿Cuánto costaría ampliar Refidomsa?; 20 · La gasolina mes a mes: lo que costó no pagarla; 21 · La serie 2019–2026; 27 · Subsidio: qué se deja de hacer
+- **Láminas:** 09 · El crudo en pesos; 13 · La gasolina refinada cuesta 46% más; 16 · ¿Cuánto costaría ampliar Refidomsa?; 20 · La gasolina mes a mes. Lo que costó no pagarla; 21 · La serie 2019–2026; 27 · Qué se deja de hacer con el subsidio
 - **Notas:** Promedios anuales: 2019 51.25; 2020 56.47; 2021 57.20; 2022 55.09; 2023 56.15; 2024 59.57; 2025 61.99. 2026: 60.21 (MICM, con base en BCRD, semana 28 nov–4 dic).
 
 ### REFIDOMSA-2026 · Refidomsa / Infobae
@@ -214,7 +214,7 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Spot FOB regular; promedio anual (2026: promedio ene–oct)
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 07 · El barril subió 70%; el surtidor local, 17–25%; 12 · No compramos barriles; compramos galones; 13 · La gasolina refinada cuesta 46% más; 14 · El crudo no explica todo: la prima de refino se disparó; 20 · La gasolina mes a mes: lo que costó no pagarla; 21 · La serie 2019–2026
+- **Láminas:** 07 · El barril subió 70%; el surtidor local, 17–25%; 12 · No compramos barriles; compramos galones; 13 · La gasolina refinada cuesta 46% más; 14 · El crudo no explica todo. La prima de refino se disparó; 20 · La gasolina mes a mes. Lo que costó no pagarla; 21 · La serie 2019–2026
 - **Notas:** Promedios anuales: 2017 1.602; 2018 1.887; 2019 1.701; 2020 1.124; 2021 2.065; 2022 2.949; 2023 2.485; 2024 2.239; 2025 2.017. 2026 ene–oct: 2.050, 1.974, 2.869, 3.240, 3.491, 3.012, 3.277, 3.323, 3.732, 3.341; promedio 3.031. Release 25 nov 2026.
 
 ### PRIMA-REFINADA-2026 · Cálculo propio
@@ -228,7 +228,7 @@
 - **Geografía:** Mundo / Estados Unidos
 - **Fórmula / tabla:** Prima = (gasolina regular Gulf Coast US$/gal × 42 ÷ WTI US$/bbl) − 1
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 12 · No compramos barriles; compramos galones; 13 · La gasolina refinada cuesta 46% más; 14 · El crudo no explica todo: la prima de refino se disparó
+- **Láminas:** 12 · No compramos barriles; compramos galones; 13 · La gasolina refinada cuesta 46% más; 14 · El crudo no explica todo. La prima de refino se disparó
 - **Notas:** Promedios anuales. 2017 32.4%; 2018 21.5%; 2019 25.4%; 2020 20.6%; 2021 27.3%; 2022 30.5%; 2023 34.5%; 2024 22.7%; 2025 29.6%; 2026 (ene–oct) 46.3%. Promedio 2017–2025: 27.2%. La prima incluye margen de refinación, fletes y estrechez de producto; no es un arancel ni un impuesto.
 
 ### OBRAS-REF-2026 · MOPC / OPRET / INS / El Caribe
@@ -242,7 +242,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Costo nominal de cada obra; US$ × RD$60.21 para llevar a pesos de 2026
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 28 · El subsidio, en obras; 29 · El costo de oportunidad del subsidio de 2026: alcanza para una sola de estas tres obras
+- **Láminas:** 28 · El subsidio, en obras; 29 · El subsidio de 2026 alcanza para una sola de estas tres obras
 - **Notas:** Metro L1: US$750M, 2009 (https://es.wikipedia.org/wiki/Metro_de_Santo_Domingo) ≈ RD$45,158M. Teleférico L1: US$60.7M, 2018 (https://internewsservice.com/2018/05/23/r-dominicana-inauguran-el-teleferico-de-santo-domingo-construido-a-un-costo-de-607-millones-de-dolares/) ≈ RD$3,655M. Túnel Luperón: RD$3,300M, 2026 (Diario Libre/MOPC). Paseo Marítimo 30 de Mayo: RD$253M, 2013 (https://www.elcaribe.com.do/sin-categoria/obras-publicas-adn-abren-hoy-paseo-30-mayo/). Sin ajuste por inflación.
 
 ### MINERD-ESCUELAS-2025 · MINERD / RDÉ Digital
@@ -256,7 +256,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 11,391 ÷ 146 = RD$78.0M por plantel (promedio; incluye ampliaciones y rehabilitaciones)
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 28 · El subsidio, en obras; 29 · El costo de oportunidad del subsidio de 2026: alcanza para una sola de estas tres obras
+- **Láminas:** 28 · El subsidio, en obras; 29 · El subsidio de 2026 alcanza para una sola de estas tres obras
 - **Notas:** El presupuesto de capital del MINERD 2025 es RD$24,360M; RD$11,391M van a instalaciones escolares y 146 escuelas nuevas. El promedio por plantel es un techo: incluye ampliaciones y rehabilitaciones.
 
 ### UASD-EXT-2026 · Diario Libre
@@ -270,7 +270,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Inversión reportada por centro
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 28 · El subsidio, en obras; 29 · El costo de oportunidad del subsidio de 2026: alcanza para una sola de estas tres obras
+- **Láminas:** 28 · El subsidio, en obras; 29 · El subsidio de 2026 alcanza para una sola de estas tres obras
 - **Notas:** Cotuí RD$1,227M (inaugurado oct 2025); Santo Domingo Este RD$1,615M (en construcción); Neiba RD$783M; Santiago Rodríguez RD$684M. Presupuesto MIVED 2025 para expansión UASD: RD$102.4M.
 
 ### EIA-CHOKEPOINTS-2026 · EIA
@@ -298,7 +298,7 @@
 - **Geografía:** Estrecho de Hormuz
 - **Fórmula / tabla:** Petróleo y productos que cruzan el estrecho, promedio trimestral
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · El crudo no explica todo: la prima de refino se disparó; 22 · El mundo pasa por un estrecho
+- **Láminas:** 14 · El crudo no explica todo. La prima de refino se disparó; 22 · El mundo pasa por un estrecho
 - **Notas:** Hormuz: 4T2025 21.6; 1T2026 14.9; 2T2026 4.9 mb/d. El propio EIA advierte que el AIS es poco confiable desde finales de febrero de 2026.
 
 ### IEA-HORMUZ-2026 · IEA
@@ -410,7 +410,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Promedio anual del IPC; 2026 = promedio ene–oct. Factor = IPC 2026 ÷ IPC del año.
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 28 · El subsidio, en obras; 29 · El costo de oportunidad del subsidio de 2026: alcanza para una sola de estas tres obras
+- **Láminas:** 28 · El subsidio, en obras; 29 · El subsidio de 2026 alcanza para una sola de estas tres obras
 - **Notas:** Promedios anuales usados: 2009 67.382; 2013 84.472; 2018 95.355; 2025 133.426; 2026 (ene–oct) 139.594. Inflación interanual oct 2026: 5.14%.
 
 ### BLS-CPI-2026 · U.S. Bureau of Labor Statistics (BLS), vía FRED
@@ -424,7 +424,7 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Promedio anual del CPI-U; 2026 = promedio ene–oct. Factor = CPI 2026 ÷ CPI del año.
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 28 · El subsidio, en obras; 29 · El costo de oportunidad del subsidio de 2026: alcanza para una sola de estas tres obras
+- **Láminas:** 28 · El subsidio, en obras; 29 · El subsidio de 2026 alcanza para una sola de estas tres obras
 - **Notas:** Promedios anuales usados: 2009 214.565; 2018 251.100; 2026 (ene–oct) 332.401. Sirve para actualizar costos contratados en US$.
 
 ### BM-TC-2026 · Banco Mundial
@@ -494,7 +494,7 @@
 - **Geografía:** Global (Twitter)
 - **Fórmula / tabla:** 126,000 historias; 3 millones de usuarios; 2006–2017
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 06 · La posverdad no miente: te enseña lo que ya crees verdad
+- **Láminas:** 06 · La posverdad no miente, te enseña lo que ya crees verdad
 - **Notas:** Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos.
 
 ### UNESCO-DESINFORMACION-2023 · UNESCO / Ipsos
@@ -508,7 +508,7 @@
 - **Geografía:** 16 países
 - **Fórmula / tabla:** Encuesta Ipsos para UNESCO; más de 8,000 personas
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 06 · La posverdad no miente: te enseña lo que ya crees verdad
+- **Láminas:** 06 · La posverdad no miente, te enseña lo que ya crees verdad
 - **Notas:** 85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda.
 
 ### EIA-WPSR-2026 · EIA
@@ -522,7 +522,7 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Utilización = insumos de crudo ÷ capacidad operable; inventarios vs promedio de 5 años
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · El crudo no explica todo: la prima de refino se disparó
+- **Láminas:** 14 · El crudo no explica todo. La prima de refino se disparó
 - **Notas:** Semana al 20 nov 2026: utilización 97.5%; gasolina 3% sobre el promedio de 5 años; diésel 6% bajo. Semana al 4 sep 2026: utilización 97.8%; gasolina 5% bajo; diésel 13% bajo. La capacidad operable es 18.0 millones de b/d.
 
 ### MICM-SUBSIDIO-2026 · MICM
@@ -536,7 +536,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Subsidio acumulado = suma de asignaciones semanales; apoyo por galón = precio sin subsidio − precio oficial. Premium: subsidio regular − brecha premium-regular + diferencial impositivo (~RD$11.3/gal).
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 20 · La gasolina mes a mes: lo que costó no pagarla
+- **Láminas:** 20 · La gasolina mes a mes. Lo que costó no pagarla
 - **Notas:** Hitos: >RD$30,000M al 5 sep; RD$33,807M al 18 sep; >RD$40,200M al 16 oct; RD$43,324M al 7 nov; RD$46,145M al 27 nov. Apoyo a la regular: RD$69.32/gal (26 sep), RD$55.65/gal (17 oct), RD$15.45/gal (7 nov). Apoyo a la premium: RD$45.81/gal (26 sep) y RD$26.39/gal (17 oct). MICM no publica una serie mensual de subsidio por octanaje: la asignación mensual y los meses mar–ago de la premium son estimaciones reconciliadas con esos acumulados y apoyos, no datos oficiales mes a mes.
 
 ### DGII-HIDROCARBUROS-2026 · DGII
@@ -550,7 +550,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Suma mensual de hidrocarburos gravados; total anual = ene–oct observado + nov–dic proyectado con la estacionalidad 2025
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 20 · La gasolina mes a mes: lo que costó no pagarla
+- **Láminas:** 20 · La gasolina mes a mes. Lo que costó no pagarla
 - **Notas:** Archivo "Volumen HID Octubre 2026.xlsx" (DGII, actualizado 13 nov 2026). Totales mensuales: ene 185.9M; feb 151.3M; mar 160.2M; abr 188.6M; may 150.4M; jun 148.3M; jul 191.8M; ago 155.5M; sep 150.2M; oct 182.5M; ene–oct 1,664.8M. Nov–dic 2026 se proyectan con la participación de nov–dic 2025 (18.8% de ene–oct): 145.9M y 167.2M; total anual 1,977.9M. El archivo declara "miles de galones", pero los totales mensuales coinciden con los millones de galones publicados (enero 2026: 185.9M).
 
 ## Reglas

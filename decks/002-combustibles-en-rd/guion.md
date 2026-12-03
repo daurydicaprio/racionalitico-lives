@@ -21,7 +21,7 @@
 | 03 | `3` | Método | statement | Apertura | 35 |
 | 04 | `¬` | Toy' Jalto | toy | Apertura | 25 |
 | 05 | `§` | La mentira colectiva | toy | Apertura | 35 |
-| 06 | `j` | La posverdad no miente: te enseña lo que ya crees verdad | toy | Apertura | 40 |
+| 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura | 40 |
 | 07 | `%` | El barril subió 70%; el surtidor local, 17–25% | raw | El precio | 55 |
 | 08 | `4` | Anatomía del galón | waterfall | El precio | 55 |
 | 09 | `5` | El crudo en pesos | hbars | El precio | 50 |
@@ -29,22 +29,22 @@
 | 11 | `l` | La factura petrolera subió 78% desde 2019 | raw | El precio | 55 |
 | 12 | `i` | No compramos barriles; compramos galones | raw | El precio | 55 |
 | 13 | `p` | La gasolina refinada cuesta 46% más | table | El precio | 60 |
-| 14 | `e` | El crudo no explica todo: la prima de refino se disparó | raw | Combustible | 45 |
+| 14 | `e` | El crudo no explica todo. La prima de refino se disparó | raw | Combustible | 45 |
 | 15 | `x` | ¿Por qué no refinamos nosotros la gasolina? | raw | El precio | 55 |
 | 16 | `y` | ¿Cuánto costaría ampliar Refidomsa? | raw | El precio | 55 |
 | 17 | `d` | La baja del barril llega tarde | raw | El precio | 55 |
 | 18 | `v` | ¿Por qué la gasolina no baja en República Dominicana? | raw | El precio | 55 |
 | 19 | `$` | Gasolina ene–dic 2026 | raw | El precio | 55 |
-| 20 | `u` | La gasolina mes a mes: lo que costó no pagarla | monthly | El precio | 50 |
+| 20 | `u` | La gasolina mes a mes. Lo que costó no pagarla | monthly | El precio | 50 |
 | 21 | `s` | La serie 2019–2026 | table | El precio | 60 |
 | 22 | `h` | El mundo pasa por un estrecho | map | El mundo | 55 |
 | 23 | `g` | Seis años de choques | timeline | El mundo | 60 |
 | 24 | `c` | La regular subió 17%; en EE.UU., 47% | hbars | El mundo | 55 |
 | 25 | `r` | El precio se congela; la cuenta no | statement | El mundo | 30 |
-| 26 | `7` | Subsidio: la cifra | metrics | El subsidio | 50 |
-| 27 | `9` | Subsidio: qué se deja de hacer | circles | El subsidio | 50 |
+| 26 | `7` | El subsidio en una cifra | metrics | El subsidio | 50 |
+| 27 | `9` | Qué se deja de hacer con el subsidio | circles | El subsidio | 50 |
 | 28 | `w` | El subsidio, en obras | circles | El subsidio | 60 |
-| 29 | `o` | El costo de oportunidad del subsidio de 2026: alcanza para una sola de estas tres obras | raw | El subsidio | 45 |
+| 29 | `o` | El subsidio de 2026 alcanza para una sola de estas tres obras | raw | El subsidio | 45 |
 | 30 | `q` | 14 de cada 100 pesos de Educación | metrics | El subsidio | 55 |
 | 31 | `0` | Piensa / Verifica / Decide | statement | Cierre | 35 |
 | 32 | `-` | Racionalítico | closing | Cierre | 25 |
@@ -79,7 +79,7 @@
 
 - **Tecla:** `3` · **Tipo:** `statement` · **Duración:** 35 s
 - **Objetivo:** Enmarcar el deck en tres preguntas verificables.
-- **Líneas:** ¿Cuánto cuesta? / ¿Cuánto se subsidia? / ¿Quién lo paga?
+- **Líneas:** Cuánto cuesta. / Cuánto se subsidia. / Quién lo paga.
 - **Datos:** Precio oficial, subsidio acumulado y costo de importación.
 - **Visual:** Statement a sangre; última línea en rojo.
 - **Animación:** Entrada de las tres líneas.
@@ -91,7 +91,7 @@
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Fijar la postura editorial del segmento: contra la manipulación y el dato sesgado.
-- **Líneas:** De la manipulación. / De los datos sesgados. / De las mentiras viles. / De la ignorancia colectiva.
+- **Líneas:** De la manipulación. / De los datos sesgados. / De la ignorancia colectiva.
 - **Datos:** —
 - **Visual:** Manifiesto noir a sangre: 'Yo toy' jalto.' + cuatro líneas + lockup vertical.
 - **Animación:** Entrada escalonada del hero, las líneas y el lockup.
@@ -110,12 +110,12 @@
 - **Fuente:** —
 - **Notas:** Lámina canónica 05. El pie usa el isotipo monocromo y el lockup de Toy' Jalto; no introducir rojo.
 
-### 06 · La posverdad no miente: te enseña lo que ya crees verdad
+### 06 · La posverdad no miente, te enseña lo que ya crees verdad
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 40 s
 - **Objetivo:** Explicar en una sola idea qué es la posverdad y por qué el dato deja de importar.
-- **Titular:** La posverdad no miente:
-- **Contexto:** No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice. Ese es el sesgo de confirmación.
+- **Titular:** La posverdad no miente,
+- **Contexto:** No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.
 - **Datos:** Posverdad: la emoción y la identidad pesan más que el hecho. MIT/Science 2018: las noticias falsas se difunden ~6 veces más rápido y son 70% más probables de ser compartidas. UNESCO/Ipsos 2023: 85% está preocupado por la desinformación en línea.
 - **Visual:** Noir stack: título en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre. Sin rojo; se invierte con el tema.
 - **Animación:** Entrada escalonada del título, la definición, las tres cifras y el cierre.
@@ -130,7 +130,7 @@
 - **Tecla:** `%` · **Tipo:** `raw` · **Duración:** 55 s
 - **Objetivo:** Abrir con la brecha entre el costo internacional y el precio local; sembrar la pregunta del subsidio.
 - **Titular:** El barril subió 70%. El surtidor local, 17–25%.
-- **Contexto:** De enero a octubre, el WTI pasó de US$60.04 a US$102.07 por barril (+70%). La gasolina refinada que importamos subió 63%. El surtidor dominicano subió 17–25% de enero a la semana del 28 de noviembre. La diferencia no desapareció: la pagó el Estado.
+- **Contexto:** El WTI subió 70% y la gasolina refinada 63%; el surtidor dominicano, 17–25%. La diferencia la pagó el Estado.
 - **Datos:** WTI ene–oct 2026: US$60.04 → US$102.07/bbl (+70.0%). Refinada Golfo: US$2.050 → US$3.341/gal (+63.0%); US$86.10 → US$140.32/bbl. Premium RD$290.10 → RD$362.10 (+24.8%). Regular RD$272.50 → RD$317.50 (+16.5%). Costo del galón importado 2026: RD$182.50 (3.031 × 60.21).
 - **Visual:** Dos líneas mensuales (WTI y refinada por barril equivalente) y panel de cuatro variaciones en US$ y RD$.
 - **Animación:** Las líneas se trazan; el panel de cifras entra escalonado.
@@ -224,12 +224,12 @@
 
 ## Acto · Combustible
 
-### 14 · El crudo no explica todo: la prima de refino se disparó
+### 14 · El crudo no explica todo. La prima de refino se disparó
 
 - **Tecla:** `e` · **Tipo:** `raw` · **Duración:** 45 s
 - **Objetivo:** Explicar por qué la gasolina refinada costó más que el crudo en 2026 y qué factores siguen tensos.
-- **Titular:** El crudo no explica todo: la prima de refino se disparó.
-- **Contexto:** La gasolina refinada llegó a costar 71% más que el WTI en 2026. Pesan Hormuz, refinerías al límite y producto escaso. En noviembre la gasolina afloja; el diésel sigue tenso.
+- **Titular:** El crudo no explica todo. La prima de refino se disparó.
+- **Contexto:** La gasolina refinada costó 71% más que el WTI en 2026. Pesan Hormuz y refinerías al límite. En noviembre afloja; el diésel sigue tenso.
 - **Datos:** Prima mensual 2026: ene 43.4%, feb 28.5%, mar 31.9%, abr 35.6%, may 43.6%, jun 49.2%, jul 71.1%, ago 66.3%, sep 61.1%, oct 37.5%. Promedio ene–oct: 46.3% (2017–2025: 27.2%). Utilización de refinerías EE.UU.: 97.5% (semana al 20 nov 2026). Inventarios: diésel 6% bajo el promedio de 5 años; gasolina 3% sobre. Flujo por Hormuz: 4.9 mb/d en 2T2026 vs 21.6 en 4T2025.
 - **Visual:** Gráfico de línea de la prima mensual 2026 con el pico de julio y el promedio histórico; tres razones con cifras actualizadas a noviembre.
 - **Animación:** La línea y el área se dibujan de enero a octubre; las tres razones entran escalonadas.
@@ -244,7 +244,7 @@
 - **Tecla:** `x` · **Tipo:** `raw` · **Duración:** 55 s
 - **Objetivo:** Explicar por qué el país no refina a escala: capacidad pequeña, crudo importado y costo de una refinería nueva.
 - **Titular:** ¿Por qué no refinamos nosotros la gasolina?
-- **Contexto:** Refidomsa procesa 30 mil barriles diarios; el país consume 140–145 mil. El resto llega ya refinado. Y aun ampliando la refinería, el crudo tendría que importarse: República Dominicana no produce petróleo.
+- **Contexto:** Refidomsa procesa 30 mil barriles diarios; el país consume 140–145 mil. El resto llega refinado y el crudo se importa.
 - **Datos:** Refidomsa procesa 30,000 bpd de una capacidad instalada de 34,000; el consumo nacional es 140,000–145,000 bpd (~142,500). Importado: 112,500 bpd (~79%). Una refinería nueva de 150,000 bpd costaría ~US$6,000M. RD no produce petróleo: el crudo se importa.
 - **Visual:** Barra apilada del consumo nacional: 21% Refidomsa y 79% importado, con tres razones (escala, crudo, costo).
 - **Animación:** Entra el titular, la barra y las tres razones.
@@ -257,7 +257,7 @@
 - **Tecla:** `y` · **Tipo:** `raw` · **Duración:** 55 s
 - **Objetivo:** Cuantificar el costo y el tiempo de ampliar la refinación: ampliación incremental vs refinería nueva a escala.
 - **Titular:** ¿Cuánto costaría ampliar Refidomsa?
-- **Contexto:** Ampliar lo que ya existe suma ~3,500 bpd por US$25M (2014). Llegar a escala implica una refinería nueva: ~US$6,000M y 5–7 años. Es 7.8 veces el subsidio de 2026.
+- **Contexto:** Ampliar lo existente suma ~3,500 bpd por US$25M. Una refinería nueva cuesta ~US$6,000M y toma 5–7 años: 7.8 veces el subsidio de 2026.
 - **Datos:** Ampliación 2014: US$25M para pasar de 30,500 a 34,000 bpd (+3,500), con 80 días de parada. Refinería nueva de 150,000 bpd: ~US$6,000M y 5–7 años. Subsidio 2026: RD$46,145M ÷ 60.21 = US$766M; 6,000 ÷ 766 = 7.8 años de subsidio. Costo por bpd: nueva US$40,000; ampliación 2014 US$7,143.
 - **Visual:** Gráfico de dos barras: inversión de una refinería nueva (US$6,000M) vs subsidio de un año (US$766M), con 7.8×.
 - **Animación:** Entra el titular, las barras y las tres cifras.
@@ -270,7 +270,7 @@
 - **Tecla:** `d` · **Tipo:** `raw` · **Duración:** 55 s
 - **Objetivo:** Explicar el rezago entre el barril y el surtidor, y el caso en que el margen de refinación impide la baja.
 - **Titular:** La baja del barril llega tarde. Y a veces no llega.
-- **Contexto:** El precio oficial se fija una vez por semana con referencias internacionales. Entre el contrato, el buque y el inventario pasan semanas; si el margen de refinación sube, el galón puede quedarse igual.
+- **Contexto:** El precio se fija cada semana. Entre contrato, buque e inventario pasan semanas; si sube el margen de refino, el galón no baja.
 - **Datos:** Esquema de rezago de ~4 semanas. Caso 24 sep 2026: WTI US$94 → US$91 (−3%); costo de refinar diésel +10%; galón local sin baja.
 - **Visual:** Esquema de dos líneas (barril y precio local) con banda de rezago; panel de caso real con las tres cifras.
 - **Animación:** Las líneas se trazan; la banda de rezago y el panel entran después.
@@ -283,7 +283,7 @@
 - **Tecla:** `v` · **Tipo:** `raw` · **Duración:** 55 s
 - **Objetivo:** Explicar el mecanismo semanal del congelamiento: el Estado cubre la brecha cuando el costo sube y la reduce cuando baja.
 - **Titular:** ¿Por qué la gasolina no baja en República Dominicana?
-- **Contexto:** El precio está congelado: cuando el costo internacional sube, el Estado cubre la diferencia; cuando baja, la brecha se reduce. El surtidor no se mueve.
+- **Contexto:** El precio está congelado: si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce.
 - **Datos:** Tope semanal RD$1,500M; semana 28 nov–4 dic RD$402.4M; acumulado 2026 RD$46,145M. Esquema de tres vasos: costo, precio congelado y cuenta del Estado. Cuando el costo cae, la brecha se reduce y el surtidor no se mueve.
 - **Visual:** Dos paneles de tres vasos cada uno (costo alto vs bajo), con el precio congelado fijo y el vaso del Estado que paga o repone.
 - **Animación:** Los vasos se llenan escalonados; los niveles del Estado cambian entre paneles.
@@ -302,12 +302,12 @@
 - **Fuente:** `MICM-PRECIOS-2026`, `EIA-WTI-2026`
 - **Notas:** Lámina canónica 30. El titular va en premium (17.6% al 11 sep; 24.8% al 27 nov); la regular va aparte en +16.5%. Se actualizó el subsidio de RD$45,598M (20 nov) a RD$46,145M (27 nov). Los tramos planos de enero–febrero reflejan precios oficiales sin cambio, no datos faltantes.
 
-### 20 · La gasolina mes a mes: lo que costó no pagarla
+### 20 · La gasolina mes a mes. Lo que costó no pagarla
 
 - **Tecla:** `u` · **Tipo:** `monthly` · **Duración:** 50 s
 - **Objetivo:** Mostrar mes a mes el precio oficial, el precio sin subsidio y el subsidio por galón de la gasolina regular y premium, y la cuenta fiscal de 2026 con galones mensuales de DGII, subsidio y acumulado.
-- **Titular:** La gasolina mes a mes: lo que costó no pagarla.
-- **Contexto:** Precio oficial, precio sin subsidio y subsidio por galón de la gasolina regular y premium. La cuenta fiscal —galones DGII, subsidio y acumulado— cubre todos los combustibles.
+- **Titular:** La gasolina mes a mes. Lo que costó no pagarla.
+- **Contexto:** Precio oficial, sin subsidio y subsidio por galón de regular y premium. La cuenta fiscal cubre todos los combustibles.
 - **Remate:** Octubre: la regular debía costar RD$373.15 y se vendió a RD$317.50: RD$55.65 de subsidio. La premium, RD$384.49 vs RD$358.10. Galones: 182.5M en octubre y 1,664.8M ene–oct (DGII). Total 2026: 47,895.
 - **Bloques:** Precio oficial · Precio sin subsidio · Subsidio por galón · Cuenta fiscal · todos los combustibles
 - **Meses:** Ene · Feb · Mar · Abr · May · Jun · Jul · Ago · Sep · Oct · Nov · Dic
@@ -355,7 +355,7 @@
 
 - **Tecla:** `g` · **Tipo:** `timeline` · **Duración:** 60 s
 - **Objetivo:** Ordenar los conflictos que movieron el petróleo desde 2020.
-- **Titular:** Seis años de choques: el precio no sube solo por RD.
+- **Titular:** Seis años de choques. El precio no sube solo por RD.
 - **Contexto:** Del COVID a Hormuz: los hitos que movieron el crudo. RD importa el 79% del combustible que consume.
 - **Hitos:** ABR 2020 COVID · MAR 2022 Ucrania · OCT 2023 Gaza · DIC 2023 Bab el-Mandeb · JUN 2025 Israel–Irán · FEB 2026 Hormuz
 - **Datos:** Abr 2020 WTI −37.63; mar 2022 Brent 139; oct 2023 Brent 88; dic 2023 Suez −40%; jun 2025 Brent 81; feb 2026 Brent 126.
@@ -394,7 +394,7 @@
 
 ## Acto · El subsidio
 
-### 26 · Subsidio: la cifra
+### 26 · El subsidio en una cifra
 
 - **Tecla:** `7` · **Tipo:** `metrics` · **Duración:** 50 s
 - **Objetivo:** Cuantificar el costo del congelamiento y su regla de tope.
@@ -409,7 +409,7 @@
 - **Footnote:** MICM, 27 nov 2026. RD$46,145M acumulados; RD$402.4M esta semana; congelamiento hasta el 7 de enero de 2027 condicionado a un subsidio semanal ≤ RD$1,500M.
 - **Notas:** El subsidio no es un precio: es una cuenta que alguien paga.
 
-### 27 · Subsidio: qué se deja de hacer
+### 27 · Qué se deja de hacer con el subsidio
 
 - **Tecla:** `9` · **Tipo:** `circles` · **Duración:** 50 s
 - **Objetivo:** Poner el subsidio en proporción con la factura petrolera que lo origina.
@@ -440,7 +440,7 @@
 - **Footnote:** Subsidio: MICM, RD$46,145M al 27 nov 2026. Obras en RD$: costo nominal del año, ajustado a RD$ de 2026 con IPC del BCRD (promedio ene–oct 2026). Metro y Teleférico se contrataron en US$: se ajustan con IPC de EE.UU. y se convierten a RD$60.21.
 - **Notas:** Corrección de inflación: obras en pesos, IPC del BCRD base oct 2019–sep 2020 = 100, promedio anual del año de la obra contra promedio ene–oct 2026 (139.59). Factores: 2013 1.653; 2025 1.046; 2026 1.000. Metro L1: US$750M de 2009 × (IPC EE.UU. 2026 332.40 ÷ 2009 214.57) × 60.21 = RD$69,957M. Teleférico: US$60.7M de 2018 × (332.40 ÷ 251.10) × 60.21 = RD$4,838M. La comparación cambia: el subsidio ya no equivale a un Metro completo, sino a 0.66.
 
-### 29 · El costo de oportunidad del subsidio de 2026: alcanza para una sola de estas tres obras
+### 29 · El subsidio de 2026 alcanza para una sola de estas tres obras
 
 - **Tecla:** `o` · **Tipo:** `raw` · **Duración:** 45 s
 - **Objetivo:** Cerrar la idea de costo de oportunidad con tres equivalencias visuales: escuela, universidad y metro.
