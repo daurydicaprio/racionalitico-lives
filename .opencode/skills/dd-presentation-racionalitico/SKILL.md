@@ -1,0 +1,530 @@
+---
+name: Racionalítico — Presentaciones
+description: Build, edit, audit and replicate Racionalítico live decks — single-file HTML presentations with keyboard navigation, dark/light themes, full-bleed accent panels, inline SVG charts, subtle chart animation, Spanish (es-DO) political-economy narrative and Racionalítico branding. Use for any work on racionalitico-lives decks, the sector eléctrico deck, new topic decks, slide copy, charts, animations, logo integration, source-traceable figures or presentation polish.
+---
+
+# Racionalítico — Sistema de presentaciones
+
+Sistema de presentaciones "live" de Racionalítico: **un solo archivo HTML**, sin
+dependencias, sin build en producción, sin red, pensado para proyectarse en vivo
+y para replicarse en otros temas (sector eléctrico, salud, economía, etc.).
+
+La skill no es solo un catálogo de estilos: es un **método de producción** con
+cinco piezas que siempre viajan juntas:
+
+1. **Narrativa** — qué se argumenta y en qué orden.
+2. **Guion** — qué dice y qué muestra cada lámina.
+3. **Fuentes** — de dónde sale cada cifra y con qué corte.
+4. **Diseño** — cómo se ve, se lee y se anima.
+5. **Réplica** — cómo se clona todo para un tema nuevo sin rehacer el sistema.
+
+## 0. Pipeline oficial (deck.json → HTML)
+
+Un deck nuevo **no se copia a mano**. Se genera desde un `deck.json`:
+
+```bash
+# 1. Crear carpeta, spec, data/ y primer HTML
+node .opencode/skills/dd-presentation-racionalitico/scripts/new-deck.mjs \
+  sector-salud "Racionalítico — Salud RD (2019–2026)" --period "2019–2026"
+
+# 2. Editar sector-salud/deck.json y reconstruir
+node .opencode/skills/dd-presentation-racionalitico/scripts/build-deck.mjs sector-salud
+
+# 3. Validar estructura + spec
+node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs \
+  sector-salud/racionalitico-sector-salud.html
+
+# 4. QA visual (overflow, dark/light, 1366×768 y 1920×1080)
+node .opencode/skills/dd-presentation-racionalitico/scripts/qa-deck.mjs \
+  sector-salud/racionalitico-sector-salud.html --shots 1,4,last
+```
+
+El build **extrae el CSS, el JS, el teclado, los temas y las animaciones del deck
+canónico** y los recompone con las láminas del spec. No hay dos copias del
+sistema visual. El resultado sigue siendo un solo HTML offline.
+
+Archivos generados por deck:
+
+```
+<slug>/
+├── deck.json                    ← fuente única de verdad
+├── racionalitico-<slug>.html    ← generado
+├── guion.md                     ← generado
+├── FUENTES.md                   ← generado
+└── data/                        ← originales y notas
+```
+
+El catálogo de campos y renderers está en `references/deck-spec.md`; el esquema
+formal, en `references/deck.schema.json`; la decisión de qué gráfico usar por
+lámina, en `references/chart-library.md`.
+
+## 1. Deck canónico
+
+- Ruta (desde esta skill): `../../../sector-electrico/racionalitico-electrico.html`
+- Ruta absoluta: `/home/daury/projects/racionalitico-lives/sector-electrico/racionalitico-electrico.html`
+- 47 láminas · 6 actos · un archivo · offline · español es-DO.
+- Título: `Racionalítico — Sector Eléctrico RD (2019–2026)`.
+- Guion: `sector-electrico/guion.md` (copia en `references/guion.md`).
+- Fuentes: `sector-electrico/FUENTES.md`.
+
+Este deck es la **referencia viva**. La skill describe su estado actual y sus
+deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
+
+## 2. Mapa de archivos
+
+| Archivo | Para qué sirve | Cuándo leerlo |
+|---|---|---|
+| `references/deck-spec.md` | Contrato de `deck.json`: campos, texto enriquecido, catálogo de renderers y comandos. | Antes de escribir o cambiar un spec. |
+| `references/deck.schema.json` | Esquema JSON formal de `deck.json` (tipos, enums, reservadas). | Para validar o autocompletar el spec. |
+| `references/chart-library.md` | Biblioteca de arquetipos de gráfico, tabla de decisión por pregunta, aproximaciones y QA. | Antes de elegir el gráfico de una lámina o cuando el usuario pide otro. |
+| `references/monthly-subsidy.md` | Guía de la lámina `monthly`: modelo de datos, fuentes DGII/MICM, reglas de proyección y aritmética declarada. | Al construir una serie mensual de precio, subsidio o volumen. |
+| `references/guion.md` | Las 47 láminas del canónico en orden: mensaje, datos, visual, footnote y duración. | Antes de editar copy o reordenar el canónico. |
+| `references/deck-map.md` | Tecla, `data-title`, componentes, rangos del modal, inventario SVG y contrato de animación. | Antes de tocar estructura o teclado. |
+| `references/narrative.md` | Tesis, audiencia, arco de 6 actos, recursos retóricos, riesgos y cues de animación. | Antes de cambiar el argumento. |
+| `references/design-system.md` | Tokens, tipografía, componentes, recetas de gráficos, sistema de animación, chrome y teclado. | Antes de crear o rediseñar una lámina. |
+| `references/audit.md` | Bugs, inconsistencias, decisiones y backlog priorizado. | Antes de publicar o heredar el deck. |
+| `references/replication.md` | Proceso para replicar el sistema en otro tema: ruta `deck.json → build`, QA y criterios de cierre. | Al empezar un deck nuevo. |
+| `references/new-deck-playbook.md` | Guía operativa de cero a deck: tema, tesis, acts, fuentes, spec, build y QA. | Al empezar un deck nuevo. |
+| `references/guion-template.md` | Plantilla de guion por lámina. | Como referencia de campos; el guion real se genera del spec. |
+| `references/fuentes-template.md` | Plantilla de ficha de fuente y de `FUENTES.md`. | Como referencia de campos; el ledger real se genera del spec. |
+| `references/slide-snippets.md` | Fragmentos HTML de los componentes existentes (portada, tesis, tabla, barras, timeline, donas, cierre…). | Para el renderer `raw` o para extender el canónico. |
+| `scripts/new-deck.mjs` | Crea `<slug>/deck.json`, `data/README.md`, `README.md` y construye el primer HTML. | Al iniciar un deck nuevo. |
+| `scripts/build-deck.mjs` | `deck.json` → HTML único + `guion.md` + `FUENTES.md`, reutilizando el shell canónico. | En cada cambio de contenido. |
+| `scripts/check-deck.mjs` | Validador estructural y cross-check HTML ↔ `deck.json`: teclas, contador, modal, `goTo(0)`, fuentes, SVG. | Después de cada build. |
+| `scripts/qa-deck.mjs` | Overflow y capturas con Chromium headless en 1366×768 y 1920×1080, light y dark. | Antes de publicar. |
+| `scripts/lib/*.mjs` | Librería del pipeline: `util`, `spec`, `renderers`, `shell`, `docs`. | Al extender el pipeline. |
+| `assets/map-la-espanola.svg` | Mapa reutilizable de La Española (640×360). | Lámina de contexto geográfico. |
+| `package.json` (raíz) | Atajos `npm run deck:new/build/check/qa`. | Para ejecutar el pipeline. |
+| Skill `investigacion-fuentes` | Verificación y fichas de cifras. | Antes de publicar cualquier dato nuevo. |
+
+## 3. Preferencias del autor (no negociables)
+
+Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
+
+1. **Una idea por lámina, texto grande, copy breve.** Titular + una línea de
+   contexto + 1–3 datos. Nada de párrafos, notas kilométricas ni letras menores
+   a 14 px en proyección. Si no se lee de pie, no va.
+2. **Sin líneas.** No usar `border-left`, reglas rojas, subrayados ni separadores
+   de línea en las láminas rediseñadas. La jerarquía se construye con tamaño,
+   peso, color y espacio. Las variantes `--plain` existen para quitar líneas.
+   Esto incluye las tiras de KPI: **nada de `border-top`, `border-bottom` ni
+   divisores verticales**; separa las columnas con `column-gap` y `--space-*`.
+   Las tablas de datos sí pueden conservar sus reglas horizontales: son lectura,
+   no decoración.
+3. **Fondo de color a sangre completa.** Si una lámina cambia el fondo (p. ej.
+   rojo), el color llega a los cuatro bordes del viewport, no es un recuadro.
+   Usar `.slide--panel` en la `<section>`, `.stmt--panel` transparente y
+   `body.on-accent` para invertir el chrome. Ver `design-system.md` §5.20.
+4. **La lámina 09 (tabla maestra MEM) se queda tal cual.** Es la prueba
+   verificable del deck; no rediseñarla ni cambiar su composición.
+5. **El 12.8% de 2019 significa demanda no cubierta / menos horas de luz al
+   día.** No significa clientes sin servicio. No volver a introducir esa
+   lectura.
+6. **Cada cifra es rastreable.** Toda cifra publicada debe existir en
+   `sector-electrico/FUENTES.md` o en un footnote de la lámina. La lámina final
+   dice: “Todas las fuentes en la descripción.”
+7. **Marca:** usar las 5 imágenes de `assets/` embebidas como data-URI. No
+   duplicar paths SVG a mano.
+8. **Jerarquía:** una línea secundaria no se convierte en un bloque gigante
+   centrado. Lección de la lámina 09: “Te invito a comprobarlo.” va pequeño y
+   en gris debajo del statement; no como remate enorme.
+9. **Apertura fija, en este orden y en todos los decks:** tema (01) → slogan
+   del proyecto (02: “El dato vence al relato.”) → frase del método (03: “Un
+   relato se repite. Un dato se verifica. El dato vence al relato.”) → Toy'
+   Jalto (04: `¬`) → mentira colectiva (05: `§`) → posverdad (06: `j`). Solo
+   la 01 cambia de tema y período; **02–06 se copian verbatim**. La 02
+   mantiene **texto a la izquierda y logo a la derecha**; la 03 usa el mismo
+   tratamiento (`.slide--stmt`). La 02–06 no lleva footline, remate, kicker ni
+   microcopy decorativo. `check-deck.mjs` verifica las teclas `1 2 ~ ¬ § j`.
+10. **Estilos aprobados que se repiten:** 07 ejemplo cotidiano kW vs kWh
+    (tres columnas, sin tarjetas); 10 vaso del abastecimiento (tres SVG
+    proporcionales); 13 barras comparativas 2019/2020; 11 y 17 timeline de
+    puntos; 12 tarjetas de decisión; 18 panel rojo a sangre con métricas; 28
+    cascada de pérdidas (volumen vs precio); 15 mapa de La Española; 16 “las
+    cosas complejas llevan tiempo”; 24 factura de 355 kWh + donut 47.1%; 25
+    consumo y pago con barras de verano en rojo; 38 llamada a la reflexión en
+    versión clara; 43 cierre de método.
+11. **QA visual obligatorio:** 1920×1080 y 1366×768, dark y light. Revisar
+    overflow, contraste, chrome, fondo a sangre, animación final y pausa.
+12. **No renombrar ni reordenar `data-key`** sin actualizar contador, modal y
+    rangos de teclas. El deck abre en `goTo(0)`; no dejar un `goTo(N)` de QA.
+13. **La animación explica, no decora.** Máximo un bucle por lámina, sobre el
+    dato que el presentador señala. Si no comunica nada, se quita. `A` pausa
+    los bucles; `prefers-reduced-motion` deja todo en estado final.
+14. **El texto respira.** Usa los tokens `--fs-*`, `--measure-*` y `--space-*`
+    de `design-system.md` §2.1; no inventes tamaños ni márgenes. Si una lámina
+    necesita más de ~120 palabras visibles, mueve el detalle al footnote o a
+    `FUENTES.md`: la lámina es para mirar, no para leer.
+15. **Alinea el eje.** Las láminas de datos usan `.stage--data` (título y
+    gráfico a la izquierda); las narrativas usan `.stage` centrado. No mezcles
+    un titular centrado con una tabla o barras pegadas al borde izquierdo.
+16. **Compara con área cuando el tamaño sea la idea.** Usa `.circle-compare`
+    (dos círculos, diámetro ∝ √valor) y di una vez “área proporcional”. Para
+    “cuántas veces cabe”, barras; para “cuánto es esto al lado de aquello”,
+    círculos.
+17. **Las láminas noir se invierten con el tema.** El segmento Toy' Jalto + posverdad
+    (04–06) no es un fondo negro fijo: en dark es negro con tinta blanca; en
+    light es blanco con tinta negra, incluido el chrome y los logos. Se usan
+    variables `--noir-*`, SVG con `currentColor` / `var(--noir-bg)` y el estado
+    `body.on-noir`; nunca colores literales dentro de la lámina. Sin rojo y sin
+    letras mono pequeñas de relleno (kicker, footline, numeritos).
+18. **El gráfico se elige por la pregunta, no por la forma.** Consulta
+    `chart-library.md` §1 antes de escribir una lámina de datos. Una idea por
+    gráfico; una sola serie o barra en acento; nada de paletas ajenas. Si el
+    usuario pide otro gráfico, se cambia el `type` y el `copy` en `deck.json`,
+    no el CSS.
+19. **Sin kickers, eyebrows ni micro-etiquetas antes del titular.** Es AI slop
+    y no es parte del estilo: la lámina empieza en el titular. No uses
+    `copy.kicker` ni `copy.eyebrow`; `titleBlock()` los ignora y `docs.mjs` ya
+    no los escribe. Tampoco van footlines, remates ni letras pequeñas
+    decorativas dentro del área del título (01–06 incluidos). Las únicas
+    etiquetas pequeñas permitidas son las que identifican un dato dentro de un
+    gráfico o una tabla (p. ej. el nombre de una serie), nunca un adorno encima
+    o debajo del título.
+20. **Titular → una bajada → datos → fuente.** Una línea de contexto, no dos.
+    La bajada debe caber en una línea a 1366×768 (≤100 caracteres); si de
+    verdad necesita una segunda línea, debe aportar unidad, corte o advertencia
+    esencial. **No se pone un segundo párrafo después del gráfico**: `copy.note`
+    y `copy.insight` se funden con la bajada, con el titular o se eliminan.
+    La fuente también va en una línea (≤110 caracteres): cita mínima en la
+    lámina, metodología y URL en `FUENTES.md`. Modelo: lámina 14 de muertes en
+    acción policial. `build-deck.mjs` advierte si se rompe cualquiera de estas
+    medidas.
+21. **Minimalismo con aire.** Un titular, una línea de contexto y 1–3 datos.
+    Los bloques de datos (`.kpi-strip`, `.hbars`, tablas, gráficos) llevan
+    `margin-top: var(--space-5)` respecto al subtítulo. Si una lámina se ve
+    apretada, sube el espacio entre filas (`gap`) antes de añadir una línea,
+    una caja o una etiqueta nueva. Los datos no van pegados.
+22. **Serie mensual: dato observado, no promedio fijo.** Si una columna dice
+    “galones”, “consumo” o “volumen”, usa la serie mensual publicada (DGII para
+    hidrocarburos) y deja que varíe. No la rellenes con `bpd × 42 × días` ni con
+    un promedio anual repartido: enero y octubre saldrían casi iguales y la
+    tabla perdería credibilidad. Si faltan meses, proyéctalos con la
+    estacionalidad del año anterior y márcalos con `*`.
+23. **La tabla mensual se declara, no se dibuja a mano.** Usa `type: "monthly"`
+    con `groups`, `months`, `total`, `checks` y `validation` (ver
+    `monthly-subsidy.md` y `deck-spec.md` §3.6b). El renderer produce el
+    encabezado de dos niveles y el validador frena aritmética mala o una columna
+    de volumen que no varía. No vuelvas a `raw` para este patrón.
+
+### 3.1 Esqueleto obligatorio de todo deck
+
+Ningún deck se considera completo si falta una de estas piezas. `new-deck.mjs`
+las crea y `check-deck.mjs` las exige:
+
+| # | Tipo | Pieza | Regla |
+|---|---|---|---|
+| 01 | `cover` | Portada | Tema + período. Única pieza variable de la apertura. |
+| 02 | `thesis` | Tesis | Texto a la izquierda, logo a la derecha. Sin footline. |
+| 03 | `statement` / `panel` | Método | Cierra la apertura. Sin footline. |
+| 04 | `toy` (`manifesto`) | Toy' Jalto | `¬`: “Yo toy' jalto.” + cuatro líneas + lockup. |
+| 05 | `toy` (`lie`) | La mentira colectiva | `§`: tres pasos + pie Racionalítico × Toy' Jalto. |
+| 06 | `toy` (`posttruth`) | La posverdad no miente | `j`: titular en dos líneas + sesgo de confirmación + tres cifras + cierre. |
+| … | — | Contenido | Actos del tema. |
+| n−2 | `statement` | Prescripción | Piensa / Verifica / Decide. |
+| n−1 | `closing` | Cierre con logo | Wordmark `RACIONALÍTICO` + slogan. |
+| n | `sources` | Fuentes | Última lámina, siempre. |
+
+Toy' Jalto va en 04–05 y la posverdad en 06 (después del método, antes del
+contenido). No tienen rojo, kicker ni footline, y se invierten con el tema. El
+cierre usa el wordmark completo `logo-white.png` / `logo-black.png`
+(RACIONALÍTICO con la corbata en la O); no el isotipo cuadrado ni texto HTML
+duplicado.
+
+## 4. Contrato técnico
+
+- **Un solo archivo HTML autocontenido.** Sin CDN, sin build, sin red. Logos y
+  fuentes embebidos (inline SVG, base64 o stack del sistema).
+- **Español es-DO**, tono directo y probatorio: *"el dato vence al relato"*.
+- **Escenario 16:9**, `.stage` con `max-width: 1120px` (excepciones justificadas,
+  como el mapa de la lámina 15 a 1400 px).
+- **Dark y light con paridad real.** `T` alterna `data-theme` en `<html>`; el
+  canónico abre en light (`data-theme="light"`) y el estado no persiste.
+- **Teclado primero**: flechas, espacio, PageUp/PageDown, Backspace, tecla por
+  lámina, `T` tema, `A` pausa de animación, `B` blackout, `F` fullscreen,
+  `M` ayuda, `Esc` cierra.
+- **Animación por capas**: `.anim` + `.d1`/`.d2`; barras, líneas, donas, vasos y
+  puntos animan al activar la lámina. Un bucle ambiental como máximo, pausable.
+- **Cada cifra es rastreable** a la tabla base, a un footnote o a la lámina de
+  fuentes. Proyecciones marcadas (`*`, `~`).
+- **Tema y noir:** `data-theme` en `<html>` alterna dark/light; `goTo()` añade
+  `body.on-accent` o `body.on-noir` según la lámina. Las variables `--noir-*` y
+  `--chrome-*` se redefinen en `html[data-theme="light"]`, de modo que el
+  segmento Toy' Jalto invierte fondo, texto, reglas, isotipos y chrome.
+
+## 5. Definiciones de trabajo
+
+### 5.1 Narrativa
+
+Es la **argumentación** antes del copy: tesis, audiencia, postura, arco de seis
+actos y riesgos. Vive en `narrative.md`. Una narrativa bien definida permite
+escribir o reescribir 47 láminas sin perder el hilo.
+
+- Tesis en una línea.
+- Audiencia y qué debe creer/pensar/hacer al final.
+- Seis actos: base → quiebre → contexto → costo → costo de oportunidad →
+  prescripción.
+- Recursos retóricos permitidos y riesgos (monocausalidad, datos que no
+  cuadran, proyecciones como hechos).
+- Cues de animación: qué movimiento acompaña cada pausa.
+
+### 5.2 Guion
+
+Es la **hoja de rodaje lámina por lámina**. En el canónico vive en
+`sector-electrico/guion.md` y en `references/guion.md` (copia). En un deck nuevo
+lo genera `build-deck.mjs` desde `deck.json`: **no se edita a mano**. Cada fila
+responde:
+
+| Campo | Contenido |
+|---|---|
+| `#` / tecla | Número y `data-key`. |
+| `data-title` | Título interno corto. |
+| Objetivo | Qué debe entender el público en 20–90 s. |
+| Copy | Titular, subtítulo y statement exactos. |
+| Datos | Cifras visibles, unidad, período y marcador (`~`, `*`). |
+| Visual | Componente y receta (`design-system.md`). |
+| Animación | Entrada + bucle (si aplica) y qué señala. |
+| Fuente | Ficha de `FUENTES.md` o footnote. |
+| Duración | Segundos objetivo. |
+
+Regla: si una lámina no se puede explicar en una frase, sobra o falta contexto.
+
+### 5.3 Fuentes
+
+Es la **trazabilidad**. En el canónico vive en `sector-electrico/FUENTES.md`; en
+un deck nuevo lo genera `build-deck.mjs` desde `deck.json → sources`. La skill
+`investigacion-fuentes` produce las fichas que entran al spec. Cada cifra debe
+responder:
+
+1. ¿Quién la publica?
+2. ¿Qué mide exactamente?
+3. ¿En qué unidad?
+4. ¿Qué período y geografía?
+5. ¿Cuál es la fecha de corte y de acceso?
+6. ¿Qué fórmula o tabla la produce?
+7. ¿Qué confianza merece (A/B/C/D)?
+8. ¿En qué láminas aparece?
+
+Sin fuente identificable no hay dato. No se completan vacíos con memoria ni con
+IA. Las proyecciones se marcan y se explican.
+
+### 5.4 Diseño
+
+Es el **sistema visual y de movimiento**: tokens, tipografía, layout,
+componentes, recetas de gráficos, animación, chrome y teclado. Vive en
+`design-system.md`; la selección de arquetipo por pregunta vive en
+`chart-library.md`. El diseño no se bifurca por deck: se mejora aquí y se
+backportea al canónico.
+
+### 5.5 Réplica
+
+Es el **proceso de clonar el sistema para otro tema** sin rehacer CSS, JS ni
+animaciones. Vive en `replication.md` y `new-deck-playbook.md`. El pipeline
+extrae el shell del canónico y recompone las láminas desde `deck.json`; nunca se
+copian las 47 láminas a mano. El spec nuevo define acts, fuentes y láminas; las
+mejoras genéricas vuelven al deck canónico y al `design-system.md`.
+
+### 5.6 Mejora continua (regla de cada interacción)
+
+Ninguna edición termina en el HTML. Al cerrar cualquier cambio —una cifra, una
+lámina, un gráfico, una animación o un ajuste de copy— haz tres preguntas y
+actúa según la respuesta:
+
+1. **¿La skill `investigacion-fuentes` necesita algo?** Si apareció un dato, un
+   corte, una unidad, una fórmula o una fuente nueva, actualiza `FUENTES.md` y
+   las fichas/guiones de esa skill. Si el dato vino de una verificación,
+   registra fecha de acceso y confianza.
+2. **¿La skill `dd-presentation-racionalitico` necesita algo?** Si cambió el
+   orden, una tecla, un `data-title`, un contador o el modal, actualiza
+   `deck-map.md` y `guion.md`. Si cambió una receta visual, actualiza
+   `design-system.md` o `chart-library.md`. Si cambió el patrón mensual
+   (fuentes, proyección, checks), actualiza `monthly-subsidy.md`.
+3. **¿Algún componente o renderer necesita algo?** Si el cambio se repite o
+   resuelve un patrón, llévalo al CSS/JS canónico y, si aplica, al renderer de
+   `scripts/lib/renderers.mjs` y al esquema de `deck.json`. Un componente nuevo
+   nace en el canónico; no se deja solo en una lámina.
+
+Si la respuesta a las tres es “no”, dilo explícitamente al cerrar el trabajo.
+La meta no es solo dejar el deck correcto: es que la próxima edición sea más
+rápida y consistente.
+
+## 6. Flujos de trabajo
+
+### A. Editar una lámina existente
+
+1. Localiza la lámina en `references/deck-map.md`.
+2. Edita solo su `<section>`; conserva clases, `data-key`, `data-title` y la
+   coreografía de animación.
+3. Si cambia una cifra, verifica la fuente con la skill `investigacion-fuentes`
+   y actualiza **todas** sus apariciones (tabla, gráfico, footnote y láminas
+   relacionadas).
+4. Verifica con la checklist de la sección 10.
+5. Cierra con la regla §5.6: revisa si `investigacion-fuentes`,
+   `dd-presentation-racionalitico` o un componente/renderer deben actualizarse.
+
+### B. Añadir, quitar o reordenar láminas
+
+- Reasigna `data-key` a un carácter único; **nunca uses** `t`, `b`, `f`, `m`,
+  `a` (reservadas a controles).
+- Actualiza: texto inicial de `#slideCounter`, `<h3>` del modal (`N láminas`) y
+  los rangos de teclas del modal.
+- Los dots se generan solos desde el DOM.
+- Si insertas una lámina, deja el init en `goTo(0)` y revisa los índices del
+  modal. Nunca dejes un `goTo(N)` de QA en el archivo canónico.
+- Verifica las teclas nuevas en un navegador real: `>`, `"`, `ñ`, `¿` y `|` son
+  válidas porque `e.key` las entrega como carácter único; no las sustituyas por
+  combinaciones.
+- Si la lámina nueva necesita animación, añádela al mapa de
+  `design-system.md` §7.6 y a `deck-map.md` §6. Si no, usa la entrada estándar.
+- Antes de cerrar, aplica la regla §5.6 (fuentes, skill, componentes).
+
+### C. Crear un deck de otro tema
+
+1. Ejecuta `npm run deck:new -- <slug> "Racionalítico — <Tema>" --period "…"`.
+   Crea `<slug>/deck.json`, `data/`, `README.md` y el primer HTML de 12 láminas,
+   ya con la apertura, Toy' Jalto, la posverdad, el cierre con logo y las fuentes.
+2. Escribe la narrativa (tesis, audiencia, acts) con `narrative.md` como guía.
+3. Completa `deck.json` **antes** de pelear con el HTML:
+   - `acts` y `sources` primero;
+   - luego `slides`, cada una con `objective`, `data`, `visual`, `animation`,
+     `source`/`footnote` y su `copy`.
+   El catálogo está en `deck-spec.md`; el esquema, en `deck.schema.json`; la
+   elección de gráfico, en `chart-library.md` §1.
+   Para una serie mensual de precio/subsidio/volumen usa `type: "monthly"` y
+   sigue `monthly-subsidy.md`; declara `checks` y `validation` en la lámina.
+4. Reconstruye con `npm run deck:build -- <slug>`. Esto regenera HTML, `guion.md`
+   y `FUENTES.md` sin tocar el CSS ni el JS del canónico.
+5. Reutiliza `investigacion-fuentes` para toda cifra nueva y actualízala en
+   `sources`.
+6. Apunta a 40–47 láminas y conserva el esqueleto obligatorio: portada → tesis
+   → método → Toy' Jalto + posverdad (04–06) → contenido → prescripción →
+   cierre con logo → fuentes. Ajusta el arco de `replication.md`, no lo improvises lámina a lámina.
+7. Pasa `check-deck.mjs` y el QA visual completo (`qa-deck.mjs`).
+
+Nunca copies a mano las 47 láminas del canónico ni bifurques el CSS. Si un
+componente nuevo hace falta, nace en el canónico y se convierte en renderer.
+
+### D. Auditar / afinar
+
+- Reconstruye antes de validar: `npm run deck:build -- <slug>`.
+- Ejecuta `npm run deck:check -- <slug>/racionalitico-<slug>.html`.
+- Corrige primero los P0 de `references/audit.md`.
+- Ejecuta `npm run deck:qa -- <slug>/…html --shots 1,4,last` y revisa overflow,
+  capturas y contraste en 1920×1080 y 1366×768, dark y light.
+- Prueba `A` (pausa), `prefers-reduced-motion` y el estado final tras 2–3 s.
+
+## 7. Animación (resumen operativo)
+
+Detalle completo en `design-system.md` §7.
+
+- **Entrada:** `.anim`/`.d1`/`.d2` para texto; `.svg-bar`, `.svg-hbar`,
+  `.svg-line`, `.hbar-fill`, `.anim-pop`, `.donut-seg`, `.glass-water` para
+  gráficos.
+- **Stagger:** `--d` en la marca, 80–120 ms, máximo ~600 ms acumulados.
+- **Bucle:** uno por lámina, solo bajo `.slide.active`, con `--delay` ≥ 1.3 s.
+  Clases: `.pulse-ring`, `.glass-surface`, `.loop-dash`, `.loop-glow`.
+- **Pausa:** `A` alterna `body.motion-paused`; congela solo los bucles. El
+  selector debe incluir `.slide.active` para ganar especificidad.
+- **Reduced motion:** `@media (prefers-reduced-motion: reduce)` deja todo en
+  estado final y elimina los bucles.
+- **Criterio:** si el movimiento no ayuda a entender el dato, no va. Una lámina
+  con bucle debe seguir siendo legible en una captura estática.
+
+## 8. Integración de logo (resuelta)
+
+Puntos de marca en el deck:
+
+| Punto | Selector | Tamaño | Estado |
+|---|---|---|---|
+| Topbar | `.brand-mark--dark` / `.brand-mark--light` | 22 px de alto | Isotipo monocromo según tema |
+| Cierre | `.brand-closing__word` | clamp(52px, 8vw, 92px) | Wordmark `RACIONALÍTICO` según tema |
+| Pie noir (05) | `.noir-sign__rac` + `.noir-sign__toy` | clamp | Isotipo + texto y lockup Toy' Jalto, invertidos con el tema |
+| Favicon | `<link rel="icon">` | 64×64 | Isotipo a color embebido |
+
+Regla: los PNG de `assets/` se embeben como data-URI para mantener el archivo
+único. El topbar usa `isotipo-dark.png` en dark e `isotipo-light.png` en light.
+El cierre usa `logo-white.png` en dark y `logo-black.png` en light: es el
+wordmark completo, sin isotipo ni texto HTML adicional. El pie de la 05 usa
+isotipo + texto junto al lockup Toy' Jalto. El favicon sale de
+`isotipo-black-and-red.png`. No dupliques paths SVG a mano.
+
+El mapa de la lámina 15 está guardado como asset reutilizable en
+`assets/map-la-espanola.svg` (640×360, tokens con fallback, etiquetas
+`REPÚBLICA DOMINICANA` y los 4 choques). Se copia el bloque en la lámina; no se
+redibuja.
+
+## 9. QA visual y distribución
+
+- **QA automático:** `npm run deck:qa -- <deck.html> [--shots 1,4,last]`.
+  Mide overflow en 1366×768 y 1920×1080, light y dark, y guarda capturas y
+  reporte en `.qa/<slug>/`. No necesita Playwright.
+- **Solo medir:** añade `--no-shots`. **Todos los tamaños de lámina:**
+  `--shots all`. **Solo un tema:** `--themes light`.
+- Revisar a ojo las capturas: fondo a sangre, chrome legible, contraste, estado
+  final de cada gráfico, bucle sutil, `A` y reduced motion.
+- Servir en vivo con `Cache-Control: no-store`; para iPad usar LAN/Tailscale,
+  no `file://`.
+- Checker del canónico:
+  `node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs sector-electrico/racionalitico-electrico.html`.
+
+## 10. Checklist de verificación
+
+- [ ] `npm run deck:build -- <slug>` reconstruye sin errores.
+- [ ] `npm run deck:check -- <slug>/racionalitico-<slug>.html` sin errores.
+- [ ] `qa-deck.mjs` sin overflow a 1366×768 y 1920×1080, light y dark.
+- [ ] Las láminas se alcanzan con flechas **y** con su tecla, sin usar `T/B/F/M/A`.
+- [ ] Contador correcto en la primera y la última (`01 / NN`, `NN / NN`).
+- [ ] Esqueleto obligatorio: portada, tesis, método, Toy' Jalto (`¬` y `§`),
+      posverdad (`j`), cierre con el wordmark `RACIONALÍTICO`, y fuentes como
+      última lámina.
+- [ ] Las láminas noir (04–06) invierten fondo, texto, chrome y logos en dark y
+      light; sin rojo ni letras mono de relleno.
+- [ ] Dark y light legibles.
+- [ ] Fondos de color a sangre completa; chrome invertido donde toca.
+- [ ] Sin líneas laterales ni reglas rojas en láminas rediseñadas.
+- [ ] Tiras de KPI sin `border-top`, `border-bottom` ni divisores verticales.
+- [ ] Sin kickers, eyebrows ni micro-etiquetas encima del titular.
+- [ ] Los bloques de datos tienen aire (`--space-5` arriba, `--space-3` en notas).
+- [ ] Los gráficos animan y terminan en los valores correctos (06: agua y chorro).
+- [ ] Cada gráfico responde una sola pregunta de `chart-library.md` §1.
+- [ ] Los gráficos nuevos (`step`, `sharebar`, `stackbar`, `waterfall`, `dots`,
+      `ranges`, `heatmap`, `stack`) caben y se leen en ambos tamaños.
+- [ ] La lámina `monthly` pasa sus `checks` (oficial + subsidio = sin subsidio),
+      su `validation.vary` (el volumen no es un promedio fijo) y su total anual.
+- [ ] Títulos y contenido de datos comparten eje (`.stage--data`).
+- [ ] Ninguna lámina supera ~120 palabras visibles; el detalle vive en el footnote.
+- [ ] Cada bucle es único, sutil y señala el dato correcto.
+- [ ] `A` pausa/reanuda los bucles; el hint cambia a “Reanudar”.
+- [ ] `prefers-reduced-motion` deja todo visible y quieto.
+- [ ] Footnotes visibles y con fuente.
+- [ ] Logo en topbar y cierre.
+- [ ] Sin errores de consola.
+- [ ] Funciona abriendo el archivo con `file://` y sin internet.
+
+## 11. Deuda conocida (resumen)
+
+Detalle y fixes en `references/audit.md`.
+
+- En táctil la UI es inalcanzable (solo se revela con `mousemove`); no hay swipe.
+- Inter / JetBrains Mono no se cargan (solo fallback del sistema).
+- Sin hash/deep-link, `localStorage`, print/PDF ni notas del orador.
+- Conciliar alcance de `~RD$160–170B` vs `RD$98.1B` / `RD$118–121B`
+  (láminas de subsidio).
+- Metro: `FUENTES.md` usa L1 US$762M + L2A US$813M = US$1,575M; fuentes
+  recientes citan L1 ~US$750M y L2 total ~US$2.3B (L2C US$506M). Reconciliar
+  antes de publicar.
+- “~70% recibe tarifa subsidiada”: no hay publicación oficial 2026; la
+  referencia más sólida es CDEEE 2016. No usar como dato duro.
+- Serie semanal de gasolina RD: vacíos feb–abr; no interpolar sin advertirlo.
+- La tabla maestra (09) ya tiene 7 columnas; vigilar densidad a 1366×768.
+- Factura de junio 2026 (438 kWh): el período declarado se solapa con mayo; la
+  lámina 25 lo advierte en el footnote. No presentar la serie como medida
+  perfecta.
+- El Niño 2026 es contexto del pico de verano, no una relación causal medida en
+  la factura. La fuente es NOAA CPC (12 nov 2026).
+
+## 12. Promoción a global (cuando se apruebe)
+
+Copiar esta carpeta a `~/.config/opencode/skills/dd-presentation-racionalitico/`
+y mantener la copia del proyecto como fuente de verdad, o symlinkear. No
+mantener dos copias divergentes: primero se afina aquí, luego se promueve.

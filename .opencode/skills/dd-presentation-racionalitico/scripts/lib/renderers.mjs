@@ -1,0 +1,1820 @@
+/**
+ * Renderers de láminas.
+ *
+ * Cada renderer recibe (slide, ctx) y devuelve:
+ *   { sectionClasses: string[], body: string }
+ *
+ * El CSS y el JS viven en el shell canónico. Aquí solo se produce el HTML de
+ * las láminas con las clases existentes. Si necesitas un componente nuevo,
+ * primero vive en el deck canónico y en design-system.md.
+ */
+
+import { esc, rich, richInline, plain, attr } from './util.mjs';
+import { WORLD_LAND_PATHS, WORLD_VIEW, projectWorld } from './world-land.mjs';
+
+const d = (n) => (n > 0 ? ` d${Math.min(n, 4)}` : '');
+
+function linesOf(value, fallback = []) {
+  if (Array.isArray(value)) return value;
+  if (typeof value === 'string') return value.split('\n');
+  return fallback;
+}
+
+function lineText(line) {
+  if (line && typeof line === 'object') return line.text ?? '';
+  return line ?? '';
+}
+
+function lineClass(line, index, total, accentLast) {
+  if (line && typeof line === 'object' && line.tone) {
+    return { dim: 'dim', red: 'red', paper: 'paper', ink: 'ink' }[line.tone] || '';
+  }
+  return accentLast && index === total - 1 ? 'red' : '';
+}
+
+/* Paleta de series: el sistema es monocromo + acento rojo.
+   Nunca se introducen verdes/azules ajenos a la marca. */
+const SERIES_TONES = {
+  text: 'var(--text)',
+  'text-sec': 'var(--text-sec)',
+  muted: 'var(--muted)',
+  accent: 'var(--accent)',
+  faint: 'var(--border)',
+};
+const SERIES_ORDER = ['text', 'muted', 'accent', 'faint'];
+
+function toneColor(tone, index = 0) {
+  return SERIES_TONES[tone] || SERIES_TONES[SERIES_ORDER[index % SERIES_ORDER.length]];
+}
+
+function toneClass(tone, index = 0) {
+  const key = SERIES_TONES[tone] ? tone : SERIES_ORDER[index % SERIES_ORDER.length];
+  return key === 'text-sec' ? 'text' : key;
+}
+
+function n(value) {
+  const x = Number(value);
+  return Number.isFinite(x) ? x : 0;
+}
+
+/* Límites de eje legibles: evita 42.01 / 19.45 en las etiquetas. */
+function niceBounds(min, max, ticks = 8) {
+  const span = max - min || 1;
+  const raw = span / ticks;
+  const mag = Math.pow(10, Math.floor(Math.log10(raw)));
+  const norm = raw / mag;
+  const step = (norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 2.5 ? 2.5 : norm <= 5 ? 5 : 10) * mag;
+  return {
+    min: Math.floor(min / step) * step,
+    max: Math.ceil(max / step) * step,
+    step,
+  };
+}
+
+
+function footnote(slide, extraClass = 'd2') {
+  if (!slide.footnote) return '';
+  return `        <p class="footnote anim ${extraClass}">${rich(slide.footnote)}</p>\n`;
+}
+
+function titleBlock(copy, opts = {}) {
+  // Sin kicker/eyebrow: el estilo del autor es minimalista. La jerarquía
+  // empieza en el titular; una micro-etiqueta mono sobre él es ruido (AI slop).
+  const parts = [];
+  if (copy.title) {
+    const style = opts.titleStyle ? ` style="${opts.titleStyle}"` : '';
+    parts.push(`        <h2 class="title anim"${style}>${rich(copy.title)}</h2>`);
+  }
+  if (copy.sub) {
+    const style = opts.subStyle ? ` style="${opts.subStyle}"` : '';
+    parts.push(`        <p class="sub anim d1"${style}>${rich(copy.sub)}</p>`);
+  }
+  return parts.length ? parts.join('\n') + '\n' : '';
+}
+
+/* ------------------------------------------------------------------ */
+/* Portada                                                             */
+/* ------------------------------------------------------------------ */
+
+function cover(slide, ctx) {
+  const c = slide.copy;
+  const headline = c.headline || ctx.spec.shortTitle || ctx.spec.title;
+  return {
+    body: `      <div class="stage">
+        <h1 class="hero anim">${rich(headline)}</h1>
+${c.sub ? `        <p class="sub anim d1">${rich(c.sub)}</p>\n` : ''}        <div class="red-rule anim d2"></div>
+${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Tesis (texto + isotipo)                                             */
+/* ------------------------------------------------------------------ */
+
+function thesis(slide, ctx) {
+  const c = slide.copy;
+  const lines = linesOf(c.lines, ['EL DATO', 'VENCE AL', '**RELATO.**']);
+  const dark = ctx.asset('isotipo-dark.png');
+  const light = ctx.asset('isotipo-light.png');
+  const copy = lines
+    .map((line, i) => `          <div class="hero anim${d(i)}" style="line-height: 1;">${rich(lineText(line))}</div>`)
+    .join('\n');
+
+  return {
+    body: `      <div class="stage stage--ed">
+        <div class="thesis-grid">
+          <div class="thesis-copy">
+${copy}
+          </div>
+          <div class="thesis-mark-wrap anim d2">
+            <img class="thesis-mark thesis-mark--dark" src="${dark}" alt="" aria-hidden="true" />
+            <img class="thesis-mark thesis-mark--light" src="${light}" alt="" aria-hidden="true" />
+          </div>
+        </div>
+${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Statement / panel                                                   */
+/* ------------------------------------------------------------------ */
+
+function statementBody(slide, panel) {
+  const c = slide.copy;
+  const lines = linesOf(c.lines, c.text ? [c.text] : ['']);
+  const accentLast = c.accentLast !== false;
+  const spans = lines
+    .map((line, i) => {
+      const cls = lineClass(line, i, lines.length, accentLast);
+      return `          <span${cls ? ` class="${cls}"` : ''}>${rich(lineText(line))}</span>`;
+    })
+    .join('\n');
+  const sizeStyle = c.size ? ` style="font-size: ${attr(c.size)};"` : '';
+  const metrics = Array.isArray(c.metrics) && c.metrics.length
+    ? `        <div class="stmt-metrics anim d1">
+${c.metrics.map((m) => `          <div class="stmt-metric"><b>${rich(m.value)}</b><span>${rich(m.label)}</span></div>`).join('\n')}
+        </div>
+`
+    : '';
+  const foot = c.footnote || slide.footnote
+    ? `        <p class="stmt-foot anim d2">${rich(c.footnote || slide.footnote)}</p>\n`
+    : '';
+
+  return `      <div class="stmt${panel ? ' stmt--panel' : ''}">
+        <div class="stmt-lines anim"${sizeStyle}>
+${spans}
+        </div>
+${metrics}${foot}      </div>
+`;
+}
+
+function statement(slide) {
+  return { body: statementBody(slide, false) };
+}
+
+function panel(slide) {
+  return { body: statementBody(slide, true) };
+}
+
+/* ------------------------------------------------------------------ */
+/* Métricas (KPI strip)                                                */
+/* ------------------------------------------------------------------ */
+
+function metrics(slide) {
+  const c = slide.copy;
+  const items = Array.isArray(c.items) ? c.items : [];
+  const strip = items.length
+    ? `        <div class="kpi-strip">
+${items.map((item, i) => `          <div class="kpi anim${d(i)}${item.accent ? ' kpi--accent' : ''}">
+            <div class="kpi-label">${rich(item.label)}</div>
+            <div class="kpi-num">${rich(item.value)}${item.unit ? `<span class="unit">${rich(item.unit)}</span>` : ''}</div>
+            ${item.sub ? `<div class="kpi-sub">${rich(item.sub)}</div>` : ''}
+          </div>`).join('\n')}
+        </div>
+`
+    : '';
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}${strip}${c.note ? `        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .9rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Tabla                                                               */
+/* ------------------------------------------------------------------ */
+
+function table(slide) {
+  const c = slide.copy;
+  const columns = Array.isArray(c.columns) ? c.columns : [];
+  const rows = Array.isArray(c.rows) ? c.rows : [];
+  const alignOf = (col) => {
+    const value = col && typeof col === 'object' ? col.align : null;
+    return ['left', 'center', 'right'].includes(value) ? ` style="text-align: ${value}"` : '';
+  };
+  const head = columns.length
+    ? `          <thead>
+            <tr>${columns.map((col) => `<th${alignOf(col)}>${rich(typeof col === 'object' ? col.label : col)}</th>`).join('')}</tr>
+          </thead>
+`
+    : '';
+  const body = rows.length
+    ? `          <tbody>
+${rows.map((row) => {
+  const cells = Array.isArray(row) ? row : row.cells || [];
+  const cls = !Array.isArray(row) && row.highlight ? ' class="row-hi"' : '';
+  return `            <tr${cls}>${cells.map((cell, i) => `<td${alignOf(columns[i])}>${rich(cell)}</td>`).join('')}</tr>`;
+}).join('\n')}
+          </tbody>
+`
+    : '';
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <table class="data-table anim d1">
+${head}${body}        </table>
+${c.note ? `        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .86rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Tabla mensual (precio, subsidio y volumen)                          */
+/* ------------------------------------------------------------------ */
+
+function monthly(slide) {
+  const c = slide.copy;
+  const groups = Array.isArray(c.groups) ? c.groups : [];
+  const months = Array.isArray(c.months) ? c.months : [];
+  const columns = groups.flatMap((group) =>
+    Array.isArray(group.columns) ? group.columns : []
+  );
+
+  const labelOf = (col) => (col && typeof col === 'object' ? col.label : col);
+  const keyOf = (col) => (col && typeof col === 'object' ? col.key : col);
+  const alignOf = (col) => {
+    const value = col && typeof col === 'object' ? col.align : null;
+    return ['left', 'center', 'right'].includes(value)
+      ? ` style="text-align: ${value}"`
+      : '';
+  };
+
+  const groupHeads = groups
+    .map((group) => {
+      const cols = Array.isArray(group.columns) ? group.columns : [];
+      const unit = group.unit ? `<span>${rich(group.unit)}</span>` : '';
+      const align = ['left', 'center', 'right'].includes(group.align)
+        ? group.align
+        : 'center';
+      return `<th colspan="${cols.length}" style="text-align:${align};">${rich(
+        group.label || ''
+      )}${unit}</th>`;
+    })
+    .join('\n                ');
+
+  const columnHeads = columns
+    .map((col) => {
+      const sub = col && typeof col === 'object' && col.sub
+        ? `<span>${rich(col.sub)}</span>`
+        : '';
+      return `<th${alignOf(col)}>${rich(labelOf(col) || '')}${sub}</th>`;
+    })
+    .join('\n                ');
+
+  const body = months
+    .map((month) => {
+      const classes = [];
+      if (month.peak) classes.push('is-peak');
+      if (month.now) classes.push('is-now');
+      if (month.projected) classes.push('is-proj');
+      if (month.class) classes.push(month.class);
+      const cells = columns
+        .map((col) => {
+          const key = keyOf(col);
+          const value =
+            month[key] ?? (month.values && month.values[key]) ?? '—';
+          return `<td${alignOf(col)}>${rich(String(value))}</td>`;
+        })
+        .join('');
+      const cls = classes.length ? ` class="${classes.join(' ')}"` : '';
+      return `          <tr${cls}><td>${rich(month.month || '')}</td>${cells}</tr>`;
+    })
+    .join('\n');
+
+  const total = c.total && typeof c.total === 'object' ? c.total : null;
+  let totalRow = '';
+  if (total) {
+    const rawValues = total.values;
+    const values = Array.isArray(rawValues)
+      ? rawValues
+      : rawValues && typeof rawValues === 'object'
+        ? columns
+            .slice(-Object.keys(rawValues).length)
+            .map((col) => rawValues[keyOf(col)] ?? '—')
+        : [];
+    const span = 1 + columns.length - values.length;
+    const cells = values
+      .map((value, i) => {
+        const col = columns[columns.length - values.length + i];
+        return `<td${alignOf(col)}>${rich(String(value))}</td>`;
+      })
+      .join('');
+    totalRow = `              <tr class="is-total"><td colspan="${span}" style="text-align:right;">${rich(
+      total.label || ''
+    )}</td>${cells}</tr>\n`;
+  }
+
+  const insight = c.insight
+    ? `        <div class="ed-insight ed-insight--plain anim d2"${
+        c.insightStyle
+          ? ` style="${attr(c.insightStyle)}"`
+          : ' style="margin-top: clamp(10px, 1.5vh, 16px);"'
+      }><div>${rich(c.insight)}</div></div>\n`
+    : '';
+
+  return {
+    body: `      <div class="stage stage--data fuel-monthly">
+${titleBlock(c, { titleStyle: c.titleStyle, subStyle: c.subStyle })}        <div class="fuel-table-wrap anim d1">
+          <table class="fuel-table">
+            <thead>
+              <tr>
+                <th rowspan="2">${rich(c.monthLabel || 'Mes')}</th>
+                ${groupHeads}
+              </tr>
+              <tr>
+                ${columnHeads}
+              </tr>
+            </thead>
+            <tbody>
+${body}
+${totalRow}            </tbody>
+          </table>
+        </div>
+${insight}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Barras horizontales (HTML)                                          */
+/* ------------------------------------------------------------------ */
+
+function hbars(slide) {
+  const c = slide.copy;
+  const bars = Array.isArray(c.bars) ? c.bars : [];
+  const hasMeta = bars.some((bar) => bar.meta != null) || c.metaLabel != null;
+  const compact = c.compact ? ' hbars--compact' : '';
+  const max = Number(c.max) > 0 ? Number(c.max) : 100;
+  const minWidth = Number(c.minWidth) > 0 ? Number(c.minWidth) : 0;
+  const benchmark = c.benchmark != null ? Math.max(0, Math.min(100, (Number(c.benchmark) / max) * 100)) : null;
+  const header = c.header
+    ? `          <div class="hbar hbar--header">
+            <div class="hbar-label">${rich(c.labelLabel || 'País')}</div>
+            ${hasMeta ? `<div class="hbar-meta">${rich(c.metaLabel || 'Población')}</div>` : ''}
+            <div class="hbar-track" aria-hidden="true"></div>
+            <div class="hbar-val">${rich(c.valueLabel || 'Tasa')}</div>
+          </div>
+`
+    : '';
+  const html = bars.map((bar, i) => {
+    const rawWidth = Math.max(0, Math.min(100, (Number(bar.value) / max) * 100));
+    const width = rawWidth > 0 ? Math.max(minWidth, rawWidth) : 0;
+    const fillClass = bar.accent ? ' hbar-fill--accent' : bar.muted ? ' hbar-fill--muted' : '';
+    const loop = bar.loop ? ' loop-glow' : '';
+    const delay = bar.delay != null ? bar.delay : 0.05 + i * 0.12;
+    const rank = bar.rank != null ? `<span class="hbar-rank">${esc(bar.rank)}</span>` : '';
+    const icon = bar.icon ? `<span class="hbar-icon">${esc(bar.icon)}</span>` : '';
+    const meta = hasMeta ? `<div class="hbar-meta">${rich(bar.meta ?? '')}</div>` : '';
+    const mark = benchmark != null && bar.benchmark !== false
+      ? `<span class="hbar-benchmark" style="left: ${benchmark.toFixed(2)}%;"></span>`
+      : '';
+    return `          <div class="hbar">
+            <div class="hbar-label">${rank}${icon}${rich(bar.label)}${bar.sub ? `<small>${rich(bar.sub)}</small>` : ''}</div>
+            ${meta}<div class="hbar-track"><div class="hbar-fill${fillClass}${loop}" style="width: ${width.toFixed(2)}%; --d: ${delay}s;${bar.loop ? ' --delay: 1.6s;' : ''}"></div>${mark}</div>
+            <div class="hbar-val">${rich(bar.display ?? bar.value)}${bar.delta ? `<span class="delta${bar.up ? ' up' : ''}">${rich(bar.delta)}</span>` : ''}</div>
+          </div>`;
+  }).join('\n');
+
+  const benchLabel = benchmark != null && c.benchmarkLabel
+    ? `        <div class="hbar-benchmark-label anim d2">Referencia: ${rich(c.benchmarkLabel)}</div>\n`
+    : '';
+  const benchLegend = benchmark != null && c.benchmarkLabel && c.benchmarkPosition === 'top'
+    ? `        <div class="hbar-legend anim d1"><span class="hbar-legend__tick"></span>${rich(c.benchmarkLabel)}</div>\n`
+    : '';
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}${benchLegend}        <div class="hbars${hasMeta ? ' hbars--meta' : ''}${compact} anim d1">
+${header}${html}
+        </div>
+${c.benchmarkPosition === 'top' ? '' : benchLabel}${c.note ? `        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .88rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Flujos por cuellos de botella (SVG)                                 */
+/* ------------------------------------------------------------------ */
+
+function flows(slide) {
+  const c = slide.copy;
+  const items = Array.isArray(c.items) ? c.items : [];
+  const W = 900;
+  const rowH = 76;
+  const top = 30;
+  const left = 208;
+  const right = 116;
+  const max = Math.max(...items.map((it) => n(it.value)), 1);
+  const maxThick = Number(c.maxThick) > 0 ? Number(c.maxThick) : 26;
+  const minThick = Number(c.minThick) > 0 ? Number(c.minThick) : 7;
+  const H = top + items.length * rowH + 10;
+  const rows = items.map((it, i) => {
+    const y = top + i * rowH;
+    const thick = minThick + (n(it.value) / max) * (maxThick - minThick);
+    const accent = it.accent ? ' flow-row--accent' : '';
+    const delay = (0.08 + i * 0.12).toFixed(2);
+    const color = it.accent ? 'var(--accent)' : 'var(--text)';
+    return `          <g class="flow-row${accent}" style="--d: ${delay}s;">
+            <text x="0" y="${y + 7}" fill="${color}" font-size="15" font-weight="800">${esc(it.label)}</text>
+            ${it.sub ? `<text x="0" y="${y + 26}" fill="var(--muted)" font-size="11.5">${esc(it.sub)}</text>` : ''}
+            <rect x="${left}" y="${(y - thick / 2 - 7).toFixed(1)}" width="${W - left - right}" height="${(thick + 14).toFixed(1)}" rx="${((thick + 14) / 2).toFixed(1)}" fill="var(--surface)"/>
+            <line class="flow-line" x1="${left + 14}" y1="${y}" x2="${W - right - 14}" y2="${y}" stroke="${color}" stroke-width="${thick.toFixed(1)}"/>
+            <text x="${W - 2}" y="${y + 7}" text-anchor="end" fill="${color}" font-size="20" font-weight="900" class="mono">${esc(it.display ?? it.value)}</text>
+            <text x="${W - 2}" y="${y + 25}" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">${esc(it.share || c.unit || 'mb/d')}</text>
+          </g>`;
+  }).join('\n');
+
+  const scale = c.scale
+    ? `        <p class="circle-scale anim d2">${rich(c.scale)}</p>\n`
+    : '';
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="chart-wrap anim d1" style="margin-top: var(--space-4);">
+          <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="${attr(c.title || slide.title)}">
+${rows}
+          </svg>
+        </div>
+${scale}${c.note ? `        <p class="sub anim d3" style="margin-top: var(--space-3); font-size: .88rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Mapa de cuellos de botella (mundo + leyenda)                        */
+/* ------------------------------------------------------------------ */
+
+function chokeMap(slide) {
+  const c = slide.copy;
+  const points = Array.isArray(c.points) ? c.points : [];
+  const countries = Array.isArray(c.countries) ? c.countries : [];
+  const home = c.home && typeof c.home === 'object' ? c.home : null;
+  const view = Array.isArray(c.view) && c.view.length === 4
+    ? c.view.map(Number)
+    : [0, 0, WORLD_VIEW.width, WORLD_VIEW.height];
+
+  const land = WORLD_LAND_PATHS.map((p) => `            <path d="${p}" />`).join('\n');
+
+  const countryMarks = countries.map((p, i) => {
+    const { x, y } = projectWorld(Number(p.lon), Number(p.lat));
+    const dx = Number(p.dx) || 0;
+    const dy = Number(p.dy) || 0;
+    const anchor = ['start', 'middle', 'end'].includes(p.anchor) ? p.anchor : 'start';
+    const r = Number(p.r) || 2.2;
+    const delay = (0.2 + i * 0.035).toFixed(2);
+    const leader = p.leader
+      ? `\n              <line class="choke-country__leader" x1="${x.toFixed(1)}" y1="${y.toFixed(1)}" x2="${(x + dx).toFixed(1)}" y2="${(y + dy).toFixed(1)}" />`
+      : '';
+    const lineHeight = Number(p.lineHeight) || 13;
+    const label = String(p.label || '')
+      .split('\n')
+      .map((line, li) => `<tspan x="${(x + dx).toFixed(1)}"${li ? ` dy="${lineHeight}"` : ''}>${esc(line)}</tspan>`)
+      .join('');
+    return `            <g class="choke-country" style="--d: ${delay}s;">${leader}
+              <circle class="choke-country__dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" />
+              <text class="choke-country__label" x="${(x + dx).toFixed(1)}" y="${(y + dy).toFixed(1)}" text-anchor="${anchor}">${label}</text>
+            </g>`;
+  }).join('\n');
+
+  const homeMark = home
+    ? (() => {
+        const { x, y } = projectWorld(Number(home.lon), Number(home.lat));
+        const dx = Number(home.dx) || 0;
+        const dy = Number(home.dy) || 0;
+        const anchor = ['start', 'middle', 'end'].includes(home.anchor) ? home.anchor : 'start';
+        return `            <g class="choke-home" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+              <circle class="choke-home__ring" r="4.6" />
+              <circle class="choke-home__dot" r="3.1" />
+              <text class="choke-home__label" x="${dx}" y="${dy}" text-anchor="${anchor}">${esc(home.label || 'RD')}</text>
+            </g>`;
+      })()
+    : '';
+
+  const discreet = c.variant === 'discreet';
+  const markers = points.map((p, i) => {
+    const { x, y } = projectWorld(Number(p.lon), Number(p.lat));
+    const accent = p.accent ? ' choke-point--accent' : '';
+    const delay = (0.14 + i * 0.09).toFixed(2);
+    if (discreet) {
+      // Punto pequeño sobre el lugar real, línea fina y número al final.
+      // Evita el círculo grande con el número descentrado.
+      const dx = Number(p.dx) || 0;
+      const dy = Number(p.dy) || 0;
+      const anchor = dx > 0 ? 'start' : dx < 0 ? 'end' : 'middle';
+      const tx = dx + (dx > 0 ? 4 : dx < 0 ? -4 : 0);
+      return `            <g class="choke-point choke-point--discreet${accent}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--d: ${delay}s;">
+              <line class="choke-point__leader" x1="0" y1="0" x2="${dx.toFixed(1)}" y2="${dy.toFixed(1)}" />
+              <circle class="choke-point__dot" r="2.8" />
+              <text class="choke-point__num" x="${tx.toFixed(1)}" y="${(dy + 3.5).toFixed(1)}" text-anchor="${anchor}">${i + 1}</text>
+            </g>`;
+    }
+    const r = Number(p.r) || 13;
+    return `            <g class="choke-point${accent}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" style="--d: ${delay}s;">
+              <circle class="choke-point__ping" r="${r}" />
+              <circle class="choke-point__dot" r="${r}" />
+              <text class="choke-point__num" y="0.5">${i + 1}</text>
+            </g>`;
+  }).join('\n');
+
+  const legend = points.map((p, i) => {
+    const accent = p.accent ? ' choke-legend__item--accent' : '';
+    return `          <div class="choke-legend__item${accent}">
+            <span class="choke-legend__num">${i + 1}</span>
+            <div class="choke-legend__body">
+              <b>${rich(p.label || '')}${p.detail ? ` <span class="choke-legend__detail">${rich(p.detail)}</span>` : ''}</b>
+              <small>${rich(p.share || '')}</small>
+              ${p.note ? `<small class="choke-legend__note">${rich(p.note)}</small>` : ''}
+            </div>
+          </div>`;
+  }).join('\n');
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="map-layout anim d1">
+          <div class="choke-map">
+            <svg viewBox="${view.join(' ')}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${attr(c.title || slide.title)}">
+              <g class="choke-map__land">
+${land}
+              </g>
+              <g class="choke-countries">
+${countryMarks}
+              </g>
+              <g class="choke-points">
+${markers}
+              </g>
+${homeMark ? `${homeMark}\n` : ''}            </svg>
+          </div>
+          <div class="choke-legend anim d2">
+${legend}
+          </div>
+        </div>
+        <p class="map-scale anim d3">${rich(c.scale || '')}</p>
+${c.note ? `        <p class="sub anim d3" style="margin-top: var(--space-2); font-size: .86rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Barras verticales agrupadas                                         */
+/* ------------------------------------------------------------------ */
+
+function bars(slide) {
+  const c = slide.copy;
+  const items = Array.isArray(c.items) ? c.items : [];
+  const series = Array.isArray(c.series) ? c.series : [];
+  const W = 800;
+  const H = 260;
+  const left = 58;
+  const right = 28;
+  const topY = 34;
+  const bottomY = 208;
+  const usable = bottomY - topY;
+  const values = items.flatMap((it) => (Array.isArray(it.values) ? it.values.map(Number) : [Number(it.value)]));
+  const dataMin = Math.min(0, ...values);
+  const dataMax = Math.max(0, ...values);
+  const min = Number.isFinite(Number(c.min)) ? Number(c.min) : dataMin;
+  const max = Number.isFinite(Number(c.max)) ? Number(c.max) : dataMax;
+  const span = max - min || 1;
+  const baseY = topY + ((max - 0) / span) * usable;
+  const groupW = (W - left - right) / Math.max(1, items.length);
+  const perGroup = items.length && Array.isArray(items[0].values) ? items[0].values.length : 1;
+  const gap = 8;
+  const barW = Math.min(38, Math.max(12, (groupW - 26) / Math.max(1, perGroup)));
+
+  const rects = [];
+  const labels = [];
+  items.forEach((item, gi) => {
+    const vals = Array.isArray(item.values) ? item.values.map(Number) : [Number(item.value)];
+    const groupStart = left + gi * groupW + (groupW - (vals.length * barW + (vals.length - 1) * gap)) / 2;
+    vals.forEach((raw, si) => {
+      const val = n(raw);
+      const h = Math.max(1.5, (Math.abs(val) / span) * usable);
+      const x = groupStart + si * (barW + gap);
+      const pos = val >= 0;
+      const y = pos ? baseY - h : baseY;
+      const tone = item.tone || (item.accent && si === vals.length - 1 ? 'accent' : SERIES_ORDER[si % SERIES_ORDER.length]);
+      const fill = toneColor(tone, si);
+      const delay = (0.04 + gi * 0.06 + si * 0.05).toFixed(2);
+      const loop = item.loop ? ' loop-glow' : '';
+      const loopDelay = item.loop ? ' --delay: 1.6s;' : '';
+      rects.push(`            <rect class="svg-bar${loop}" style="--d: ${delay}s;${loopDelay}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}"/>`);
+      const labelY = pos ? y - 6 : y + h + 13;
+      rects.push(`            <text x="${(x + barW / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${fill}" font-size="9.5" font-weight="800" class="mono">${esc(formatNum(val))}${c.unit ? esc(c.unit) : ''}</text>`);
+    });
+    labels.push(`            <text x="${(left + gi * groupW + groupW / 2).toFixed(1)}" y="${H - 22}" text-anchor="middle" fill="var(--text-sec)" font-size="10.5" class="mono">${esc(item.label)}</text>`);
+  });
+
+  const grid = [0, 0.5, 1].map((t) => {
+    const gv = max - span * t;
+    const gy = topY + t * usable;
+    return `            <line x1="${left}" y1="${gy.toFixed(1)}" x2="${W - right}" y2="${gy.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 6"/>
+            <text x="${left - 10}" y="${(gy + 3).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="9.5" class="mono">${esc(formatNum(gv))}</text>`;
+  }).join('\n');
+
+  const zeroLabel = c.zeroLabel
+    ? `            <text x="${left - 10}" y="${(baseY + 3).toFixed(1)}" text-anchor="end" fill="var(--accent)" font-size="9.5" font-weight="800" class="mono">${esc(c.zeroLabel)}</text>`
+    : '';
+
+  const legend = series.length
+    ? `        <div class="chart-legend anim d2" style="max-width: 820px;">
+${series.map((s, i) => `          <div class="mono" style="font-size: .72rem; font-weight: 800; color: ${toneColor(SERIES_ORDER[i % SERIES_ORDER.length], i)};">${esc(s)}</div>`).join('\n')}
+        </div>
+`
+    : '';
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="chart-wrap anim d1">
+          <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="${attr(c.title || slide.title)}">
+${grid}
+            <line x1="${left}" y1="${baseY.toFixed(1)}" x2="${W - right}" y2="${baseY.toFixed(1)}" stroke="var(--text)" stroke-width="1.5"/>
+${zeroLabel}
+${rects.join('\n')}
+${labels.join('\n')}
+          </svg>
+        </div>
+${legend}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Barra de participación 100%                                         */
+/* ------------------------------------------------------------------ */
+
+function sharebar(slide) {
+  const c = slide.copy;
+  const segments = Array.isArray(c.segments) ? c.segments : Array.isArray(c.items) ? c.items : [];
+  const total = Number(c.total) > 0 ? Number(c.total) : segments.reduce((sum, s) => sum + n(s.value), 0) || 1;
+
+  const track = segments.map((seg, i) => {
+    const pct = Math.max(0, Math.min(100, (n(seg.value) / total) * 100));
+    const tone = toneClass(seg.tone, i);
+    const text = pct >= 8 ? esc(seg.barDisplay ?? seg.display ?? `${formatNum(pct)}%`) : '';
+    const loop = seg.loop ? ' loop-glow' : '';
+    const loopDelay = seg.loop ? ' --delay: 1.6s;' : '';
+    return `          <div class="rc-sharebar-seg rc-sharebar-seg--${tone}${loop}" style="width: ${pct.toFixed(3)}%; --d: ${(0.05 + i * 0.1).toFixed(2)}s;${loopDelay}">${text}</div>`;
+  }).join('\n');
+
+  const labels = segments.map((seg, i) => {
+    const pct = (n(seg.value) / total) * 100;
+    const tone = toneClass(seg.tone, i);
+    return `          <div class="rc-sharebar-label${tone === 'accent' ? ' rc-sharebar-label--accent' : ''}">
+            <b>${esc(seg.display ?? `${formatNum(pct)}%`)}</b>
+            <span>${rich(seg.label || '')}</span>
+          </div>`;
+  }).join('\n');
+
+  const aligned = c.connectors === true;
+  const labelCols = segments.map((seg) => `${((n(seg.value) / total) * 100).toFixed(3)}%`).join(' ');
+  const labelStyle = aligned ? ` style="grid-template-columns: ${labelCols};"` : '';
+  const labelClass = aligned ? ' rc-sharebar-labels--aligned' : '';
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="rc-chart anim d1">
+${c.chartTitle ? `          <div class="rc-chart-head"><div class="rc-chart-title">${rich(c.chartTitle)}</div>${c.chartValue ? `<div class="rc-chart-value">${rich(c.chartValue)}</div>` : ''}</div>\n` : ''}          <div class="rc-sharebar">
+            <div class="rc-sharebar-track">
+${track}
+            </div>
+            <div class="rc-sharebar-labels${labelClass}"${labelStyle}>
+${labels}
+            </div>
+          </div>
+        </div>
+${c.insight ? `        <p class="sub anim d2" style="margin-top: 18px; max-width: 82ch;">${rich(c.insight)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Columnas apiladas con total                                         */
+/* ------------------------------------------------------------------ */
+
+function stackbar(slide) {
+  const c = slide.copy;
+  const columns = Array.isArray(c.columns) ? c.columns : [];
+  const totals = columns.map((col) => {
+    const segs = Array.isArray(col.segments) ? col.segments : [];
+    return n(col.value ?? col.totalValue ?? segs.reduce((sum, s) => sum + n(s.value), 0));
+  });
+  const max = Number(c.max) > 0 ? Number(c.max) : Math.max(1, ...totals);
+
+  const html = columns.map((col, ci) => {
+    const segs = Array.isArray(col.segments) ? col.segments : [];
+    const total = totals[ci];
+    const stack = segs.map((seg, si) => {
+      const h = Math.max(0, Math.min(100, (n(seg.value) / max) * 100));
+      const tone = toneClass(seg.tone, si);
+      const ghost = seg.dashed || col.dashed ? ' rc-column-seg--ghost' : '';
+      const text = h >= 9 ? esc(seg.display ?? formatNum(n(seg.value))) : '';
+      return `            <div class="rc-column-seg rc-column-seg--${tone}${ghost}" style="height: ${h.toFixed(2)}%; --d: ${(0.05 + ci * 0.1 + si * 0.06).toFixed(2)}s;">${text}</div>`;
+    }).join('\n');
+    const totalLabel = col.total ?? col.totalDisplay ?? formatNum(total);
+    return `          <div class="rc-column">
+            <div class="rc-column-total${col.accent ? ' rc-column-total--accent' : ''}">${esc(totalLabel)}</div>
+            <div class="rc-column-stack">
+${stack}
+            </div>
+            <div class="rc-column-label">${rich(col.label || '')}${col.sub ? `<small>${rich(col.sub)}</small>` : ''}</div>
+          </div>`;
+  }).join('\n');
+
+  const legendSource = Array.isArray(columns[0]?.segments) ? columns[0].segments : [];
+  const legend = legendSource.length
+    ? `          <div class="rc-legend anim d2" style="justify-content: center; margin-top: 18px;">
+${legendSource.map((seg, i) => {
+      const tone = toneClass(seg.tone, i);
+      return `            <div class="rc-legend-item"><span class="rc-legend-swatch rc-legend-swatch--${tone}"></span>${rich(seg.label)}</div>`;
+    }).join('\n')}
+          </div>\n`
+    : '';
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="rc-chart rc-chart--center anim d1">
+${c.chartTitle ? `          <div class="rc-chart-head"><div class="rc-chart-title">${rich(c.chartTitle)}</div>${c.chartValue ? `<div class="rc-chart-value">${rich(c.chartValue)}</div>` : ''}</div>\n` : ''}          <div class="rc-columns">
+${html}
+          </div>
+${legend}        </div>
+${c.insight ? `        <p class="sub anim d2" style="margin-top: 18px; max-width: 82ch;">${rich(c.insight)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Cascada                                                             */
+/* ------------------------------------------------------------------ */
+
+function waterfall(slide) {
+  const c = slide.copy;
+  const items = Array.isArray(c.items) ? c.items : [];
+  let running = 0;
+  const steps = items.map((item) => {
+    const value = n(item.value);
+    const type = item.type || 'delta';
+    let start = running;
+    let end = running + value;
+    if (type === 'start') {
+      start = 0;
+      end = value;
+    } else if (type === 'total') {
+      start = 0;
+      end = value;
+    }
+    running = end;
+    return { ...item, start, end, value, type };
+  });
+
+  const W = 860;
+  const H = 330;
+  const left = 64;
+  const right = 26;
+  const top = 34;
+  const bottom = 62;
+  const all = steps.flatMap((s) => [s.start, s.end, 0]);
+  const rawMin = Math.min(0, ...all);
+  const rawMax = Math.max(0, ...all);
+  const nice = niceBounds(rawMin, rawMax);
+  const min = c.min != null ? n(c.min) : nice.min;
+  const max = c.max != null ? n(c.max) : nice.max;
+  const span = max - min || 1;
+  const y = (v) => top + ((max - v) / span) * (H - top - bottom);
+  const zeroY = y(0);
+  const groupW = (W - left - right) / Math.max(1, steps.length);
+  const barW = Math.min(72, Math.max(26, groupW * 0.52));
+
+  const bars = [];
+  const connectors = [];
+  const labels = [];
+  steps.forEach((step, i) => {
+    const x = left + i * groupW + (groupW - barW) / 2;
+    const yTop = y(Math.max(step.start, step.end));
+    const yBottom = y(Math.min(step.start, step.end));
+    const h = Math.max(2, yBottom - yTop);
+    const tone = step.tone || (step.type === 'total' ? 'accent' : step.type === 'start' ? 'text' : step.value < 0 ? 'accent' : 'muted');
+    const fill = toneColor(tone, i);
+    const loop = step.loop ? ' loop-glow' : '';
+    const loopDelay = step.loop ? ' --delay: 1.6s;' : '';
+    bars.push(`            <rect class="svg-bar${loop}" style="--d: ${(0.05 + i * 0.08).toFixed(2)}s;${loopDelay}" x="${x.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${fill}"/>`);
+    const labelY = step.value >= 0 ? yTop - 7 : yBottom + 15;
+    const display = step.display ?? `${step.value > 0 && step.type === 'delta' ? '+' : ''}${formatNum(step.value)}${c.unit || ''}`;
+    bars.push(`            <text x="${(x + barW / 2).toFixed(1)}" y="${labelY.toFixed(1)}" text-anchor="middle" fill="${fill}" font-size="10.5" font-weight="900" class="mono">${esc(display)}</text>`);
+    labels.push(`            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 26}" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">${esc(step.label || '')}</text>`);
+    if (step.detail) {
+      labels.push(`            <text x="${(x + barW / 2).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="8.5" class="mono">${esc(step.detail)}</text>`);
+    }
+    if (i < steps.length - 1) {
+      const nextX = left + (i + 1) * groupW + (groupW - barW) / 2;
+      const cy = y(step.end);
+      connectors.push(`            <line x1="${(x + barW).toFixed(1)}" y1="${cy.toFixed(1)}" x2="${nextX.toFixed(1)}" y2="${cy.toFixed(1)}" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>`);
+    }
+  });
+
+  const grid = [0, 0.5, 1].map((t) => {
+    const gv = max - span * t;
+    const gy = top + t * (H - top - bottom);
+    return `            <line x1="${left}" y1="${gy.toFixed(1)}" x2="${W - right}" y2="${gy.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 6"/>
+            <text x="${left - 10}" y="${(gy + 3).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="9.5" class="mono">${esc(formatNum(gv))}</text>`;
+  }).join('\n');
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="chart-wrap anim d1" style="max-width: 1060px;">
+          <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="${attr(c.title || slide.title)}">
+${grid}
+${connectors.join('\n')}
+${bars.join('\n')}
+${labels.join('\n')}
+            <line x1="${left}" y1="${zeroY.toFixed(1)}" x2="${W - right}" y2="${zeroY.toFixed(1)}" stroke="var(--text)" stroke-width="1.5"/>
+          </svg>
+        </div>
+${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Matriz de puntos / waffle                                           */
+/* ------------------------------------------------------------------ */
+
+function dots(slide) {
+  const c = slide.copy;
+
+  if (c.mode === 'waffle') {
+    const segments = Array.isArray(c.segments) ? c.segments : [];
+    const cells = [];
+    for (const [i, seg] of segments.entries()) {
+      const count = Math.round(n(seg.value));
+      for (let k = 0; k < count; k += 1) cells.push({ tone: toneClass(seg.tone, i), label: seg.label });
+    }
+    while (cells.length < 100) cells.push({ tone: 'faint', label: '' });
+    const grid = cells.slice(0, 100).map((cell, i) => {
+      const delay = (0.01 * i).toFixed(2);
+      return `            <span class="rc-dot rc-dot--${cell.tone}" style="--d: ${delay}s;" title="${attr(cell.label)}"></span>`;
+    }).join('\n');
+    const legend = segments.map((seg, i) => {
+      const tone = toneClass(seg.tone, i);
+      return `          <div class="rc-legend-item"><span class="rc-legend-swatch rc-legend-swatch--${tone}"></span>${rich(seg.label)} · ${esc(seg.display ?? `${formatNum(n(seg.value))}%`)}</div>`;
+    }).join('\n');
+    return {
+      body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="rc-chart rc-chart--center anim d1">
+${c.chartTitle ? `          <div class="rc-chart-head"><div class="rc-chart-title">${rich(c.chartTitle)}</div></div>\n` : ''}          <div class="rc-dots-grid" style="grid-template-columns: repeat(10, auto); justify-content: center;">
+${grid}
+          </div>
+          <div class="rc-legend" style="justify-content: center; margin-top: 18px;">
+${legend}
+          </div>
+        </div>
+${c.note ? `        <p class="sub anim d2" style="margin-top: 16px; font-size: .86rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+    };
+  }
+
+  const groups = Array.isArray(c.groups) ? c.groups : [];
+  const columns = Number(c.columns) > 0 ? Number(c.columns) : 10;
+  const globalPerUnit = n(c.perUnit) || 1;
+  const filledFor = (group) => Math.max(0, Math.round(n(group.value) / (n(group.perUnit) || globalPerUnit)));
+  const maxFilled = Math.max(1, ...groups.map(filledFor));
+
+  const html = groups.map((group, gi) => {
+    const filled = filledFor(group);
+    const total = c.empty ? Math.max(filled, n(group.max) || maxFilled) : filled;
+    const tone = toneClass(group.tone, gi);
+    const loop = group.loop ? ' loop-glow' : '';
+    const loopDelay = group.loop ? ' --delay: 1.6s;' : '';
+    const cells = [];
+    for (let i = 0; i < total; i += 1) {
+      const isFilled = i < filled;
+      cells.push(`            <span class="rc-dot rc-dot--${isFilled ? tone : 'ghost'}${isFilled ? loop : ''}" style="--d: ${(0.01 * i).toFixed(2)}s;${isFilled ? loopDelay : ''}"></span>`);
+    }
+    return `          <div class="rc-dots-group">
+            <div class="rc-dots-head"><b>${esc(group.display ?? formatNum(n(group.value)))}${esc(group.unit || '')}</b><span>${rich(group.label || '')}${group.sub ? ` · ${rich(group.sub)}` : ''}</span></div>
+            <div class="rc-dots-grid" style="grid-template-columns: repeat(${columns}, auto);">
+${cells.join('\n')}
+            </div>
+          </div>`;
+  }).join('\n');
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="rc-chart anim d1">
+${c.chartTitle ? `          <div class="rc-chart-head"><div class="rc-chart-title">${rich(c.chartTitle)}</div>${c.chartValue ? `<div class="rc-chart-value">${rich(c.chartValue)}</div>` : ''}</div>\n` : ''}          <div class="rc-dots">
+${html}
+          </div>
+${c.perUnitLabel ? `          <div class="rc-dots-foot" style="margin-top: 16px;">${rich(c.perUnitLabel)}</div>\n` : ''}        </div>
+${c.note ? `        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .86rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Rangos / gantt / lollipop                                           */
+/* ------------------------------------------------------------------ */
+
+function ranges(slide) {
+  const c = slide.copy;
+  const rows = Array.isArray(c.rows) ? c.rows : [];
+  const all = rows.flatMap((r) => {
+    const vals = [r.from, r.to, r.marker, ...(Array.isArray(r.markers) ? r.markers.map((m) => m.value ?? m) : [])];
+    return vals.filter((v) => v != null).map(n);
+  });
+  const min = c.min != null ? n(c.min) : Math.min(...all, 0);
+  const max = c.max != null ? n(c.max) : Math.max(...all, 1);
+  const span = max - min || 1;
+  const pct = (v) => ((n(v) - min) / span) * 100;
+  const lollipop = c.mode === 'lollipop';
+
+  const html = rows.map((row, i) => {
+    const from = n(row.from);
+    const to = n(row.to);
+    const left = Math.min(pct(from), pct(to));
+    const width = Math.max(0.5, Math.abs(pct(to) - pct(from)));
+    const tone = toneClass(row.tone, i);
+    const ghost = row.dashed ? ' rc-range-bar--ghost' : '';
+    const bar = lollipop
+      ? `            <div class="rc-range-bar rc-range-bar--line rc-range-bar--${tone}" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; --d: ${(0.05 + i * 0.08).toFixed(2)}s;"></div>
+            <span class="rc-range-marker" style="left: ${pct(from).toFixed(2)}%;"></span>
+            <span class="rc-range-marker" style="left: ${pct(to).toFixed(2)}%;"></span>`
+      : `            <div class="rc-range-bar rc-range-bar--${tone}${ghost}" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; --d: ${(0.05 + i * 0.08).toFixed(2)}s;"></div>`;
+    const markers = Array.isArray(row.markers)
+      ? row.markers.map((m) => {
+        const value = n(m.value ?? m);
+        return `<span class="rc-range-marker" style="left: ${pct(value).toFixed(2)}%; background: ${toneColor(m.tone || 'accent', 2)};"></span>`;
+      }).join('')
+      : row.marker != null
+        ? `<span class="rc-range-marker" style="left: ${pct(row.marker).toFixed(2)}%;"></span>`
+        : '';
+    return `          <div class="rc-range">
+            <div class="rc-range-label">${rich(row.label || '')}${row.sub ? `<small>${rich(row.sub)}</small>` : ''}</div>
+            <div class="rc-range-track">
+${bar}${markers}
+            </div>
+          </div>`;
+  }).join('\n');
+
+  const ticks = Array.isArray(c.ticks) && c.ticks.length
+    ? c.ticks
+    : [min, min + span / 2, max];
+  const tickLabels = Array.isArray(c.tickLabels) ? c.tickLabels : [];
+  const scale = ticks.map((t, i) => {
+    const label = tickLabels[i] != null
+      ? tickLabels[i]
+      : `${formatNum(t)}${c.unit ? ` ${c.unit}` : ''}`;
+    return `<span>${esc(label)}</span>`;
+  }).join('');
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="rc-chart anim d1">
+${c.chartTitle ? `          <div class="rc-chart-head"><div class="rc-chart-title">${rich(c.chartTitle)}</div>${c.chartValue ? `<div class="rc-chart-value">${rich(c.chartValue)}</div>` : ''}</div>\n` : ''}          <div class="rc-ranges">
+${html}
+          </div>
+          <div class="rc-range-scale">${scale}</div>
+        </div>
+${c.note ? `        <p class="sub anim d2" style="margin-top: 16px; font-size: .86rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Mapa de calor                                                       */
+/* ------------------------------------------------------------------ */
+
+function heatmap(slide) {
+  const c = slide.copy;
+  const columns = Array.isArray(c.columns) ? c.columns : [];
+  const rows = Array.isArray(c.rows) ? c.rows : [];
+  const cellValue = (cell) => (cell && typeof cell === 'object' ? n(cell.value) : n(cell));
+  const all = rows.flatMap((row) => (Array.isArray(row.cells) ? row.cells.map(cellValue) : []));
+  const min = c.min != null ? n(c.min) : Math.min(...all);
+  const max = c.max != null ? n(c.max) : Math.max(...all);
+  const span = max - min || 1;
+
+  const head = columns.length
+    ? `          <thead><tr><th>${esc(c.rowLabel || '')}</th>${columns.map((col) => `<th>${rich(typeof col === 'object' ? col.label : col)}</th>`).join('')}</tr></thead>\n`
+    : '';
+  const body = rows.map((row) => {
+    const cells = Array.isArray(row.cells) ? row.cells : [];
+    return `            <tr><td>${rich(row.label || '')}</td>${cells.map((cell) => {
+      const value = cellValue(cell);
+      const ratio = (value - min) / span;
+      const pct = Math.round(14 + ratio * 76);
+      const estimate = cell && typeof cell === 'object' && cell.estimate;
+      const display = cell && typeof cell === 'object' && cell.display != null ? cell.display : formatNum(value);
+      const cls = `${ratio > 0.52 ? ' rc-heat--hi' : ''}${estimate ? ' rc-heat--est' : ''}`;
+      return `<td class="${cls.trim()}" style="background: color-mix(in srgb, var(--accent) ${pct}%, var(--surface));">${esc(display)}</td>`;
+    }).join('')}</tr>`;
+  }).join('\n');
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="anim d1" style="width: 100%; overflow-x: auto;">
+          <table class="rc-heatmap">
+${head}            <tbody>
+${body}
+            </tbody>
+          </table>
+        </div>
+${c.note ? `        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .84rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Pila de capas                                                       */
+/* ------------------------------------------------------------------ */
+
+function stack(slide) {
+  const c = slide.copy;
+  const layers = Array.isArray(c.layers) ? c.layers : [];
+  const html = layers.map((layer) => `          <div class="rc-layer${layer.tone === 'base' ? ' rc-layer--base' : layer.tone === 'plain' ? ' rc-layer--plain' : ''}">
+            <b>${rich(layer.label || '')}</b>
+            ${layer.note ? `<span>${rich(layer.note)}</span>` : ''}
+          </div>`).join('\n');
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="rc-chart anim d1">
+          <div class="rc-stacklayers">
+${html}
+          </div>
+        </div>
+${c.note ? `        <p class="sub anim d2" style="margin-top: 16px; font-size: .86rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Timeline de puntos                                                  */
+/* ------------------------------------------------------------------ */
+
+function timeline(slide) {
+  const c = slide.copy;
+  const events = Array.isArray(c.events) ? c.events : [];
+  const n = events.length;
+  const startX = 76;
+  const endX = 724;
+  const y = 70;
+  const xs = events.map((e, i) => (e.x != null ? Number(e.x) : n === 1 ? 400 : startX + (i * (endX - startX)) / (n - 1)));
+  const node = (e, i) => {
+    const accent = e.accent != null ? e.accent : i === n - 1;
+    const ring = e.ring != null ? e.ring : i === n - 1;
+    const color = accent ? 'var(--accent)' : i === 0 ? 'var(--muted)' : 'var(--text)';
+    const labelColor = accent ? 'var(--accent)' : 'var(--text)';
+    const detailColor = accent ? 'var(--text-sec)' : 'var(--muted)';
+    return [
+      ring ? `            <circle class="pulse-ring" style="--delay: 1.3s;" cx="${xs[i].toFixed(1)}" cy="${y}" r="10" fill="none" stroke="var(--accent)" stroke-width="1.6"/>` : '',
+      `            <circle class="anim-pop" style="--d: ${(0.05 + i * 0.1).toFixed(2)}s;" cx="${xs[i].toFixed(1)}" cy="${y}" r="${accent ? 10 : 8}" fill="${color}"/>`,
+      `            <text x="${xs[i].toFixed(1)}" y="42" text-anchor="middle" fill="${color}" font-size="13" font-weight="900" class="mono">${esc(e.date)}</text>`,
+      `            <text x="${xs[i].toFixed(1)}" y="106" text-anchor="middle" fill="${labelColor}" font-size="14" font-weight="800">${esc(e.label)}</text>`,
+      e.detail ? `            <text x="${xs[i].toFixed(1)}" y="126" text-anchor="middle" fill="${detailColor}" font-size="12">${esc(e.detail)}</text>` : '',
+    ].filter(Boolean).join('\n');
+  };
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="chart-wrap anim d1">
+          <svg viewBox="0 0 800 165" width="100%" height="auto" role="img" aria-label="${attr(c.title || slide.title)}">
+            <line x1="${startX}" y1="${y}" x2="${endX}" y2="${y}" stroke="var(--border)" stroke-width="3"/>
+${events.map(node).join('\n')}
+          </svg>
+        </div>
+${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Línea                                                               */
+/* ------------------------------------------------------------------ */
+
+function normalizeSeries(c) {
+  let labels = Array.isArray(c.labels) ? c.labels : [];
+  let series = [];
+
+  if (Array.isArray(c.series)) {
+    series = c.series.map((s, i) => ({
+      label: s.label || `Serie ${i + 1}`,
+      values: (Array.isArray(s.values) ? s.values : []).map(n),
+      tone: s.tone || SERIES_ORDER[i % SERIES_ORDER.length],
+      dashed: !!s.dashed,
+      showValues: s.showValues,
+    }));
+  } else if (Array.isArray(c.lines)) {
+    series = c.lines.map((s, i) => ({
+      label: s.label || `Serie ${i + 1}`,
+      values: (Array.isArray(s.values) ? s.values : []).map(n),
+      tone: s.tone || SERIES_ORDER[i % SERIES_ORDER.length],
+      dashed: !!s.dashed,
+      showValues: s.showValues,
+    }));
+  } else if (c.series && typeof c.series === 'object') {
+    labels = Array.isArray(c.series.labels) ? c.series.labels : labels;
+    series = [{
+      label: c.series.label || c.seriesLabel || '',
+      values: (Array.isArray(c.series.values) ? c.series.values : []).map(n),
+      tone: c.series.tone || 'text',
+      dashed: !!c.series.dashed,
+      showValues: c.series.showValues,
+    }];
+  } else if (Array.isArray(c.values)) {
+    series = [{
+      label: c.seriesLabel || '',
+      values: c.values.map(n),
+      tone: c.tone || 'text',
+      showValues: c.showValues,
+    }];
+  }
+
+  const maxLen = Math.max(1, labels.length, ...series.map((s) => s.values.length));
+  if (labels.length < maxLen) {
+    labels = Array.from({ length: maxLen }, (_, i) => labels[i] ?? `P${i + 1}`);
+  }
+  return { labels, series };
+}
+
+function chartGeometry(c) {
+  const { labels, series } = normalizeSeries(c);
+  const maxLen = Math.max(1, labels.length, ...series.map((s) => s.values.length));
+  const W = 900;
+  const H = 360;
+  const left = 70;
+  const right = c.endLabels ? 142 : 58;
+  const top = 40;
+  const bottom = c.events && c.events.length ? 96 : 68;
+
+  const all = series.flatMap((s) => s.values);
+  if (c.threshold != null) all.push(n(typeof c.threshold === 'object' ? c.threshold.value : c.threshold));
+  if (c.baseline != null) all.push(n(c.baseline));
+  if (c.bands) all.push(0);
+
+  let min = c.min != null ? n(c.min) : Math.min(...all);
+  let max = c.max != null ? n(c.max) : Math.max(...all);
+  if (min === max) {
+    min -= 1;
+    max += 1;
+  }
+  if (c.min == null || c.max == null) {
+    const pad = (max - min) * 0.05;
+    const nice = niceBounds(min - pad, max + pad);
+    if (c.min == null) min = nice.min;
+    if (c.max == null) max = nice.max;
+  }
+  if (c.zeroLine) min = Math.min(min, 0);
+
+  const span = max - min || 1;
+  const x = (i) => left + (i * (W - left - right)) / Math.max(1, maxLen - 1);
+  const y = (v) => top + ((max - v) / span) * (H - top - bottom);
+  return { labels, series, maxLen, W, H, left, right, top, bottom, min, max, span, x, y };
+}
+
+function axisGrid(g, unit) {
+  return [0, 0.5, 1].map((t) => {
+    const gv = g.max - g.span * t;
+    const gy = g.top + t * (g.H - g.top - g.bottom);
+    const unitLabel = t === 0 && unit ? (unit === '%' ? '%' : ` ${unit}`) : '';
+    return `            <line x1="${g.left}" y1="${gy.toFixed(1)}" x2="${g.W - g.right}" y2="${gy.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 6"/>
+            <text x="${g.left - 10}" y="${(gy + 3).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="9.5" class="mono">${esc(formatNum(gv))}${esc(unitLabel)}</text>`;
+  }).join('\n');
+}
+
+function xAxis(g, c) {
+  const every = Math.max(1, Math.ceil(g.labels.length / 8));
+  const eventIndexes = new Set(
+    (Array.isArray(c.events) ? c.events : []).map((event) => Math.max(0, Math.min(g.maxLen - 1, n(event.index))))
+  );
+  return g.labels.map((label, i) => {
+    if (eventIndexes.has(i)) return '';
+    if (i % every !== 0 && i !== g.labels.length - 1) return '';
+    return `            <text x="${g.x(i).toFixed(1)}" y="${g.H - (g.bottom > 80 ? 34 : 26)}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700" class="mono">${esc(label)}</text>`;
+  }).filter(Boolean).join('\n');
+}
+
+function lineAnnotations(c, g) {
+  const parts = [];
+
+  if (Array.isArray(c.bands)) {
+    for (const band of c.bands) {
+      const from = g.x(Math.max(0, n(band.from)));
+      const to = g.x(Math.min(g.maxLen - 1, n(band.to)));
+      const x = Math.min(from, to);
+      const w = Math.abs(to - from);
+      parts.push(`            <rect x="${x.toFixed(1)}" y="${g.top}" width="${Math.max(2, w).toFixed(1)}" height="${(g.H - g.top - g.bottom).toFixed(1)}" fill="var(--accent)" opacity="${band.opacity ?? 0.08}" rx="4"/>`);
+      if (band.label) {
+        parts.push(`            <text x="${(x + Math.max(2, w) / 2).toFixed(1)}" y="${(g.top + 14).toFixed(1)}" text-anchor="middle" fill="var(--accent)" font-size="10" font-weight="800" class="mono">${esc(band.label)}</text>`);
+      }
+    }
+  }
+
+  if (c.threshold != null) {
+    const t = typeof c.threshold === 'object' ? c.threshold : { value: c.threshold };
+    const ty = g.y(n(t.value));
+    parts.push(`            <line x1="${g.left}" y1="${ty.toFixed(1)}" x2="${g.W - g.right}" y2="${ty.toFixed(1)}" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="6 5"/>`);
+    if (t.label) {
+      parts.push(`            <text x="${(g.left + 4).toFixed(1)}" y="${Math.max(g.top + 11, ty - 7).toFixed(1)}" text-anchor="start" fill="var(--accent)" font-size="10" font-weight="800" class="mono">${esc(t.label)}</text>`);
+    }
+  }
+
+  if (Array.isArray(c.events)) {
+    for (const event of c.events) {
+      const ex = g.x(Math.max(0, Math.min(g.maxLen - 1, n(event.index))));
+      parts.push(`            <line x1="${ex.toFixed(1)}" y1="${g.top}" x2="${ex.toFixed(1)}" y2="${g.H - g.bottom + 10}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2 4"/>`);
+      parts.push(`            <text x="${ex.toFixed(1)}" y="${g.H - 34}" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="900" class="mono">${esc(event.label || '')}</text>`);
+      if (event.date) {
+        parts.push(`            <text x="${ex.toFixed(1)}" y="${g.H - 18}" text-anchor="middle" fill="var(--muted)" font-size="9.5" class="mono">${esc(event.date)}</text>`);
+      }
+    }
+  }
+
+  return parts.join('\n');
+}
+
+function lineCallouts(c, g) {
+  if (!Array.isArray(c.callouts)) return '';
+  return c.callouts.map((callout) => {
+    const si = Math.max(0, Math.min(g.series.length - 1, n(callout.series)));
+    const series = g.series[si];
+    const i = Math.max(0, Math.min(series.values.length - 1, n(callout.index)));
+    const value = series.values[i];
+    const cx = g.x(i);
+    const cy = g.y(value);
+    const dx = callout.dx != null ? n(callout.dx) : 14;
+    const dy = callout.dy != null ? n(callout.dy) : -20;
+    const anchor = cx > g.W * 0.62 ? 'end' : 'start';
+    const tx = cx + (anchor === 'end' ? -Math.abs(dx) : Math.abs(dx));
+    const tone = toneColor(callout.tone || 'accent', si);
+    return `            <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5" fill="${tone}" stroke="var(--bg)" stroke-width="2"/>
+            <text x="${tx.toFixed(1)}" y="${(cy + dy).toFixed(1)}" text-anchor="${anchor}" fill="${tone}" font-size="15" font-weight="900" class="mono" stroke="var(--bg)" stroke-width="4" paint-order="stroke">${esc(callout.value ?? formatNum(value))}</text>
+${callout.label ? `            <text x="${tx.toFixed(1)}" y="${(cy + dy + 14).toFixed(1)}" text-anchor="${anchor}" fill="var(--muted)" font-size="10.5" font-weight="700">${esc(callout.label)}</text>` : ''}`;
+  }).join('\n');
+}
+
+function line(slide) {
+  const c = slide.copy;
+  const g = chartGeometry(c);
+  const multi = g.series.length > 1;
+  const highlight = c.highlight != null ? n(c.highlight) : -1;
+  const highlightSeries = c.highlightSeries != null ? n(c.highlightSeries) : g.series.length - 1;
+  const calloutKeys = new Set(
+    (Array.isArray(c.callouts) ? c.callouts : []).map((callout) => `${n(callout.series)}:${n(callout.index)}`)
+  );
+
+  const lines = g.series.map((series, si) => {
+    const points = series.values.map((v, i) => `${g.x(i).toFixed(1)},${g.y(v).toFixed(1)}`).join(' ');
+    const color = toneColor(series.tone, si);
+    const cls = series.dashed ? 'svg-line-dashed' : 'svg-line';
+    const dash = '';
+    return `            <polyline class="${cls}" fill="none" stroke="${color}" stroke-width="${multi ? 2.6 : 3.2}" stroke-linecap="round" stroke-linejoin="round" points="${points}"${dash}/>`;
+  }).join('\n');
+
+  const pulseSeries = multi ? highlightSeries : 0;
+  const pulseIndex = highlight >= 0
+    ? highlight
+    : (g.series[pulseSeries]?.values.length ?? 1) - 1;
+  const dots = g.series.map((series, si) => series.values.map((v, i) => {
+    const isLast = i === series.values.length - 1;
+    const isHi = (highlight >= 0 && i === highlight) || (multi && isLast && si === highlightSeries);
+    const color = isHi ? 'var(--accent)' : toneColor(series.tone, si);
+    const r = isHi ? 7 : multi ? 3.6 : 4.6;
+    const ring = c.pulse === true && si === pulseSeries && i === pulseIndex
+      ? `            <circle class="pulse-ring" style="--delay: 1.5s;" cx="${g.x(i).toFixed(1)}" cy="${g.y(v).toFixed(1)}" r="10" fill="none" stroke="var(--accent)" stroke-width="1.6"/>\n`
+      : '';
+    return `${ring}            <circle${isHi ? ' class="anim-pop" style="--d: .8s;"' : ''} cx="${g.x(i).toFixed(1)}" cy="${g.y(v).toFixed(1)}" r="${r}" fill="${color}"/>`;
+  }).join('\n')).join('\n');
+
+  const valueLabels = g.series.map((series, si) => {
+    const showAll = series.showValues === true || (!multi && series.showValues !== false);
+    return series.values.map((v, i) => {
+      const isLast = i === series.values.length - 1;
+      if (calloutKeys.has(`${si}:${i}`)) return '';
+      if (c.endLabels && isLast) return '';
+      if (!showAll && !(multi && isLast)) return '';
+      const isHi = (highlight >= 0 && i === highlight) || (multi && isLast && si === highlightSeries);
+      return `            <text x="${g.x(i).toFixed(1)}" y="${(g.y(v) - 12).toFixed(1)}" text-anchor="middle" fill="${isHi ? 'var(--accent)' : 'var(--text)'}" font-size="${isHi ? 12 : 10}" font-weight="${isHi ? 900 : 800}" class="mono" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
+    }).filter(Boolean).join('\n');
+  }).join('\n');
+
+  const endLabels = c.endLabels
+    ? g.series.map((series, si) => {
+      const i = series.values.length - 1;
+      if (calloutKeys.has(`${si}:${i}`)) return '';
+      const v = series.values[i];
+      const label = series.label
+        ? `            <text x="${(g.x(i) + 10).toFixed(1)}" y="${(g.y(v) - 4).toFixed(1)}" fill="${toneColor(series.tone, si)}" font-size="11" font-weight="900" class="mono">${esc(series.label)}</text>\n`
+        : '';
+      const valueY = series.label ? g.y(v) + 10 : g.y(v) + 4;
+      return `${label}            <text x="${(g.x(i) + 10).toFixed(1)}" y="${valueY.toFixed(1)}" fill="var(--muted)" font-size="10" class="mono">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
+    }).filter(Boolean).join('\n')
+    : '';
+
+  const legend = multi
+    ? `        <div class="rc-legend anim d2">
+${g.series.map((series, si) => `          <div class="rc-legend-item"><span class="rc-legend-swatch" style="background: ${toneColor(series.tone, si)};"></span>${esc(series.label)}</div>`).join('\n')}
+        </div>
+`
+    : '';
+
+  const traceValues = Array.isArray(g.series[0]?.values) ? g.series[0].values : [];
+  const traceAttrs = c.trace && traceValues.length
+    ? ` data-line-trace="true" data-values="${traceValues.map((v) => n(v)).join(',')}" data-labels="${g.labels.map((l) => esc(l)).join(',')}"`
+    : '';
+  const traceLayer = c.trace && traceValues.length
+    ? '\n          <g class="line-trace-layer" aria-hidden="true"></g>'
+    : '';
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="chart-wrap anim d1" style="max-width: 1060px;">
+          <svg viewBox="0 0 ${g.W} ${g.H}" width="100%" height="auto" role="img" aria-label="${attr(c.title || slide.title)}"${traceAttrs}>
+${axisGrid(g, c.unit)}${lineAnnotations(c, g)}
+${lines}
+${dots}
+${valueLabels}
+${endLabels}
+${xAxis(g, c)}
+${lineCallouts(c, g)}${traceLayer}
+          </svg>
+        </div>
+${legend}${c.note ? `        <p class="sub anim d2" style="margin-top: 12px; font-size: .86rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Escalera (step chart)                                               */
+/* ------------------------------------------------------------------ */
+
+function step(slide) {
+  const c = slide.copy;
+  const g = chartGeometry(c);
+  const multi = g.series.length > 1;
+
+  const paths = g.series.map((series, si) => {
+    const pts = [];
+    series.values.forEach((v, i) => {
+      const x = g.x(i);
+      const y = g.y(v);
+      if (i === 0) {
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      } else {
+        const prevY = g.y(series.values[i - 1]);
+        pts.push(`${x.toFixed(1)},${prevY.toFixed(1)}`);
+        pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+      }
+    });
+    const color = toneColor(series.tone, si);
+    return `            <polyline class="svg-line" fill="none" stroke="${color}" stroke-width="${multi ? 2.6 : 3.2}" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}"/>`;
+  }).join('\n');
+
+  const dots = g.series.map((series, si) => series.values.map((v, i) => `            <circle cx="${g.x(i).toFixed(1)}" cy="${g.y(v).toFixed(1)}" r="${multi ? 3.4 : 4.4}" fill="${toneColor(series.tone, si)}"/>`).join('\n')).join('\n');
+
+  const endLabels = g.series.map((series, si) => {
+    const i = series.values.length - 1;
+    const v = series.values[i];
+    const label = series.label
+      ? `            <text x="${(g.x(i) + 10).toFixed(1)}" y="${(g.y(v) - 4).toFixed(1)}" fill="${toneColor(series.tone, si)}" font-size="11" font-weight="900" class="mono">${esc(series.label)}</text>\n`
+      : '';
+    const valueY = series.label ? g.y(v) + 10 : g.y(v) + 4;
+    return `${label}            <text x="${(g.x(i) + 10).toFixed(1)}" y="${valueY.toFixed(1)}" fill="var(--muted)" font-size="10" class="mono">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
+  }).join('\n');
+
+  const legend = multi
+    ? `        <div class="rc-legend anim d2">
+${g.series.map((series, si) => `          <div class="rc-legend-item"><span class="rc-legend-swatch" style="background: ${toneColor(series.tone, si)};"></span>${esc(series.label)}</div>`).join('\n')}
+        </div>
+`
+    : '';
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="chart-wrap anim d1" style="max-width: 1060px;">
+          <svg viewBox="0 0 ${g.W} ${g.H}" width="100%" height="auto" role="img" aria-label="${attr(c.title || slide.title)}">
+${axisGrid(g, c.unit)}
+${paths}
+${dots}
+${endLabels}
+${xAxis(g, c)}
+          </svg>
+        </div>
+${legend}${c.note ? `        <p class="sub anim d2" style="margin-top: 12px; font-size: .86rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+function formatNum(v) {
+  const n = Number(v);
+  if (Math.abs(n) >= 1000) return n.toLocaleString('en-US', { maximumFractionDigits: 1 });
+  return String(Math.round(n * 100) / 100);
+}
+
+/* ------------------------------------------------------------------ */
+/* Donas                                                               */
+/* ------------------------------------------------------------------ */
+
+function donutSvg(item, i) {
+  const total = Number(item.total) || 100;
+  const value = Number(item.value);
+  const pct = item.pct != null ? Number(item.pct) : (value / total) * 100;
+  const len = Math.max(0, Math.min(377, (pct / 100) * 377));
+  const accent = item.accent !== false;
+  const color = accent ? 'var(--accent)' : 'var(--text)';
+  const rounded = pct >= 10 ? Math.round(pct) : Math.round(pct * 10) / 10;
+  const display = item.display ?? `${rounded}%`;
+  return `          <div class="reclamos-card">
+            <svg viewBox="0 0 150 150" width="${item.size || 132}" height="${item.size || 132}" role="img" aria-label="${attr(item.label || display)}">
+              <circle cx="75" cy="75" r="60" fill="none" stroke="var(--border)" stroke-width="14"/>
+              <circle class="donut-seg" style="--len: ${len.toFixed(1)}; --d: ${(0.15 + i * 0.15).toFixed(2)}s;" cx="75" cy="75" r="60" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round" transform="rotate(-90 75 75)"/>
+              <text x="75" y="82" text-anchor="middle" fill="${color}" font-size="26" font-weight="900" class="mono">${esc(display)}</text>
+            </svg>
+            <div class="reclamos-card__label">${rich(item.label || '')}</div>
+            ${item.note ? `<div class="reclamos-card__note">${rich(item.note)}</div>` : ''}
+          </div>`;
+}
+
+function donut(slide) {
+  const c = slide.copy;
+  const items = Array.isArray(c.items) && c.items.length
+    ? c.items
+    : [{ value: c.value, total: c.total ?? 100, label: c.label, note: c.note }];
+  const single = items.length === 1;
+  const grid = single
+    ? `        <div class="anim d2" style="margin-top: 18px;">\n${donutSvg(items[0], 0).replace('class="reclamos-card"', 'class="reclamos-card" style="max-width: 320px; margin: 0 auto;"')}\n        </div>`
+    : `        <div class="reclamos-donuts anim d2">\n${items.map(donutSvg).join('\n')}\n        </div>`;
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}${grid}
+${c.insight ? `        <div class="reclamos-insight anim d2"><div style="font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 800; line-height: 1.25;">${rich(c.insight)}</div></div>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Círculos con área proporcional                                      */
+/* ------------------------------------------------------------------ */
+
+function circles(slide) {
+  const c = slide.copy;
+  const items = Array.isArray(c.items) ? c.items : [];
+  const maxSize = Number(c.maxSize) || 230;
+  const minSize = Number(c.minSize) || 70;
+  const reference = c.reference && typeof c.reference === 'object' ? c.reference : null;
+  const hero = c.hero && typeof c.hero === 'object' ? c.hero : null;
+
+  // Una sola escala para todo: el mayor valor (referencia o ítem) manda.
+  // El diámetro crece con la raíz del valor; el área es proporcional al dato.
+  const values = [
+    ...items.map((it) => Number(it.value) || 0),
+    ...(reference ? [Number(reference.value) || 0] : []),
+    ...(hero ? [Number(hero.value) || 0] : []),
+  ];
+  const max = Math.max(1, ...values);
+  const sizeOf = (value) => Math.round(maxSize * Math.sqrt((Number(value) || 0) / max));
+
+  const itemHtml = (item, i, forceDisplay = false) => {
+    const size = Math.max(reference || hero ? 0 : minSize, sizeOf(item.value));
+    const tone = item.ink ? ' circle--ink' : item.accent ? ' circle--accent' : '';
+    const loop = item.loop ? ' loop-glow' : '';
+    const loopDelay = item.loop ? ' --delay: 1.6s;' : '';
+    const display = forceDisplay || size >= 46 ? rich(item.display ?? item.value) : '';
+    const tour = c.tour
+      ? ` data-tour-value="${n(item.value)}" data-tour-final="${esc(item.display ?? item.value)}"`
+      : '';
+    return `          <div class="circle-item">
+            <div class="circle anim-pop${tone}${loop}" style="--size: ${size}px; --d: ${(i * 0.1).toFixed(2)}s;${loopDelay}"${tour}>${display}</div>
+            <div class="circle-label">${rich(item.label || '')}${item.sub ? `<small>${rich(item.sub)}</small>` : ''}</div>
+          </div>`;
+  };
+
+  // Composición "obras": un círculo grande de referencia a la izquierda y una
+  // lista aireada de equivalencias a la derecha. Evita la tira de círculos
+  // diminutos y los labels pegados.
+  if (c.layout === 'works' && reference && hero) {
+    const max = Math.max(1, Number(reference.value) || 0, Number(hero.value) || 0, ...items.map((it) => Number(it.value) || 0));
+    const sizeFor = (value) => Math.max(20, Math.round(maxSize * Math.sqrt((Number(value) || 0) / max)));
+    const list = items.map((item, i) => `          <div class="works-item">
+            <div class="works-item__circle" style="--size: ${sizeFor(item.value)}px; --d: ${(0.12 + i * 0.08).toFixed(2)}s;" aria-hidden="true"></div>
+            <div class="works-item__label">
+              <b>${rich(item.label || '')}</b>
+              <small>${rich(item.cost || item.sub || '')}</small>
+              <span class="works-item__times">cabe ${rich(item.times || item.display || '')}</span>
+            </div>
+          </div>`).join('\n');
+
+    return {
+      body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="works-layout anim d1">
+          <div class="works-hero">
+            <div class="works-hero__stage" style="--size: ${maxSize}px;">
+              <div class="works-hero__ref" aria-hidden="true"></div>
+              <div class="works-hero__fill">${rich(hero.display ?? '1×')}</div>
+            </div>
+            <div class="works-hero__caption">
+              <span>${rich(reference.label || '')}</span>
+              <b>${rich(reference.headline || hero.label || '')}</b>
+              <small>${rich(reference.sub || '')}</small>
+            </div>
+          </div>
+          <div class="works-list">
+${list}
+          </div>
+        </div>
+        <p class="works-scale anim d3">${rich(c.scale || 'Área proporcional al costo · la cifra indica cuántas veces cabe el subsidio.')}</p>
+${c.note ? `        <p class="sub anim d3" style="margin-top: var(--space-2); font-size: .84rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+    };
+  }
+
+  // Composición con referencia: un círculo punteado para el total y un círculo
+  // lleno para el ancla (casi del mismo tamaño), más una tira a la misma escala.
+  if (reference && hero) {
+    const heroSize = sizeOf(hero.value);
+    const strip = items.map((item, i) => itemHtml(item, i)).join('\n');
+    return {
+      body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="circle-hero anim d2">
+          <div class="circle-hero__stage" style="--size: ${maxSize}px;">
+            <div class="circle-hero__ref" aria-hidden="true"></div>
+            <div class="circle circle--accent circle--hero anim-pop" style="--size: ${heroSize}px;">${rich(hero.display ?? hero.value)}</div>
+          </div>
+          <div class="circle-hero__key">
+            <div class="circle-key"><span class="circle-key__dot circle-key__dot--ref"></span><div><b>${rich(reference.label || '')}</b><small>${rich(reference.sub || '')}</small></div></div>
+            <div class="circle-key"><span class="circle-key__dot circle-key__dot--fill"></span><div><b>${rich(hero.label || '')}</b><small>${rich(hero.sub || '')}</small></div></div>
+          </div>
+        </div>
+        <div class="circle-strip anim d3">
+${strip}
+        </div>
+        <p class="circle-scale anim d3">${rich(c.scale || 'Área proporcional al dato.')}</p>
+${c.note ? `        <p class="sub anim d3" style="margin-top: var(--space-3); font-size: .84rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+    };
+  }
+
+  const html = items.map((item, i) => itemHtml(item, i, true)).join('\n');
+  const tourAttr = c.tour ? ' data-circle-tour="true"' : '';
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="circle-compare anim d2"${tourAttr}>
+${html}
+        </div>
+${c.scale === false ? '' : `        <p class="circle-scale anim d2">${rich(c.scale || 'Área proporcional al dato.')}</p>\n`}${c.note ? `        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .86rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Cierre de marca                                                     */
+/* ------------------------------------------------------------------ */
+
+function closing(slide, ctx) {
+  const c = slide.copy;
+  // El logo de cierre es el wordmark completo (RACIONALÍTICO con la corbata en
+  // la O), no el isotipo cuadrado: el isotipo ya no se usa en el cierre.
+  const dark = ctx.asset('logo-white.png');
+  const light = ctx.asset('logo-black.png');
+  return {
+    body: `      <div class="stage">
+        <div id="brandLogoSlot" class="brand-closing anim">
+          <img class="brand-closing__word brand-closing__word--dark" src="${dark}" alt="Racionalítico" />
+          <img class="brand-closing__word brand-closing__word--light" src="${light}" alt="Racionalítico" />
+        </div>
+        <p class="sub anim d2" style="font-size: 1.4rem;">${rich(c.sub || ctx.spec.footer || 'Donde **el dato vence al relato**.')}</p>
+${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Fuentes                                                             */
+/* ------------------------------------------------------------------ */
+
+function sources(slide, ctx) {
+  const c = slide.copy;
+  const list = ctx.spec.sources.slice();
+  // Con muchas fuentes, más columnas mantienen la lámina dentro del área
+  // segura; con pocas, dos columnas leen mejor.
+  const forcedCols = Number(c.cols);
+  const cols = Number.isFinite(forcedCols) && forcedCols > 0
+    ? Math.min(6, Math.max(1, Math.round(forcedCols)))
+    : list.length > 28 ? 5 : list.length > 18 ? 3 : 2;
+  const per = Math.max(1, Math.ceil(list.length / cols));
+  const groups = Array.from({ length: cols }, (_, i) => list.slice(i * per, (i + 1) * per));
+  const compact = c.compact === true;
+  const orgStyle = compact ? 'font-size: .70rem; line-height: 1.2;' : 'font-size: .78rem;';
+  const titleStyle = compact
+    ? 'margin-top: 1px; font-size: .72rem; line-height: 1.2;'
+    : 'margin-top: 2px; font-size: .84rem; line-height: 1.35;';
+  const gapY = compact ? (cols >= 4 ? 5 : 8) : (cols >= 5 ? 6 : cols === 4 ? 10 : cols === 3 ? 8 : 11);
+  const gapX = compact ? (cols >= 5 ? 16 : cols === 4 ? 20 : 30) : (cols >= 5 ? 18 : cols === 4 ? 22 : cols === 3 ? 30 : 48);
+  const marginTop = compact ? 10 : 16;
+  const col = (items) => items.map((s) => `            <div>
+              <div class="mono accent" style="${orgStyle} font-weight: 800;">${esc(s.org || s.id)}${s.period ? ` · ${esc(s.period)}` : ''}</div>
+              <div class="sub" style="${titleStyle}">${esc(s.title || s.id)}${s.cut ? ` · corte ${esc(s.cut)}` : ''}</div>
+            </div>`).join('\n');
+
+  const grid = groups.map((items, i) => `          <div${i ? ' class="split-line split-line--plain"' : ''} style="display: flex; flex-direction: column; gap: ${gapY}px;">
+${col(items)}
+          </div>`).join('\n');
+
+  return {
+    body: `      <div class="stage stage--data">
+        <h2 class="title anim">${rich(c.title || 'Fuentes oficiales')}</h2>
+${c.sub ? `        <p class="sub anim d1" style="max-width: 92ch;">${rich(c.sub)}</p>\n` : ''}        <div class="split anim d1" style="text-align: left; max-width: 1180px; margin-top: ${marginTop}px; align-items: start; grid-template-columns: repeat(${cols}, minmax(0, 1fr)); gap: ${gapX}px;">
+${grid}
+        </div>
+${slide.footnote ? `        <p class="footnote anim d2">${rich(slide.footnote)}</p>\n` : `        <p class="footnote anim d2">${rich(c.footnote || ctx.spec.footer)}</p>\n`}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Toy' Jalto (segmento noir obligatorio)                              */
+/* ------------------------------------------------------------------ */
+
+const TOY_X = `        <svg class="noir-sign__x" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 6 L34 34 M34 6 L6 34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="square" />
+        </svg>`;
+
+function toy(slide, ctx) {
+  const c = slide.copy || {};
+  const isoDark = ctx.asset('isotipo-dark.png');
+  const isoLight = ctx.asset('isotipo-light.png');
+  const lockDark = ctx.asset('toy-jalto-lockup-vertical-white.svg');
+  const lockLight = ctx.asset('toy-jalto-lockup-vertical-black.svg');
+  const toyLogoDark = ctx.asset('toy-jalto-logo-white.svg');
+  const toyLogoLight = ctx.asset('toy-jalto-logo-black.svg');
+
+  const sign = `      <footer class="noir-sign anim d2">
+        <div class="noir-sign__rac">
+          <img class="brand-mark brand-mark--dark" src="${isoDark}" alt="" aria-hidden="true" />
+          <img class="brand-mark brand-mark--light" src="${isoLight}" alt="" aria-hidden="true" />
+          <span>RACIONALÍTICO</span>
+        </div>
+${TOY_X}
+        <div class="noir-sign__toy">
+          <img class="brand-mark brand-mark--dark" src="${toyLogoDark}" alt="" aria-hidden="true" style="height:100%;width:auto;" />
+          <img class="brand-mark brand-mark--light" src="${toyLogoLight}" alt="" aria-hidden="true" style="height:100%;width:auto;" />
+        </div>
+      </footer>`;
+
+  if (c.variant === 'lie') {
+    const steps = (Array.isArray(c.steps) ? c.steps : []).map((s) => `          <div class="noir-step">
+            <div class="noir-step__label">${rich(s.label)}</div>
+            <p>${rich(s.text)}</p>
+          </div>`).join('\n');
+    return {
+      sectionClasses: ['slide--noir'],
+      body: `      <div class="noir-shell">
+        <div class="noir-main noir-main--stack">
+          <div>
+            <h2 class="noir-title anim">${esc(c.title)}<br />${esc(c.titleLead)} <em>${esc(c.titleDim)}</em></h2>
+            <p class="noir-sub anim d1">${rich(c.sub)}</p>
+          </div>
+          <div class="noir-steps anim d2">
+${steps}
+          </div>
+          <div class="noir-close anim d2">${rich(c.close)} <span>${rich(c.closeDim)}</span></div>
+        </div>
+${sign}
+      </div>
+`,
+    };
+  }
+
+  if (c.variant === 'posttruth') {
+    const stats = (Array.isArray(c.stats) ? c.stats : []).map((s) => `          <div class="noir-step">
+            <div class="noir-step__label" style="font-size: clamp(2.1rem, 3.3vw, 2.9rem); letter-spacing: -.045em; line-height: 1;">${rich(s.value)}</div>
+            <p>${rich(s.text)}</p>
+          </div>`).join('\n');
+    // El titular se compone en dos líneas: la primera junta title + titleLead
+    // y la segunda (atenuada) usa titleDim.
+    const lead = [c.title, c.titleLead]
+      .filter((v) => v != null && String(v).trim() !== '')
+      .map((v) => esc(v))
+      .join(' ');
+    const dim = c.titleDim ? `<br /><em>${esc(c.titleDim)}</em>` : '';
+    return {
+      sectionClasses: ['slide--noir'],
+      body: `      <div class="noir-shell">
+        <div class="noir-main noir-main--stack">
+          <div>
+            <h2 class="noir-title anim">${lead}${dim}</h2>
+            <p class="noir-sub anim d1">${rich(c.sub)}</p>
+          </div>
+          <div class="noir-steps anim d2">
+${stats}
+          </div>
+          <div class="noir-close anim d2">${rich(c.close)} <span>${rich(c.closeDim)}</span></div>
+        </div>
+${sign}
+      </div>
+`,
+    };
+  }
+
+  const lines = (Array.isArray(c.lines) ? c.lines : []).map((l) => `              <span>${rich(l)}</span>`).join('\n');
+  return {
+    sectionClasses: ['slide--noir'],
+    body: `      <div class="noir-shell">
+        <div class="noir-main noir-main--close">
+          <div>
+            <div class="noir-hero anim">${esc(c.hero)}<br /><span class="noir-hero__dim">${esc(c.heroDim)}</span></div>
+            <div class="noir-lines anim d2">
+${lines}
+            </div>
+          </div>
+          <div class="noir-mark anim d1">
+            <img class="brand-mark brand-mark--dark" src="${lockDark}" alt="" aria-hidden="true" style="width:100%;height:100%;" />
+            <img class="brand-mark brand-mark--light" src="${lockLight}" alt="" aria-hidden="true" style="width:100%;height:100%;" />
+          </div>
+        </div>
+      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* HTML crudo                                                          */
+/* ------------------------------------------------------------------ */
+
+function raw(slide) {
+  return { body: slide.html || '      <div class="stage"><p class="sub">Lámina raw vacía.</p></div>\n' };
+}
+
+/* ------------------------------------------------------------------ */
+
+const RENDERERS = {
+  cover,
+  thesis,
+  statement,
+  panel,
+  metrics,
+  table,
+  monthly,
+  hbars,
+  flows,
+  map: chokeMap,
+  bars,
+  timeline,
+  line,
+  step,
+  sharebar,
+  stackbar,
+  waterfall,
+  dots,
+  ranges,
+  heatmap,
+  stack,
+  donut,
+  circles,
+  toy,
+  closing,
+  sources,
+  raw,
+};
+
+export function renderSlide(slide, ctx) {
+  const renderer = RENDERERS[slide.type];
+  if (!renderer) {
+    throw new Error(`Tipo de lámina desconocido: ${slide.type}`);
+  }
+  const result = renderer(slide, ctx) || {};
+  const classes = ['slide', ...slide.classes];
+  if (slide.type === 'statement') classes.push('slide--stmt');
+  if (slide.type === 'panel') classes.push('slide--stmt', 'slide--panel');
+  for (const cls of result.sectionClasses || []) classes.push(cls);
+  const unique = [...new Set(classes)];
+  return `    <!-- ${String(slide.index).padStart(2, '0')} · ${slide.title} -->
+    <section class="${attr(unique.join(' '))}" data-key="${attr(slide.key)}" data-title="${attr(slide.title)}">
+${result.body}    </section>`;
+}
+
+export function renderSlides(spec, ctx) {
+  return spec.slides.map((slide) => renderSlide(slide, { ...ctx, spec })).join('\n\n');
+}

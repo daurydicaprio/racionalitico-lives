@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://racionalitico.local/schemas/deck.schema.json",
+  "title": "Racionalítico deck.json",
+  "description": "Fuente única de verdad de un deck Racionalítico. El HTML, guion.md y FUENTES.md se generan desde aquí.",
+  "type": "object",
+  "required": ["slug", "title", "slides"],
+  "additionalProperties": true,
+  "properties": {
+    "$schema": { "type": "string" },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Identificador de carpeta y del archivo racionalitico-<slug>.html."
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Título completo, incluido el prefijo de marca si aplica."
+    },
+    "shortTitle": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "lang": { "type": "string", "default": "es" },
+    "theme": { "enum": ["light", "dark"], "default": "light" },
+    "footer": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "author": { "type": "string" },
+        "period": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "acts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "from", "to"],
+        "properties": {
+          "name": { "type": "string" },
+          "from": { "type": "integer", "minimum": 1 },
+          "to": { "type": "integer", "minimum": 1 }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" }
+    },
+    "slides": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/slide" }
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["id"],
+      "additionalProperties": true,
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "org": { "type": "string" },
+        "title": { "type": "string" },
+        "url": { "type": "string" },
+        "period": { "type": "string" },
+        "cut": { "type": "string", "description": "Fecha de corte de los datos." },
+        "accessed": { "type": "string", "description": "Fecha de acceso." },
+        "unit": { "type": "string" },
+        "geography": { "type": "string" },
+        "formula": { "type": "string" },
+        "confidence": { "enum": ["A", "B", "C", "D"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "slide": {
+      "type": "object",
+      "required": ["key", "title", "type"],
+      "additionalProperties": true,
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2,
+          "description": "Un carácter. No usar t, b, f, m ni a (reservadas)."
+        },
+        "title": { "type": "string", "minLength": 1 },
+        "type": {
+          "enum": [
+            "cover",
+            "thesis",
+            "statement",
+            "panel",
+            "metrics",
+            "table",
+            "monthly",
+            "hbars",
+            "flows",
+            "map",
+            "bars",
+            "timeline",
+            "line",
+            "step",
+            "sharebar",
+            "stackbar",
+            "waterfall",
+            "dots",
+            "ranges",
+            "heatmap",
+            "stack",
+            "donut",
+            "circles",
+            "toy",
+            "closing",
+            "sources",
+            "raw"
+          ]
+        },
+        "act": { "type": "string" },
+        "objective": { "type": "string" },
+        "duration": { "type": "number", "minimum": 0 },
+        "data": { "type": ["string", "array"] },
+        "visual": { "type": "string" },
+        "animation": { "type": "string" },
+        "source": {
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": "string" } }
+          ]
+        },
+        "footnote": { "type": "string" },
+        "notes": { "type": "string" },
+        "classes": { "type": "array", "items": { "type": "string" } },
+        "html": { "type": "string", "description": "Solo para type=raw." },
+        "checks": {
+          "type": "array",
+          "description": "Aritmética declarada para type=monthly: left[] suma y debe igualar right.",
+          "items": {
+            "type": "object",
+            "required": ["left", "right"],
+            "properties": {
+              "left": {
+                "oneOf": [
+                  { "type": "string" },
+                  { "type": "array", "items": { "type": "string" } }
+                ]
+              },
+              "right": { "type": "string" },
+              "equals": { "type": "string" },
+              "tolerance": { "type": "number", "minimum": 0 }
+            }
+          }
+        },
+        "validation": {
+          "type": "object",
+          "description": "Guardarraíles de type=monthly: columnas que deben variar y columnas que deben sumar el total.",
+          "properties": {
+            "vary": { "type": "array", "items": { "type": "string" } },
+            "total": {
+              "type": "object",
+              "properties": {
+                "columns": { "type": "array", "items": { "type": "string" } },
+                "tolerance": { "type": "number", "minimum": 0 }
+              }
+            }
+          }
+        },
+        "copy": { "$ref": "#/$defs/copy" }
+      }
+    },
+    "copy": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Copy y datos del renderer. **texto** se convierte en acento rojo; \\n en salto de línea.",
+      "properties": {
+        "eyebrow": { "type": "string" },
+        "kicker": { "type": "string" },
+        "variant": { "enum": ["manifesto", "lie", "posttruth"] },
+        "hero": { "type": "string" },
+        "heroDim": { "type": "string" },
+        "titleLead": { "type": "string" },
+        "titleDim": { "type": "string" },
+        "stats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": { "type": "string" },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": { "type": "string" },
+              "text": { "type": "string" }
+            }
+          }
+        },
+        "close": { "type": "string" },
+        "closeDim": { "type": "string" },
+        "headline": { "type": "string" },
+        "title": { "type": "string" },
+        "sub": { "type": "string" },
+        "text": { "type": "string" },
+        "lines": {
+          "oneOf": [
+            { "type": "string" },
+            {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "text": { "type": "string" },
+                      "tone": { "enum": ["dim", "red", "paper", "ink"] }
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "accentLast": { "type": "boolean" },
+        "size": { "type": "string" },
+        "items": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "bars": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "events": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "series": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "label": { "type": "string" },
+                "labels": { "type": "array", "items": { "type": "string" } },
+                "values": { "type": "array", "items": { "type": "number" } },
+                "tone": { "enum": ["text", "text-sec", "muted", "accent", "faint"] },
+                "dashed": { "type": "boolean" },
+                "showValues": { "type": "boolean" }
+              }
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": { "type": "string" },
+                  "values": { "type": "array", "items": { "type": "number" } },
+                  "tone": { "enum": ["text", "text-sec", "muted", "accent", "faint"] },
+                  "dashed": { "type": "boolean" },
+                  "showValues": { "type": "boolean" }
+                }
+              }
+            }
+          ]
+        },
+        "lines": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "labels": { "type": "array", "items": { "type": "string" } },
+        "values": { "type": "array", "items": { "type": "number" } },
+        "tone": { "enum": ["text", "text-sec", "muted", "accent", "faint"] },
+        "highlightSeries": { "type": "integer" },
+        "columns": { "type": "array" },
+        "rows": { "type": "array" },
+        "months": {
+          "type": "array",
+          "description": "Filas de type=monthly. Cada objeto trae month + una propiedad por key de columna.",
+          "items": { "type": "object", "additionalProperties": true }
+        },
+        "monthLabel": { "type": "string", "description": "Encabezado de la primera columna en type=monthly. Por defecto: Mes." },
+        "segments": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "groups": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "titleStyle": { "type": "string", "description": "style inline para el titular." },
+        "subStyle": { "type": "string", "description": "style inline para el subtítulo." },
+        "insightStyle": { "type": "string", "description": "style inline para el remate de type=monthly." },
+        "layers": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "chartTitle": { "type": "string" },
+        "chartValue": { "type": "string" },
+        "threshold": {
+          "oneOf": [
+            { "type": "number" },
+            {
+              "type": "object",
+              "properties": { "value": { "type": "number" }, "label": { "type": "string" } }
+            }
+          ]
+        },
+        "bands": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "callouts": { "type": "array", "items": { "type": "object", "additionalProperties": true } },
+        "endLabels": { "type": "boolean" },
+        "benchmark": { "type": "number" },
+        "benchmarkLabel": { "type": "string" },
+        "zeroLabel": { "type": "string" },
+        "mode": { "enum": ["waffle", "lollipop", "dots"] },
+        "perUnit": { "type": "number" },
+        "perUnitLabel": { "type": "string" },
+        "metrics": { "type": "array", "items": { "type": "object" } },
+        "note": { "type": "string" },
+        "insight": { "type": "string" },
+        "scale": { "type": "string" },
+        "value": { "type": ["number", "string"] },
+        "total": {
+          "oneOf": [
+            { "type": "number" },
+            { "type": "string" },
+            {
+              "type": "object",
+              "description": "Fila de total de type=monthly: label + values (objeto key→valor o array posicional).",
+              "properties": {
+                "label": { "type": "string" },
+                "values": {
+                  "oneOf": [
+                    { "type": "array" },
+                    { "type": "object", "additionalProperties": true }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        "display": { "type": "string" },
+        "label": { "type": "string" },
+        "pct": { "type": ["number", "string"] },
+        "unit": { "type": "string" },
+        "min": { "type": ["number", "string"] },
+        "max": { "type": ["number", "string"] },
+        "highlight": { "type": "integer" }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+obra,anio,moneda,costo_nominal_usd_m,costo_nominal_rd_m,costo_2026_rd_m,veces_subsidio_2026,fuente
+Metro L1,2009,USD,750,,69957,0.66,MOPC/OPRET vía Wikipedia
+Teleférico L1,2018,USD,60.7,,4838,9.5,INS
+Túnel Luperón,2026,RD,,3300,3300,14.0,MOPC/Diario Libre
+UASD Santo Domingo Este,2026,RD,,1615,1615,28.6,Diario Libre
+UASD Cotuí,2025,RD,,1227,1284,35.9,Diario Libre
+Paseo 30 de Mayo,2013,RD,,253,418,110.4,El Caribe
+Escuela promedio,2025,RD,,78,81.6,565,MINERD/RDÉ Digital
+UASD Neiba,2026,RD,,783,783,58.9,Diario Libre
+UASD Santiago Rodríguez,2026,RD,,684,684,67.5,Diario Libre

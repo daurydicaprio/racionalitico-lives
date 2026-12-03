@@ -1,0 +1,27 @@
+# Dependencias
+node_modules/
+
+# QA visual generado
+.qa/
+decks/*/.qa/
+
+# Originales pesados y evidencia binaria
+*.pdf
+*.PDF
+decks/*/data/raw/
+
+# Sitio generado para GitHub Pages
+site/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+*.log
+*.swp
+*~
+.idea/
+.vscode/
+
+# Temporales
+tmp/
+*.tmp

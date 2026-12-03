@@ -1,0 +1,643 @@
+# Fuentes — Sector Eléctrico RD (2019–2026)
+
+Documento de respaldo del deck `racionalitico-electrico.html`.
+Cada dato publicado en las láminas debe poder rastrearse hasta aquí.
+
+**Criterios**
+
+- Se priorizan fuentes oficiales (MEM, CNE, OC, SIE, BCRD, MICM, DIGEPRES, OPRET, MOPC).
+- Cuando el dato es una estimación propia, se marca **cálculo derivado** y se explica la fórmula.
+- Cuando hay dos cifras oficiales en conflicto, se anotan ambas y se indica cuál usa el deck.
+- Las fechas de corte importan: 2026 es año en curso y varias series llegan solo a ago–nov.
+
+---
+
+## 1. Energía y mercado mayorista — MEM / CDEEE
+
+**Usos en el deck:** láminas 7, 8, 9, 10, 11, 13, 14, 15, 18, 20, 22, 24, 25, 28, 30, 33, 34, 36, 43.
+
+| Dato | Valor usado | Corte |
+|---|---|---|
+| Abastecimiento 2019 | 87.2% | año completo |
+| Abastecimiento 2020 | 96.5% | año completo |
+| Abastecimiento 2026 | 97.8% | ene–ago |
+| Pérdidas MEM 2019 | 27.0% | año completo |
+| Pérdidas MEM 2020 | 33.1% | año completo |
+| Pérdidas MEM 2026 | 40.2% | ene–ago |
+| Pérdida Total 2019 (100% − CRI) | 30.6% | año completo |
+| Pérdida Total 2020 | 36.5% | año completo |
+| Pérdida Total 2026 | 43.9% | ene–ago (100% − CRI acumulado 56.1%) |
+| Compra MEM 2019 | 12.89 ¢/kWh | año completo |
+| Compra MEM 2020 | 10.94 ¢/kWh | año completo |
+| Compra MEM 2026 | 15.82 ¢/kWh | ene–ago |
+| Compras 2016 | ~13,800 GWh · ~US$1.65B | año completo |
+| Compras 2019 | 15,150 GWh · US$1.95B | año completo |
+| Compras 2026 | 14,260 GWh · US$2.26B | ene–ago |
+| Generación 2019 | 17,411.5 GWh | año completo |
+| Clientes facturados | 3,033,945 | ago 2026 |
+| Clientes activos | 3,337,386 | ago 2026 |
+
+**Fuente principal**
+
+- MEM, *Informe de Desempeño del Sector Eléctrico — agosto 2026*:
+  <https://mem.gob.do/wp-content/uploads/2026/11/Informe_Desempeno_EEE_agosto_2026-.pdf>
+- MEM, informes anuales de desempeño 2016–2025 (misma familia de publicaciones).
+- CDEEE, informes de gestión y boletines 2016–2021 (serie histórica de compras y pérdidas).
+
+**Cálculos derivados**
+
+- Pérdida Total = 100% − CRI. En 2026 se usa el CRI acumulado ene–ago (56.1%).
+- Pérdidas de energía 2020: `15,674 GWh × 33.1% = 5,188 GWh`.
+- Pérdida total (caja) 2020: `15,674 GWh × 36.5% = 5,721 GWh`.
+- Pérdidas de energía 2026: `14,259.5 GWh × 40.2% = 5,728 GWh` (ene–ago).
+- Pérdida total (caja) 2026: `14,259.5 GWh × 43.9% = 6,260 GWh` (ene–ago).
+- Costo real por kWh vendido 2026 (solo energía): `15.82 ÷ (1 − 0.402) = 26.4 ¢/kWh`.
+- Costo por kWh cobrado (CRI 56.1%): `15.82 ÷ 0.561 = 28.2 ¢/kWh`.
+- Crecimiento de compras 2019→2026: `15.82 ÷ 12.89 − 1 = +22.7%` en dólares; en pesos `(15.82 × 60.15) ÷ (12.89 × 51.25) − 1 = +44.1%`.
+- 2026 vs 2019 en volumen: `14,260 ÷ 15,150 = 94.1%` en 8 meses.
+- Proyección lineal de compras 2026: `14,259.5 ÷ 8 × 12 = 21,389 GWh`; costo `US$2.26B ÷ 8 × 12 = US$3.39B`.
+- Costo de las pérdidas 2020 (cascada 30): `5,188 GWh × 0.1094 US$/kWh = US$567.6M × 56.47 = RD$32,052M ≈ RD$32.1B`.
+- Costo de las pérdidas 2026 (cascada 30): `5,728 GWh × 0.1582 US$/kWh = US$906.2M × 60.15 = RD$54,510M ≈ RD$54.5B`.
+- Contrafactual 2026 a precios 2020 (cascada 30): mismo volumen `5,728 GWh` al precio y tipo de cambio de 2020 = `US$626.6M × 56.47 = RD$35,384M ≈ RD$35.4B`.
+- Descomposición del delta (cascada 30): total `54.5 − 32.1 = +RD$22.4B`; volumen `+540 GWh` valorado a precios 2020 = `+RD$3.3B`; precio `54.5 − 35.4 = +RD$19.1B`.
+- Compras 2026 a precios 2019 (footnote 28): `14,260 GWh × 0.1289 × 51.25 = RD$94.2B`; a precios 2020, `RD$88.1B`; costo real 2026, `RD$135.7B`.
+
+### 1.1 Demanda del SENI — serie canónica (OC-SENI)
+
+La serie base del deck es la **demanda de energía del SENI** publicada por el OC y reproducida en el informe trimestral de HIC Investment Company (Q3 2026). No es generación bruta ni energía facturada.
+
+| Año | Demanda (GWh) | Crecimiento |
+|---|---|---|
+| 2019 | 17,411 | +10.9% |
+| 2020 | 17,663 | +1.4% |
+| 2021 | 19,431 | +10.0% |
+| 2022 | 20,098 | +3.3% |
+| 2023 | 21,665 | +7.8% |
+| 2024 | 23,069 | +6.5% |
+| 2025 | 23,869 | +3.5% |
+| 2026 | ~25,000 (rango 24,700–25,400) | proyección |
+
+- 2026 ene–sep observado: **19,036 GWh**.
+- Proyección central: extrapolación lineal `19,036 ÷ 9 × 12 = 25,381 GWh`; escenario conservador `23,869 × 1.035 = 24,700 GWh`.
+- Crecimiento 2019→2026: `25,000 ÷ 17,411 − 1 = +43.6%` (rango +41.9% a +45.8%).
+- Fuente: HIC Investment Company, *Información Financiera Trimestral Q3 2026*, tabla de demanda 2002–2026:
+  <https://hic.com.do/wp-content/uploads/2026/10/HIC-Informacion-Financiera-Trimestral-Q3-2026.pdf>
+- Contraste: la serie de **consumo eléctrico** de EIA/Datosmacro (18,526 GWh en 2019) es otra métrica y no se usa como demanda del SENI. La **generación bruta** CNE (16,763.1 GWh en 2018 → 26,188.0 GWh en 2025) tampoco es comparable con la demanda neta.
+
+---
+
+## 2. Matriz de generación — CNE / Organismo Coordinador
+
+**Usos en el deck:** lámina 22.
+
+| Tecnología | 2019 (GWh · %) | 2026 ene–jun (GWh · %) |
+|---|---|---|
+| Fuel Oil #6 | 6,793 · 39.0% | 1,343 · 11.5% |
+| Gas natural | 5,213 · 29.9% | 4,800 · 41.1% |
+| Carbón | 2,214 · 12.7% | 2,698 · 23.1% |
+| Diésel (FO #2) | 1,150 · 6.6% | dentro de líquidos |
+| Hidráulica | 1,025 · 5.9% | 769 · 6.6% |
+| Solar / eólica / biomasa | 1,017 · 5.8% | 2,064 · 17.7% |
+| **Total** | **17,411.5 GWh** | **11,678.7 GWh** |
+
+**Fuentes**
+
+- CNE, *Boletín Informativo CNE-10* (20 oct 2026):
+  <https://cne.gob.do/wp-content/uploads/2026/10/Boletin-Informativo-CNE-10-20102026.pdf>
+- Organismo Coordinador (OC), reportes anuales y mensuales del SENI.
+- MEM, anuarios y boletines de generación 2019–2026.
+
+**Cálculos derivados**
+
+- Líquidos 2019 = FO #6 + diésel = `39.0% + 6.6% = 45.6%`.
+- Renovable no hidro 2026 = solar 11.0% + eólica 5.8% + biomasa 0.9% = **17.7%**.
+- Térmico 2026 = gas 41.1% + carbón 23.1% + fuel oil 11.5% = **75.7%**.
+- Cambio de participación: líquidos −34.1 pp; renovable no hidro +11.9 pp; gas +11.2 pp; carbón +10.4 pp; hidráulica +0.7 pp.
+
+**Nota:** 2019 fue un año seco (hidráulica 5.9% vs 10.5% en 2018), por eso la comparación separa hidráulica de renovables no hidro.
+
+---
+
+## 3. Tarifas y regulación — SIE
+
+**Usos en el deck:** láminas 26 (factura de 355 kWh y tramos), 27 (consumo y pago mensual) y 42 (factura residencial cubierta por el Estado).
+
+**Factura residencial real (355 kWh, nov 2026)**
+
+| Concepto | Tarifa | Subtotal |
+|---|---|---|
+| Cargo fijo (31 días) | RD$127.83 | RD$127.83 |
+| 0–200 kWh | RD$6.17 / kWh | RD$1,234.00 |
+| 201–300 kWh | RD$8.71 / kWh | RD$871.00 |
+| 301–355 kWh | RD$13.04 / kWh | RD$717.20 |
+| **Total 355 kWh** | **RD$8.31 / kWh prom.** | **RD$2,950.03** |
+
+- La tarifa es **progresiva por tramos**: el tramo alto solo se aplica a los kWh que exceden los 300, no a todos. En esta factura, solo 55 kWh pagan RD$13.04.
+- Importe sin subsidio: **RD$5,572.77**. Subsidio: **RD$2,622.74** = **47.1%** del importe sin subsidio.
+- Promedio total: `2,950.03 ÷ 355 = RD$8.31/kWh`. Solo energía: `2,822.20 ÷ 355 = RD$7.95/kWh`.
+- Tarifa congelada desde **julio 2022**: Resolución **SIE-068-2022-TF**.
+- Tarifa media de venta MEM: **17.68 ¢/kWh** (jul 2026); es un promedio del sistema, no la tarifa residencial.
+- Tarifa de referencia usada en la lámina 29: ~RD$15.50/kWh.
+
+**Consumo por nivel de ingreso (referencia de trabajo)**
+
+| Nivel | Consumo mensual |
+|---|---|
+| Ingresos bajos | menos de 200 kWh |
+| Ingresos medios | 300–500 kWh |
+
+- No es una estadística oficial 2026: son rangos de referencia para ordenar el argumento. La lámina 26 los rotula como “rangos aproximados de referencia”.
+- La factura de 355 kWh (nov 2026) cae en el rango medio; el tramo 0–200 kWh concentra el consumo típico de ingresos bajos.
+
+**Ejemplos de factura por consumo (misma tarifa, nov 2026)**
+
+| Consumo | Cálculo | Total |
+|---:|---|---:|
+| 180 kWh | `127.83 + 180 × 6.17` | RD$1,238.43 |
+| 300 kWh | `127.83 + 1,234.00 + 100 × 8.71` | RD$2,232.83 |
+| 355 kWh | factura real | RD$2,950.03 |
+| 450 kWh | `127.83 + 1,234.00 + 871.00 + 150 × 13.04` | RD$4,188.83 |
+
+- Los ejemplos muestran que el tramo alto solo se cobra sobre el excedente de 300 kWh; no se aplica a toda la factura.
+
+**Serie mensual de facturas 2026 (ene–nov)**
+
+| Mes | kWh | Total facturado | Nota |
+|---|---:|---:|---|
+| Ene | 323 | RD$2,421.65 | — |
+| Feb | 306 | RD$2,641.07 | incluye RD$330 de reconexión |
+| Mar | 304 | RD$2,284.99 | — |
+| Abr | 393 | RD$3,445.55 | — |
+| May | 401 | RD$3,549.87 | — |
+| Jun | 438 | RD$4,032.35 | período declarado se solapa con mayo |
+| Jul | 397 | RD$3,497.71 | — |
+| Ago | 445 | RD$4,123.63 | — |
+| Sep | 479 | RD$4,566.99 | máximo del año |
+| Oct | 406 | RD$3,615.07 | factura usada en la serie mensual (27) |
+| Nov | 355 | RD$2,950.03 | factura vigente de la lámina 26 |
+
+- La factura de **junio (438 kWh)** se asignó por secuencia mensual; su período declarado presenta un solape con el de mayo. Se marca en la nota al pie de la lámina 27.
+- Ago–sep (445 y 479 kWh) vs. feb (306 kWh): `479 ÷ 306 − 1 = +56.5%`; la lámina 27 redondea a **hasta 57% más**.
+- El pico de verano coincide con **El Niño 2026**: más calor y más aire acondicionado, no un cambio de tarifa.
+
+**Fuentes**
+
+- SIE, resoluciones tarifarias 2022–2026:
+  <https://sie.gob.do/>
+- SIE, *Deja sin efecto tarifa eléctrica anunciada para trimestre julio–septiembre*:
+  <https://sie.gob.do/sie-dejara-sin-efecto-tarifa-electrica-anunciada-para-trimestre-julio-septiembre/>
+- Presidencia, *El Gobierno mantiene congelada la tarifa eléctrica y refuerza subsidios*:
+  <https://www.presidencia.gob.do/noticias/el-gobierno-mantiene-congelada-la-tarifa-electrica-y-refuerza-subsidios-para-proteger-el>
+- **Facturas residenciales reales de 355 y 406 kWh** (pliegos SIE/EDES, oct–nov 2026), aportadas por el usuario.
+- Tramos citados por el ministro de Energía y Minas, Joel Santos (19 oct 2026), con referencia Edesur: RD$6.09 / RD$8.59.
+- NOAA Climate Prediction Center, *ENSO Diagnostic Discussion* (12 nov 2026):
+  <https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso_advisory/ensodisc.shtml>
+
+**Contexto climático (El Niño 2026)**
+
+- Estado: **El Niño Advisory**. El Niño se fortaleció; se espera condición fuerte a muy fuerte hasta ene–mar 2027 (>79% de probabilidad).
+- Niño 3.4: **+1.45 °C** en JJA y **+2.2 °C** en ASO (promedios estacionales). El último reporte (12 nov 2026) registra +2.5 °C en el índice.
+- Uso en la lámina 27: el pico de consumo de jun–sep coincide con el verano y con El Niño; las barras de jun–sep van en rojo y el corchete marca el segmento. Es contexto, no una relación causal medida en la factura.
+
+**Cálculos derivados**
+
+- Factura 300 kWh: `127.83 + 200×6.17 + 100×8.71 = RD$2,232.83` (promedio RD$7.44/kWh).
+- Factura 355 kWh: `127.83 + 1,234.00 + 871.00 + 55×13.04 = RD$2,950.03` (promedio RD$8.31/kWh).
+- Factura 406 kWh: `127.83 + 1,234.00 + 871.00 + 106×13.04 = RD$3,615.07`.
+- Factura 700 kWh: `127.83 + 200×6.17 + 100×8.71 + 400×13.04 = RD$7,448.83`.
+- Factura 710 kWh: `7,448.83 + 10×13.04 = RD$7,579.23`; salto vs 700 kWh = **+RD$130.40 (+1.75%)**, no +28.5%.
+- Sin subsidio (355 kWh): RD$5,572.77; subsidio RD$2,622.74; `2,622.74 ÷ 5,572.77 = 47.1%`.
+- Sin subsidio (406 kWh): RD$6,364.80; subsidio RD$2,749.73; `2,749.73 ÷ 6,364.80 = 43.2%`.
+- Costo MEM por kWh vendido: `15.82 ÷ (1−0.402) = 26.4¢`; por kWh cobrado `15.82 ÷ 0.561 = 28.2¢`; a RD$60.15/US$ = RD$15.88/kWh. Es una referencia de costo del sistema, no el importe sin subsidio del pliego.
+
+**Discrepancia resuelta:** el ministro citó RD$6.09 y RD$8.59; las facturas reales de oct–nov 2026 usan **RD$6.17, RD$8.71 y RD$13.04**, más cargo fijo de RD$127.83. El deck usa la factura real y lo indica en la lámina 26. La versión anterior (RD$6.09 / RD$8.59 / RD$13.09 y “tramo alto a todos los kWh”) queda descartada.
+
+---
+
+## 4. Reclamos y protección al usuario — SIE / PROTECOM
+
+**Usos en el deck:** láminas 38 y 39.
+
+| Dato | Valor |
+|---|---|
+| Reclamos 2025 | 90,589 |
+| Decisiones 2025 | 63,140 |
+| Decisiones a favor 2025 | 38% ≈ 24,000 |
+| Reclamos ene–sep 2026 | 67,778 |
+| A favor 1er semestre 2026 | 33% |
+| Proyección 2026 | ~90,000 |
+| Clientes facturados | 3,033,945 |
+
+**Desglose 2025**
+
+- 1er semestre: 31,787
+- 3er trimestre: 27,090
+- 4to trimestre: 31,712
+- Total: **90,589**
+
+**Desglose 2026 (ene–sep)**
+
+- 14,791 + 15,042 + 37,945 = **67,778**
+
+**Fuentes**
+
+- SIE, *Memoria Institucional 2025*:
+  <https://sie.gob.do/wp-content/uploads/2026/02/Memoria-Institucional-2025-FINAL.pdf>
+- PROTECOM, reportes de reclamos:
+  <https://www.datos.gob.do/dataset/reporte-protecom-julio-2023>
+- El Día, *EDE recibieron más de 90,000 reclamos por servicio de energía durante el 2025*:
+  <https://eldia.com.do/ede-recibieron-mas-de-90000-reclamos-por-servicio-de-energia-durante-el-2025>
+
+**Cálculos derivados**
+
+- Tasa de reclamo: `90,589 ÷ 3,033,945 = 3.0%`.
+- A favor: `63,140 × 38% ≈ 23,993 ≈ 24,000`.
+- Usuarios únicos estimados: con ~1.6 reclamos por usuario, rondan **2%** de la base.
+- Analogía restaurante: 100 clientes → 3 reclaman → 1 tiene razón (38% de 3 ≈ 1.14).
+
+---
+
+## 5. Combustibles — MICM / REFIDOMSA
+
+**Usos en el deck:** láminas 28, 29, 31, 32, 33, 34, 35, 36, 41.
+
+### Precios al público (RD$/galón)
+
+| Producto | Cierre 2019 | Semana 21–27 nov 2026 | Cambio |
+|---|---|---|---|
+| Gasolina Premium | 231.20 | 362.10 | +56.6% |
+| Gasolina Regular | 216.30 | 317.50 | +46.8% |
+| Gasoil Regular | 182.20 | 270.80 | +48.6% |
+| Gasoil Óptimo | 195.30 | 322.10 | +64.9% |
+| GLP | 100.70 | 135.20 | +34.3% |
+
+### WTI (US$/barril, promedio anual EIA)
+
+| 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|
+| 57 | 39 | 68 | 95 | 78 | 77 | 65 | ~85 (ene–nov) |
+
+### Refinación
+
+- ~79% de los combustibles se importa ya refinado.
+- Refidomsa cubre ~21% y procesa ~30,000 bpd.
+- Consumo nacional: 140,000–145,000 bpd.
+- Refinería de ~100,000 bpd costaría US$5,000–8,000M y tomaría 4–6 años.
+
+**Fuentes**
+
+- MICM, *Gobierno congela precios de principales combustibles*:
+  <https://micm.gob.do/gobierno-congela-precios-de-principales-combustibles/>
+- MICM, comunicados semanales de precios de combustibles 2019–2026.
+- REFIDOMSA, memoria anual y datos de refinación.
+- EIA, *Short-Term Energy Outlook* y promedios anuales WTI.
+- Diario Libre, precios de cierre 2019:
+  <https://www.diariolibre.com/economia/los-dominicanos-pagan-la-gasolina-premium-mas-cara-de-america-central-GG16239096>
+- MICM, paridad de importación y ajustes de septiembre 2026.
+- Diario Libre, *Por qué explotó el subsidio a combustibles* (septiembre 2026).
+
+**Cálculos derivados**
+
+- Diferencial crudo–producto: el WTI sube +40–53% y la premium +56.6%; el resto lo explican refinación, dólar y volumen.
+- Subsidio combustibles: **RD$45,598M al 20 nov 2026** y **RD$46,145M al 27 nov 2026** (MICM); proyección lineal ~**RD$50,000M** al cierre. La lámina 32 usa el corte del 27 nov; la 40, el del 20 nov. Son fechas distintas, no cifras contradictorias.
+- Costo de mantener GLP y gas natural congelados: ~**RD$2,000M por semana** (MICM, sept 2026).
+
+**Nota:** el deck usa “gasoil” como sinónimo de diésel. Los precios incluyen impuestos y márgenes.
+
+---
+
+## 6. Macro y tipo de cambio — BCRD
+
+**Usos en el deck:** láminas 20, 24, 28, 30, 31, 32, 34, 36, 41.
+
+| Año | RD$/US$ (promedio anual, venta) |
+|---|---|
+| 2019 | 51.25 |
+| 2020 | 56.47 |
+| 2021 | 57.20 |
+| 2022 | 55.09 |
+| 2023 | 56.15 |
+| 2024 | 59.57 |
+| 2025 | 61.99 |
+| 2026 | 60.15 (25 nov) |
+
+**Fuentes**
+
+- BCRD, *Resultados preliminares de la economía dominicana, enero–septiembre 2026*:
+  <https://cdn.bancentral.gov.do/documents/publicaciones-economicas/resultados-preliminares-de-la-economia-dominicana/documents/infeco_preliminar2026-09.pdf>
+- BCRD, series históricas de tipo de cambio y factura petrolera.
+
+**Cálculos derivados**
+
+- Costo en pesos del kWh comprado:
+  - 2019: `12.89 ¢ × 51.25 = RD$6.606 ≈ RD$6.61`
+  - 2026: `15.82 ¢ × 60.15 = RD$9.516 ≈ RD$9.52`
+  - Variación: **+44.1%**. Descomposición: efecto dólar `12.89 × (60.15 − 51.25) = RD$1.15`; efecto precio `(15.82 − 12.89) × 60.15 = RD$1.76`; total RD$2.91.
+- Dólar 2019→2026: `60.15 ÷ 51.25 − 1 = +17.4%`.
+
+**Nota:** la serie usa el promedio anual BCRD para 2019–2025 y el tipo de cambio de compra del 25 nov 2026 para el año en curso.
+
+---
+
+## 7. Factura petrolera — BCRD
+
+**Usos en el deck:** lámina 31.
+
+| Año | US$M |
+|---|---|
+| 2019 | 3,557.6 |
+| 2020 | 1,954.4 |
+| 2026 ene–sep | 4,737.4 |
+| 2026 proyección | 6,316.5 |
+
+**Fuente**
+
+- BCRD, balanza de pagos y comercio exterior, series 2019–2026.
+
+**Cálculo derivado**
+
+- Proyección oct–dic 2026: promedio mensual ene–sep = `4,737.4 ÷ 9 = 526.4`; tres meses = `1,579.2`; total = **US$6,316.5M**.
+
+---
+
+## 8. Fiscal — DIGEPRES / Congreso / Ley 35-24
+
+**Usos en el deck:** láminas 33, 34, 35, 36, 40, 41, 42, 44.
+
+| Dato | Valor |
+|---|---|
+| Meta original de déficit (Ley 35-24) | 3.24% del PIB |
+| Nueva meta (nov 2026) | 4.20% del PIB |
+| Déficit 2026 | RD$365,968M |
+| Aumento vs meta original | +RD$85.4B · +0.96 pp del PIB |
+| Ingresos 2026 | RD$1,351,943M |
+| Gastos 2026 | RD$1,717,911M |
+| PIB nominal 2026 | RD$8,723,358.7M |
+
+**Fuentes**
+
+- DIGEPRES, ejecución presupuestaria 2026 y Marco Macroeconómico Plurianual 2026–2030.
+- Congreso Nacional, modificación de la regla fiscal (nov 2026).
+- El Dinero, *Marco macroeconómico a agosto 2026 acelera crecimiento*:
+  <https://eldinero.com.do/378659/marco-macroeconomico-a-agosto-del-ano-2026-acelera-crecimiento>
+- Diario Libre, *Gobierno busca suspender una regla fiscal* (19 nov 2026):
+  <https://www.diariolibre.com/economia/macroeconomia/2026/11/19/gobierno-busca-suspender-una-regla-fiscal/3724964>
+
+**Cálculos derivados**
+
+- PIB implícito: `365,968 ÷ 0.042 = RD$8,713,524M`; el MMP reporta RD$8,723,358.7M. Diferencia <0.2% por redondeo.
+- Peso de los subsidios: `~RD$165B ÷ RD$8,723,358.7M ≈ 1.9% del PIB`.
+
+### 8.1 Presupuesto 2026 por destino — para dimensionar los subsidios
+
+**Usos en el deck:** lámina 36 (“La paz social cuesta casi toda la salud”).
+
+| Rubro | Monto | % del PIB |
+|---|---|---|
+| Educación (MINERD) | RD$328,145.1M | 3.8% |
+| Salud (MSP) | RD$168,782.8M | 1.9% |
+| Intereses de deuda | RD$362,550.0M | 4.2% |
+| Inversión pública | RD$215,284.7M | 2.5% |
+| Obras públicas (MOPC) | RD$74,058.9M | 0.8% |
+| **Subsidios de energía (eléctrico + combustibles)** | **~RD$165B** | **1.9%** |
+
+**Fuente primaria:** DIGEPRES, *Informe Explicativo y Marco Presupuestario de Mediano Plazo — PGE 2027* (sep 2026), tablas de gasto por clasificación institucional y económica:
+<https://digepres.gob.do/wp-content/uploads/2026/09/2.-Informe-Explicativo-PGE-2027.pdf>
+
+- PIB nominal 2026: RD$8,723,358.7M.
+- Gasto total 2026: RD$1,622,833.4M = 18.7% del PIB.
+- MOPC: presupuesto vigente RD$74,058.9M; ejecutó RD$34,173.4M en ene–jun (46.1%).
+- Inversión pública: RD$215,284.7M = 2.5% del PIB (la modificación de nov 2026 eleva el gasto de capital a RD$230,786.7M).
+
+**Cálculos derivados**
+
+- Subsidios vs. salud: `165 ÷ 168.8 ≈ 98%`.
+- Subsidios vs. MOPC: `165 ÷ 74.1 ≈ 2.2 veces`.
+- Subsidios vs. educación: `165 ÷ 328.1 ≈ 50%`.
+- Subsidios vs. inversión pública: `165 ÷ 215.3 ≈ 76%`.
+
+---
+
+## 9. Metro y obras — OPRET / MOPC / Presidencia
+
+**Usos en el deck:** láminas 18, 37 y 41.
+
+| Obra | Costo | Duración |
+|---|---|---|
+| Metro L1 | US$762M | — |
+| Metro L2A | US$813M | — |
+| **Total L1 + L2A** | **US$1,575M ≈ RD$63B** (a ~RD$40/US$) | — |
+| Túnel Plaza de la Bandera | RD$3.3B | ~18 meses (feb 2025 → jul 2026) · 1.5 años |
+| Av. República de Colombia | RD$10B | 24 meses previstos · 2 años |
+| Metro L2C Alcarrizos | RD$32.3B | ~48 meses (feb 2022 → feb 2026) · 4 años |
+
+**Fuentes**
+
+- CDN, *Metro Santo Domingo: 16 años de servicios y otros de discusiones*:
+  <https://cdn.com.do/nacionales/metro-santo-domingo-16-anos-de-servicios-y-otros-de-discusiones>
+- Acento, *En pasados gobiernos construir un kilómetro del Metro SD costaba US$58 millones; ahora solo US$45 millones*:
+  <https://acento.com.do/el-financiero/en-pasados-gobiernos-construir-un-kilometro-del-metro-sd-costaba-us58-millones-ahora-solo-us45-millones-9034221.html>
+- El Diario Universal, *Inversión en el Metro es de RD$72,000 MM y beneficia al 9% de pasajeros del GSD*:
+  <https://eldiariouniversal.com/inversion-en-el-metro-es-de-rd72000-mm-y-beneficia-al-9-de-pasajeros-del-gsd>
+- MOPC, *Nuevo túnel y paso rápido en Plaza de la Bandera*:
+  <https://www.mopc.gob.do/noticias/nuevo-t%C3%BAnel-y-paso-r%C3%A1pido-en-plaza-de-la-bandera-es-una-obra-hecha-con-todos-los-est%C3%A1ndares-para-beneficio-de-la-poblaci%C3%B3n>
+- Diario Libre, *Obras en la República de Colombia entran en fase clave* (14 oct 2026):
+  <https://www.diariolibre.com/actualidad/ciudad/2026/10/14/obras-en-la-republica-de-colombia-entran-en-fase-clave/3688004>
+- Presidencia, *Presidente Abinader inaugura el túnel de la Plaza de la Bandera* (19 jul 2026); la obra inició en febrero 2025 y tomó ~18 meses:
+  <https://presidencia.gob.do/noticias/presidente-abinader-inaugura-el-tunel-de-la-plaza-de-la-bandera>
+- MOPC, *Presidente Abinader inaugura el túnel de la Plaza de la Bandera*:
+  <https://mopc.gob.do/noticias/presidente-abinader-inaugura-el-t%C3%BAnel-de-la-plaza-de-la-bandera-que-cambia-la-salida-hacia-el-sur-y-redefine-la-movilidad-del-gran-santo-domingo>
+- Acento, *Abinader inaugura la Línea 2C del Metro hacia Los Alcarrizos* (24 feb 2026); construcción inició el 8 feb 2022:
+  <https://acento.com.do/actualidad/abinader-inaugura-la-linea-2c-del-metro-hacia-los-alcarrizos-cinco-estaciones-14-comunidades-conectadas-y-un-ahorro-de-hasta-dos-horas-diarias-9628761.html>
+- Carreteras Pan-Americanas, *Avanzan obras de la av. República de Colombia*: duración estimada 24 meses:
+  <https://carreteras-pa.com/noticias/r-dominicana-avanzan-obras-de-la-av-republica-de-colombia-con-inversion-de-mas-de-usd-201>
+
+**Cálculos derivados**
+
+- Metro a pesos de hoy: `US$1,575M × 60.15 ≈ RD$94.7B` nominal; ajustado además por inflación de EE.UU. 2013–2026 se reporta ~**RD$126B**.
+- Equivalencia: un año de subsidios (~RD$170B) ÷ RD$3.3B ≈ **51 túneles**; ÷ RD$10B ≈ **17 avenidas**; ÷ RD$32.3B ≈ **5 L2C**.
+
+---
+
+## 10. Punta Catalina — MEM / CDEEE / prensa
+
+**Usos en el deck:** lámina 18 (costo de oportunidad y ficha técnica).
+
+| Dato | Valor |
+|---|---|
+| Capacidad | 752 MW (2 × 376 MW) |
+| Inversión total | ~US$2,340M |
+| Primer palazo | dic 2013 |
+| U1 operación comercial | 6 jul 2019 |
+| U2 sincronizada | 11 oct 2019 |
+| CDEEE recibe U2 | 24 abr 2020 |
+| Inauguración oficial | 29 jul 2020 |
+| Tiempo total | 6 años, 7 meses y 14 días |
+
+**Fuentes**
+
+- El Dinero, *Punta Catalina: controversial y costosa, inaugurada a 6 años, 7 meses y 14 días del primer palazo*:
+  <https://eldinero.com.do/114838/punta-catalina-controversial-y-costosa-inaugurada-a-6-anos-7-meses-y-14-dias-del-primer-palazo>
+- El Día, *Punta Catalina saldrá por US$2,340.5 millones*:
+  <https://eldia.com.do/punta-catalina-saldra-por-us2340-5-millones/>
+- CDEEE, informes de puesta en marcha 2019–2020.
+
+**Cálculos derivados — costo de oportunidad (lámina 18)**
+
+- Inversión en pesos de hoy: `US$2,340M × 60.15 ≈ RD$140,751M`; el deck redondea a **~RD$140,800M**.
+- Equivalencia con Metro L2C: `140,751 ÷ 32,300 ≈ 4.36`; el deck usa **~4.4×**.
+- Equivalencia con subsidio eléctrico 2026: `140,751 ÷ 121,022 ≈ 1.16`; el deck usa **~1.2 años**.
+- Lectura: es una comparación de magnitud, no un contrafactual. El punto es que el dinero invertido en una obra no estuvo disponible para otra.
+- La fuente de RD$32.3B para L2C y de ~RD$121,000M para el subsidio está en §9 y §13, respectivamente.
+
+---
+
+## 11. Odebrecht — SCJ / prensa
+
+**Usos en el deck:** lámina 23.
+
+| Dato | Valor |
+|---|---|
+| Sobornos admitidos en RD | ~US$92M |
+| Sobornos admitidos globales | ~US$788M |
+| Países con operación | 12 |
+| Acusados en RD | 14 |
+| Condenas firmes | 0 |
+| Absolución SCJ | ago 2024 (Rondón y Díaz Rúa) |
+| Multa de Odebrecht al DOJ (EE.UU.) | US$3,500M |
+
+**Fuentes**
+
+- Diario Libre, *SCJ absuelve a todos los condenados por caso Odebrecht* (9 ago 2024):
+  <https://www.diariolibre.com/actualidad/justicia/2024/08/09/scj-absuelve-a-todos-los-condenados-por-caso-odebrecht-/2814585>
+- Hoy, *SCJ absuelve únicos dos condenados sobornos*:
+  <https://hoy.com.do/el-pais/scj-absuelve-unicos-dos-condenados-sobornos_1013889.html>
+- Departamento de Justicia de EE.UU., acuerdo con Odebrecht (2016).
+
+---
+
+## 12. FMI y focalización
+
+**Usos en el deck:** lámina 42.
+
+**Fuente**
+
+- Proceso, *FMI pide al Gobierno dominicano revisar subsidios eléctricos y a combustibles ante presión fiscal* (23 nov 2026):
+  <https://proceso.com.do/2026/11/23/fmi-pide-al-gobierno-dominicano-revisar-subsidios-electricos-y-a-combustibles-ante-presion-fiscal>
+
+**Nota:** la afirmación “~70% de los clientes recibe tarifa subsidiada” proviene de declaraciones de la CDEEE en **2016** (Rubén Jiménez Bichara) y de estimaciones posteriores; no se localizó una publicación oficial 2026 que replique el porcentaje. El deck la usa como orden de magnitud y la atribuye a “FMI y economistas”, no a una medición propia.
+
+- La Nación al Día, *El Gobierno subsidia al 70% de los clientes eléctricos* (7 sep 2016):
+  <https://lanacionaldia.com/el-gobierno-subsidia-al-70-de-los-clientes-electricos>
+
+---
+
+## 13. Subsidio eléctrico y ejecución
+
+**Usos en el deck:** láminas 18, 33, 34, 35, 36, 40, 41, 42, 44.
+
+| Dato | Valor |
+|---|---|
+| Subsidio eléctrico al 23 oct 2026 | RD$98,132.8M |
+| Proyección al cierre 2026 | ~RD$121,000M |
+| Subsidio eléctrico 2025 | RD$105,849M |
+| Subsidio diario 2026 | ~RD$3,315M |
+| Combustibles al 20 nov 2026 | RD$45,598M |
+| Combustibles al 27 nov 2026 | RD$46,145M |
+| Proyección combustibles 2026 | ~RD$50,000M |
+
+**Fuentes**
+
+- DIGEPRES, ejecución del gasto 2025–2026.
+- Diario Libre, *Subsidio eléctrico consume RD$3,315 millones cada día de 2026* (5 nov 2026):
+  <http://www.diariolibre.com/economia/energia/2026/11/05/subsidio-electrico-consume-rd3315-millones-cada-dia-de-2026/3711228>
+- Presidencia, comunicados sobre congelamiento tarifario y refuerzo de subsidios.
+
+**Cálculos derivados**
+
+- Proyección eléctrica: `98,132.8 ÷ 296 días × 365 ≈ RD$121,022M`.
+- Proyección combustibles: `45,598 ÷ 324 días × 365 ≈ RD$51,363M`; el deck redondea a ~RD$50,000M.
+- Total subsidios 2026: `~121,000 + ~50,000 = ~RD$171,000M`; el deck usa **RD$160–170B** para dar holgura.
+
+---
+
+## 14. COVID-19 — cronología de la emergencia
+
+**Usos en el deck:** láminas 12, 13 y 19.
+
+| Fecha | Hito | Fuente |
+|---|---|---|
+| 19 mar 2020 | Primer cierre nacional y toque de queda | Listín Diario / Presidencia |
+| 20 jul 2020 | Declaratoria formal del estado de emergencia (Decreto 265-20) | Presidencia |
+| 11 oct 2021 | **Decreto 622-21**: se levanta el estado de emergencia y quedan sin efecto el toque de queda y las restricciones a tránsito, asociación y reunión | Presidencia |
+| 16 feb 2022 | **Se suspenden todas las medidas restrictivas**: mascarilla, tarjeta de vacunación y restricciones en espacios públicos | Presidencia / Listín Diario |
+| 5 may 2023 | **La OMS declara el fin de la emergencia de salud pública internacional (PHEIC)** | OMS / JAMA |
+
+**Fuentes**
+
+- Presidencia de la República Dominicana, *Poder Ejecutivo dispone levantamiento del estado de emergencia a partir del lunes* (8 oct 2021):
+  <https://presidencia.gob.do/noticias/poder-ejecutivo-dispone-levantamiento-del-estado-de-emergencia-partir-del-lunes>
+- Decreto 622-21 (PDF oficial):
+  <https://presidencia.gob.do//sites/default/files/decree/2021-10/Decreto%20622-21.pdf>
+- Presidencia, *Presidente Abinader elimina restricciones por el COVID-19 y dice que cuidarse es una responsabilidad individual* (16 feb 2022):
+  <https://presidencia.gob.do/noticias/presidente-abinader-elimina-restricciones-por-el-covid-19-y-dice-que-cuidarse-es-una>
+- Listín Diario, *Ponen fin a las restricciones tras 2 años del Covid-19* (17 feb 2022):
+  <https://listindiario.com/la-republica/2022/02/17/709378/ponen-fin-a-las-restricciones-tras-2-anos-del-covid-19.html>
+- Listín Diario, *El país lleva tres años de lucha contra el Covid-19* (1 mar 2023):
+  <https://listindiario.com/la-republica/2023/03/01/764935/el-pais-lleva-tres-anos-de-lucha-contra-el-covid-19.html>
+- Listín Diario, reportaje retrospectivo *Hace cuatro años el país “se cerró” por el Covid* (mar 2024), citado por el usuario. No se localizó una URL canónica estable; se usa como contexto y se cruza con las fuentes oficiales de arriba.
+- OMS, *Statement on the fifteenth meeting of the IHR (2005) Emergency Committee on the COVID-19 pandemic* (5 may 2023):
+  <https://www.who.int/news/item/05-05-2023-statement-on-the-fifteenth-meeting-of-the-international-health-regulations-(2005)-emergency-committee-regarding-the-coronavirus-disease-(covid-19)-pandemic>
+- JAMA Network, *WHO Declares End of COVID-19 Global Health Emergency* (17 may 2023):
+  <https://jamanetwork.com/journals/jama/fullarticle/2805298>
+
+**Cálculo derivado**
+
+- Duración de la emergencia global: 30 ene 2020 → 5 may 2023 = **3 años, 3 meses y 5 días**.
+- Restricciones nacionales: 19 mar 2020 → 16 feb 2022 = **1 año, 10 meses y 28 días** (casi 2 años).
+- Ventana completa de gestión de la emergencia (restricciones + transición sanitaria): **mar 2020 → may 2023**, poco más de 3 años.
+
+**Nota de encuadre:** la lámina 19 no exonera ni condena; fija el calendario. La crítica al desempeño 2020–2026 sigue en pie, pero juzgar ese tramo como si hubiera sido un trienio normal ignora que el Gobierno operó buena parte del tiempo bajo emergencia sanitaria, restricciones y reactivación.
+
+---
+
+## 15. Prensa y contexto
+
+- Presidencia, *El Gobierno mantiene congelada la tarifa eléctrica y refuerza subsidios*:
+  <https://www.presidencia.gob.do/noticias/el-gobierno-mantiene-congelada-la-tarifa-electrica-y-refuerza-subsidios-para-proteger-el>
+- SIE, comunicados de resoluciones y tarifas 2022–2026.
+- Diario Libre, El Día, El Dinero, Acento, CDN y Proceso para contexto y verificación cruzada.
+- EIA, promedios anuales WTI y perspectivas 2026.
+
+---
+
+## 16. Discrepancias y pendientes
+
+1. **Tarifa residencial:** resuelta con las facturas reales de 355 y 406 kWh (oct–nov 2026): cargo fijo RD$127.83; tramos RD$6.17 / RD$8.71 / RD$13.04; el tramo alto solo aplica al consumo que excede 300 kWh. El ministro había citado RD$6.09 / RD$8.59 el 19 oct 2026; el deck usa la factura y lo indica en la lámina 26.
+2. **“~70% recibe tarifa subsidiada”:** no hay publicación oficial 2026; la referencia más sólida es CDEEE 2016. Se mantiene como orden de magnitud.
+3. **Facturas reales del usuario:** serie completa ene–nov 2026 en §3. La factura vigente de la lámina 26 es la de 355 kWh (nov 2026); la de 406 kWh (oct 2026) queda como mes anterior y se usa en la serie de la lámina 27. La factura de junio (438 kWh) tiene un período declarado que se solapa con mayo; se marca en la nota al pie.
+4. **Tipo de cambio 2019:** unificado en **51.25** (promedio anual BCRD). El cálculo `12.89¢ × 51.25 = RD$6.61` se usa en las láminas 20, 28, 30, 32.
+5. **Proyecciones 2026:** son lineales desde el último dato oficial (ene–ago para GWh; ene–sep/nov para gasto). No incorporan estacionalidad de diciembre ni cambios tarifarios. La proyección de compras es ~21,390 GWh y ~US$3.39B (láminas 15, 20).
+6. **PIB nominal 2026:** RD$8,723,358.7M (MMP 2026–2030, ago 2026). Si se revisa, el “~1.9% del PIB” se mueve en décimas.
+
+---
+
+## 17. Reproducibilidad
+
+- **Lámina 07 — ejemplo del aire acondicionado (estimación didáctica, no dato del
+  sistema):** 12,000 BTU inverter (16 SEER) a 24 °C, 8 h/día, 30 días →
+  **≈150 kWh/mes** (144–150 kWh/mes en condiciones favorables; hasta ~180 con
+  mayor carga térmica). Los **750 W** de la lámina son la referencia de cálculo
+  (12,000 BTU ÷ 16 SEER), no un promedio medido: 180 kWh equivale a 750 W
+  medios y 144–150 kWh a 600–625 W. El Inmetro/PBE mide para la mediana de 462
+  modelos inverter de 12,000 BTU **1,130 W a carga plena** (35 °C exterior) y
+  **406 W en carga parcial**; 8 h/día × 30 días da un rango de **97–271
+  kWh/mes**, y 150 kWh cae dentro. Fuentes: Inmetro/PBE vía wattcerto.com.br
+  (23 nov 2026); ABAL, *¿Cuánta luz consume un aire acondicionado?* (oct 2026);
+  CasaPractic, *Air conditioner electricity use* (oct 2026). El bombillo y la
+  plancha son aritmética directa: `10 W × 100 h = 1 kWh` y `1,500 W × ~0.67 h
+  ≈ 1 kWh` (40 min efectivos por el termostato).
+- Todas las series y cálculos están en este documento y en las notas al pie de cada lámina.
+- El deck es un solo HTML autocontenido; los logos van embebidos como data URI.
+- Fecha de cierre de datos: **26 nov 2026**.
+- Si una fuente cambia, actualizar primero este documento y luego la lámina correspondiente.

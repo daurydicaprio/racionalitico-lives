@@ -1,0 +1,2070 @@
+{
+  "$schema": "../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json",
+  "slug": "costo-estudiante-rd",
+  "title": "Racionalítico — El costo real del estudiante público",
+  "shortTitle": "El costo real del estudiante público",
+  "subtitle": "Del 4% prometido a la huelga que secuestra el aula: gasto, aprendizaje y responsabilidad.",
+  "lang": "es",
+  "theme": "light",
+  "footer": "Cifras oficiales. Cortes por lámina. Fuentes en la última lámina.",
+  "meta": {
+    "author": "Racionalítico",
+    "period": "2025–2026",
+    "description": "Análisis del costo del estudiante público en República Dominicana: la promesa del 4%, el gasto, los aprendizajes, el salario docente, los paros de la ADP y el costo de las clases perdidas."
+  },
+  "acts": [
+    {
+      "name": "Apertura y método",
+      "from": 1,
+      "to": 6
+    },
+    {
+      "name": "La promesa del 4%",
+      "from": 7,
+      "to": 13
+    },
+    {
+      "name": "El costo y el aula",
+      "from": 14,
+      "to": 21
+    },
+    {
+      "name": "El secuestro del aula",
+      "from": 22,
+      "to": 28
+    },
+    {
+      "name": "¿Quién tiene la culpa?",
+      "from": 29,
+      "to": 34
+    },
+    {
+      "name": "Decisión y cierre",
+      "from": 35,
+      "to": 39
+    }
+  ],
+  "sources": [
+    {
+      "id": "LEY-99-25",
+      "org": "Congreso Nacional / Ministerio de Hacienda",
+      "title": "Ley No. 99-25 del Presupuesto General del Estado 2026",
+      "url": "https://www.creditopublico.gob.do/Content/marco_legal/leyes/72Ley%20No.%2099-25%20de%20Presupuesto%20General%20del%20Estado%202026.pdf",
+      "period": "2026",
+      "cut": "1 de enero de 2026",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "RD$",
+      "geography": "República Dominicana",
+      "confidence": "A",
+      "notes": "Presupuesto aprobado del MINERD: RD$332,030,596,342. Corriente RD$301,553,608,444; capital RD$30,476,987,898."
+    },
+    {
+      "id": "DIGEPRES-OBJETO-2026",
+      "org": "DIGEPRES",
+      "title": "Clasificación por objeto del gasto 2026",
+      "url": "https://digepres.gob.do/wp-content/uploads/2026/02/1.5-Proyecto-de-Ley-95-251-1.pdf",
+      "period": "2026",
+      "cut": "31 de diciembre de 2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "RD$",
+      "geography": "República Dominicana",
+      "confidence": "A",
+      "notes": "Remuneraciones RD$184,995,410,744; transferencias corrientes RD$56,919,415,093; servicios RD$48,761,233,955; capital RD$30,476,987,898; materiales RD$10,877,548,652."
+    },
+    {
+      "id": "MINERD-EFICIENCIA",
+      "org": "MINERD / El Nacional",
+      "title": "Promedio RD$131,051: costo de la educación pública dominicana",
+      "url": "https://elnacional.com.do/economia/promedio-rd-131-051-estudiante-costo-educacion-publica-dominicana_579469.html",
+      "period": "2025",
+      "cut": "2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "RD$ por estudiante",
+      "geography": "República Dominicana",
+      "confidence": "B",
+      "notes": "Promedio simple de inicial, primaria y secundaria: RD$131,051. Inicial RD$106,867; primaria RD$175,625; secundaria RD$110,661; mensual RD$10,921."
+    },
+    {
+      "id": "DIGEPRES-EJEC-OCT-2026",
+      "org": "DIGEPRES",
+      "title": "Informe de Ejecución Presupuestaria — Octubre 2026",
+      "url": "https://www.digepres.gob.do/wp-content/uploads/2026/11/Informe-Ejecucion-Presupuestaria-Octubre-2026.pdf",
+      "period": "enero–octubre 2026",
+      "cut": "31 de octubre de 2026",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "RD$",
+      "geography": "República Dominicana",
+      "confidence": "A",
+      "notes": "Vigente MINERD RD$330,030.6M; devengado de octubre RD$26,733.8M (+5.9% vs octubre 2025)."
+    },
+    {
+      "id": "MINERD-EDN-2025",
+      "org": "MINERD — Dirección de Evaluación de la Calidad",
+      "title": "Informe nacional EDN 2025 — 3.º de secundaria",
+      "url": "https://www.ministeriodeeducacion.gob.do/docs/direccion-de-evaluacion-de-la-calidad/SFvx-informe-nacional-2025-evaluacion-diagnostica-3ero-secundariapdf.pdf",
+      "period": "2025",
+      "cut": "2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "% de estudiantes",
+      "geography": "República Dominicana",
+      "confidence": "A",
+      "notes": "Nivel satisfactorio: Lengua 17.0%; Matemática 6.0%; Sociales 7.1%; Naturales 15.1%."
+    },
+    {
+      "id": "PISA-2022",
+      "org": "OCDE / BID",
+      "title": "Gasto inteligente en educación escolar: República Dominicana",
+      "url": "https://publications.iadb.org/publications/spanish/document/Gasto-inteligente-en-educacion-escolar-estudios-de-caso---Republica-Dominicana.pdf",
+      "period": "PISA 2022",
+      "cut": "2022",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "puntos PISA",
+      "geography": "República Dominicana / OCDE",
+      "confidence": "A",
+      "notes": "RD: 339 matemática. OCDE: 472. PISA 2022 por país: Costa Rica 385; Perú 391; Uruguay 409; Chile 412; México 395; Colombia 383; El Salvador 356."
+    },
+    {
+      "id": "PISA-2025",
+      "org": "OCDE — PISA 2025",
+      "title": "PISA 2025 Results: República Dominicana",
+      "url": "https://www.oecd.org/pisa/",
+      "period": "PISA 2015–2025",
+      "cut": "2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "puntos PISA; %",
+      "geography": "República Dominicana / OCDE",
+      "confidence": "A",
+      "notes": "RD 2025: lectura 346; matemática 339; ciencias 361. OCDE: 461/463/482. Bajo nivel 2: 77%/91%/74%. Serie RD: 2015 357.7/327.7/331.6; 2018 341.6/325.1/335.6; 2022 351.3/339.1/360.4."
+    },
+    {
+      "id": "MINERD-GASTO-2025",
+      "org": "MINERD — Viceministerio de Planificación",
+      "title": "Informe sobre Eficiencia del Gasto Educativo 2013–2025",
+      "url": "https://siie.minerd.gob.do/storage/app/uploads/public/698/4a8/646/6984a86467422629581325.pdf",
+      "period": "2013–2025",
+      "cut": "2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "% del PIB",
+      "geography": "República Dominicana",
+      "confidence": "A",
+      "notes": "Gasto MINERD % PIB: 2013 3.65; 2014 3.62; 2015 3.60; 2016 3.65; 2017 3.74; 2018 3.59; 2019 3.71; 2020 4.51; 2021 3.46; 2022 3.61; 2023 3.71; 2024 3.93; 2025 3.89."
+    },
+    {
+      "id": "ELNACIONAL-4PCT",
+      "org": "El Nacional",
+      "title": "Educación nunca ha ejecutado 4% del PIB",
+      "url": "https://elnacional.com.do/nacionales/educacion-nunca-ha-ejecutado-4-del-pib_534419.html",
+      "period": "2013–2024",
+      "cut": "29 de agosto de 2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "RD$M; % del PIB",
+      "geography": "República Dominicana",
+      "confidence": "B",
+      "notes": "RD$49,493M no ejecutados entre 2013 y 2024. 2023: 3.67% del PIB y RD$22,620M sin utilizar. Promedio 2013–2024: 3.7%."
+    },
+    {
+      "id": "MINERD-MATRICULA-2025",
+      "org": "MINERD",
+      "title": "Arranca el año escolar 2025–2026 con más de 2 millones de estudiantes",
+      "url": "https://www.minerd.gob.do/comunicaciones/noticias/arranca-el-ano-escolar-2025-2026-con-mas-de-2-millones-de-estudiantes-en-las-aulas",
+      "period": "2025–2026",
+      "cut": "25 de agosto de 2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "estudiantes; docentes",
+      "geography": "República Dominicana",
+      "confidence": "A",
+      "notes": "Matrícula pública: 2,062,061 estudiantes. Docentes en servicio: 143,913."
+    },
+    {
+      "id": "MINERD-ANUARIO-2025",
+      "org": "MINERD — Oficina de Planificación",
+      "title": "Anuario de Estadísticas Educativas 2024–2025",
+      "url": "https://siie.minerd.gob.do/storage/app/uploads/public/69d/562/1d8/69d5621d82666054592842.pdf",
+      "period": "2024–2025",
+      "cut": "noviembre 2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "centros; estudiantes",
+      "geography": "República Dominicana",
+      "confidence": "A",
+      "notes": "Centros públicos: 7,807. Matrícula pública 2024–25: 2,006,101. Matrícula total: 2,612,882."
+    },
+    {
+      "id": "ACENTO-SALARIOS-2024",
+      "org": "Acento / MINERD / BCRD",
+      "title": "RD es el cuarto país de Latinoamérica que más paga a los profesores",
+      "url": "https://acento.com.do/economia/rd-es-el-cuarto-pais-que-mas-paga-a-los-profesores-pero-es-el-de-peor-educacion-9337387.html",
+      "period": "2022",
+      "cut": "10 de mayo de 2024",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "USD corrientes",
+      "geography": "América Latina / RD",
+      "confidence": "B",
+      "notes": "Salario docente 2022: Costa Rica 1,608.99; Perú 1,526.80; Uruguay 1,340.03; RD 1,097.66; Chile 629.95. Canasta 2022: RD USD$744 (la más cara de Hispanoamérica); RD cubre 147.44%."
+    },
+    {
+      "id": "MINERD-SALARIO-2025",
+      "org": "MINERD — Viceministerio de Planificación",
+      "title": "Resultados del Índice Integral de Eficiencia Educativa 2025",
+      "url": "https://siie.minerd.gob.do/storage/app/uploads/public/699/5d4/85c/6995d485c3278568511226.pdf",
+      "period": "2004–2025",
+      "cut": "enero 2026",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "RD$ corrientes",
+      "geography": "República Dominicana",
+      "confidence": "A",
+      "notes": "Salario promedio 2025: primaria RD$66,508; secundaria RD$62,598. Serie: 2013 32,847/37,668; 2019 50,600/58,610; 2023 64,614/63,868. Salario real primaria +84% entre 2014 y 2024."
+    },
+    {
+      "id": "BCRD-CANASTA-2025",
+      "org": "Banco Central de la República Dominicana / Diario Libre",
+      "title": "La canasta básica nacional sube de RD$46,420 a RD$47,534",
+      "url": "https://www.diariolibre.com/economia/consumo/2025/11/09/la-canasta-basica-nacional-sube-de-rd4642068-a-rd4753446/3304232",
+      "period": "enero–septiembre 2025",
+      "cut": "septiembre 2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "RD$ por mes",
+      "geography": "República Dominicana",
+      "confidence": "B",
+      "notes": "Canasta familiar nacional: RD$47,534.46 en septiembre de 2025; RD$46,420.68 en enero. Aumento de RD$1,113.78."
+    },
+    {
+      "id": "EDUCA-PAROS-2026",
+      "org": "EDUCA — Monitor Económico de Suspensión de Clases",
+      "title": "Escuelas pierden 1,384 horas de clases y el costo supera RD$4,400 MM",
+      "url": "https://diariolibre.com/actualidad/educacion/2026/06/16/escuelas-pierden-1384-horas-de-clases-y-el-costo-supera-rd4400-mm/3569484",
+      "period": "2025–2026",
+      "cut": "16 de junio de 2026",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "horas; días; RD$M",
+      "geography": "República Dominicana",
+      "confidence": "B",
+      "notes": "1,384 horas perdidas; 61 días afectados; 55 llamados; 7,921 centros; 31.9% de días. Costo: RD$883M por día y RD$4,471M acumulado. La ADP disputa la metodología."
+    },
+    {
+      "id": "DL-PAROS-2025",
+      "org": "Diario Libre",
+      "title": "Las 122 seccionales de la ADP: cuando cada cabeza es un mundo",
+      "url": "https://www.diariolibre.com/actualidad/educacion/2025/12/17/seccionales-de-la-adp-a-sus-anchas/3380849",
+      "period": "2025",
+      "cut": "17 de diciembre de 2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "% horas; provincias",
+      "geography": "República Dominicana",
+      "confidence": "B",
+      "notes": "Hasta noviembre de 2025 se perdió 36.6% de las horas de clases por huelgas y asambleas. Paros en Duarte, Monseñor Nouel, Azua, Santo Domingo, San Juan, Tenares, San Pedro de Macorís y Barahona. Calendario 2025–26: 191 días y 1,528 horas."
+    },
+    {
+      "id": "FENAPMAES-2025",
+      "org": "Fenapmaes / Diario Libre",
+      "title": "Los paros de maestros afectaron a 1.4 millones de estudiantes en 2024–25",
+      "url": "https://www.diariolibre.com/actualidad/educacion/2025/01/30/paros-de-maestros-afectaron-14-millones-de-estudiantes-en-el-2024/2983325",
+      "period": "2024–2025",
+      "cut": "30 de enero de 2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "estudiantes; centros",
+      "geography": "República Dominicana",
+      "confidence": "B",
+      "notes": "1.4 millones de estudiantes y 4,800 centros afectados en el primer cuatrimestre. Regiones del sur, las más afectadas."
+    },
+    {
+      "id": "MINERD-PAROS-2026",
+      "org": "MINERD",
+      "title": "Ministerio de Educación rechaza paros injustificados de docentes",
+      "url": "https://www.ministeriodeeducacion.gob.do/comunicaciones/noticias/ministerio-de-educacion-rechaza-paros-injustificados-de-docentes-que-atentan-contra-cumplimiento-del-calendario-escolar",
+      "period": "2026",
+      "cut": "4 de marzo de 2026",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "—",
+      "geography": "República Dominicana",
+      "confidence": "A",
+      "notes": "MINERD calificó los paros de injustificados y afirmó que vulneran el derecho fundamental a la educación de miles de estudiantes."
+    },
+    {
+      "id": "NVI-OAXACA-2025",
+      "org": "NVI Noticias",
+      "title": "Se cumplen 12 días sin clases en Oaxaca por paro de la Sección 22",
+      "url": "http://www.nvinoticias.com/oaxaca/se-cumplen-12-dias-sin-clases-en-oaxaca-por-paro-de-la-seccion-22/174714",
+      "period": "mayo 2025",
+      "cut": "30 de mayo de 2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "días; escuelas",
+      "geography": "México (Oaxaca)",
+      "confidence": "C",
+      "notes": "12 días sin clases; 12,484 escuelas de educación básica; 95% de la población escolar. Sección 22 / CNTE."
+    },
+    {
+      "id": "COLEGIO-PROFESORES-2023",
+      "org": "Colegio de Profesoras y Profesores de Chile",
+      "title": "Paro nacional indefinido desde el 29 de agosto de 2023",
+      "url": "https://www.colegiodeprofesores.cl/2023/08/25/",
+      "period": "agosto 2023",
+      "cut": "29 de agosto de 2023",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "días",
+      "geography": "Chile",
+      "confidence": "B",
+      "notes": "Paro indefinido convocado tras rechazo de la propuesta del Mineduc (53.66% en contra). Demandas: deuda histórica, bonos de retiro, violencia escolar, financiamiento y agobio laboral."
+    },
+    {
+      "id": "FECODE-2025",
+      "org": "El Colombiano",
+      "title": "Así transcurrieron las marchas de Fecode durante el paro de este 30 de octubre",
+      "url": "https://www.elcolombiano.com/colombia/educacion/transcurrieron-marchas-fecode-paro-30-octubre-problemas-salud-PB30461835",
+      "period": "octubre 2025",
+      "cut": "30 de octubre de 2025",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "día",
+      "geography": "Colombia",
+      "confidence": "C",
+      "notes": "Paro nacional de un día convocado por Fecode por la crisis de salud del magisterio; movilizaciones en Bogotá, Medellín, Barranquilla y Bucaramanga."
+    },
+    {
+      "id": "CSEU-2023",
+      "org": "la diaria",
+      "title": "Sindicatos de la educación se movilizan en rechazo a cambios curriculares",
+      "url": "https://ladiaria.com.uy/educacion/articulo/2023/11/sindicatos-de-la-educacion-se-movilizan-este-miercoles-en-rechazo-a-cambios-curriculares-y-denuncian-violaciones-sistematicas-a-la-libertad-sindical",
+      "period": "noviembre 2023",
+      "cut": "22 de noviembre de 2023",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "horas",
+      "geography": "Uruguay",
+      "confidence": "C",
+      "notes": "Paro de 24 horas convocado por la CSEU (Fenapes, ATES y Afutu) contra cambios curriculares y por libertad sindical."
+    },
+    {
+      "id": "ELDIARIO-2024",
+      "org": "El Salvador.com",
+      "title": "Maestros protestan contra cese de escalafón de educación",
+      "url": "https://www.elsalvador.com/h-noticias/h-nacional/derecho-a-la-educacion-ministerio-de-basica-centros-salud-sistemas-ministro-hacienda-ley-escalafon/1173034/2024",
+      "period": "octubre 2024",
+      "cut": "6 de octubre de 2024",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "—",
+      "geography": "El Salvador",
+      "confidence": "C",
+      "notes": "Protesta de maestros frente a la Catedral Metropolitana por la exclusión del escalafón en el presupuesto 2025. No fue un paro nacional de clases."
+    },
+    {
+      "id": "APSE-2024",
+      "org": "APSE Sindicato / Costa Rica",
+      "title": "Junta Paritaria abordó temas laborales, de presupuesto y de infraestructura",
+      "url": "https://apse.cr/2024/09/junta-paritaria-abordo-temas-laborales-de-presupuesto-y-de-infraestructura",
+      "period": "septiembre 2024",
+      "cut": "3 de septiembre de 2024",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "—",
+      "geography": "Costa Rica",
+      "confidence": "C",
+      "notes": "Mesa de negociación (Junta Paritaria) sobre presupuesto, infraestructura y condiciones laborales. Sin paro nacional de clases registrado en la fuente."
+    },
+    {
+      "id": "MIT-FALSEDAD-2018",
+      "org": "MIT / Science",
+      "title": "Study: On Twitter, false news travels faster than true stories",
+      "url": "https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308",
+      "period": "2018",
+      "cut": "8 de marzo de 2018",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "veces; %",
+      "geography": "Global (Twitter)",
+      "confidence": "A",
+      "notes": "126,000 historias; 3 millones de usuarios; 2006–2017. Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas."
+    },
+    {
+      "id": "UNESCO-DESINFORMACION-2023",
+      "org": "UNESCO / Ipsos",
+      "title": "Survey on the impact of online disinformation and hate speech",
+      "url": "https://www.unesco.org/en/internet-trust/working-papers",
+      "period": "2023",
+      "cut": "noviembre 2023",
+      "accessed": "2 de diciembre de 2026",
+      "unit": "%",
+      "geography": "16 países",
+      "confidence": "A",
+      "notes": "Más de 8,000 personas. 85% preocupado por la desinformación en línea; 87% cree que afectó la política de su país; 68% señala las redes sociales."
+    }
+  ],
+  "slides": [
+    {
+      "key": "1",
+      "title": "Portada",
+      "type": "cover",
+      "act": "Apertura y método",
+      "objective": "Abrir con la pregunta que ordena todo el deck: cuánto cuesta el estudiante público y quién decide su calendario.",
+      "duration": 30,
+      "data": "Costo promedio 2025: RD$131,051 por estudiante; matrícula pública 2025–26: 2,062,061; presupuesto MINERD 2026: RD$332,030.6M.",
+      "visual": "Portada tipográfica a sangre: tres líneas, regla roja y período.",
+      "animation": "Entrada escalonada del titular, el subtítulo y la regla.",
+      "source": [
+        "MINERD-EFICIENCIA",
+        "MINERD-MATRICULA-2025",
+        "LEY-99-25"
+      ],
+      "footnote": "Cifras oficiales con corte por lámina. Fuentes y método en la última lámina.",
+      "notes": "Abrimos con la pregunta que ordena todo: ¿cuánto cuesta un estudiante público y qué compra el Estado con ese dinero? La respuesta corta es RD$131,051 al año en 2025. Pero el costo real incluye otra cosa: 61 días de calendario afectados por paros y 1,384 horas de clase que no se reponen.",
+      "copy": {
+        "headline": "EL COSTO REAL\nDEL ESTUDIANTE\n**PÚBLICO**",
+        "sub": "REPÚBLICA DOMINICANA · 2025 — 2026"
+      }
+    },
+    {
+      "key": "2",
+      "title": "Tesis",
+      "type": "thesis",
+      "act": "Apertura y método",
+      "objective": "Instalar el principio de marca: el dato vence al relato.",
+      "duration": 20,
+      "data": "—",
+      "visual": "Tesis con isotipo a la derecha.",
+      "animation": "Entrada estándar.",
+      "footnote": "Racionalítico · Análisis basado en cifras oficiales.",
+      "notes": "La tesis no es un adorno: es el criterio de todo el deck. No vamos a discutir si la educación importa; vamos a verificar cuánto cuesta, en qué se va, qué produce y quién paga el día perdido.",
+      "copy": {
+        "lines": [
+          "EL DATO",
+          "VENCE AL",
+          "**RELATO.**"
+        ]
+      }
+    },
+    {
+      "key": "~",
+      "title": "Método",
+      "type": "statement",
+      "act": "Apertura y método",
+      "objective": "Establecer el criterio de verificación antes de mirar cifras.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Declaración a sangre.",
+      "animation": "Entrada estándar.",
+      "footnote": "Cada cifra de este deck tiene institución, corte y unidad. Si falta uno, no se usa.",
+      "notes": "El método es simple: separar el relato del dato. Un relato se repite; un dato se verifica. Cada cifra que aparezca tiene institución, corte y unidad. Si falta uno, no se usa.",
+      "copy": {
+        "lines": [
+          "Un relato se repite.",
+          "Un dato se verifica.",
+          "El dato vence al relato."
+        ]
+      }
+    },
+    {
+      "key": "¬",
+      "title": "Toy' Jalto",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Nombrar el hartazgo frente a la manipulación y los datos sesgados.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Lámina noir (se invierte con el tema) con lockup Toy' Jalto.",
+      "animation": "Entrada estándar.",
+      "classes": [
+        "slide--noir"
+      ],
+      "notes": "El hartazgo no es un argumento, pero sí un punto de partida. Estamos jalto de la manipulación, de los datos sesgados, de las mentiras viles y de la ignorancia colectiva. La respuesta no es gritar más: es verificar mejor.",
+      "copy": {
+        "variant": "manifesto",
+        "hero": "Yo toy'",
+        "heroDim": "jalto.",
+        "lines": [
+          "De la manipulación.",
+          "De los datos sesgados.",
+          "De las mentiras viles.",
+          "De la ignorancia colectiva."
+        ]
+      }
+    },
+    {
+      "key": "§",
+      "title": "La mentira colectiva",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Invitar a la educación mediática, la verificación y la decisión informada.",
+      "duration": 45,
+      "data": "—",
+      "visual": "Lámina noir con 3 pasos y pie Racionalítico × Toy' Jalto.",
+      "animation": "Entrada estándar.",
+      "classes": [
+        "slide--noir"
+      ],
+      "notes": "La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.",
+      "copy": {
+        "variant": "lie",
+        "title": "La mentira colectiva",
+        "titleLead": "se vuelve",
+        "titleDim": "ignorancia común.",
+        "sub": "Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos y sesgados.",
+        "steps": [
+          {
+            "label": "Educación mediática",
+            "text": "Leer el dato, no el titular. Preguntar quién lo publica y qué gana con que se repita."
+          },
+          {
+            "label": "Verificación",
+            "text": "Fuente, fecha, unidad y método. Si falta uno, no se comparte."
+          },
+          {
+            "label": "Decisión",
+            "text": "Reclamar con razón. No reclamar por inercia. No apoyar a quien vive de tu enojo."
+          }
+        ],
+        "close": "No repitamos lo que escuchamos.",
+        "closeDim": "Molestarse no resuelve nada, y menos con datos incompletos y algún interés detrás."
+      }
+    },
+    {
+      "key": "j",
+      "title": "La posverdad no miente: te enseña lo que ya crees verdad",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Explicar en una sola idea qué es la posverdad y por qué el dato deja de importar.",
+      "duration": 40,
+      "data": "MIT/Science 2018: 6× más rápido y 70% más probable. UNESCO/Ipsos 2023: 85% preocupado.",
+      "visual": "Noir stack: título en dos líneas, definición breve, tres cifras y cierre.",
+      "animation": "Entrada escalonada del título, la definición, las tres cifras y el cierre.",
+      "source": [
+        "MIT-FALSEDAD-2018",
+        "UNESCO-DESINFORMACION-2023"
+      ],
+      "footnote": "Difusión: MIT/Science, 2018 (126,000 historias, 2006–2017). Preocupación: UNESCO/Ipsos, 2023 (16 países, más de 8,000 personas).",
+      "notes": "La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor. Cierre: una mentira se desmiente con un dato; el sesgo de confirmación la hace verdad otra vez.",
+      "copy": {
+        "variant": "posttruth",
+        "title": "La posverdad no miente:",
+        "titleLead": "",
+        "titleDim": "te enseña lo que ya crees verdad.",
+        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice. Ese es el sesgo de confirmación.",
+        "stats": [
+          {
+            "value": "6×",
+            "text": "más rápido se difunde una noticia falsa que una verdadera (MIT, Science, 2018)."
+          },
+          {
+            "value": "70%",
+            "text": "más probable es que se comparta una noticia falsa que una verdadera (mismo estudio)."
+          },
+          {
+            "value": "85%",
+            "text": "de las personas dice preocuparle la desinformación en línea (UNESCO/Ipsos, 2023)."
+          }
+        ],
+        "close": "Una mentira se desmiente con un dato.",
+        "closeDim": "Tu sesgo de confirmación la hace verdad."
+      }
+    },
+    {
+      "key": "4",
+      "title": "Del 4% prometido al 4% incumplido",
+      "type": "timeline",
+      "act": "La promesa del 4%",
+      "objective": "Fijar la cronología de la promesa educativa: la ley es de 1997, el 4% se asigna en 2013 y solo se cumple en 2020.",
+      "duration": 50,
+      "data": "1997 Ley 66-97; 2012 presupuesto 2013; 2013 ejecución 3.65%; 2020 4.51%; 2025 3.89%.",
+      "visual": "Timeline de cinco hitos; el último en acento.",
+      "animation": "Entrada escalonada de los nodos.",
+      "source": [
+        "MINERD-GASTO-2025",
+        "ELNACIONAL-4PCT",
+        "LEY-99-25"
+      ],
+      "footnote": "Gasto del MINERD como % del PIB. La Ley 66-97 ordena 4% del PIB o 16% del gasto público. Cortes: 1997, 2012–2013, 2020, 2025.",
+      "notes": "La cronología importa porque corrige dos relatos. Uno dice que el 4% nunca existió: falso, se asignó por primera vez en el presupuesto 2013. Otro dice que ya se cumplió: falso, solo en 2020, cuando el PIB se desplomó por la pandemia. En 2025 se ejecutó 3.89%.",
+      "copy": {
+        "title": "Del 4% prometido al 4% **incumplido**.",
+        "events": [
+          {
+            "date": "1997",
+            "label": "Ley 66-97",
+            "detail": "Ordena el 4% del PIB."
+          },
+          {
+            "date": "2012",
+            "label": "Presupuesto 2013",
+            "detail": "Primera asignación."
+          },
+          {
+            "date": "2013",
+            "label": "Primer año",
+            "detail": "Ejecuta 3.65%."
+          },
+          {
+            "date": "2020",
+            "label": "Única excepción",
+            "detail": "PIB cae 12.8%."
+          },
+          {
+            "date": "2025",
+            "label": "Hoy",
+            "detail": "3.89% ejecutado."
+          }
+        ]
+      }
+    },
+    {
+      "key": "%",
+      "title": "El 4% se cumplió una vez: 2020",
+      "type": "line",
+      "act": "La promesa del 4%",
+      "objective": "Mostrar la serie completa del gasto educativo como % del PIB y desmontar la idea de que el 4% se sostuvo.",
+      "duration": 55,
+      "data": "2013 3.65%; 2015 3.60%; 2017 3.74%; 2019 3.71%; 2020 4.51%; 2021 3.46%; 2022 3.61%; 2023 3.71%; 2024 3.93%; 2025 3.89%.",
+      "visual": "Línea de gasto con umbral punteado en 4% y valores visibles.",
+      "animation": "La línea se dibuja y el umbral aparece al final.",
+      "source": [
+        "MINERD-GASTO-2025",
+        "ELNACIONAL-4PCT"
+      ],
+      "footnote": "Fuente: MINERD, Informe sobre Eficiencia del Gasto Educativo 2013–2025. Gasto del MINERD como % del PIB nominal. Corte: 2025.",
+      "notes": "La serie es plana alrededor de 3.6%–3.9%, con un solo pico en 2020. Ese pico no fue un esfuerzo fiscal: el PIB cayó 12.8% y el cociente subió. Si se mira el nivel de ejecución, el 4% nunca se sostuvo. La ley tiene 29 años; el cumplimiento, un año.",
+      "copy": {
+        "title": "El 4% se cumplió **una vez**: 2020.",
+        "sub": "Gasto del MINERD como % del PIB. La meta era 4%.",
+        "unit": "%",
+        "labels": [
+          "2013",
+          "2015",
+          "2017",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025"
+        ],
+        "series": [
+          {
+            "label": "Gasto MINERD",
+            "values": [
+              3.65,
+              3.6,
+              3.74,
+              3.71,
+              4.51,
+              3.46,
+              3.61,
+              3.71,
+              3.93,
+              3.89
+            ],
+            "tone": "accent",
+            "showValues": true
+          }
+        ],
+        "threshold": {
+          "value": 4,
+          "label": "meta 4% del PIB"
+        },
+        "min": 3,
+        "max": 4.8,
+        "note": "En 2020 el PIB cayó 12.8%: el 4.51% es aritmética de la crisis, no esfuerzo fiscal."
+      }
+    },
+    {
+      "key": "3",
+      "title": "29 años, una vez",
+      "type": "metrics",
+      "act": "La promesa del 4%",
+      "objective": "Resumir la promesa incumplida en cuatro cifras.",
+      "duration": 40,
+      "data": "1997 ley; 1 año ≥4% (2020); 3.89% en 2025; RD$49,493M no ejecutados 2013–2024.",
+      "visual": "Tira de cuatro KPI con el año 2020 en acento.",
+      "animation": "Entrada escalonada de los KPI.",
+      "source": [
+        "ELNACIONAL-4PCT",
+        "MINERD-GASTO-2025"
+      ],
+      "footnote": "RD$49,493M no ejecutados entre 2013 y 2024 (MINERD, Índice de Ejecución Presupuestaria). Corte: 2024.",
+      "notes": "Cuatro cifras ordenan la historia: la ley es de 1997; solo un año se llegó al 4%; en 2025 se ejecutó 3.89%; y entre 2013 y 2024 quedaron RD$49,493M sin ejecutar. El problema no es solo cuánto se asigna, sino cuánto se ejecuta y qué se compra con eso.",
+      "copy": {
+        "kicker": "LECTURA",
+        "title": "29 años, **una vez**.",
+        "sub": "La ley existe desde 1997. El 4% se cumplió en 2020, cuando el PIB cayó.",
+        "items": [
+          {
+            "label": "Ley 66-97",
+            "value": "1997",
+            "sub": "ordenó el 4%"
+          },
+          {
+            "label": "Años ≥ 4%",
+            "value": "1",
+            "unit": "año",
+            "sub": "2020",
+            "accent": true
+          },
+          {
+            "label": "Ejecutado 2025",
+            "value": "3.89",
+            "unit": "%",
+            "sub": "del PIB"
+          },
+          {
+            "label": "No ejecutado",
+            "value": "RD$49,493M",
+            "sub": "2013–2024"
+          }
+        ],
+        "note": "El 4% no es una meta incumplida por falta de ley: es una ley incumplida por falta de ejecución."
+      }
+    },
+    {
+      "key": "!",
+      "title": "¿Para eso fue el 4%?",
+      "type": "panel",
+      "act": "La promesa del 4%",
+      "objective": "Confrontar el hito del gasto con el resultado: más dinero no compró más aprendizaje.",
+      "duration": 35,
+      "data": "Máximo 4.51% (2020); PISA 2025 matemática 339; 91% bajo el mínimo.",
+      "visual": "Panel de acento a sangre con dos líneas y tres métricas.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "MINERD-GASTO-2025",
+        "PISA-2025"
+      ],
+      "footnote": "Gasto: MINERD, 2013–2025. PISA 2025: RD 339 en matemática; 91% por debajo del nivel 2. OCDE: 463.",
+      "notes": "Esta es la bisagra del deck. El 4% fue una promesa de recursos, no de resultados. Se gastó más, se pagó mejor y el aprendizaje no se movió al ritmo del gasto. La pregunta no es si el 4% fue necesario: es para qué se usó.",
+      "copy": {
+        "lines": [
+          {
+            "text": "¿Para eso fue",
+            "tone": "paper"
+          },
+          {
+            "text": "el 4%?",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "4.51%",
+            "label": "máximo histórico (2020)"
+          },
+          {
+            "value": "339",
+            "label": "PISA matemática 2025"
+          },
+          {
+            "value": "91%",
+            "label": "bajo el mínimo en matemática"
+          }
+        ],
+        "footnote": "El gasto subió; el aprendizaje no."
+      }
+    },
+    {
+      "key": "z",
+      "title": "Once años para 11 puntos",
+      "type": "line",
+      "act": "La promesa del 4%",
+      "objective": "Mostrar la evolución de PISA desde 2015 y la lentitud del avance en matemática.",
+      "duration": 50,
+      "data": "Matemática: 327.7 (2015), 325.1 (2018), 339.1 (2022), 339 (2025). Lectura: 357.7, 341.6, 351.3, 346. Ciencias: 331.6, 335.6, 360.4, 361.",
+      "visual": "Tres líneas PISA con etiquetas finales; matemática en acento.",
+      "animation": "Las tres líneas se dibujan en secuencia.",
+      "source": [
+        "PISA-2025",
+        "PISA-2022"
+      ],
+      "footnote": "Fuente: OCDE, PISA 2015–2025. Puntajes de República Dominicana. Corte: 2025.",
+      "notes": "En once años, matemática subió 11.3 puntos: de 327.7 a 339. Lectura está 11.7 puntos por debajo de 2015. Ciencias subió 29.4, pero desde una base muy baja. A este ritmo, cerrar la brecha con la OCDE tomaría décadas, no un período de gobierno.",
+      "copy": {
+        "title": "Once años para **11 puntos**.",
+        "sub": "PISA: matemática pasó de 327.7 (2015) a 339 (2025). Lectura sigue por debajo de 2015.",
+        "unit": " pts",
+        "labels": [
+          "2015",
+          "2018",
+          "2022",
+          "2025"
+        ],
+        "series": [
+          {
+            "label": "Lectura",
+            "values": [
+              357.7,
+              341.6,
+              351.3,
+              346
+            ],
+            "tone": "text"
+          },
+          {
+            "label": "Matemática",
+            "values": [
+              327.7,
+              325.1,
+              339.1,
+              339
+            ],
+            "tone": "accent"
+          },
+          {
+            "label": "Ciencias",
+            "values": [
+              331.6,
+              335.6,
+              360.4,
+              361
+            ],
+            "tone": "muted"
+          }
+        ],
+        "min": 300,
+        "max": 380,
+        "endLabels": true,
+        "note": "OCDE 2022: 472 en matemática. La brecha es de 133 puntos."
+      }
+    },
+    {
+      "key": "0",
+      "title": "9 de cada 10 no llegan al mínimo",
+      "type": "hbars",
+      "act": "La promesa del 4%",
+      "objective": "Cuantificar la proporción de estudiantes por debajo del nivel mínimo de competencia en PISA 2025.",
+      "duration": 40,
+      "data": "PISA 2025, % bajo nivel 2: matemática 91%; lectura 77%; ciencias 74%.",
+      "visual": "Barras horizontales por materia; matemática en acento.",
+      "animation": "Llenado escalonado de las barras.",
+      "source": [
+        "PISA-2025"
+      ],
+      "footnote": "Fuente: OCDE, PISA 2025. Nivel 2 es el mínimo para usar lo aprendido en situaciones reales. Corte: 2025.",
+      "notes": "El dato más duro no es el promedio: es la distribución. 91% de los estudiantes dominicanos no alcanza el nivel 2 en matemática; 77% en lectura; 74% en ciencias. Eso significa que la mayoría no puede usar lo aprendido para resolver problemas cotidianos.",
+      "copy": {
+        "title": "9 de cada 10 **no llegan al mínimo**.",
+        "sub": "PISA 2025: % de estudiantes por debajo del nivel 2.",
+        "max": 100,
+        "bars": [
+          {
+            "label": "Matemática",
+            "sub": "Nivel 2 es el mínimo",
+            "value": 91,
+            "display": "91%",
+            "accent": true
+          },
+          {
+            "label": "Lectura",
+            "sub": "Nivel 2 es el mínimo",
+            "value": 77,
+            "display": "77%"
+          },
+          {
+            "label": "Ciencias",
+            "sub": "Nivel 2 es el mínimo",
+            "value": 74,
+            "display": "74%"
+          }
+        ],
+        "note": "Solo **9 de cada 100** pueden usar la matemática para resolver problemas reales."
+      }
+    },
+    {
+      "key": "e",
+      "title": "La prueba nacional confirma el 6%",
+      "type": "hbars",
+      "act": "La promesa del 4%",
+      "objective": "Confirmar con la evaluación nacional lo que PISA muestra: el aprendizaje satisfactorio es excepcional, no la regla.",
+      "duration": 40,
+      "data": "EDN 2025, 3.º secundaria, nivel satisfactorio: Lengua 17.0%; Matemática 6.0%; Sociales 7.1%; Naturales 15.1%.",
+      "visual": "Barras horizontales por materia; matemática en acento.",
+      "animation": "Llenado escalonado de las barras.",
+      "source": ["MINERD-EDN-2025"],
+      "footnote": "Fuente: MINERD, Informe nacional EDN 2025, 3.º de secundaria. Nivel satisfactorio. Corte: 2025.",
+      "notes": "La prueba nacional no contradice PISA: lo confirma. En 3.º de secundaria, solo 6.0% alcanza nivel satisfactorio en matemática; 17.0% en Lengua; 7.1% en Sociales; 15.1% en Naturales. No es un examen internacional lejano: es la evaluación del propio sistema.",
+      "copy": {
+        "title": "La prueba nacional confirma el **6%**.",
+        "sub": "EDN 2025, 3.º de secundaria: % en nivel satisfactorio.",
+        "max": 100,
+        "bars": [
+          { "label": "Lengua", "sub": "Nivel satisfactorio", "value": 17.0, "display": "17.0%" },
+          { "label": "Naturales", "sub": "Nivel satisfactorio", "value": 15.1, "display": "15.1%" },
+          { "label": "Sociales", "sub": "Nivel satisfactorio", "value": 7.1, "display": "7.1%" },
+          { "label": "Matemática", "sub": "Nivel satisfactorio", "value": 6.0, "display": "6.0%", "accent": true }
+        ],
+        "note": "No es un examen lejano: es la evaluación del propio sistema. **Solo 6 de cada 100** llegan a satisfactorio en matemática."
+      }
+    },
+    {
+      "key": "$",
+      "title": "El promedio esconde la brecha",
+      "type": "hbars",
+      "act": "El costo y el aula",
+      "objective": "Mostrar que el costo promedio es una media simple y que el costo por nivel varía casi 64%.",
+      "duration": 50,
+      "data": "Primaria RD$175,625; promedio RD$131,051; secundaria RD$110,661; inicial RD$106,867. Brecha inicial–primaria: RD$68,758.",
+      "visual": "Barras horizontales por nivel, ordenadas de mayor a menor, con primaria en acento.",
+      "animation": "Llenado escalonado de las barras.",
+      "source": [
+        "MINERD-EFICIENCIA",
+        "LEY-99-25"
+      ],
+      "footnote": "Fuente: MINERD, costo educativo 2025 (promedio simple de inicial, primaria y secundaria). Corte: 2025.",
+      "notes": "El dato central no es una tarifa única: es un promedio simple. Primaria cuesta RD$175,625 por estudiante; inicial, RD$106,867; secundaria, RD$110,661. La brecha entre inicial y primaria es RD$68,758 al año, casi 64% más. Cualquier discusión que use solo el promedio esconde esa diferencia.",
+      "copy": {
+        "title": "El promedio esconde **la brecha**.",
+        "sub": "Primaria RD$175,625 · promedio RD$131,051 · secundaria RD$110,661 · inicial RD$106,867.",
+        "max": 200000,
+        "bars": [
+          {
+            "label": "Primaria",
+            "sub": "El costo más alto por estudiante",
+            "value": 175625,
+            "display": "RD$175,625",
+            "accent": true
+          },
+          {
+            "label": "Promedio simple",
+            "sub": "Inicial + primaria + secundaria",
+            "value": 131051,
+            "display": "RD$131,051"
+          },
+          {
+            "label": "Secundaria",
+            "sub": "Costo por estudiante",
+            "value": 110661,
+            "display": "RD$110,661"
+          },
+          {
+            "label": "Inicial",
+            "sub": "El costo más bajo por estudiante",
+            "value": 106867,
+            "display": "RD$106,867"
+          }
+        ],
+        "note": "La brecha entre inicial y primaria es **RD$68,758 al año**: primaria cuesta casi 64% más por estudiante."
+      }
+    },
+    {
+      "key": "#",
+      "title": "Casi todo es gasto corriente",
+      "type": "sharebar",
+      "act": "El costo y el aula",
+      "objective": "Mostrar la rigidez del presupuesto: 90.8% opera y solo 9.2% puede invertir.",
+      "duration": 45,
+      "data": "Corriente RD$301,553.6M (90.8%); capital RD$30,477.0M (9.2%).",
+      "visual": "Barra de participación 100% con dos segmentos y etiquetas.",
+      "animation": "La barra crece de izquierda a derecha y aparecen las etiquetas.",
+      "source": [
+        "LEY-99-25",
+        "DIGEPRES-EJEC-OCT-2026"
+      ],
+      "footnote": "Fuente: Ley 99-25 (presupuesto aprobado 2026). Corriente RD$301,553.6M; capital RD$30,477.0M.",
+      "notes": "El presupuesto 2026 aprobado es RD$332,030.6M. De eso, RD$301,553.6M (90.8%) es gasto corriente y RD$30,477.0M (9.2%) es capital. La inversión no es cero, pero el margen es estrecho: menos de 10 centavos de cada peso. Eso explica por qué cambiar la planta física es tan difícil.",
+      "copy": {
+        "title": "Casi todo es **gasto corriente**.",
+        "sub": "90.8% opera; 9.2% invierte.",
+        "chartTitle": "Presupuesto MINERD 2026",
+        "chartValue": "RD$332,030.6M",
+        "segments": [
+          {
+            "label": "Gasto corriente",
+            "value": 90.82,
+            "display": "90.8%",
+            "tone": "text"
+          },
+          {
+            "label": "Capital / inversión",
+            "value": 9.18,
+            "display": "9.2%",
+            "tone": "accent"
+          }
+        ],
+        "insight": "El margen de inversión es **RD$30,477.0M**: menos de 10 centavos de cada peso."
+      }
+    },
+    {
+      "key": "@",
+      "title": "La nómina se lleva 55.7%",
+      "type": "hbars",
+      "act": "El costo y el aula",
+      "objective": "Descomponer el gasto por objeto y mostrar el peso de las remuneraciones.",
+      "duration": 55,
+      "data": "Remuneraciones 55.72%; transferencias 17.14%; servicios 14.69%; capital 9.18%; materiales 3.28%.",
+      "visual": "Barras horizontales ordenadas por peso, con monto en RD$ debajo de cada etiqueta.",
+      "animation": "Las barras se llenan en cascada, de mayor a menor.",
+      "source": [
+        "DIGEPRES-OBJETO-2026",
+        "LEY-99-25"
+      ],
+      "footnote": "Fuente: DIGEPRES, clasificación por objeto del gasto 2026. Remuneraciones RD$184,995.4M; transferencias RD$56,919.4M; servicios RD$48,761.2M; capital RD$30,477.0M; materiales RD$10,877.5M.",
+      "notes": "Por objeto del gasto: remuneraciones RD$184,995.4M (55.7%), transferencias corrientes RD$56,919.4M (17.1%), servicios RD$48,761.2M (14.7%), capital RD$30,477.0M (9.2%), materiales RD$10,877.5M (3.3%). La nómina es el centro del costo y también el principal límite para reasignar.",
+      "copy": {
+        "title": "La nómina se lleva **55.7%**.",
+        "sub": "Transferencias 17.1%, servicios 14.7%, capital 9.2%, materiales 3.3%.",
+        "max": 60,
+        "bars": [
+          {
+            "label": "Remuneraciones",
+            "sub": "RD$184,995M",
+            "value": 55.72,
+            "display": "55.7%",
+            "accent": true
+          },
+          {
+            "label": "Transferencias corrientes",
+            "sub": "RD$56,919M",
+            "value": 17.14,
+            "display": "17.1%"
+          },
+          {
+            "label": "Contratación de servicios",
+            "sub": "RD$48,761M",
+            "value": 14.69,
+            "display": "14.7%"
+          },
+          {
+            "label": "Capital",
+            "sub": "RD$30,477M",
+            "value": 9.18,
+            "display": "9.2%"
+          },
+          {
+            "label": "Materiales",
+            "sub": "RD$10,878M",
+            "value": 3.28,
+            "display": "3.3%"
+          }
+        ],
+        "note": "La nómina explica casi **56 centavos de cada peso**. El capital, apenas 9 centavos."
+      }
+    },
+    {
+      "key": "&",
+      "title": "El costo se explica por la nómina",
+      "type": "waterfall",
+      "act": "El costo y el aula",
+      "objective": "Traducir la estructura porcentual a pesos por estudiante mediante una cascada.",
+      "duration": 55,
+      "data": "Personal 73,017; transferencias 22,466; servicios 19,246; capital 12,029; materiales 4,293; total 131,051.",
+      "visual": "Cascada de composición: cinco componentes acumulados y un total en acento.",
+      "animation": "Las barras suben en secuencia y el total cierra la cascada.",
+      "source": [
+        "DIGEPRES-OBJETO-2026",
+        "MINERD-EFICIENCIA"
+      ],
+      "footnote": "Fuente: DIGEPRES (objeto 2026); MINERD (costo 2025). Anatomía calculada aplicando la participación oficial del gasto al costo promedio.",
+      "notes": "Anatomía: aplicamos la participación de cada objeto del gasto 2026 al costo promedio 2025. Personal RD$73,017; transferencias RD$22,466; servicios RD$19,246; capital RD$12,029; materiales RD$4,293. Suma RD$131,051. Es una descomposición analítica, no una contabilidad por estudiante.",
+      "copy": {
+        "title": "El costo se explica por **la nómina**.",
+        "sub": "De cada RD$131,051: personal RD$73,017; transferencias RD$22,466; servicios RD$19,246; capital RD$12,029; materiales RD$4,293.",
+        "min": 0,
+        "max": 140000,
+        "items": [
+          {
+            "label": "Personal",
+            "detail": "55.7%",
+            "value": 73017,
+            "display": "RD$73,017"
+          },
+          {
+            "label": "Transfer.",
+            "detail": "17.1%",
+            "value": 22466,
+            "display": "RD$22,466"
+          },
+          {
+            "label": "Servicios",
+            "detail": "14.7%",
+            "value": 19246,
+            "display": "RD$19,246"
+          },
+          {
+            "label": "Capital",
+            "detail": "9.2%",
+            "value": 12029,
+            "display": "RD$12,029"
+          },
+          {
+            "label": "Materiales",
+            "detail": "3.3%",
+            "value": 4293,
+            "display": "RD$4,293"
+          },
+          {
+            "label": "Total",
+            "detail": "por estudiante",
+            "value": 131051,
+            "display": "RD$131,051",
+            "type": "total"
+          }
+        ]
+      }
+    },
+    {
+      "key": "*",
+      "title": "RD paga más que Chile y aprende menos",
+      "type": "table",
+      "act": "El costo y el aula",
+      "objective": "Comparar salario docente y resultado PISA en cinco países de la región.",
+      "duration": 60,
+      "data": "Salario 2022 USD: Costa Rica 1,609; Perú 1,527; Uruguay 1,340; RD 1,098; Chile 630. PISA matemática: 385, 391, 409, 339, 412.",
+      "visual": "Tabla de cuatro columnas con RD resaltada.",
+      "animation": "Entrada estándar de la tabla.",
+      "source": [
+        "ACENTO-SALARIOS-2024",
+        "PISA-2022"
+      ],
+      "footnote": "Salario promedio docente 2022 en USD corrientes (MINERD, vía Acento). PISA matemática 2022 (OCDE). Sin ajuste PPP ni carga horaria: la comparación es indicativa.",
+      "notes": "Esta tabla rompe el relato de que el problema es solo salarial. RD paga 74% más que Chile y obtiene 73 puntos menos en PISA matemática. Costa Rica, Perú y Uruguay pagan más y obtienen más; Chile paga mucho menos y obtiene más. El salario importa, pero no explica solo el aprendizaje.",
+      "copy": {
+        "title": "RD paga más que Chile y **aprende menos**.",
+        "sub": "Salario docente 2022 y PISA matemática 2022.",
+        "columns": [
+          "País",
+          "Salario 2022 (USD)",
+          "PISA matemática 2022",
+          "Diferencia vs RD"
+        ],
+        "rows": [
+          [
+            "Costa Rica",
+            "1,609",
+            "385",
+            "+46"
+          ],
+          [
+            "Perú",
+            "1,527",
+            "391",
+            "+52"
+          ],
+          [
+            "Uruguay",
+            "1,340",
+            "409",
+            "+70"
+          ],
+          {
+            "cells": [
+              "República Dominicana",
+              "1,098",
+              "339",
+              "base"
+            ],
+            "highlight": true
+          },
+          [
+            "Chile",
+            "630",
+            "412",
+            "+73"
+          ]
+        ],
+        "note": "RD paga **74% más** que Chile y obtiene **73 puntos menos**. El salario no compra aprendizaje por sí solo."
+      }
+    },
+    {
+      "key": "l",
+      "title": "El salario subió; PISA no",
+      "type": "line",
+      "act": "El costo y el aula",
+      "objective": "Mostrar que el salario docente creció de forma sostenida mientras el aprendizaje se estancó.",
+      "duration": 50,
+      "data": "Primaria: 32,847 (2013) → 66,508 (2025). Secundaria: 37,668 → 62,598.",
+      "visual": "Dos líneas de salario nominal con etiquetas finales.",
+      "animation": "Las líneas se dibujan de izquierda a derecha.",
+      "source": [
+        "MINERD-SALARIO-2025",
+        "MINERD-GASTO-2025"
+      ],
+      "footnote": "Fuente: MINERD, IIEE 2025 e histórico salarial 1996–2024. Salario promedio docente de aula, RD$ corrientes. Corte: 2025.",
+      "notes": "El salario nominal se duplicó en poco más de una década. En términos reales, primaria creció 84% entre 2014 y 2024. Eso no es un fracaso salarial: es un avance. El problema es que ese avance no se tradujo en aprendizaje. La conclusión no es pagar menos; es exigir que el aumento venga con evaluación y con clases.",
+      "copy": {
+        "title": "El salario subió; **PISA no**.",
+        "sub": "Salario promedio docente en RD$ corrientes. Primaria: 32,847 (2013) → 66,508 (2025).",
+        "unit": " RD$",
+        "labels": [
+          "2013",
+          "2015",
+          "2017",
+          "2019",
+          "2021",
+          "2023",
+          "2025"
+        ],
+        "series": [
+          {
+            "label": "Primaria",
+            "values": [
+              32847,
+              39909,
+              49453,
+              50600,
+              58960,
+              64614,
+              66508
+            ],
+            "tone": "accent"
+          },
+          {
+            "label": "Secundaria",
+            "values": [
+              37668,
+              46028,
+              57992,
+              58610,
+              62621,
+              63868,
+              62598
+            ],
+            "tone": "muted"
+          }
+        ],
+        "min": 0,
+        "max": 70000,
+        "endLabels": true,
+        "note": "En términos reales, primaria creció **84%** entre 2014 y 2024 (MINERD)."
+      }
+    },
+    {
+      "key": "(",
+      "title": "El sueldo se va 73.6% en la canasta",
+      "type": "donut",
+      "act": "El costo y el aula",
+      "objective": "Aterrizar el salario docente en el costo de vida: cuánto queda después de la canasta básica.",
+      "duration": 45,
+      "data": "Salario promedio 2025 RD$64,553; canasta nacional sep 2025 RD$47,534; 73.6%; resto RD$17,019.",
+      "visual": "Dona de dos segmentos con la canasta en acento.",
+      "animation": "La dona se dibuja y aparecen las etiquetas.",
+      "source": [
+        "BCRD-CANASTA-2025",
+        "MINERD-SALARIO-2025"
+      ],
+      "footnote": "Salario: promedio simple de primaria RD$66,508 y secundaria RD$62,598 (MINERD, 2025). Canasta: RD$47,534.46 en septiembre de 2025 (BCRD, vía Diario Libre).",
+      "notes": "El salario promedio docente cubre 1.36 canastas: RD$47,534 de RD$64,553, o 73.6%. Quedan RD$17,019 al mes para todo lo demás. La demanda salarial es real. Lo que no es real es que el niño tenga que pagarla con el calendario.",
+      "copy": {
+        "title": "El sueldo se va **73.6% en la canasta**.",
+        "sub": "Salario promedio docente 2025 vs canasta familiar nacional.",
+        "items": [
+          {
+            "value": 73.6,
+            "total": 100,
+            "display": "73.6%",
+            "label": "canasta",
+            "note": "RD$47,534",
+            "accent": true
+          },
+          {
+            "value": 26.4,
+            "total": 100,
+            "display": "26.4%",
+            "label": "resto",
+            "note": "RD$17,019"
+          }
+        ],
+        "insight": "La canasta nacional subió **RD$1,114** entre enero y septiembre de 2025."
+      }
+    },
+    {
+      "key": ")",
+      "title": "Cuatro cifras del bolsillo docente",
+      "type": "metrics",
+      "act": "El costo y el aula",
+      "objective": "Resumir la relación salario–canasta en cuatro KPI.",
+      "duration": 40,
+      "data": "Salario RD$64,553; canasta RD$47,534; cobertura 1.36 canastas; resto RD$17,019.",
+      "visual": "Tira de cuatro KPI con la canasta en acento.",
+      "animation": "Entrada escalonada.",
+      "source": [
+        "MINERD-SALARIO-2025",
+        "BCRD-CANASTA-2025"
+      ],
+      "footnote": "Cálculo propio: RD$64,553 / RD$47,534 = 1.36. Cifras mensuales, 2025.",
+      "notes": "Cuatro cifras para cerrar el bloque salarial: el salario promedio es RD$64,553; la canasta, RD$47,534; el salario cubre 1.36 canastas; quedan RD$17,019. La discusión sobre el salario es legítima. La discusión sobre el método de protesta también.",
+      "copy": {
+        "kicker": "BOLSILLO",
+        "title": "Cuatro cifras del **bolsillo docente**.",
+        "sub": "Salario promedio, canasta nacional y lo que queda al mes.",
+        "items": [
+          {
+            "label": "Salario promedio",
+            "value": "RD$64,553",
+            "sub": "2025"
+          },
+          {
+            "label": "Canasta nacional",
+            "value": "RD$47,534",
+            "sub": "sep 2025",
+            "accent": true
+          },
+          {
+            "label": "Cobertura",
+            "value": "1.36",
+            "unit": "canastas",
+            "sub": "salario / canasta"
+          },
+          {
+            "label": "Resto",
+            "value": "RD$17,019",
+            "sub": "al mes"
+          }
+        ],
+        "note": "El salario cubre **1.36 canastas**. La demanda es real; el método no puede costarle el aula al niño."
+      }
+    },
+    {
+      "key": "-",
+      "title": "La ADP tiene secuestrados a 2 millones de niños",
+      "type": "panel",
+      "act": "El secuestro del aula",
+      "objective": "Dimensionar el costo humano del paro: no es un conflicto gremial abstracto, son 2 millones de estudiantes.",
+      "duration": 40,
+      "data": "2,062,061 estudiantes públicos; 7,807 centros; 143,913 docentes; 31.9% días afectados.",
+      "visual": "Panel de acento a sangre con tres líneas y tres métricas.",
+      "animation": "Entrada escalonada de las líneas y las métricas.",
+      "source": [
+        "MINERD-MATRICULA-2025",
+        "MINERD-ANUARIO-2025",
+        "EDUCA-PAROS-2026"
+      ],
+      "footnote": "Matrícula pública 2025–26 y docentes: MINERD (143,913). Centros públicos 2024–25: Anuario MINERD. Días afectados: EDUCA 2025–26.",
+      "notes": "Esta lámina nombra el costo humano. No son 2 millones de expedientes: son 2,062,061 niños y adolescentes. 7,807 centros públicos. 143,913 docentes. Y uno de cada tres días del calendario tuvo algún centro sin docencia. La ADP no secuestra personas: secuestra el calendario.",
+      "copy": {
+        "lines": [
+          {
+            "text": "La ADP tiene",
+            "tone": "paper"
+          },
+          {
+            "text": "secuestrados a",
+            "tone": "paper"
+          },
+          {
+            "text": "2 millones de niños.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "2,062,061",
+            "label": "estudiantes públicos"
+          },
+          {
+            "value": "7,807",
+            "label": "centros públicos"
+          },
+          {
+            "value": "31.9%",
+            "label": "días afectados 2025–26"
+          }
+        ],
+        "footnote": "El calendario no se negocia con el aprendizaje de los niños."
+      }
+    },
+    {
+      "key": "_",
+      "title": "El monitor de EDUCA",
+      "type": "metrics",
+      "act": "El secuestro del aula",
+      "objective": "Presentar las cifras del monitoreo de paros 2025–26 con su alcance y su disputa metodológica.",
+      "duration": 50,
+      "data": "55 llamados; 61 días; 1,384 horas; 7,921 centros; 31.9% de días; RD$883M/día; RD$4,471M.",
+      "visual": "Tira de cuatro KPI con los días afectados en acento.",
+      "animation": "Entrada escalonada.",
+      "source": [
+        "EDUCA-PAROS-2026",
+        "DL-PAROS-2025"
+      ],
+      "footnote": "Fuente: EDUCA, Monitor Económico de Suspensión de Clases, jun 2026. Calendario 2025–26: 191 días y 1,528 horas (Diario Libre). La ADP disputa la metodología.",
+      "notes": "El monitor de EDUCA registra 55 llamados, 61 días afectados, 1,384 horas acumuladas y 7,921 centros. El calendario tiene 191 días: 61 es 31.9%. La ADP disputa la metodología y dice que no convocó huelga nacional en tres años. Ambas cosas pueden ser ciertas: los paros son locales y se suman.",
+      "copy": {
+        "kicker": "MONITOR",
+        "title": "El monitor de **EDUCA**.",
+        "sub": "Año escolar 2025–26: 191 días y 1,528 horas de calendario.",
+        "items": [
+          {
+            "label": "Llamados",
+            "value": "55",
+            "sub": "2025–26"
+          },
+          {
+            "label": "Días afectados",
+            "value": "61",
+            "sub": "de 191",
+            "accent": true
+          },
+          {
+            "label": "Horas acumuladas",
+            "value": "1,384",
+            "sub": "en centros afectados"
+          },
+          {
+            "label": "Centros",
+            "value": "7,921",
+            "sub": "públicos y semioficiales"
+          }
+        ],
+        "note": "61 de 191 días: **31.9%** del calendario tuvo algún centro sin docencia."
+      }
+    },
+    {
+      "key": "+",
+      "title": "Uno de cada tres días sin clases",
+      "type": "donut",
+      "act": "El secuestro del aula",
+      "objective": "Traducir los días afectados a una proporción comprensible del calendario escolar.",
+      "duration": 40,
+      "data": "61 días afectados de 191 (31.9%); 130 días con docencia (68.1%).",
+      "visual": "Dona de dos segmentos con los días afectados en acento.",
+      "animation": "La dona se dibuja y aparecen las etiquetas.",
+      "source": [
+        "EDUCA-PAROS-2026",
+        "DL-PAROS-2025"
+      ],
+      "footnote": "Fuente: EDUCA (61 días) y calendario 2025–26 de 191 días (Diario Libre). La ADP cuestiona el cálculo.",
+      "notes": "No es un paro nacional continuo. Es una suma de paros locales y asambleas que, al final, cubren uno de cada tres días del calendario. Esa es la diferencia entre un conflicto gremial y una pérdida sistémica: la pérdida se reparte, pero no se recupera.",
+      "copy": {
+        "title": "Uno de cada tres días **sin clases**.",
+        "sub": "61 días afectados de 191. No es un paro continuo: es una suma de paros locales.",
+        "items": [
+          {
+            "value": 31.9,
+            "total": 100,
+            "display": "31.9%",
+            "label": "días afectados",
+            "note": "61 de 191",
+            "accent": true
+          },
+          {
+            "value": 68.1,
+            "total": 100,
+            "display": "68.1%",
+            "label": "días con docencia",
+            "note": "130 de 191"
+          }
+        ],
+        "insight": "La pérdida se reparte por provincia, pero **no se repone** en el calendario."
+      }
+    },
+    {
+      "key": "[",
+      "title": "El paro costó RD$4,471 millones",
+      "type": "metrics",
+      "act": "El secuestro del aula",
+      "objective": "Cuantificar el costo económico del paro y aterrizarlo por estudiante.",
+      "duration": 50,
+      "data": "RD$883M por día; 5.06 días equivalentes; RD$4,471M acumulados; RD$2,168 por estudiante.",
+      "visual": "Tira de cuatro KPI con el costo acumulado en acento.",
+      "animation": "Entrada escalonada.",
+      "source": [
+        "EDUCA-PAROS-2026",
+        "MINERD-MATRICULA-2025"
+      ],
+      "footnote": "Costo por día y acumulado: EDUCA. Cálculo por estudiante: RD$4,471M / 2,062,061. No incluye el aprendizaje no recuperado.",
+      "notes": "EDUCA estima RD$883M por día de paro nacional y RD$4,471M acumulados: unos 5.06 días nacionales equivalentes. Dividido entre 2,062,061 estudiantes, son RD$2,168 por estudiante. La ADP disputa la metodología, y es válido discutirla. Lo que no se puede discutir es que las horas no se reponen.",
+      "copy": {
+        "kicker": "COSTO",
+        "title": "El paro costó **RD$4,471 millones**.",
+        "sub": "EDUCA estima el costo; la ADP disputa la metodología.",
+        "items": [
+          {
+            "label": "Costo por día",
+            "value": "RD$883M",
+            "sub": "paro nacional"
+          },
+          {
+            "label": "Días equivalentes",
+            "value": "5.06",
+            "sub": "nacionales",
+            "accent": true
+          },
+          {
+            "label": "Costo acumulado",
+            "value": "RD$4,471M",
+            "sub": "2025–26"
+          },
+          {
+            "label": "Por estudiante",
+            "value": "RD$2,168",
+            "sub": "2.06M estudiantes"
+          }
+        ],
+        "note": "**RD$2,168 por estudiante** es el costo directo. El costo en aprendizaje no se puede calcular con una factura."
+      }
+    },
+    {
+      "key": "{",
+      "title": "El paro no es solo dominicano",
+      "type": "table",
+      "act": "El secuestro del aula",
+      "objective": "Comparar episodios recientes de paros docentes en la región y mostrar que el fenómeno no es exclusivo de RD.",
+      "duration": 65,
+      "data": "RD 55 llamados/61 días; México 12 días; Chile paro indefinido; Colombia 1 día; Uruguay 24 horas; El Salvador protesta; Costa Rica negociación.",
+      "visual": "Tabla de cinco columnas con siete países; RD resaltada.",
+      "animation": "Entrada estándar de la tabla.",
+      "source": [
+        "EDUCA-PAROS-2026",
+        "NVI-OAXACA-2025",
+        "COLEGIO-PROFESORES-2023",
+        "FECODE-2025",
+        "CSEU-2023",
+        "ELDIARIO-2024",
+        "APSE-2024"
+      ],
+      "footnote": "Episodios documentados, no una base homogénea. Cada país mide y convoca distinto. Cortes: 2023–2026.",
+      "notes": "La comparación no es para consuelo: es para mostrar que el paro docente es un patrón regional. México llegó a 12 días en Oaxaca; Chile convocó un paro indefinido; Colombia y Uruguay hicieron paros de uno y 24 horas; El Salvador protestó sin paro nacional; Costa Rica negoció en mesa. RD se distingue por la frecuencia y por la falta de reposición.",
+      "copy": {
+        "title": "El paro no es **solo dominicano**.",
+        "sub": "Episodios recientes de conflicto docente en América Latina.",
+        "columns": [
+          "País",
+          "Episodio",
+          "Tipo",
+          "Demanda",
+          "Desenlace"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "RD",
+              "2025–26",
+              "55 llamados",
+              "Salario, infraestructura",
+              "61 días; 1,384 horas"
+            ],
+            "highlight": true
+          },
+          [
+            "México",
+            "May 2025",
+            "Paro de 12 días",
+            "Salario y condiciones",
+            "12,484 escuelas sin clases"
+          ],
+          [
+            "Chile",
+            "Ago 2023",
+            "Paro indefinido",
+            "Deuda histórica, seguridad",
+            "Acuerdo y proyecto de ley"
+          ],
+          [
+            "Colombia",
+            "30 oct 2025",
+            "Paro nacional 1 día",
+            "Salud del magisterio",
+            "Movilizaciones"
+          ],
+          [
+            "Uruguay",
+            "22 nov 2023",
+            "Paro 24 horas",
+            "Currículo, libertad sindical",
+            "Movilización"
+          ],
+          [
+            "El Salvador",
+            "6 oct 2024",
+            "Protesta",
+            "Escalafón salarial",
+            "Mesa con Hacienda"
+          ],
+          [
+            "Costa Rica",
+            "Sep 2024",
+            "Negociación",
+            "Presupuesto, infraestructura",
+            "Junta Paritaria"
+          ]
+        ],
+        "note": "No es una base homogénea: es un mapa de episodios. La comparación es de métodos, no de tasas."
+      }
+    },
+    {
+      "key": "}",
+      "title": "Anatomía de un paro",
+      "type": "stack",
+      "act": "El secuestro del aula",
+      "objective": "Descomponer el paro en cuatro capas: llamado, suspensión, reposición y pérdida.",
+      "duration": 45,
+      "data": "55 llamados; 61 días; 7,921 centros; 1,384 horas; 31.9%; sin calendario público de reposición.",
+      "visual": "Pila de cuatro capas; la pérdida en acento.",
+      "animation": "Las capas aparecen de arriba hacia abajo.",
+      "source": [
+        "EDUCA-PAROS-2026",
+        "DL-PAROS-2025"
+      ],
+      "footnote": "Fuente: EDUCA (2026) y Diario Libre (2025). La ADP afirma que no convocó huelga nacional en tres años.",
+      "notes": "El paro no es un evento único: es una cadena. Alguien convoca; el centro suspende; nadie repone; el estudiante pierde. La capa roja es la que importa: la pérdida. La ADP dice que no convocó huelga nacional en tres años. Aun así, el aula se suspende y el calendario no se recupera.",
+      "copy": {
+        "title": "Anatomía de un **paro**.",
+        "sub": "Del llamado a la pérdida: cuatro capas.",
+        "layers": [
+          {
+            "label": "Llamado",
+            "note": "55 convocatorias · seccionales ADP"
+          },
+          {
+            "label": "Suspensión",
+            "note": "61 días · 7,921 centros"
+          },
+          {
+            "label": "Reposición",
+            "note": "sin calendario público"
+          },
+          {
+            "label": "Pérdida",
+            "note": "1,384 horas · 31.9% del calendario",
+            "tone": "base"
+          }
+        ],
+        "note": "La ADP niega una huelga nacional. El aula se suspende igual: **la pérdida no espera un comunicado.**"
+      }
+    },
+    {
+      "key": ":",
+      "title": "La demanda puede ser justa. El método no.",
+      "type": "statement",
+      "act": "El secuestro del aula",
+      "objective": "Separar la legitimidad de la demanda de la legitimidad del método.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Declaración a sangre con la última línea en acento.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "MINERD-PAROS-2026"
+      ],
+      "footnote": "Protestar es un derecho. Suspender el aula sin reponerla no.",
+      "notes": "Esta lámina separa dos discusiones que se mezclan. Una es la demanda: salario, infraestructura, condiciones. Es legítima. La otra es el método: suspender clases y no reponerlas. Ese método no se justifica con la demanda.",
+      "copy": {
+        "lines": [
+          "La demanda puede ser justa.",
+          "El método no.",
+          "**El niño no.**"
+        ]
+      }
+    },
+    {
+      "key": "\"",
+      "title": "¿Quién tiene la culpa? ¿El estudiante o el profesor?",
+      "type": "panel",
+      "act": "¿Quién tiene la culpa?",
+      "objective": "Responder la pregunta central de responsabilidad: el estudiante no decide, el docente acata, la ADP convoca.",
+      "duration": 40,
+      "data": "0% decide el estudiante; 100% convoca la ADP; 2.06M pagan el costo.",
+      "visual": "Panel de acento con tres líneas y tres métricas.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "EDUCA-PAROS-2026",
+        "MINERD-MATRICULA-2025"
+      ],
+      "footnote": "El estudiante no convoca. El docente acata. La ADP decide el calendario.",
+      "notes": "La pregunta es tramposa si se plantea como estudiante contra profesor. El estudiante no tiene poder de convocatoria; el docente acata una decisión gremial; la ADP y sus seccionales convocan. La responsabilidad es de quien controla el calendario.",
+      "copy": {
+        "lines": [
+          {
+            "text": "¿Quién tiene la culpa?",
+            "tone": "paper"
+          },
+          {
+            "text": "¿El estudiante",
+            "tone": "paper"
+          },
+          {
+            "text": "o el profesor?",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "0%",
+            "label": "decide el estudiante"
+          },
+          {
+            "value": "100%",
+            "label": "convoca la ADP"
+          },
+          {
+            "value": "2.06M",
+            "label": "pagan el costo"
+          }
+        ],
+        "footnote": "La culpa no es del niño que pierde clases."
+      }
+    },
+    {
+      "key": "<",
+      "title": "La culpa no es del niño",
+      "type": "table",
+      "act": "¿Quién tiene la culpa?",
+      "objective": "Asignar poder y responsabilidad por actor para evitar la culpa difusa.",
+      "duration": 60,
+      "data": "Estudiante 0; docente 143,913; ADP 55 llamados/61 días; MINERD RD$332,030.6M; familias 2.06M.",
+      "visual": "Tabla de cuatro columnas con la ADP resaltada.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "EDUCA-PAROS-2026",
+        "MINERD-MATRICULA-2025",
+        "LEY-99-25",
+        "MINERD-PAROS-2026"
+      ],
+      "footnote": "Poder y responsabilidad por actor. La ADP es la única con capacidad de convocar y suspender docencia a escala nacional.",
+      "notes": "Esta tabla evita la culpa difusa. El estudiante no decide. El docente tiene poder en el aula, no sobre el calendario nacional. La ADP convoca y suspende. El MINERD fija el calendario y ejecuta el presupuesto. Las familias exigen. La responsabilidad principal es de quien puede suspender y no reponer.",
+      "copy": {
+        "title": "La culpa no es **del niño**.",
+        "sub": "Poder real y responsabilidad por actor.",
+        "columns": [
+          "Actor",
+          "Poder",
+          "Dato",
+          "Responsabilidad"
+        ],
+        "rows": [
+          [
+            "Estudiante",
+            "Ninguno",
+            "0 días decide",
+            "Asistir y aprender"
+          ],
+          [
+            "Docente",
+            "Aula",
+            "143,913 en servicio",
+            "Enseñar; protestar sin parar"
+          ],
+          {
+            "cells": [
+              "ADP",
+              "Convoca paros",
+              "55 llamados; 61 días",
+              "Negociar sin suspender"
+            ],
+            "highlight": true
+          },
+          [
+            "MINERD",
+            "Calendario y presupuesto",
+            "RD$332,030.6M",
+            "Ejecutar, evaluar, reponer"
+          ],
+          [
+            "Familias",
+            "Asistencia",
+            "2.06M estudiantes",
+            "Exigir clases y cuentas"
+          ]
+        ],
+        "note": "La responsabilidad es de quien controla el calendario, no de quien lo padece."
+      }
+    },
+    {
+      "key": ">",
+      "title": "La brecha no se cerró: 124 puntos",
+      "type": "bars",
+      "act": "¿Quién tiene la culpa?",
+      "objective": "Comparar PISA 2025 de RD con la OCDE en las tres materias y dimensionar la brecha.",
+      "duration": 45,
+      "data": "RD: matemática 339, lectura 346, ciencias 361. OCDE: 463, 461, 482. Brecha matemática: 124 puntos.",
+      "visual": "Barras verticales agrupadas RD/OCDE; RD en acento.",
+      "animation": "Las barras crecen desde cero.",
+      "source": [
+        "PISA-2025"
+      ],
+      "footnote": "Fuente: OCDE, PISA 2025. Promedios OCDE: matemática 463; lectura 461; ciencias 482. Corte: 2025.",
+      "notes": "La brecha con la OCDE no se cerró: en matemática es de 124 puntos (339 vs 463); en lectura, 115; en ciencias, 121. RD está 27% por debajo de la OCDE en matemática. No es un problema de un año: es el resultado acumulado de un sistema que no produce aprendizaje al ritmo del gasto.",
+      "copy": {
+        "title": "La brecha no se cerró: **124 puntos**.",
+        "sub": "PISA 2025: RD 339 en matemática; OCDE 463.",
+        "unit": " pts",
+        "series": [
+          "RD",
+          "OCDE"
+        ],
+        "max": 500,
+        "items": [
+          {
+            "label": "Matemática",
+            "values": [
+              339,
+              463
+            ],
+            "accent": true
+          },
+          {
+            "label": "Lectura",
+            "values": [
+              346,
+              461
+            ]
+          },
+          {
+            "label": "Ciencias",
+            "values": [
+              361,
+              482
+            ]
+          }
+        ],
+        "note": "RD está **27% por debajo** de la OCDE en matemática."
+      }
+    },
+    {
+      "key": "?",
+      "title": "Los que más pierden son los más pobres",
+      "type": "metrics",
+      "act": "¿Quién tiene la culpa?",
+      "objective": "Mostrar el sesgo social del paro: afecta más a los estudiantes pobres y a las regiones más vulnerables.",
+      "duration": 45,
+      "data": "1.4M estudiantes y 4,800 centros afectados en el primer cuatrimestre 2024–25; 8 provincias con paros en 2025; 2.06M de matrícula pública.",
+      "visual": "Tira de cuatro KPI con los estudiantes afectados en acento.",
+      "animation": "Entrada escalonada.",
+      "source": [
+        "FENAPMAES-2025",
+        "DL-PAROS-2025",
+        "MINERD-MATRICULA-2025"
+      ],
+      "footnote": "Fenapmaes: 1.4M estudiantes y 4,800 centros en el primer cuatrimestre 2024–25. Provincias con paros 2025: Duarte, Monseñor Nouel, Azua, Santo Domingo, San Juan, Tenares, San Pedro de Macorís y Barahona.",
+      "notes": "El paro no afecta igual a todos. Fenapmaes registró 1.4 millones de estudiantes y 4,800 centros afectados en el primer cuatrimestre de 2024–25. Las regiones del sur, las más pobres, fueron las más afectadas. El que tiene recursos paga tutoría; el que no, pierde el año.",
+      "copy": {
+        "kicker": "EQUIDAD",
+        "title": "Los que más pierden son **los más pobres**.",
+        "sub": "El paro no afecta igual a todos.",
+        "items": [
+          {
+            "label": "Estudiantes afectados",
+            "value": "1.4",
+            "unit": "M",
+            "sub": "primer cuatrimestre 2024–25",
+            "accent": true
+          },
+          {
+            "label": "Centros",
+            "value": "4,800",
+            "sub": "afectados"
+          },
+          {
+            "label": "Provincias",
+            "value": "8",
+            "sub": "con paros en 2025"
+          },
+          {
+            "label": "Matrícula pública",
+            "value": "2.06",
+            "unit": "M",
+            "sub": "total"
+          }
+        ],
+        "note": "Quien puede pagar tutoría recupera; quien no, **pierde el año**."
+      }
+    },
+    {
+      "key": "/",
+      "title": "La educación es un derecho fundamental",
+      "type": "panel",
+      "act": "¿Quién tiene la culpa?",
+      "objective": "Encuadrar el paro como una suspensión de un derecho fundamental, no como un conflicto laboral más.",
+      "duration": 35,
+      "data": "191 días de calendario; 1,528 horas; 0 días de reposición pública.",
+      "visual": "Panel de acento con tres líneas y tres métricas.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "MINERD-PAROS-2026",
+        "DL-PAROS-2025"
+      ],
+      "footnote": "MINERD, 4 de marzo de 2026: los paros 'vulneran el derecho fundamental a la educación'. Calendario: 191 días y 1,528 horas.",
+      "notes": "La educación no es un servicio opcional: es un derecho fundamental. Cuando se suspende el aula, se suspende el derecho. El propio MINERD lo dijo en marzo de 2026: los paros vulneran el derecho fundamental a la educación. El problema es que decirlo no basta: hay que garantizar el calendario.",
+      "copy": {
+        "lines": [
+          {
+            "text": "La educación es",
+            "tone": "paper"
+          },
+          {
+            "text": "un derecho",
+            "tone": "paper"
+          },
+          {
+            "text": "fundamental.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "191",
+            "label": "días de calendario"
+          },
+          {
+            "value": "1,528",
+            "label": "horas de docencia"
+          },
+          {
+            "value": "0",
+            "label": "días de reposición pública"
+          }
+        ],
+        "footnote": "Suspender el aula es suspender un derecho."
+      }
+    },
+    {
+      "key": ";",
+      "title": "La ADP debe desaparecer",
+      "type": "panel",
+      "act": "¿Quién tiene la culpa?",
+      "objective": "Formular la tesis central del deck: no se propone eliminar la demanda docente, sino el método que usa el calendario como rehén.",
+      "duration": 45,
+      "data": "55 llamados; 61 días; 1,384 horas; 0 reposiciones.",
+      "visual": "Panel de acento a sangre con la tesis en tres líneas y tres métricas.",
+      "animation": "Entrada escalonada de las líneas y las métricas.",
+      "source": [
+        "EDUCA-PAROS-2026",
+        "MINERD-PAROS-2026"
+      ],
+      "footnote": "Tesis Racionalítico: sustituir la ADP por una organización que negocie sin suspender clases.",
+      "notes": "Esta es la tesis del deck y hay que decirla sin ambigüedad: la ADP debe desaparecer. No por sus demandas, que son legítimas. Por su método: 55 llamados, 61 días afectados, 1,384 horas y cero reposiciones. Una organización que negocia con el calendario de 2 millones de niños no defiende la educación: la usa como rehén.",
+      "copy": {
+        "lines": [
+          {
+            "text": "No por sus demandas.",
+            "tone": "paper"
+          },
+          {
+            "text": "Por su método.",
+            "tone": "paper"
+          },
+          {
+            "text": "La ADP debe desaparecer.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "55",
+            "label": "llamados"
+          },
+          {
+            "value": "61",
+            "label": "días"
+          },
+          {
+            "value": "1,384",
+            "label": "horas"
+          }
+        ],
+        "footnote": "Una organización que negocia con el calendario no defiende la educación: la usa como rehén."
+      }
+    },
+    {
+      "key": ".",
+      "title": "La salida: tres reglas",
+      "type": "metrics",
+      "act": "Decisión y cierre",
+      "objective": "Convertir la tesis en una prescripción concreta y verificable.",
+      "duration": 45,
+      "data": "Negociar en sábado; servicio mínimo con aula abierta; calendario público de reposición.",
+      "visual": "Tira de tres KPI con el servicio mínimo en acento.",
+      "animation": "Entrada escalonada.",
+      "source": [
+        "EDUCA-PAROS-2026",
+        "MINERD-PAROS-2026"
+      ],
+      "footnote": "Propuesta Racionalítico: protesta fuera del horario lectivo, servicio mínimo y reposición obligatoria.",
+      "notes": "La salida no es prohibir la protesta: es sacarla del horario del niño. Tres reglas: negociar en sábado; garantizar servicio mínimo con aula abierta; reponer cada hora perdida con un calendario público. Si la demanda es justa, el método no puede costarle el año al estudiante.",
+      "copy": {
+        "kicker": "PRESCRIPCIÓN",
+        "title": "La salida: **tres reglas**.",
+        "sub": "Protestar sí. Suspender el aula, no.",
+        "items": [
+          {
+            "label": "Negociar",
+            "value": "SÁBADO",
+            "sub": "fuera del horario lectivo"
+          },
+          {
+            "label": "Protestar",
+            "value": "SERVICIO",
+            "sub": "aula abierta y mínima",
+            "accent": true
+          },
+          {
+            "label": "Reponer",
+            "value": "CALENDARIO",
+            "sub": "público y obligatorio"
+          }
+        ],
+        "note": "Si la demanda es justa, el método no puede costarle el año al niño."
+      }
+    },
+    {
+      "key": "'",
+      "title": "Si la demanda es justa, que no la pague el niño",
+      "type": "statement",
+      "act": "Decisión y cierre",
+      "objective": "Cerrar la argumentación con una regla moral simple: el costo del conflicto no lo paga el estudiante.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Declaración a sangre con la última línea en acento.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "MINERD-PAROS-2026"
+      ],
+      "footnote": "Nadie debería elegir entre un salario digno y el derecho a aprender.",
+      "notes": "Esta es la regla que ordena todo: si la demanda es justa, que no la pague el niño. No se trata de negar el reclamo; se trata de cambiar el método para que el reclamo no tenga como rehén el aula.",
+      "copy": {
+        "lines": [
+          "Si la demanda es justa,",
+          "que no la pague",
+          "**el niño.**"
+        ]
+      }
+    },
+    {
+      "key": "c",
+      "title": "Piensa, verifica, decide",
+      "type": "statement",
+      "act": "Decisión y cierre",
+      "objective": "Cerrar con el método en tres verbos y una advertencia sobre el uso del dato.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Declaración a sangre con la última línea en acento.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "MINERD-PAROS-2026"
+      ],
+      "footnote": "El dato no es excusa para gastar más: es criterio para exigir mejor.",
+      "notes": "La prescripción no es un eslogan: es la salida. Piensa antes de repetir. Verifica fuente, fecha, unidad y método. Decide con criterio, no con enojo. El dato no es excusa para gastar más; es criterio para exigir mejor.",
+      "copy": {
+        "lines": [
+          "Piensa.",
+          "Verifica.",
+          "Decide."
+        ]
+      }
+    },
+    {
+      "key": "k",
+      "title": "Racionalítico",
+      "type": "closing",
+      "act": "Decisión y cierre",
+      "objective": "Cierre de marca Racionalítico con el wordmark completo.",
+      "duration": 15,
+      "data": "—",
+      "visual": "Wordmark Racionalítico y slogan.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "",
+      "copy": {
+        "sub": "Donde **el dato vence al relato**."
+      }
+    },
+    {
+      "key": "=",
+      "title": "Fuentes",
+      "type": "sources",
+      "act": "Decisión y cierre",
+      "objective": "Listar las fuentes primarias, sus cortes y la promesa de trazabilidad.",
+      "duration": 25,
+      "data": "26 fichas: Ley 99-25, DIGEPRES, MINERD, OCDE/PISA, BCRD, EDUCA, Fenapmaes y prensa regional.",
+      "visual": "Tres columnas generadas desde sources.",
+      "animation": "Entrada estándar.",
+      "footnote": "URL exactas y notas metodológicas en FUENTES.md · Acceso: 2 de diciembre de 2026.",
+      "notes": "Cada cifra del deck tiene institución, corte y unidad. Las URL exactas y las notas metodológicas están en FUENTES.md. Si un dato no se puede rastrear, no se usa.",
+      "copy": {
+        "title": "Fuentes oficiales",
+        "cols": 4,
+        "compact": true,
+        "sub": "26 fichas verificables. Cada cifra tiene institución, corte y unidad."
+      }
+    }
+  ]
+}

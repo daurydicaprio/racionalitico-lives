@@ -1,0 +1,13 @@
+mes,premium_rd_gal,subsidio_premium_rd_gal,estado,nota
+2026-01,290.10,0.00,oficial,sin apoyo reportado
+2026-02,290.10,0.00,derivado,sin apoyo reportado
+2026-03,305.10,24.60,estimado,subsidio regular - brecha premium-regular + diferencial impositivo (~11.3 RD$/gal)
+2026-04,314.10,33.60,estimado,subsidio regular - brecha premium-regular + diferencial impositivo (~11.3 RD$/gal)
+2026-05,331.10,29.70,estimado,subsidio regular - brecha premium-regular + diferencial impositivo (~11.3 RD$/gal)
+2026-06,341.10,0.00,estimado,sin subsidio: la brecha supera el subsidio regular mas el diferencial
+2026-07,338.10,11.70,estimado,subsidio regular - brecha premium-regular + diferencial impositivo (~11.3 RD$/gal)
+2026-08,341.10,13.10,estimado,subsidio regular - brecha premium-regular + diferencial impositivo (~11.3 RD$/gal)
+2026-09,353.10,45.81,oficial,apoyo publicado por MICM en la semana del 26 sep (RD$45.81); precio de la tabla es cierre de mes
+2026-10,358.10,26.39,oficial,apoyo publicado por MICM en la semana del 17 oct
+2026-11,362.10,0.00,oficial,sin apoyo reportado; la premium subio RD$4.00 y el aviso solo mantiene un ajuste menor
+2026-12,370.00,0.00,proyeccion,~RD$370 segun lamina 19; sin apoyo

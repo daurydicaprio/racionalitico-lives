@@ -1,0 +1,1890 @@
+{
+  "$schema": "../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json",
+  "slug": "muertes-accion-policial-rd",
+  "title": "Racionalítico — Muertes por acción policial RD (2000–2026)",
+  "shortTitle": "Acción policial RD",
+  "subtitle": "6,340 muertes acumuladas entre 2000 y el 20 de noviembre de 2026; 284 solo en 2026. Serie auditada, contexto de la delincuencia 2016–2026, evidencia sobre disuasión y fuentes rastreables.",
+  "lang": "es",
+  "theme": "light",
+  "footer": "Todas las fuentes en la descripción.",
+  "meta": {
+    "author": "Racionalítico",
+    "period": "2000–20 nov 2026",
+    "description": "Muertes por presuntos intercambios de disparos y actuaciones policiales en República Dominicana (2000–20 nov 2026): serie anual, desglose mensual de 2026, contexto de la delincuencia 2016–2026, comparación regional, auditoría aritmética, evidencia sobre disuasión y límites metodológicos."
+  },
+  "acts": [
+    {
+      "name": "Apertura y método",
+      "from": 1,
+      "to": 7
+    },
+    {
+      "name": "El hallazgo 2026",
+      "from": 8,
+      "to": 12
+    },
+    {
+      "name": "La delincuencia en contexto",
+      "from": 13,
+      "to": 16
+    },
+    {
+      "name": "El caso y la serie",
+      "from": 17,
+      "to": 24
+    },
+    {
+      "name": "Auditoría, debate y cierre",
+      "from": 25,
+      "to": 29
+    },
+    {
+      "name": "Fuentes",
+      "from": 30,
+      "to": 30
+    }
+  ],
+  "sources": [
+    {
+      "id": "DL-SEP-2026",
+      "org": "Diario Libre",
+      "title": "En cuál Gobierno se produjeron más muertes durante «intercambios de disparos»",
+      "url": "https://www.diariolibre.com/actualidad/sucesos/2026/09/28/en-que-gobierno-se-ha-matado-mas-gente-en-accion-policial/3672496",
+      "period": "1996–21 sep 2026",
+      "cut": "21 sep 2026",
+      "accessed": "2 dic 2026",
+      "unit": "personas fallecidas",
+      "geography": "República Dominicana",
+      "formula": "Serie anual 1996–2026; promedios por gestión sobre años completos; excluye años de transición (2004, 2012 y 2020).",
+      "confidence": "C",
+      "notes": "Reportaje de Omar Santana. Publica la serie 1996–2026 y los totales 2,427 (2005–11), 1,144 (2013–19) y 808 (2021–25). Cita PGR, MEPyD, ONE, CIDH y CNDH. 2026: al menos 180 al 21 sep. También documenta 951 homicidios intencionales y tasa 8.7 en 2025 (CADSECI)."
+    },
+    {
+      "id": "DL-DIC-2026",
+      "org": "Diario Libre",
+      "title": "En 11 meses, 284 civiles han muerto en presuntos intercambios de disparos",
+      "url": "https://www.diariolibre.com/actualidad/nacional/2026/12/02/estadisticas-de-muertes-por-intercambio-de-disparos-en-el-pais/3737122",
+      "period": "ene–20 nov 2026",
+      "cut": "20 nov 2026",
+      "accessed": "2 dic 2026",
+      "unit": "personas fallecidas",
+      "geography": "República Dominicana",
+      "formula": "Conteo oficial de la Policía Nacional por mes; 284 = 19+17+20+25+35+26+4+11+55+41+31.",
+      "confidence": "C",
+      "notes": "Reportaje de Indhira Suero Acosta. Cifra oficial PN: 284; desglose mensual 19, 17, 20, 25, 35, 26, 4, 11, 55, 41 y 31 (nov al día 20). Documenta 26 de 31 casos de noviembre: 9 en Gran Santo Domingo, 6 en Santiago, 6 en el Este; 17 con robo/atraco; 6 con homicidio; familiares cuestionan varios partes. Sep: 55 oficiales frente a 37 identificados caso por caso."
+    },
+    {
+      "id": "ELDIA-2025",
+      "org": "Periódico El Día",
+      "title": "Muertos en «intercambios de disparos» suman 187 en 2025",
+      "url": "https://eldia.com.do/muertos-en-intercambios-de-disparos-suman-187-en-2025/",
+      "period": "2025",
+      "cut": "29 dic 2025",
+      "accessed": "2 dic 2026",
+      "unit": "personas fallecidas",
+      "geography": "República Dominicana",
+      "formula": "Cierre oficial de la Policía Nacional; 187 = 40 menos que los 227 de 2024.",
+      "confidence": "C",
+      "notes": "Cierre oficial de la PN: 187, 40 menos que 2024 (227). Mayo 27, abril 26, enero 23; octubre 1; septiembre con datos al día 19. La nota reproduce la clasificación de homicidios no intencionales."
+    },
+    {
+      "id": "AMNESTY-2011",
+      "org": "Amnistía Internacional",
+      "title": "República Dominicana: Abusos policiales contra los derechos humanos. Datos y cifras",
+      "url": "https://www.amnesty.org/es/documents/amr27/006/2011/es/",
+      "period": "2005–2011",
+      "cut": "25 oct 2011",
+      "accessed": "2 dic 2026",
+      "unit": "personas fallecidas / heridas",
+      "geography": "República Dominicana",
+      "formula": "Serie PGR/Policía Nacional 2005–2010 y cambio de denominación oficial de los homicidios policiales.",
+      "confidence": "B",
+      "notes": "Documenta la serie PGR 2005–2010: 437, 295, 345, 455, 346 y 260. Explica el cambio de categoría: 2005 «intercambio de disparos»; 2006 «muertes en desempeño de funciones»; 2007–08 «acción legal»; desde 2009 «acción policial». PDF: https://www.amnesty.org/es/wp-content/uploads/sites/4/2021/07/amr270062011es.pdf"
+    },
+    {
+      "id": "ONE-ANUARIO-2024",
+      "org": "Oficina Nacional de Estadística (ONE)",
+      "title": "Anuario de estadísticas de muertes accidentales y violentas 2024",
+      "url": "https://www.one.gob.do/",
+      "period": "2024",
+      "cut": "2024",
+      "accessed": "2 dic 2026",
+      "unit": "personas fallecidas",
+      "geography": "República Dominicana",
+      "formula": "Cuadro 4.8: 227 muertes por «acción policial o militar» dentro de 334 homicidios no intencionales.",
+      "confidence": "A",
+      "notes": "Cuadro 4.8: 227 muertes por «acción policial o militar» (226 hombres, 1 mujer), dentro de 334 homicidios no intencionales. PDF de referencia: https://rccnoticias.com.do/wp-content/uploads/2026/08/anuario-muertes-accidentales-y-violentas-2024.pdf. La PN reportó 226; diferencia de 1 caso."
+    },
+    {
+      "id": "CONSTITUCION-2024",
+      "org": "Constitución de la República Dominicana",
+      "title": "Constitución de la República Dominicana 2024, artículo 37",
+      "url": "https://www.tribunalconstitucional.gob.do/cec/publicaciones/constituci%C3%B3n-de-la-rep%C3%BAblica-dominicana-2024/",
+      "period": "2024",
+      "cut": "2024",
+      "accessed": "2 dic 2026",
+      "unit": "texto constitucional",
+      "geography": "República Dominicana",
+      "formula": "Artículo 37: «No podrá establecerse, pronunciarse ni aplicarse, en ningún caso, la pena de muerte.»",
+      "confidence": "A",
+      "notes": "Texto verificado en el PDF oficial de la Constitución 2024 (data/constitucion-2024.pdf). La reforma de 2024 mantiene la prohibición."
+    },
+    {
+      "id": "CADSECI-2025",
+      "org": "CADSECI / Ministerio de Interior y Policía",
+      "title": "Boletín Estadístico de Seguridad Ciudadana 2025",
+      "url": "https://cadseci.gob.do/download/boletin-estadistico-de-seguridad-ciudadana-mip-2025-digital/",
+      "period": "2005–2025",
+      "cut": "2025",
+      "accessed": "2 dic 2026",
+      "unit": "homicidios y tasa por 100,000 habitantes",
+      "geography": "República Dominicana",
+      "formula": "Tabla 3: homicidios generales e intencionales de la PN, 2005–2025. 2025: 1,371 generales; 951 intencionales; 215 intervención legal; 205 otros. Tasa: 951 / población × 100,000 = 8.7.",
+      "confidence": "A",
+      "notes": "PDF oficial. La serie separa los homicidios intencionales desde 2018. Población: proyección ONE 2015 para 2025. Figura 6: 69.4% intencionales, 15.7% intervención legal, 15% otros."
+    },
+    {
+      "id": "CADSECI-2026-S1",
+      "org": "CADSECI / Ministerio de Interior y Policía",
+      "title": "Boletín Estadístico de Seguridad Ciudadana, enero–junio 2026",
+      "url": "https://cadseci.gob.do/download/boletin-estadistico-de-seguridad-ciudadana-semestre-1-2026/",
+      "period": "ene–jun 2026",
+      "cut": "30 jun 2026",
+      "accessed": "2 dic 2026",
+      "unit": "homicidios y tasa anualizada por 100,000 habitantes",
+      "geography": "República Dominicana",
+      "formula": "382 homicidios intencionales; 625 generales; 144 intervención legal (23.0%); 99 otros (15.8%). Tasa anualizada: 382 / población 2026 × 100,000 × 365/181 = 7.0.",
+      "confidence": "A",
+      "notes": "Datos provisionales. S1 2025: 695 generales; 478 intencionales; 126 intervención legal; 91 otros. La tasa anualizada no es el cierre del año."
+    },
+    {
+      "id": "INSIGHT-2025",
+      "org": "InSight Crime",
+      "title": "InSight Crime's 2025 Homicide Round-Up",
+      "url": "https://insightcrime.org/news/insight-crime-2025-homicide-round-up/",
+      "period": "2025",
+      "cut": "2025",
+      "accessed": "2 dic 2026",
+      "unit": "tasa por 100,000 habitantes",
+      "geography": "América Latina y el Caribe",
+      "formula": "31 países; mediana regional 17.6; República Dominicana 8.7. Tasas nacionales según fuente oficial o estimación.",
+      "confidence": "B",
+      "notes": "La comparación usa definiciones nacionales; algunos países excluyen muertes por policía, cuerpos en fosas o muertes en prisión. RD: cuarta caída consecutiva; 8.7, la más baja del Caribe."
+    },
+    {
+      "id": "UNODC-BM",
+      "org": "Banco Mundial / UNODC",
+      "title": "Homicidios intencionales (por cada 100,000 habitantes) — República Dominicana",
+      "url": "https://datos.bancomundial.org/indicador/VC.IHR.PSRC.P5",
+      "period": "2016–2023",
+      "cut": "2023",
+      "accessed": "2 dic 2026",
+      "unit": "tasa por 100,000 habitantes",
+      "geography": "República Dominicana",
+      "formula": "Indicador VC.IHR.PSRC.P5; serie UN-CTS/UNODC. 2018: 9.91; 2019: 9.42; 2020: 8.73; 2021: 10.54; 2022: 12.37; 2023: 10.92.",
+      "confidence": "B",
+      "notes": "Serie internacional comparable; puede diferir de la tasa nacional por denominador y definición. No hay dato 2024."
+    },
+    {
+      "id": "PN-TASAS",
+      "org": "Policía Nacional / Data Acento",
+      "title": "La tasa de homicidios baja a 7.26 por cada 100 mil habitantes, según la Policía",
+      "url": "https://acento.com.do/actualidad/la-tasa-de-homicidios-baja-a-7-26-por-cada-100-mil-habitantes-segun-la-policia-9792366.html",
+      "period": "2022–6 nov 2026",
+      "cut": "6 nov 2026",
+      "accessed": "2 dic 2026",
+      "unit": "tasa por 100,000 habitantes",
+      "geography": "República Dominicana",
+      "formula": "Serie PN: 2022 13.20; 2023 11.49; 2024 9.65; 2025 8.74; 2026 7.26 acumulada al 6 de noviembre.",
+      "confidence": "B",
+      "notes": "Resumen ejecutivo de criminalidad 173 de la PN, recogido por Data Acento. La tasa 2026 es acumulada, no cierre anual."
+    },
+    {
+      "id": "WB-POP-2024",
+      "org": "Banco Mundial",
+      "title": "Población total, 2024 — Indicador SP.POP.TOTL",
+      "url": "https://api.worldbank.org/v2/country/ARG;SLV;PRI;URY;PRY;HTI;ECU;COL;HND;CRI;MEX;CHL;DOM/indicator/SP.POP.TOTL?date=2024&format=json",
+      "period": "2024",
+      "cut": "2024",
+      "accessed": "2 dic 2026",
+      "unit": "habitantes",
+      "geography": "Países seleccionados de América Latina y el Caribe",
+      "formula": "Población total (SP.POP.TOTL) para 2024, último año completo disponible en la API del Banco Mundial.",
+      "confidence": "A",
+      "notes": "Poblaciones usadas en la columna «Población 2024» de la lámina 15: Haití 11,772,557; Ecuador 18,135,478; Colombia 52,886,363; Honduras 10,825,703; Costa Rica 5,129,910; México 130,861,007; Puerto Rico 3,202,521; Uruguay 3,386,588; RD 11,427,557; Paraguay 6,929,153; Chile 19,764,771; Argentina 45,696,159; El Salvador 6,338,193."
+    },
+    {
+      "id": "MUMMOLO-2018",
+      "org": "PNAS / Jonathan Mummolo",
+      "title": "Militarization fails to enhance police safety or reduce local crime",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6140536/",
+      "period": "2018",
+      "cut": "2018",
+      "accessed": "3 dic 2026",
+      "unit": "efecto sobre crimen y seguridad policial",
+      "geography": "Estados Unidos",
+      "formula": "Datos administrativos de delitos, seguridad de agentes y despliegue de unidades militarizadas; experimentos de encuesta.",
+      "confidence": "B",
+      "notes": "Hallazgo: las unidades militarizadas no reducen el crimen local ni aumentan la seguridad de los agentes; se despliegan más en comunidades con alta población afroamericana. DOI: 10.1073/pnas.1800475115."
+    },
+    {
+      "id": "IGARAPE-2018",
+      "org": "Igarapé Institute / UNFPA / PBSO",
+      "title": "Mano Dura: The costs and benefits of repressive criminal justice for young people in Latin America",
+      "url": "https://igarape.org.br/wp-content/uploads/2018/04/Mano-Dura-The-costs-and-benefits-of-repressive-criminal-justice-for-young-people-in-Latin-America.pdf",
+      "period": "2018",
+      "cut": "abr 2018",
+      "accessed": "3 dic 2026",
+      "unit": "revisión de literatura y costos",
+      "geography": "América Latina",
+      "formula": "Revisión de literatura y análisis de costos y beneficios de medidas represivas; no administra una nueva encuesta.",
+      "confidence": "B",
+      "notes": "Conclusión: la mano dura rara vez es efectiva; a menudo no reduce el crimen violento, no baja la impunidad y acumula costos fiscales, abusos y estigmatización de jóvenes pobres."
+    },
+    {
+      "id": "NASEM-2018",
+      "org": "National Academies of Sciences, Engineering, and Medicine",
+      "title": "Proactive Policing: Effects on Crime and Communities",
+      "url": "https://nap.nationalacademies.org/catalog/24928/proactive-policing-effects-on-crime-and-communities",
+      "period": "2018",
+      "cut": "2018",
+      "accessed": "3 dic 2026",
+      "unit": "revisión de evidencia",
+      "geography": "Estados Unidos",
+      "formula": "Revisión sistemática de evaluaciones rigurosas, incluidos ensayos aleatorizados, de estrategias policiales proactivas.",
+      "confidence": "A",
+      "notes": "Evidencia fuerte de que el patrullaje en puntos calientes reduce el crimen a corto plazo sin desplazarlo; la disuasión focalizada también muestra resultados. No evalúa fuerza letal. DOI: 10.17226/24928."
+    }
+  ],
+  "slides": [
+    {
+      "key": "1",
+      "title": "Portada",
+      "type": "cover",
+      "act": "Apertura y método",
+      "objective": "Abrir el tema, el período y el hallazgo principal sin sensacionalismo.",
+      "duration": 25,
+      "data": "6,340 muertes acumuladas 2000–20 nov 2026; 284 en 2026.",
+      "visual": "Portada tipográfica en dos líneas.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "DL-SEP-2026",
+        "DL-DIC-2026"
+      ],
+      "footnote": "6,340 muertes acumuladas 2000–20 nov 2026; 284 en 2026.",
+      "notes": "El hallazgo se desarrolla en las láminas 08–19. La portada no promete un cierre anual: 2026 es parcial.",
+      "copy": {
+        "headline": "MUERTES POR\n**ACCIÓN POLICIAL RD**",
+        "sub": "2000 — 20 NOV 2026",
+        "footnote": "6,340 muertes acumuladas en la serie. 284 en 2026, al 20 de noviembre."
+      }
+    },
+    {
+      "key": "2",
+      "title": "Tesis",
+      "type": "thesis",
+      "act": "Apertura y método",
+      "objective": "Instalar el principio de marca: el dato vence al relato.",
+      "duration": 20,
+      "data": "—",
+      "visual": "Tesis con isotipo a la derecha.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "notes": "No cambiar: es el slogan del proyecto.",
+      "copy": {
+        "lines": [
+          "EL DATO",
+          "VENCE AL",
+          "**RELATO.**"
+        ]
+      }
+    },
+    {
+      "key": "~",
+      "title": "Método",
+      "type": "statement",
+      "act": "Apertura y método",
+      "objective": "Establecer el criterio de verificación antes de comparar años y gobiernos.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Declaración a sangre.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "notes": "No cambiar el orden ni la última línea.",
+      "copy": {
+        "lines": [
+          "Un relato se repite.",
+          "Un dato se verifica.",
+          "El dato vence al relato."
+        ]
+      }
+    },
+    {
+      "key": "¬",
+      "title": "Toy' Jalto",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Nombrar el hartazgo frente al parte oficial sin expediente y la cifra sin contexto.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Lámina noir con lockup Toy' Jalto.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "Obligatoria. Sin rojo, sin kicker ni footline; se invierte con el tema.",
+      "copy": {
+        "variant": "manifesto",
+        "hero": "Yo toy'",
+        "heroDim": "jalto.",
+        "lines": [
+          "De los partes sin expediente.",
+          "De las cifras sin contexto.",
+          "De las víctimas sin nombre.",
+          "De la impunidad que se repite."
+        ]
+      },
+      "classes": [
+        "slide--noir"
+      ]
+    },
+    {
+      "key": "§",
+      "title": "La mentira colectiva",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Invitar a la educación mediática, la verificación y la decisión informada.",
+      "duration": 45,
+      "data": "—",
+      "visual": "Lámina noir con 3 pasos y pie Racionalítico × Toy' Jalto.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.",
+      "copy": {
+        "variant": "lie",
+        "title": "La mentira colectiva",
+        "titleLead": "se vuelve",
+        "titleDim": "ignorancia común.",
+        "sub": "Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos y sesgados.",
+        "steps": [
+          {
+            "label": "Educación mediática",
+            "text": "Leer el dato, no el titular. Preguntar quién lo publica y qué gana con que se repita."
+          },
+          {
+            "label": "Verificación",
+            "text": "Fuente, fecha, unidad y método. Si falta uno, no se comparte."
+          },
+          {
+            "label": "Decisión",
+            "text": "Reclamar con razón. No reclamar por inercia. No apoyar a quien vive de tu enojo."
+          }
+        ],
+        "close": "No repitamos lo que escuchamos.",
+        "closeDim": "Molestarse no resuelve nada, y menos con datos incompletos y algún interés detrás."
+      },
+      "classes": [
+        "slide--noir"
+      ]
+    },
+    {
+      "key": "j",
+      "title": "La posverdad no miente: te enseña lo que ya crees verdad",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.",
+      "duration": 35,
+      "data": "",
+      "visual": "Noir stack: titular en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre.",
+      "animation": "Entrada escalonada del titular, la bajada, las cifras y el cierre.",
+      "source": [],
+      "notes": "Obligatoria y fija en 06. La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor. Cierre: una mentira se desmiente con un dato; el sesgo la hace verdad otra vez.",
+      "copy": {
+        "variant": "posttruth",
+        "title": "La posverdad no miente:",
+        "titleLead": "",
+        "titleDim": "te enseña lo que ya crees verdad.",
+        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice. Ese es el sesgo de confirmación.",
+        "stats": [
+          {
+            "value": "6×",
+            "text": "más rápido se difunde una noticia falsa que una verdadera (MIT, Science, 2018)."
+          },
+          {
+            "value": "70%",
+            "text": "más probable es que se comparta una noticia falsa que una verdadera (mismo estudio)."
+          },
+          {
+            "value": "85%",
+            "text": "de las personas dice preocuparle la desinformación en línea (UNESCO/Ipsos, 2023)."
+          }
+        ],
+        "close": "Una mentira se desmiente con un dato.",
+        "closeDim": "Tu sesgo de confirmación la hace verdad."
+      },
+      "classes": [
+        "slide--noir"
+      ]
+    },
+    {
+      "key": "z",
+      "title": "Cinco formas de contar",
+      "type": "ranges",
+      "act": "Apertura y método",
+      "objective": "Mostrar que una sola serie cambia de fuente y de definición cinco veces.",
+      "duration": 55,
+      "data": "2000–04 compilaciones; 2005–08 PGR acción legal; 2009–21 PGR/MEPyD acción policial; 2022–24 ONE acción policial o militar; 2025–26 PN.",
+      "visual": "Barras de rango (gantt) por régimen de fuente y etiqueta.",
+      "animation": "Entrada escalonada de las barras.",
+      "source": [
+        "DL-SEP-2026",
+        "AMNESTY-2011",
+        "ONE-ANUARIO-2024",
+        "DL-DIC-2026"
+      ],
+      "footnote": "Tramos PGR, MEPyD, ONE y PN; 2022–24 más amplio y 2026 parcial. Cambio: Amnistía 2011.",
+      "notes": "",
+      "copy": {
+        "title": "Una sola serie, **cinco formas de contarla**.",
+        "sub": "La fuente y la etiqueta cambian por tramo; comparar sin decirlo mezcla universos.",
+        "min": 2000,
+        "max": 2026,
+        "ticks": [
+          2000,
+          2013,
+          2026
+        ],
+        "rows": [
+          {
+            "label": "2000–2004",
+            "sub": "Compilaciones de prensa, CNDH y CIDH",
+            "from": 2000,
+            "to": 2004,
+            "tone": "muted",
+            "dashed": true
+          },
+          {
+            "label": "2005–2008",
+            "sub": "PGR · «acción legal»",
+            "from": 2005,
+            "to": 2008,
+            "tone": "text"
+          },
+          {
+            "label": "2009–2021",
+            "sub": "PGR / MEPyD · «acción policial»",
+            "from": 2009,
+            "to": 2021,
+            "tone": "text"
+          },
+          {
+            "label": "2022–2024",
+            "sub": "ONE · «acción policial o militar»",
+            "from": 2022,
+            "to": 2024,
+            "tone": "accent"
+          },
+          {
+            "label": "2025–2026",
+            "sub": "Policía Nacional · cierre y parcial",
+            "from": 2025,
+            "to": 2026,
+            "tone": "text"
+          }
+        ],
+        "tickLabels": [
+          "2000",
+          "2013",
+          "2026"
+        ]
+      }
+    },
+    {
+      "key": "3",
+      "title": "Radiografía 2026",
+      "type": "metrics",
+      "act": "El hallazgo 2026",
+      "objective": "Entregar la foto oficial de 2026 y su comparación con 2025.",
+      "duration": 50,
+      "data": "284 al 20 nov; sep 55; oct 41; jul 4; 2025: 187.",
+      "visual": "Tira de cuatro KPI con 284 en acento; entrada escalonada.",
+      "animation": "KPI entran escalonados; 284 en acento.",
+      "source": [
+        "DL-DIC-2026",
+        "ELDIA-2025"
+      ],
+      "footnote": "PN al 20 nov 2026, citado por Diario Libre; cierre 2025: El Día. +52% vs. 2025.",
+      "notes": "",
+      "copy": {
+        "title": "284 muertes **antes de diciembre**.",
+        "sub": "Cifra oficial al 20 de noviembre; 2025 cerró con 187.",
+        "items": [
+          {
+            "label": "Muertes 2026",
+            "value": "284",
+            "sub": "ene–20 nov · parcial",
+            "accent": true
+          },
+          {
+            "label": "Septiembre",
+            "value": "55",
+            "sub": "muertes · mes más letal"
+          },
+          {
+            "label": "Octubre",
+            "value": "41",
+            "sub": "muertes · segundo más alto"
+          },
+          {
+            "label": "Julio",
+            "value": "4",
+            "sub": "muertes · mínimo del año"
+          }
+        ]
+      }
+    },
+    {
+      "key": "4",
+      "title": "Serie mensual 2026",
+      "type": "bars",
+      "act": "El hallazgo 2026",
+      "objective": "Mostrar la forma real del año: no es una línea plana ni un promedio.",
+      "duration": 50,
+      "data": "Ene 19, feb 17, mar 20, abr 25, may 35, jun 26, jul 4, ago 11, sep 55, oct 41, nov 1–20: 31.",
+      "visual": "Barras verticales mensuales; septiembre en acento.",
+      "animation": "Barras animan hasta su valor; septiembre queda en glaseado.",
+      "source": [
+        "DL-DIC-2026"
+      ],
+      "footnote": "PN, cierre al 20 nov 2026; nov* = 1–20. Suma: 19+17+20+25+35+26+4+11+55+41+31 = 284.",
+      "notes": "",
+      "copy": {
+        "title": "El año se rompe **en septiembre**.",
+        "sub": "Muertes por mes en 2026; septiembre y octubre concentran el 45%.",
+        "max": 60,
+        "items": [
+          {
+            "label": "Ene",
+            "value": 19
+          },
+          {
+            "label": "Feb",
+            "value": 17
+          },
+          {
+            "label": "Mar",
+            "value": 20
+          },
+          {
+            "label": "Abr",
+            "value": 25
+          },
+          {
+            "label": "May",
+            "value": 35
+          },
+          {
+            "label": "Jun",
+            "value": 26
+          },
+          {
+            "label": "Jul",
+            "value": 4
+          },
+          {
+            "label": "Ago",
+            "value": 11
+          },
+          {
+            "label": "Sep",
+            "value": 55,
+            "accent": true,
+            "loop": true
+          },
+          {
+            "label": "Oct",
+            "value": 41
+          },
+          {
+            "label": "Nov*",
+            "value": 31
+          }
+        ]
+      }
+    },
+    {
+      "key": "5",
+      "title": "Geografía de noviembre",
+      "type": "hbars",
+      "act": "El hallazgo 2026",
+      "objective": "Mostrar dónde se concentraron los casos documentados de noviembre.",
+      "duration": 45,
+      "data": "Gran Santo Domingo 9; Santiago 6; Este 6; sin provincia 5; 26 de 31.",
+      "visual": "Barras horizontales por provincia o región; Gran Santo Domingo en acento.",
+      "animation": "Barras animan; Gran Santo Domingo queda en acento.",
+      "source": [
+        "DL-DIC-2026"
+      ],
+      "footnote": "Recuento de prensa sobre partes de la PN, 1–20 nov 2026; no sustituye el dato oficial.",
+      "notes": "",
+      "copy": {
+        "title": "Tres zonas concentran **21 de 26 casos**.",
+        "sub": "Provincia de los 26 casos documentados; 21 con provincia y 5 sin ella.",
+        "max": 10,
+        "bars": [
+          {
+            "label": "Gran Santo Domingo",
+            "sub": "incluye Manoguayabo",
+            "value": 9,
+            "display": "9",
+            "accent": true,
+            "loop": true
+          },
+          {
+            "label": "Santiago",
+            "sub": "incluye Gurabo",
+            "value": 6,
+            "display": "6"
+          },
+          {
+            "label": "Región Este",
+            "sub": "Bávaro-Friusa y San Pedro",
+            "value": 6,
+            "display": "6"
+          },
+          {
+            "label": "Sin provincia",
+            "sub": "no identificada",
+            "value": 5,
+            "display": "5",
+            "muted": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "6",
+      "title": "Perfil de los casos",
+      "type": "hbars",
+      "act": "El hallazgo 2026",
+      "objective": "Mostrar que la mayoría de los casos documentados no eran homicidios.",
+      "duration": 45,
+      "data": "17 robo/atraco; 8 porte ilegal; 6 homicidio; 6 sin delito atribuido (26 casos).",
+      "visual": "Barras horizontales con categorías no excluyentes.",
+      "animation": "Barras animan; robo o atraco queda en acento.",
+      "source": [
+        "DL-DIC-2026"
+      ],
+      "footnote": "Diario Libre sobre 26 de los 31 casos oficiales; las categorías se solapan.",
+      "notes": "",
+      "copy": {
+        "title": "El delito era **propiedad**, no homicidio.",
+        "sub": "Motivo en 26 casos; en 14 la propiedad fue la única causa. Categorías no excluyentes.",
+        "max": 26,
+        "bars": [
+          {
+            "label": "Robo, atraco o asalto",
+            "sub": "17 de 26",
+            "value": 17,
+            "display": "17",
+            "accent": true,
+            "loop": true
+          },
+          {
+            "label": "Porte ilegal de arma",
+            "sub": "8 de 26",
+            "value": 8,
+            "display": "8"
+          },
+          {
+            "label": "Homicidio o asesinato",
+            "sub": "6 de 26",
+            "value": 6,
+            "display": "6"
+          },
+          {
+            "label": "Sin delito atribuido",
+            "sub": "6 de 26",
+            "value": 6,
+            "display": "6"
+          }
+        ]
+      }
+    },
+    {
+      "key": "7",
+      "title": "Brecha de transparencia",
+      "type": "metrics",
+      "act": "El hallazgo 2026",
+      "objective": "Señalar la diferencia entre el conteo oficial y la documentación pública caso por caso.",
+      "duration": 40,
+      "data": "31 oficiales; 26 documentados; 5 sin detalle.",
+      "visual": "Tres cifras en tira: 31 oficiales, 26 documentados y 5 sin detalle; la brecha en acento.",
+      "animation": "Las tres cifras entran escalonadas; la de 5 queda en acento.",
+      "source": [
+        "DL-DIC-2026"
+      ],
+      "footnote": "PN y Diario Libre; en varios casos la familia contradice la versión policial.",
+      "notes": "No afirmar que los 5 casos sean ejecuciones: solo no tienen detalle público suficiente.",
+      "copy": {
+        "title": "31 muertes. **5 sin detalle público.**",
+        "sub": "31 oficiales y 26 documentados; la brecha es de información, no de hechos.",
+        "items": [
+          {
+            "label": "Muertes oficiales",
+            "value": "31",
+            "sub": "noviembre · PN"
+          },
+          {
+            "label": "Con detalle público",
+            "value": "26",
+            "sub": "nombre, lugar y circunstancia"
+          },
+          {
+            "label": "Sin detalle público",
+            "value": "5",
+            "sub": "ni nombre, ni lugar, ni circunstancia",
+            "accent": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "0",
+      "title": "Delincuencia 2016–2026",
+      "type": "table",
+      "act": "La delincuencia en contexto",
+      "objective": "Entregar la serie anual de homicidios y tasas, separando lo comparable de lo que no.",
+      "duration": 80,
+      "data": "2016: 1,616 generales; 2018: 1,068 intencionales; 2022: 1,389 y 12.4; 2025: 951 y 8.7; 2026: 382 y 7.0 en S1.",
+      "visual": "Tabla de once años y cinco columnas; 2026 resaltado.",
+      "animation": "Tabla entra completa; la fila 2026 en acento.",
+      "source": [
+        "CADSECI-2025",
+        "CADSECI-2026-S1",
+        "UNODC-BM",
+        "PN-TASAS"
+      ],
+      "footnote": "CADSECI 2025 y S1 2026; 2018–23 UNODC/BM; 2024–26 PN. 2016–17 solo generales; 2026 parcial.",
+      "notes": "La serie comparable empieza en 2018. El salto de 2017 a 2018 mezcla la caída real con el cambio de definición. No presentar 2016–17 como si fueran intencionales.",
+      "copy": {
+        "title": "Los homicidios bajaron, **con un quiebre**.",
+        "sub": "Homicidios y tasa por 100,000. La serie comparable empieza en 2018.",
+        "columns": [
+          {
+            "label": "Año",
+            "align": "left"
+          },
+          "Intencionales",
+          "Tasa /100k",
+          "Generales",
+          {
+            "label": "Lectura",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          [
+            "2016",
+            "—",
+            "—",
+            "1,616",
+            "Solo generales"
+          ],
+          [
+            "2017",
+            "—",
+            "—",
+            "1,561",
+            "Solo generales"
+          ],
+          [
+            "2018",
+            "1,068",
+            "9.9",
+            "1,389",
+            "**Cambia la definición**"
+          ],
+          [
+            "2019",
+            "1,026",
+            "9.4",
+            "1,232",
+            "—"
+          ],
+          [
+            "2020",
+            "961",
+            "8.7",
+            "1,136",
+            "Pandemia"
+          ],
+          [
+            "2021",
+            "1,172",
+            "10.5",
+            "1,351",
+            "Rebote"
+          ],
+          [
+            "2022",
+            "1,389",
+            "12.4",
+            "1,628",
+            "**Pico comparable**"
+          ],
+          [
+            "2023",
+            "1,237",
+            "10.9",
+            "1,501",
+            "—"
+          ],
+          [
+            "2024",
+            "1,042",
+            "9.7",
+            "1,374",
+            "—"
+          ],
+          [
+            "2025",
+            "951",
+            "8.7",
+            "1,371",
+            "**Mínimo anual**"
+          ],
+          {
+            "cells": [
+              "2026*",
+              "382",
+              "7.0",
+              "625",
+              "**S1 · parcial**"
+            ],
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "c",
+      "title": "La caída comparable",
+      "type": "line",
+      "act": "La delincuencia en contexto",
+      "objective": "Mostrar la tendencia real desde que existe una serie comparable de homicidios intencionales.",
+      "duration": 55,
+      "data": "2018: 9.9; 2022: 12.4; 2025: 8.7; 2026: 7.0 anualizada.",
+      "visual": "Línea de tasa 2018–2026 con pico 2022 y corte 2026.",
+      "animation": "Trazo progresivo; el punto final de 2026 late.",
+      "source": [
+        "UNODC-BM",
+        "PN-TASAS",
+        "CADSECI-2025",
+        "CADSECI-2026-S1"
+      ],
+      "footnote": "2018–23 UNODC/BM; 2024–25 PN/CADSECI; 2026 anualizada (382 casos S1); PN reporta 7.26.",
+      "notes": "De 9.9 en 2018 a 8.7 en 2025: −12%. El pico de 2022 (12.4) muestra que la caída no fue lineal. 2026 es un dato parcial.",
+      "copy": {
+        "title": "La caída es real, **pero no lineal**.",
+        "sub": "Tasa de homicidios intencionales por 100,000 habitantes, 2018–2026.",
+        "min": 0,
+        "max": 14,
+        "labels": [
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026*"
+        ],
+        "series": [
+          {
+            "label": "Tasa por 100,000",
+            "values": [
+              9.9,
+              9.4,
+              8.7,
+              10.5,
+              12.4,
+              10.9,
+              9.7,
+              8.7,
+              7
+            ],
+            "tone": "text",
+            "showValues": false
+          }
+        ],
+        "callouts": [
+          {
+            "series": 0,
+            "index": 0,
+            "value": "9.9",
+            "label": "inicio comparable",
+            "dy": -26
+          },
+          {
+            "series": 0,
+            "index": 4,
+            "value": "12.4",
+            "label": "pico 2022",
+            "dy": -24
+          },
+          {
+            "series": 0,
+            "index": 8,
+            "value": "7.0*",
+            "label": "S1 anualizada",
+            "dy": 26
+          }
+        ],
+        "highlight": 8,
+        "pulse": true
+      }
+    },
+    {
+      "key": "e",
+      "title": "Comparación regional",
+      "type": "hbars",
+      "act": "La delincuencia en contexto",
+      "objective": "Ubicar la tasa dominicana frente a la mediana y a los países seleccionados de la región.",
+      "duration": 50,
+      "data": "Tasas 2025: Haití 68.0; Ecuador 50.9; Colombia 25.8; Honduras 23.2; Costa Rica 16.8; México 15.4; Puerto Rico 14.5; Uruguay 10.3; RD 8.7; Paraguay 6.1; Chile 5.4; Argentina 3.7; El Salvador 1.3. Población 2024 por país.",
+      "visual": "Ranking horizontal de 13 países latinoamericanos con población total y tasa; RD en acento.",
+      "animation": "Filas entran escalonadas; RD queda en acento y late.",
+      "source": [
+        "INSIGHT-2025",
+        "WB-POP-2024"
+      ],
+      "footnote": "InSight Crime 2025; población BM 2024. Mediana 17.6; El Salvador usa definición más estrecha.",
+      "notes": "No decir que RD es el país más seguro de la región: Argentina (3.7) y El Salvador (1.3) tienen tasas menores. La comparación es de mediana, no de ranking absoluto. El Salvador excluye cuerpos en fosas, muertes en prisión y muertes por policía; su 1.3 no es comparable sin esa advertencia.",
+      "copy": {
+        "title": "RD, **por debajo de la mediana**.",
+        "sub": "Tasa de homicidios por 100,000 habitantes, 2025.",
+        "max": 70,
+        "header": true,
+        "compact": true,
+        "labelLabel": "País",
+        "metaLabel": "Población 2024",
+        "valueLabel": "Tasa 2025",
+        "bars": [
+          {
+            "label": "Haití",
+            "value": 68,
+            "display": "68.0",
+            "meta": "11,772,557"
+          },
+          {
+            "label": "Ecuador",
+            "value": 50.9,
+            "display": "50.9",
+            "meta": "18,135,478"
+          },
+          {
+            "label": "Colombia",
+            "value": 25.8,
+            "display": "25.8",
+            "meta": "52,886,363"
+          },
+          {
+            "label": "Honduras",
+            "value": 23.2,
+            "display": "23.2",
+            "meta": "10,825,703"
+          },
+          {
+            "label": "Costa Rica",
+            "value": 16.8,
+            "display": "16.8",
+            "meta": "5,129,910"
+          },
+          {
+            "label": "México",
+            "value": 15.4,
+            "display": "15.4",
+            "meta": "130,861,007"
+          },
+          {
+            "label": "Puerto Rico",
+            "value": 14.5,
+            "display": "14.5",
+            "meta": "3,202,521"
+          },
+          {
+            "label": "Uruguay",
+            "value": 10.3,
+            "display": "10.3",
+            "meta": "3,386,588"
+          },
+          {
+            "label": "República Dominicana",
+            "value": 8.7,
+            "display": "8.7",
+            "meta": "11,427,557",
+            "accent": true,
+            "loop": true
+          },
+          {
+            "label": "Paraguay",
+            "value": 6.1,
+            "display": "6.1",
+            "meta": "6,929,153"
+          },
+          {
+            "label": "Chile",
+            "value": 5.4,
+            "display": "5.4",
+            "meta": "19,764,771"
+          },
+          {
+            "label": "Argentina",
+            "value": 3.7,
+            "display": "3.7",
+            "meta": "45,696,159"
+          },
+          {
+            "label": "El Salvador",
+            "value": 1.3,
+            "display": "1.3",
+            "meta": "6,338,193"
+          }
+        ]
+      }
+    },
+    {
+      "key": "h",
+      "title": "Intervención legal",
+      "type": "stackbar",
+      "act": "La delincuencia en contexto",
+      "objective": "Mostrar que la baja de homicidios coincide con más muertes por uso de la fuerza estatal.",
+      "duration": 55,
+      "data": "S1 2025: 478 intencionales, 126 legales, 91 otros; S1 2026: 382, 144 y 99.",
+      "visual": "Dos columnas apiladas con la intervención legal en acento.",
+      "animation": "Columnas crecen; la intervención legal queda en acento.",
+      "source": [
+        "CADSECI-2026-S1",
+        "CADSECI-2025"
+      ],
+      "footnote": "CADSECI S1 2025–26 (provisional): 695→625 generales; 478→382 intencionales; 126→144 legal.",
+      "notes": "La categoría de intervención legal no es delincuencia común: son muertes por uso de la fuerza estatal. La tasa de homicidios intencionales las excluye.",
+      "copy": {
+        "title": "Bajan los homicidios, **suben las muertes por fuerza estatal**.",
+        "sub": "«Intervención legal» = uso de la fuerza del Estado: 126 en S1 2025 y 144 en S1 2026.",
+        "unit": "casos",
+        "max": 700,
+        "columns": [
+          {
+            "label": "S1 2025",
+            "total": "695",
+            "segments": [
+              {
+                "label": "Intencionales",
+                "value": 478,
+                "tone": "text"
+              },
+              {
+                "label": "Intervención legal",
+                "value": 126,
+                "tone": "accent"
+              },
+              {
+                "label": "Otros",
+                "value": 91,
+                "tone": "muted"
+              }
+            ]
+          },
+          {
+            "label": "S1 2026",
+            "accent": true,
+            "total": "625",
+            "segments": [
+              {
+                "label": "Intencionales",
+                "value": 382,
+                "tone": "text"
+              },
+              {
+                "label": "Intervención legal",
+                "value": 144,
+                "tone": "accent"
+              },
+              {
+                "label": "Otros",
+                "value": 99,
+                "tone": "muted"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "8",
+      "title": "Homicidios y acción policial",
+      "type": "panel",
+      "act": "El caso y la serie",
+      "objective": "Separar dos fenómenos que suelen confundirse: homicidios intencionales y muertes por acción policial.",
+      "duration": 55,
+      "data": "2025: 951 homicidios intencionales, tasa 8.7; 2024: 227 por acción policial o militar.",
+      "visual": "Panel de acento a sangre con dos líneas y tres métricas.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "CADSECI-2025",
+        "ONE-ANUARIO-2024"
+      ],
+      "footnote": "Dos fenómenos: homicidios bajan; acción policial sube. CADSECI 2025; ONE 2024.",
+      "notes": "",
+      "copy": {
+        "lines": [
+          {
+            "text": "La tasa de homicidios bajó.",
+            "tone": "paper"
+          },
+          {
+            "text": "Estas muertes no.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "951",
+            "label": "homicidios intencionales · 2025"
+          },
+          {
+            "value": "8.7",
+            "label": "tasa por 100,000 hab. · 2025"
+          },
+          {
+            "value": "227",
+            "label": "acción policial o militar · 2024"
+          }
+        ]
+      }
+    },
+    {
+      "key": "9",
+      "title": "¿Cómo se ven 6,340 muertes en 27 años?",
+      "type": "line",
+      "act": "El caso y la serie",
+      "objective": "Recorrer la serie anual y mostrar el pico de 2008, el mínimo de 2021, el rebote de 2026 y el acumulado de 6,340.",
+      "duration": 60,
+      "data": "2008: 455; 2021: 77; 2026: 284; suma 6,340.",
+      "visual": "Línea anual con banda de estimaciones 2000–04, tres callouts y un punto que recorre la serie.",
+      "animation": "Punto viajero con año, muertes y acumulado; se repite mientras la lámina está activa.",
+      "source": [
+        "DL-SEP-2026",
+        "DL-DIC-2026"
+      ],
+      "footnote": "Serie anual; 2000–04 con asterisco por compilación; 2026 al 20 nov. Suma: 6,340.",
+      "notes": "",
+      "copy": {
+        "title": "¿Cómo se ven **6,340 muertes en 27 años**? Picos, caída y rebote.",
+        "sub": "Muertes anuales: 455 en 2008, 77 en 2021 y 284 al 20 de noviembre; 6,340 en total.",
+        "min": 0,
+        "max": 500,
+        "labels": [
+          "2000",
+          "2001",
+          "2002",
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "series": [
+          {
+            "label": "Muertes por año",
+            "values": [
+              301,
+              300,
+              200,
+              200,
+              360,
+              437,
+              295,
+              345,
+              455,
+              346,
+              260,
+              289,
+              236,
+              169,
+              209,
+              193,
+              168,
+              140,
+              162,
+              103,
+              80,
+              77,
+              139,
+              178,
+              227,
+              187,
+              284
+            ],
+            "tone": "text",
+            "showValues": false
+          }
+        ],
+        "bands": [
+          {
+            "from": 0,
+            "to": 4,
+            "label": "2000–04 · estimaciones",
+            "opacity": 0.06
+          }
+        ],
+        "callouts": [
+          {
+            "series": 0,
+            "index": 8,
+            "value": "455",
+            "label": "pico 2008",
+            "dy": -16
+          },
+          {
+            "series": 0,
+            "index": 21,
+            "value": "77",
+            "label": "mínimo 2021",
+            "dy": 26
+          },
+          {
+            "series": 0,
+            "index": 26,
+            "value": "284",
+            "label": "2026 parcial",
+            "dy": -18
+          }
+        ],
+        "highlight": 26,
+        "pulse": true,
+        "trace": true
+      }
+    },
+    {
+      "key": "w",
+      "title": "Serie completa 2000–2026",
+      "type": "table",
+      "act": "El caso y la serie",
+      "objective": "Entregar los 27 años en una sola tabla, con fuente y categoría por año.",
+      "duration": 85,
+      "data": "27 años; subtotal 2000–2013: 4,024; subtotal 2014–2026: 2,316; total 6,340.",
+      "visual": "Tabla de 14 filas en dos bloques: 2000–2013 a la izquierda y 2014–2026 a la derecha.",
+      "animation": "Tabla entra completa; 2026 y el total en acento.",
+      "source": [
+        "DL-SEP-2026",
+        "DL-DIC-2026",
+        "AMNESTY-2011",
+        "ELDIA-2025",
+        "ONE-ANUARIO-2024"
+      ],
+      "footnote": "PGR/MEPyD/ONE/PN por tramo; 2000–04* prensa/CNDH/CIDH. Total: 6,340; 2026 al 20 nov.",
+      "notes": "Una sola tabla reemplaza las dos mitades. El bloque derecho cierra con el total general; los subtotales se verifican en la nota.",
+      "copy": {
+        "title": "27 años, **año por año**.",
+        "sub": "2000–2013 a la izquierda; 2014–2026 a la derecha; 2026 parcial.",
+        "columns": [
+          {
+            "label": "Año",
+            "align": "left"
+          },
+          "Muertes",
+          {
+            "label": "Fuente / categoría",
+            "align": "left"
+          },
+          {
+            "label": "Año",
+            "align": "left"
+          },
+          "Muertes",
+          {
+            "label": "Fuente / categoría",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          [
+            "2000*",
+            "301",
+            "Compilación histórica",
+            "2014",
+            "209",
+            "PGR / MEPyD"
+          ],
+          [
+            "2001*",
+            "300",
+            "Compilación / CIDH",
+            "2015",
+            "193",
+            "Fuerzas de seguridad"
+          ],
+          [
+            "2002*",
+            "200",
+            "Compilación histórica",
+            "2016",
+            "168",
+            "PGR / MEPyD"
+          ],
+          [
+            "2003*",
+            "200",
+            "Compilación histórica",
+            "2017",
+            "140",
+            "PGR / MEPyD"
+          ],
+          [
+            "2004*",
+            "360",
+            "Prensa / compilación",
+            "2018",
+            "162",
+            "PGR / MEPyD"
+          ],
+          [
+            "2005",
+            "437",
+            "PGR",
+            "2019",
+            "103",
+            "PGR / MEPyD"
+          ],
+          [
+            "2006",
+            "295",
+            "PGR",
+            "2020",
+            "80",
+            "PGR / MEPyD · transición"
+          ],
+          [
+            "2007",
+            "345",
+            "PGR · «acción legal»",
+            "2021",
+            "77",
+            "PGR / MEPyD · mínimo"
+          ],
+          [
+            "2008",
+            "**455**",
+            "PGR · **pico máximo**",
+            "2022",
+            "139",
+            "ONE · «acción policial o militar»"
+          ],
+          [
+            "2009",
+            "346",
+            "PGR · «acción policial»",
+            "2023",
+            "178",
+            "ONE · «acción policial o militar»"
+          ],
+          [
+            "2010",
+            "260",
+            "PGR",
+            "2024",
+            "227",
+            "ONE · «acción policial o militar»"
+          ],
+          [
+            "2011",
+            "289",
+            "PGR / MEPyD",
+            "2025",
+            "187",
+            "PN · cierre"
+          ],
+          [
+            "2012",
+            "236",
+            "PGR / MEPyD · transición",
+            "**2026**",
+            "**284**",
+            "**PN · al 20 nov · parcial**"
+          ],
+          [
+            "2013",
+            "169",
+            "PGR / MEPyD",
+            "**Total**",
+            "**6,340**",
+            "**2000–2026**"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "g",
+      "title": "El peso de cada gobierno",
+      "type": "circles",
+      "act": "El caso y la serie",
+      "objective": "Comparar el total de muertes por bloque de gobierno y señalar el peso del período parcial.",
+      "duration": 65,
+      "data": "Mejía 1,001; Fernández I 1,437; Fernández II 1,350; Medina I 807; Medina II 573; Abinader I 474; Abinader II 698 (parcial). Suma 6,340.",
+      "visual": "Siete círculos de área proporcional al total del bloque de gobierno.",
+      "animation": "Un punto viaja de círculo en círculo y las cifras suben desde cero; se repite.",
+      "source": [
+        "DL-SEP-2026",
+        "DL-DIC-2026",
+        "ELDIA-2025",
+        "ONE-ANUARIO-2024",
+        "AMNESTY-2011"
+      ],
+      "footnote": "Bloques 2000–03 a 2024–26*; transiciones al gobierno entrante. * Al 20 nov.",
+      "notes": "El total del bloque parcial no se compara como cuatrienio completo. Fernández I es el mayor total; Abinader II ya supera a Abinader I y a Medina II.",
+      "copy": {
+        "title": "El peso de **cada gobierno**.",
+        "sub": "Bloques de cuatro años por toma de posesión; Fernández I lidera con 1,437.",
+        "maxSize": 148,
+        "minSize": 62,
+        "items": [
+          {
+            "value": 1001,
+            "display": "1,001",
+            "label": "Mejía",
+            "sub": "2000–03"
+          },
+          {
+            "value": 1437,
+            "display": "1,437",
+            "label": "Fernández I",
+            "sub": "2004–07"
+          },
+          {
+            "value": 1350,
+            "display": "1,350",
+            "label": "Fernández II",
+            "sub": "2008–11"
+          },
+          {
+            "value": 807,
+            "display": "807",
+            "label": "Medina I",
+            "sub": "2012–15"
+          },
+          {
+            "value": 573,
+            "display": "573",
+            "label": "Medina II",
+            "sub": "2016–19"
+          },
+          {
+            "value": 474,
+            "display": "474",
+            "label": "Abinader I",
+            "sub": "2020–23"
+          },
+          {
+            "value": 698,
+            "display": "698",
+            "label": "Abinader II",
+            "sub": "2024–26*",
+            "accent": true,
+            "loop": true
+          }
+        ],
+        "scale": false,
+        "tour": true
+      }
+    },
+    {
+      "key": "l",
+      "title": "Leonel Fernández: 44 de cada 100 muertes",
+      "type": "sharebar",
+      "act": "El caso y la serie",
+      "objective": "Repartir el acumulado por presidente, sumando sus bloques de gobierno, sin atribuir causalidad personal.",
+      "duration": 45,
+      "data": "Hipólito 1,001; Leonel 2,787; Danilo 1,380; Luis 1,172; total 6,340.",
+      "visual": "Barra de participación de 6,340 muertes por presidente; Abinader en acento.",
+      "animation": "La barra entra por tramos; líneas guía alinean cada cifra con su tramo.",
+      "source": [
+        "DL-SEP-2026",
+        "DL-DIC-2026"
+      ],
+      "footnote": "Suma de bloques: Mejía 1,001; Fernández 2,787; Medina 1,380; Abinader 1,172.",
+      "notes": "No atribuir causalidad personal: es la suma de las muertes ocurridas durante cada gobierno. Los años de transición se asignan al gobierno entrante, como en la lámina 20.",
+      "copy": {
+        "title": "Leonel Fernández: **44 de cada 100 muertes**.",
+        "sub": "Reparto de las 6,340 muertes entre los cuatro presidentes.",
+        "total": 6340,
+        "segments": [
+          {
+            "label": "Hipólito Mejía · 2000–03",
+            "value": 1001,
+            "display": "1,001",
+            "barDisplay": "15.8%",
+            "tone": "faint"
+          },
+          {
+            "label": "Leonel Fernández · 2004–11",
+            "value": 2787,
+            "display": "2,787",
+            "barDisplay": "44.0%",
+            "tone": "text"
+          },
+          {
+            "label": "Danilo Medina · 2012–19",
+            "value": 1380,
+            "display": "1,380",
+            "barDisplay": "21.8%",
+            "tone": "muted"
+          },
+          {
+            "label": "Luis Abinader · 2020–26*",
+            "value": 1172,
+            "display": "1,172",
+            "barDisplay": "18.5%",
+            "tone": "accent",
+            "loop": true
+          }
+        ],
+        "connectors": true
+      }
+    },
+    {
+      "key": "r",
+      "title": "Promedios por gestión",
+      "type": "hbars",
+      "act": "El caso y la serie",
+      "objective": "Comparar promedios anuales de años completos sin mezclar transiciones.",
+      "duration": 50,
+      "data": "2005–11: 347; 2013–19: 163; 2021–25: 162.",
+      "visual": "Barras horizontales con promedio y variación frente a 2021–2025.",
+      "animation": "Barras animan; el promedio reciente queda en acento.",
+      "source": [
+        "DL-SEP-2026"
+      ],
+      "footnote": "Promedios sobre 2,427; 1,144 y 808. Serie citada por Diario Libre (28 sep 2026).",
+      "notes": "",
+      "copy": {
+        "title": "El promedio reciente **igualó al de Medina**.",
+        "sub": "Muertes por año completo; excluye transiciones. 2021–2025 son cinco años.",
+        "max": 400,
+        "bars": [
+          {
+            "label": "2005–2011",
+            "sub": "2,427 muertes",
+            "value": 347,
+            "display": "347",
+            "delta": "+185",
+            "up": true
+          },
+          {
+            "label": "2013–2019",
+            "sub": "1,144 muertes",
+            "value": 163,
+            "display": "163",
+            "delta": "+1",
+            "up": true
+          },
+          {
+            "label": "2021–2025",
+            "sub": "808 muertes",
+            "value": 162,
+            "display": "162",
+            "accent": true,
+            "delta": "base"
+          }
+        ]
+      }
+    },
+    {
+      "key": "y",
+      "title": "El total que cuadra",
+      "type": "waterfall",
+      "act": "El caso y la serie",
+      "objective": "Mostrar que la suma de los siete tramos cierra en 6,340 y que el 6,074 no se reproduce.",
+      "duration": 60,
+      "data": "1,361 + 2,427 + 1,380 + 157 + 544 + 187 + 284 = 6,340.",
+      "visual": "Cascada de bloques con el total en acento.",
+      "animation": "Cascada entra por tramos; el total de 6,340 late.",
+      "source": [
+        "DL-SEP-2026",
+        "DL-DIC-2026",
+        "ELDIA-2025"
+      ],
+      "footnote": "Suma: 1,361+2,427+1,380+157+544+187+284 = 6,340. El 6,074 no cuadra.",
+      "notes": "",
+      "copy": {
+        "title": "El total que cuadra: **6,340 muertes**.",
+        "sub": "La suma de los siete tramos cierra en 6,340; el 6,074 del brief no se reproduce.",
+        "items": [
+          {
+            "label": "2000–04",
+            "value": 1361,
+            "type": "start",
+            "detail": "1,361"
+          },
+          {
+            "label": "2005–11",
+            "value": 2427,
+            "detail": "2,427"
+          },
+          {
+            "label": "2012–19",
+            "value": 1380,
+            "detail": "1,380"
+          },
+          {
+            "label": "2020–21",
+            "value": 157,
+            "detail": "157"
+          },
+          {
+            "label": "2022–24",
+            "value": 544,
+            "detail": "544"
+          },
+          {
+            "label": "2025",
+            "value": 187,
+            "detail": "187"
+          },
+          {
+            "label": "2026",
+            "value": 284,
+            "detail": "284"
+          },
+          {
+            "label": "Total",
+            "value": 6340,
+            "type": "total",
+            "display": "6,340",
+            "loop": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "u",
+      "title": "Fechas que cambian la lectura",
+      "type": "timeline",
+      "act": "El caso y la serie",
+      "objective": "Fijar los hitos que explican picos, mínimos y cambios de categoría.",
+      "duration": 50,
+      "data": "2008: 455; 2009: cambio de etiqueta; 2021: 77; 2022: ONE; 2026: 284.",
+      "visual": "Timeline de cinco puntos con el último en acento.",
+      "animation": "Puntos escalonados con pulso final.",
+      "source": [
+        "DL-SEP-2026",
+        "AMNESTY-2011",
+        "DL-DIC-2026"
+      ],
+      "footnote": "2008 PGR; 2021 PGR/MEPyD; 2022 ONE; 2026 PN. Cambio de nombre: Amnistía 2009.",
+      "notes": "",
+      "copy": {
+        "title": "Cinco fechas **cambian la lectura**.",
+        "events": [
+          {
+            "date": "2008",
+            "label": "Pico: 455",
+            "detail": "Máximo de la serie"
+          },
+          {
+            "date": "2009",
+            "label": "Cambio de etiqueta",
+            "detail": "«acción legal» → «acción policial»"
+          },
+          {
+            "date": "2021",
+            "label": "Mínimo: 77",
+            "detail": "Punto más bajo"
+          },
+          {
+            "date": "2022",
+            "label": "Cambia la fuente",
+            "detail": "ONE: «acción policial o militar»"
+          },
+          {
+            "date": "20 NOV 2026",
+            "label": "Parcial: 284",
+            "detail": "Máximo desde 2011"
+          }
+        ]
+      }
+    },
+    {
+      "key": "q",
+      "title": "¿Matar sin métodos legales sirve para algo?",
+      "type": "raw",
+      "act": "Auditoría, debate y cierre",
+      "objective": "Responder con evidencia si la fuerza letal reduce la delincuencia y qué estrategias sí lo hacen.",
+      "duration": 70,
+      "data": "Mummolo 2018: sin efecto en crimen local ni seguridad policial. Igarapé 2018: mano dura rara vez efectiva. NASEM 2018: puntos calientes y disuasión focalizada muestran resultados.",
+      "visual": "Tres columnas de evidencia: no disuade, no gana confianza, sí funciona.",
+      "animation": "Entrada escalonada del título, las tres columnas y el remate.",
+      "source": [
+        "MUMMOLO-2018",
+        "IGARAPE-2018",
+        "NASEM-2018"
+      ],
+      "footnote": "Mummolo, PNAS 2018; Igarapé 2018; NASEM 2018. La serie mide muertes, no efectividad policial.",
+      "notes": "No atribuir causalidad a la serie. La evidencia es de estudios de EE. UU. y América Latina; la conclusión es sobre disuasión y confianza, no sobre la legalidad de cada caso.",
+      "copy": {
+        "title": "¿Matar gente sin métodos legales sirve para algo? **¿Acaba la delincuencia?**",
+        "sub": "Sin disuasión ni confianza: focalizar reduce la delincuencia; la fuerza letal, no.",
+        "findings": [
+          {
+            "label": "No disuade",
+            "text": "Mummolo (PNAS, 2018): las unidades militarizadas no reducen el crimen local ni protegen mejor al policía."
+          },
+          {
+            "label": "No gana confianza",
+            "text": "Igarapé (2018): la mano dura rara vez baja la violencia y acumula costos, abusos y estigmatización."
+          },
+          {
+            "label": "Sí funciona",
+            "text": "NASEM (2018): el patrullaje en puntos calientes reduce el crimen a corto plazo sin desplazarlo; la disuasión focalizada también muestra resultados."
+          }
+        ]
+      },
+      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\">¿Matar gente sin métodos legales sirve para algo? <span class=\"accent\">¿Acaba la delincuencia?</span></h2>\n        <p class=\"sub anim d1\">Sin disuasión ni confianza: focalizar reduce la delincuencia; la fuerza letal, no.</p>\n        <div class=\"cols-3 anim d2\" style=\"margin-top: clamp(26px, 4vh, 44px); gap: clamp(24px, 3vw, 44px);\">\n          <div class=\"epoch-box\">\n            <div class=\"mono\" style=\"font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);\">No disuade</div>\n            <div style=\"margin-top: 10px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em;\">Ni crimen ni seguridad.</div>\n            <p style=\"margin-top: 12px; font-size: clamp(.96rem, 1.12vw, 1.06rem); line-height: 1.45; color: var(--text-sec);\">Mummolo (PNAS, 2018): las unidades militarizadas no reducen el crimen local ni protegen mejor al policía.</p>\n          </div>\n          <div class=\"epoch-box\">\n            <div class=\"mono\" style=\"font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);\">No gana confianza</div>\n            <div style=\"margin-top: 10px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em;\">Resta cooperación.</div>\n            <p style=\"margin-top: 12px; font-size: clamp(.96rem, 1.12vw, 1.06rem); line-height: 1.45; color: var(--text-sec);\">Igarapé (2018): la mano dura rara vez baja la violencia y acumula costos, abusos y estigmatización.</p>\n          </div>\n          <div class=\"epoch-box hi\">\n            <div class=\"mono\" style=\"font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text);\">Sí funciona</div>\n            <div style=\"margin-top: 10px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em;\">Foco, no fuerza letal.</div>\n            <p style=\"margin-top: 12px; font-size: clamp(.96rem, 1.12vw, 1.06rem); line-height: 1.45; color: var(--text-sec);\">NASEM (2018): el patrullaje en puntos calientes reduce el crimen a corto plazo sin desplazarlo; la disuasión focalizada también muestra resultados.</p>\n          </div>\n        </div>\n        <p class=\"footnote anim d3\" style=\"margin-top: clamp(28px, 5vh, 52px);\">Mummolo, PNAS 2018; Igarapé 2018; NASEM 2018. La serie mide muertes, no efectividad policial.</p>\n      </div>\n"
+    },
+    {
+      "key": "i",
+      "title": "Límites del dato",
+      "type": "statement",
+      "act": "Auditoría, debate y cierre",
+      "objective": "Decir con claridad qué no mide la serie antes de sacar conclusiones.",
+      "duration": 40,
+      "data": "La serie cuenta muertes; no operativos, disparos, investigaciones ni sentencias.",
+      "visual": "Declaración a sangre con tres líneas.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "La serie cuenta muertes, no operativos, disparos, investigaciones ni sentencias.",
+      "notes": "Lámina clave para evitar conclusiones causales o jurídicas que la serie no sostiene.",
+      "copy": {
+        "lines": [
+          "El número no dice",
+          "quién disparó primero.",
+          "**No dice si fue legal.**"
+        ]
+      },
+      "classes": [
+        "stmt--loose"
+      ]
+    },
+    {
+      "key": "d",
+      "title": "Pena de muerte y ejecuciones sin juicio",
+      "type": "raw",
+      "act": "Auditoría, debate y cierre",
+      "objective": "Separar el hecho constitucional, la regla de debido proceso y mi posición personal sobre la pena de muerte.",
+      "duration": 55,
+      "data": "Art. 37: prohibida. Yo digo: solo por ley, con debate y debido proceso.",
+      "visual": "Dos tarjetas de decisión: hecho constitucional y «Yo digo», con remate sobre el debido proceso.",
+      "animation": "Entrada escalonada del título, las tarjetas y el remate.",
+      "source": [
+        "CONSTITUCION-2024"
+      ],
+      "footnote": "Constitución de la República Dominicana (2024), art. 37. La posición es mía y no se deriva de la serie.",
+      "notes": "No afirmar que las muertes de la serie sean ejecuciones. La posición personal va marcada como «Yo digo» y no como dato.",
+      "copy": {
+        "title": "No hay pena de muerte. **Tampoco ejecuciones sin juicio.**",
+        "sub": "Una cosa es debatir una ley; otra es aceptar que un parte policial decida quién vive.",
+        "cards": [
+          {
+            "kicker": "Hecho · Artículo 37",
+            "headline": "Prohibida.",
+            "text": "«No podrá establecerse, pronunciarse ni aplicarse, en ningún caso, la pena de muerte.» Constitución de 2024. Ninguna muerte de esta serie es una sentencia."
+          },
+          {
+            "kicker": "Yo digo",
+            "headline": "Con ley y juicio.",
+            "text": "Para delitos sin remedio, debería poder aplicarse. Pero solo por una ley, con debate y debido proceso. Nunca a diestra y siniestra. Nunca por un parte policial."
+          }
+        ],
+        "note": "Una ley se debate. Un «intercambio» no."
+      },
+      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\">No hay pena de muerte. <span class=\"accent\">Tampoco ejecuciones sin juicio.</span></h2>\n        <div class=\"choice-grid anim d1\">\n          <div class=\"choice\">\n            <div class=\"choice-kicker\">Hecho · Artículo 37</div>\n            <div class=\"choice-num\" style=\"font-size: clamp(1.9rem, 2.8vw, 2.7rem);\">Prohibida.</div>\n            <p style=\"margin-top: 14px; font-size: clamp(1rem, 1.25vw, 1.16rem); color: var(--text); line-height: 1.45;\">«No podrá establecerse, pronunciarse ni aplicarse, en ningún caso, la pena de muerte.»</p>\n            <p>Constitución de 2024. Ninguna muerte de esta serie es una sentencia.</p>\n          </div>\n          <div class=\"choice choice--accent\">\n            <div class=\"choice-kicker\">Yo digo</div>\n            <div class=\"choice-num\" style=\"font-size: clamp(1.9rem, 2.8vw, 2.7rem); color: var(--text);\">Con ley y juicio.</div>\n            <p style=\"margin-top: 14px; font-size: clamp(1rem, 1.25vw, 1.16rem); color: var(--text); line-height: 1.45;\">Para delitos sin remedio, debería poder aplicarse. Pero solo por una ley, con debate y debido proceso.</p>\n            <p>Nunca a diestra y siniestra. Nunca por un parte policial.</p>\n          </div>\n        </div>\n        <div class=\"statement anim d2\" style=\"margin-top: clamp(22px, 3.2vh, 36px); font-size: clamp(1.35rem, 2.1vw, 1.9rem); max-width: none;\">\n          Una ley se debate. <span class=\"accent\">Un «intercambio» no.</span>\n        </div>\n        <p class=\"footnote anim d3\">Constitución de la República Dominicana (2024), art. 37. La posición es mía y no se deriva de la serie.</p>\n      </div>\n"
+    },
+    {
+      "key": "s",
+      "title": "Prescripción",
+      "type": "statement",
+      "act": "Auditoría, debate y cierre",
+      "objective": "Cerrar con una decisión informada, no con indignación vacía.",
+      "duration": 35,
+      "data": "—",
+      "visual": "Statement de cierre argumental.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "Exige cifras desagregadas, investigación de cada caso y protocolos de uso de la fuerza.",
+      "notes": "Conservar el tono; no convertir la lámina en una consigna partidaria.",
+      "copy": {
+        "lines": [
+          "Piensa.",
+          "Verifica.",
+          "**Decide.**"
+        ]
+      }
+    },
+    {
+      "key": "-",
+      "title": "Racionalítico",
+      "type": "closing",
+      "act": "Auditoría, debate y cierre",
+      "objective": "Cerrar con la marca y el slogan.",
+      "duration": 15,
+      "data": "—",
+      "visual": "Wordmark Racionalítico y slogan.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "",
+      "copy": {
+        "sub": "Donde **el dato vence al relato**."
+      }
+    },
+    {
+      "key": "=",
+      "title": "Fuentes",
+      "type": "sources",
+      "act": "Fuentes",
+      "objective": "Listar las fuentes, sus cortes y su nivel de confianza.",
+      "duration": 25,
+      "data": "5 fichas: Diario Libre (2), El Día, Amnistía Internacional y ONE.",
+      "visual": "Dos columnas generadas desde sources.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "Todas las fuentes en la descripción.",
+      "notes": "",
+      "copy": {
+        "title": "Fuentes y método"
+      }
+    }
+  ]
+}

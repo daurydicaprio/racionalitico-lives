@@ -1,0 +1,28 @@
+anio,muertes,fuente_categoria,estado,nota
+2000,301,Compilacion historica,estimado,No es serie oficial homogenea
+2001,300,Compilacion / CIDH,estimado,No es serie oficial homogenea
+2002,200,Compilacion historica,estimado,No es serie oficial homogenea
+2003,200,Compilacion historica,estimado,No es serie oficial homogenea
+2004,360,Prensa / compilacion,estimado,Anio de transicion Fernandez-Mejia
+2005,437,PGR,oficial,-
+2006,295,PGR,oficial,-
+2007,345,PGR / accion legal,oficial,Cambio de denominacion
+2008,455,PGR / accion legal,oficial,Pico maximo de la serie
+2009,346,PGR / accion policial,oficial,Cambio de denominacion
+2010,260,PGR,oficial,-
+2011,289,PGR / MEPyD,oficial,ONE reporta 283; diferencia de 6
+2012,236,PGR / MEPyD,oficial,Anio de transicion Fernandez-Medina
+2013,169,PGR / MEPyD,oficial,-
+2014,209,PGR / MEPyD,oficial,-
+2015,193,Fuerzas de seguridad,oficial,-
+2016,168,PGR / MEPyD,oficial,-
+2017,140,PGR / MEPyD,oficial,-
+2018,162,PGR / MEPyD,oficial,-
+2019,103,PGR / MEPyD,oficial,-
+2020,80,PGR / MEPyD,oficial,Anio de transicion Medina-Abinader; pandemia
+2021,77,PGR / MEPyD,oficial,Minimo reciente
+2022,139,ONE / accion policial o militar,oficial,Universo mas amplio que intercambios
+2023,178,ONE / accion policial o militar,oficial,Universo mas amplio que intercambios
+2024,227,ONE / accion policial o militar,oficial,PN reporto 226; diferencia de 1
+2025,187,Policia Nacional / cierre,oficial,Cierre oficial
+2026,284,Policia Nacional / al 20 nov,parcial,Corte al 20 de noviembre; no es anio cerrado

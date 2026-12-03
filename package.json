@@ -1,0 +1,13 @@
+{
+  "name": "racionalitico-lives",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Decks Racionalítico: HTML único, offline, generado desde deck.json.",
+  "scripts": {
+    "deck:new": "node .opencode/skills/dd-presentation-racionalitico/scripts/new-deck.mjs",
+    "deck:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-deck.mjs",
+    "deck:check": "node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs",
+    "deck:qa": "node .opencode/skills/dd-presentation-racionalitico/scripts/qa-deck.mjs"
+  }
+}
