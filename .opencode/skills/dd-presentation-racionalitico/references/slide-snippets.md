@@ -425,11 +425,11 @@ sin numeritos.
 </section>
 
 <!-- 06 · La posverdad no miente -->
-<section class="slide slide--noir" data-key="j" data-title="La posverdad no miente: te enseña lo que ya crees verdad">
+<section class="slide slide--noir" data-key="j" data-title="La posverdad no miente, te enseña lo que ya crees verdad">
   <div class="noir-shell">
     <div class="noir-main noir-main--stack">
       <div>
-        <h2 class="noir-title anim">{{TITULAR}}:<br /><em>{{REMATE_TITULAR}}</em></h2>
+        <h2 class="noir-title anim">{{TITULAR}},<br /><em>{{REMATE_TITULAR}}</em></h2>
         <p class="noir-sub anim d1">{{BAJADA}}</p>
       </div>
       <div class="noir-steps anim d2">

@@ -59,7 +59,10 @@
 
 ## Fase 7 — Pulido
 
-- [ ] Pasada de títulos por deck, contigo.
+- [x] Pasada de títulos por deck, contigo (001–005).
+  - 001: sin hallazgos.
+  - 002–004: 2 avisos suaves cada uno (03 y 04: líneas cortas sumadas).
+  - 005: 2 avisos suaves (03 y 26: líneas cortas sumadas).
 - [ ] Revisión de láminas pendientes.
 - [ ] Evaluar conversión futura de `001` a `deck.json` completo.
 

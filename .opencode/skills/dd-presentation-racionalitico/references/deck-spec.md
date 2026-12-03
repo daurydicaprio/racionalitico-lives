@@ -990,10 +990,10 @@ kicker y sin footline; se invierten con el tema:
   "type": "toy",
   "copy": {
     "variant": "posttruth",
-    "title": "La posverdad no miente:",
+    "title": "La posverdad no miente,",
     "titleLead": "",
     "titleDim": "te enseña lo que ya crees verdad.",
-    "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice. Ese es el sesgo de confirmación.",
+    "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.",
     "stats": [
       { "value": "6×", "text": "más rápido se difunde una noticia falsa que una verdadera (MIT, Science, 2018)." },
       { "value": "70%", "text": "más probable es que se comparta una noticia falsa que una verdadera (mismo estudio)." },

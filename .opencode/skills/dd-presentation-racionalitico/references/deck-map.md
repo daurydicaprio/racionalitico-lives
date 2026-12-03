@@ -32,7 +32,7 @@ Guion narrativo: `guion.md` (qué comunica cada lámina).
 | 03 | `~` | Método | slide--stmt |
 | 04 | `¬` | Toy' Jalto | slide--noir + noir-main--close + lockup vertical |
 | 05 | `§` | La mentira colectiva | slide--noir + noir-main--stack + pie Racionalítico × Toy' Jalto |
-| 06 | `j` | La posverdad no miente: te enseña lo que ya crees verdad | slide--noir + noir-main--stack + 3 cifras + pie Racionalítico × Toy' Jalto |
+| 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | slide--noir + noir-main--stack + 3 cifras + pie Racionalítico × Toy' Jalto |
 | 07 | `z` | Unidades | unit-split centrado + 2 unit-panel + SVG grifo/balde animado + contador `TOTAL ACUMULADO` |
 | 08 | `ñ` | Ejemplo kW y kWh | cols-3 + big-num + statement |
 | 09 | `+` | Siglas y Métricas | grid-2x2 + mini barras de progreso |
@@ -45,7 +45,7 @@ Guion narrativo: `guion.md` (qué comunica cada lámina).
 | 16 | `e` | Isla y Choques | split · SVG mapa 640×360 |
 | 17 | `%` | Lo complejo lleva tiempo | cols-3 + statement |
 | 18 | `>` | Punta Catalina: 752 MW y costo | chart-wrap timeline + cols-3 + big-num + footnote |
-| 19 | `?` | COVID: 3 Años de Emergencia | slide--stmt + slide--panel + stmt-metrics |
+| 19 | `?` | La emergencia duró casi 3 años | slide--stmt + slide--panel + stmt-metrics |
 | 20 | `y` | 2019, 2020 y 2026 | stage--ed + data-table + ed-insight |
 | 21 | `u` | El barrio no explica todo el déficit | stage--ed + split (comparación 16% vs 84%) |
 | 22 | `o` | Matriz 2019 vs 2026 | stage--ed + kpi-strip + SVG barras verticales agrupadas |
@@ -271,7 +271,7 @@ Reglas:
   verificación, decisión); cierre `No repitamos lo que escuchamos. Molestarse
   no resuelve nada, y menos con datos incompletos y algún interés detrás.`
 - **06 · La posverdad no miente (`j`)**: titular en **dos líneas** —
-  `La posverdad no miente:` + remate atenuado `te enseña lo que ya crees
+  `La posverdad no miente,` + remate atenuado `te enseña lo que ya crees
   verdad.`; bajada breve que nombra el **sesgo de confirmación** (no hace falta
   inventarlo todo: basta con darte la razón y descartar lo que te contradice);
   tres cifras en columna (6× más rápida la noticia falsa, 70% más probable que
@@ -435,7 +435,7 @@ Para el detalle de cada cifra, ver `decks/001-sector-electrico/FUENTES.md` §3, 
 | 03 | `~` | Método | slide--stmt |
 | 04 | `¬` | Toy' Jalto | slide--noir + noir-main--close + lockup vertical |
 | 05 | `§` | La mentira colectiva | slide--noir + noir-main--stack + pie Racionalítico × Toy' Jalto |
-| 06 | `j` | La posverdad no miente: te enseña lo que ya crees verdad | slide--noir + noir-main--stack + 3 cifras + pie Racionalítico × Toy' Jalto |
+| 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | slide--noir + noir-main--stack + 3 cifras + pie Racionalítico × Toy' Jalto |
 | 07 | `z` | Unidades | unit-split centrado + 2 unit-panel + SVG grifo/balde animado + contador `TOTAL ACUMULADO` |
 | 08 | `ñ` | Ejemplo kW y kWh | cols-3 + big-num + statement |
 | 09 | `+` | Siglas y Métricas | grid-2x2 + mini barras de progreso |
@@ -448,7 +448,7 @@ Para el detalle de cada cifra, ver `decks/001-sector-electrico/FUENTES.md` §3, 
 | 16 | `e` | Isla y Choques | split · SVG mapa 640×360 |
 | 17 | `%` | Lo complejo lleva tiempo | cols-3 + statement |
 | 18 | `>` | Punta Catalina: 752 MW y costo | chart-wrap timeline + cols-3 + big-num + footnote |
-| 19 | `?` | COVID: 3 Años de Emergencia | slide--stmt + slide--panel + stmt-metrics |
+| 19 | `?` | La emergencia duró casi 3 años | slide--stmt + slide--panel + stmt-metrics |
 | 20 | `y` | 2019, 2020 y 2026 | stage--ed + data-table + ed-insight |
 | 21 | `u` | El barrio no explica todo el déficit | stage--ed + split (comparación 16% vs 84%) |
 | 22 | `o` | Matriz 2019 vs 2026 | stage--ed + kpi-strip + SVG barras verticales agrupadas |

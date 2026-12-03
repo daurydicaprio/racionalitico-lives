@@ -574,7 +574,7 @@ blanca; en light, blanco con tinta negra. No es un fondo negro fijo.
   tres pasos sin numeritos y cierre. Pie con Racionalítico (isotipo + texto) ·
   X grande · Toy' Jalto (badge + wordmark).
 - **06 · La posverdad no miente (`j`)** — `.noir-main--stack`: titular en dos
-  líneas (`La posverdad no miente:` + remate `<em>` atenuado `te enseña lo que ya
+  líneas (`La posverdad no miente,` + remate `<em>` atenuado `te enseña lo que ya
   crees verdad.`), bajada que nombra el sesgo de confirmación, tres cifras
   grandes en columna con su explicación y cierre `Una mentira se desmiente con
   un dato. Tu sesgo de confirmación la hace verdad.` Mismo pie que 05.

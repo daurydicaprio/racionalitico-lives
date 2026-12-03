@@ -74,7 +74,7 @@ que actualizar el guion.
   centro óptico. Sin kicker, sin footline, sin numeritos.
 - **05 · layout:** stack; titular, bajada, tres pasos sin números y cierre.
   Pie: Racionalítico (isotipo + texto) · X · Toy' Jalto (badge + wordmark).
-- **06 · layout:** stack; titular en dos líneas (`La posverdad no miente:` +
+- **06 · layout:** stack; titular en dos líneas (`La posverdad no miente,` +
   remate atenuado `te enseña lo que ya crees verdad.`), bajada sobre el sesgo de
   confirmación, tres cifras con su explicación y cierre. Mismo pie que 05.
 - **Tema:** `.slide--noir` usa variables locales (`--noir-bg`, `--noir-ink`,
@@ -117,7 +117,7 @@ que actualizar el guion.
 | 16 | `e` | Isla y Choques | Enmarca el problema: no es solo gestión, es una isla golpeada por choques externos. | Pandemia; petróleo/guerras; guerra de aranceles; inflación global. | Mapa de La Española (RD en rojo) + cuatro etiquetas de choque. “No es justificar. Es ser racionales.” |
 | 17 | `%` | Lo complejo lleva tiempo | Baja la expectativa de solución inmediata con tres analogías cotidianas. | Bajar 100 libras: meses/años; una inversión: madura; problema eléctrico: 30 años. | Tres columnas; remate: otros gobiernos duraron más, sin guerra. |
 | 18 | `>` | Punta Catalina: 752 MW y costo | Reconoce la obra y su costo de oportunidad: buena infraestructura, tarde y con contrato manchado. | 752 MW (2×376); ~US$2,340M ≈ RD$140,800M; 6a 7m 14d; ~4.4× Metro L2C o ~1.2 años de subsidio. | Timeline + tres métricas; footnote con la concesión honesta. |
-| 19 | `?` | COVID: 3 Años de Emergencia | Impide juzgar 2020–2022 como si hubiera sido un trimestre normal. | 3a 3m 5d; 30 ene 2020 → 5 may 2023; reapertura 16 feb 2022; OMS 5 may 2023. | Panel rojo a sangre con 3 métricas; sin líneas. |
+| 19 | `?` | La emergencia duró casi 3 años | Impide juzgar 2020–2022 como si hubiera sido un trimestre normal. | 3a 3m 5d; 30 ene 2020 → 5 may 2023; reapertura 16 feb 2022; OMS 5 may 2023. | Panel rojo a sangre con 3 métricas; sin líneas. |
 | 20 | `y` | 2019, 2020 y 2026 | Resume el deterioro en una sola tabla y desmonta la excusa del dólar. | Abastecimiento +10.6 pp; pérdidas +13.2 pp; compra en dólares +22.7% (2019) / +44.6% (2020); dólar +6.5% desde 2020; compra en pesos RD$6.61 → RD$9.52. | Tabla de 6 columnas + insight; footnote con fórmulas. |
 | 21 | `u` | El barrio no explica todo el déficit | Cierre analítico de la comparación: incluso formalizando 800,000 usuarios irregulares a RD$2,000/mes, solo cubrirían una fracción menor del agujero anual. | 16% (RD$19,200M / año) impago residencial estimado vs 84% (RD$100,800M / año) pérdidas técnicas, fraude comercial/industrial y subsidio tarifario; referencia ~RD$120,000M. | Dos bloques comparativos (`.split`, negro vs acento rojo) + nota metodológica al pie. |
 | 22 | `o` | Matriz 2019 vs 2026 | Mide el cambio real de la matriz: menos líquidos, más renovables, pero todavía 75.7% térmica. | Líquidos 45.6% → 11.5% (−34.1 pp); renovable no hidro 5.8% → 17.7% (+11.9 pp); gas 29.9% → 41.1%; carbón 12.7% → 23.1%; hidráulica 5.9% → 6.6%. | KPI strip + gráfico de barras verticales agrupadas 2019/2026; footnote 2019 año seco / 2026 ene–jun. |
