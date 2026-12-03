@@ -784,7 +784,8 @@ Dos modos:
 
 ### 3.21 `ranges`
 
-Barras de rango. Modos:
+Barras de rango. Las filas van en `rows` (canónico); `items` se acepta como
+alias para no dejar el gráfico vacío. Modos:
 
 - **Rango** (por defecto): `from`–`to` por fila; `marker` o `markers` para
   señalar un valor dentro del rango.

@@ -54,7 +54,12 @@ function visibleTitle(slide) {
   const c = slide.copy || {};
   if (c.headline) return plain(c.headline);
   if (c.title) return plain(c.title);
-  if (c.lines) return [c.lines].flat().map(plain).filter(Boolean).join(' ');
+  // En `statement` y `toy` cada línea se renderiza por separado: se mide la
+  // más larga, no la suma. Unirlas inventa un titular que no existe.
+  if (c.lines) {
+    const lines = [c.lines].flat().map(plain).filter(Boolean);
+    return lines.sort((a, b) => b.length - a.length)[0] || '';
+  }
   return '';
 }
 

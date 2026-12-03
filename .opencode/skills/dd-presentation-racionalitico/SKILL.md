@@ -259,6 +259,14 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     no ajustes píxeles a mano. `endLabelDy` queda para un empujón fino. Si ni
     así caben, apaga `endLabels` y deja que la leyenda nombre las series. Un
     rótulo encima de otro, o de su propio valor, se lee como error de dibujo.
+29. **Comparar gestiones exige la misma unidad de tiempo.** Si una gestión duró
+    8 años y otra 4, comparar puntos totales castiga la duración y repite la
+    tabla anterior. Divide entre los años y rotula «pts/año». El total puede
+    quedar en la tabla; el gráfico comparativo va por año.
+30. **El pie es una cita, no una conclusión.** Después de los datos no va un
+    segundo párrafo que explique lo que ya se ve. Si la idea hace falta, se
+    funde con la bajada; si es una fuente, se queda como footnote. Un pie de
+    conclusión tapa la cita y deja la cifra sin respaldo visible.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 

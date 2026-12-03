@@ -941,7 +941,9 @@ ${c.note ? `        <p class="sub anim d2" style="margin-top: var(--space-3); fo
 
 function ranges(slide) {
   const c = slide.copy;
-  const rows = Array.isArray(c.rows) ? c.rows : [];
+  // `rows` es el nombre canónico; `items` se acepta como alias para no dejar
+  // el gráfico vacío si el deck usa el nombre de otros renderers.
+  const rows = Array.isArray(c.rows) ? c.rows : Array.isArray(c.items) ? c.items : [];
   const all = rows.flatMap((r) => {
     const vals = [r.from, r.to, r.marker, ...(Array.isArray(r.markers) ? r.markers.map((m) => m.value ?? m) : [])];
     return vals.filter((v) => v != null).map(n);

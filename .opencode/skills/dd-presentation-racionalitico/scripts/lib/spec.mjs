@@ -205,6 +205,9 @@ export function validateSpec(spec) {
     if (slide.index > 6 && note && sub && slide.type !== 'raw') {
       warnings.push(`${label}: "note" después de los datos; fusiónalo con el subtítulo o elimínalo.`);
     }
+    if (slide.type === 'ranges' && !Array.isArray(copy.rows) && !Array.isArray(copy.items)) {
+      errors.push(`${label}: "ranges" sin "rows"; el gráfico saldría vacío.`);
+    }
     if (slide.footnote && slide.footnote.length > 110) {
       warnings.push(`${label}: footnote de ${slide.footnote.length} caracteres; resume la cita a una línea (máx. 110).`);
     }

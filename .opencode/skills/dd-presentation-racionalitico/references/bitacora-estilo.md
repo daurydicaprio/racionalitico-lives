@@ -153,3 +153,34 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   Un rótulo encima de otro se lee como error. La separación automática evita
   que cada deck dependa de píxeles adivinados.
 - **Regla:** `SKILL.md` §3 regla 28; `deck-spec.md` §3.4; esta bitácora.
+
+---
+
+## 2026-12-03 — 004: rangos vacíos, comparación por año y pies de conclusión
+
+- **Decks:** 004.
+- **Gráfico vacío:** la lámina 22 usaba `items` y el renderer de `ranges` solo
+  leía `rows`; quedaban los ticks y la nota, sin barras. Ahora `rows` sigue
+  siendo canónico, `items` se acepta como alias y `spec.mjs` falla si no hay
+  ninguno. Un gráfico sin filas es un error, no una advertencia.
+- **Comparación por año:** la lámina 14 sumaba puntos por gestión, pero Medina
+  tuvo 8 años y Mejía 4. Se pasó a puntos por año (Mejía +5.5, Medina +3.0,
+  Abinader −0.5, Fernández −1.3) y el título quedó «Por año, Mejía subió más».
+  El total sigue en la tabla 13; el gráfico ya no castiga la duración.
+- **Títulos:** la 13 pasó a «Cuatro gobiernos, cuatro resultados» porque la
+  tabla no mostraba ninguna regla; la 19 a «De 30.6% a 49.7% en ocho años»
+  para no enfocar una sola gestión cuando el gráfico muestra cuatro; y los
+  títulos de navegación de 17, 20 y 23 se alinearon con el h2 visible.
+- **Pies:** se quitaron los pies que eran deducción o contexto (6, 12, 18, 21)
+  y se fusionaron los remates `note`/`insight` de 9, 10, 11, 13 y 14 con la
+  bajada. En 18 y 21 se puso una fuente real para que la cifra no quedara sin
+  respaldo.
+- **Timeline:** los detalles de la 18 se tocaban entre columnas; se acortaron a
+  ≤18 caracteres. El renderer no envuelve: si no cabe, se acorta.
+- **Audit de títulos:** `visibleTitle()` unía las líneas de `statement`/`toy` y
+  medía la suma como un titular de 70 caracteres. Cada línea se renderiza
+  aparte; ahora se mide la más larga. Eso eliminó 7 falsos positivos en 002–005.
+- **Motivo:** un gráfico vacío y un pie que tapa la fuente son errores de
+  lectura, no de estilo. Comparar totales de gestiones desiguales sesga el
+  resultado. El audit debe medir lo que se ve, no una concatenación interna.
+- **Regla:** `SKILL.md` §3 reglas 29–30; `deck-spec.md` §3.21; esta bitácora.

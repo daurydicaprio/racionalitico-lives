@@ -28,17 +28,17 @@
 | 10 | `7` | Más dólares, menos PIB | bars | Radiografía 2026 | 55 |
 | 11 | `8` | Externa vs Interna | donut | Radiografía 2026 | 40 |
 | 12 | `9` | Sin contradicción | statement | Radiografía 2026 | 30 |
-| 13 | `w` | Tabla por gestión | table | Quién se endeudó más | 90 |
-| 14 | `e` | Variación por gestión | bars | Quién se endeudó más | 55 |
+| 13 | `w` | Cuatro gobiernos, cuatro resultados | table | Quién se endeudó más | 90 |
+| 14 | `e` | Por año, Mejía subió más | bars | Quién se endeudó más | 55 |
 | 15 | `r` | Curva 2000–2026 | line | Quién se endeudó más | 60 |
 | 16 | `5` | Línea Tiempo 2020 | timeline | Quién se endeudó más | 45 |
-| 17 | `6` | Isla y Choques | raw | Quién se endeudó más | 45 |
+| 17 | `6` | No es justificar. Es ser racionales. | raw | Quién se endeudó más | 45 |
 | 18 | `d` | Qué explica cada salto | timeline | Quién se endeudó más | 55 |
-| 19 | `y` | El salto del Gobierno de 2012 a 2020 | bars | Quién se endeudó más | 50 |
-| 20 | `o` | Reformulado nov. 2026 | panel | Reglas y presiones | 45 |
+| 19 | `y` | De 30.6% a 49.7% en ocho años | bars | Quién se endeudó más | 50 |
+| 20 | `o` | En noviembre de 2026 el déficit subió a 4.2% | panel | Reglas y presiones | 45 |
 | 21 | `g` | Reglas fiscales en tensión | hbars | Reglas y presiones | 50 |
 | 22 | `l` | La vulnerabilidad real | ranges | Reglas y presiones | 55 |
-| 23 | `s` | Balance objetivo 2020–2026 | raw | Veredicto y cierre | 70 |
+| 23 | `s` | Estabilidad macro, ajuste pendiente | raw | Veredicto y cierre | 70 |
 | 24 | `-` | Racionalítico | closing | Veredicto y cierre | 15 |
 | 25 | `=` | Fuentes | sources | Veredicto y cierre | 20 |
 
@@ -106,7 +106,6 @@
 - **Visual:** Noir stack: título en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre. Sin rojo; se invierte con el tema.
 - **Animación:** Entrada escalonada del título, la definición, las tres cifras y el cierre.
 - **Fuente:** `MIT-FALSEDAD-2018`, `UNESCO-DESINFORMACION-2023`
-- **Footnote:** Difusión: MIT/Science, 2018 (126,000 historias en Twitter, 2006–2017). Preocupación: UNESCO/Ipsos, 2023 (16 países, más de 8,000 personas).
 - **Notas:** La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor: buscamos lo que nos da la razón y descartamos lo que nos contradice. Las cifras no adoctrinan; muestran que el problema es de todos. Cierre: una mentira se desmiente con un dato; el sesgo de confirmación la hace verdad otra vez.
 
 ### 07 · Cómo medir la deuda
@@ -143,8 +142,7 @@
 - **Tecla:** `4` · **Tipo:** `sharebar` · **Duración:** 45 s
 - **Objetivo:** Mostrar cuánto pesa el SPNF frente al pasivo heredado del Banco Central.
 - **Titular:** De cada 100 dólares, ~20 vienen de 2003.
-- **Contexto:** La deuda cuasifiscal del Banco Central nació con el rescate bancario y sigue pesando casi 12% del PIB.
-- **Remate:** Separar ambos pasivos evita atribuir a un solo gobierno una carga financiera que arrastra más de dos décadas.
+- **Contexto:** Nació con el rescate de 2003 y pesa casi 12% del PIB; no es de un solo gobierno.
 - **Datos:** SPNF ~80.2% (US$67,629.3M) vs Banco Central ~19.8% (~US$16,600M) sobre el total consolidado.
 - **Visual:** Barra de participación 100%.
 - **Animación:** Entrada de barra.
@@ -156,9 +154,8 @@
 - **Tecla:** `7` · **Tipo:** `bars` · **Duración:** 55 s
 - **Objetivo:** Resolver la aparente paradoja entre subir el saldo en dólares y bajar el porcentaje del PIB.
 - **Titular:** Sube en dólares, baja en % del PIB.
-- **Contexto:** En 2026 la deuda del SPNF creció US$6,079.4M (+9.9%), pero su peso en el PIB bajó 1.5 puntos.
+- **Contexto:** La deuda del SPNF creció US$6,079.4M (+9.9%), pero el PIB nominal creció más y su peso cayó 1.5 puntos.
 - **Series:** Deuda SPNF / PIB 48.1/46.6
-- **Nota:** Si la economía nominal (US$145,026.7M est.) crece más rápido que la deuda, la razón Deuda/PIB cae.
 - **Datos:** SPNF: 2025 48.1% PIB (US$61,549.9M) vs oct 2026 46.6% PIB (US$67,629.3M, +9.9%).
 - **Visual:** Barras verticales comparando % del PIB 2025 vs oct 2026.
 - **Animación:** Barras crecen desde cero.
@@ -170,9 +167,8 @@
 - **Tecla:** `8` · **Tipo:** `donut` · **Duración:** 40 s
 - **Objetivo:** Mostrar la exposición cambiaria de la deuda del SPNF.
 - **Titular:** 7 de cada 10 dólares son deuda externa.
-- **Contexto:** Composición de la deuda del SPNF (US$67,629.3M) al 31 de octubre de 2026.
+- **Contexto:** SPNF al 31 de octubre de 2026: 71% en moneda extranjera expone a tasas y tipo de cambio.
 - **Donas:** Deuda externa 71% · Deuda interna 29%
-- **Remate:** Alta exposición a tasas internacionales y al tipo de cambio.
 - **Datos:** SPNF oct 2026: 71% externa, 29% interna.
 - **Visual:** Dona 71% externa vs 29% interna.
 - **Animación:** Trazo progresivo de arco.
@@ -188,38 +184,35 @@
 - **Visual:** Declaración a sangre.
 - **Animación:** Entrada estándar.
 - **Fuente:** `DGCP-SPNF-2026`
-- **Footnote:** Primera deducción objetiva del análisis.
 
 ## Acto · Quién se endeudó más
 
-### 13 · Tabla por gestión
+### 13 · Cuatro gobiernos, cuatro resultados
 
 - **Tecla:** `w` · **Tipo:** `table` · **Duración:** 90 s
 - **Objetivo:** Entregar la tabla completa 2000–2026 ordenada por variación neta de la Deuda Consolidada / PIB.
-- **Titular:** Cuatro gobiernos, una misma regla.
-- **Contexto:** Variación de la Deuda Pública Consolidada y del SPNF como porcentaje del PIB (2000–2026).
+- **Titular:** Cuatro gobiernos, cuatro resultados.
+- **Contexto:** Deuda Consolidada y SPNF (% del PIB, 2000–2026). Corte 2020: agosto, ~61.0% y ~49.7%.
 - **Columnas:** Gestión · Presidente · Consolidada (% PIB) · Var. Cons. · SPNF (% PIB) · Var. SPNF
 - **Filas:** 4
-- **Nota:** En 2020 el corte de cambio de mando es agosto (~61.0% consolidada; ~49.7% SPNF).
 - **Datos:** 2012–2020 +24.0 pts; 2000–2004 +22.0 pts; 2020–2026 -3.0 pts; 2004–2012 -10.0 pts.
 - **Visual:** Tabla maestra de 6 columnas.
 - **Animación:** Entrada estándar.
 - **Fuente:** `SERIE-HISTORICA-2000-2026`, `DGCP-SPNF-2026`, `BCRD-DEUDA-2026`
 - **Footnote:** Ordenado de mayor a menor incremento en Deuda Consolidada / PIB. Corte actual: oct 2026. Fuente: DGCP / BCRD.
 
-### 14 · Variación por gestión
+### 14 · Por año, Mejía subió más
 
 - **Tecla:** `e` · **Tipo:** `bars` · **Duración:** 55 s
 - **Objetivo:** Visualizar quién aumentó y quién redujo el peso relativo de la deuda consolidada.
-- **Titular:** ¿Quién subió más la deuda?
-- **Contexto:** Variación neta de la Deuda Consolidada (en puntos del PIB) por gestión presidencial.
-- **Series:** 2012–2020 (Medina) 24 · 2000–2004 (Mejía) 22 · 2020–2026 (Abinader) -3 · 2004–2012 (Fernández) -10
-- **Nota:** Medina acumuló +24.0 pts en 8 años; Mejía sumó +22.0 pts en 4 años por la crisis bancaria de 2003.
+- **Titular:** Por año, Mejía subió más.
+- **Contexto:** Puntos del PIB por año. Mejía: +5.5 pts/año en 4 años por la crisis de 2003.
+- **Series:** 2000–2004 (Mejía) 5.5 · 2012–2020 (Medina) 3 · 2020–2026 (Abinader) -0.5 · 2004–2012 (Fernández) -1.3
 - **Datos:** +24.0 pts (2012–2020); +22.0 pts (2000–2004); −3.0 pts (2020–2026); −10.0 pts (2004–2012).
 - **Visual:** Barras verticales con línea cero para mostrar saltos positivos y reducciones.
 - **Animación:** Barras crecen arriba y abajo desde la base cero.
 - **Fuente:** `SERIE-HISTORICA-2000-2026`
-- **Footnote:** Puntos porcentuales de variación neta en Deuda Pública Consolidada / PIB entre inicio y corte de cada gestión.
+- **Footnote:** Variación neta en Deuda Consolidada / PIB dividida entre los años de cada gestión. Cálculos propios.
 
 ### 15 · Curva 2000–2026
 
@@ -246,7 +239,7 @@
 - **Fuente:** `SERIE-HISTORICA-2000-2026`
 - **Footnote:** La gestión 2012–2020 gobernó hasta el 16 de agosto de 2020; ese corte cerró en ~61.0% de deuda consolidada.
 
-### 17 · Isla y Choques
+### 17 · No es justificar. Es ser racionales.
 
 - **Tecla:** `6` · **Tipo:** `raw` · **Duración:** 45 s
 - **Objetivo:** Enmarcar sin justificar: los datos muestran una deuda pandémica heredada en agosto de 2020 más choques externos posteriores.
@@ -268,13 +261,13 @@
 - **Visual:** Timeline de 5 hitos.
 - **Animación:** Puntos escalonados con pulso en el último hito.
 - **Fuente:** `SERIE-HISTORICA-2000-2026`, `DIGEPRES-PRES-2026`
-- **Footnote:** Contexto macroeconómico de los movimientos en la razón Deuda / PIB.
+- **Footnote:** Fuente: DGCP / BCRD, serie 2000–2026; cierres y cortes de cada tramo.
 
-### 19 · El salto del Gobierno de 2012 a 2020
+### 19 · De 30.6% a 49.7% en ocho años
 
 - **Tecla:** `y` · **Tipo:** `bars` · **Duración:** 50 s
 - **Objetivo:** Mostrar que sin el Banco Central, la gestión 2020–2026 también baja el SPNF/PIB (-3.1 pts).
-- **Titular:** El salto del Gobierno de 2012 a 2020.
+- **Titular:** De 30.6% a 49.7% en ocho años.
 - **Contexto:** Pasó de 30.6% a 49.7% (+19.1 pts); entre 2020 y oct. 2026 cedió a 46.6% (−3.1 pts).
 - **Series:** 2000–2004 19.5/28.8 · 2004–2012 28.8/30.6 · 2012–2020 30.6/49.7 · 2020–2026 49.7/46.6
 - **Datos:** SPNF inicio vs corte: 2000–2004 (19.5%→28.8%); 2004–2012 (28.8%→30.6%); 2012–2020 (30.6%→49.7%); 2020–2026 (49.7%→46.6%).
@@ -285,7 +278,7 @@
 
 ## Acto · Reglas y presiones
 
-### 20 · Reformulado nov. 2026
+### 20 · En noviembre de 2026 el déficit subió a 4.2%
 
 - **Tecla:** `o` · **Tipo:** `panel` · **Duración:** 45 s
 - **Objetivo:** Destacar el quiebre fiscal de noviembre de 2026 y la ampliación del déficit.
@@ -308,7 +301,7 @@
 - **Visual:** Barras horizontales comparando meta original vs presupuesto reformulado nov 2026.
 - **Animación:** Barras animan hasta su valor.
 - **Fuente:** `LEY-35-24`, `LEY-30-26`, `DIGEPRES-PRES-2026`
-- **Footnote:** Tercera deducción objetiva: el ajuste estructural sigue pendiente.
+- **Footnote:** Fuente: DIGEPRES, reformulado nov. 2026; Ley 35-24 (meta 3.24%).
 
 ### 22 · La vulnerabilidad real
 
@@ -316,7 +309,7 @@
 - **Objetivo:** Mostrar que el riesgo fiscal hoy pasa por intereses, subsidios y baja presión tributaria.
 - **Titular:** Lejos todavía del ancla del 40%.
 - **Contexto:** Comparación entre el nivel actual de deuda (% del PIB) y el techo fijado por la Ley 35-24 para 2035.
-- **Datos:** Meta Ley 35-24 (2035):  · SPNF oct 2026:  · Consolidada oct 2026:  · Pico ago 2020: 
+- **Filas:** 4
 - **Datos:** Saldo SPNF +9.9% en 2026; déficit 4.2% PIB; subsidios eléctricos y de combustibles.
 - **Visual:** Gráfico de rangos comparando deuda actual vs meta de la Ley 35-24 (<40% PIB a 2035).
 - **Animación:** Entrada escalonada de bandas y marcadores.
@@ -325,7 +318,7 @@
 
 ## Acto · Veredicto y cierre
 
-### 23 · Balance objetivo 2020–2026
+### 23 · Estabilidad macro, ajuste pendiente
 
 - **Tecla:** `s` · **Tipo:** `raw` · **Duración:** 70 s
 - **Objetivo:** Presentar un veredicto equilibrado y verificable: logros macroeconómicos frente a deudas estructurales pendientes.

@@ -48,7 +48,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Deuda SPNF = deuda externa (~71%) + deuda interna (~29%); % PIB sobre PIB nominal estimado US$145,026.7M
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 07 · Cómo medir la deuda; 08 · Radiografía 2026; 09 · Dos bolsas distintas; 10 · Más dólares, menos PIB; 11 · Externa vs Interna; 12 · Sin contradicción; 13 · Tabla por gestión; 19 · El salto del Gobierno de 2012 a 2020; 22 · La vulnerabilidad real; 23 · Balance objetivo 2020–2026
+- **Láminas:** 01 · Portada; 07 · Cómo medir la deuda; 08 · Radiografía 2026; 09 · Dos bolsas distintas; 10 · Más dólares, menos PIB; 11 · Externa vs Interna; 12 · Sin contradicción; 13 · Cuatro gobiernos, cuatro resultados; 19 · De 30.6% a 49.7% en ocho años; 22 · La vulnerabilidad real; 23 · Estabilidad macro, ajuste pendiente
 - **Notas:** Saldo oct 2026: US$67,629.3M (+US$6,079.4M o +9.9% vs cierre 2025). Peso relativo: 46.6% del PIB (vs 48.1% al cierre 2025; -1.5 pp).
 
 ### BCRD-DEUDA-2026 · BCRD
@@ -62,7 +62,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Deuda Consolidada = SPNF + Banco Central − tenencias cruzadas intragubernamentales
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 07 · Cómo medir la deuda; 08 · Radiografía 2026; 09 · Dos bolsas distintas; 13 · Tabla por gestión; 22 · La vulnerabilidad real; 23 · Balance objetivo 2020–2026
+- **Láminas:** 01 · Portada; 07 · Cómo medir la deuda; 08 · Radiografía 2026; 09 · Dos bolsas distintas; 13 · Cuatro gobiernos, cuatro resultados; 22 · La vulnerabilidad real; 23 · Estabilidad macro, ajuste pendiente
 - **Notas:** Deuda BCRD: ~US$16,427.2M a US$16,729M (~11.5%–11.7% del PIB). Consolidada: ~US$83,797.9M a US$84,804.4M (~58%–59.5% del PIB).
 
 ### DIGEPRES-PRES-2026 · DIGEPRES / Congreso Nacional
@@ -76,7 +76,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Déficit fiscal proyectado = ingresos totales − gastos totales
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · Radiografía 2026; 17 · Isla y Choques; 18 · Qué explica cada salto; 20 · Reformulado nov. 2026; 21 · Reglas fiscales en tensión; 23 · Balance objetivo 2020–2026
+- **Láminas:** 08 · Radiografía 2026; 17 · No es justificar. Es ser racionales.; 18 · Qué explica cada salto; 20 · En noviembre de 2026 el déficit subió a 4.2%; 21 · Reglas fiscales en tensión; 23 · Estabilidad macro, ajuste pendiente
 - **Notas:** Eleva el déficit proyectado de ~3.24% a 4.2% del PIB (~RD$365,968M), +1.0 pp sobre la meta original, con más de RD$54,100M de gasto adicional.
 
 ### LEY-35-24 · Congreso Nacional / Hacienda
@@ -90,7 +90,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Ancla de deuda <40% del PIB a 2035; crecimiento del gasto primario ≤ inflación esperada + 3%
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 15 · Curva 2000–2026; 20 · Reformulado nov. 2026; 21 · Reglas fiscales en tensión; 22 · La vulnerabilidad real; 23 · Balance objetivo 2020–2026
+- **Láminas:** 15 · Curva 2000–2026; 20 · En noviembre de 2026 el déficit subió a 4.2%; 21 · Reglas fiscales en tensión; 22 · La vulnerabilidad real; 23 · Estabilidad macro, ajuste pendiente
 - **Notas:** Promulgada en julio 2024; activación de suspensión temporal en noviembre 2026 para ampliar el déficit al 4.2% del PIB.
 
 ### LEY-30-26 · Congreso Nacional / DGII
@@ -118,7 +118,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Variación neta = (% PIB al corte o cierre) − (% PIB al inicio de gestión)
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Tabla por gestión; 14 · Variación por gestión; 15 · Curva 2000–2026; 16 · Línea Tiempo 2020; 17 · Isla y Choques; 18 · Qué explica cada salto; 19 · El salto del Gobierno de 2012 a 2020
+- **Láminas:** 13 · Cuatro gobiernos, cuatro resultados; 14 · Por año, Mejía subió más; 15 · Curva 2000–2026; 16 · Línea Tiempo 2020; 17 · No es justificar. Es ser racionales.; 18 · Qué explica cada salto; 19 · De 30.6% a 49.7% en ocho años
 - **Notas:** 2000–2004: ~25.0% → ~47.0% (+22.0 pts; SPNF 19.5% → 28.8%). 2004–2012: ~47.0% → ~37.0% (-10.0 pts; SPNF 28.8% → 30.6%). 2012–2020: ~37.0% → ~61.0% ago 2020 (+24.0 pts; SPNF 30.6% → 49.7%). 2020–2026: ~61.0% → ~58.0% oct 2026 (-3.0 pts; SPNF 49.7% → 46.6%).
 
 ### MIT-FALSEDAD-2018 · MIT / Science
