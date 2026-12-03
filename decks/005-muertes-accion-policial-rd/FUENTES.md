@@ -19,7 +19,7 @@
 | 03 | Método | Falta fuente o footnote |
 | 04 | Toy' Jalto | Falta fuente o footnote |
 | 05 | La mentira colectiva | Falta fuente o footnote |
-| 06 | La posverdad no miente: te enseña lo que ya crees verdad | Falta fuente o footnote |
+| 06 | La posverdad no miente, te enseña lo que ya crees verdad | Falta fuente o footnote |
 | 29 | Racionalítico | Falta fuente o footnote |
 
 ## Tabla de fuentes
@@ -55,7 +55,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Serie anual 1996–2026; promedios por gestión sobre años completos; excluye años de transición (2004, 2012 y 2020).
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 07 · Cinco formas de contar; 18 · ¿Cómo se ven 6,340 muertes en 27 años?; 19 · Serie completa 2000–2026; 20 · El peso de cada gobierno; 21 · Leonel Fernández: 44 de cada 100 muertes; 22 · Promedios por gestión; 23 · El total que cuadra; 24 · Fechas que cambian la lectura
+- **Láminas:** 01 · Portada; 07 · Cinco formas de contar; 18 · ¿Cómo se ven 6,340 muertes en 27 años?; 19 · Serie completa 2000–2026; 20 · El peso de cada gobierno; 21 · 44 de cada 100 muertes ocurrieron con Leonel Fernández; 22 · Promedios por gestión; 23 · Los siete tramos suman 6,340 muertes; 24 · Fechas que cambian la lectura
 - **Notas:** Reportaje de Omar Santana. Publica la serie 1996–2026 y los totales 2,427 (2005–11), 1,144 (2013–19) y 808 (2021–25). Cita PGR, MEPyD, ONE, CIDH y CNDH. 2026: al menos 180 al 21 sep. También documenta 951 homicidios intencionales y tasa 8.7 en 2025 (CADSECI).
 
 ### DL-DIC-2026 · Diario Libre
@@ -69,7 +69,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Conteo oficial de la Policía Nacional por mes; 284 = 19+17+20+25+35+26+4+11+55+41+31.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 07 · Cinco formas de contar; 08 · Radiografía 2026; 09 · Serie mensual 2026; 10 · Geografía de noviembre; 11 · Perfil de los casos; 12 · Brecha de transparencia; 18 · ¿Cómo se ven 6,340 muertes en 27 años?; 19 · Serie completa 2000–2026; 20 · El peso de cada gobierno; 21 · Leonel Fernández: 44 de cada 100 muertes; 23 · El total que cuadra; 24 · Fechas que cambian la lectura
+- **Láminas:** 01 · Portada; 07 · Cinco formas de contar; 08 · Radiografía 2026; 09 · Serie mensual 2026; 10 · Geografía de noviembre; 11 · Perfil de los casos; 12 · Brecha de transparencia; 18 · ¿Cómo se ven 6,340 muertes en 27 años?; 19 · Serie completa 2000–2026; 20 · El peso de cada gobierno; 21 · 44 de cada 100 muertes ocurrieron con Leonel Fernández; 23 · Los siete tramos suman 6,340 muertes; 24 · Fechas que cambian la lectura
 - **Notas:** Reportaje de Indhira Suero Acosta. Cifra oficial PN: 284; desglose mensual 19, 17, 20, 25, 35, 26, 4, 11, 55, 41 y 31 (nov al día 20). Documenta 26 de 31 casos de noviembre: 9 en Gran Santo Domingo, 6 en Santiago, 6 en el Este; 17 con robo/atraco; 6 con homicidio; familiares cuestionan varios partes. Sep: 55 oficiales frente a 37 identificados caso por caso.
 
 ### ELDIA-2025 · Periódico El Día
@@ -83,7 +83,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Cierre oficial de la Policía Nacional; 187 = 40 menos que los 227 de 2024.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · Radiografía 2026; 19 · Serie completa 2000–2026; 20 · El peso de cada gobierno; 23 · El total que cuadra
+- **Láminas:** 08 · Radiografía 2026; 19 · Serie completa 2000–2026; 20 · El peso de cada gobierno; 23 · Los siete tramos suman 6,340 muertes
 - **Notas:** Cierre oficial de la PN: 187, 40 menos que 2024 (227). Mayo 27, abril 26, enero 23; octubre 1; septiembre con datos al día 19. La nota reproduce la clasificación de homicidios no intencionales.
 
 ### AMNESTY-2011 · Amnistía Internacional
@@ -223,7 +223,7 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Datos administrativos de delitos, seguridad de agentes y despliegue de unidades militarizadas; experimentos de encuesta.
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 25 · ¿Matar sin métodos legales sirve para algo?
+- **Láminas:** 25 · ¿La fuerza letal reduce la delincuencia?
 - **Notas:** Hallazgo: las unidades militarizadas no reducen el crimen local ni aumentan la seguridad de los agentes; se despliegan más en comunidades con alta población afroamericana. DOI: 10.1073/pnas.1800475115.
 
 ### IGARAPE-2018 · Igarapé Institute / UNFPA / PBSO
@@ -237,7 +237,7 @@
 - **Geografía:** América Latina
 - **Fórmula / tabla:** Revisión de literatura y análisis de costos y beneficios de medidas represivas; no administra una nueva encuesta.
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 25 · ¿Matar sin métodos legales sirve para algo?
+- **Láminas:** 25 · ¿La fuerza letal reduce la delincuencia?
 - **Notas:** Conclusión: la mano dura rara vez es efectiva; a menudo no reduce el crimen violento, no baja la impunidad y acumula costos fiscales, abusos y estigmatización de jóvenes pobres.
 
 ### NASEM-2018 · National Academies of Sciences, Engineering, and Medicine
@@ -251,7 +251,7 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Revisión sistemática de evaluaciones rigurosas, incluidos ensayos aleatorizados, de estrategias policiales proactivas.
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 25 · ¿Matar sin métodos legales sirve para algo?
+- **Láminas:** 25 · ¿La fuerza letal reduce la delincuencia?
 - **Notas:** Evidencia fuerte de que el patrullaje en puntos calientes reduce el crimen a corto plazo sin desplazarlo; la disuasión focalizada también muestra resultados. No evalúa fuerza letal. DOI: 10.17226/24928.
 
 ## Reglas

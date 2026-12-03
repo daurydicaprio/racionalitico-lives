@@ -21,7 +21,7 @@
 | 03 | `~` | Método | statement | Apertura y método | 25 |
 | 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
 | 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
-| 06 | `j` | La posverdad no miente: te enseña lo que ya crees verdad | toy | Apertura y método | 35 |
+| 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 35 |
 | 07 | `z` | Cinco formas de contar | ranges | Apertura y método | 55 |
 | 08 | `3` | Radiografía 2026 | metrics | El hallazgo 2026 | 50 |
 | 09 | `4` | Serie mensual 2026 | bars | El hallazgo 2026 | 50 |
@@ -36,11 +36,11 @@
 | 18 | `9` | ¿Cómo se ven 6,340 muertes en 27 años? | line | El caso y la serie | 60 |
 | 19 | `w` | Serie completa 2000–2026 | table | El caso y la serie | 85 |
 | 20 | `g` | El peso de cada gobierno | circles | El caso y la serie | 65 |
-| 21 | `l` | Leonel Fernández: 44 de cada 100 muertes | sharebar | El caso y la serie | 45 |
+| 21 | `l` | 44 de cada 100 muertes ocurrieron con Leonel Fernández | sharebar | El caso y la serie | 45 |
 | 22 | `r` | Promedios por gestión | hbars | El caso y la serie | 50 |
-| 23 | `y` | El total que cuadra | waterfall | El caso y la serie | 60 |
+| 23 | `y` | Los siete tramos suman 6,340 muertes | waterfall | El caso y la serie | 60 |
 | 24 | `u` | Fechas que cambian la lectura | timeline | El caso y la serie | 50 |
-| 25 | `q` | ¿Matar sin métodos legales sirve para algo? | raw | Auditoría, debate y cierre | 70 |
+| 25 | `q` | ¿La fuerza letal reduce la delincuencia? | raw | Auditoría, debate y cierre | 70 |
 | 26 | `i` | Límites del dato | statement | Auditoría, debate y cierre | 40 |
 | 27 | `d` | Pena de muerte y ejecuciones sin juicio | raw | Auditoría, debate y cierre | 55 |
 | 28 | `s` | Prescripción | statement | Auditoría, debate y cierre | 35 |
@@ -88,7 +88,7 @@
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente al parte oficial sin expediente y la cifra sin contexto.
-- **Líneas:** De los partes sin expediente. / De las cifras sin contexto. / De las víctimas sin nombre. / De la impunidad que se repite.
+- **Líneas:** Sin expediente. / Sin contexto. / Sin nombre. / Sin castigo.
 - **Datos:** —
 - **Visual:** Lámina noir con lockup Toy' Jalto.
 - **Animación:** Entrada estándar.
@@ -107,12 +107,12 @@
 - **Fuente:** —
 - **Notas:** La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.
 
-### 06 · La posverdad no miente: te enseña lo que ya crees verdad
+### 06 · La posverdad no miente, te enseña lo que ya crees verdad
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 35 s
 - **Objetivo:** Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.
-- **Titular:** La posverdad no miente:
-- **Contexto:** No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice. Ese es el sesgo de confirmación.
+- **Titular:** La posverdad no miente,
+- **Contexto:** No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.
 - **Datos:** —
 - **Visual:** Noir stack: titular en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre.
 - **Animación:** Entrada escalonada del titular, la bajada, las cifras y el cierre.
@@ -276,7 +276,7 @@
 
 - **Tecla:** `9` · **Tipo:** `line` · **Duración:** 60 s
 - **Objetivo:** Recorrer la serie anual y mostrar el pico de 2008, el mínimo de 2021, el rebote de 2026 y el acumulado de 6,340.
-- **Titular:** ¿Cómo se ven 6,340 muertes en 27 años? Picos, caída y rebote.
+- **Titular:** ¿Cómo se ven 6,340 muertes en 27 años?
 - **Contexto:** Muertes anuales: 455 en 2008, 77 en 2021 y 284 al 20 de noviembre; 6,340 en total.
 - **Datos:** 2008: 455; 2021: 77; 2026: 284; suma 6,340.
 - **Visual:** Línea anual con banda de estimaciones 2000–04, tres callouts y un punto que recorre la serie.
@@ -313,11 +313,11 @@
 - **Footnote:** Bloques 2000–03 a 2024–26*; transiciones al gobierno entrante. * Al 20 nov.
 - **Notas:** El total del bloque parcial no se compara como cuatrienio completo. Fernández I es el mayor total; Abinader II ya supera a Abinader I y a Medina II.
 
-### 21 · Leonel Fernández: 44 de cada 100 muertes
+### 21 · 44 de cada 100 muertes ocurrieron con Leonel Fernández
 
 - **Tecla:** `l` · **Tipo:** `sharebar` · **Duración:** 45 s
 - **Objetivo:** Repartir el acumulado por presidente, sumando sus bloques de gobierno, sin atribuir causalidad personal.
-- **Titular:** Leonel Fernández: 44 de cada 100 muertes.
+- **Titular:** 44 de cada 100 muertes ocurrieron con Leonel Fernández.
 - **Contexto:** Reparto de las 6,340 muertes entre los cuatro presidentes.
 - **Datos:** Hipólito 1,001; Leonel 2,787; Danilo 1,380; Luis 1,172; total 6,340.
 - **Visual:** Barra de participación de 6,340 muertes por presidente; Abinader en acento.
@@ -339,11 +339,11 @@
 - **Fuente:** `DL-SEP-2026`
 - **Footnote:** Promedios sobre 2,427; 1,144 y 808. Serie citada por Diario Libre (28 sep 2026).
 
-### 23 · El total que cuadra
+### 23 · Los siete tramos suman 6,340 muertes
 
 - **Tecla:** `y` · **Tipo:** `waterfall` · **Duración:** 60 s
 - **Objetivo:** Mostrar que la suma de los siete tramos cierra en 6,340 y que el 6,074 no se reproduce.
-- **Titular:** El total que cuadra: 6,340 muertes.
+- **Titular:** Los siete tramos suman 6,340 muertes.
 - **Contexto:** La suma de los siete tramos cierra en 6,340; el 6,074 del brief no se reproduce.
 - **Datos:** 2000–04: 1361 · 2005–11: 2427 · 2012–19: 1380 · 2020–21: 157 · 2022–24: 544 · 2025: 187 · 2026: 284 · Total: 6340
 - **Datos:** 1,361 + 2,427 + 1,380 + 157 + 544 + 187 + 284 = 6,340.
@@ -366,11 +366,11 @@
 
 ## Acto · Auditoría, debate y cierre
 
-### 25 · ¿Matar sin métodos legales sirve para algo?
+### 25 · ¿La fuerza letal reduce la delincuencia?
 
 - **Tecla:** `q` · **Tipo:** `raw` · **Duración:** 70 s
 - **Objetivo:** Responder con evidencia si la fuerza letal reduce la delincuencia y qué estrategias sí lo hacen.
-- **Titular:** ¿Matar gente sin métodos legales sirve para algo? ¿Acaba la delincuencia?
+- **Titular:** ¿La fuerza letal reduce la delincuencia?
 - **Contexto:** Sin disuasión ni confianza: focalizar reduce la delincuencia; la fuerza letal, no.
 - **Datos:** Mummolo 2018: sin efecto en crimen local ni seguridad policial. Igarapé 2018: mano dura rara vez efectiva. NASEM 2018: puntos calientes y disuasión focalizada muestran resultados.
 - **Visual:** Tres columnas de evidencia: no disuade, no gana confianza, sí funciona.

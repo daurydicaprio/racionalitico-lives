@@ -367,10 +367,10 @@
         "hero": "Yo toy'",
         "heroDim": "jalto.",
         "lines": [
-          "De los partes sin expediente.",
-          "De las cifras sin contexto.",
-          "De las víctimas sin nombre.",
-          "De la impunidad que se repite."
+          "Sin expediente.",
+          "Sin contexto.",
+          "Sin nombre.",
+          "**Sin castigo.**"
         ]
       },
       "classes": [
@@ -419,7 +419,7 @@
     },
     {
       "key": "j",
-      "title": "La posverdad no miente: te enseña lo que ya crees verdad",
+      "title": "La posverdad no miente, te enseña lo que ya crees verdad",
       "type": "toy",
       "act": "Apertura y método",
       "objective": "Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.",
@@ -431,10 +431,10 @@
       "notes": "Obligatoria y fija en 06. La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor. Cierre: una mentira se desmiente con un dato; el sesgo la hace verdad otra vez.",
       "copy": {
         "variant": "posttruth",
-        "title": "La posverdad no miente:",
+        "title": "La posverdad no miente,",
         "titleLead": "",
         "titleDim": "te enseña lo que ya crees verdad.",
-        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice. Ese es el sesgo de confirmación.",
+        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.",
         "stats": [
           {
             "value": "6×",
@@ -1213,7 +1213,7 @@
       "footnote": "Serie anual; 2000–04 con asterisco por compilación; 2026 al 20 nov. Suma: 6,340.",
       "notes": "",
       "copy": {
-        "title": "¿Cómo se ven **6,340 muertes en 27 años**? Picos, caída y rebote.",
+        "title": "¿Cómo se ven **6,340 muertes en 27 años**?",
         "sub": "Muertes anuales: 455 en 2008, 77 en 2021 y 284 al 20 de noviembre; 6,340 en total.",
         "min": 0,
         "max": 500,
@@ -1552,7 +1552,7 @@
     },
     {
       "key": "l",
-      "title": "Leonel Fernández: 44 de cada 100 muertes",
+      "title": "44 de cada 100 muertes ocurrieron con Leonel Fernández",
       "type": "sharebar",
       "act": "El caso y la serie",
       "objective": "Repartir el acumulado por presidente, sumando sus bloques de gobierno, sin atribuir causalidad personal.",
@@ -1567,7 +1567,7 @@
       "footnote": "Suma de bloques: Mejía 1,001; Fernández 2,787; Medina 1,380; Abinader 1,172.",
       "notes": "No atribuir causalidad personal: es la suma de las muertes ocurridas durante cada gobierno. Los años de transición se asignan al gobierno entrante, como en la lámina 20.",
       "copy": {
-        "title": "Leonel Fernández: **44 de cada 100 muertes**.",
+        "title": "**44 de cada 100 muertes** ocurrieron con Leonel Fernández.",
         "sub": "Reparto de las 6,340 muertes entre los cuatro presidentes.",
         "total": 6340,
         "segments": [
@@ -1653,7 +1653,7 @@
     },
     {
       "key": "y",
-      "title": "El total que cuadra",
+      "title": "Los siete tramos suman 6,340 muertes",
       "type": "waterfall",
       "act": "El caso y la serie",
       "objective": "Mostrar que la suma de los siete tramos cierra en 6,340 y que el 6,074 no se reproduce.",
@@ -1669,7 +1669,7 @@
       "footnote": "Suma: 1,361+2,427+1,380+157+544+187+284 = 6,340. El 6,074 no cuadra.",
       "notes": "",
       "copy": {
-        "title": "El total que cuadra: **6,340 muertes**.",
+        "title": "Los siete tramos suman **6,340 muertes**.",
         "sub": "La suma de los siete tramos cierra en 6,340; el 6,074 del brief no se reproduce.",
         "items": [
           {
@@ -1768,7 +1768,7 @@
     },
     {
       "key": "q",
-      "title": "¿Matar sin métodos legales sirve para algo?",
+      "title": "¿La fuerza letal reduce la delincuencia?",
       "type": "raw",
       "act": "Auditoría, debate y cierre",
       "objective": "Responder con evidencia si la fuerza letal reduce la delincuencia y qué estrategias sí lo hacen.",
@@ -1784,7 +1784,7 @@
       "footnote": "Mummolo, PNAS 2018; Igarapé 2018; NASEM 2018. La serie mide muertes, no efectividad policial.",
       "notes": "No atribuir causalidad a la serie. La evidencia es de estudios de EE. UU. y América Latina; la conclusión es sobre disuasión y confianza, no sobre la legalidad de cada caso.",
       "copy": {
-        "title": "¿Matar gente sin métodos legales sirve para algo? **¿Acaba la delincuencia?**",
+        "title": "¿La fuerza letal **reduce la delincuencia**?",
         "sub": "Sin disuasión ni confianza: focalizar reduce la delincuencia; la fuerza letal, no.",
         "findings": [
           {
@@ -1801,7 +1801,7 @@
           }
         ]
       },
-      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\">¿Matar gente sin métodos legales sirve para algo? <span class=\"accent\">¿Acaba la delincuencia?</span></h2>\n        <p class=\"sub anim d1\">Sin disuasión ni confianza: focalizar reduce la delincuencia; la fuerza letal, no.</p>\n        <div class=\"cols-3 anim d2\" style=\"margin-top: clamp(26px, 4vh, 44px); gap: clamp(24px, 3vw, 44px);\">\n          <div class=\"epoch-box\">\n            <div class=\"mono\" style=\"font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);\">No disuade</div>\n            <div style=\"margin-top: 10px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em;\">Ni crimen ni seguridad.</div>\n            <p style=\"margin-top: 12px; font-size: clamp(.96rem, 1.12vw, 1.06rem); line-height: 1.45; color: var(--text-sec);\">Mummolo (PNAS, 2018): las unidades militarizadas no reducen el crimen local ni protegen mejor al policía.</p>\n          </div>\n          <div class=\"epoch-box\">\n            <div class=\"mono\" style=\"font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);\">No gana confianza</div>\n            <div style=\"margin-top: 10px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em;\">Resta cooperación.</div>\n            <p style=\"margin-top: 12px; font-size: clamp(.96rem, 1.12vw, 1.06rem); line-height: 1.45; color: var(--text-sec);\">Igarapé (2018): la mano dura rara vez baja la violencia y acumula costos, abusos y estigmatización.</p>\n          </div>\n          <div class=\"epoch-box hi\">\n            <div class=\"mono\" style=\"font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text);\">Sí funciona</div>\n            <div style=\"margin-top: 10px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em;\">Foco, no fuerza letal.</div>\n            <p style=\"margin-top: 12px; font-size: clamp(.96rem, 1.12vw, 1.06rem); line-height: 1.45; color: var(--text-sec);\">NASEM (2018): el patrullaje en puntos calientes reduce el crimen a corto plazo sin desplazarlo; la disuasión focalizada también muestra resultados.</p>\n          </div>\n        </div>\n        <p class=\"footnote anim d3\" style=\"margin-top: clamp(28px, 5vh, 52px);\">Mummolo, PNAS 2018; Igarapé 2018; NASEM 2018. La serie mide muertes, no efectividad policial.</p>\n      </div>\n"
+      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\">¿La fuerza letal <span class=\"accent\">reduce la delincuencia</span>?</h2>\n        <p class=\"sub anim d1\">Sin disuasión ni confianza: focalizar reduce la delincuencia; la fuerza letal, no.</p>\n        <div class=\"cols-3 anim d2\" style=\"margin-top: clamp(26px, 4vh, 44px); gap: clamp(24px, 3vw, 44px);\">\n          <div class=\"epoch-box\">\n            <div class=\"mono\" style=\"font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);\">No disuade</div>\n            <div style=\"margin-top: 10px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em;\">Ni crimen ni seguridad.</div>\n            <p style=\"margin-top: 12px; font-size: clamp(.96rem, 1.12vw, 1.06rem); line-height: 1.45; color: var(--text-sec);\">Mummolo (PNAS, 2018): las unidades militarizadas no reducen el crimen local ni protegen mejor al policía.</p>\n          </div>\n          <div class=\"epoch-box\">\n            <div class=\"mono\" style=\"font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);\">No gana confianza</div>\n            <div style=\"margin-top: 10px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em;\">Resta cooperación.</div>\n            <p style=\"margin-top: 12px; font-size: clamp(.96rem, 1.12vw, 1.06rem); line-height: 1.45; color: var(--text-sec);\">Igarapé (2018): la mano dura rara vez baja la violencia y acumula costos, abusos y estigmatización.</p>\n          </div>\n          <div class=\"epoch-box hi\">\n            <div class=\"mono\" style=\"font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text);\">Sí funciona</div>\n            <div style=\"margin-top: 10px; font-size: clamp(1.55rem, 2.2vw, 2rem); font-weight: 900; line-height: 1.05; letter-spacing: -.03em;\">Foco, no fuerza letal.</div>\n            <p style=\"margin-top: 12px; font-size: clamp(.96rem, 1.12vw, 1.06rem); line-height: 1.45; color: var(--text-sec);\">NASEM (2018): el patrullaje en puntos calientes reduce el crimen a corto plazo sin desplazarlo; la disuasión focalizada también muestra resultados.</p>\n          </div>\n        </div>\n        <p class=\"footnote anim d3\" style=\"margin-top: clamp(28px, 5vh, 52px);\">Mummolo, PNAS 2018; Igarapé 2018; NASEM 2018. La serie mide muertes, no efectividad policial.</p>\n      </div>\n"
     },
     {
       "key": "i",
