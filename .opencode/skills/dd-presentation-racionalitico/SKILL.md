@@ -244,6 +244,16 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     `SKILL.md`, `design-system.md` o `legibilidad.md`, y registra la decisión
     con fecha y motivo en `references/bitacora-estilo.md`. La meta no es solo
     dejar el deck correcto: es que la próxima edición no repita el error.
+26. **Una cifra no se repite en dos láminas.** Si dos láminas seguidas usan el
+    mismo 565 / 28.6 / 0.66, elige la que mejor responde la pregunta y elimina
+    o reescribe la otra. Repetir el mismo número con otro diseño no refuerza:
+    parece que no hay más que decir.
+27. **La etiqueta nombra la magnitud que muestra.** Si el número es un costo
+    importado, la etiqueta dice «costo importado», no «producto refinado». Si
+    el valor está en US$/galón pero la referencia está en US$/barril, escribe
+    la conversión (`140.32/bbl ÷ 42 gal`) o muestra la unidad junto al número.
+    Un encabezado como «Costo/regular» se sustituye por «Costo imp. ÷ regular»
+    y se explica en la bajada.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 

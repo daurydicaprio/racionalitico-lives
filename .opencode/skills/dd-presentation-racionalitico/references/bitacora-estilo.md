@@ -115,3 +115,19 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   visual. Mientras tanto, toda mejora genérica se hace en 001 y se hereda a
   002–005 por el shell.
 - **Regla:** `plan.md` Fase 8.
+
+---
+
+## 2026-12-03 — 002: datos, gráficos y sobrantes
+
+- **Decks:** 002.
+- **Cambio:** fuera la columna «Choque» de la tabla 2017–2026 (los hitos ya
+  viven en la línea de tiempo); fuera las micro-etiquetas «01 · ESCALA /
+  02 · CRUDO / 03 · COSTO»; la lámina 21 dice «costo importado, 109%» y la
+  columna pasa a «Costo imp. ÷ regular»; la 7 declara `140.32/bbl ÷ 42 gal`;
+  se eliminó la lámina 29, que repetía 565 / 28.6 / 0.66 de la 28.
+- **Motivo:** una idea por lámina y una cifra por lámina. Repetir el mismo
+  número con otro diseño no refuerza el argumento; la columna «Choque» duplicaba
+  la lámina 23; y «producto refinado» no era la magnitud del 109% (ese es el
+  costo importado en RD$/galón).
+- **Regla:** `SKILL.md` §3 reglas 26–27; `design-system.md` §3.8; esta bitácora.

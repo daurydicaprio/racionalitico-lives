@@ -119,6 +119,11 @@ Reglas:
 7. **Nada se arregla reduciendo la letra.** Si una tabla, leyenda o anotación
    no cabe, se acorta la etiqueta, se quita una columna o se cambia el gráfico.
    Ejecuta `npm run legibility:audit -- <deck>` antes de aprobar la lámina.
+8. **La etiqueta nombra la magnitud exacta.** Un costo importado no es un
+   «producto refinado»; una proporción no es un «costo». Si el valor está en
+   US$/galón y la referencia en US$/barril, declara la conversión
+   (`140.32/bbl ÷ 42 gal`). Los encabezados de tabla se leen solos:
+   «Costo imp. ÷ regular», no «Costo/regular».
 
 ## 4. Layout
 
