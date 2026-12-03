@@ -29,6 +29,7 @@
     "deck:all": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-all.mjs",
     "repo:check": "node .opencode/skills/dd-presentation-racionalitico/scripts/repo-check.mjs",
     "title:audit": "node .opencode/skills/dd-presentation-racionalitico/scripts/title-audit.mjs",
+    "legibility:audit": "node .opencode/skills/dd-presentation-racionalitico/scripts/legibility-audit.mjs",
     "site:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs"
   }
 }

@@ -63,8 +63,27 @@
   - 001: sin hallazgos.
   - 002–004: 2 avisos suaves cada uno (03 y 04: líneas cortas sumadas).
   - 005: 2 avisos suaves (03 y 26: líneas cortas sumadas).
-- [ ] Revisión de láminas pendientes.
-- [ ] Evaluar conversión futura de `001` a `deck.json` completo.
+- [x] Revisión de láminas: portadas sin footnote, kickers fuera y piso de
+  legibilidad de 12 px en 001–005.
+- [x] Evaluar conversión futura de `001` a `deck.json` completo: se mantiene
+  canónico por ahora (ver Fase 8).
+
+## Fase 8 — Legibilidad y evolución del estilo
+
+- [x] Crear `legibility-audit.mjs` y `npm run legibility:audit`.
+- [x] Fijar el piso: 12 px a 1366×768 para texto funcional; fuentes al pie y
+  chrome exceptuados.
+- [x] Corregir 001–005: tablas, leyendas, anotaciones, números dentro de barras
+  y micro-etiquetas. Resultado: 0 hallazgos <12 px en los cinco decks.
+- [x] Documentar `references/legibilidad.md` y `references/bitacora-estilo.md`.
+- [x] Actualizar `SKILL.md`, `AGENTS.md`, `deck-spec.md` y `design-system.md`
+  con el piso de 12 px, la prohibición de kickers y la regla de evolución.
+- [x] Decisión sobre `001`: sigue canónico. Es la fuente del shell y sus 47
+  láminas tienen composiciones a mano que el renderer aún no cubre (grifo/balde,
+  mapa, matriz de puntos, cascada, factura). Se convertirá cuando esas cinco
+  composiciones tengan renderer estable y el build reproduzca el HTML sin
+  pérdida visual.
+- [ ] Próxima pasada, deck por deck: datos, gráficos y elementos que sobran.
 
 ## Criterios de cierre
 

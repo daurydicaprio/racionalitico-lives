@@ -68,7 +68,6 @@
 - **Visual:** Portada tipográfica a sangre: tres líneas, regla roja y período.
 - **Animación:** Entrada escalonada del titular, el subtítulo y la regla.
 - **Fuente:** `MINERD-EFICIENCIA`, `MINERD-MATRICULA-2025`, `LEY-99-25`
-- **Footnote:** Cifras oficiales con corte por lámina. Fuentes y método en la última lámina.
 - **Notas:** Abrimos con la pregunta que ordena todo: ¿cuánto cuesta un estudiante público y qué compra el Estado con ese dinero? La respuesta corta es RD$131,051 al año en 2025. Pero el costo real incluye otra cosa: 61 días de calendario afectados por paros y 1,384 horas de clase que no se reponen.
 
 ### 02 · Tesis
@@ -80,7 +79,6 @@
 - **Visual:** Tesis con isotipo a la derecha.
 - **Animación:** Entrada estándar.
 - **Fuente:** —
-- **Footnote:** Racionalítico · Análisis basado en cifras oficiales.
 - **Notas:** La tesis no es un adorno: es el criterio de todo el deck. No vamos a discutir si la educación importa; vamos a verificar cuánto cuesta, en qué se va, qué produce y quién paga el día perdido.
 
 ### 03 · Método
@@ -92,7 +90,6 @@
 - **Visual:** Declaración a sangre.
 - **Animación:** Entrada estándar.
 - **Fuente:** —
-- **Footnote:** Cada cifra de este deck tiene institución, corte y unidad. Si falta uno, no se usa.
 - **Notas:** El método es simple: separar el relato del dato. Un relato se repite; un dato se verifica. Cada cifra que aparezca tiene institución, corte y unidad. Si falta uno, no se usa.
 
 ### 04 · Toy' Jalto

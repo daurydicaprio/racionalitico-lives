@@ -18,7 +18,7 @@
 |---:|---|---|---|---|---:|
 | 01 | `1` | Portada | cover | Apertura | 40 |
 | 02 | `2` | Tesis | thesis | Apertura | 35 |
-| 03 | `3` | Método | statement | Apertura | 35 |
+| 03 | `~` | Método | statement | Apertura | 35 |
 | 04 | `¬` | Toy' Jalto | toy | Apertura | 25 |
 | 05 | `§` | La mentira colectiva | toy | Apertura | 35 |
 | 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura | 40 |
@@ -77,14 +77,13 @@
 
 ### 03 · Método
 
-- **Tecla:** `3` · **Tipo:** `statement` · **Duración:** 35 s
+- **Tecla:** `~` · **Tipo:** `statement` · **Duración:** 35 s
 - **Objetivo:** Enmarcar el deck en tres preguntas verificables.
 - **Líneas:** Cuánto cuesta. / Cuánto se subsidia. / Quién lo paga.
 - **Datos:** Precio oficial, subsidio acumulado y costo de importación.
 - **Visual:** Statement a sangre; última línea en rojo.
 - **Animación:** Entrada de las tres líneas.
 - **Fuente:** `MICM-PRECIOS-2026`, `BCRD-PETROLEO-2026`
-- **Footnote:** Precios: MICM, semana 28 nov–4 dic 2026. Factura petrolera: BCRD, ene–sep 2026. Subsidio: MICM, al 27 nov 2026.
 - **Notas:** Tres preguntas: cuánto cuesta, cuánto se subsidia y quién lo paga.
 
 ### 04 · Toy' Jalto

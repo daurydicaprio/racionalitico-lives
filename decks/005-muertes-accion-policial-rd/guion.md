@@ -59,7 +59,6 @@
 - **Visual:** Portada tipográfica en dos líneas.
 - **Animación:** Entrada estándar.
 - **Fuente:** `DL-SEP-2026`, `DL-DIC-2026`
-- **Footnote:** 6,340 muertes acumuladas 2000–20 nov 2026; 284 en 2026.
 - **Notas:** El hallazgo se desarrolla en las láminas 08–19. La portada no promete un cierre anual: 2026 es parcial.
 
 ### 02 · Tesis

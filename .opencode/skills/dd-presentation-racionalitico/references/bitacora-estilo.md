@@ -1,0 +1,117 @@
+# Bitácora de estilo
+
+Registro de las decisiones visuales que cambian el sistema. No es un changelog
+de contenido: es la memoria de **por qué** una regla existe, para que la próxima
+edición no vuelva a introducir el problema.
+
+Formato de cada entrada:
+
+```
+## AAAA-MM-DD — Título corto
+- Decks: 001, 002…
+- Cambio: qué se hizo.
+- Motivo: qué problema resolvía.
+- Regla: qué documento se actualizó (SKILL, design-system, legibilidad…).
+```
+
+---
+
+## 2026-12-03 — Piso de legibilidad de 12 px
+
+- **Decks:** 001–005.
+- **Cambio:** se creó `legibility-audit.mjs` y el comando
+  `npm run legibility:audit`. Se subieron a 12 px todas las etiquetas
+  funcionales que estaban entre 9 y 11.8 px: encabezados y celdas de tabla,
+  leyendas, etiquetas de KPI, anotaciones de gráfico, números dentro de barras
+  y columnas, notas de método.
+- **Motivo:** en proyección, la letra de 9–11 px no se lee. Era el «AI slop»
+  que el autor detectó en las primeras láminas: micro-etiquetas, cajas
+  «NO CONFUNDIR» y subetiquetas de tabla que no aportaban nada.
+- **Regla:** `references/legibilidad.md`; `SKILL.md` §3 regla 24;
+  `design-system.md` §3; `AGENTS.md` regla 11.
+
+### Casos concretos
+
+- **002 · lámina 07:** se eliminó la caja «NO CONFUNDIR» (9.6 px + 11.5 px)
+  porque repetía el pie y competía con el dato.
+- **002 · lámina 14:** las tres anotaciones del gráfico pasaron de `.62rem`
+  (9.9 px) a `.75rem` (12 px).
+- **002 · lámina 20:** la tabla mensual dejó de usar `<span>` de 6.5 px. Las
+  unidades y subetiquetas ahora van inline en el encabezado, a 12 px; se
+  acortaron las últimas columnas para que el encabezado respire a 1366 y 1920.
+- **002 · lámina 29:** `.opp-cost` y `.opp-foot` subieron a 12 px.
+- **005 · lámina 16:** los números de `.rc-column-seg` pasaron de 9.9 px a
+  12.5 px.
+- **001 · láminas 07, 09, 10, 20, 34, 43:** se agrandaron etiquetas SVG,
+  porcentajes, encabezados de tabla y rótulos de ledger; las cuatro
+  micro-etiquetas `.ed-kicker` se convirtieron en encabezados `h3` de 1rem.
+- **003 · fuentes:** la lista compacta subió a 12 px y sigue cabiendo en cuatro
+  columnas.
+- **004 y 005:** leyendas, `.hbar-meta`, sharebars y deltas a 12 px.
+
+### Resultado
+
+`legibility:audit` en 0 para 001–005 a 1366×768, excluyendo fuentes al pie y
+SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
+1920×1080, light y dark.
+
+---
+
+## 2026-12-03 — Portadas sin footnote
+
+- **Decks:** 003, 004, 005.
+- **Cambio:** se eliminaron las notas de portada («Cifras oficiales con corte
+  por lámina…», «Todas las fuentes en la descripción.», el dato duplicado de
+  005).
+- **Motivo:** la portada es tema + período. Una nota meta o un dato repetido
+  compite con el titular y envejece mal.
+- **Regla:** `deck-spec.md` §2.1; `check-deck.mjs` advierte si una portada lleva
+  `.footnote`.
+
+---
+
+## 2026-12-03 — Kickers fuera
+
+- **Decks:** 001 y todos los generados.
+- **Cambio:** `titleBlock()` ya no emite kicker ni eyebrow. Se renombraron
+  `.unit-kicker` → `.unit-label` y `.choice-kicker` → `.choice-label` porque
+  eran etiquetas funcionales, no adornos. Se convirtieron los `.ed-kicker` del
+  canónico en `h3` de 1rem.
+- **Motivo:** la micro-etiqueta mono sobre el titular es el patrón más repetido
+  de AI slop y no aporta información.
+- **Regla:** `SKILL.md` §3 regla 19; `design-system.md` §3.1;
+  `check-deck.mjs` advierte por cualquier clase `*kicker*`.
+- **Nota:** al renombrar la clase, el `deck.json` de 005 seguía usando
+  `choice-kicker` y quedó sin estilo. Se migró a `choice-label` y se
+  reconstruyó. Por eso, al cambiar una clase del shell, hay que buscar el nombre
+  viejo en todos los `deck.json` y en `references/`.
+
+---
+
+## 2026-12-03 — Apertura limpia y cierre sin cita
+
+- **Decks:** 003, 004; checker de todos.
+- **Cambio:** se quitaron los `footnote` de las láminas 02 y 03 de 003 y 004
+  («Racionalítico · Análisis basado en cifras oficiales», «Cada cifra…»,
+  «Comparación justa…»). `check-deck.mjs` ya no exige fuente en las láminas de
+  tipo `closing`, `sources` ni `cover`: el cierre remata y la lámina de fuentes
+  es la fuente.
+- **Motivo:** la apertura 02–06 es fija y va sin microcopy; una nota al pie ahí
+  rompe la regla y añade texto que nadie lee. El cierre no aporta datos nuevos.
+- **Regla:** `deck-spec.md` §2.1; `check-deck.mjs`; esta bitácora.
+
+---
+
+## 2026-12-03 — 001 sigue canónico
+
+- **Decks:** 001.
+- **Decisión:** no se convierte `001` a `deck.json` completo por ahora. El
+  canónico es la fuente del shell (CSS, JS, teclado, temas, animaciones) y sus
+  47 láminas tienen composiciones a mano que el renderer todavía no cubre:
+  unidades con grifo/balde, mapa de La Española, matriz de puntos, cascada de
+  pérdidas y factura de 355 kWh.
+- **Criterio para revisar:** convertir cuando existan renderers estables para
+  esas cinco composiciones y `deck:build` pueda reproducir el HTML sin pérdida
+  visual. Mientras tanto, toda mejora genérica se hace en 001 y se hereda a
+  002–005 por el shell.
+- **Regla:** `plan.md` Fase 8.

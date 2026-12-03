@@ -1,0 +1,104 @@
+# Legibilidad en proyección
+
+Una lámina se mira de pie, a varios metros y con un proyector que no siempre
+está calibrado. Si el texto no se lee sin acercarse, no es texto: es ruido.
+
+## Regla dura
+
+- **12 px mínimo renderizado a 1366×768** para todo texto funcional: títulos,
+  bajadas, etiquetas de datos, tablas, leyendas, notas de método y números
+  dentro de gráficos.
+- **14 px o más** es el objetivo para el cuerpo y las etiquetas que el
+  presentador señala. 12 px se reserva para etiquetas de dato y tablas densas.
+- La regla se mide a **1366×768**, el viewport más pequeño del QA. Si cumple
+  ahí, cumple en 1920×1080.
+- No se arregla bajando el `letter-spacing`, la opacidad o el contraste: se
+  agranda, se acorta o se elimina.
+
+## Excepciones permitidas
+
+- **Fuentes al pie**: `.footnote`, `.ed-foot`, `.stmt-foot`, `.opp-foot`. Son
+  citas de método, no contenido narrativo. Aun así, por debajo de 11 px se leen
+  mal; si caben, 11–12 px.
+- **Chrome de navegación**: `.hud`, `.kbd`, dots, contador y botones. No es
+  contenido de la lámina.
+- **Texto decorativo dentro de SVG** que no transmite un dato (por ejemplo, una
+  marca de agua). Si la etiqueta SVG lleva una cifra, un período o una unidad,
+  no es decorativa: debe medir ≥12 px a escala final.
+- **Lámina de fuentes**: la lista completa puede usar 12 px compactos; si se
+  reduce, se documenta como excepción y se revisa en QA.
+
+## Prohibiciones
+
+- Kickers, eyebrows y micro-etiquetas antes del titular. La lámina empieza en
+  el titular.
+- Cajas tipo «NO CONFUNDIR» o notas que repiten el pie con letra diminuta.
+- Subetiquetas de tabla en `<span>` a `0.6–0.72em`. La unidad va en la misma
+  línea del encabezado: `Precio oficial · RD$/gal`.
+- Filas de comparación, leyendas y anotaciones a 10–11 px.
+- Números dentro de segmentos de barra por debajo de 12 px. Si el segmento es
+  muy angosto, el número va fuera del segmento.
+- Texto pequeño para explicar un gráfico: se explica en la bajada o se quita.
+
+## Tablas
+
+- Encabezados, celdas, primera columna y fila de total: ≥12 px.
+- Unidades inline en el encabezado, no en un span diminuto debajo.
+- Si no cabe, se acorta la etiqueta, se elimina una columna o se cambia el
+  gráfico. **Nunca se reduce la letra para que quepa.**
+- Las reglas horizontales de una tabla son lectura, no decoración: se permiten.
+
+## Gráficos
+
+- Etiquetas de series, leyendas y anotaciones ≥12 px.
+- Números dentro de barras y columnas ≥12 px.
+- El texto del SVG escala con el `viewBox`; mide el tamaño **efectivo** en la
+  lámina, no el atributo `font-size`.
+- La auditoría excluye SVG por defecto. Para revisarlo:
+  `npm run legibility:audit -- 002 --include-svg`.
+
+## Cómo medir
+
+```bash
+# Un deck
+npm run legibility:audit -- 002
+
+# Todos
+npm run legibility:audit -- --all
+
+# Otro umbral
+npm run legibility:audit -- 002 --threshold 14
+
+# Salida JSON o fallo en CI
+npm run legibility:audit -- 002 --json
+npm run legibility:audit -- 002 --strict
+```
+
+La salida marca con `!` lo que está por debajo de 10 px (crítico). El script
+mide a 1366×768 con Chromium headless, inyecta el estado final de las
+animaciones y excluye las fuentes al pie y el chrome.
+
+## Baseline actual
+
+A 3 de diciembre de 2026, los cinco decks tienen **0 textos funcionales por
+debajo de 12 px** a 1366×768, excluyendo fuentes al pie y SVG:
+
+| Deck | Hallazgos <12 px |
+|---|---|
+| 001-sector-electrico | 0 |
+| 002-combustibles-en-rd | 0 |
+| 003-costo-estudiante-rd | 0 |
+| 004-economia-y-deuda-rd | 0 |
+| 005-muertes-accion-policial-rd | 0 |
+
+Cuando aparezca un hallazgo nuevo, se corrige en el deck y se actualiza esta
+tabla. No se acepta un deck con texto funcional por debajo del piso.
+
+## Checklist antes de emitir
+
+- [ ] `npm run legibility:audit -- <deck>` en 0 (o excepciones documentadas).
+- [ ] `npm run deck:qa -- <deck> --no-shots` sin overflow en 1366×768 y
+      1920×1080, light y dark.
+- [ ] Capturas de las láminas de tabla, gráfico y cierre revisadas a 1366×768.
+- [ ] Si cambió una regla, actualiza `design-system.md`, `SKILL.md` y
+      `bitacora-estilo.md`.

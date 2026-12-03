@@ -157,12 +157,18 @@ decks, salvo la portada:
 Reglas duras:
 
 - 02–06 se copian verbatim; no se rediseñan ni se adaptan al tema.
-- La 02–06 no lleva `footnote`, `stmt-foot`, kicker ni microcopy. La 01 solo
-  puede llevar el dato de portada.
+- La 02–06 no lleva `footnote`, `stmt-foot`, kicker ni microcopy. La 01 no
+  lleva `footnote`: solo tema y período; si el dato de portada importa, va en el
+  subtítulo o en una lámina de datos.
 - Patrón de contenido: **titular → una bajada → datos → footnote**. La bajada
   va en una línea (≤140 caracteres, y debe caber a 1366×768). No se agrega
   `copy.note` ni `copy.insight` después del gráfico; si aportan, se funden con
   la bajada o el titular.
+- **Piso de legibilidad:** todo texto funcional renderiza a ≥12 px en
+  1366×768. Las tablas no usan subetiquetas `<span>` diminutas: la unidad va
+  inline en el encabezado (`Precio oficial · RD$/gal`). Si no cabe, se acorta
+  la etiqueta o se elimina una columna; no se reduce la letra. Ver
+  `references/legibilidad.md`.
 - `build-deck.mjs` advierte por bajada >140, footnote >110 y nota posterior a
   los datos. `check-deck.mjs` verifica las teclas de la apertura.
 
@@ -242,7 +248,6 @@ escalonados (`.anim` + `.d1`…`.d4`); no hace falta declarar animación.
 {
   "type": "metrics",
   "copy": {
-    "kicker": "LECTURA",
     "title": "Tres cifras que **ordenan** la historia.",
     "sub": "Contexto breve.",
     "items": [

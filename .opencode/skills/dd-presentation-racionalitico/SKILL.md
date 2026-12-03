@@ -36,6 +36,9 @@ npm run deck:check -- 006
 # 4. QA visual (overflow, dark/light, 1366×768 y 1920×1080)
 npm run deck:qa -- 006 --shots 1,4,last
 
+# 4b. Piso de legibilidad: 0 textos funcionales <12 px
+npm run legibility:audit -- 006
+
 # 5. Emitir y registrar correcciones
 npm run deck:issue -- 006 --date 2026-12-17 --platform YouTube --url ...
 npm run deck:revise -- 006 --note "Ajuste de cifra" --slides 14
@@ -92,6 +95,8 @@ deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
 | `references/deck-map.md` | Tecla, `data-title`, componentes, rangos del modal, inventario SVG y contrato de animación. | Antes de tocar estructura o teclado. |
 | `references/narrative.md` | Tesis, audiencia, arco de 6 actos, recursos retóricos, riesgos y cues de animación. | Antes de cambiar el argumento. |
 | `references/design-system.md` | Tokens, tipografía, componentes, recetas de gráficos, sistema de animación, chrome y teclado. | Antes de crear o rediseñar una lámina. |
+| `references/legibilidad.md` | Piso de 12 px, excepciones, tablas, gráficos y cómo medir con `legibility:audit`. | Antes de aprobar una lámina con texto pequeño o una tabla densa. |
+| `references/bitacora-estilo.md` | Decisiones visuales y su motivo: qué cambió, en qué deck y qué regla actualizó. | Al cerrar una corrección de estilo o antes de repetir una discusión. |
 | `references/audit.md` | Bugs, inconsistencias, decisiones y backlog priorizado. | Antes de publicar o heredar el deck. |
 | `references/replication.md` | Proceso para replicar el sistema en otro tema: ruta `deck.json → build`, QA y criterios de cierre. | Al empezar un deck nuevo. |
 | `references/new-deck-playbook.md` | Guía operativa de cero a deck: tema, tesis, acts, fuentes, spec, build y QA. | Al empezar un deck nuevo. |
@@ -108,6 +113,7 @@ deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
 | `scripts/deck-all.mjs` | Build + check de todos los decks. | Antes de commit o push. |
 | `scripts/repo-check.mjs` | Valida estructura, metadata, assets y limpieza de git. | Antes de publicar el repo. |
 | `scripts/title-audit.mjs` | Auditoría de títulos llanos. | Antes de emitir o al pulir copy. |
+| `scripts/legibility-audit.mjs` | Mide el texto renderizado a 1366×768 y marca lo que baja de 12 px. | Antes de emitir o al tocar tablas, leyendas y anotaciones. |
 | `scripts/build-site.mjs` | Genera el índice de GitHub Pages y copia los decks. | En CI o al publicar. |
 | `scripts/lib/*.mjs` | Librería del pipeline: `util`, `decks`, `spec`, `renderers`, `shell`, `docs`. | Al extender el pipeline. |
 | `references/titles.md` | Reglas de voz y títulos llanos. | Antes de escribir o corregir un titular. |
@@ -225,6 +231,19 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     `monthly-subsidy.md` y `deck-spec.md` §3.6b). El renderer produce el
     encabezado de dos niveles y el validador frena aritmética mala o una columna
     de volumen que no varía. No vuelvas a `raw` para este patrón.
+24. **Piso de legibilidad: 12 px a 1366×768.** Ningún texto funcional —títulos,
+    bajadas, etiquetas, tablas, leyendas, notas de método o números dentro de
+    barras— puede renderizar por debajo de 12 px. El ideal es 14 px. Las únicas
+    excepciones son las fuentes al pie y el chrome de navegación. Si no cabe,
+    se acorta la etiqueta, se elimina una columna o se cambia el gráfico; nunca
+    se reduce la letra. Mide con `npm run legibility:audit -- <deck>` y lee
+    `references/legibilidad.md`.
+25. **La skill evoluciona con cada corrección.** Ninguna edición termina en el
+    HTML: si el cambio enseña una regla nueva (un tamaño, una etiqueta que
+    sobra, un patrón de tabla, un gráfico que no funciona), actualiza
+    `SKILL.md`, `design-system.md` o `legibilidad.md`, y registra la decisión
+    con fecha y motivo en `references/bitacora-estilo.md`. La meta no es solo
+    dejar el deck correcto: es que la próxima edición no repita el error.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 
@@ -362,8 +381,12 @@ actúa según la respuesta:
    resuelve un patrón, llévalo al CSS/JS canónico y, si aplica, al renderer de
    `scripts/lib/renderers.mjs` y al esquema de `deck.json`. Un componente nuevo
    nace en el canónico; no se deja solo en una lámina.
+4. **¿La regla de estilo cambió?** Si el ajuste enseña un piso de tamaño, una
+   etiqueta que sobra, una tabla que se lee mal o un gráfico que confunde,
+   actualiza `design-system.md` o `legibilidad.md` y registra la decisión con
+   fecha y motivo en `bitacora-estilo.md`.
 
-Si la respuesta a las tres es “no”, dilo explícitamente al cerrar el trabajo.
+Si la respuesta a las cuatro es “no”, dilo explícitamente al cerrar el trabajo.
 La meta no es solo dejar el deck correcto: es que la próxima edición sea más
 rápida y consistente.
 

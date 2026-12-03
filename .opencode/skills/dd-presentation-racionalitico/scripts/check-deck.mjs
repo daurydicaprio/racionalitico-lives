@@ -105,6 +105,20 @@ for (let i = 1; i < Math.min(6, sectionBodies.length); i += 1) {
     );
   }
 }
+if (sectionBodies[0] && /class="footnote\b/.test(sectionBodies[0])) {
+  warnings.push(
+    'La portada no lleva footnote: deja el tema y el período; si el dato importa, va en el subtítulo o en una lámina de datos.'
+  );
+}
+const kickerSlides = [];
+sectionBodies.forEach((body, index) => {
+  if (/class="[^"]*kicker\b/.test(body)) kickerSlides.push(index + 1);
+});
+if (kickerSlides.length > 0) {
+  warnings.push(
+    `Micro-etiquetas (kicker) en lámina(s) ${kickerSlides.join(', ')}; el estilo pide que el titular arranque solo.`
+  );
+}
 
 if (slides.length === 0) {
   errors.push('No se encontró ninguna <section class="slide">.');
@@ -389,7 +403,10 @@ if (existsSync(specFile)) {
             errors.push(`Lámina ${pad(i + 1)}: fuente "${id}" no existe en deck.json → sources.`);
           }
         }
-        if (refs.length === 0 && !s.footnote && i >= 6) uncovered += 1;
+        // Cierre, fuentes y portada no llevan dato propio: el cierre remata y
+        // la lámina de fuentes es la fuente. Solo se exige cita desde la 07.
+        const sinDato = ['closing', 'sources', 'cover'].includes(s.type);
+        if (refs.length === 0 && !s.footnote && !sinDato && i >= 6) uncovered += 1;
       }
       if (uncovered > 0) {
         warnings.push(`${uncovered} lámina(s) sin fuente ni footnote en deck.json.`);

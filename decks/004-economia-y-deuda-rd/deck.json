@@ -200,8 +200,7 @@
       ],
       "copy": {
         "headline": "ECONOMÍA Y\n**DEUDA RD**",
-        "sub": "2000 — 2026",
-        "footnote": "Todas las fuentes en la descripción."
+        "sub": "2000 — 2026"
       }
     },
     {
@@ -214,7 +213,6 @@
       "data": "—",
       "visual": "Tesis con isotipo a la derecha.",
       "animation": "Entrada estándar.",
-      "footnote": "Racionalítico · Análisis basado en cifras oficiales.",
       "copy": {
         "lines": [
           "EL DATO",
@@ -233,7 +231,6 @@
       "data": "—",
       "visual": "Declaración a sangre.",
       "animation": "Entrada estándar.",
-      "footnote": "Comparación justa exige igual métrica y contexto.",
       "copy": {
         "lines": [
           "Un relato se repite.",

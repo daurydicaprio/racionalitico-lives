@@ -88,7 +88,10 @@ fallback del sistema. Ver audit P0-6.
 Reglas:
 
 - Una sola idea acentuada por lámina.
-- No bajar de `.78rem` en texto de cuerpo ni de 12 px en SVG (a escala final).
+- **Piso de legibilidad:** todo texto funcional mide ≥12 px a 1366×768; el
+  cuerpo ideal es `.78rem` (12.5 px) o más. Las fuentes al pie y el chrome son
+  la única excepción. No se baja el tamaño para que quepa: se acorta, se
+  elimina o se cambia el gráfico. Ver `legibilidad.md`.
 - Los títulos no deben pasar de 2 líneas; `.title` está limitado a 32ch.
 - `.big-num` siempre con unidad y periodo cuando aplique.
 
@@ -107,11 +110,15 @@ Reglas:
 4. **La fuente va en una línea.** Máximo ~110 caracteres. La cita mínima
    (organización, año) vive en la lámina; el detalle metodológico, la URL y la
    fórmula viven en `FUENTES.md`. Sin URL en `FUENTES.md`, la cifra no entra.
-5. **Sin microcopy decorativo.** Nada de footlines, remates, kickers ni
+5. **Sin microcopy decorativo.** Nada de footlines, remates, micro-etiquetas ni
    etiquetas pequeñas dentro del área del título. Las únicas letras pequeñas
-   permitidas identifican un dato dentro de un gráfico o una tabla.
+   permitidas identifican un dato dentro de un gráfico o una tabla, y aun así
+   respetan el piso de 12 px.
 6. **Aire entre datos.** Las filas de `hbars` y las tablas necesitan separación
    visible; si se ven pegadas, sube el `gap` antes de reducir la tipografía.
+7. **Nada se arregla reduciendo la letra.** Si una tabla, leyenda o anotación
+   no cabe, se acorta la etiqueta, se quita una columna o se cambia el gráfico.
+   Ejecuta `npm run legibility:audit -- <deck>` antes de aprobar la lámina.
 
 ## 4. Layout
 
@@ -452,9 +459,9 @@ sin líneas, con fondo `--surface` y radio grande.
 
 - `.choice-grid`: 2 columnas, gap 22–40 px.
 - `.choice`: `--surface`, radio 12–18 px, padding 22–34 px, texto a la izquierda.
-- `.choice-kicker`: mono 0.72–0.85rem/800, uppercase, `--muted`.
+- `.choice-label`: mono 0.75rem/800, uppercase, `--muted`.
 - `.choice-num`: `clamp(2.6rem, 4.6vw, 4.2rem)`, 900, tabular.
-- `.choice--accent`: la opción elegida; kicker y cifra en `--accent`.
+- `.choice--accent`: la opción elegida; la etiqueta y la cifra en `--accent`.
 - Debajo, un `.statement` de una o dos líneas cierra la disyuntiva. La cifra
   12.8 % significa **demanda no cubierta / menos horas de luz**, no clientes sin
   servicio.
@@ -512,10 +519,10 @@ y período; 02–06 se copian verbatim:
    tres cifras + cierre.
 
 La 02 no se rediseña: es el layout aprobado. La 03 usa el mismo tratamiento de
-declaración, no una composición nueva. Las láminas 02–06 no llevan rojo, kicker
-ni footline, y 04–06 se invierten con el tema. **No reordenar, no sustituir y no
-añadir texto pequeño decorativo.** `check-deck.mjs` verifica las teclas
-`1 2 ~ ¬ § j` y que la apertura 02–06 no tenga footlines.
+declaración, no una composición nueva. Las láminas 02–06 no llevan rojo,
+micro-etiquetas ni footline, y 04–06 se invierten con el tema. **No reordenar,
+no sustituir y no añadir texto pequeño decorativo.** `check-deck.mjs` verifica
+las teclas `1 2 ~ ¬ § j` y que la apertura 02–06 no tenga footlines.
 
 
 ### 5.25 Ejemplo cotidiano kW vs kWh (lámina 08)
@@ -569,7 +576,7 @@ blanca; en light, blanco con tinta negra. No es un fondo negro fijo.
   líneas (manipulación, datos sesgados, mentiras viles, ignorancia colectiva);
   a la derecha el lockup vertical (badge de puños cruzados + wordmark Toy'
   Jalto). El modificador acerca frases y logo al centro óptico; no volver al
-  grid ancho 1.35fr/0.65fr. Sin kicker, sin footline.
+  grid ancho 1.35fr/0.65fr. Sin micro-etiquetas, sin footline.
 - **05 · La mentira colectiva (`§`)** — `.noir-main--stack`: titular, bajada,
   tres pasos sin numeritos y cierre. Pie con Racionalítico (isotipo + texto) ·
   X grande · Toy' Jalto (badge + wordmark).
@@ -618,7 +625,7 @@ blanca; en light, blanco con tinta negra. No es un fondo negro fijo.
 Dos `.unit-panel` dentro de `.unit-split`: **POTENCIA · kW** (grifo/caudal) y
 **ENERGÍA · kWh** (balde). El contraste es velocidad vs cantidad.
 
-- `.unit-kicker`: mono .86rem/800, `--accent-text`, uppercase.
+- `.unit-label`: mono .86rem/800, `--accent-text`, uppercase.
 - `.unit-svg`: alto `clamp(175px, 25vh, 268px)`; el SVG ocupa 100 %. El bloque
   `.unit-split` se limita a `940px` y cada `.unit-panel` a `390px` para que los
   paneles no se separen ni pierdan el aire central.
@@ -1237,8 +1244,9 @@ Variantes:
 - `.stmt` — fondo del tema; líneas blancas/negras y última en `--accent`.
 - `.stmt--panel` — panel rojo a sangre con radio; primera línea `.paper`
   (blanco) y segunda `.ink` (negro). Nota al pie en negro translúcido. Puede
-  llevar `.stmt-kicker` arriba y `.stmt-metrics` (tres cifras) debajo del copy.
-- `.stmt--number` — `.stmt-kicker` mono + `.stmt-bignum` rojo + `.stmt-sub`.
+  llevar `.stmt-metrics` (tres cifras) debajo del copy.
+- `.stmt--number` — `.stmt-bignum` rojo + `.stmt-sub`; sin micro-etiqueta
+  encima.
 - **Declaración en panel rojo (18):** estructura
   `.slide--stmt slide--panel` + `.stmt--panel`; el copy va en `.paper`/`.ink`
   y el énfasis en blanco. Sirve para interrumpir el ritmo sin añadir un

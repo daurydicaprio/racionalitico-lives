@@ -265,7 +265,9 @@ function monthly(slide) {
   const groupHeads = groups
     .map((group) => {
       const cols = Array.isArray(group.columns) ? group.columns : [];
-      const unit = group.unit ? `<span>${rich(group.unit)}</span>` : '';
+      // La unidad va en la misma línea del encabezado, a tamaño legible.
+      // Antes era un <span> a 0.72em: a 1366 px quedaba en 6.5 px.
+      const unit = group.unit ? ` · ${rich(group.unit)}` : '';
       const align = ['left', 'center', 'right'].includes(group.align)
         ? group.align
         : 'center';
@@ -277,8 +279,9 @@ function monthly(slide) {
 
   const columnHeads = columns
     .map((col) => {
+      // Igual que la unidad de grupo: la subetiqueta se lee a tamaño de tabla.
       const sub = col && typeof col === 'object' && col.sub
-        ? `<span>${rich(col.sub)}</span>`
+        ? ` · ${rich(col.sub)}`
         : '';
       return `<th${alignOf(col)}>${rich(labelOf(col) || '')}${sub}</th>`;
     })
@@ -640,7 +643,7 @@ function bars(slide) {
 
   const legend = series.length
     ? `        <div class="chart-legend anim d2" style="max-width: 820px;">
-${series.map((s, i) => `          <div class="mono" style="font-size: .72rem; font-weight: 800; color: ${toneColor(SERIES_ORDER[i % SERIES_ORDER.length], i)};">${esc(s)}</div>`).join('\n')}
+${series.map((s, i) => `          <div class="mono" style="font-size: .75rem; font-weight: 800; color: ${toneColor(SERIES_ORDER[i % SERIES_ORDER.length], i)};">${esc(s)}</div>`).join('\n')}
         </div>
 `
     : '';
@@ -1626,9 +1629,9 @@ function sources(slide, ctx) {
   const per = Math.max(1, Math.ceil(list.length / cols));
   const groups = Array.from({ length: cols }, (_, i) => list.slice(i * per, (i + 1) * per));
   const compact = c.compact === true;
-  const orgStyle = compact ? 'font-size: .70rem; line-height: 1.2;' : 'font-size: .78rem;';
+  const orgStyle = compact ? 'font-size: .75rem; line-height: 1.2;' : 'font-size: .78rem;';
   const titleStyle = compact
-    ? 'margin-top: 1px; font-size: .72rem; line-height: 1.2;'
+    ? 'margin-top: 1px; font-size: .75rem; line-height: 1.2;'
     : 'margin-top: 2px; font-size: .84rem; line-height: 1.35;';
   const gapY = compact ? (cols >= 4 ? 5 : 8) : (cols >= 5 ? 6 : cols === 4 ? 10 : cols === 3 ? 8 : 11);
   const gapX = compact ? (cols >= 5 ? 16 : cols === 4 ? 20 : 30) : (cols >= 5 ? 18 : cols === 4 ? 22 : cols === 3 ? 30 : 48);

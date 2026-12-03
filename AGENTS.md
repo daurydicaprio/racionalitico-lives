@@ -42,6 +42,14 @@ docs/                          # reglas de repo, ciclo de vida y títulos
    `data/README.md`.
 10. **No renombres `data-key` ni reordenes láminas sin actualizar contador,
     modal y rangos de teclas.**
+11. **Piso de legibilidad: 12 px a 1366×768.** Ningún texto funcional por
+    debajo: títulos, bajadas, etiquetas, tablas, leyendas y números dentro de
+    gráficos. Fuentes al pie y chrome son la única excepción. Si no cabe, se
+    acorta o se elimina; no se reduce la letra. Ejecuta
+    `npm run legibility:audit -- <deck>`.
+12. **La skill evoluciona con cada corrección.** Si un ajuste enseña una regla
+    nueva, actualiza `SKILL.md`, `design-system.md` o `legibilidad.md` y
+    registra la decisión en `references/bitacora-estilo.md`.
 
 ## Ciclo de vida
 
@@ -52,9 +60,12 @@ Al cerrar cualquier edición, pregunta:
 
 1. ¿Cambió una cifra o una fuente? → actualiza `FUENTES.md` y `data/`.
 2. ¿Cambió el orden, una tecla o un título? → reconstruye y valida.
-3. ¿Es una corrección de una emisión ya publicada? → ejecuta
+3. ¿Cambió una regla de estilo o apareció texto pequeño? → actualiza
+   `legibilidad.md` / `design-system.md` y ejecuta
+   `npm run legibility:audit -- <deck>`.
+4. ¿Es una corrección de una emisión ya publicada? → ejecuta
    `npm run deck:revise -- <deck> --note "..." --slides 14,22`.
-4. ¿Se va a emitir ahora? → ejecuta `npm run deck:issue -- <deck> --date ...`.
+5. ¿Se va a emitir ahora? → ejecuta `npm run deck:issue -- <deck> --date ...`.
 
 Estados: `draft → review → ready → published → archived`.
 
@@ -67,6 +78,7 @@ npm run deck:new -- 006-slug "Título" --period "2026–2027"
 npm run deck:build -- 002
 npm run deck:check -- 002
 npm run deck:qa -- 002 --shots 1,4
+npm run legibility:audit -- 002
 npm run deck:all
 npm run repo:check
 npm run site:build
@@ -79,4 +91,6 @@ npm run site:build
 - `docs/titulos.md` — voz y títulos llanos.
 - `docs/publicacion.md` — GitHub Pages y releases.
 - `.opencode/skills/dd-presentation-racionalitico/SKILL.md` — sistema visual.
+- `.opencode/skills/dd-presentation-racionalitico/references/legibilidad.md` — piso de 12 px.
+- `.opencode/skills/dd-presentation-racionalitico/references/bitacora-estilo.md` — decisiones de estilo.
 - `.opencode/skills/investigacion-fuentes/SKILL.md` — fuentes y verificación.

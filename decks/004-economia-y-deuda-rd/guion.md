@@ -64,7 +64,6 @@
 - **Visual:** Tesis con isotipo a la derecha.
 - **Animación:** Entrada estándar.
 - **Fuente:** —
-- **Footnote:** Racionalítico · Análisis basado en cifras oficiales.
 
 ### 03 · Método
 
@@ -75,7 +74,6 @@
 - **Visual:** Declaración a sangre.
 - **Animación:** Entrada estándar.
 - **Fuente:** —
-- **Footnote:** Comparación justa exige igual métrica y contexto.
 
 ### 04 · Toy' Jalto
 

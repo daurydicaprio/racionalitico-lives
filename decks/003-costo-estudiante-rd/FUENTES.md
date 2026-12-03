@@ -10,11 +10,13 @@
 ## Cobertura
 
 - **Láminas:** 39
-- **Con fuente o footnote:** 36 / 39
-- **Sin fuente:** 3
+- **Con fuente o footnote:** 34 / 39
+- **Sin fuente:** 5
 
 | # | Lámina | Estado |
 |---:|---|---|
+| 02 | Tesis | Falta fuente o footnote |
+| 03 | Método | Falta fuente o footnote |
 | 04 | Toy' Jalto | Falta fuente o footnote |
 | 05 | La mentira colectiva | Falta fuente o footnote |
 | 38 | Racionalítico | Falta fuente o footnote |

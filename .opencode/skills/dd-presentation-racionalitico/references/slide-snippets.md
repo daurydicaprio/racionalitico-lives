@@ -505,13 +505,13 @@ en el shell.
 ```html
 <div class="split unit-split anim d1">
   <div class="unit-panel">
-    <div class="unit-kicker">POTENCIA · kW</div>
+    <div class="unit-label">POTENCIA · kW</div>
     <div class="unit-svg"><!-- SVG grifo + chorro --></div>
     <div class="unit-big">La velocidad con que gastas.</div>
     <div class="unit-eq">1 kW = 1,000 W</div>
   </div>
   <div class="unit-panel">
-    <div class="unit-kicker">ENERGÍA · kWh</div>
+    <div class="unit-label">ENERGÍA · kWh</div>
     <div class="unit-svg"><!-- SVG balde + agua --></div>
     <div class="unit-big">La cantidad que pagas.</div>
     <div class="unit-eq">1 kWh = 1,000 W × 1 h</div>
