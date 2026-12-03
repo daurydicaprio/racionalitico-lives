@@ -254,6 +254,11 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     la conversión (`140.32/bbl ÷ 42 gal`) o muestra la unidad junto al número.
     Un encabezado como «Costo/regular» se sustituye por «Costo imp. ÷ regular»
     y se explica en la bajada.
+28. **Los rótulos finales de una línea no se pisan.** El renderer de `line`
+    separa solo los bloques (nombre + valor) cuando dos series terminan cerca;
+    no ajustes píxeles a mano. `endLabelDy` queda para un empujón fino. Si ni
+    así caben, apaga `endLabels` y deja que la leyenda nombre las series. Un
+    rótulo encima de otro, o de su propio valor, se lee como error de dibujo.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 

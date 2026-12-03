@@ -1127,6 +1127,7 @@ function normalizeSeries(c) {
       tone: s.tone || SERIES_ORDER[i % SERIES_ORDER.length],
       dashed: !!s.dashed,
       showValues: s.showValues,
+      endLabelDy: s.endLabelDy,
     }));
   } else if (Array.isArray(c.lines)) {
     series = c.lines.map((s, i) => ({
@@ -1135,6 +1136,7 @@ function normalizeSeries(c) {
       tone: s.tone || SERIES_ORDER[i % SERIES_ORDER.length],
       dashed: !!s.dashed,
       showValues: s.showValues,
+      endLabelDy: s.endLabelDy,
     }));
   } else if (c.series && typeof c.series === 'object') {
     labels = Array.isArray(c.series.labels) ? c.series.labels : labels;
@@ -1144,6 +1146,7 @@ function normalizeSeries(c) {
       tone: c.series.tone || 'text',
       dashed: !!c.series.dashed,
       showValues: c.series.showValues,
+      endLabelDy: c.series.endLabelDy,
     }];
   } else if (Array.isArray(c.values)) {
     series = [{
@@ -1322,18 +1325,46 @@ function line(slide) {
     }).filter(Boolean).join('\n');
   }).join('\n');
 
-  const endLabels = c.endLabels
+  // Rótulos finales: se separan solos cuando dos series terminan cerca.
+  // `endLabelDy` queda como ajuste fino opcional en píxeles del viewBox.
+  const endLabelItems = c.endLabels
     ? g.series.map((series, si) => {
       const i = series.values.length - 1;
-      if (calloutKeys.has(`${si}:${i}`)) return '';
+      if (calloutKeys.has(`${si}:${i}`)) return null;
       const v = series.values[i];
-      const label = series.label
-        ? `            <text x="${(g.x(i) + 10).toFixed(1)}" y="${(g.y(v) - 4).toFixed(1)}" fill="${toneColor(series.tone, si)}" font-size="11" font-weight="900" class="mono">${esc(series.label)}</text>\n`
-        : '';
-      const valueY = series.label ? g.y(v) + 10 : g.y(v) + 4;
-      return `${label}            <text x="${(g.x(i) + 10).toFixed(1)}" y="${valueY.toFixed(1)}" fill="var(--muted)" font-size="10" class="mono">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
-    }).filter(Boolean).join('\n')
-    : '';
+      return { series, si, v, y: g.y(v), dy: Number(series.endLabelDy) || 0 };
+    }).filter(Boolean)
+    : [];
+
+  // Cada bloque (rótulo + valor) ocupa ~14 px; 28 px de centro a centro deja aire.
+  const MIN_END_GAP = 28;
+  const ordered = [...endLabelItems].sort((a, b) => (a.y + a.dy) - (b.y + b.dy));
+  for (let k = 1; k < ordered.length; k += 1) {
+    const prev = ordered[k - 1];
+    const cur = ordered[k];
+    const prevCenter = prev.y + prev.dy;
+    const curCenter = cur.y + cur.dy;
+    if (curCenter - prevCenter < MIN_END_GAP) {
+      cur.dy += prevCenter + MIN_END_GAP - curCenter;
+    }
+  }
+  // Si el grupo se sale por abajo, se sube entero.
+  const lastEnd = ordered[ordered.length - 1];
+  if (lastEnd) {
+    const floor = g.H - g.bottom + 4;
+    const overflow = lastEnd.y + lastEnd.dy + 10 - floor;
+    if (overflow > 0) {
+      for (const item of ordered) item.dy -= overflow;
+    }
+  }
+
+  const endLabels = endLabelItems.map(({ series, si, v, dy }) => {
+    const label = series.label
+      ? `            <text x="${(g.x(series.values.length - 1) + 10).toFixed(1)}" y="${(g.y(v) - 4 + dy).toFixed(1)}" fill="${toneColor(series.tone, si)}" font-size="11" font-weight="900" class="mono">${esc(series.label)}</text>\n`
+      : '';
+    const valueY = (series.label ? g.y(v) + 10 : g.y(v) + 4) + dy;
+    return `${label}            <text x="${(g.x(series.values.length - 1) + 10).toFixed(1)}" y="${valueY.toFixed(1)}" fill="var(--muted)" font-size="10" class="mono">${esc(formatNum(v))}${c.unit ? esc(c.unit) : ''}</text>`;
+  }).join('\n');
 
   const legend = multi
     ? `        <div class="rc-legend anim d2">

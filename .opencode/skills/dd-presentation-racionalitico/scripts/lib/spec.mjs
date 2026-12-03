@@ -185,7 +185,8 @@ export function validateSpec(spec) {
       }
     }
 
-    if (slide.source.length === 0 && !slide.footnote && slide.index > 6) {
+    const sinDato = ['closing', 'sources', 'cover'].includes(slide.type);
+    if (slide.source.length === 0 && !slide.footnote && !sinDato && slide.index > 6) {
       warnings.push(`${label}: sin fuente ni footnote.`);
     }
     if (slide.index >= 2 && slide.index <= 6 && slide.footnote) {

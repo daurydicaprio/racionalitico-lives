@@ -191,7 +191,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 22 · La ADP tiene secuestrados a 2 millones de niños; 25 · El paro costó RD$4,471 millones; 29 · ¿Quién decide las clases?; 30 · La culpa no es del niño; 32 · Los que más pierden son los más pobres
+- **Láminas:** 01 · Portada; 22 · La ADP tiene secuestrados a 2 millones de niños; 25 · El paro costó RD$4,471 millones; 29 · ¿Quién decide las clases?; 30 · La culpa no es del niño; 32 · El paro golpea a 1.4 millones
 - **Notas:** Matrícula pública: 2,062,061 estudiantes. Docentes en servicio: 143,913.
 
 ### MINERD-ANUARIO-2025 · MINERD — Oficina de Planificación
@@ -275,7 +275,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 23 · El monitor de EDUCA; 24 · Uno de cada tres días sin clases; 27 · Anatomía de un paro; 32 · Los que más pierden son los más pobres; 33 · La educación es un derecho fundamental
+- **Láminas:** 23 · El monitor de EDUCA; 24 · Uno de cada tres días sin clases; 27 · Anatomía de un paro; 32 · El paro golpea a 1.4 millones; 33 · La educación es un derecho fundamental
 - **Notas:** Hasta noviembre de 2025 se perdió 36.6% de las horas de clases por huelgas y asambleas. Paros en Duarte, Monseñor Nouel, Azua, Santo Domingo, San Juan, Tenares, San Pedro de Macorís y Barahona. Calendario 2025–26: 191 días y 1,528 horas.
 
 ### FENAPMAES-2025 · Fenapmaes / Diario Libre
@@ -289,7 +289,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 32 · Los que más pierden son los más pobres
+- **Láminas:** 32 · El paro golpea a 1.4 millones
 - **Notas:** 1.4 millones de estudiantes y 4,800 centros afectados en el primer cuatrimestre. Regiones del sur, las más afectadas.
 
 ### MINERD-PAROS-2026 · MINERD

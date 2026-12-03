@@ -510,7 +510,9 @@ Serie de línea. Acepta tres formatos de datos:
 - `events`: `[{ "index": 4, "label": "FEB 2022", "date": "reapertura" }]` →
   línea vertical y rótulo bajo el eje.
 - `callouts`: `[{ "series": 0, "index": 3, "value": "38.9%", "label": "pico" }]`.
-- `endLabels: true` rotula cada serie a la derecha (reserva 142 px).
+- `endLabels: true` rotula cada serie a la derecha (reserva 142 px). Si dos
+  series terminan cerca, usa `endLabelDy` en cada serie para separar el rótulo
+  en vertical (p. ej. `-9` y `13`).
 - `highlight`: índice resaltado; `highlightSeries`: serie del punto final.
 - `pulse: true`: añade un anillo al punto resaltado (o al último de la serie
   resaltada). Es el único bucle de la lámina.

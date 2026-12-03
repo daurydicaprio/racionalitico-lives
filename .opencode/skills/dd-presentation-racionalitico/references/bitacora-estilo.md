@@ -131,3 +131,25 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   la lámina 23; y «producto refinado» no era la magnitud del 109% (ese es el
   costo importado en RD$/galón).
 - **Regla:** `SKILL.md` §3 reglas 26–27; `design-system.md` §3.8; esta bitácora.
+
+---
+
+## 2026-12-03 — 003: citas tapadas y rótulos finales
+
+- **Decks:** 003.
+- **Cambio:** se eliminaron las conclusiones que ocupaban `copy.footnote` en
+  paneles y statements (10, 22, 29, 33, 34, 28, 36, 37), y volvió a verse la
+  cita de `slide.footnote`; se fusionaron 20 remates `note`/`insight` con la
+  bajada; se quitaron 6 kickers invisibles; la columna 18 pasó a «PISA vs RD»;
+  la lámina 31 se fusionó; la 32 cambió a «El paro golpea a 1.4 millones»
+  porque no había métrica de pobreza; y se corrigió la viñeta vacía de la 4
+  (`.noir-lines > span`, no `.noir-lines span`).
+- **Rótulos finales:** en 11 y 19 los bloques de nombre + valor se pisaban.
+  `normalizeSeries()` descartaba `endLabelDy`, así que el ajuste nunca llegaba
+  al SVG. Se preservó el campo y, además, `line` ahora separa solo los bloques
+  cuando dos series terminan a menos de 28 px de centro. El ajuste manual
+  dejó de ser necesario.
+- **Motivo:** una conclusión en `copy.footnote` no es una fuente: tapa la cita.
+  Un rótulo encima de otro se lee como error. La separación automática evita
+  que cada deck dependa de píxeles adivinados.
+- **Regla:** `SKILL.md` §3 regla 28; `deck-spec.md` §3.4; esta bitácora.

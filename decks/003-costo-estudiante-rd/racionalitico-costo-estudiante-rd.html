@@ -2662,8 +2662,8 @@
       letter-spacing: -0.02em;
       color: var(--noir-body);
     }
-    .noir-lines span { display: block; }
-    .noir-lines span::before {
+    .noir-lines > span { display: block; }
+    .noir-lines > span::before {
       content: "";
       display: inline-block;
       width: 0.5em;
@@ -3492,7 +3492,7 @@
     <section class="slide" data-key="%" data-title="El 4% solo se cumplió en 2020">
       <div class="stage stage--data">
         <h2 class="title anim">El 4% <span class="accent">solo</span> se cumplió en 2020.</h2>
-        <p class="sub anim d1">Gasto del MINERD como % del PIB. La meta era 4%.</p>
+        <p class="sub anim d1">Gasto del MINERD como % del PIB. En 2020 el PIB cayó 12.8%: el 4.51% es aritmética de la crisis, no esfuerzo fiscal.</p>
         <div class="chart-wrap anim d1" style="max-width: 1060px;">
           <svg viewBox="0 0 900 360" width="100%" height="auto" role="img" aria-label="El 4% **solo** se cumplió en 2020.">
             <line x1="70" y1="40.0" x2="842" y2="40.0" stroke="var(--border)" stroke-dasharray="3 6"/>
@@ -3533,7 +3533,6 @@
 
           </svg>
         </div>
-        <p class="sub anim d2" style="margin-top: 12px; font-size: .86rem;">En 2020 el PIB cayó 12.8%: el 4.51% es aritmética de la crisis, no esfuerzo fiscal.</p>
         <p class="footnote anim d2">Fuente: MINERD, Informe sobre Eficiencia del Gasto Educativo 2013–2025. Gasto del MINERD como % del PIB nominal. Corte: 2025.</p>
       </div>
     </section>
@@ -3542,7 +3541,7 @@
     <section class="slide" data-key="3" data-title="29 años, una vez">
       <div class="stage stage--data">
         <h2 class="title anim">29 años, <span class="accent">una vez</span>.</h2>
-        <p class="sub anim d1">La ley existe desde 1997. El 4% se cumplió en 2020, cuando el PIB cayó.</p>
+        <p class="sub anim d1">La ley existe desde 1997; el 4% se cumplió en 2020, cuando el PIB cayó. No falta ley: falta ejecución.</p>
         <div class="kpi-strip">
           <div class="kpi anim">
             <div class="kpi-label">Ley 66-97</div>
@@ -3565,7 +3564,6 @@
             <div class="kpi-sub">2013–2024</div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .9rem;">El 4% no es una meta incumplida por falta de ley: es una ley incumplida por falta de ejecución.</p>
         <p class="footnote anim d2">RD$49,493M no ejecutados entre 2013 y 2024 (MINERD, Índice de Ejecución Presupuestaria). Corte: 2024.</p>
       </div>
     </section>
@@ -3582,7 +3580,7 @@
           <div class="stmt-metric"><b>339</b><span>PISA matemática 2025</span></div>
           <div class="stmt-metric"><b>91%</b><span>bajo el mínimo en matemática</span></div>
         </div>
-        <p class="stmt-foot anim d2">El gasto subió; el aprendizaje no.</p>
+        <p class="stmt-foot anim d2">Gasto: MINERD, 2013–2025. PISA 2025: RD 339 en matemática; 91% por debajo del nivel 2. OCDE: 463.</p>
       </div>
     </section>
 
@@ -3590,7 +3588,7 @@
     <section class="slide" data-key="z" data-title="Once años para 11 puntos">
       <div class="stage stage--data">
         <h2 class="title anim">Once años para <span class="accent">11 puntos</span>.</h2>
-        <p class="sub anim d1">PISA: matemática pasó de 327.7 (2015) a 339 (2025). Lectura sigue por debajo de 2015.</p>
+        <p class="sub anim d1">PISA: matemática pasó de 327.7 (2015) a 339 (2025); la OCDE promedia 472. Lectura sigue por debajo de 2015.</p>
         <div class="chart-wrap anim d1" style="max-width: 1060px;">
           <svg viewBox="0 0 900 360" width="100%" height="auto" role="img" aria-label="Once años para **11 puntos**.">
             <line x1="70" y1="40.0" x2="758" y2="40.0" stroke="var(--border)" stroke-dasharray="3 6"/>
@@ -3619,8 +3617,8 @@
 
             <text x="768.0" y="143.1" fill="var(--text)" font-size="11" font-weight="900" class="mono">Lectura</text>
             <text x="768.0" y="157.1" fill="var(--muted)" font-size="10" class="mono">346 pts</text>
-            <text x="768.0" y="165.1" fill="var(--accent)" font-size="11" font-weight="900" class="mono">Matemática</text>
-            <text x="768.0" y="179.1" fill="var(--muted)" font-size="10" class="mono">339 pts</text>
+            <text x="768.0" y="171.1" fill="var(--accent)" font-size="11" font-weight="900" class="mono">Matemática</text>
+            <text x="768.0" y="185.1" fill="var(--muted)" font-size="10" class="mono">339 pts</text>
             <text x="768.0" y="95.8" fill="var(--muted)" font-size="11" font-weight="900" class="mono">Ciencias</text>
             <text x="768.0" y="109.8" fill="var(--muted)" font-size="10" class="mono">361 pts</text>
             <text x="70.0" y="334" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700" class="mono">2015</text>
@@ -3635,7 +3633,6 @@
           <div class="rc-legend-item"><span class="rc-legend-swatch" style="background: var(--accent);"></span>Matemática</div>
           <div class="rc-legend-item"><span class="rc-legend-swatch" style="background: var(--muted);"></span>Ciencias</div>
         </div>
-        <p class="sub anim d2" style="margin-top: 12px; font-size: .86rem;">OCDE 2022: 472 en matemática. La brecha es de 133 puntos.</p>
         <p class="footnote anim d2">Fuente: OCDE, PISA 2015–2025. Puntajes de República Dominicana. Corte: 2025.</p>
       </div>
     </section>
@@ -3644,7 +3641,7 @@
     <section class="slide" data-key="0" data-title="9 de cada 10 no llegan al mínimo">
       <div class="stage stage--data">
         <h2 class="title anim">9 de cada 10 <span class="accent">no llegan al mínimo</span>.</h2>
-        <p class="sub anim d1">PISA 2025: % de estudiantes por debajo del nivel 2.</p>
+        <p class="sub anim d1">PISA 2025: % por debajo del nivel 2. Solo 9 de cada 100 resuelven problemas reales de matemática.</p>
         <div class="hbars anim d1">
           <div class="hbar">
             <div class="hbar-label">Matemática<small>Nivel 2 es el mínimo</small></div>
@@ -3662,7 +3659,6 @@
             <div class="hbar-val">74%</div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .88rem;">Solo <span class="accent">9 de cada 100</span> pueden usar la matemática para resolver problemas reales.</p>
         <p class="footnote anim d2">Fuente: OCDE, PISA 2025. Nivel 2 es el mínimo para usar lo aprendido en situaciones reales. Corte: 2025.</p>
       </div>
     </section>
@@ -3671,7 +3667,7 @@
     <section class="slide" data-key="e" data-title="La prueba nacional confirma el 6%">
       <div class="stage stage--data">
         <h2 class="title anim">La prueba nacional confirma el <span class="accent">6%</span>.</h2>
-        <p class="sub anim d1">EDN 2025, 3.º de secundaria: % en nivel satisfactorio.</p>
+        <p class="sub anim d1">EDN 2025, 3.º de secundaria: % en nivel satisfactorio. Es la evaluación del propio sistema, no un examen lejano.</p>
         <div class="hbars anim d1">
           <div class="hbar">
             <div class="hbar-label">Lengua<small>Nivel satisfactorio</small></div>
@@ -3694,7 +3690,6 @@
             <div class="hbar-val">6.0%</div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .88rem;">No es un examen lejano: es la evaluación del propio sistema. <span class="accent">Solo 6 de cada 100</span> llegan a satisfactorio en matemática.</p>
         <p class="footnote anim d2">Fuente: MINERD, Informe nacional EDN 2025, 3.º de secundaria. Nivel satisfactorio. Corte: 2025.</p>
       </div>
     </section>
@@ -3703,7 +3698,7 @@
     <section class="slide" data-key="$" data-title="El promedio esconde la brecha">
       <div class="stage stage--data">
         <h2 class="title anim">El promedio esconde <span class="accent">la brecha</span>.</h2>
-        <p class="sub anim d1">Primaria RD$175,625 · promedio RD$131,051 · secundaria RD$110,661 · inicial RD$106,867.</p>
+        <p class="sub anim d1">Primaria RD$175,625 · inicial RD$106,867: la brecha es RD$68,758 al año, casi 64% más por estudiante.</p>
         <div class="hbars anim d1">
           <div class="hbar">
             <div class="hbar-label">Primaria<small>El costo más alto por estudiante</small></div>
@@ -3726,7 +3721,6 @@
             <div class="hbar-val">RD$106,867</div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .88rem;">La brecha entre inicial y primaria es <span class="accent">RD$68,758 al año</span>: primaria cuesta casi 64% más por estudiante.</p>
         <p class="footnote anim d2">Fuente: MINERD, costo educativo 2025 (promedio simple de inicial, primaria y secundaria). Corte: 2025.</p>
       </div>
     </section>
@@ -3735,7 +3729,7 @@
     <section class="slide" data-key="#" data-title="Casi todo es gasto corriente">
       <div class="stage stage--data">
         <h2 class="title anim">Casi todo es <span class="accent">gasto corriente</span>.</h2>
-        <p class="sub anim d1">90.8% opera; 9.2% invierte.</p>
+        <p class="sub anim d1">90.8% opera; 9.2% invierte: menos de 10 centavos de cada peso van a capital.</p>
         <div class="rc-chart anim d1">
           <div class="rc-chart-head"><div class="rc-chart-title">Presupuesto MINERD 2026</div><div class="rc-chart-value">RD$332,030.6M</div></div>
           <div class="rc-sharebar">
@@ -3755,7 +3749,6 @@
             </div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: 18px; max-width: 82ch;">El margen de inversión es <span class="accent">RD$30,477.0M</span>: menos de 10 centavos de cada peso.</p>
         <p class="footnote anim d2">Fuente: Ley 99-25 (presupuesto aprobado 2026). Corriente RD$301,553.6M; capital RD$30,477.0M.</p>
       </div>
     </section>
@@ -3764,7 +3757,7 @@
     <section class="slide" data-key="@" data-title="La nómina se lleva 55.7%">
       <div class="stage stage--data">
         <h2 class="title anim">La nómina se lleva <span class="accent">55.7%</span>.</h2>
-        <p class="sub anim d1">Transferencias 17.1%, servicios 14.7%, capital 9.2%, materiales 3.3%.</p>
+        <p class="sub anim d1">Transferencias 17.1%, servicios 14.7%, capital 9.2%, materiales 3.3%. La nómina, 56 centavos de cada peso.</p>
         <div class="hbars anim d1">
           <div class="hbar">
             <div class="hbar-label">Remuneraciones<small>RD$184,995M</small></div>
@@ -3792,7 +3785,6 @@
             <div class="hbar-val">3.3%</div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .88rem;">La nómina explica casi <span class="accent">56 centavos de cada peso</span>. El capital, apenas 9 centavos.</p>
         <p class="footnote anim d2">Fuente: DIGEPRES, clasificación por objeto del gasto 2026. Remuneraciones RD$184,995.4M; transferencias RD$56,919.4M; servicios RD$48,761.2M; capital RD$30,477.0M; materiales RD$10,877.5M.</p>
       </div>
     </section>
@@ -3850,10 +3842,10 @@
     <section class="slide" data-key="*" data-title="RD paga más que Chile y aprende menos">
       <div class="stage stage--data">
         <h2 class="title anim">RD paga más que Chile y <span class="accent">aprende menos</span>.</h2>
-        <p class="sub anim d1">Salario docente 2022 y PISA matemática 2022.</p>
+        <p class="sub anim d1">Salario docente 2022 y PISA matemática 2022. RD paga 74% más que Chile y obtiene 73 puntos menos.</p>
         <table class="data-table anim d1">
           <thead>
-            <tr><th>País</th><th>Salario 2022 (USD)</th><th>PISA matemática 2022</th><th>Diferencia vs RD</th></tr>
+            <tr><th>País</th><th>Salario 2022 (USD)</th><th>PISA matemática 2022</th><th>PISA vs RD</th></tr>
           </thead>
           <tbody>
             <tr><td>Costa Rica</td><td>1,609</td><td>385</td><td>+46</td></tr>
@@ -3863,7 +3855,6 @@
             <tr><td>Chile</td><td>630</td><td>412</td><td>+73</td></tr>
           </tbody>
         </table>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .86rem;">RD paga <span class="accent">74% más</span> que Chile y obtiene <span class="accent">73 puntos menos</span>. El salario no compra aprendizaje por sí solo.</p>
         <p class="footnote anim d2">Salario promedio docente 2022 en USD corrientes (MINERD, vía Acento). PISA matemática 2022 (OCDE). Sin ajuste PPP ni carga horaria: la comparación es indicativa.</p>
       </div>
     </section>
@@ -3872,7 +3863,7 @@
     <section class="slide" data-key="l" data-title="El salario subió; PISA no">
       <div class="stage stage--data">
         <h2 class="title anim">El salario subió; <span class="accent">PISA no</span>.</h2>
-        <p class="sub anim d1">Salario promedio docente en RD$ corrientes. Primaria: 32,847 (2013) → 66,508 (2025).</p>
+        <p class="sub anim d1">Salario promedio docente en RD$ corrientes. Primaria: 32,847 (2013) → 66,508 (2025); en términos reales, +84% (2014–2024).</p>
         <div class="chart-wrap anim d1" style="max-width: 1060px;">
           <svg viewBox="0 0 900 360" width="100%" height="auto" role="img" aria-label="El salario subió; **PISA no**.">
             <line x1="70" y1="40.0" x2="758" y2="40.0" stroke="var(--border)" stroke-dasharray="3 6"/>
@@ -3901,8 +3892,8 @@
 
             <text x="768.0" y="48.6" fill="var(--accent)" font-size="11" font-weight="900" class="mono">Primaria</text>
             <text x="768.0" y="62.6" fill="var(--muted)" font-size="10" class="mono">66,508 RD$</text>
-            <text x="768.0" y="62.6" fill="var(--muted)" font-size="11" font-weight="900" class="mono">Secundaria</text>
-            <text x="768.0" y="76.6" fill="var(--muted)" font-size="10" class="mono">62,598 RD$</text>
+            <text x="768.0" y="76.6" fill="var(--muted)" font-size="11" font-weight="900" class="mono">Secundaria</text>
+            <text x="768.0" y="90.6" fill="var(--muted)" font-size="10" class="mono">62,598 RD$</text>
             <text x="70.0" y="334" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700" class="mono">2013</text>
             <text x="184.7" y="334" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700" class="mono">2015</text>
             <text x="299.3" y="334" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="700" class="mono">2017</text>
@@ -3917,7 +3908,6 @@
           <div class="rc-legend-item"><span class="rc-legend-swatch" style="background: var(--accent);"></span>Primaria</div>
           <div class="rc-legend-item"><span class="rc-legend-swatch" style="background: var(--muted);"></span>Secundaria</div>
         </div>
-        <p class="sub anim d2" style="margin-top: 12px; font-size: .86rem;">En términos reales, primaria creció <span class="accent">84%</span> entre 2014 y 2024 (MINERD).</p>
         <p class="footnote anim d2">Fuente: MINERD, IIEE 2025 e histórico salarial 1996–2024. Salario promedio docente de aula, RD$ corrientes. Corte: 2025.</p>
       </div>
     </section>
@@ -3926,7 +3916,7 @@
     <section class="slide" data-key="(" data-title="El sueldo se va 73.6% en la canasta">
       <div class="stage stage--data">
         <h2 class="title anim">El sueldo se va <span class="accent">73.6% en la canasta</span>.</h2>
-        <p class="sub anim d1">Salario promedio docente 2025 vs canasta familiar nacional.</p>
+        <p class="sub anim d1">Salario promedio docente 2025 vs canasta familiar nacional. La canasta subió RD$1,114 entre enero y septiembre.</p>
         <div class="reclamos-donuts anim d2">
           <div class="reclamos-card">
             <svg viewBox="0 0 150 150" width="132" height="132" role="img" aria-label="canasta">
@@ -3947,7 +3937,6 @@
             <div class="reclamos-card__note">RD$17,019</div>
           </div>
         </div>
-        <div class="reclamos-insight anim d2"><div style="font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 800; line-height: 1.25;">La canasta nacional subió <span class="accent">RD$1,114</span> entre enero y septiembre de 2025.</div></div>
         <p class="footnote anim d2">Salario: promedio simple de primaria RD$66,508 y secundaria RD$62,598 (MINERD, 2025). Canasta: RD$47,534.46 en septiembre de 2025 (BCRD, vía Diario Libre).</p>
       </div>
     </section>
@@ -3956,7 +3945,7 @@
     <section class="slide" data-key=")" data-title="Cuatro cifras del bolsillo docente">
       <div class="stage stage--data">
         <h2 class="title anim">Cuatro cifras del <span class="accent">bolsillo docente</span>.</h2>
-        <p class="sub anim d1">Salario promedio, canasta nacional y lo que queda al mes.</p>
+        <p class="sub anim d1">Salario promedio, canasta nacional y lo que queda al mes. El salario cubre 1.36 canastas.</p>
         <div class="kpi-strip">
           <div class="kpi anim">
             <div class="kpi-label">Salario promedio</div>
@@ -3979,7 +3968,6 @@
             <div class="kpi-sub">al mes</div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .9rem;">El salario cubre <span class="accent">1.36 canastas</span>. La demanda es real; el método no puede costarle el aula al niño.</p>
         <p class="footnote anim d2">Cálculo propio: RD$64,553 / RD$47,534 = 1.36. Cifras mensuales, 2025.</p>
       </div>
     </section>
@@ -3997,7 +3985,7 @@
           <div class="stmt-metric"><b>7,807</b><span>centros públicos</span></div>
           <div class="stmt-metric"><b>31.9%</b><span>días afectados 2025–26</span></div>
         </div>
-        <p class="stmt-foot anim d2">El calendario no se negocia con el aprendizaje de los niños.</p>
+        <p class="stmt-foot anim d2">Matrícula pública 2025–26 y docentes: MINERD (143,913). Centros públicos 2024–25: Anuario MINERD. Días afectados: EDUCA 2025–26.</p>
       </div>
     </section>
 
@@ -4005,7 +3993,7 @@
     <section class="slide" data-key="_" data-title="El monitor de EDUCA">
       <div class="stage stage--data">
         <h2 class="title anim">El monitor de <span class="accent">EDUCA</span>.</h2>
-        <p class="sub anim d1">Año escolar 2025–26: 191 días y 1,528 horas de calendario.</p>
+        <p class="sub anim d1">Año escolar 2025–26: 191 días; 61 con algún centro sin docencia (31.9%).</p>
         <div class="kpi-strip">
           <div class="kpi anim">
             <div class="kpi-label">Llamados</div>
@@ -4028,7 +4016,6 @@
             <div class="kpi-sub">públicos y semioficiales</div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .9rem;">61 de 191 días: <span class="accent">31.9%</span> del calendario tuvo algún centro sin docencia.</p>
         <p class="footnote anim d2">Fuente: EDUCA, Monitor Económico de Suspensión de Clases, jun 2026. Calendario 2025–26: 191 días y 1,528 horas (Diario Libre). La ADP disputa la metodología.</p>
       </div>
     </section>
@@ -4037,7 +4024,7 @@
     <section class="slide" data-key="+" data-title="Uno de cada tres días sin clases">
       <div class="stage stage--data">
         <h2 class="title anim">Uno de cada tres días <span class="accent">sin clases</span>.</h2>
-        <p class="sub anim d1">61 días afectados de 191. No es un paro continuo: es una suma de paros locales.</p>
+        <p class="sub anim d1">61 días de 191. No es un paro continuo: es una suma de paros locales que no se repone.</p>
         <div class="reclamos-donuts anim d2">
           <div class="reclamos-card">
             <svg viewBox="0 0 150 150" width="132" height="132" role="img" aria-label="días afectados">
@@ -4058,7 +4045,6 @@
             <div class="reclamos-card__note">130 de 191</div>
           </div>
         </div>
-        <div class="reclamos-insight anim d2"><div style="font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 800; line-height: 1.25;">La pérdida se reparte por provincia, pero <span class="accent">no se repone</span> en el calendario.</div></div>
         <p class="footnote anim d2">Fuente: EDUCA (61 días) y calendario 2025–26 de 191 días (Diario Libre). La ADP cuestiona el cálculo.</p>
       </div>
     </section>
@@ -4067,7 +4053,7 @@
     <section class="slide" data-key="[" data-title="El paro costó RD$4,471 millones">
       <div class="stage stage--data">
         <h2 class="title anim">El paro costó <span class="accent">RD$4,471 millones</span>.</h2>
-        <p class="sub anim d1">EDUCA estima el costo; la ADP disputa la metodología.</p>
+        <p class="sub anim d1">EDUCA estima el costo; la ADP disputa la metodología. RD$2,168 por estudiante, sin contar el aprendizaje.</p>
         <div class="kpi-strip">
           <div class="kpi anim">
             <div class="kpi-label">Costo por día</div>
@@ -4090,7 +4076,6 @@
             <div class="kpi-sub">2.06M estudiantes</div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .9rem;"><span class="accent">RD$2,168 por estudiante</span> es el costo directo. El costo en aprendizaje no se puede calcular con una factura.</p>
         <p class="footnote anim d2">Costo por día y acumulado: EDUCA. Cálculo por estudiante: RD$4,471M / 2,062,061. No incluye el aprendizaje no recuperado.</p>
       </div>
     </section>
@@ -4114,7 +4099,6 @@
             <tr><td>Costa Rica</td><td>Sep 2024</td><td>Negociación</td><td>Presupuesto, infraestructura</td><td>Junta Paritaria</td></tr>
           </tbody>
         </table>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .86rem;">No es una base homogénea: es un mapa de episodios. La comparación es de métodos, no de tasas.</p>
         <p class="footnote anim d2">Episodios documentados, no una base homogénea. Cada país mide y convoca distinto. Cortes: 2023–2026.</p>
       </div>
     </section>
@@ -4123,7 +4107,7 @@
     <section class="slide" data-key="}" data-title="Anatomía de un paro">
       <div class="stage stage--data">
         <h2 class="title anim">Anatomía de un <span class="accent">paro</span>.</h2>
-        <p class="sub anim d1">Del llamado a la pérdida: cuatro capas.</p>
+        <p class="sub anim d1">Del llamado a la pérdida: cuatro capas. La ADP niega una huelga nacional; el aula se suspende igual.</p>
         <div class="rc-chart anim d1">
           <div class="rc-stacklayers">
           <div class="rc-layer">
@@ -4144,7 +4128,6 @@
           </div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: 16px; font-size: .86rem;">La ADP niega una huelga nacional. El aula se suspende igual: <span class="accent">la pérdida no espera un comunicado.</span></p>
         <p class="footnote anim d2">Fuente: EDUCA (2026) y Diario Libre (2025). La ADP afirma que no convocó huelga nacional en tres años.</p>
       </div>
     </section>
@@ -4157,7 +4140,6 @@
           <span>El método no.</span>
           <span class="red"><span class="accent">El niño no.</span></span>
         </div>
-        <p class="stmt-foot anim d2">Protestar es un derecho. Suspender el aula sin reponerla no.</p>
       </div>
     </section>
 
@@ -4174,7 +4156,7 @@
           <div class="stmt-metric"><b>100%</b><span>convoca la ADP</span></div>
           <div class="stmt-metric"><b>2.06M</b><span>pagan el costo</span></div>
         </div>
-        <p class="stmt-foot anim d2">La culpa no es del niño que pierde clases.</p>
+        <p class="stmt-foot anim d2">El estudiante no convoca. El docente acata. La ADP decide el calendario.</p>
       </div>
     </section>
 
@@ -4182,7 +4164,7 @@
     <section class="slide" data-key="&lt;" data-title="La culpa no es del niño">
       <div class="stage stage--data">
         <h2 class="title anim">La culpa no es <span class="accent">del niño</span>.</h2>
-        <p class="sub anim d1">Poder real y responsabilidad por actor.</p>
+        <p class="sub anim d1">Poder real y responsabilidad por actor. La responsabilidad es de quien controla el calendario.</p>
         <table class="data-table anim d1">
           <thead>
             <tr><th>Actor</th><th>Poder</th><th>Dato</th><th>Responsabilidad</th></tr>
@@ -4195,7 +4177,6 @@
             <tr><td>Familias</td><td>Asistencia</td><td>2.06M estudiantes</td><td>Exigir clases y cuentas</td></tr>
           </tbody>
         </table>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .86rem;">La responsabilidad es de quien controla el calendario, no de quien lo padece.</p>
         <p class="footnote anim d2">Poder y responsabilidad por actor. La ADP es la única con capacidad de convocar y suspender docencia a escala nacional.</p>
       </div>
     </section>
@@ -4204,7 +4185,7 @@
     <section class="slide" data-key="&gt;" data-title="La brecha no se cerró. Quedan 124 puntos">
       <div class="stage stage--data">
         <h2 class="title anim">La brecha no se cerró. Quedan <span class="accent">124 puntos</span>.</h2>
-        <p class="sub anim d1">PISA 2025: RD 339 en matemática; OCDE 463.</p>
+        <p class="sub anim d1">PISA 2025: RD 339 en matemática; OCDE 463. RD está 27% por debajo.</p>
         <div class="chart-wrap anim d1">
           <svg viewBox="0 0 800 260" width="100%" height="auto" role="img" aria-label="La brecha no se cerró. Quedan **124 puntos**.">
             <line x1="58" y1="34.0" x2="772" y2="34.0" stroke="var(--border)" stroke-dasharray="3 6"/>
@@ -4240,11 +4221,11 @@
       </div>
     </section>
 
-    <!-- 32 · Los que más pierden son los más pobres -->
-    <section class="slide" data-key="?" data-title="Los que más pierden son los más pobres">
+    <!-- 32 · El paro golpea a 1.4 millones -->
+    <section class="slide" data-key="?" data-title="El paro golpea a 1.4 millones">
       <div class="stage stage--data">
-        <h2 class="title anim">Los que más pierden son <span class="accent">los más pobres</span>.</h2>
-        <p class="sub anim d1">El paro no afecta igual a todos.</p>
+        <h2 class="title anim">El paro golpea a <span class="accent">1.4 millones</span>.</h2>
+        <p class="sub anim d1">El paro no afecta igual a todos: quien puede pagar tutoría recupera; quien no, pierde el año.</p>
         <div class="kpi-strip">
           <div class="kpi anim kpi--accent">
             <div class="kpi-label">Estudiantes afectados</div>
@@ -4267,7 +4248,6 @@
             <div class="kpi-sub">total</div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .9rem;">Quien puede pagar tutoría recupera; quien no, <span class="accent">pierde el año</span>.</p>
         <p class="footnote anim d2">Fenapmaes: 1.4M estudiantes y 4,800 centros en el primer cuatrimestre 2024–25. Provincias con paros 2025: Duarte, Monseñor Nouel, Azua, Santo Domingo, San Juan, Tenares, San Pedro de Macorís y Barahona.</p>
       </div>
     </section>
@@ -4285,7 +4265,7 @@
           <div class="stmt-metric"><b>1,528</b><span>horas de docencia</span></div>
           <div class="stmt-metric"><b>0</b><span>días de reposición pública</span></div>
         </div>
-        <p class="stmt-foot anim d2">Suspender el aula es suspender un derecho.</p>
+        <p class="stmt-foot anim d2">MINERD, 4 de marzo de 2026: los paros 'vulneran el derecho fundamental a la educación'. Calendario: 191 días y 1,528 horas.</p>
       </div>
     </section>
 
@@ -4302,7 +4282,7 @@
           <div class="stmt-metric"><b>61</b><span>días</span></div>
           <div class="stmt-metric"><b>1,384</b><span>horas</span></div>
         </div>
-        <p class="stmt-foot anim d2">Una organización que negocia con el calendario no defiende la educación: la usa como rehén.</p>
+        <p class="stmt-foot anim d2">Tesis Racionalítico: sustituir la ADP por una organización que negocie sin suspender clases.</p>
       </div>
     </section>
 
@@ -4310,7 +4290,7 @@
     <section class="slide" data-key="." data-title="Tres reglas para salir del conflicto">
       <div class="stage stage--data">
         <h2 class="title anim"><span class="accent">Tres reglas</span> para salir del conflicto.</h2>
-        <p class="sub anim d1">Protestar sí. Suspender el aula, no.</p>
+        <p class="sub anim d1">Protestar sí; suspender el aula, no. Si la demanda es justa, el método no puede costarle el año al niño.</p>
         <div class="kpi-strip">
           <div class="kpi anim">
             <div class="kpi-label">Negociar</div>
@@ -4328,7 +4308,6 @@
             <div class="kpi-sub">público y obligatorio</div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .9rem;">Si la demanda es justa, el método no puede costarle el año al niño.</p>
         <p class="footnote anim d2">Propuesta Racionalítico: protesta fuera del horario lectivo, servicio mínimo y reposición obligatoria.</p>
       </div>
     </section>
@@ -4341,7 +4320,6 @@
           <span>que no la pague</span>
           <span class="red"><span class="accent">el niño.</span></span>
         </div>
-        <p class="stmt-foot anim d2">Nadie debería elegir entre un salario digno y el derecho a aprender.</p>
       </div>
     </section>
 
@@ -4353,7 +4331,6 @@
           <span>Verifica.</span>
           <span class="red">Decide.</span>
         </div>
-        <p class="stmt-foot anim d2">El dato no es excusa para gastar más: es criterio para exigir mejor.</p>
       </div>
     </section>
 

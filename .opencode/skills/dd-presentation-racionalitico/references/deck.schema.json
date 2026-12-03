@@ -303,7 +303,8 @@
                 "values": { "type": "array", "items": { "type": "number" } },
                 "tone": { "enum": ["text", "text-sec", "muted", "accent", "faint"] },
                 "dashed": { "type": "boolean" },
-                "showValues": { "type": "boolean" }
+                "showValues": { "type": "boolean" },
+                "endLabelDy": { "type": "number" }
               }
             },
             {
@@ -315,7 +316,8 @@
                   "values": { "type": "array", "items": { "type": "number" } },
                   "tone": { "enum": ["text", "text-sec", "muted", "accent", "faint"] },
                   "dashed": { "type": "boolean" },
-                  "showValues": { "type": "boolean" }
+                  "showValues": { "type": "boolean" },
+                  "endLabelDy": { "type": "number" }
                 }
               }
             }
