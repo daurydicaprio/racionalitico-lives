@@ -147,7 +147,7 @@
 - **Geografía:** República Dominicana / OCDE
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 10 · ¿Para eso fue el 4%?; 11 · Once años para 11 puntos; 12 · 9 de cada 10 no llegan al mínimo; 31 · La brecha no se cerró: 124 puntos
+- **Láminas:** 10 · ¿Para eso fue el 4%?; 11 · Once años para 11 puntos; 12 · 9 de cada 10 no llegan al mínimo; 31 · La brecha no se cerró. Quedan 124 puntos
 - **Notas:** RD 2025: lectura 346; matemática 339; ciencias 361. OCDE: 461/463/482. Bajo nivel 2: 77%/91%/74%. Serie RD: 2015 357.7/327.7/331.6; 2018 341.6/325.1/335.6; 2022 351.3/339.1/360.4.
 
 ### MINERD-GASTO-2025 · MINERD — Viceministerio de Planificación
@@ -161,7 +161,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 07 · Del 4% prometido al 4% incumplido; 08 · El 4% se cumplió una vez: 2020; 09 · 29 años, una vez; 10 · ¿Para eso fue el 4%?; 19 · El salario subió; PISA no
+- **Láminas:** 07 · Del 4% prometido al 4% incumplido; 08 · El 4% solo se cumplió en 2020; 09 · 29 años, una vez; 10 · ¿Para eso fue el 4%?; 19 · El salario subió; PISA no
 - **Notas:** Gasto MINERD % PIB: 2013 3.65; 2014 3.62; 2015 3.60; 2016 3.65; 2017 3.74; 2018 3.59; 2019 3.71; 2020 4.51; 2021 3.46; 2022 3.61; 2023 3.71; 2024 3.93; 2025 3.89.
 
 ### ELNACIONAL-4PCT · El Nacional
@@ -175,7 +175,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 07 · Del 4% prometido al 4% incumplido; 08 · El 4% se cumplió una vez: 2020; 09 · 29 años, una vez
+- **Láminas:** 07 · Del 4% prometido al 4% incumplido; 08 · El 4% solo se cumplió en 2020; 09 · 29 años, una vez
 - **Notas:** RD$49,493M no ejecutados entre 2013 y 2024. 2023: 3.67% del PIB y RD$22,620M sin utilizar. Promedio 2013–2024: 3.7%.
 
 ### MINERD-MATRICULA-2025 · MINERD
@@ -189,7 +189,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 22 · La ADP tiene secuestrados a 2 millones de niños; 25 · El paro costó RD$4,471 millones; 29 · ¿Quién tiene la culpa? ¿El estudiante o el profesor?; 30 · La culpa no es del niño; 32 · Los que más pierden son los más pobres
+- **Láminas:** 01 · Portada; 22 · La ADP tiene secuestrados a 2 millones de niños; 25 · El paro costó RD$4,471 millones; 29 · ¿Quién decide las clases?; 30 · La culpa no es del niño; 32 · Los que más pierden son los más pobres
 - **Notas:** Matrícula pública: 2,062,061 estudiantes. Docentes en servicio: 143,913.
 
 ### MINERD-ANUARIO-2025 · MINERD — Oficina de Planificación
@@ -259,7 +259,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 22 · La ADP tiene secuestrados a 2 millones de niños; 23 · El monitor de EDUCA; 24 · Uno de cada tres días sin clases; 25 · El paro costó RD$4,471 millones; 26 · El paro no es solo dominicano; 27 · Anatomía de un paro; 29 · ¿Quién tiene la culpa? ¿El estudiante o el profesor?; 30 · La culpa no es del niño; 34 · La ADP debe desaparecer; 35 · La salida: tres reglas
+- **Láminas:** 22 · La ADP tiene secuestrados a 2 millones de niños; 23 · El monitor de EDUCA; 24 · Uno de cada tres días sin clases; 25 · El paro costó RD$4,471 millones; 26 · El paro no es solo dominicano; 27 · Anatomía de un paro; 29 · ¿Quién decide las clases?; 30 · La culpa no es del niño; 34 · La ADP debe desaparecer; 35 · Tres reglas para salir del conflicto
 - **Notas:** 1,384 horas perdidas; 61 días afectados; 55 llamados; 7,921 centros; 31.9% de días. Costo: RD$883M por día y RD$4,471M acumulado. La ADP disputa la metodología.
 
 ### DL-PAROS-2025 · Diario Libre
@@ -301,7 +301,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 28 · La demanda puede ser justa. El método no.; 30 · La culpa no es del niño; 33 · La educación es un derecho fundamental; 34 · La ADP debe desaparecer; 35 · La salida: tres reglas; 36 · Si la demanda es justa, que no la pague el niño; 37 · Piensa, verifica, decide
+- **Láminas:** 28 · La demanda puede ser justa. El método no.; 30 · La culpa no es del niño; 33 · La educación es un derecho fundamental; 34 · La ADP debe desaparecer; 35 · Tres reglas para salir del conflicto; 36 · Si la demanda es justa, que no la pague el niño; 37 · Piensa, verifica, decide
 - **Notas:** MINERD calificó los paros de injustificados y afirmó que vulneran el derecho fundamental a la educación de miles de estudiantes.
 
 ### NVI-OAXACA-2025 · NVI Noticias
@@ -399,7 +399,7 @@
 - **Geografía:** Global (Twitter)
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 06 · La posverdad no miente: te enseña lo que ya crees verdad
+- **Láminas:** 06 · La posverdad no miente, te enseña lo que ya crees verdad
 - **Notas:** 126,000 historias; 3 millones de usuarios; 2006–2017. Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas.
 
 ### UNESCO-DESINFORMACION-2023 · UNESCO / Ipsos
@@ -413,7 +413,7 @@
 - **Geografía:** 16 países
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 06 · La posverdad no miente: te enseña lo que ya crees verdad
+- **Láminas:** 06 · La posverdad no miente, te enseña lo que ya crees verdad
 - **Notas:** Más de 8,000 personas. 85% preocupado por la desinformación en línea; 87% cree que afectó la política de su país; 68% señala las redes sociales.
 
 ## Reglas

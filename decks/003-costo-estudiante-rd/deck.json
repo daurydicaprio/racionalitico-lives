@@ -498,8 +498,7 @@
         "lines": [
           "De la manipulación.",
           "De los datos sesgados.",
-          "De las mentiras viles.",
-          "De la ignorancia colectiva."
+          "**De la ignorancia colectiva.**"
         ]
       }
     },
@@ -543,7 +542,7 @@
     },
     {
       "key": "j",
-      "title": "La posverdad no miente: te enseña lo que ya crees verdad",
+      "title": "La posverdad no miente, te enseña lo que ya crees verdad",
       "type": "toy",
       "act": "Apertura y método",
       "objective": "Explicar en una sola idea qué es la posverdad y por qué el dato deja de importar.",
@@ -559,10 +558,10 @@
       "notes": "La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor. Cierre: una mentira se desmiente con un dato; el sesgo de confirmación la hace verdad otra vez.",
       "copy": {
         "variant": "posttruth",
-        "title": "La posverdad no miente:",
+        "title": "La posverdad no miente,",
         "titleLead": "",
         "titleDim": "te enseña lo que ya crees verdad.",
-        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice. Ese es el sesgo de confirmación.",
+        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.",
         "stats": [
           {
             "value": "6×",
@@ -631,7 +630,7 @@
     },
     {
       "key": "%",
-      "title": "El 4% se cumplió una vez: 2020",
+      "title": "El 4% solo se cumplió en 2020",
       "type": "line",
       "act": "La promesa del 4%",
       "objective": "Mostrar la serie completa del gasto educativo como % del PIB y desmontar la idea de que el 4% se sostuvo.",
@@ -646,7 +645,7 @@
       "footnote": "Fuente: MINERD, Informe sobre Eficiencia del Gasto Educativo 2013–2025. Gasto del MINERD como % del PIB nominal. Corte: 2025.",
       "notes": "La serie es plana alrededor de 3.6%–3.9%, con un solo pico en 2020. Ese pico no fue un esfuerzo fiscal: el PIB cayó 12.8% y el cociente subió. Si se mira el nivel de ejecución, el 4% nunca se sostuvo. La ley tiene 29 años; el cumplimiento, un año.",
       "copy": {
-        "title": "El 4% se cumplió **una vez**: 2020.",
+        "title": "El 4% **solo** se cumplió en 2020.",
         "sub": "Gasto del MINERD como % del PIB. La meta era 4%.",
         "unit": "%",
         "labels": [
@@ -1689,7 +1688,7 @@
     },
     {
       "key": "\"",
-      "title": "¿Quién tiene la culpa? ¿El estudiante o el profesor?",
+      "title": "¿Quién decide las clases?",
       "type": "panel",
       "act": "¿Quién tiene la culpa?",
       "objective": "Responder la pregunta central de responsabilidad: el estudiante no decide, el docente acata, la ADP convoca.",
@@ -1706,15 +1705,15 @@
       "copy": {
         "lines": [
           {
-            "text": "¿Quién tiene la culpa?",
+            "text": "¿Quién decide las clases?",
             "tone": "paper"
           },
           {
-            "text": "¿El estudiante",
+            "text": "No el estudiante.",
             "tone": "paper"
           },
           {
-            "text": "o el profesor?",
+            "text": "2.06M pagan.",
             "tone": "ink"
           }
         ],
@@ -1802,7 +1801,7 @@
     },
     {
       "key": ">",
-      "title": "La brecha no se cerró: 124 puntos",
+      "title": "La brecha no se cerró. Quedan 124 puntos",
       "type": "bars",
       "act": "¿Quién tiene la culpa?",
       "objective": "Comparar PISA 2025 de RD con la OCDE en las tres materias y dimensionar la brecha.",
@@ -1816,7 +1815,7 @@
       "footnote": "Fuente: OCDE, PISA 2025. Promedios OCDE: matemática 463; lectura 461; ciencias 482. Corte: 2025.",
       "notes": "La brecha con la OCDE no se cerró: en matemática es de 124 puntos (339 vs 463); en lectura, 115; en ciencias, 121. RD está 27% por debajo de la OCDE en matemática. No es un problema de un año: es el resultado acumulado de un sistema que no produce aprendizaje al ritmo del gasto.",
       "copy": {
-        "title": "La brecha no se cerró: **124 puntos**.",
+        "title": "La brecha no se cerró. Quedan **124 puntos**.",
         "sub": "PISA 2025: RD 339 en matemática; OCDE 463.",
         "unit": " pts",
         "series": [
@@ -1998,7 +1997,7 @@
     },
     {
       "key": ".",
-      "title": "La salida: tres reglas",
+      "title": "Tres reglas para salir del conflicto",
       "type": "metrics",
       "act": "Decisión y cierre",
       "objective": "Convertir la tesis en una prescripción concreta y verificable.",
@@ -2014,7 +2013,7 @@
       "notes": "La salida no es prohibir la protesta: es sacarla del horario del niño. Tres reglas: negociar en sábado; garantizar servicio mínimo con aula abierta; reponer cada hora perdida con un calendario público. Si la demanda es justa, el método no puede costarle el año al estudiante.",
       "copy": {
         "kicker": "PRESCRIPCIÓN",
-        "title": "La salida: **tres reglas**.",
+        "title": "**Tres reglas** para salir del conflicto.",
         "sub": "Protestar sí. Suspender el aula, no.",
         "items": [
           {

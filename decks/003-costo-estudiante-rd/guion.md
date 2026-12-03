@@ -21,9 +21,9 @@
 | 03 | `~` | Método | statement | Apertura y método | 25 |
 | 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
 | 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
-| 06 | `j` | La posverdad no miente: te enseña lo que ya crees verdad | toy | Apertura y método | 40 |
+| 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 40 |
 | 07 | `4` | Del 4% prometido al 4% incumplido | timeline | La promesa del 4% | 50 |
-| 08 | `%` | El 4% se cumplió una vez: 2020 | line | La promesa del 4% | 55 |
+| 08 | `%` | El 4% solo se cumplió en 2020 | line | La promesa del 4% | 55 |
 | 09 | `3` | 29 años, una vez | metrics | La promesa del 4% | 40 |
 | 10 | `!` | ¿Para eso fue el 4%? | panel | La promesa del 4% | 35 |
 | 11 | `z` | Once años para 11 puntos | line | La promesa del 4% | 50 |
@@ -44,13 +44,13 @@
 | 26 | `{` | El paro no es solo dominicano | table | El secuestro del aula | 65 |
 | 27 | `}` | Anatomía de un paro | stack | El secuestro del aula | 45 |
 | 28 | `:` | La demanda puede ser justa. El método no. | statement | El secuestro del aula | 30 |
-| 29 | `"` | ¿Quién tiene la culpa? ¿El estudiante o el profesor? | panel | ¿Quién tiene la culpa? | 40 |
+| 29 | `"` | ¿Quién decide las clases? | panel | ¿Quién tiene la culpa? | 40 |
 | 30 | `<` | La culpa no es del niño | table | ¿Quién tiene la culpa? | 60 |
-| 31 | `>` | La brecha no se cerró: 124 puntos | bars | ¿Quién tiene la culpa? | 45 |
+| 31 | `>` | La brecha no se cerró. Quedan 124 puntos | bars | ¿Quién tiene la culpa? | 45 |
 | 32 | `?` | Los que más pierden son los más pobres | metrics | ¿Quién tiene la culpa? | 45 |
 | 33 | `/` | La educación es un derecho fundamental | panel | ¿Quién tiene la culpa? | 35 |
 | 34 | `;` | La ADP debe desaparecer | panel | ¿Quién tiene la culpa? | 45 |
-| 35 | `.` | La salida: tres reglas | metrics | Decisión y cierre | 45 |
+| 35 | `.` | Tres reglas para salir del conflicto | metrics | Decisión y cierre | 45 |
 | 36 | `'` | Si la demanda es justa, que no la pague el niño | statement | Decisión y cierre | 30 |
 | 37 | `c` | Piensa, verifica, decide | statement | Decisión y cierre | 25 |
 | 38 | `k` | Racionalítico | closing | Decisión y cierre | 15 |
@@ -99,7 +99,7 @@
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente a la manipulación y los datos sesgados.
-- **Líneas:** De la manipulación. / De los datos sesgados. / De las mentiras viles. / De la ignorancia colectiva.
+- **Líneas:** De la manipulación. / De los datos sesgados. / De la ignorancia colectiva.
 - **Datos:** —
 - **Visual:** Lámina noir (se invierte con el tema) con lockup Toy' Jalto.
 - **Animación:** Entrada estándar.
@@ -118,12 +118,12 @@
 - **Fuente:** —
 - **Notas:** La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.
 
-### 06 · La posverdad no miente: te enseña lo que ya crees verdad
+### 06 · La posverdad no miente, te enseña lo que ya crees verdad
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 40 s
 - **Objetivo:** Explicar en una sola idea qué es la posverdad y por qué el dato deja de importar.
-- **Titular:** La posverdad no miente:
-- **Contexto:** No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice. Ese es el sesgo de confirmación.
+- **Titular:** La posverdad no miente,
+- **Contexto:** No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.
 - **Datos:** MIT/Science 2018: 6× más rápido y 70% más probable. UNESCO/Ipsos 2023: 85% preocupado.
 - **Visual:** Noir stack: título en dos líneas, definición breve, tres cifras y cierre.
 - **Animación:** Entrada escalonada del título, la definición, las tres cifras y el cierre.
@@ -146,11 +146,11 @@
 - **Footnote:** Gasto del MINERD como % del PIB. La Ley 66-97 ordena 4% del PIB o 16% del gasto público. Cortes: 1997, 2012–2013, 2020, 2025.
 - **Notas:** La cronología importa porque corrige dos relatos. Uno dice que el 4% nunca existió: falso, se asignó por primera vez en el presupuesto 2013. Otro dice que ya se cumplió: falso, solo en 2020, cuando el PIB se desplomó por la pandemia. En 2025 se ejecutó 3.89%.
 
-### 08 · El 4% se cumplió una vez: 2020
+### 08 · El 4% solo se cumplió en 2020
 
 - **Tecla:** `%` · **Tipo:** `line` · **Duración:** 55 s
 - **Objetivo:** Mostrar la serie completa del gasto educativo como % del PIB y desmontar la idea de que el 4% se sostuvo.
-- **Titular:** El 4% se cumplió una vez: 2020.
+- **Titular:** El 4% solo se cumplió en 2020.
 - **Contexto:** Gasto del MINERD como % del PIB. La meta era 4%.
 - **Nota:** En 2020 el PIB cayó 12.8%: el 4.51% es aritmética de la crisis, no esfuerzo fiscal.
 - **Datos:** 2013 3.65%; 2015 3.60%; 2017 3.74%; 2019 3.71%; 2020 4.51%; 2021 3.46%; 2022 3.61%; 2023 3.71%; 2024 3.93%; 2025 3.89%.
@@ -456,11 +456,11 @@
 
 ## Acto · ¿Quién tiene la culpa?
 
-### 29 · ¿Quién tiene la culpa? ¿El estudiante o el profesor?
+### 29 · ¿Quién decide las clases?
 
 - **Tecla:** `"` · **Tipo:** `panel` · **Duración:** 40 s
 - **Objetivo:** Responder la pregunta central de responsabilidad: el estudiante no decide, el docente acata, la ADP convoca.
-- **Líneas:** ¿Quién tiene la culpa? / ¿El estudiante / o el profesor?
+- **Líneas:** ¿Quién decide las clases? / No el estudiante. / 2.06M pagan.
 - **Métricas:** 0% (decide el estudiante) · 100% (convoca la ADP) · 2.06M (pagan el costo)
 - **Datos:** 0% decide el estudiante; 100% convoca la ADP; 2.06M pagan el costo.
 - **Visual:** Panel de acento con tres líneas y tres métricas.
@@ -485,11 +485,11 @@
 - **Footnote:** Poder y responsabilidad por actor. La ADP es la única con capacidad de convocar y suspender docencia a escala nacional.
 - **Notas:** Esta tabla evita la culpa difusa. El estudiante no decide. El docente tiene poder en el aula, no sobre el calendario nacional. La ADP convoca y suspende. El MINERD fija el calendario y ejecuta el presupuesto. Las familias exigen. La responsabilidad principal es de quien puede suspender y no reponer.
 
-### 31 · La brecha no se cerró: 124 puntos
+### 31 · La brecha no se cerró. Quedan 124 puntos
 
 - **Tecla:** `>` · **Tipo:** `bars` · **Duración:** 45 s
 - **Objetivo:** Comparar PISA 2025 de RD con la OCDE en las tres materias y dimensionar la brecha.
-- **Titular:** La brecha no se cerró: 124 puntos.
+- **Titular:** La brecha no se cerró. Quedan 124 puntos.
 - **Contexto:** PISA 2025: RD 339 en matemática; OCDE 463.
 - **Series:** Matemática 339/463 · Lectura 346/461 · Ciencias 361/482
 - **Nota:** RD está 27% por debajo de la OCDE en matemática.
@@ -543,11 +543,11 @@
 
 ## Acto · Decisión y cierre
 
-### 35 · La salida: tres reglas
+### 35 · Tres reglas para salir del conflicto
 
 - **Tecla:** `.` · **Tipo:** `metrics` · **Duración:** 45 s
 - **Objetivo:** Convertir la tesis en una prescripción concreta y verificable.
-- **Titular:** La salida: tres reglas.
+- **Titular:** Tres reglas para salir del conflicto.
 - **Contexto:** Protestar sí. Suspender el aula, no.
 - **Datos:** Negociar: SÁBADO · Protestar: SERVICIO · Reponer: CALENDARIO
 - **Nota:** Si la demanda es justa, el método no puede costarle el año al niño.
