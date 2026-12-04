@@ -301,9 +301,14 @@ Douglas-Peucker (`ε = 0.005°`) y proyectada en equirectangular con corrección
 - Sin `stroke` en la costa ni en la frontera: el cambio de color separa los
   países. Nada de reglas decorativas.
 
-El SVG completo vive en `assets/map-la-espanola.svg`, con fallbacks de tokens y
-el comentario de origen. Se copia a la lámina; no se edita a mano. Se regenera
-con el script de `replication.md` §Mapa.
+El SVG vive en dos capas reutilizables, como los logos. La **base**
+`assets/shared/map-la-espanola.svg` contiene solo la isla, los países y las
+etiquetas: úsala siempre. La **capa de choques**
+`assets/shared/map-la-espanola-choques.svg` añade las 4 flechas punteadas y sus
+etiquetas: úsala solo si el choque externo es parte del argumento (001, lámina
+12). En `004` (lámina 17) va solo la base, con otra explicación. Ambas traen
+fallbacks de tokens y el comentario de origen. Se copia el bloque a la lámina;
+no se edita a mano. Se regenera con el script de `replication.md` §Mapa.
 
 ### 5.12 Chrome
 - Barra de progreso: 3 px, acento, ancho `(i+1)/N`.
@@ -524,10 +529,33 @@ y período; 02–06 se copian verbatim:
    tres cifras + cierre.
 
 La 02 no se rediseña: es el layout aprobado. La 03 usa el mismo tratamiento de
-declaración, no una composición nueva. Las láminas 02–06 no llevan rojo,
-micro-etiquetas ni footline, y 04–06 se invierten con el tema. **No reordenar,
-no sustituir y no añadir texto pequeño decorativo.** `check-deck.mjs` verifica
-las teclas `1 2 ~ ¬ § j` y que la apertura 02–06 no tenga footlines.
+declaración, no una composición nueva, y su copy es **exacto**: primera línea
+`tone: "dim"`, segunda en tinta, última en rojo (`clase .red`). Las láminas
+02–06 no llevan rojo, micro-etiquetas ni footline, y 04–06 se invierten con el
+tema. **No reordenar, no sustituir y no añadir texto pequeño decorativo.**
+`check-deck.mjs` verifica las teclas `1 2 ~ ¬ § j` y que la apertura 02–06 no
+tenga footlines.
+
+Toy' Jalto lleva exactamente cuatro líneas: “De la manipulación.”, “De los
+datos sesgados.”, “De las mentiras viles.” y “De la ignorancia colectiva.” La
+posverdad no lleva footnote visible; sus fuentes (MIT 2018, UNESCO 2023) se
+declaran en `sources` y se citan dentro de la lámina.
+
+**Tema por defecto:** todo deck abre en `data-theme="dark"`. `theme: "dark"` (o
+sin `theme`) en `deck.json`; el light es variante alternable con `T`.
+
+### 5.24b Constantes de cierre (últimas tres láminas)
+
+El cierre también es idéntico en todos los decks:
+
+1. **Prescripción** — `statement` con “Piensa. / Verifica. / Decide.”, última
+   línea en rojo y pie: `Racionalítico · <shortTitle> <período>. Cada cifra de
+   este deck se puede rastrear en FUENTES.md.`
+2. **Logo** — `closing` con el wordmark `RACIONALÍTICO` y “Donde el dato vence
+   al relato.”
+3. **Fuentes** — `sources` “Fuentes oficiales”, siempre la última lámina.
+
+No se inserta nada entre ellas ni después de las fuentes.
 
 
 ### 5.25 Ejemplo cotidiano kW vs kWh (lámina 08)

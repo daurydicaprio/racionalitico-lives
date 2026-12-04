@@ -16,15 +16,23 @@ emisión.
 | # | Deck | Estado | Láminas | Período |
 |---|---|---|---|---|
 | 001 | [Sector Eléctrico RD](decks/001-sector-electrico/) | En revisión | 47 | 2019–2026 |
-| 002 | [Combustibles RD](decks/002-combustibles-en-rd/) | En revisión | 33 | 2019–2026 |
+| 002 | [Combustibles RD](decks/002-combustibles-en-rd/) | En revisión | 32 | 2019–2026 |
 | 003 | [El costo real del estudiante público](decks/003-costo-estudiante-rd/) | En revisión | 39 | 2025–2026 |
-| 004 | [Economía y Deuda RD](decks/004-economia-y-deuda-rd/) | En revisión | 25 | 2000–2026 |
-| 005 | [Muertes por acción policial RD](decks/005-muertes-accion-policial-rd/) | En revisión | 30 | 2000–2026 |
+| 004 | [Economía y Deuda RD](decks/004-economia-y-deuda-rd/) | En revisión | 26 | 2000–2026 |
+| 005 | [Muertes por acción policial RD](decks/005-muertes-accion-policial-rd/) | En revisión | 31 | 2000–20 nov 2026 |
 
 Cada deck vive en `decks/<NNN>-<slug>/`. La fuente de verdad de un deck
 generado es `deck.json`; el HTML, `guion.md`, `FUENTES.md`, `README.md` e
 `HISTORIAL.md` se regeneran. La única excepción es `001-sector-electrico`, que
 es canónico: su HTML se edita a mano y su `deck.json` solo lleva metadata.
+
+## El HTML es el producto
+
+El archivo `racionalitico-<slug>.html` es autocontenido: se abre sin servidor,
+sin red y sin dependencias. Para presentarlo o compartirlo **no hace falta
+npm**. Los comandos de abajo son el taller: construyen el HTML desde `deck.json`
+y lo validan antes de publicar. En los decks generados no se edita el HTML; en
+`001` (canónico) sí.
 
 ## Estructura
 
@@ -51,6 +59,8 @@ npm run deck:new -- 006-slug "Título" --period "2026–2027"
 npm run deck:build -- 002
 npm run deck:check -- 002
 npm run deck:qa -- 002 --shots 1,4
+npm run title:audit -- 002
+npm run legibility:audit -- 002 --include-svg
 npm run deck:issue -- 002 --date 2026-12-10 --platform YouTube
 npm run deck:revise -- 002 --note "Ajuste de cifra" --slides 14
 npm run deck:all

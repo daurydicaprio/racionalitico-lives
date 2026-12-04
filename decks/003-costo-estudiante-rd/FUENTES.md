@@ -42,7 +42,7 @@
 | `EDUCA-PAROS-2026` | EDUCA — Monitor Económico de Suspensión de Clases | Escuelas pierden 1,384 horas de clases y el costo supera RD$4,400 MM | 2025–2026 | 16 de junio de 2026 | 2 de diciembre de 2026 | B | 22, 23, 24, 25, 26, 27, 29, 30, 34, 35 |
 | `DL-PAROS-2025` | Diario Libre | Las 122 seccionales de la ADP: cuando cada cabeza es un mundo | 2025 | 17 de diciembre de 2025 | 2 de diciembre de 2026 | B | 23, 24, 27, 32, 33 |
 | `FENAPMAES-2025` | Fenapmaes / Diario Libre | Los paros de maestros afectaron a 1.4 millones de estudiantes en 2024–25 | 2024–2025 | 30 de enero de 2025 | 2 de diciembre de 2026 | B | 32 |
-| `MINERD-PAROS-2026` | MINERD | Ministerio de Educación rechaza paros injustificados de docentes | 2026 | 4 de marzo de 2026 | 2 de diciembre de 2026 | A | 28, 30, 33, 34, 35, 36, 37 |
+| `MINERD-PAROS-2026` | MINERD | Ministerio de Educación rechaza paros injustificados de docentes | 2026 | 4 de marzo de 2026 | 2 de diciembre de 2026 | A | 28, 30, 33, 34, 35, 36 |
 | `NVI-OAXACA-2025` | NVI Noticias | Se cumplen 12 días sin clases en Oaxaca por paro de la Sección 22 | mayo 2025 | 30 de mayo de 2025 | 2 de diciembre de 2026 | C | 26 |
 | `COLEGIO-PROFESORES-2023` | Colegio de Profesoras y Profesores de Chile | Paro nacional indefinido desde el 29 de agosto de 2023 | agosto 2023 | 29 de agosto de 2023 | 2 de diciembre de 2026 | B | 26 |
 | `FECODE-2025` | El Colombiano | Así transcurrieron las marchas de Fecode durante el paro de este 30 de octubre | octubre 2025 | 30 de octubre de 2025 | 2 de diciembre de 2026 | C | 26 |
@@ -303,7 +303,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 28 · La demanda puede ser justa. El método no.; 30 · La culpa no es del niño; 33 · La educación es un derecho fundamental; 34 · La ADP debe desaparecer; 35 · Tres reglas para salir del conflicto; 36 · Si la demanda es justa, que no la pague el niño; 37 · Piensa, verifica, decide
+- **Láminas:** 28 · La demanda puede ser justa. El método no.; 30 · La culpa no es del niño; 33 · La educación es un derecho fundamental; 34 · La ADP debe desaparecer; 35 · Tres reglas para salir del conflicto; 36 · Si la demanda es justa, que no la pague el niño
 - **Notas:** MINERD calificó los paros de injustificados y afirmó que vulneran el derecho fundamental a la educación de miles de estudiantes.
 
 ### NVI-OAXACA-2025 · NVI Noticias

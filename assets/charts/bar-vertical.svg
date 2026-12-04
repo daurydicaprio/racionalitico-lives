@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="100%" height="auto" role="img" aria-label="Barras verticales agrupadas de dos series; reemplaza etiquetas y valores">
+  <!-- Plantilla: `bars` con dos series y base cero. Una barra acentuada. -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <line x1="56" y1="280" x2="620" y2="280" stroke="var(--border, #2A2A2E)" stroke-width="1"/>
+
+    <!-- Grupo 1: 40 / 55 -->
+    <rect class="svg-bar" style="--d: .05s;" x="120" y="156" width="46" height="124" rx="3" fill="var(--muted, #82828B)"/>
+    <rect class="svg-bar" style="--d: .13s;" x="176" y="110" width="46" height="170" rx="3" fill="var(--accent, #E52421)"/>
+    <text x="171" y="304" text-anchor="middle" fill="var(--text-sec, #EAEAEA)" font-size="16" font-weight="700">Grupo 1</text>
+
+    <!-- Grupo 2: 30 / 44 -->
+    <rect class="svg-bar" style="--d: .21s;" x="300" y="187" width="46" height="93" rx="3" fill="var(--muted, #82828B)"/>
+    <rect class="svg-bar" style="--d: .29s;" x="356" y="144" width="46" height="136" rx="3" fill="var(--accent, #E52421)"/>
+    <text x="351" y="304" text-anchor="middle" fill="var(--text-sec, #EAEAEA)" font-size="16" font-weight="700">Grupo 2</text>
+
+    <!-- Grupo 3: 22 / 35 -->
+    <rect class="svg-bar" style="--d: .37s;" x="480" y="211" width="46" height="69" rx="3" fill="var(--muted, #82828B)"/>
+    <rect class="svg-bar" style="--d: .45s;" x="536" y="172" width="46" height="108" rx="3" fill="var(--accent, #E52421)"/>
+    <text x="531" y="304" text-anchor="middle" fill="var(--text-sec, #EAEAEA)" font-size="16" font-weight="700">Grupo 3</text>
+
+    <!-- Leyenda -->
+    <rect x="56" y="18" width="16" height="16" rx="2" fill="var(--muted, #82828B)"/>
+    <text x="80" y="32" fill="var(--text-sec, #EAEAEA)" font-size="16" font-weight="700">Serie A</text>
+    <rect x="168" y="18" width="16" height="16" rx="2" fill="var(--accent, #E52421)"/>
+    <text x="192" y="32" fill="var(--text-sec, #EAEAEA)" font-size="16" font-weight="700">Serie B</text>
+  </g>
+  <!-- Base cero. Alto de barra = valor / max * 220. Series separadas 8-10 px. -->
+</svg>

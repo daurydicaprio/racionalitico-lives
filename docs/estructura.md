@@ -11,6 +11,7 @@ racionalitico-lives/
 ├── docs/
 ├── assets/
 │   ├── brand/
+│   ├── charts/
 │   └── shared/
 ├── decks/
 │   ├── 001-sector-electrico/
@@ -58,7 +59,11 @@ demás decks. No se reconstruye desde `slides`.
 
 - `assets/brand/`: logos, isotipos, wordmarks y Toy' Jalto. Se embeben como
   data-URI.
-- `assets/shared/`: mapas e iconos reutilizables.
+- `assets/shared/`: mapas e iconos reutilizables. El mapa de La Española vive
+  como base limpia (`map-la-espanola.svg`) y capa opcional de choques
+  (`map-la-espanola-choques.svg`).
+- `assets/charts/`: plantillas SVG de gráficos con tokens y clases de
+  animación; se copian dentro de una lámina `raw`.
 - `decks/00X/assets/`: recursos de un solo deck.
 
 ## Datos

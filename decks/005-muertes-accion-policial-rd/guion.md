@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 005** · **En revisión** · **v0.9.0** · 30 láminas
+- **Deck 005** · **En revisión** · **v0.9.0** · 31 láminas
 - **Período:** 2000–20 nov 2026 · **Actualizado:** 2026-12-03
 - **Emisión por definir**
 - **Slug:** `muertes-accion-policial-rd`
-- **Láminas:** 30
-- **Tema por defecto:** light
-- **Duración estimada:** 24 min (1410 s)
-- **Fuentes:** 14
+- **Láminas:** 31
+- **Tema por defecto:** dark
+- **Duración estimada:** 24 min (1435 s)
+- **Fuentes:** 16
 
 ## Mapa de teclas
 
@@ -18,7 +18,7 @@
 |---:|---|---|---|---|---:|
 | 01 | `1` | Portada | cover | Apertura y método | 25 |
 | 02 | `2` | Tesis | thesis | Apertura y método | 20 |
-| 03 | `~` | Método | statement | Apertura y método | 25 |
+| 03 | `~` | Método | statement | Apertura | 25 |
 | 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
 | 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
 | 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 35 |
@@ -44,8 +44,9 @@
 | 26 | `i` | Límites del dato | statement | Auditoría, debate y cierre | 40 |
 | 27 | `d` | Pena de muerte y ejecuciones sin juicio | raw | Auditoría, debate y cierre | 55 |
 | 28 | `s` | Prescripción | statement | Auditoría, debate y cierre | 35 |
-| 29 | `-` | Racionalítico | closing | Auditoría, debate y cierre | 15 |
-| 30 | `=` | Fuentes | sources | Fuentes | 25 |
+| 29 | `<` | Piensa, verifica, decide | statement | Cierre | 25 |
+| 30 | `-` | Racionalítico | closing | Auditoría, debate y cierre | 15 |
+| 31 | `=` | Fuentes | sources | Fuentes | 25 |
 
 ## Acto · Apertura y método
 
@@ -72,22 +73,26 @@
 - **Fuente:** —
 - **Notas:** No cambiar: es el slogan del proyecto.
 
+## Acto · Apertura
+
 ### 03 · Método
 
 - **Tecla:** `~` · **Tipo:** `statement` · **Duración:** 25 s
-- **Objetivo:** Establecer el criterio de verificación antes de comparar años y gobiernos.
+- **Objetivo:** Establecer el criterio de verificación antes de mirar cifras.
 - **Líneas:** Un relato se repite. / Un dato se verifica. / El dato vence al relato.
 - **Datos:** —
-- **Visual:** Declaración a sangre.
-- **Animación:** Entrada estándar.
+- **Visual:** Statement a sangre; primera línea atenuada y última en rojo.
+- **Animación:** Entrada de las tres líneas.
 - **Fuente:** —
 - **Notas:** No cambiar el orden ni la última línea.
+
+## Acto · Apertura y método
 
 ### 04 · Toy' Jalto
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente al parte oficial sin expediente y la cifra sin contexto.
-- **Líneas:** Sin expediente. / Sin contexto. / Sin nombre. / Sin castigo.
+- **Líneas:** De la manipulación. / De los datos sesgados. / De las mentiras viles. / De la ignorancia colectiva.
 - **Datos:** —
 - **Visual:** Lámina noir con lockup Toy' Jalto.
 - **Animación:** Entrada estándar.
@@ -115,7 +120,7 @@
 - **Datos:** —
 - **Visual:** Noir stack: titular en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre.
 - **Animación:** Entrada escalonada del titular, la bajada, las cifras y el cierre.
-- **Fuente:** —
+- **Fuente:** `MIT-FALSEDAD-2018`, `UNESCO-DESINFORMACION-2023`
 - **Notas:** Obligatoria y fija en 06. La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor. Cierre: una mentira se desmiente con un dato; el sesgo la hace verdad otra vez.
 
 ### 07 · Cinco formas de contar
@@ -407,15 +412,31 @@
 
 - **Tecla:** `s` · **Tipo:** `statement` · **Duración:** 35 s
 - **Objetivo:** Cerrar con una decisión informada, no con indignación vacía.
-- **Líneas:** Piensa. / Verifica. / Decide.
+- **Líneas:** Cifras desagregadas. / Investigación caso por caso. / Protocolos de uso de la fuerza.
 - **Datos:** —
 - **Visual:** Statement de cierre argumental.
 - **Animación:** Entrada de las tres líneas.
 - **Fuente:** —
-- **Footnote:** Exige cifras desagregadas, investigación de cada caso y protocolos de uso de la fuerza.
-- **Notas:** Conservar el tono; no convertir la lámina en una consigna partidaria.
+- **Footnote:** Sin desagregación ni investigación, la cifra no se puede auditar.
+- **Notas:** Prescripción temática, distinta del cierre de marca. No repetir «Piensa, verifica, decide» aquí.
 
-### 29 · Racionalítico
+## Acto · Cierre
+
+### 29 · Piensa, verifica, decide
+
+- **Tecla:** `<` · **Tipo:** `statement` · **Duración:** 25 s
+- **Objetivo:** Cerrar con la prescripción de marca.
+- **Líneas:** Piensa. / Verifica. / Decide.
+- **Datos:** —
+- **Visual:** Statement a sangre; última línea en rojo.
+- **Animación:** Entrada de las tres líneas.
+- **Fuente:** —
+- **Footnote:** Racionalítico · Acción policial RD 2000–20 nov 2026. Cada cifra de este deck se puede rastrear en FUENTES.md.
+- **Notas:** No cambiar el orden ni la última línea.
+
+## Acto · Auditoría, debate y cierre
+
+### 30 · Racionalítico
 
 - **Tecla:** `-` · **Tipo:** `closing` · **Duración:** 15 s
 - **Objetivo:** Cerrar con la marca y el slogan.
@@ -427,7 +448,7 @@
 
 ## Acto · Fuentes
 
-### 30 · Fuentes
+### 31 · Fuentes
 
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 25 s
 - **Objetivo:** Listar las fuentes, sus cortes y su nivel de confianza.

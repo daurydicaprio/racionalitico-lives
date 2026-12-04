@@ -10,13 +10,14 @@
 ## Cobertura
 
 - **Láminas:** 32
-- **Con fuente o footnote:** 27 / 32
-- **Sin fuente:** 5
+- **Con fuente o footnote:** 26 / 32
+- **Sin fuente:** 6
 
 | # | Lámina | Estado |
 |---:|---|---|
 | 01 | Portada | Falta fuente o footnote |
 | 02 | Tesis | Falta fuente o footnote |
+| 03 | Método | Falta fuente o footnote |
 | 04 | Toy' Jalto | Falta fuente o footnote |
 | 05 | La mentira colectiva | Falta fuente o footnote |
 | 31 | Racionalítico | Falta fuente o footnote |
@@ -25,9 +26,9 @@
 
 | ID | Organización | Fuente | Período | Corte | Acceso | Conf. | Láminas |
 |---|---|---|---|---|---|---|---|
-| `MICM-PRECIOS-2026` | MICM | Gobierno congela precios de principales combustibles (semana 28 nov–4 dic 2026) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 03, 07, 09, 10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29 |
+| `MICM-PRECIOS-2026` | MICM | Gobierno congela precios de principales combustibles (semana 28 nov–4 dic 2026) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 07, 09, 10, 11, 12, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29 |
 | `MICM-AVISO-2026` | MICM | Aviso de precios — semana 28 nov–4 dic 2026 (PDF) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 08 |
-| `BCRD-PETROLEO-2026` | BCRD | Resultados preliminares de la economía dominicana, enero–septiembre 2026 | ene–sep 2026 | 30 sep 2026 | 30 nov 2026 | A | 03, 11, 27 |
+| `BCRD-PETROLEO-2026` | BCRD | Resultados preliminares de la economía dominicana, enero–septiembre 2026 | ene–sep 2026 | 30 sep 2026 | 30 nov 2026 | A | 11, 27 |
 | `EIA-WTI-2026` | EIA | Cushing WTI spot price, annual average | 2017–2026 | nov 2026 | 30 nov 2026 | A | 07, 09, 11, 12, 13, 14, 19, 21, 23 |
 | `BCRD-TC-2026` | BCRD | Tipo de cambio promedio anual y semanal | 2019–2026 | 27 nov 2026 | 30 nov 2026 | A | 09, 13, 16, 20, 21, 27 |
 | `REFIDOMSA-2026` | Refidomsa / Infobae | República Dominicana consume hasta 145,000 barriles diarios y depende de las importaciones | nov 2026 | 5 nov 2026 | 30 nov 2026 | C | 12 |
@@ -74,7 +75,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Precios oficiales por galón; subsidio semanal y acumulado del año
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 03 · Método; 07 · El barril subió 70%; el surtidor local, 17–25%; 09 · El crudo en pesos; 10 · El país importa casi todo el combustible; 11 · La factura petrolera subió 78% desde 2019; 12 · No compramos barriles; compramos galones; 15 · ¿Por qué no refinamos nosotros la gasolina?; 16 · ¿Cuánto costaría ampliar Refidomsa?; 17 · La baja del barril llega tarde; 18 · ¿Por qué la gasolina no baja en República Dominicana?; 19 · Gasolina ene–dic 2026; 20 · La gasolina mes a mes. Lo que costó no pagarla; 21 · El costo importado subió 109%; 24 · La regular subió 17%; en EE.UU., 47%; 25 · El precio se congela; la cuenta no; 26 · El subsidio en una cifra; 27 · Qué se deja de hacer con el subsidio; 28 · El subsidio, en obras; 29 · 14 de cada 100 pesos de Educación
+- **Láminas:** 07 · El barril subió 70%; el surtidor local, 17–25%; 09 · El crudo en pesos; 10 · El país importa casi todo el combustible; 11 · La factura petrolera subió 78% desde 2019; 12 · No compramos barriles; compramos galones; 15 · ¿Por qué no refinamos nosotros la gasolina?; 16 · ¿Cuánto costaría ampliar Refidomsa?; 17 · La baja del barril llega tarde; 18 · ¿Por qué la gasolina no baja en República Dominicana?; 19 · Gasolina ene–dic 2026; 20 · La gasolina mes a mes. Lo que costó no pagarla; 21 · El costo importado subió 109%; 24 · La regular subió 17%; en EE.UU., 47%; 25 · El precio se congela; la cuenta no; 26 · El subsidio en una cifra; 27 · Qué se deja de hacer con el subsidio; 28 · El subsidio, en obras; 29 · 14 de cada 100 pesos de Educación
 - **Notas:** Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Subsidio semanal RD$402.4M; acumulado RD$46,145M; tope RD$1,500M/semana; congelamiento hasta 7 ene 2027.
 
 ### MICM-AVISO-2026 · MICM
@@ -102,7 +103,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Factura petrolera = valor de las importaciones de crudo y derivados
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 03 · Método; 11 · La factura petrolera subió 78% desde 2019; 27 · Qué se deja de hacer con el subsidio
+- **Láminas:** 11 · La factura petrolera subió 78% desde 2019; 27 · Qué se deja de hacer con el subsidio
 - **Notas:** Ene–sep 2026: US$4,737.4M (+34.5% interanual). Proyección 2026: US$6,316.5M (oct–dic US$1,580M). 2019: US$3,557.6M; 2020: US$1,954.4M.
 
 ### EIA-WTI-2026 · EIA

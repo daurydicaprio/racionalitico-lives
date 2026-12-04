@@ -85,6 +85,24 @@
   pérdida visual.
 - [ ] Próxima pasada, deck por deck: datos, gráficos y elementos que sobran.
 
+## Fase 9 — Futuro (pendiente)
+
+- [ ] **Rediseñar el índice del sitio** (`site/index.html`, `build-site.mjs`).
+  El índice actual es funcional, no definitivo: falta jerarquía visual,
+  portadas, estados y una navegación pensada para crecer.
+- [ ] **Mover el sitio a un subdominio propio** (p. ej.
+  `lives.racionalitico.com`): `CNAME`, DNS, y actualizar `homepage`, README,
+  workflows y URLs canónicas. Mientras tanto, GitHub Pages es la URL
+  provisional.
+- [x] **Separar el mapa en base y capa de choques.** `assets/shared/` ya tiene
+  `map-la-espanola.svg` (base limpia) y `map-la-espanola-choques.svg` (flechas
+  opcionales). 004 usa solo la base; 001 conserva la capa porque explica el
+  choque y la factura.
+- [ ] **Corregir la geometría y unificar la fuente.** El mapa sigue copiado
+  inline en 001 (lámina 12) y 004 (lámina 17). Tiene defectos en Samaná, punta
+  este, costas y penínsulas. Debe regenerarse desde Natural Earth y consumirse
+  desde `assets/shared/` sin duplicar paths.
+
 ## Criterios de cierre
 
 - [x] `npm run repo:check` pasa.

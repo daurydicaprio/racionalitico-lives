@@ -111,6 +111,11 @@ láminas `raw` el texto vive en `slide.html`: se sube el atributo `font-size`
 del SVG, no se toca el HTML generado. En el mapa, las etiquetas se dimensionan
 por CSS en el shell canónico; su escala efectiva es menor que la del `viewBox`.
 
+Los cinco decks abren en **tema oscuro por defecto**. El audit se ejecuta en
+ambos temas porque el piso no depende del tema: una etiqueta de 11 px no se
+vuelve legible por cambiar el fondo. La única excepción siguen siendo las
+fuentes al pie y el chrome.
+
 ## Checklist antes de emitir
 
 - [ ] `npm run legibility:audit -- <deck> --include-svg` en 0 (o excepciones

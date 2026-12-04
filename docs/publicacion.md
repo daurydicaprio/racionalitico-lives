@@ -48,6 +48,10 @@ un GitHub Release con el HTML del deck adjunto.
 
 ## Dominio propio
 
+> **Pendiente (dic 2026):** el sitio se moverá a un subdominio propio (p. ej.
+> `lives.racionalitico.com`). La URL de GitHub Pages es la canónica provisional.
+> El índice también tiene un rediseño pendiente; ver `plan.md`, Fase 9.
+
 Si más adelante se usa un dominio de Racionalítico:
 
 1. Crear `site/CNAME` con el dominio.
@@ -58,6 +62,9 @@ Si más adelante se usa un dominio de Racionalítico:
 
 - [ ] `npm run repo:check` sin errores.
 - [ ] `npm run deck:all` sin errores.
+- [ ] `npm run title:audit` sin hallazgos.
+- [ ] `npm run legibility:audit -- --all --include-svg` en 0.
+- [ ] `npm run deck:qa -- <deck> --no-shots` sin overflow en ambos viewports.
 - [ ] `npm run site:build` genera el índice.
 - [ ] Los cinco decks abren desde Pages.
 - [ ] No hay PDFs, `.qa/` ni `site/` en git.

@@ -1,6 +1,6 @@
 # Racionalítico — Muertes por acción policial RD (2000–20 nov 2026)
 
-Deck de 30 láminas sobre las muertes registradas en presuntos intercambios de
+Deck de 31 láminas sobre las muertes registradas en presuntos intercambios de
 disparos o por acción policial en República Dominicana. Cubre la serie
 2000–2026, el pico de 2026, el perfil y la geografía de los casos, el contexto
 de la delincuencia 2016–2026, la comparación regional, los totales por gobierno
@@ -40,12 +40,12 @@ la evidencia sobre disuasión y el debate sobre la pena de muerte.
 | El hallazgo 2026 | 8–12 | Radiografía, meses, geografía, perfil, brecha de transparencia. |
 | La delincuencia en contexto | 13–16 | Tabla 2016–2026, caída comparable, comparación regional, composición de homicidios. |
 | El caso y la serie | 17–24 | Panel homicidios vs. acción policial, curva completa, tabla anual, círculos por gobierno, barra por presidente, promedios, cascada del acumulado, timeline. |
-| Auditoría, debate y cierre | 25–29 | Evidencia sobre disuasión, límites, pena de muerte, prescripción, cierre. |
-| Fuentes | 30 | Ledger completo con corte, unidad, confianza y láminas. |
+| Auditoría, debate y cierre | 25–30 | Evidencia sobre disuasión, límites, pena de muerte, prescripción, cierre. |
+| Fuentes | 31 | Ledger completo con corte, unidad, confianza y láminas. |
 
 ## Archivos
 
-- `deck.json` — fuente única de verdad: metadatos, fuentes y 30 láminas.
+- `deck.json` — fuente única de verdad: metadatos, fuentes y 31 láminas.
 - `racionalitico-muertes-accion-policial-rd.html` — deck generado, offline y
   autocontenido. No editar a mano.
 - `guion.md` — guion lámina por lámina generado desde el spec.

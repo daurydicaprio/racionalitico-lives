@@ -5,7 +5,7 @@
   "shortTitle": "El costo real del estudiante público",
   "subtitle": "Del 4% prometido a la huelga que secuestra el aula: gasto, aprendizaje y responsabilidad.",
   "lang": "es",
-  "theme": "light",
+  "theme": "dark",
   "footer": "Cifras oficiales. Cortes por lámina. Fuentes en la última lámina.",
   "meta": {
     "author": "Racionalítico",
@@ -459,20 +459,26 @@
       "key": "~",
       "title": "Método",
       "type": "statement",
-      "act": "Apertura y método",
+      "act": "Apertura",
       "objective": "Establecer el criterio de verificación antes de mirar cifras.",
       "duration": 25,
       "data": "—",
-      "visual": "Declaración a sangre.",
-      "animation": "Entrada estándar.",
-      "notes": "El método es simple: separar el relato del dato. Un relato se repite; un dato se verifica. Cada cifra que aparezca tiene institución, corte y unidad. Si falta uno, no se usa.",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "notes": "No cambiar el orden ni la última línea.",
       "copy": {
+        "size": "clamp(2.6rem, 6vw, 5.8rem)",
         "lines": [
-          "Un relato se repite.",
+          {
+            "text": "Un relato se repite.",
+            "tone": "dim"
+          },
           "Un dato se verifica.",
           "El dato vence al relato."
         ]
-      }
+      },
+      "source": [],
+      "footnote": ""
     },
     {
       "key": "¬",
@@ -495,9 +501,12 @@
         "lines": [
           "De la manipulación.",
           "De los datos sesgados.",
+          "De las mentiras viles.",
           "**De la ignorancia colectiva.**"
         ]
-      }
+      },
+      "footnote": "",
+      "source": []
     },
     {
       "key": "§",
@@ -574,7 +583,8 @@
         ],
         "close": "Una mentira se desmiente con un dato.",
         "closeDim": "Tu sesgo de confirmación la hace verdad."
-      }
+      },
+      "footnote": ""
     },
     {
       "key": "4",
@@ -2025,16 +2035,15 @@
       "key": "c",
       "title": "Piensa, verifica, decide",
       "type": "statement",
-      "act": "Decisión y cierre",
-      "objective": "Cerrar con el método en tres verbos y una advertencia sobre el uso del dato.",
+      "act": "Cierre",
+      "objective": "Cerrar con la prescripción de marca.",
       "duration": 25,
-      "data": "—",
-      "visual": "Declaración a sangre con la última línea en acento.",
-      "animation": "Entrada estándar.",
-      "source": [
-        "MINERD-PAROS-2026"
-      ],
-      "notes": "La prescripción no es un eslogan: es la salida. Piensa antes de repetir. Verifica fuente, fecha, unidad y método. Decide con criterio, no con enojo. El dato no es excusa para gastar más; es criterio para exigir mejor.",
+      "data": "",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "Racionalítico · El costo real del estudiante público 2025–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
+      "notes": "No cambiar el orden ni la última línea.",
       "copy": {
         "lines": [
           "Piensa.",

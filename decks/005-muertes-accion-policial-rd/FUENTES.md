@@ -3,15 +3,15 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 005** · **En revisión** · **v0.9.0** · 30 láminas
+- **Deck 005** · **En revisión** · **v0.9.0** · 31 láminas
 - **Período:** 2000–20 nov 2026 · **Actualizado:** 2026-12-03
 - **Emisión por definir**
 
 ## Cobertura
 
-- **Láminas:** 30
-- **Con fuente o footnote:** 24 / 30
-- **Sin fuente:** 6
+- **Láminas:** 31
+- **Con fuente o footnote:** 26 / 31
+- **Sin fuente:** 5
 
 | # | Lámina | Estado |
 |---:|---|---|
@@ -19,8 +19,7 @@
 | 03 | Método | Falta fuente o footnote |
 | 04 | Toy' Jalto | Falta fuente o footnote |
 | 05 | La mentira colectiva | Falta fuente o footnote |
-| 06 | La posverdad no miente, te enseña lo que ya crees verdad | Falta fuente o footnote |
-| 29 | Racionalítico | Falta fuente o footnote |
+| 30 | Racionalítico | Falta fuente o footnote |
 
 ## Tabla de fuentes
 
@@ -40,6 +39,8 @@
 | `MUMMOLO-2018` | PNAS / Jonathan Mummolo | Militarization fails to enhance police safety or reduce local crime | 2018 | 2018 | 3 dic 2026 | B | 25 |
 | `IGARAPE-2018` | Igarapé Institute / UNFPA / PBSO | Mano Dura: The costs and benefits of repressive criminal justice for young people in Latin America | 2018 | abr 2018 | 3 dic 2026 | B | 25 |
 | `NASEM-2018` | National Academies of Sciences, Engineering, and Medicine | Proactive Policing: Effects on Crime and Communities | 2018 | 2018 | 3 dic 2026 | A | 25 |
+| `MIT-FALSEDAD-2018` | MIT / Science | Study: On Twitter, false news travels faster than true stories | 2018 | 8 mar 2018 | 1 dic 2026 | A | 06 |
+| `UNESCO-DESINFORMACION-2023` | UNESCO / Ipsos | Survey on the impact of online disinformation and hate speech | 2023 | nov 2023 | 1 dic 2026 | A | 06 |
 
 ## Fichas
 
@@ -238,6 +239,34 @@
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 25 · ¿La fuerza letal reduce la delincuencia?
 - **Notas:** Evidencia fuerte de que el patrullaje en puntos calientes reduce el crimen a corto plazo sin desplazarlo; la disuasión focalizada también muestra resultados. No evalúa fuerza letal. DOI: 10.17226/24928.
+
+### MIT-FALSEDAD-2018 · MIT / Science
+
+- **Qué mide:** Study: On Twitter, false news travels faster than true stories
+- **URL:** https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308
+- **Período:** 2018
+- **Corte:** 8 mar 2018
+- **Acceso:** 1 dic 2026
+- **Unidad:** veces; %
+- **Geografía:** Global (Twitter)
+- **Fórmula / tabla:** 126,000 historias; 3 millones de usuarios; 2006–2017
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 06 · La posverdad no miente, te enseña lo que ya crees verdad
+- **Notas:** Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos.
+
+### UNESCO-DESINFORMACION-2023 · UNESCO / Ipsos
+
+- **Qué mide:** Survey on the impact of online disinformation and hate speech
+- **URL:** https://www.unesco.org/en/internet-trust/working-papers
+- **Período:** 2023
+- **Corte:** nov 2023
+- **Acceso:** 1 dic 2026
+- **Unidad:** %
+- **Geografía:** 16 países
+- **Fórmula / tabla:** Encuesta Ipsos para UNESCO; más de 8,000 personas
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 06 · La posverdad no miente, te enseña lo que ya crees verdad
+- **Notas:** 85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda.
 
 ## Reglas
 

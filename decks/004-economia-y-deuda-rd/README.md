@@ -1,6 +1,6 @@
 # Racionalítico — Economía y Deuda RD (2000–2026)
 
-> Deck 004 · En revisión · v0.9.0 · 25 láminas · 2000–2026
+> Deck 004 · En revisión · v0.9.0 · 26 láminas · 2000–2026
 > Emisión por definir · Actualizado 2026-12-03
 
 Deuda pública consolidada y del SPNF en República Dominicana (2000–2026), con énfasis en la gestión 2020–2026 y el presupuesto reformulado de noviembre de 2026.
@@ -33,7 +33,7 @@ Deuda pública consolidada y del SPNF en República Dominicana (2000–2026), co
 | Radiografía 2026 | 8–12 |
 | Quién se endeudó más | 13–19 |
 | Reglas y presiones | 20–22 |
-| Veredicto y cierre | 23–25 |
+| Veredicto y cierre | 23–26 |
 
 ## Comandos
 

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="100%" height="auto" role="img" aria-label="Dona de 97 y 3 por ciento; reemplaza etiquetas y valores">
+  <!-- Plantilla: `donut`. Radio 60, grosor 14, arranque arriba (-90°).
+       La longitud del arco = circunferencia * valor / total (2π·60 ≈ 377). -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <circle cx="150" cy="150" r="60" fill="none" stroke="var(--elevated, #222222)" stroke-width="14"/>
+
+    <!-- 97 % neutro -->
+    <circle class="donut-seg" style="--len: 365.7; --d: .15s;" cx="150" cy="150" r="60" fill="none"
+      stroke="var(--muted, #82828B)" stroke-width="14" stroke-linecap="round"
+      stroke-dasharray="365.7 377" transform="rotate(-90 150 150)"/>
+
+    <!-- 3 % acento -->
+    <circle class="donut-seg" style="--len: 11.3; --d: .35s;" cx="150" cy="150" r="60" fill="none"
+      stroke="var(--accent, #E52421)" stroke-width="14" stroke-linecap="round"
+      stroke-dasharray="11.3 377" stroke-dashoffset="-365.7" transform="rotate(-90 150 150)"/>
+
+    <text x="150" y="146" text-anchor="middle" fill="var(--text, #F9F9F9)" font-size="40" font-weight="800">3%</text>
+    <text x="150" y="174" text-anchor="middle" fill="var(--muted, #82828B)" font-size="16" font-weight="600">con reclamo</text>
+    <text x="150" y="252" text-anchor="middle" fill="var(--text-sec, #EAEAEA)" font-size="16" font-weight="700">97 de 100 no reclama</text>
+  </g>
+  <!-- Máximo 3 donas por lámina. El texto central es la cifra que importa. -->
+</svg>

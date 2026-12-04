@@ -244,3 +244,43 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   lámina. La única medida válida es la renderizada.
 - **Regla:** `SKILL.md` §3 reglas 31–32; `legibilidad.md` (baseline SVG en 0);
   esta bitácora.
+
+---
+
+## 2026-12-03 — Coherencia de sistema: apertura, cierre, tema y mapa
+
+- **Decks:** los cinco (001 canónico y 002–005 generados).
+- **Tema:** todos abren en oscuro. `theme: "dark"` en `deck.json`, default en
+  `spec.mjs` y `new-deck.mjs`, y `<html data-theme="dark">` en 001. El light
+  sigue disponible con `T` y con paridad real; no se persiste.
+- **Método (03):** se copió el tratamiento del canónico a 002–005. Primera
+  línea `tone: "dim"`, segunda en tinta, última en rojo. Antes, 002 usaba tres
+  preguntas y 004/005 tenían variantes; ahora es el mismo texto y el mismo
+  peso en todos.
+- **Toy' Jalto (04):** cuatro líneas exactas en todos: manipulación, datos
+  sesgados, mentiras viles, ignorancia colectiva. 005 tenía una variante
+  («sin expediente…») y se alineó al canónico.
+- **Posverdad (06):** sin footnote visible en todos. Las fuentes MIT 2018 y
+  UNESCO 2023 se declaran en `sources` y se citan dentro de la lámina. 005 no
+  las tenía y se añadieron.
+- **Cierre:** se insertó/actualizó «Piensa. Verifica. Decide.» antes del logo y
+  de las fuentes en 002–005, con el pie
+  `Racionalítico · <shortTitle> <período>. Cada cifra de este deck se puede
+  rastrear en FUENTES.md.` El orden queda fijo: prescripción → logo → fuentes.
+- **Mapa:** se separó en `assets/shared/map-la-espanola.svg` (base limpia) y
+  `map-la-espanola-choques.svg` (capa de flechas). 004 usa solo la base con su
+  propia explicación; 001 conserva las flechas porque explican el choque y la
+  factura. La geometría sigue pendiente de regeneración.
+- **Biblioteca:** se creó `references/visual-library.md` (paleta, márgenes,
+  tipografía, recetas de gráficos, animaciones y assets) y plantillas SVG en
+  `assets/charts/`. El objetivo es que un deck futuro no invente estilos: los
+  copie del catálogo.
+- **Índice:** regla explícita en `SKILL.md`: todo deck nuevo debe aparecer en
+  `site/index.html` tras `npm run site:build`. El índice se genera desde
+  `decks/`, no se edita a mano. El rediseño y el subdominio quedan en
+  `plan.md`, Fase 9.
+- **Motivo:** el autor construyó cada deck por separado y el sistema se estaba
+  bifurcando. La apertura, el cierre y el tema son la identidad del proyecto;
+  el mapa y los gráficos son piezas reutilizables, no copias.
+- **Regla:** `SKILL.md` §3 reglas 9 y 33–35, §3.1, §4, §8; `design-system.md`
+  §5.11, §5.24 y §5.24b; `visual-library.md`; esta bitácora.

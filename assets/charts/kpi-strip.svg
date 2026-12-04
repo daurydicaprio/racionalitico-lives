@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="100%" height="auto" role="img" aria-label="Tres cifras con etiqueta; reemplaza valores y etiquetas">
+  <!-- Plantilla: tira de 3 KPI. Sin bordes ni separadores; solo espacio. -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <!-- KPI 1 -->
+    <text x="8" y="76" fill="var(--text, #F9F9F9)" font-size="56" font-weight="800">12.4</text>
+    <text x="8" y="108" fill="var(--muted, #82828B)" font-size="17" font-weight="600">% · 2020</text>
+    <text x="8" y="146" fill="var(--text-sec, #EAEAEA)" font-size="16">Etiqueta de la cifra</text>
+
+    <!-- KPI 2: acento -->
+    <text x="216" y="76" fill="var(--accent, #E52421)" font-size="56" font-weight="800">40.2</text>
+    <text x="216" y="108" fill="var(--muted, #82828B)" font-size="17" font-weight="600">% · 2025</text>
+    <text x="216" y="146" fill="var(--text-sec, #EAEAEA)" font-size="16">Etiqueta de la cifra</text>
+
+    <!-- KPI 3 -->
+    <text x="424" y="76" fill="var(--text, #F9F9F9)" font-size="56" font-weight="800">3.2</text>
+    <text x="424" y="108" fill="var(--muted, #82828B)" font-size="17" font-weight="600">pp · 2026</text>
+    <text x="424" y="146" fill="var(--text-sec, #EAEAEA)" font-size="16">Etiqueta de la cifra</text>
+  </g>
+  <!-- Máximo 4 KPI. Una sola cifra en acento. Sin border-top ni divisores. -->
+</svg>

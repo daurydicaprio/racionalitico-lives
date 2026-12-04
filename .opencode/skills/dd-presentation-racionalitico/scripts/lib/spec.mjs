@@ -58,7 +58,7 @@ export function normalizeSpec(raw, file = null) {
     shortTitle: raw.shortTitle || raw.title || 'Racionalítico',
     subtitle: raw.subtitle || '',
     lang: raw.lang || 'es',
-    theme: raw.theme === 'dark' ? 'dark' : 'light',
+    theme: raw.theme === 'light' ? 'light' : 'dark',
     footer: raw.footer || DEFAULT_FOOTER,
     canonical: Boolean(raw.canonical),
     html: raw.html || '',

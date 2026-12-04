@@ -1,6 +1,6 @@
 ---
 name: Racionalítico — Presentaciones
-description: Build, edit, audit and replicate Racionalítico live decks — single-file HTML presentations with keyboard navigation, dark/light themes, full-bleed accent panels, inline SVG charts, subtle chart animation, Spanish (es-DO) political-economy narrative and Racionalítico branding. Use for any work on racionalitico-lives decks, the sector eléctrico deck, new topic decks, slide copy, charts, animations, logo integration, source-traceable figures or presentation polish.
+description: Build, edit, audit and replicate Racionalítico live decks — single-file HTML presentations with keyboard navigation, dark theme by default (light optional), full-bleed accent panels, inline SVG charts, subtle chart animation, Spanish (es-DO) political-economy narrative and Racionalítico branding. Use for any work on racionalitico-lives decks, the sector eléctrico deck, new topic decks, slide copy, charts, animations, logo integration, source-traceable figures or presentation polish.
 ---
 
 # Racionalítico — Sistema de presentaciones
@@ -90,6 +90,7 @@ deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
 | `references/deck-spec.md` | Contrato de `deck.json`: campos, texto enriquecido, catálogo de renderers y comandos. | Antes de escribir o cambiar un spec. |
 | `references/deck.schema.json` | Esquema JSON formal de `deck.json` (tipos, enums, reservadas). | Para validar o autocompletar el spec. |
 | `references/chart-library.md` | Biblioteca de arquetipos de gráfico, tabla de decisión por pregunta, aproximaciones y QA. | Antes de elegir el gráfico de una lámina o cuando el usuario pide otro. |
+| `references/visual-library.md` | Catálogo único de estilos: colores, márgenes, figuras, gráficos, animaciones y assets reutilizables con su receta copiable. | Antes de inventar un componente o al pedir «el mismo estilo que…». |
 | `references/monthly-subsidy.md` | Guía de la lámina `monthly`: modelo de datos, fuentes DGII/MICM, reglas de proyección y aritmética declarada. | Al construir una serie mensual de precio, subsidio o volumen. |
 | `references/guion.md` | Las 47 láminas del canónico en orden: mensaje, datos, visual, footnote y duración. | Antes de editar copy o reordenar el canónico. |
 | `references/deck-map.md` | Tecla, `data-title`, componentes, rangos del modal, inventario SVG y contrato de animación. | Antes de tocar estructura o teclado. |
@@ -117,7 +118,9 @@ deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
 | `scripts/build-site.mjs` | Genera el índice de GitHub Pages y copia los decks. | En CI o al publicar. |
 | `scripts/lib/*.mjs` | Librería del pipeline: `util`, `decks`, `spec`, `renderers`, `shell`, `docs`. | Al extender el pipeline. |
 | `references/titles.md` | Reglas de voz y títulos llanos. | Antes de escribir o corregir un titular. |
-| `assets/map-la-espanola.svg` | Mapa reutilizable de La Española (640×360). | Lámina de contexto geográfico. |
+| `assets/shared/map-la-espanola.svg` | Mapa base reutilizable de La Española (640×360), sin flechas. | Lámina de contexto geográfico. |
+| `assets/shared/map-la-espanola-choques.svg` | Capa opcional de choques externos (4 flechas + etiquetas) sobre el mapa base. | Solo cuando las flechas explican el argumento (001, lámina 12). |
+| `assets/charts/` | Plantillas SVG de barras, línea, dona, timeline y cascada con tokens y clases de animación. | Para una figura `raw` que no justifica un renderer nuevo. |
 | `package.json` (raíz) | Atajos `npm run decks/deck:*/repo:check/title:audit/site:build`. | Para ejecutar el pipeline. |
 | Skill `investigacion-fuentes` | Verificación y fichas de cifras. | Antes de publicar cualquier dato nuevo. |
 
@@ -160,6 +163,12 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
    mantiene **texto a la izquierda y logo a la derecha**; la 03 usa el mismo
    tratamiento (`.slide--stmt`). La 02–06 no lleva footline, remate, kicker ni
    microcopy decorativo. `check-deck.mjs` verifica las teclas `1 2 ~ ¬ § j`.
+   La 03 es idéntica en los cinco decks: **primera línea atenuada (`tone:
+   "dim"`), segunda en tinta y última en rojo**. Toy' Jalto lleva exactamente
+   cuatro líneas (`manipulación`, `datos sesgados`, `mentiras viles`,
+   `ignorancia colectiva`) y la posverdad no lleva footnote visible: sus
+   fuentes (MIT 2018, UNESCO 2023) se declaran en `sources` y se citan dentro
+   de la lámina.
 10. **Estilos aprobados que se repiten:** 07 ejemplo cotidiano kW vs kWh
     (tres columnas, sin tarjetas); 10 vaso del abastecimiento (tres SVG
     proporcionales); 13 barras comparativas 2019/2020; 11 y 17 timeline de
@@ -276,22 +285,41 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     y «RD» usan CSS del deck canónico, no el renderer. Si el audit las marca,
     sube el `font-size` en el shell y revisa que no se pisen: el `viewBox` no
     basta para calcular el tamaño final.
+33. **Tema oscuro por defecto.** Todo deck —actual y futuro— abre en
+    `data-theme="dark"`. `deck.json → theme` se omite o dice `"dark"`;
+    `new-deck.mjs` y `spec.mjs` ya usan dark como *default*. El light sigue
+    existiendo con paridad real y se alterna con `T`; no se persiste. Un deck
+    solo puede abrir en light si el autor lo pide explícitamente (`theme:
+    "light"`).
+34. **Toda presentación entra al índice.** El índice de GitHub Pages se genera
+    desde el directorio `decks/`: un deck nuevo aparece solo cuando existe su
+    carpeta con `deck.json`. Al crear o publicar un deck, ejecuta
+    `npm run site:build` y verifica que aparezca con número, período, versión,
+    láminas y estado. No se edita `site/index.html` a mano. El índice se
+    rediseñará y el sitio se moverá a subdominio según `plan.md`, Fase 9.
+35. **El cierre también es constante.** Después del contenido van siempre tres
+    láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
+    última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada
+    cifra de este deck se puede rastrear en FUENTES.md.`; (2) `closing` con el
+    wordmark `RACIONALÍTICO` y «Donde el dato vence al relato.»; (3) `sources`
+    «Fuentes oficiales» como última lámina. `check-deck.mjs` exige el orden;
+    no se inserta nada después de las fuentes.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 
 Ningún deck se considera completo si falta una de estas piezas. `new-deck.mjs`
-las crea y `check-deck.mjs` las exige:
+las crea y `check-deck.mjs` las exige. El deck abre siempre en **tema oscuro**:
 
 | # | Tipo | Pieza | Regla |
 |---|---|---|---|
 | 01 | `cover` | Portada | Tema + período. Única pieza variable de la apertura. |
 | 02 | `thesis` | Tesis | Texto a la izquierda, logo a la derecha. Sin footline. |
-| 03 | `statement` / `panel` | Método | Cierra la apertura. Sin footline. |
+| 03 | `statement` / `panel` | Método | Cierra la apertura. Primera línea atenuada, última en rojo. Sin footline. |
 | 04 | `toy` (`manifesto`) | Toy' Jalto | `¬`: “Yo toy' jalto.” + cuatro líneas + lockup. |
 | 05 | `toy` (`lie`) | La mentira colectiva | `§`: tres pasos + pie Racionalítico × Toy' Jalto. |
-| 06 | `toy` (`posttruth`) | La posverdad no miente | `j`: titular en dos líneas + sesgo de confirmación + tres cifras + cierre. |
+| 06 | `toy` (`posttruth`) | La posverdad no miente | `j`: titular en dos líneas + sesgo de confirmación + tres cifras + cierre. Sin footnote visible. |
 | … | — | Contenido | Actos del tema. |
-| n−2 | `statement` | Prescripción | Piensa / Verifica / Decide. |
+| n−2 | `statement` | Prescripción | «Piensa. Verifica. Decide.» + pie de trazabilidad. Última línea en rojo. |
 | n−1 | `closing` | Cierre con logo | Wordmark `RACIONALÍTICO` + slogan. |
 | n | `sources` | Fuentes | Última lámina, siempre. |
 
@@ -299,7 +327,8 @@ Toy' Jalto va en 04–05 y la posverdad en 06 (después del método, antes del
 contenido). No tienen rojo, kicker ni footline, y se invierten con el tema. El
 cierre usa el wordmark completo `logo-white.png` / `logo-black.png`
 (RACIONALÍTICO con la corbata en la O); no el isotipo cuadrado ni texto HTML
-duplicado.
+duplicado. El orden del cierre es fijo: prescripción → logo → fuentes; no se
+inserta nada después de las fuentes.
 
 ## 4. Contrato técnico
 
@@ -308,8 +337,9 @@ duplicado.
 - **Español es-DO**, tono directo y probatorio: *"el dato vence al relato"*.
 - **Escenario 16:9**, `.stage` con `max-width: 1120px` (excepciones justificadas,
   como el mapa de la lámina 15 a 1400 px).
-- **Dark y light con paridad real.** `T` alterna `data-theme` en `<html>`; el
-  canónico abre en light (`data-theme="light"`) y el estado no persiste.
+- **Dark y light con paridad real.** `T` alterna `data-theme` en `<html>`; todo
+  deck abre en dark (`data-theme="dark"`, `theme: "dark"`) y el estado no
+  persiste. El light es una variante completa, no el default.
 - **Teclado primero**: flechas, espacio, PageUp/PageDown, Backspace, tecla por
   lámina, `T` tema, `A` pausa de animación, `B` blackout, `F` fullscreen,
   `M` ayuda, `Esc` cierra.
@@ -476,10 +506,15 @@ rápida y consistente.
 6. Apunta a 40–47 láminas y conserva el esqueleto obligatorio: portada → tesis
    → método → Toy' Jalto + posverdad (04–06) → contenido → prescripción →
    cierre con logo → fuentes. Ajusta el arco de `replication.md`, no lo improvises lámina a lámina.
-7. Pasa `npm run deck:check -- 00X`, `npm run title:audit -- --only 00X` y el QA
+7. El deck abre en **dark** (`theme: "dark"` o sin `theme`); el light es la
+   variante que se alterna con `T`.
+8. **Inclúyelo en el índice:** `npm run site:build` y verifica que aparezca en
+   `site/index.html` con su número, período, versión y estado. El índice se
+   genera solo desde `decks/`; no se edita a mano.
+9. Pasa `npm run deck:check -- 00X`, `npm run title:audit -- --only 00X` y el QA
    visual completo (`npm run deck:qa -- 00X`).
-8. Al emitir: `npm run deck:issue -- 00X --date AAAA-MM-DD --platform ... --url ...`.
-   Cada corrección posterior: `npm run deck:revise -- 00X --note "..." --slides 14`.
+10. Al emitir: `npm run deck:issue -- 00X --date AAAA-MM-DD --platform ... --url ...`.
+    Cada corrección posterior: `npm run deck:revise -- 00X --note "..." --slides 14`.
 
 Nunca copies a mano las 47 láminas del canónico ni bifurques el CSS. Si un
 componente nuevo hace falta, nace en el canónico y se convierte en renderer.
@@ -548,10 +583,18 @@ wordmark completo, sin isotipo ni texto HTML adicional. El pie de la 05 usa
 isotipo + texto junto al lockup Toy' Jalto. El favicon sale de
 `isotipo-black-and-red.png`. No dupliques paths SVG a mano.
 
-El mapa de la lámina 15 está guardado como asset reutilizable en
-`.opencode/skills/dd-presentation-racionalitico/assets/map-la-espanola.svg`
-(640×360, tokens con fallback, etiquetas `REPÚBLICA DOMINICANA` y los 4
-choques). Se copia el bloque en la lámina; no se redibuja.
+El mapa vive en dos assets reutilizables, igual que los logos: una **base
+limpia** y una **capa opcional** que se superpone.
+
+| Asset | Contenido | Cuándo usarlo |
+|---|---|---|
+| `assets/shared/map-la-espanola.svg` | Isla completa, Haití + RD, etiquetas. Sin flechas. | Siempre que la lámina necesite el mapa. |
+| `assets/shared/map-la-espanola-choques.svg` | 4 flechas punteadas + etiquetas de choques externos. | Solo si las flechas explican el argumento (001, lámina 12). |
+
+Se copia el bloque SVG en la lámina; no se redibuja. En `001` van base +
+overlay porque el choque explica la factura; en `004` va solo la base con otra
+explicación. La geometría sigue teniendo deuda conocida (Samaná, punta este,
+costas); ver `plan.md`, Fase 9.
 
 ## 9. QA visual y distribución
 
@@ -575,8 +618,13 @@ choques). Se copia el bloque en la lámina; no se redibuja.
 - [ ] Las láminas se alcanzan con flechas **y** con su tecla, sin usar `T/B/F/M/A`.
 - [ ] Contador correcto en la primera y la última (`01 / NN`, `NN / NN`).
 - [ ] Esqueleto obligatorio: portada, tesis, método, Toy' Jalto (`¬` y `§`),
-      posverdad (`j`), cierre con el wordmark `RACIONALÍTICO`, y fuentes como
-      última lámina.
+      posverdad (`j`), prescripción, cierre con el wordmark `RACIONALÍTICO`, y
+      fuentes como última lámina.
+- [ ] El deck abre en dark; `theme` es `"dark"` o se omite.
+- [ ] La 03 es idéntica en todos los decks: primera línea atenuada, última en
+      rojo; Toy' Jalto tiene cuatro líneas; la posverdad no tiene footnote.
+- [ ] El cierre respeta el orden: Piensa/Verifica/Decide → logo → fuentes.
+- [ ] El deck aparece en el índice (`npm run site:build`).
 - [ ] Las láminas noir (04–06) invierten fondo, texto, chrome y logos en dark y
       light; sin rojo ni letras mono de relleno.
 - [ ] Dark y light legibles.

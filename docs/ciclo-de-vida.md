@@ -38,7 +38,9 @@
 
 1. **Crear:** `npm run deck:new -- <slug> "Título" --period "..." --emission ...`
 2. **Construir:** `npm run deck:build -- <número>`.
-3. **Revisar:** `npm run deck:check -- <número>` y `npm run deck:qa -- <número>`.
+3. **Revisar:** `npm run deck:check -- <número>`, `npm run title:audit -- <número>`,
+   `npm run legibility:audit -- <número> --include-svg` y
+   `npm run deck:qa -- <número>`.
 4. **Emitir:** `npm run deck:issue -- <número> --date 2026-12-10 --platform YouTube --url ...`.
 5. **Corregir:** `npm run deck:revise -- <número> --note "Qué cambió" --slides 14`.
 6. **Revisar de nuevo:** `npm run decks:due`.

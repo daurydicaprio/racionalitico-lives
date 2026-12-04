@@ -8,7 +8,7 @@
 - **Emisión por definir**
 - **Slug:** `costo-estudiante-rd`
 - **Láminas:** 39
-- **Tema por defecto:** light
+- **Tema por defecto:** dark
 - **Duración estimada:** 27 min (1625 s)
 - **Fuentes:** 26
 
@@ -18,7 +18,7 @@
 |---:|---|---|---|---|---:|
 | 01 | `1` | Portada | cover | Apertura y método | 30 |
 | 02 | `2` | Tesis | thesis | Apertura y método | 20 |
-| 03 | `~` | Método | statement | Apertura y método | 25 |
+| 03 | `~` | Método | statement | Apertura | 25 |
 | 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
 | 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
 | 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 40 |
@@ -52,7 +52,7 @@
 | 34 | `;` | La ADP debe desaparecer | panel | ¿Quién tiene la culpa? | 45 |
 | 35 | `.` | Tres reglas para salir del conflicto | metrics | Decisión y cierre | 45 |
 | 36 | `'` | Si la demanda es justa, que no la pague el niño | statement | Decisión y cierre | 30 |
-| 37 | `c` | Piensa, verifica, decide | statement | Decisión y cierre | 25 |
+| 37 | `c` | Piensa, verifica, decide | statement | Cierre | 25 |
 | 38 | `k` | Racionalítico | closing | Decisión y cierre | 15 |
 | 39 | `=` | Fuentes | sources | Decisión y cierre | 25 |
 
@@ -81,22 +81,26 @@
 - **Fuente:** —
 - **Notas:** La tesis no es un adorno: es el criterio de todo el deck. No vamos a discutir si la educación importa; vamos a verificar cuánto cuesta, en qué se va, qué produce y quién paga el día perdido.
 
+## Acto · Apertura
+
 ### 03 · Método
 
 - **Tecla:** `~` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Establecer el criterio de verificación antes de mirar cifras.
 - **Líneas:** Un relato se repite. / Un dato se verifica. / El dato vence al relato.
 - **Datos:** —
-- **Visual:** Declaración a sangre.
-- **Animación:** Entrada estándar.
+- **Visual:** Statement a sangre; primera línea atenuada y última en rojo.
+- **Animación:** Entrada de las tres líneas.
 - **Fuente:** —
-- **Notas:** El método es simple: separar el relato del dato. Un relato se repite; un dato se verifica. Cada cifra que aparezca tiene institución, corte y unidad. Si falta uno, no se usa.
+- **Notas:** No cambiar el orden ni la última línea.
+
+## Acto · Apertura y método
 
 ### 04 · Toy' Jalto
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente a la manipulación y los datos sesgados.
-- **Líneas:** De la manipulación. / De los datos sesgados. / De la ignorancia colectiva.
+- **Líneas:** De la manipulación. / De los datos sesgados. / De las mentiras viles. / De la ignorancia colectiva.
 - **Datos:** —
 - **Visual:** Lámina noir (se invierte con el tema) con lockup Toy' Jalto.
 - **Animación:** Entrada estándar.
@@ -543,16 +547,21 @@
 - **Fuente:** `MINERD-PAROS-2026`
 - **Notas:** Esta es la regla que ordena todo: si la demanda es justa, que no la pague el niño. No se trata de negar el reclamo; se trata de cambiar el método para que el reclamo no tenga como rehén el aula.
 
+## Acto · Cierre
+
 ### 37 · Piensa, verifica, decide
 
 - **Tecla:** `c` · **Tipo:** `statement` · **Duración:** 25 s
-- **Objetivo:** Cerrar con el método en tres verbos y una advertencia sobre el uso del dato.
+- **Objetivo:** Cerrar con la prescripción de marca.
 - **Líneas:** Piensa. / Verifica. / Decide.
 - **Datos:** —
-- **Visual:** Declaración a sangre con la última línea en acento.
-- **Animación:** Entrada estándar.
-- **Fuente:** `MINERD-PAROS-2026`
-- **Notas:** La prescripción no es un eslogan: es la salida. Piensa antes de repetir. Verifica fuente, fecha, unidad y método. Decide con criterio, no con enojo. El dato no es excusa para gastar más; es criterio para exigir mejor.
+- **Visual:** Statement a sangre; última línea en rojo.
+- **Animación:** Entrada de las tres líneas.
+- **Fuente:** —
+- **Footnote:** Racionalítico · El costo real del estudiante público 2025–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.
+- **Notas:** No cambiar el orden ni la última línea.
+
+## Acto · Decisión y cierre
 
 ### 38 · Racionalítico
 

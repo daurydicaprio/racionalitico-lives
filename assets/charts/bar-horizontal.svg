@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 300" width="100%" height="auto" role="img" aria-label="Ranking de tres barras horizontales; reemplaza etiquetas y valores">
+  <!-- Plantilla: ranking `hbars`. Copia el bloque en una lámina `raw`.
+       Tokens con fallback; una sola barra en acento. Texto >= 14 unidades. -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <text x="4" y="34" fill="var(--text-sec, #EAEAEA)" font-size="18" font-weight="800">Etiqueta A</text>
+    <rect x="150" y="18" width="420" height="22" rx="4" fill="var(--elevated, #222222)"/>
+    <rect class="svg-hbar" style="--d: .05s;" x="150" y="18" width="352" height="22" rx="4" fill="var(--accent, #E52421)"/>
+    <text x="588" y="35" fill="var(--text, #F9F9F9)" font-size="18" font-weight="800">84</text>
+
+    <text x="4" y="92" fill="var(--text-sec, #EAEAEA)" font-size="18" font-weight="800">Etiqueta B</text>
+    <rect x="150" y="76" width="420" height="22" rx="4" fill="var(--elevated, #222222)"/>
+    <rect class="svg-hbar" style="--d: .18s;" x="150" y="76" width="210" height="22" rx="4" fill="var(--muted, #82828B)"/>
+    <text x="588" y="93" fill="var(--text, #F9F9F9)" font-size="18" font-weight="800">50</text>
+
+    <text x="4" y="150" fill="var(--text-sec, #EAEAEA)" font-size="18" font-weight="800">Etiqueta C</text>
+    <rect x="150" y="134" width="420" height="22" rx="4" fill="var(--elevated, #222222)"/>
+    <rect class="svg-hbar" style="--d: .31s;" x="150" y="134" width="105" height="22" rx="4" fill="var(--muted, #82828B)"/>
+    <text x="588" y="151" fill="var(--text, #F9F9F9)" font-size="18" font-weight="800">25</text>
+  </g>
+  <!-- Escala: ancho de barra = valor / max * 420. No inventes otro máximo. -->
+</svg>

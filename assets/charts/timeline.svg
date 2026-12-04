@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="100%" height="auto" role="img" aria-label="Línea de tiempo de cuatro hitos; reemplaza fechas y etiquetas">
+  <!-- Plantilla: `timeline`. El último hito lleva anillo; el resto, punto. -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <line x1="64" y1="120" x2="576" y2="120" stroke="var(--border, #2A2A2E)" stroke-width="2"/>
+
+    <!-- Hito 1 -->
+    <circle class="anim-pop" style="--d: .05s;" cx="64" cy="120" r="7" fill="var(--muted, #82828B)"/>
+    <text x="64" y="92" text-anchor="middle" fill="var(--text, #F9F9F9)" font-size="16" font-weight="800">2020</text>
+    <text x="64" y="154" text-anchor="middle" fill="var(--muted, #82828B)" font-size="15">inicio</text>
+
+    <!-- Hito 2 -->
+    <circle class="anim-pop" style="--d: .15s;" cx="234" cy="120" r="7" fill="var(--muted, #82828B)"/>
+    <text x="234" y="92" text-anchor="middle" fill="var(--text, #F9F9F9)" font-size="16" font-weight="800">2022</text>
+    <text x="234" y="154" text-anchor="middle" fill="var(--muted, #82828B)" font-size="15">quiebre</text>
+
+    <!-- Hito 3 -->
+    <circle class="anim-pop" style="--d: .25s;" cx="404" cy="120" r="7" fill="var(--muted, #82828B)"/>
+    <text x="404" y="92" text-anchor="middle" fill="var(--text, #F9F9F9)" font-size="16" font-weight="800">2024</text>
+    <text x="404" y="154" text-anchor="middle" fill="var(--muted, #82828B)" font-size="15">récord</text>
+
+    <!-- Hito 4: acento + anillo -->
+    <circle class="anim-pop" style="--d: .35s;" cx="576" cy="120" r="8" fill="var(--accent, #E52421)"/>
+    <circle class="pulse-ring" style="--delay: 1.4s;" cx="576" cy="120" r="10" fill="none" stroke="var(--accent, #E52421)" stroke-width="2"/>
+    <text x="576" y="92" text-anchor="middle" fill="var(--text, #F9F9F9)" font-size="16" font-weight="800">2026</text>
+    <text x="576" y="154" text-anchor="middle" fill="var(--accent-text, #F04A47)" font-size="15" font-weight="700">hoy</text>
+  </g>
+  <!-- Máximo 6 hitos. Fechas arriba; etiqueta corta abajo. -->
+</svg>

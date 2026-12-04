@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="100%" height="auto" role="img" aria-label="Línea con umbral y punto final; reemplaza etiquetas y valores">
+  <!-- Plantilla: `line` con umbral y punto final. El anillo es el único bucle. -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <!-- Eje base -->
+    <line x1="64" y1="280" x2="610" y2="280" stroke="var(--border, #2A2A2E)" stroke-width="1"/>
+
+    <!-- Umbral -->
+    <line x1="64" y1="118" x2="610" y2="118" stroke="var(--accent, #E52421)" stroke-width="2" stroke-dasharray="6 7"/>
+    <text x="70" y="108" fill="var(--accent-text, #F04A47)" font-size="15" font-weight="700">umbral</text>
+
+    <!-- Serie -->
+    <polyline class="svg-line" style="--d: .1s;" fill="none" stroke="var(--text, #F9F9F9)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"
+      points="64,232 200,204 336,170 472,140 610,86"/>
+
+    <!-- Puntos -->
+    <circle class="anim-pop" style="--d: .55s;" cx="64" cy="232" r="7" fill="var(--text, #F9F9F9)"/>
+    <circle class="anim-pop" style="--d: .65s;" cx="200" cy="204" r="7" fill="var(--text, #F9F9F9)"/>
+    <circle class="anim-pop" style="--d: .75s;" cx="336" cy="170" r="7" fill="var(--text, #F9F9F9)"/>
+    <circle class="anim-pop" style="--d: .85s;" cx="472" cy="140" r="7" fill="var(--text, #F9F9F9)"/>
+    <circle class="anim-pop" style="--d: .95s;" cx="610" cy="86" r="8" fill="var(--accent, #E52421)"/>
+    <circle class="pulse-ring" style="--delay: 1.6s;" cx="610" cy="86" r="10" fill="none" stroke="var(--accent, #E52421)" stroke-width="2"/>
+
+    <!-- Etiquetas del eje -->
+    <text x="64" y="306" text-anchor="middle" fill="var(--muted, #82828B)" font-size="16">2019</text>
+    <text x="200" y="306" text-anchor="middle" fill="var(--muted, #82828B)" font-size="16">2020</text>
+    <text x="336" y="306" text-anchor="middle" fill="var(--muted, #82828B)" font-size="16">2021</text>
+    <text x="472" y="306" text-anchor="middle" fill="var(--muted, #82828B)" font-size="16">2022</text>
+    <text x="610" y="306" text-anchor="end" fill="var(--muted, #82828B)" font-size="16">2026</text>
+  </g>
+  <!-- 4+ puntos. Eje Y no se dibuja si la escala no empieza en cero. -->
+</svg>

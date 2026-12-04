@@ -1,6 +1,6 @@
 # Racionalítico — Muertes por acción policial RD (2000–2026)
 
-> Deck 005 · En revisión · v0.9.0 · 30 láminas · 2000–20 nov 2026
+> Deck 005 · En revisión · v0.9.0 · 31 láminas · 2000–20 nov 2026
 > Emisión por definir · Actualizado 2026-12-03
 
 Serie auditada de muertes por acción policial en República Dominicana (2000–20 nov 2026), contexto de la delincuencia, comparación regional y evidencia sobre disuasión.
@@ -33,8 +33,8 @@ Serie auditada de muertes por acción policial en República Dominicana (2000–
 | El hallazgo 2026 | 8–12 |
 | La delincuencia en contexto | 13–16 |
 | El caso y la serie | 17–24 |
-| Auditoría, debate y cierre | 25–29 |
-| Fuentes | 30–30 |
+| Auditoría, debate y cierre | 25–30 |
+| Fuentes | 31–31 |
 
 ## Comandos
 

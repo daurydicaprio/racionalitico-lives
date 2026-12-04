@@ -3,13 +3,13 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 004** · **En revisión** · **v0.9.0** · 25 láminas
+- **Deck 004** · **En revisión** · **v0.9.0** · 26 láminas
 - **Período:** 2000–2026 · **Actualizado:** 2026-12-03
 - **Emisión por definir**
 - **Slug:** `economia-y-deuda-rd`
-- **Láminas:** 25
-- **Tema por defecto:** light
-- **Duración estimada:** 19 min (1115 s)
+- **Láminas:** 26
+- **Tema por defecto:** dark
+- **Duración estimada:** 19 min (1140 s)
 - **Fuentes:** 8
 
 ## Mapa de teclas
@@ -18,7 +18,7 @@
 |---:|---|---|---|---|---:|
 | 01 | `1` | Portada | cover | Apertura y método | 25 |
 | 02 | `2` | Tesis | thesis | Apertura y método | 20 |
-| 03 | `~` | Método | statement | Apertura y método | 25 |
+| 03 | `~` | Método | statement | Apertura | 25 |
 | 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
 | 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
 | 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 40 |
@@ -32,15 +32,16 @@
 | 14 | `e` | Por año, Mejía subió más | bars | Quién se endeudó más | 55 |
 | 15 | `r` | Curva 2000–2026 | line | Quién se endeudó más | 60 |
 | 16 | `5` | Línea Tiempo 2020 | timeline | Quién se endeudó más | 45 |
-| 17 | `6` | No es justificar. Es ser racionales. | raw | Quién se endeudó más | 45 |
+| 17 | `6` | La deuda ya estaba en 2020. | raw | Quién se endeudó más | 45 |
 | 18 | `d` | Qué explica cada salto | timeline | Quién se endeudó más | 55 |
 | 19 | `y` | De 30.6% a 49.7% en ocho años | bars | Quién se endeudó más | 50 |
 | 20 | `o` | En noviembre de 2026 el déficit subió a 4.2% | panel | Reglas y presiones | 45 |
 | 21 | `g` | Reglas fiscales en tensión | hbars | Reglas y presiones | 50 |
 | 22 | `l` | La vulnerabilidad real | ranges | Reglas y presiones | 55 |
 | 23 | `s` | Estabilidad macro, ajuste pendiente | raw | Veredicto y cierre | 70 |
-| 24 | `-` | Racionalítico | closing | Veredicto y cierre | 15 |
-| 25 | `=` | Fuentes | sources | Veredicto y cierre | 20 |
+| 24 | `<` | Piensa, verifica, decide | statement | Cierre | 25 |
+| 25 | `-` | Racionalítico | closing | Veredicto y cierre | 15 |
+| 26 | `=` | Fuentes | sources | Veredicto y cierre | 20 |
 
 ## Acto · Apertura y método
 
@@ -65,21 +66,26 @@
 - **Animación:** Entrada estándar.
 - **Fuente:** —
 
+## Acto · Apertura
+
 ### 03 · Método
 
 - **Tecla:** `~` · **Tipo:** `statement` · **Duración:** 25 s
-- **Objetivo:** Establecer el criterio de verificación antes de comparar gobiernos.
+- **Objetivo:** Establecer el criterio de verificación antes de mirar cifras.
 - **Líneas:** Un relato se repite. / Un dato se verifica. / El dato vence al relato.
 - **Datos:** —
-- **Visual:** Declaración a sangre.
-- **Animación:** Entrada estándar.
+- **Visual:** Statement a sangre; primera línea atenuada y última en rojo.
+- **Animación:** Entrada de las tres líneas.
 - **Fuente:** —
+- **Notas:** No cambiar el orden ni la última línea.
+
+## Acto · Apertura y método
 
 ### 04 · Toy' Jalto
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente a la manipulación y los datos sesgados.
-- **Líneas:** De la manipulación. / De los datos sesgados. / De la ignorancia colectiva.
+- **Líneas:** De la manipulación. / De los datos sesgados. / De las mentiras viles. / De la ignorancia colectiva.
 - **Datos:** —
 - **Visual:** Lámina noir (se invierte con el tema) con lockup Toy' Jalto.
 - **Animación:** Entrada estándar.
@@ -239,7 +245,7 @@
 - **Fuente:** `SERIE-HISTORICA-2000-2026`
 - **Footnote:** La gestión 2012–2020 gobernó hasta el 16 de agosto de 2020; ese corte cerró en ~61.0% de deuda consolidada.
 
-### 17 · No es justificar. Es ser racionales.
+### 17 · La deuda ya estaba en 2020.
 
 - **Tecla:** `6` · **Tipo:** `raw` · **Duración:** 45 s
 - **Objetivo:** Enmarcar sin justificar: los datos muestran una deuda pandémica heredada en agosto de 2020 más choques externos posteriores.
@@ -329,7 +335,23 @@
 - **Fuente:** `DGCP-SPNF-2026`, `BCRD-DEUDA-2026`, `DIGEPRES-PRES-2026`, `LEY-35-24`
 - **Footnote:** Balance basado en cifras oficiales al cierre de oct.–nov. 2026. Fuente: DGCP / BCRD / DIGEPRES.
 
-### 24 · Racionalítico
+## Acto · Cierre
+
+### 24 · Piensa, verifica, decide
+
+- **Tecla:** `<` · **Tipo:** `statement` · **Duración:** 25 s
+- **Objetivo:** Cerrar con la prescripción de marca.
+- **Líneas:** Piensa. / Verifica. / Decide.
+- **Datos:** —
+- **Visual:** Statement a sangre; última línea en rojo.
+- **Animación:** Entrada de las tres líneas.
+- **Fuente:** —
+- **Footnote:** Racionalítico · Economía y Deuda RD 2000–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.
+- **Notas:** No cambiar el orden ni la última línea.
+
+## Acto · Veredicto y cierre
+
+### 25 · Racionalítico
 
 - **Tecla:** `-` · **Tipo:** `closing` · **Duración:** 15 s
 - **Objetivo:** Cierre de marca Racionalítico.
@@ -339,7 +361,7 @@
 - **Animación:** Entrada estándar.
 - **Fuente:** —
 
-### 25 · Fuentes
+### 26 · Fuentes
 
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 20 s
 - **Objetivo:** Listar las fuentes primarias oficiales y sus cortes.

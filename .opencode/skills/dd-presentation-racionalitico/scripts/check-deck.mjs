@@ -447,6 +447,50 @@ if (existsSync(specFile)) {
         errors.push('La última lámina debe ser type "sources".');
       }
 
+      // El método y Toy' Jalto son constantes: mismo texto en todos los decks.
+      const methodLines = (spec.slides[2]?.copy?.lines || [])
+        .map((line) => (line && typeof line === 'object' ? line.text : line));
+      const METHOD = ['Un relato se repite.', 'Un dato se verifica.', 'El dato vence al relato.'];
+      if (JSON.stringify(methodLines) !== JSON.stringify(METHOD)) {
+        errors.push('La lámina 03 (Método) debe decir exactamente: "Un relato se repite." / "Un dato se verifica." / "El dato vence al relato.".');
+      }
+
+      const manifesto = spec.slides.find((s) => isToy(s));
+      const toyLines = (manifesto?.copy?.lines || [])
+        .map((line) => (line && typeof line === 'object' ? line.text : line))
+        .map((line) => String(line).replace(/\*\*/g, ''));
+      const TOY = [
+        'De la manipulación.',
+        'De los datos sesgados.',
+        'De las mentiras viles.',
+        'De la ignorancia colectiva.',
+      ];
+      if (JSON.stringify(toyLines) !== JSON.stringify(TOY)) {
+        errors.push('Toy\' Jalto (04) debe llevar exactamente las cuatro líneas canónicas: manipulación, datos sesgados, mentiras viles e ignorancia colectiva.');
+      }
+
+      const posttruth = spec.slides.find((s) =>
+        s.type === 'toy' && s.copy && s.copy.variant === 'posttruth'
+      );
+      if (posttruth && posttruth.footnote) {
+        errors.push('La posverdad (06) no lleva footnote visible: declara MIT y UNESCO en sources.');
+      }
+
+      // Cierre constante: prescripción → logo → fuentes.
+      const closingIndex = types.indexOf('closing');
+      if (closingIndex >= 0) {
+        if (closingIndex !== types.length - 2) {
+          errors.push('El cierre con logo debe ir justo antes de la lámina de fuentes.');
+        }
+        const prescription = spec.slides[closingIndex - 1];
+        const prescriptionLines = (prescription?.copy?.lines || [])
+          .map((line) => (line && typeof line === 'object' ? line.text : line))
+          .map((line) => String(line).replace(/\*\*/g, ''));
+        if (!prescription || prescription.type !== 'statement' || prescriptionLines[0] !== 'Piensa.') {
+          errors.push('Antes del cierre debe ir la lámina "Piensa. Verifica. Decide." como statement.');
+        }
+      }
+
       const manifestoIndex = spec.slides.findIndex((s) => isToy(s));
       const lieIndex = spec.slides.findIndex((s) => isToy(s, 'lie'));
       const posttruthIndex = spec.slides.findIndex((s) =>

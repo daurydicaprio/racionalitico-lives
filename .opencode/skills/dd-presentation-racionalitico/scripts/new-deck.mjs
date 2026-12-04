@@ -7,7 +7,7 @@
  *
  * Opciones:
  *   --force                  Sobrescribe deck.json si ya existe
- *   --theme dark|light       Tema inicial (por defecto light)
+ *   --theme dark|light       Tema inicial (por defecto dark)
  *   --period "2019–2026"     Período visible en la portada
  *   --subtitle "..."         Línea secundaria de la portada
  *   --no-build               No genera el HTML todavía
@@ -38,7 +38,7 @@ import {
 import { listDeckDirs } from './lib/decks.mjs';
 
 function parseArgs(argv) {
-  const opts = { force: false, build: true, theme: 'light', status: 'draft' };
+  const opts = { force: false, build: true, theme: 'dark', status: 'draft' };
   const positional = [];
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -156,10 +156,14 @@ function starterSpec({ slug, title, theme, period, subtitle, number, status, emi
         objective: 'Explicar el método antes de entrar en el tema.',
         duration: 30,
         copy: {
-          lines: ['Un relato se repite.', 'Un dato se verifica.', 'El dato vence al relato.'],
+          lines: [
+            { text: 'Un relato se repite.', tone: 'dim' },
+            'Un dato se verifica.',
+            'El dato vence al relato.',
+          ],
         },
         data: '',
-        visual: 'Statement a sangre, última línea en rojo.',
+        visual: 'Statement a sangre; primera línea atenuada y última en rojo.',
         animation: 'Entrada de las tres líneas.',
         source: [],
         footnote: '',
@@ -309,11 +313,11 @@ function starterSpec({ slug, title, theme, period, subtitle, number, status, emi
         duration: 45,
         copy: { lines: ['Piensa.', 'Verifica.', '**Decide.**'] },
         data: '',
-        visual: 'Statement de cierre argumental.',
+        visual: 'Statement de cierre argumental; última línea en rojo.',
         animation: 'Entrada de las tres líneas.',
         source: [],
-        footnote: '',
-        notes: 'Ajustar al tema; conservar el tono.',
+        footnote: `Racionalítico · ${short}${period ? ` ${period}` : ''}. Cada cifra de este deck se puede rastrear en FUENTES.md.`,
+        notes: 'No cambiar el orden ni la última línea.',
       },
       {
         key: '-',

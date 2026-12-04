@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="100%" height="auto" role="img" aria-label="Cascada de base, dos cambios y total; reemplaza etiquetas y valores">
+  <!-- Plantilla: `waterfall`. Base y total en gris; deltas en acento.
+       Conectores punteados unen cada nivel con el siguiente. -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <!-- Base 2019 = 60 -->
+    <rect class="svg-bar" style="--d: .05s;" x="56" y="160" width="88" height="120" rx="3" fill="var(--muted, #82828B)"/>
+    <text x="100" y="148" text-anchor="middle" fill="var(--text, #F9F9F9)" font-size="18" font-weight="800">60</text>
+    <text x="100" y="304" text-anchor="middle" fill="var(--text-sec, #EAEAEA)" font-size="16" font-weight="700">2019</text>
+
+    <!-- Delta +25 -->
+    <rect class="svg-bar" style="--d: .17s;" x="196" y="110" width="88" height="50" rx="3" fill="var(--accent, #E52421)"/>
+    <text x="240" y="98" text-anchor="middle" fill="var(--accent-text, #F04A47)" font-size="18" font-weight="800">+25</text>
+    <text x="240" y="304" text-anchor="middle" fill="var(--text-sec, #EAEAEA)" font-size="16" font-weight="700">Demanda</text>
+
+    <!-- Delta -10 -->
+    <rect class="svg-bar" style="--d: .29s;" x="336" y="130" width="88" height="20" rx="3" fill="var(--accent, #E52421)"/>
+    <text x="380" y="118" text-anchor="middle" fill="var(--accent-text, #F04A47)" font-size="18" font-weight="800">−10</text>
+    <text x="380" y="304" text-anchor="middle" fill="var(--text-sec, #EAEAEA)" font-size="16" font-weight="700">Pérdidas</text>
+
+    <!-- Total 2026 = 75 -->
+    <rect class="svg-bar" style="--d: .41s;" x="476" y="130" width="88" height="150" rx="3" fill="var(--text-sec, #EAEAEA)"/>
+    <text x="520" y="118" text-anchor="middle" fill="var(--text, #F9F9F9)" font-size="18" font-weight="800">75</text>
+    <text x="520" y="304" text-anchor="middle" fill="var(--text-sec, #EAEAEA)" font-size="16" font-weight="700">2026</text>
+
+    <!-- Conectores -->
+    <g stroke="var(--muted, #82828B)" stroke-width="1.5" stroke-dasharray="4 5">
+      <line x1="144" y1="160" x2="196" y2="160"/>
+      <line x1="284" y1="110" x2="336" y2="110"/>
+      <line x1="424" y1="130" x2="476" y2="130"/>
+    </g>
+  </g>
+  <!-- Empieza y termina en totales. El total puede llevar `loop-glow`. -->
+</svg>

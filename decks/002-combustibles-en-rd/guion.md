@@ -8,8 +8,8 @@
 - **Emisión por definir**
 - **Slug:** `combustibles-en-rd`
 - **Láminas:** 32
-- **Tema por defecto:** light
-- **Duración estimada:** 25 min (1525 s)
+- **Tema por defecto:** dark
+- **Duración estimada:** 25 min (1515 s)
 - **Fuentes:** 35
 
 ## Mapa de teclas
@@ -45,7 +45,7 @@
 | 27 | `9` | Qué se deja de hacer con el subsidio | circles | El subsidio | 50 |
 | 28 | `w` | El subsidio, en obras | circles | El subsidio | 60 |
 | 29 | `q` | 14 de cada 100 pesos de Educación | metrics | El subsidio | 55 |
-| 30 | `0` | Piensa / Verifica / Decide | statement | Cierre | 35 |
+| 30 | `0` | Piensa, verifica, decide | statement | Cierre | 25 |
 | 31 | `-` | Racionalítico | closing | Cierre | 25 |
 | 32 | `=` | Fuentes | sources | Cierre | 30 |
 
@@ -77,19 +77,19 @@
 ### 03 · Método
 
 - **Tecla:** `~` · **Tipo:** `statement` · **Duración:** 35 s
-- **Objetivo:** Enmarcar el deck en tres preguntas verificables.
-- **Líneas:** Cuánto cuesta. / Cuánto se subsidia. / Quién lo paga.
-- **Datos:** Precio oficial, subsidio acumulado y costo de importación.
-- **Visual:** Statement a sangre; última línea en rojo.
+- **Objetivo:** Establecer el criterio de verificación antes de mirar cifras.
+- **Líneas:** Un relato se repite. / Un dato se verifica. / El dato vence al relato.
+- **Datos:** —
+- **Visual:** Statement a sangre; primera línea atenuada y última en rojo.
 - **Animación:** Entrada de las tres líneas.
-- **Fuente:** `MICM-PRECIOS-2026`, `BCRD-PETROLEO-2026`
-- **Notas:** Tres preguntas: cuánto cuesta, cuánto se subsidia y quién lo paga.
+- **Fuente:** —
+- **Notas:** No cambiar el orden ni la última línea.
 
 ### 04 · Toy' Jalto
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Fijar la postura editorial del segmento: contra la manipulación y el dato sesgado.
-- **Líneas:** De la manipulación. / De los datos sesgados. / De la ignorancia colectiva.
+- **Líneas:** De la manipulación. / De los datos sesgados. / De las mentiras viles. / De la ignorancia colectiva.
 - **Datos:** —
 - **Visual:** Manifiesto noir a sangre: 'Yo toy' jalto.' + cuatro líneas + lockup vertical.
 - **Animación:** Entrada escalonada del hero, las líneas y el lockup.
@@ -118,7 +118,6 @@
 - **Visual:** Noir stack: título en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre. Sin rojo; se invierte con el tema.
 - **Animación:** Entrada escalonada del título, la definición, las tres cifras y el cierre.
 - **Fuente:** `MIT-FALSEDAD-2018`, `UNESCO-DESINFORMACION-2023`
-- **Footnote:** Difusión: MIT/Science, 2018 (126,000 historias en Twitter, 2006–2017). Preocupación: UNESCO/Ipsos, 2023 (16 países, más de 8,000 personas).
 - **Notas:** La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor: buscamos lo que nos da la razón y descartamos lo que nos contradice. Las cifras no adoctrinan; muestran que el problema es de todos. Cierre: una mentira se desmiente con un dato; el sesgo de confirmación la hace verdad otra vez.
 
 ## Acto · El precio
@@ -448,16 +447,16 @@
 
 ## Acto · Cierre
 
-### 30 · Piensa / Verifica / Decide
+### 30 · Piensa, verifica, decide
 
-- **Tecla:** `0` · **Tipo:** `statement` · **Duración:** 35 s
+- **Tecla:** `0` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Cerrar con la prescripción de marca.
 - **Líneas:** Piensa. / Verifica. / Decide.
 - **Datos:** —
 - **Visual:** Statement a sangre; última línea en rojo.
 - **Animación:** Entrada de las tres líneas.
 - **Fuente:** —
-- **Footnote:** El precio se explica; el subsidio se elige.
+- **Footnote:** Racionalítico · Combustibles RD 2019–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.
 - **Notas:** No cambiar el orden ni la última línea.
 
 ### 31 · Racionalítico

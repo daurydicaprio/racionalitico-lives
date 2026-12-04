@@ -248,7 +248,8 @@ El CSV `data/processed/poblacion-2024.csv` reproduce las 13 poblaciones.
 
 ## 9. QA del deck
 
-- `build-deck.mjs`: 30 láminas, 15 fuentes, sin errores.
+- `build-deck.mjs`: 31 láminas, 16 fuentes, sin errores (actualizado 3 dic 2026:
+  cierre constante y fuentes MIT/UNESCO).
 - `check-deck.mjs`: sin errores estructurales; solo advertencias conocidas
   (fuentes de sistema y escalas SVG).
 - `qa-deck.mjs`: sin overflow en 1366×768 y 1920×1080, light y dark.

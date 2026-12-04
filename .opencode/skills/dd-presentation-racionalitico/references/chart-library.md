@@ -6,6 +6,8 @@ pregunta distinta. El renderer se elige por la pregunta, no por la forma.
 
 - Tipos implementados: `deck-spec.md` §3.
 - Tokens, tipografía y animación: `design-system.md`.
+- Recetas copiables, paleta, márgenes, animaciones y assets: `visual-library.md`.
+- Plantillas SVG de arranque: `assets/charts/`.
 - Si el arquetipo no existe, se aproxima con uno implementado o se usa `raw`
   **solo** si el componente ya vive en el CSS canónico.
 

@@ -5,7 +5,7 @@
   "shortTitle": "Combustibles RD",
   "subtitle": "Del crudo al galón: qué cuesta, cuánto se subsidia y quién lo paga.",
   "lang": "es",
-  "theme": "light",
+  "theme": "dark",
   "footer": "Fuentes oficiales y cálculos en la última lámina.",
   "meta": {
     "author": "Racionalítico",
@@ -66,7 +66,7 @@
     {
       "name": "Cierre",
       "from": 29,
-      "to": 33
+      "to": 32
     }
   ],
   "sources": [
@@ -606,23 +606,25 @@
       "title": "Método",
       "type": "statement",
       "act": "Apertura",
-      "objective": "Enmarcar el deck en tres preguntas verificables.",
+      "objective": "Establecer el criterio de verificación antes de mirar cifras.",
       "duration": 35,
-      "data": "Precio oficial, subsidio acumulado y costo de importación.",
-      "visual": "Statement a sangre; última línea en rojo.",
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
       "animation": "Entrada de las tres líneas.",
-      "source": [
-        "MICM-PRECIOS-2026",
-        "BCRD-PETROLEO-2026"
-      ],
-      "notes": "Tres preguntas: cuánto cuesta, cuánto se subsidia y quién lo paga.",
+      "source": [],
+      "notes": "No cambiar el orden ni la última línea.",
       "copy": {
+        "size": "clamp(2.6rem, 6vw, 5.8rem)",
         "lines": [
-          "Cuánto cuesta.",
-          "Cuánto se subsidia.",
-          "**Quién lo paga.**"
+          {
+            "text": "Un relato se repite.",
+            "tone": "dim"
+          },
+          "Un dato se verifica.",
+          "El dato vence al relato."
         ]
-      }
+      },
+      "footnote": ""
     },
     {
       "key": "¬",
@@ -644,6 +646,7 @@
         "lines": [
           "De la manipulación.",
           "De los datos sesgados.",
+          "De las mentiras viles.",
           "**De la ignorancia colectiva.**"
         ]
       }
@@ -699,7 +702,7 @@
         "MIT-FALSEDAD-2018",
         "UNESCO-DESINFORMACION-2023"
       ],
-      "footnote": "Difusión: MIT/Science, 2018 (126,000 historias en Twitter, 2006–2017). Preocupación: UNESCO/Ipsos, 2023 (16 países, más de 8,000 personas).",
+      "footnote": "",
       "notes": "La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor: buscamos lo que nos da la razón y descartamos lo que nos contradice. Las cifras no adoctrinan; muestran que el problema es de todos. Cierre: una mentira se desmiente con un dato; el sesgo de confirmación la hace verdad otra vez.",
       "copy": {
         "variant": "posttruth",
@@ -2092,22 +2095,22 @@
     },
     {
       "key": "0",
-      "title": "Piensa / Verifica / Decide",
+      "title": "Piensa, verifica, decide",
       "type": "statement",
       "act": "Cierre",
       "objective": "Cerrar con la prescripción de marca.",
-      "duration": 35,
+      "duration": 25,
       "data": "",
       "visual": "Statement a sangre; última línea en rojo.",
       "animation": "Entrada de las tres líneas.",
       "source": [],
-      "footnote": "El precio se explica; el subsidio se elige.",
+      "footnote": "Racionalítico · Combustibles RD 2019–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
       "notes": "No cambiar el orden ni la última línea.",
       "copy": {
         "lines": [
           "Piensa.",
           "Verifica.",
-          "**Decide.**"
+          "Decide."
         ]
       }
     },

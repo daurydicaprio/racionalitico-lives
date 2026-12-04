@@ -5,7 +5,7 @@
   "shortTitle": "Acción policial RD",
   "subtitle": "6,340 muertes acumuladas entre 2000 y el 20 de noviembre de 2026; 284 solo en 2026. Serie auditada, contexto de la delincuencia 2016–2026, evidencia sobre disuasión y fuentes rastreables.",
   "lang": "es",
-  "theme": "light",
+  "theme": "dark",
   "footer": "Todas las fuentes en la descripción.",
   "meta": {
     "author": "Racionalítico",
@@ -66,12 +66,12 @@
     {
       "name": "Auditoría, debate y cierre",
       "from": 25,
-      "to": 29
+      "to": 30
     },
     {
       "name": "Fuentes",
-      "from": 30,
-      "to": 30
+      "from": 31,
+      "to": 31
     }
   ],
   "sources": [
@@ -270,6 +270,34 @@
       "formula": "Revisión sistemática de evaluaciones rigurosas, incluidos ensayos aleatorizados, de estrategias policiales proactivas.",
       "confidence": "A",
       "notes": "Evidencia fuerte de que el patrullaje en puntos calientes reduce el crimen a corto plazo sin desplazarlo; la disuasión focalizada también muestra resultados. No evalúa fuerza letal. DOI: 10.17226/24928."
+    },
+    {
+      "id": "MIT-FALSEDAD-2018",
+      "org": "MIT / Science",
+      "title": "Study: On Twitter, false news travels faster than true stories",
+      "url": "https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308",
+      "period": "2018",
+      "cut": "8 mar 2018",
+      "accessed": "1 dic 2026",
+      "unit": "veces; %",
+      "geography": "Global (Twitter)",
+      "formula": "126,000 historias; 3 millones de usuarios; 2006–2017",
+      "confidence": "A",
+      "notes": "Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos."
+    },
+    {
+      "id": "UNESCO-DESINFORMACION-2023",
+      "org": "UNESCO / Ipsos",
+      "title": "Survey on the impact of online disinformation and hate speech",
+      "url": "https://www.unesco.org/en/internet-trust/working-papers",
+      "period": "2023",
+      "cut": "nov 2023",
+      "accessed": "1 dic 2026",
+      "unit": "%",
+      "geography": "16 países",
+      "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas",
+      "confidence": "A",
+      "notes": "85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda."
     }
   ],
   "slides": [
@@ -317,21 +345,26 @@
       "key": "~",
       "title": "Método",
       "type": "statement",
-      "act": "Apertura y método",
-      "objective": "Establecer el criterio de verificación antes de comparar años y gobiernos.",
+      "act": "Apertura",
+      "objective": "Establecer el criterio de verificación antes de mirar cifras.",
       "duration": 25,
       "data": "—",
-      "visual": "Declaración a sangre.",
-      "animation": "Entrada estándar.",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
       "source": [],
       "notes": "No cambiar el orden ni la última línea.",
       "copy": {
+        "size": "clamp(2.6rem, 6vw, 5.8rem)",
         "lines": [
-          "Un relato se repite.",
+          {
+            "text": "Un relato se repite.",
+            "tone": "dim"
+          },
           "Un dato se verifica.",
           "El dato vence al relato."
         ]
-      }
+      },
+      "footnote": ""
     },
     {
       "key": "¬",
@@ -351,10 +384,10 @@
         "hero": "Yo toy'",
         "heroDim": "jalto.",
         "lines": [
-          "Sin expediente.",
-          "Sin contexto.",
-          "Sin nombre.",
-          "**Sin castigo.**"
+          "De la manipulación.",
+          "De los datos sesgados.",
+          "De las mentiras viles.",
+          "**De la ignorancia colectiva.**"
         ]
       },
       "classes": [
@@ -411,7 +444,10 @@
       "data": "",
       "visual": "Noir stack: titular en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre.",
       "animation": "Entrada escalonada del titular, la bajada, las cifras y el cierre.",
-      "source": [],
+      "source": [
+        "MIT-FALSEDAD-2018",
+        "UNESCO-DESINFORMACION-2023"
+      ],
       "notes": "Obligatoria y fija en 06. La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor. Cierre: una mentira se desmiente con un dato; el sesgo la hace verdad otra vez.",
       "copy": {
         "variant": "posttruth",
@@ -438,7 +474,8 @@
       },
       "classes": [
         "slide--noir"
-      ]
+      ],
+      "footnote": ""
     },
     {
       "key": "z",
@@ -1828,13 +1865,34 @@
       "visual": "Statement de cierre argumental.",
       "animation": "Entrada de las tres líneas.",
       "source": [],
-      "footnote": "Exige cifras desagregadas, investigación de cada caso y protocolos de uso de la fuerza.",
-      "notes": "Conservar el tono; no convertir la lámina en una consigna partidaria.",
+      "footnote": "Sin desagregación ni investigación, la cifra no se puede auditar.",
+      "notes": "Prescripción temática, distinta del cierre de marca. No repetir «Piensa, verifica, decide» aquí.",
+      "copy": {
+        "lines": [
+          "Cifras desagregadas.",
+          "Investigación caso por caso.",
+          "**Protocolos de uso de la fuerza.**"
+        ]
+      }
+    },
+    {
+      "key": "<",
+      "title": "Piensa, verifica, decide",
+      "type": "statement",
+      "act": "Cierre",
+      "objective": "Cerrar con la prescripción de marca.",
+      "duration": 25,
+      "data": "",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "Racionalítico · Acción policial RD 2000–20 nov 2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
+      "notes": "No cambiar el orden ni la última línea.",
       "copy": {
         "lines": [
           "Piensa.",
           "Verifica.",
-          "**Decide.**"
+          "Decide."
         ]
       }
     },

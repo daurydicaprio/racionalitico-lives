@@ -45,7 +45,7 @@ pregunta de la lámina, ver `references/chart-library.md`.
   "title": "Racionalítico — Salud RD (2019–2026)",
   "shortTitle": "Salud RD",
   "lang": "es",
-  "theme": "light",
+  "theme": "dark",
   "footer": "Todas las fuentes en la descripción.",
   "meta": {
     "number": "006",
@@ -63,7 +63,7 @@ pregunta de la lámina, ver `references/chart-library.md`.
   },
   "acts": [
     { "name": "Apertura", "from": 1, "to": 6 },
-    { "name": "Evidencia", "from": 4, "to": 12 },
+    { "name": "Evidencia", "from": 7, "to": 12 },
     { "name": "Cierre", "from": 13, "to": 15 }
   ],
   "sources": [],
@@ -78,7 +78,7 @@ pregunta de la lámina, ver `references/chart-library.md`.
 | `shortTitle` | Portada por defecto y nombres cortos. |
 | `subtitle` | Descripción y meta description. |
 | `lang` | `es` por defecto. |
-| `theme` | `light` o `dark`; es el tema inicial. |
+| `theme` | `light` o `dark`; el default es `dark`. |
 | `footer` | Remate por defecto de cierre y fuentes. |
 | `canonical` | Si es `true`, el HTML no se reconstruye. |
 | `html` | Nombre del HTML; obligatorio si `canonical` es `true`. |

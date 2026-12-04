@@ -6,6 +6,8 @@ Recursos compartidos por todos los decks.
 
 - `brand/` — logos, isotipos, wordmarks y lockups de Racionalítico y Toy' Jalto.
 - `shared/` — mapas, iconos y recursos reutilizables que no son marca.
+- `charts/` — plantillas SVG de gráficos (barras, línea, dona, timeline,
+  cascada, KPI) con tokens y clases de animación.
 
 Los assets específicos de un deck viven en `decks/00X-<slug>/assets/` y no se
 cargan aquí. El build embebe los assets de marca como data-URI para que cada

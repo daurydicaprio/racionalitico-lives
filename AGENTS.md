@@ -92,5 +92,7 @@ npm run site:build
 - `docs/publicacion.md` — GitHub Pages y releases.
 - `.opencode/skills/dd-presentation-racionalitico/SKILL.md` — sistema visual.
 - `.opencode/skills/dd-presentation-racionalitico/references/legibilidad.md` — piso de 12 px.
+- `.opencode/skills/dd-presentation-racionalitico/references/visual-library.md` — catálogo de estilos, gráficos, animaciones y assets.
+- `assets/charts/` — plantillas SVG reutilizables.
 - `.opencode/skills/dd-presentation-racionalitico/references/bitacora-estilo.md` — decisiones de estilo.
 - `.opencode/skills/investigacion-fuentes/SKILL.md` — fuentes y verificación.

@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 004** · **En revisión** · **v0.9.0** · 25 láminas
+- **Deck 004** · **En revisión** · **v0.9.0** · 26 láminas
 - **Período:** 2000–2026 · **Actualizado:** 2026-12-03
 - **Emisión por definir**
 
 ## Cobertura
 
-- **Láminas:** 25
-- **Con fuente o footnote:** 19 / 25
+- **Láminas:** 26
+- **Con fuente o footnote:** 20 / 26
 - **Sin fuente:** 6
 
 | # | Lámina | Estado |
@@ -19,8 +19,8 @@
 | 03 | Método | Falta fuente o footnote |
 | 04 | Toy' Jalto | Falta fuente o footnote |
 | 05 | La mentira colectiva | Falta fuente o footnote |
-| 24 | Racionalítico | Falta fuente o footnote |
-| 25 | Fuentes | Falta fuente o footnote |
+| 25 | Racionalítico | Falta fuente o footnote |
+| 26 | Fuentes | Falta fuente o footnote |
 
 ## Tabla de fuentes
 
@@ -76,7 +76,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Déficit fiscal proyectado = ingresos totales − gastos totales
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · Radiografía 2026; 17 · No es justificar. Es ser racionales.; 18 · Qué explica cada salto; 20 · En noviembre de 2026 el déficit subió a 4.2%; 21 · Reglas fiscales en tensión; 23 · Estabilidad macro, ajuste pendiente
+- **Láminas:** 08 · Radiografía 2026; 17 · La deuda ya estaba en 2020.; 18 · Qué explica cada salto; 20 · En noviembre de 2026 el déficit subió a 4.2%; 21 · Reglas fiscales en tensión; 23 · Estabilidad macro, ajuste pendiente
 - **Notas:** Eleva el déficit proyectado de ~3.24% a 4.2% del PIB (~RD$365,968M), +1.0 pp sobre la meta original, con más de RD$54,100M de gasto adicional.
 
 ### LEY-35-24 · Congreso Nacional / Hacienda
@@ -118,7 +118,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Variación neta = (% PIB al corte o cierre) − (% PIB al inicio de gestión)
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Cuatro gobiernos, cuatro resultados; 14 · Por año, Mejía subió más; 15 · Curva 2000–2026; 16 · Línea Tiempo 2020; 17 · No es justificar. Es ser racionales.; 18 · Qué explica cada salto; 19 · De 30.6% a 49.7% en ocho años
+- **Láminas:** 13 · Cuatro gobiernos, cuatro resultados; 14 · Por año, Mejía subió más; 15 · Curva 2000–2026; 16 · Línea Tiempo 2020; 17 · La deuda ya estaba en 2020.; 18 · Qué explica cada salto; 19 · De 30.6% a 49.7% en ocho años
 - **Notas:** 2000–2004: ~25.0% → ~47.0% (+22.0 pts; SPNF 19.5% → 28.8%). 2004–2012: ~47.0% → ~37.0% (-10.0 pts; SPNF 28.8% → 30.6%). 2012–2020: ~37.0% → ~61.0% ago 2020 (+24.0 pts; SPNF 30.6% → 49.7%). 2020–2026: ~61.0% → ~58.0% oct 2026 (-3.0 pts; SPNF 49.7% → 46.6%).
 
 ### MIT-FALSEDAD-2018 · MIT / Science

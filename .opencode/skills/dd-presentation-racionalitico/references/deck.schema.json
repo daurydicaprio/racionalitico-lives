@@ -30,7 +30,7 @@
     "shortTitle": { "type": "string" },
     "subtitle": { "type": "string" },
     "lang": { "type": "string", "default": "es" },
-    "theme": { "enum": ["light", "dark"], "default": "light" },
+    "theme": { "enum": ["light", "dark"], "default": "dark" },
     "footer": { "type": "string" },
     "meta": {
       "type": "object",

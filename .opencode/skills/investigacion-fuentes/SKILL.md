@@ -25,10 +25,10 @@ Toda cifra debe poder responder cinco preguntas:
 
 ## 0.1 Guion del deck (contexto de uso)
 
-El deck canónico tiene un guion narrativo de 45 láminas:
+El deck canónico tiene un guion narrativo de 47 láminas:
 
 - `decks/001-sector-electrico/guion.md` — fuente de verdad del orden y del mensaje.
-- `references/guion-sector-electrico.md` — copia de consulta de esta skill.
+- `references/guion-sector-electrico.md` — copia sincronizada de esa fuente.
 
 Úsalo para saber **dónde vive cada cifra** y **qué lámina se ve afectada** antes
 de proponer un cambio. La investigación no reescribe el guion ni el copy: entrega

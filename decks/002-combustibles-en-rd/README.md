@@ -33,7 +33,7 @@ Del crudo al galón: precios, composición, importación y subsidio de los combu
 | El precio | 7–20 |
 | El mundo | 21–24 |
 | El subsidio | 25–28 |
-| Cierre | 29–33 |
+| Cierre | 29–32 |
 
 ## Comandos
 
