@@ -1,0 +1,11 @@
+anio,nominal_rd_m,factor_ipc_oct2026,constante_rd_m,fuente_id,nota
+2016,3930.1,1.5695,6168.4,DIGEPRES-INFORMES,Cuenta 2.2.2 completa
+2017,4042.5,1.5061,6088.5,DIGEPRES-INFORMES,Cuenta 2.2.2 completa
+2018,5175.7,1.4888,7705.4,DIGEPRES-INFORMES,Cuenta 2.2.2 completa
+2019,5722.4,1.4362,8218.7,DIGEPRES-INFORMES,Cuenta 2.2.2 completa
+2020,5576.5,1.3606,7587.9,DIGEPRES-INFORMES,Cuenta 2.2.2 completa
+2021,3650.5,1.2541,4578.2,DIGEPRES-INFORMES,Cuenta 2.2.2 completa
+2022,6374.6,1.1630,7414.0,DIGEPRES-INFORMES,Cuenta 2.2.2 completa
+2023,8774.6,1.1229,9853.5,DIGEPRES-INFORMES,Cuenta 2.2.2 completa
+2024,11292.4,1.0866,12270.6,DIGEPRES-INFORMES,Cuenta 2.2.2 completa
+TOTAL,54539.3,,69885.3,,Suma 2016-2024; la suma de filas puede diferir 0.1 por redondeo de factores

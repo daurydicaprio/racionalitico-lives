@@ -1,0 +1,9 @@
+periodo,nominal_rd_m,factor_ipc_oct2026,constante_rd_m,fuente_id,nota
+Sep-dic 2020,1263.4,1.3606,1719.1,ACENTO-2026,"Período parcial de cuatro meses"
+2021,3393.2,1.2541,4255.5,ACENTO-2026,"Año completo"
+2022,6007.1,1.1630,6986.6,ACENTO-2026,"Año completo"
+2023,7533.9,1.1229,8460.3,ACENTO-2026,"Año completo"
+2024,9385.3,1.0866,10198.3,ACENTO-2026,"Año electoral; máximo de la serie"
+2025,7782.5,1.0353,8057.2,ACENTO-2026,"Caída nominal de 17.1% frente a 2024"
+Ene-may 2026,1051.5,1.0201,1072.6,ACENTO-2026,"Período parcial de cinco meses"
+TOTAL,36417.0,,,ACENTO-2026,"Suma sep 2020-may 2026; la suma de filas puede diferir 0.1 por redondeo"

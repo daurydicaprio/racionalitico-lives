@@ -1,0 +1,4 @@
+linea,longitud_km,estaciones,construccion,servicio,costo_reportado,ajustado_rd_m,costo_por_km_rd_m,fuente_id,nota
+Línea 1,14.5,16,2005-2009,29 ene 2009,US$699M (RD$25,164.7M),51600,3560,"DL-L1-2016","Incluye toda la línea; cifra de Gobierno, no liquidación auditada"
+Línea 2A,12.8,14,40 meses,1 abr 2013,US$830M (RD$34,121M),56620,4423,"DL-L2A-2013","95% de la construcción bajo Leonel Fernández; inaugurada bajo Danilo Medina"
+Línea 2C,7.3,5,2022-2026,24 feb 2026,US$506M (US$396M tren + US$110M vial),32420,3476,"PRESIDENCIA-L2C-2022","Extensión, no línea completa; el costo por km usa solo el componente ferroviario (~RD$25,370M)"

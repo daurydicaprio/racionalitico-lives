@@ -1,0 +1,1502 @@
+{
+  "$schema": "../../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json",
+  "slug": "publicidad-y-metro-rd",
+  "title": "Racionalítico — Publicidad estatal y Metro RD",
+  "shortTitle": "Publicidad y Metro",
+  "subtitle": "Publicidad y propaganda 2020–2026, y el costo del Metro L1, L2A y L2C con la misma vara.",
+  "lang": "es",
+  "theme": "dark",
+  "footer": "Todas las fuentes en la descripción.",
+  "meta": {
+    "author": "Racionalítico",
+    "series": "Racionalítico Lives",
+    "number": "007",
+    "status": "review",
+    "version": "0.2.0",
+    "created": "2026-12-04",
+    "updated": "2026-12-04",
+    "period": "2016–2026",
+    "description": "Gasto en publicidad y propaganda del Gobierno Central (sep 2020–may 2026), la serie amplia de publicidad, impresión y encuadernación (2016–2024) y el costo de las Líneas 1, 2A y 2C del Metro de Santo Domingo, con ajuste por inflación y advertencias de alcance.",
+    "summary": "RD$36,417.0M en publicidad y propaganda; RD$69,885.3M en la cuenta amplia ajustada; tres líneas de Metro con cifras que no son liquidaciones auditadas.",
+    "emission": {
+      "planned": null,
+      "published": null,
+      "platform": null,
+      "url": null
+    },
+    "nextReview": null,
+    "history": [
+      {
+        "type": "created",
+        "date": "2026-12-04",
+        "version": "0.1.0",
+        "note": "Creación del deck.",
+        "slides": []
+      },
+      {
+        "type": "note",
+        "date": "2026-12-04",
+        "version": "0.1.0",
+        "note": "Contenido completo: 30 láminas, 15 fuentes y validación de títulos, legibilidad y QA.",
+        "slides": []
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-04",
+        "version": "0.2.0",
+        "note": "Ronda de revisión: nueve ajustes de títulos, gráficos, tablas y reencuadre del cruce 26.",
+        "slides": [
+          "10",
+          "13",
+          "14",
+          "19",
+          "20",
+          "22",
+          "23",
+          "24",
+          "26"
+        ]
+      }
+    ]
+  },
+  "acts": [
+    {
+      "name": "Apertura y método",
+      "from": 1,
+      "to": 6
+    },
+    {
+      "name": "La misma vara",
+      "from": 7,
+      "to": 11
+    },
+    {
+      "name": "La publicidad",
+      "from": 12,
+      "to": 17
+    },
+    {
+      "name": "El Metro",
+      "from": 18,
+      "to": 25
+    },
+    {
+      "name": "El cruce y la prescripción",
+      "from": 26,
+      "to": 28
+    },
+    {
+      "name": "Cierre",
+      "from": 29,
+      "to": 30
+    }
+  ],
+  "sources": [
+    {
+      "id": "ACENTO-2026",
+      "org": "Acento",
+      "title": "Gobierno destinó más de RD$58 mil millones a propaganda y ayudas directas entre 2020 y 2026",
+      "url": "https://acento.com.do/economia/gobierno-destino-mas-de-rd58-mil-millones-a-propaganda-y-ayudas-directas-entre-2020-y-2026-9701668.html",
+      "period": "sep 2020–may 2026",
+      "cut": "may 2026",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "36,417.0 publicidad y propaganda + 21,837.9 ayudas y donaciones = 58,254.9 combinado. Promedio anual reportado: 6,434.1.",
+      "confidence": "B",
+      "notes": "Serie de publicidad y propaganda (2.2.2.1) y ayudas y donaciones ocasionales. 2020 y 2026 son parciales. El total combinado no es una sola categoría de gasto."
+    },
+    {
+      "id": "MIT-FALSEDAD-2018",
+      "org": "MIT / Science",
+      "title": "Study: On Twitter, false news travels faster than true stories",
+      "url": "https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308",
+      "period": "2018",
+      "cut": "8 mar 2018",
+      "accessed": "4 dic 2026",
+      "unit": "veces; %",
+      "geography": "Global (Twitter)",
+      "formula": "126,000 historias; 3 millones de usuarios; 2006–2017.",
+      "confidence": "A",
+      "notes": "Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos."
+    },
+    {
+      "id": "UNESCO-DESINFORMACION-2023",
+      "org": "UNESCO / Ipsos",
+      "title": "Survey on the impact of online disinformation and hate speech",
+      "url": "https://www.unesco.org/en/internet-trust/working-papers",
+      "period": "2023",
+      "cut": "nov 2023",
+      "accessed": "4 dic 2026",
+      "unit": "%",
+      "geography": "16 países",
+      "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas.",
+      "confidence": "A",
+      "notes": "85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda."
+    },
+    {
+      "id": "PRESIDENCIA-L2C-2026",
+      "org": "Presidencia de la República",
+      "title": "Presidente Abinader pone en marcha Línea 2C del Metro de Santo Domingo",
+      "url": "https://presidencia.gob.do/noticias/presidente-abinader-pone-en-marcha-linea-2c-del-metro-de-santo-domingo",
+      "period": "2026",
+      "cut": "24 feb 2026",
+      "accessed": "4 dic 2026",
+      "unit": "km y estaciones",
+      "geography": "Santo Domingo",
+      "formula": "7.3 km; 5 estaciones; vía marginal de 6.5 km; túnel de 940 m; 14 comunidades.",
+      "confidence": "A",
+      "notes": "Dato oficial de puesta en servicio. No incluye costo."
+    },
+    {
+      "id": "DIGEPRES-NOTA",
+      "org": "DIGEPRES / Presidencia",
+      "title": "Digepres emite nota aclaratoria sobre gasto devengado en contrataciones de servicios",
+      "url": "https://presidencia.gob.do/noticias/digepres-emite-nota-aclaratoria-sobre-gasto-devengado-en-contrataciones-de-servicios",
+      "period": "2016–2024",
+      "cut": "2 may 2024",
+      "accessed": "4 dic 2026",
+      "unit": "% del gasto total",
+      "geography": "República Dominicana",
+      "formula": "0.59% promedio 2016–2020; 0.34% promedio 2021–2024.",
+      "confidence": "A",
+      "notes": "Define la cuenta 2.2.2 (publicidad, impresión y encuadernación) y la distingue de publicidad y propaganda. La nota es de mayo de 2024 y no cubre 2025–2026."
+    },
+    {
+      "id": "DIGEPRES-INFORMES",
+      "org": "DIGEPRES",
+      "title": "Informes de ejecución presupuestaria 2016–2024",
+      "url": "https://digepres.gob.do/informes/",
+      "period": "2016–2024",
+      "cut": "31 dic 2024",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "Cuenta 2.2.2: 2016 3,930.1; 2017 4,042.5; 2018 5,175.7; 2019 5,722.4; 2020 5,576.5; 2021 3,650.5; 2022 6,374.6; 2023 8,774.6; 2024 11,292.4. Total 54,539.3.",
+      "confidence": "B",
+      "notes": "Serie compilada por El Dinero a partir de DIGEPRES. Los informes oficiales son la fuente primaria; el portal no presenta una tabla única 2016–2024."
+    },
+    {
+      "id": "BCRD-IPC",
+      "org": "Banco Central de la República Dominicana",
+      "title": "Índice de Precios al Consumidor, octubre 2026",
+      "url": "https://www.bancentral.gov.do/",
+      "period": "2019–2026",
+      "cut": "oct 2026",
+      "accessed": "4 dic 2026",
+      "unit": "índice y %",
+      "geography": "República Dominicana",
+      "formula": "Inflación acumulada 2026: 3.53%; IPC aproximado oct 2026: 142.04. Factores: 2016 1.5695; 2017 1.5061; 2018 1.4888; 2019 1.4362; 2020 1.3606; 2021 1.2541; 2022 1.1630; 2023 1.1229; 2024 1.0866; 2025 1.0353; 2026 1.0201.",
+      "confidence": "A",
+      "notes": "Ajuste de valores nominales a pesos de octubre de 2026. Es una actualización por IPC, no una liquidación factura por factura."
+    },
+    {
+      "id": "DL-L1-2016",
+      "org": "Diario Libre",
+      "title": "Hoy se cumplen ocho años del Metro de Santo Domingo",
+      "url": "https://www.diariolibre.com/actualidad/ciudad/hoy-se-cumplen-ocho-anos-del-metro-de-santo-domingo-LL2872195",
+      "period": "2005–2009",
+      "cut": "27 feb 2016",
+      "accessed": "4 dic 2026",
+      "unit": "US$ y km",
+      "geography": "Santo Domingo",
+      "formula": "Línea 1: 14.5 km; US$699M; inauguración 29 ene 2009. RD$25,164.7M = US$699M × RD$36.0/US$.",
+      "confidence": "B",
+      "notes": "Cifra de Gobierno reportada por Diario Libre. No es una liquidación auditada. La conversión a RD$ usa un tipo de cambio de RD$36.0/US$, consistente con enero de 2009."
+    },
+    {
+      "id": "DL-BENGOA-2010",
+      "org": "Diario Libre",
+      "title": "Bengoa dice que el Metro costó US$571.6 millones",
+      "url": "https://www.diariolibre.com/actualidad/bengoa-dice-que-el-metro-cost-us-571-6-millones-NIDL229765",
+      "period": "2010",
+      "cut": "2010",
+      "accessed": "4 dic 2026",
+      "unit": "US$",
+      "geography": "Santo Domingo",
+      "formula": "US$571.6M × RD$36.0/US$ = RD$20,577.6M; × factor IPC 2009–oct 2026 (2.0505) = ~RD$42,100M.",
+      "confidence": "C",
+      "notes": "Declaración del entonces secretario de Hacienda, Vicente Bengoa. No concilia alcance con la estimación técnica de US$699M."
+    },
+    {
+      "id": "DL-L2A-2013",
+      "org": "Diario Libre",
+      "title": "La segunda línea del Metro de Santo Domingo inicia hoy sus operaciones",
+      "url": "https://www.diariolibre.com/actualidad/la-segunda-lnea-del-metro-de-santo-domingo-inicia-hoy-sus-operaciones-CMDL377360",
+      "period": "2009–2013",
+      "cut": "1 abr 2013",
+      "accessed": "4 dic 2026",
+      "unit": "US$ y RD$",
+      "geography": "Santo Domingo",
+      "formula": "Línea 2A: 12.8 km; US$830M; RD$34,121M a RD$41.11/US$; 40 meses.",
+      "confidence": "B",
+      "notes": "Cifra reportada al inicio de operaciones. El 95% de la construcción ocurrió bajo Leonel Fernández; la inauguración fue bajo Danilo Medina."
+    },
+    {
+      "id": "DL-L2A-TIEMPO-2025",
+      "org": "Diario Libre",
+      "title": "¿Qué tiempo se ha llevado la construcción de las líneas del Metro desde el 2005?",
+      "url": "https://www.diariolibre.com/actualidad/ciudad/2025/02/22/metro-de-santo-domingo-tiempo-de-construccion-y-distancias-abarca/3006454",
+      "period": "2005–2025",
+      "cut": "22 feb 2025",
+      "accessed": "4 dic 2026",
+      "unit": "km y meses",
+      "geography": "Santo Domingo",
+      "formula": "L1 14.5 km y ~3.5 años; L2A 12.8 km y 40 meses; L2C 7.3 km y 5 estaciones; 95% de L2A bajo Leonel.",
+      "confidence": "B",
+      "notes": "Resumen periodístico con datos de OPRET. L2C inició en febrero de 2022."
+    },
+    {
+      "id": "PRESIDENCIA-L2C-2022",
+      "org": "Presidencia de la República",
+      "title": "Presidente Abinader da primer picazo para la extensión del MetroSD hasta Los Alcarrizos",
+      "url": "https://presidencia.gob.do/noticias/presidente-abinader-da-primer-picazo-para-la-extension-del-metrosd-hasta-los-alcarrizos",
+      "period": "2022",
+      "cut": "8 feb 2022",
+      "accessed": "4 dic 2026",
+      "unit": "US$",
+      "geography": "Santo Domingo",
+      "formula": "US$506M = US$396M para el Metro + US$110M para la marginal. Ajuste: US$396M × RD$55.1/US$ × 1.1630 = RD$25,370M; US$110M × RD$55.1 × 1.1630 = RD$7,050M; total RD$32,420M.",
+      "confidence": "A",
+      "notes": "Presupuesto inicial del paquete. El ajuste usa un tipo de cambio de RD$55.1/US$ y el factor IPC 2022–oct 2026."
+    },
+    {
+      "id": "DL-L2C-29850-2025",
+      "org": "Diario Libre",
+      "title": "Línea 2C del Metro de SD se ilumina durante prueba dinámica",
+      "url": "https://www.diariolibre.com/actualidad/nacional/2025/09/21/linea-2c-del-metro-de-sd-se-ilumina-durante-prueba-dinamica/3252670",
+      "period": "2025",
+      "cut": "21 sep 2025",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "Santo Domingo",
+      "formula": "Inversión del Gobierno superior a RD$29,850M; 7.3 km.",
+      "confidence": "B",
+      "notes": "Cifra de inversión reportada durante la prueba dinámica. No es costo final ni liquidación."
+    },
+    {
+      "id": "LISTIN-HACIENDA-2026",
+      "org": "Listín Diario / Ministerio de Hacienda",
+      "title": "Obras de transporte llevaron mayor volumen financiero en la inversión pública",
+      "url": "https://listindiario.com/economia/20260901/obras-transporte-llevaron-mayor-volumen-financiero-inversion-publica_920362.html",
+      "period": "2026",
+      "cut": "1 sep 2026",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "Línea 2C: costo ejecutado RD$2,421.39M y costo total RD$43,403.6M, según el informe semestral de Hacienda.",
+      "confidence": "B",
+      "notes": "La cifra de 43,403.6M aparece como costo total del proyecto; no se concilia con el costo presupuestario de 38,111.5M del informe anual 2025."
+    },
+    {
+      "id": "HACIENDA-2025",
+      "org": "Ministerio de Hacienda",
+      "title": "Informe anual de ejecución de proyectos de inversión pública 2025",
+      "url": "https://www.hacienda.gob.do/wp-content/uploads/2026/03/Informe-anual-de-ejecucion-de-proyectos-de-inversion-publica-2025.pdf",
+      "period": "2025",
+      "cut": "31 dic 2025",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "Línea 2C (SNIP 14558): costo presupuestario RD$38,111.5M; presupuesto vigente RD$8,076.8M; ejecutado RD$7,877.4M (97.5%).",
+      "confidence": "A",
+      "notes": "Registro oficial de inversión pública. El costo presupuestario no equivale al costo total del proyecto ni a una liquidación."
+    }
+  ],
+  "slides": [
+    {
+      "key": "1",
+      "title": "Portada",
+      "type": "cover",
+      "act": "Apertura y método",
+      "objective": "Abrir el tema, el período y la advertencia metodológica sin sensacionalismo.",
+      "duration": 25,
+      "data": "RD$36,417.0M en publicidad y propaganda (sep 2020–may 2026); tres líneas de Metro con cifras no conciliadas.",
+      "visual": "Portada tipográfica en dos líneas.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "ACENTO-2026",
+        "PRESIDENCIA-L2C-2026"
+      ],
+      "notes": "La portada no promete un total de gasto: promete separar categorías y ajustar por inflación. El desarrollo empieza en la lámina 07.",
+      "copy": {
+        "headline": "PUBLICIDAD\n**Y METRO RD**",
+        "sub": "2016 — 2026"
+      }
+    },
+    {
+      "key": "2",
+      "title": "Tesis",
+      "type": "thesis",
+      "act": "Apertura y método",
+      "objective": "Instalar el principio de marca: el dato vence al relato.",
+      "duration": 20,
+      "data": "—",
+      "visual": "Tesis con isotipo a la derecha.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "notes": "No cambiar: es el slogan del proyecto.",
+      "copy": {
+        "lines": [
+          "EL DATO",
+          "VENCE AL",
+          "**RELATO.**"
+        ]
+      }
+    },
+    {
+      "key": "~",
+      "title": "Método",
+      "type": "statement",
+      "act": "Apertura y método",
+      "objective": "Establecer el criterio de verificación antes de mirar cifras.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "notes": "No cambiar el orden ni la última línea.",
+      "copy": {
+        "size": "clamp(2.6rem, 6vw, 5.8rem)",
+        "lines": [
+          {
+            "text": "Un relato se repite.",
+            "tone": "dim"
+          },
+          "Un dato se verifica.",
+          "El dato vence al relato."
+        ]
+      },
+      "footnote": ""
+    },
+    {
+      "key": "¬",
+      "title": "Toy' Jalto",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Nombrar el hartazgo frente al parte oficial sin expediente y la cifra sin contexto.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Lámina noir con lockup Toy' Jalto.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "Obligatoria. Sin rojo, sin kicker ni footline; se invierte con el tema.",
+      "copy": {
+        "variant": "manifesto",
+        "hero": "Yo toy'",
+        "heroDim": "jalto.",
+        "lines": [
+          "De la manipulación.",
+          "De los datos sesgados.",
+          "De las mentiras viles.",
+          "**De la ignorancia colectiva.**"
+        ]
+      },
+      "classes": [
+        "slide--noir"
+      ]
+    },
+    {
+      "key": "§",
+      "title": "La mentira colectiva",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Invitar a la educación mediática, la verificación y la decisión informada.",
+      "duration": 45,
+      "data": "—",
+      "visual": "Lámina noir con 3 pasos y pie Racionalítico × Toy' Jalto.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.",
+      "copy": {
+        "variant": "lie",
+        "title": "La mentira colectiva",
+        "titleLead": "se vuelve",
+        "titleDim": "ignorancia común.",
+        "sub": "Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos y sesgados.",
+        "steps": [
+          {
+            "label": "Educación mediática",
+            "text": "Leer el dato, no el titular. Preguntar quién lo publica y qué gana con que se repita."
+          },
+          {
+            "label": "Verificación",
+            "text": "Fuente, fecha, unidad y método. Si falta uno, no se comparte."
+          },
+          {
+            "label": "Decisión",
+            "text": "Reclamar con razón. No reclamar por inercia. No apoyar a quien vive de tu enojo."
+          }
+        ],
+        "close": "No repitamos lo que escuchamos.",
+        "closeDim": "Molestarse no resuelve nada, y menos con datos incompletos y algún interés detrás."
+      },
+      "classes": [
+        "slide--noir"
+      ]
+    },
+    {
+      "key": "j",
+      "title": "La posverdad refuerza lo que ya crees",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.",
+      "duration": 35,
+      "data": "",
+      "visual": "Noir stack: titular en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre.",
+      "animation": "Entrada escalonada del titular, la bajada, las cifras y el cierre.",
+      "source": [
+        "MIT-FALSEDAD-2018",
+        "UNESCO-DESINFORMACION-2023"
+      ],
+      "notes": "Obligatoria y fija en 06. La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor. Cierre: una mentira se desmiente con un dato; el sesgo la hace verdad otra vez.",
+      "copy": {
+        "variant": "posttruth",
+        "title": "La posverdad no miente,",
+        "titleLead": "",
+        "titleDim": "te enseña lo que ya crees verdad.",
+        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.",
+        "stats": [
+          {
+            "value": "6×",
+            "text": "más rápido se difunde una noticia falsa que una verdadera (MIT, Science, 2018)."
+          },
+          {
+            "value": "70%",
+            "text": "más probable es que se comparta una noticia falsa que una verdadera (mismo estudio)."
+          },
+          {
+            "value": "85%",
+            "text": "de las personas dice preocuparle la desinformación en línea (UNESCO/Ipsos, 2023)."
+          }
+        ],
+        "close": "Una mentira se desmiente con un dato.",
+        "closeDim": "Tu sesgo de confirmación la hace verdad."
+      },
+      "classes": [
+        "slide--noir"
+      ],
+      "footnote": ""
+    },
+    {
+      "key": "v",
+      "title": "La misma vara",
+      "type": "statement",
+      "act": "La misma vara",
+      "objective": "Fijar la regla de comparación antes de entrar en publicidad y Metro.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "La inflación, la categoría y el componente deciden qué se puede comparar.",
+      "notes": "Esta lámina es el contrato del deck: no comparar nominal con constante, publicidad con ayudas, ni el total de una obra con los kilómetros de tren.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.6vw, 5.4rem)",
+        "lines": [
+          {
+            "text": "Dos cifras no se comparan por su tamaño.",
+            "tone": "dim"
+          },
+          "Se comparan con la misma vara.",
+          "Unidad, período y alcance."
+        ]
+      }
+    },
+    {
+      "key": "k",
+      "title": "Cinco términos que no son lo mismo",
+      "type": "table",
+      "act": "La misma vara",
+      "objective": "Fijar el vocabulario contable antes de mirar montos.",
+      "duration": 60,
+      "data": "Nominal, constante, publicidad y propaganda, cuenta amplia y ayudas.",
+      "visual": "Tabla de tres columnas y cinco filas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "DIGEPRES-NOTA",
+        "ACENTO-2026",
+        "BCRD-IPC"
+      ],
+      "footnote": "La cuenta 2.2.2 incluye publicidad y propaganda (2.2.2.1) e impresión y encuadernación (2.2.2.2).",
+      "notes": "El resto del deck usa estas cinco categorías. No mezclar una con otra ni sumar las que miden cosas distintas.",
+      "copy": {
+        "title": "Cinco términos que no son lo mismo.",
+        "sub": "La diferencia no es semántica: cambia el monto y cambia la conclusión.",
+        "columns": [
+          {
+            "label": "Término",
+            "align": "left"
+          },
+          {
+            "label": "Qué mide",
+            "align": "left"
+          },
+          {
+            "label": "Qué no mide",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          [
+            "Gasto nominal",
+            "Pesos del año en que se pagó.",
+            "No descuenta la inflación."
+          ],
+          [
+            "Gasto constante",
+            "Pesos de un año de referencia.",
+            "No corrige el alcance del programa."
+          ],
+          [
+            "Publicidad y propaganda",
+            "Pauta y comunicación oficial (2.2.2.1).",
+            "No incluye impresión ni ayudas."
+          ],
+          [
+            "Publicidad, impresión y encuadernación",
+            "La cuenta amplia 2.2.2 completa.",
+            "No es solo pauta publicitaria."
+          ],
+          [
+            "Ayudas y donaciones",
+            "Transferencias ocasionales a hogares.",
+            "No es publicidad ni inversión."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "n",
+      "title": "Un peso de 2016 no es un peso de 2026",
+      "type": "statement",
+      "act": "La misma vara",
+      "objective": "Introducir el ajuste por inflación antes de comparar años.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "BCRD-IPC"
+      ],
+      "footnote": "Ajuste con el IPC del Banco Central a octubre de 2026: inflación acumulada 3.53%; índice aproximado 142.04.",
+      "notes": "Sin ajuste, cualquier serie nominal de nueve años parece más grande de lo que fue en términos reales.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.6vw, 5.4rem)",
+        "lines": [
+          {
+            "text": "Un peso de 2016 no es un peso de 2026.",
+            "tone": "dim"
+          },
+          "La inflación se come parte del aumento.",
+          "Sin ajuste, la serie engaña."
+        ]
+      }
+    },
+    {
+      "key": "s",
+      "title": "En pesos constantes, la partida se duplicó",
+      "type": "line",
+      "act": "La misma vara",
+      "objective": "Mostrar la serie amplia nominal y ajustada por inflación.",
+      "duration": 60,
+      "data": "2016: RD$3,930.1M nominal / RD$6,168.4M constante; 2024: RD$11,292.4M / RD$12,270.6M.",
+      "visual": "Línea de dos series: nominal punteada y constante en acento.",
+      "animation": "Trazado de las dos series y pulso en 2024.",
+      "source": [
+        "DIGEPRES-INFORMES",
+        "BCRD-IPC"
+      ],
+      "footnote": "Cuenta 2.2.2, 2016–2024. Total: RD$54,539.3M nominal y RD$69,885.3M en pesos de oct 2026.",
+      "notes": "La caída de 2021 y el repunte de 2022–2024 se ven mejor en la serie constante. No usar la nominal para decir que el gasto se triplicó.",
+      "copy": {
+        "title": "En pesos constantes, la partida se duplicó.",
+        "sub": "Publicidad, impresión y encuadernación, 2016–2024. En 2024: RD$12,270.6M constantes.",
+        "unit": "M",
+        "labels": [
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "label": "Nominal",
+            "values": [
+              3930.1,
+              4042.5,
+              5175.7,
+              5722.4,
+              5576.5,
+              3650.5,
+              6374.6,
+              8774.6,
+              11292.4
+            ],
+            "tone": "muted",
+            "dashed": true
+          },
+          {
+            "label": "Oct 2026",
+            "values": [
+              6168.4,
+              6088.5,
+              7705.4,
+              8218.7,
+              7587.9,
+              4578.2,
+              7414,
+              9853.5,
+              12270.6
+            ],
+            "tone": "accent"
+          }
+        ],
+        "highlight": 8,
+        "highlightSeries": 1,
+        "pulse": true
+      }
+    },
+    {
+      "key": "i",
+      "title": "La partida amplia no es publicidad pura",
+      "type": "statement",
+      "act": "La misma vara",
+      "objective": "Evitar que la cuenta 2.2.2 se lea como pauta publicitaria.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "DIGEPRES-NOTA"
+      ],
+      "footnote": "La cuenta 2.2.2 incluye impresión y encuadernación; la publicidad y propaganda es la subcuenta 2.2.2.1.",
+      "notes": "La distinción es la misma que hace DIGEPRES en su nota de mayo de 2024.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.6vw, 5.4rem)",
+        "lines": [
+          {
+            "text": "La partida amplia no es publicidad pura.",
+            "tone": "dim"
+          },
+          "Incluye impresión y encuadernación.",
+          "Leerla como pauta infla el gasto."
+        ]
+      }
+    },
+    {
+      "key": "e",
+      "title": "Publicidad y propaganda, no impresión",
+      "type": "table",
+      "act": "La publicidad",
+      "objective": "Presentar la serie específica y su ajuste por inflación.",
+      "duration": 70,
+      "data": "Sep 2020–may 2026: RD$36,417.0M nominales.",
+      "visual": "Tabla de siete filas; 2024 resaltado.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "ACENTO-2026",
+        "BCRD-IPC"
+      ],
+      "footnote": "2020 y 2026 son períodos parciales. No incluye impresión ni ayudas. Ajuste con IPC a octubre de 2026.",
+      "notes": "El total nominal de la serie es 36,417.0M. La suma de los valores ajustados no se presenta porque cada año usa una base distinta; el total real no es una cifra publicada.",
+      "copy": {
+        "title": "Publicidad y propaganda, no impresión.",
+        "sub": "La subcuenta 2.2.2.1, separada de la cuenta amplia. Total nominal: RD$36,417.0M.",
+        "columns": [
+          {
+            "label": "Período",
+            "align": "left"
+          },
+          {
+            "label": "Nominal",
+            "align": "right"
+          },
+          {
+            "label": "Oct 2026",
+            "align": "right"
+          }
+        ],
+        "rows": [
+          [
+            "Sep–dic 2020",
+            "1,263.4",
+            "1,719.1"
+          ],
+          [
+            "2021",
+            "3,393.2",
+            "4,255.5"
+          ],
+          [
+            "2022",
+            "6,007.1",
+            "6,986.6"
+          ],
+          [
+            "2023",
+            "7,533.9",
+            "8,460.3"
+          ],
+          {
+            "cells": [
+              "2024",
+              "9,385.3",
+              "10,198.3"
+            ],
+            "highlight": true
+          },
+          [
+            "2025",
+            "7,782.5",
+            "8,057.2"
+          ],
+          [
+            "Ene–may 2026",
+            "1,051.5",
+            "1,072.6"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "w",
+      "title": "El gasto específico llegó a su pico en 2024",
+      "type": "bars",
+      "act": "La publicidad",
+      "objective": "Mostrar la forma de la serie específica en pesos constantes.",
+      "duration": 55,
+      "data": "Pico 2024: RD$10,198.3M constantes; 2025: RD$8,057.2M.",
+      "visual": "Barras verticales de siete períodos; 2024 en acento.",
+      "animation": "Barras escalonadas y pulso en 2024.",
+      "source": [
+        "ACENTO-2026",
+        "BCRD-IPC"
+      ],
+      "footnote": "Valores en RD$ millones de octubre de 2026. 2020 y 2026 son parciales.",
+      "notes": "2024 fue año electoral; la lámina registra el máximo, no atribuye causalidad.",
+      "copy": {
+        "title": "El gasto específico llegó a su pico en 2024.",
+        "sub": "Publicidad y propaganda en pesos de octubre de 2026.",
+        "series": [
+          "RD$ de oct 2026"
+        ],
+        "min": 0,
+        "max": 12000,
+        "items": [
+          {
+            "label": "2020*",
+            "values": [
+              1719.1
+            ],
+            "tone": "faint"
+          },
+          {
+            "label": "2021",
+            "values": [
+              4255.5
+            ]
+          },
+          {
+            "label": "2022",
+            "values": [
+              6986.6
+            ]
+          },
+          {
+            "label": "2023",
+            "values": [
+              8460.3
+            ]
+          },
+          {
+            "label": "2024",
+            "values": [
+              10198.3
+            ],
+            "accent": true,
+            "loop": true
+          },
+          {
+            "label": "2025",
+            "values": [
+              8057.2
+            ]
+          },
+          {
+            "label": "2026*",
+            "values": [
+              1072.6
+            ],
+            "tone": "faint"
+          }
+        ]
+      }
+    },
+    {
+      "key": "h",
+      "title": "Tres cifras resumen el período",
+      "type": "metrics",
+      "act": "La publicidad",
+      "objective": "Fijar el total, el pico y la caída nominal.",
+      "duration": 45,
+      "data": "36,417.0M total; 9,385.3M pico 2024; 7,782.5M en 2025.",
+      "visual": "Tres KPI en tira.",
+      "animation": "KPI escalonados.",
+      "source": [
+        "ACENTO-2026"
+      ],
+      "footnote": "Cifras nominales; el total cubre sep 2020–may 2026.",
+      "notes": "La caída de 2025 es 17.1%: (7,782.5 − 9,385.3) ÷ 9,385.3.",
+      "copy": {
+        "title": "El total, el pico y la caída.",
+        "sub": "Nominales, sin ajuste y sin ayudas.",
+        "items": [
+          {
+            "label": "Total sep 2020–may 2026",
+            "value": "36,417.0",
+            "unit": "M",
+            "sub": "RD$ nominales"
+          },
+          {
+            "label": "Pico anual",
+            "value": "9,385.3",
+            "unit": "M",
+            "sub": "2024",
+            "accent": true
+          },
+          {
+            "label": "Caída nominal 2025",
+            "value": "−17.1",
+            "unit": "%",
+            "sub": "frente a 2024"
+          }
+        ]
+      }
+    },
+    {
+      "key": "p",
+      "title": "El pico no es el promedio",
+      "type": "statement",
+      "act": "La publicidad",
+      "objective": "Evitar tomar el año electoral como regla.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "ACENTO-2026"
+      ],
+      "footnote": "2024 fue año electoral; el deck registra el máximo de la serie y no atribuye causalidad.",
+      "notes": "No usar 2024 como si fuera el gasto de todos los años.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.6vw, 5.4rem)",
+        "lines": [
+          {
+            "text": "El pico no es el promedio.",
+            "tone": "dim"
+          },
+          "2024 concentró el mayor gasto.",
+          "Un año no describe una década."
+        ]
+      }
+    },
+    {
+      "key": "y",
+      "title": "Las ayudas no son publicidad",
+      "type": "table",
+      "act": "La publicidad",
+      "objective": "Separar publicidad de ayudas directas.",
+      "duration": 55,
+      "data": "Publicidad 36,417.0M; ayudas 21,837.9M; combinado 58,254.9M.",
+      "visual": "Tabla de tres filas y tres columnas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "ACENTO-2026"
+      ],
+      "footnote": "El total combinado de RD$58,254.9M solo sirve como contexto; no es una sola categoría de gasto.",
+      "notes": "No presentar el combinado como si todo fuera publicidad. La ayuda directa es una transferencia, no pauta.",
+      "copy": {
+        "title": "Las ayudas no son publicidad.",
+        "sub": "Dos rubros distintos que suelen presentarse como un solo total.",
+        "columns": [
+          {
+            "label": "Rubro",
+            "align": "left"
+          },
+          {
+            "label": "Monto",
+            "align": "right"
+          },
+          {
+            "label": "Qué mide",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          [
+            "Publicidad y propaganda",
+            "36,417.0",
+            "Pauta y comunicación oficial, sep 2020–may 2026"
+          ],
+          [
+            "Ayudas y donaciones",
+            "21,837.9",
+            "Transferencias ocasionales a personas y hogares"
+          ],
+          {
+            "cells": [
+              "Total combinado",
+              "58,254.9",
+              "Contexto, no una categoría única"
+            ],
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "q",
+      "title": "Sumar ayuda con publicidad infla el gasto",
+      "type": "statement",
+      "act": "La publicidad",
+      "objective": "Cerrar la sección con la advertencia metodológica.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "ACENTO-2026"
+      ],
+      "footnote": "La ayuda directa no es pauta; la publicidad no es transferencia.",
+      "notes": "La distinción evita el titular fácil de los RD$58,254.9M.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.6vw, 5.4rem)",
+        "lines": [
+          {
+            "text": "Sumar ayuda con publicidad infla el gasto.",
+            "tone": "dim"
+          },
+          "Son dos políticas distintas.",
+          "Y dos formas distintas de rendir cuentas."
+        ]
+      }
+    },
+    {
+      "key": "r",
+      "title": "El Metro no tiene un solo costo",
+      "type": "statement",
+      "act": "El Metro",
+      "objective": "Introducir la separación entre costo de obra, componente y período.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "PRESIDENCIA-L2C-2026",
+        "LISTIN-HACIENDA-2026"
+      ],
+      "footnote": "Una obra puede tener costo de presupuesto, costo registrado y costo ejecutado; no son lo mismo.",
+      "notes": "La idea central: el costo total de una línea no es una sola cifra pública.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.6vw, 5.4rem)",
+        "lines": [
+          {
+            "text": "El Metro no tiene un solo costo.",
+            "tone": "dim"
+          },
+          "Tiene costo de obra, de tren y de carretera.",
+          "Y cada uno se mide distinto."
+        ]
+      }
+    },
+    {
+      "key": "0",
+      "title": "Tres líneas, tres alcances",
+      "type": "table",
+      "act": "El Metro",
+      "objective": "Comparar longitud, estaciones y tiempo de construcción.",
+      "duration": 60,
+      "data": "L1 14.5 km / 16 estaciones; L2A 12.8 km / 14 estaciones; L2C 7.3 km / 5 estaciones.",
+      "visual": "Tabla de tres filas y cinco columnas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "DL-L1-2016",
+        "DL-L2A-2013",
+        "DL-L2A-TIEMPO-2025",
+        "PRESIDENCIA-L2C-2026"
+      ],
+      "footnote": "L2A tomó 40 meses; L2C abrió el 24 feb 2026 y no es una línea completa.",
+      "notes": "Las estaciones de L1 son 16 y las de L2A son 14. L2C tiene 5. No comparar una extensión de 7.3 km con una línea completa sin advertirlo.",
+      "copy": {
+        "title": "Tres líneas, tres alcances.",
+        "sub": "Antes de comparar costos, hay que comparar qué se construyó.",
+        "columns": [
+          {
+            "label": "Línea",
+            "align": "left"
+          },
+          {
+            "label": "Longitud",
+            "align": "right"
+          },
+          {
+            "label": "Estaciones",
+            "align": "right"
+          },
+          {
+            "label": "Construcción",
+            "align": "left"
+          },
+          {
+            "label": "Servicio",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          [
+            "Línea 1",
+            "14.5 km",
+            "16",
+            "2005–2009",
+            "29 ene 2009"
+          ],
+          [
+            "Línea 2A",
+            "12.8 km",
+            "14",
+            "2009–2013",
+            "1 abr 2013"
+          ],
+          [
+            "Línea 2C",
+            "7.3 km",
+            "5",
+            "2022–2026",
+            "24 feb 2026"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "c",
+      "title": "Tres costos reportados, no tres liquidaciones",
+      "type": "table",
+      "act": "El Metro",
+      "objective": "Presentar los costos reportados y su equivalente a octubre de 2026.",
+      "duration": 70,
+      "data": "L1 RD$51,600M; L2A RD$56,620M; L2C RD$32,420M total / RD$25,370M tren.",
+      "visual": "Tabla de tres filas y tres columnas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "DL-L1-2016",
+        "DL-L2A-2013",
+        "PRESIDENCIA-L2C-2022",
+        "BCRD-IPC"
+      ],
+      "footnote": "Tipo de cambio de la época; ajuste con IPC a oct 2026. No son liquidaciones auditadas.",
+      "notes": "La Línea 1 tiene una cifra alternativa de US$571.6M; se trata en la lámina siguiente. La L2C incluye obras viales que no son ferrocarril.",
+      "copy": {
+        "title": "Tres costos reportados, no tres liquidaciones.",
+        "sub": "Costos reportados y equivalente en pesos de octubre de 2026.",
+        "columns": [
+          {
+            "label": "Línea",
+            "align": "left"
+          },
+          {
+            "label": "Costo reportado",
+            "align": "left"
+          },
+          {
+            "label": "Oct 2026",
+            "align": "right"
+          }
+        ],
+        "rows": [
+          [
+            "Línea 1",
+            "US$699M (RD$25,164.7M)",
+            "RD$51,600M"
+          ],
+          [
+            "Línea 2A",
+            "US$830M (RD$34,121M)",
+            "RD$56,620M"
+          ],
+          [
+            "Línea 2C",
+            "US$506M (US$396M tren + US$110M vial)",
+            "RD$32,420M total / RD$25,370M tren"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "d",
+      "title": "La Línea 1 también tiene dos cifras",
+      "type": "statement",
+      "act": "El Metro",
+      "objective": "Reconocer la discrepancia en la fuente de L1 antes de comparar.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "DL-L1-2016",
+        "DL-BENGOA-2010"
+      ],
+      "footnote": "US$699M es la estimación técnica; US$571.6M la declaración de Hacienda en 2010. Sin conciliación.",
+      "notes": "No presentar US$699M como la única cifra posible. La discrepancia de L1 es la misma advertencia que se aplica a L2C.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.6vw, 5.4rem)",
+        "lines": [
+          {
+            "text": "La Línea 1 también tiene dos cifras.",
+            "tone": "dim"
+          },
+          "US$699M en la estimación técnica.",
+          "US$571.6M en la declaración de Hacienda."
+        ]
+      }
+    },
+    {
+      "key": "g",
+      "title": "Por kilómetro, la brecha se reduce",
+      "type": "hbars",
+      "act": "El Metro",
+      "objective": "Normalizar el costo por kilómetro usando solo el componente ferroviario.",
+      "duration": 55,
+      "data": "L1 RD$3,560M/km; L2A RD$4,423M/km; L2C RD$3,476M/km.",
+      "visual": "Tres barras horizontales; L2A en acento.",
+      "animation": "Barras escalonadas.",
+      "source": [
+        "DL-L1-2016",
+        "DL-L2A-2013",
+        "PRESIDENCIA-L2C-2022",
+        "BCRD-IPC"
+      ],
+      "footnote": "Solo componente ferroviario; L2C excluye US$110M de obras viales. Comparación orientativa.",
+      "notes": "La comparación por kilómetro es orientativa: el costo por km no captura la mezcla de obra subterránea, elevada y vial.",
+      "copy": {
+        "title": "Por kilómetro, la brecha se reduce.",
+        "sub": "Costo ferroviario actualizado por kilómetro, en RD$ millones de octubre de 2026.",
+        "max": 5000,
+        "bars": [
+          {
+            "label": "Línea 1",
+            "value": 3560,
+            "display": "RD$3,560M"
+          },
+          {
+            "label": "Línea 2A",
+            "value": 4423,
+            "display": "RD$4,423M",
+            "accent": true
+          },
+          {
+            "label": "Línea 2C",
+            "value": 3476,
+            "display": "RD$3,476M"
+          }
+        ]
+      }
+    },
+    {
+      "key": "u",
+      "title": "La Línea 2C tiene dos componentes",
+      "type": "sharebar",
+      "act": "El Metro",
+      "objective": "Separar el tren de las obras viales.",
+      "duration": 45,
+      "data": "Tren 25,370M (78%); obras viales 7,050M (22%).",
+      "visual": "Barra de participación de dos segmentos.",
+      "animation": "Segmentos entran escalonados.",
+      "source": [
+        "PRESIDENCIA-L2C-2022",
+        "BCRD-IPC"
+      ],
+      "footnote": "Paquete original ajustado a octubre de 2026: US$396M tren + US$110M obras viales.",
+      "notes": "Comparar el total del paquete con los kilómetros de tren infla el costo por km. La carretera marginal no es ferrocarril.",
+      "copy": {
+        "title": "La Línea 2C tiene dos componentes.",
+        "chartTitle": "Paquete original ajustado a oct 2026",
+        "chartValue": "RD$32,420M",
+        "segments": [
+          {
+            "label": "Extensión ferroviaria",
+            "value": 25370,
+            "display": "RD$25,370M",
+            "barDisplay": "78%",
+            "tone": "accent"
+          },
+          {
+            "label": "Carretera marginal y obras viales",
+            "value": 7050,
+            "display": "RD$7,050M",
+            "barDisplay": "22%",
+            "tone": "muted"
+          }
+        ],
+        "insight": "Solo el 78% del paquete es ferrocarril. Comparar el total con los kilómetros de tren infla el costo por km.",
+        "connectors": true
+      }
+    },
+    {
+      "key": "l",
+      "title": "La Línea 2C no tiene una cifra única",
+      "type": "table",
+      "act": "El Metro",
+      "objective": "Registrar las cifras discrepantes sin llamarlas sobrecosto.",
+      "duration": 70,
+      "data": "32,420M; 29,850M; 38,111.5M; 43,403.6M.",
+      "visual": "Tabla de cuatro filas y cuatro columnas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "PRESIDENCIA-L2C-2022",
+        "DL-L2C-29850-2025",
+        "HACIENDA-2025",
+        "LISTIN-HACIENDA-2026",
+        "BCRD-IPC"
+      ],
+      "footnote": "Cortes y alcances distintos; ninguna es una liquidación auditada.",
+      "notes": "No decir que 43,403.6M es un sobrecosto. El informe anual 2025 de Hacienda registra 38,111.5M de costo presupuestario para el mismo proyecto, lo que confirma que no hay una cifra única.",
+      "copy": {
+        "title": "La Línea 2C no tiene una cifra única.",
+        "sub": "Cuatro registros, cuatro fechas y alcances que no coinciden.",
+        "columns": [
+          {
+            "label": "Registro",
+            "align": "left"
+          },
+          {
+            "label": "Monto (RD$M)",
+            "align": "right"
+          },
+          {
+            "label": "Base",
+            "align": "left"
+          },
+          {
+            "label": "Qué representa",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          [
+            "Estimación inicial 2022",
+            "32,420",
+            "Oct 2026",
+            "Paquete tren + obras viales ajustado"
+          ],
+          [
+            "Inversión reportada 2025",
+            "29,850",
+            "Nominal 2025",
+            "Obra en ejecución, cifra del Gobierno"
+          ],
+          [
+            "Costo presupuestario 2025",
+            "38,111.5",
+            "Nominal 2025",
+            "Informe anual de Hacienda"
+          ],
+          [
+            "Costo total 2026",
+            "43,403.6",
+            "Nominal 2026",
+            "Registro de inversión pública citado por Listín"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "x",
+      "title": "Un registro no es una liquidación",
+      "type": "statement",
+      "act": "El Metro",
+      "objective": "Cerrar la sección sin afirmar sobrecosto.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "LISTIN-HACIENDA-2026",
+        "HACIENDA-2025"
+      ],
+      "footnote": "No hay una liquidación final pública que concilie las cifras de la Línea 2C.",
+      "notes": "Una diferencia entre registros no es un sobrecosto hasta que se concilian alcance, fecha y ejecución.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.6vw, 5.4rem)",
+        "lines": [
+          {
+            "text": "Un registro no es una liquidación.",
+            "tone": "dim"
+          },
+          "Una diferencia no es un sobrecosto.",
+          "Falta conciliar alcance y ejecución."
+        ]
+      }
+    },
+    {
+      "key": "o",
+      "title": "Un gasto recurrente no se suma a una inversión",
+      "type": "table",
+      "act": "El cruce y la prescripción",
+      "objective": "Cerrar la comparación entre publicidad y Metro sin sumarlas.",
+      "duration": 55,
+      "data": "Publicidad 36,417.0M recurrente; L2C 32,420M de capital.",
+      "visual": "Tabla de dos filas y cinco columnas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "ACENTO-2026",
+        "PRESIDENCIA-L2C-2022",
+        "BCRD-IPC"
+      ],
+      "footnote": "Un flujo de casi seis años no se suma con una inversión de capital. Son clases distintas.",
+      "notes": "No comparar los montos como si fueran la misma base: una cifra es nominal y la otra está ajustada. La lámina clasifica, no suma.",
+      "copy": {
+        "title": "Un gasto recurrente no se suma a una inversión.",
+        "sub": "Una es flujo de casi seis años; la otra es capital de varios años.",
+        "columns": [
+          {
+            "label": "Gasto",
+            "align": "left"
+          },
+          {
+            "label": "Monto (RD$M)",
+            "align": "right"
+          },
+          {
+            "label": "Base",
+            "align": "left"
+          },
+          {
+            "label": "Naturaleza",
+            "align": "left"
+          },
+          {
+            "label": "Período",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          [
+            "Publicidad y propaganda",
+            "36,417.0",
+            "Nominal 2020–2026",
+            "Gasto recurrente",
+            "Sep 2020–may 2026"
+          ],
+          [
+            "Línea 2C (tren + vial)",
+            "32,420",
+            "Oct 2026",
+            "Inversión de capital",
+            "2022–2026"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "z",
+      "title": "Tres cosas que faltan en el debate",
+      "type": "stack",
+      "act": "El cruce y la prescripción",
+      "objective": "Prescribir qué exigir para comparar mejor.",
+      "duration": 55,
+      "data": "Desglose, componente y liquidación.",
+      "visual": "Pila de tres capas; la última en acento.",
+      "animation": "Entrada escalonada de las capas.",
+      "source": [
+        "DIGEPRES-INFORMES",
+        "ACENTO-2026",
+        "HACIENDA-2025"
+      ],
+      "footnote": "",
+      "notes": "Prescripción temática: qué exigir, no qué indignarse.",
+      "copy": {
+        "title": "Tres cosas que faltan en el debate.",
+        "layers": [
+          {
+            "label": "Desglose de publicidad",
+            "note": "qué parte es pauta y qué parte es impresión"
+          },
+          {
+            "label": "Costo por componente del Metro",
+            "note": "tren, estaciones, obras viales y expropiaciones"
+          },
+          {
+            "label": "Liquidación auditada",
+            "note": "una cifra final con fecha y alcance",
+            "tone": "base"
+          }
+        ],
+        "note": "Sin esto, cada cifra nueva parece una noticia distinta."
+      }
+    },
+    {
+      "key": "<",
+      "title": "Piensa, verifica, decide",
+      "type": "statement",
+      "act": "Cierre",
+      "objective": "Cerrar con la prescripción de marca.",
+      "duration": 25,
+      "data": "",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "Racionalítico · Publicidad y Metro 2016–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
+      "notes": "No cambiar el orden ni la última línea.",
+      "copy": {
+        "lines": [
+          "Piensa.",
+          "Verifica.",
+          "Decide."
+        ]
+      }
+    },
+    {
+      "key": "-",
+      "title": "Racionalítico",
+      "type": "closing",
+      "act": "Cierre",
+      "objective": "Cerrar con la marca y el slogan.",
+      "duration": 15,
+      "data": "—",
+      "visual": "Wordmark Racionalítico y slogan.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "",
+      "copy": {
+        "sub": "Donde **el dato vence al relato**."
+      }
+    },
+    {
+      "key": "=",
+      "title": "Fuentes",
+      "type": "sources",
+      "act": "Cierre",
+      "objective": "Listar las fuentes, sus cortes y su nivel de confianza.",
+      "duration": 30,
+      "data": "15 fichas: DIGEPRES, BCRD, Hacienda, Presidencia, Diario Libre, Listín, Acento, MIT y UNESCO.",
+      "visual": "Tres columnas compactas generadas desde sources.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "Cortes, fórmulas y confianza en FUENTES.md.",
+      "notes": "",
+      "copy": {
+        "title": "Fuentes y método",
+        "compact": true
+      }
+    }
+  ]
+}

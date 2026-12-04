@@ -1,0 +1,5 @@
+registro,fecha_corte,monto_rd_m,base,que_representa,fuente_id,nota
+Estimación inicial 2022,2022,32420,Oct 2026,"Paquete tren + obras viales ajustado por IPC","PRESIDENCIA-L2C-2022","US$396M tren + US$110M vial, convertidos y ajustados"
+Inversión reportada 2025,21 sep 2025,29850,Nominal 2025,"Obra en ejecución, cifra del Gobierno","DL-L2C-29850-2025","No es costo final ni liquidación"
+Costo presupuestario 2025,31 dic 2025,38111.5,Nominal 2025,"Costo presupuestario del proyecto SNIP 14558","HACIENDA-2025","Registro de inversión pública; no equivale al costo total"
+Costo total 2026,1 sep 2026,43403.6,Nominal 2026,"Costo total del proyecto citado por Listín","LISTIN-HACIENDA-2026","No concilia con el costo presupuestario de 2025"
