@@ -93,20 +93,23 @@ debajo de 12 px** a 1366×768, excluyendo fuentes al pie y SVG:
 | 004-economia-y-deuda-rd | 0 |
 | 005-muertes-accion-policial-rd | 0 |
 
-Con `--include-svg` la medición cambió: al pasar a tamaño efectivo, los
-gráficos de 001 y 002 quedaron por debajo del piso. Es deuda pendiente, no una
-excepción:
+Con `--include-svg` la medición es efectiva: multiplica el `font-size` del
+`viewBox` por la escala con que se dibuja. A 3 de diciembre de 2026 los cinco
+decks están en 0 también dentro de los gráficos:
 
 | Deck | Hallazgos SVG <12 px |
 |---|---:|
-| 001-sector-electrico | 38 |
-| 002-combustibles-en-rd | 92 |
+| 001-sector-electrico | 0 |
+| 002-combustibles-en-rd | 0 |
 | 003-costo-estudiante-rd | 0 |
 | 004-economia-y-deuda-rd | 0 |
 | 005-muertes-accion-policial-rd | 0 |
 
 Cuando aparezca un hallazgo nuevo, se corrige en el deck y se actualiza esta
-tabla. No se acepta un deck con texto funcional por debajo del piso.
+tabla. No se acepta un deck con texto funcional por debajo del piso. En las
+láminas `raw` el texto vive en `slide.html`: se sube el atributo `font-size`
+del SVG, no se toca el HTML generado. En el mapa, las etiquetas se dimensionan
+por CSS en el shell canónico; su escala efectiva es menor que la del `viewBox`.
 
 ## Checklist antes de emitir
 

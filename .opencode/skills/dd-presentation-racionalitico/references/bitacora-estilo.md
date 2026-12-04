@@ -217,3 +217,30 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   lo que se ve deja pasar texto ilegible. Los pies son citas, no conclusiones.
 - **Regla:** `SKILL.md` §3 reglas 26–30; `legibilidad.md` (medición efectiva y
   baseline SVG); esta bitácora.
+
+---
+
+## 2026-12-03 — 001 y 002: el SVG se corrige a escala final
+
+- **Decks:** 001 (canónico) y 002.
+- **Hallazgos:** con la medición efectiva, 002 tenía 92 y 001 tenía 38. No eran
+  falsos positivos: el texto de los gráficos se dibujaba a 9.4–11.9 px.
+- **002, láminas `raw`:** los 92 hallazgos estaban en 7, 11, 14, 17, 18, 19 y
+  el mapa 22. Se subió el `font-size` en `deck.json` según la escala de cada
+  `viewBox`: 12.5 en las láminas 7, 11, 14 y 19; 12 en la 17; 10 en la 18,
+  donde el SVG ya se dibuja a 1.26×. La 19 necesitó separar «PROY. DIC» del
+  valor proyectado.
+- **001, láminas canónicas:** la 24 pasó sus fechas de 10.5 a 11.5; la 27 subió
+  el eje de 9.5 a 10 y la unidad «kWh» dentro de las barras de 7.5 a 10; la 30
+  sus detalles de 8.5 a 9; la 31 el 4,737 de 10 a 10.5; la 32 se alineó con la
+  19 de 002.
+- **Mapa:** las etiquetas de países, los números y «RD» se dimensionan por CSS
+  en el shell canónico. A 13.5 px el audit las mide 12.1 px efectivos. No se
+  tocó el renderer porque el mapa solo existe en 002.
+- **Resultado:** los cinco decks quedaron en 0 con `--include-svg`, sin overflow
+  a 1366×768 ni a 1920×1080, en light y dark.
+- **Motivo:** el piso de 12 px no admite excepciones para gráficos. Un texto de
+  9 px en el `viewBox` puede parecer correcto en el JSON y verse ilegible en la
+  lámina. La única medida válida es la renderizada.
+- **Regla:** `SKILL.md` §3 reglas 31–32; `legibilidad.md` (baseline SVG en 0);
+  esta bitácora.

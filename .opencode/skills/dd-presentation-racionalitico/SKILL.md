@@ -267,6 +267,15 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     segundo párrafo que explique lo que ya se ve. Si la idea hace falta, se
     funde con la bajada; si es una fuente, se queda como footnote. Un pie de
     conclusión tapa la cita y deja la cifra sin respaldo visible.
+31. **Las láminas `raw` también cumplen el piso.** Su texto no lo toca el
+    renderer: vive en `slide.html`. Ajusta el `font-size` del SVG en
+    `deck.json` y mide el tamaño efectivo con `--include-svg`; no edites el
+    HTML generado. Un `9.5` en un `viewBox` que se dibuja a 1.2× mide 11.4 px,
+    no 9.5.
+32. **El mapa se dimensiona en el shell.** Las etiquetas de países, los números
+    y «RD» usan CSS del deck canónico, no el renderer. Si el audit las marca,
+    sube el `font-size` en el shell y revisa que no se pisen: el `viewBox` no
+    basta para calcular el tamaño final.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 
