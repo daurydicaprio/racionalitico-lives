@@ -20,6 +20,7 @@ emisión.
 | 003 | [El costo real del estudiante público](decks/003-costo-estudiante-rd/) | En revisión | 39 | 2025–2026 |
 | 004 | [Economía y Deuda RD](decks/004-economia-y-deuda-rd/) | En revisión | 26 | 2000–2026 |
 | 005 | [Muertes por acción policial RD](decks/005-muertes-accion-policial-rd/) | En revisión | 31 | 2000–20 nov 2026 |
+| 006 | [Corrupción RD](decks/006-corrupcion-rd/) | Borrador | 34 | 2020–3 dic 2026 |
 
 Cada deck vive en `decks/<NNN>-<slug>/`. La fuente de verdad de un deck
 generado es `deck.json`; el HTML, `guion.md`, `FUENTES.md`, `README.md` e

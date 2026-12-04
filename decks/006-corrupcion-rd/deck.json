@@ -1,0 +1,1810 @@
+{
+  "$schema": "../../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json",
+  "slug": "corrupcion-rd",
+  "title": "Racionalítico — Corrupción RD (2020–2026)",
+  "shortTitle": "Corrupción RD",
+  "subtitle": "RD$26,000M en bienes decomisados o inmovilizados al 1 de diciembre de 2026; RD$6,500M recuperados según el Gobierno. Qué se investigó, qué se decomisó y qué volvió al Estado.",
+  "lang": "es",
+  "theme": "dark",
+  "footer": "Todas las fuentes en la descripción.",
+  "meta": {
+    "author": "Racionalítico",
+    "series": "Racionalítico Lives",
+    "number": "006",
+    "status": "review",
+    "version": "0.9.0",
+    "created": "2026-12-04",
+    "updated": "2026-12-04",
+    "period": "2020–3 dic 2026",
+    "description": "Corrupción en República Dominicana (2020–3 dic 2026): los expedientes Antipulpo, Coral, Medusa, Operación 13, Calamar, INTRANT y SENASA; la diferencia entre investigado, decomisado, inmovilizado y recuperado; montos imputados, devoluciones y etapa judicial.",
+    "summary": "Un balance contable de la corrupción en RD: RD$26,000M en bienes decomisados o inmovilizados, RD$6,500M recuperados según el Gobierno y siete expedientes en etapas distintas.",
+    "emission": {
+      "planned": null,
+      "published": null,
+      "platform": null,
+      "url": null
+    },
+    "nextReview": null,
+    "history": [
+      {
+        "type": "created",
+        "date": "2026-12-04",
+        "version": "0.1.0",
+        "note": "Creación del deck.",
+        "slides": []
+      },
+      {
+        "type": "note",
+        "date": "2026-12-04",
+        "version": "0.9.0",
+        "note": "Contenido completo: 7 expedientes, 22 fuentes y validación de legibilidad y QA.",
+        "slides": []
+      }
+    ]
+  },
+  "acts": [
+    {
+      "name": "Apertura y método",
+      "from": 1,
+      "to": 7
+    },
+    {
+      "name": "El marco contable",
+      "from": 8,
+      "to": 12
+    },
+    {
+      "name": "Los expedientes",
+      "from": 13,
+      "to": 22
+    },
+    {
+      "name": "El dinero",
+      "from": 23,
+      "to": 27
+    },
+    {
+      "name": "Etapa y prescripción",
+      "from": 28,
+      "to": 31
+    },
+    {
+      "name": "Cierre",
+      "from": 32,
+      "to": 34
+    }
+  ],
+  "sources": [
+    {
+      "id": "PGR-DIC-2026",
+      "org": "Procuraduría General / Diario Libre",
+      "title": "Ministerio Público reporta RD$26,000 millones en bienes decomisados e inmovilizados",
+      "url": "https://www.diariolibre.com/actualidad/justicia/2026/12/01/ministerio-publico-reporta-bienes-decomisados-por-corrupcion/3737351",
+      "period": "2020–1 dic 2026",
+      "cut": "1 dic 2026",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "12,000M decomisados + 14,000M inmovilizados = 26,000M; 46% y 54% del total.",
+      "confidence": "B",
+      "notes": "Discurso de Yeni Berenice Reynoso en la IACC. Los 12,000M incluyen sentencias definitivas y de primer grado; los 14,000M siguen en proceso de decomiso. También reportado por Acento y Revista Mercado."
+    },
+    {
+      "id": "PRESIDENCIA-2025",
+      "org": "Presidencia de la República",
+      "title": "Presidente Abinader continúa ofensiva total contra la corrupción: RD$6,500 millones recuperados y RD$130,000 millones bajo investigación",
+      "url": "https://www.presidencia.gob.do/noticias/presidente-abinader-continua-ofensiva-total-contra-la-corrupcion-rd-6500-millones",
+      "period": "2020–14 jul 2025",
+      "cut": "14 jul 2025",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "6,500M = 3,500M de recuperación directa + 3,000M del caso EDES; 130,000M en casos en curso.",
+      "confidence": "A",
+      "notes": "Cifra oficial del Poder Ejecutivo. No desglosa los 3,500M por caso ni aclara si los 3,000M de EDES son corrupción."
+    },
+    {
+      "id": "NDIGITAL-2025",
+      "org": "N Digital",
+      "title": "Van más de 7 mil millones recursos recuperados en condenas y negociaciones casos de corrupción",
+      "url": "https://n.com.do/2025/09/04/van-mas-de-7-mil-millones-recursos-recuperados-en-condenas-y-negociaciones-casos-de-corrupcion",
+      "period": "2021–4 sep 2025",
+      "cut": "4 sep 2025",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "7,002M recuperados en condenas y negociaciones; desglose por caso: Calamar 433M efectivo + 1,916M bienes; Medusa 457M efectivo; Antipulpo 124M efectivo; Coral 18.4M efectivo.",
+      "confidence": "C",
+      "notes": "Reportaje de Arisleidy Santos. Incluye acuerdos con terceros no identificados. Las cifras por caso son parciales y no suman el total."
+    },
+    {
+      "id": "PC-9",
+      "org": "Participación Ciudadana",
+      "title": "Noveno Informe del Observatorio de los Casos de Corrupción Administrativa",
+      "url": "https://publicaciones.pciudadana.org/documentos/9-informe-del-observatorio-de-los-casos-de-corrupcion-administrativa",
+      "period": "2025–2026",
+      "cut": "12 jul 2026",
+      "accessed": "4 dic 2026",
+      "unit": "casos, imputados y RD$",
+      "geography": "República Dominicana",
+      "formula": "Seguimiento judicial de Calamar, Coral e INTRANT; cifras de acusaciones y resoluciones.",
+      "confidence": "B",
+      "notes": "PDF de 32 páginas. Calamar: 41,000M atribuidos, 40 imputados, 35 a juicio, 85 inmuebles y 46 vehículos. Coral: 160 inmuebles, 115 vehículos, RD$39.7M y US$283,515 decomisados, RD$5,000M de indemnización. INTRANT: 16 imputados, contrato de RD$1,317,350,997.00, juicio el 5 jun 2026."
+    },
+    {
+      "id": "ANTIPULPO-SENTENCIA",
+      "org": "Acento",
+      "title": "Caso Antipulpo: estos fueron los condenados y absueltos en el caso de corrupción",
+      "url": "https://acento.com.do/actualidad/caso-antipulpo-estos-fueron-los-condenados-y-absueltos-en-el-caso-de-corrupcion-9536989.html",
+      "period": "2012–2020",
+      "cut": "14 ago 2025",
+      "accessed": "4 dic 2026",
+      "unit": "personas y RD$",
+      "geography": "República Dominicana",
+      "formula": "8 condenados y 13 absueltos; Alexis Medina, 7 años; RD$500M de indemnización.",
+      "confidence": "C",
+      "notes": "Sentencia del Segundo Tribunal Colegiado del Distrito Nacional. El MP había pedido 20 años y atribuyó más de RD$5,000M; el escrito de acusación usa RD$4,796M."
+    },
+    {
+      "id": "ANTIPULPO-MONTO",
+      "org": "Acento",
+      "title": "Las defensas piden aplazamiento del juicio preliminar del caso Antipulpo",
+      "url": "https://acento.com.do/actualidad/las-defensas-piden-aplazamiento-del-juicio-preliminar-del-caso-antipulpo-9030842.html",
+      "period": "2012–2020",
+      "cut": "7 feb 2022",
+      "accessed": "4 dic 2026",
+      "unit": "RD$",
+      "geography": "República Dominicana",
+      "formula": "El Ministerio Público atribuye a la red de Alexis Medina la sustracción de RD$4,796M.",
+      "confidence": "C",
+      "notes": "Cifra de la acusación, no de la sentencia ni de un decomiso."
+    },
+    {
+      "id": "ANTIPULPO-APELACION",
+      "org": "Hoy",
+      "title": "Corte reabre Antipulpo con 9 recursos de apelación",
+      "url": "https://hoy.com.do/el-pais/corte-reabre-antipulpo-9-recursos-apelacion_1101762.html",
+      "period": "2026",
+      "cut": "nov 2026",
+      "accessed": "4 dic 2026",
+      "unit": "recursos",
+      "geography": "República Dominicana",
+      "formula": "9 recursos: 8 condenados y 13 absueltos; audiencia pautada para enero de 2027.",
+      "confidence": "C",
+      "notes": "La sentencia de primer grado no está firme. La apelación revisa condenas y absoluciones."
+    },
+    {
+      "id": "CORAL-SENTENCIA",
+      "org": "Infobae",
+      "title": "Histórico fallo en la Operación Coral: 29 condenados y el desmantelamiento de un millonario fraude militar",
+      "url": "https://infobae.com/republica-dominicana/2026/06/16/historico-fallo-en-la-operacion-coral-29-condenados-y-el-desmantelamiento-de-un-millonario-fraude-militar-dominicano",
+      "period": "2012–2020",
+      "cut": "16 jun 2026",
+      "accessed": "4 dic 2026",
+      "unit": "personas, años y RD$",
+      "geography": "República Dominicana",
+      "formula": "29 condenados de 36 imputados; penas de 5 a 20 años; juicio iniciado en jun 2024.",
+      "confidence": "C",
+      "notes": "Fallo del Primer Tribunal Colegiado del Distrito Nacional. La sentencia íntegra se leyó el 14 ago 2026. PC9 añade 160 inmuebles, 115 vehículos y RD$5,000M de indemnización."
+    },
+    {
+      "id": "PGR-CORAL",
+      "org": "Procuraduría General de la República",
+      "title": "Red de corrupción desmantelada con las operaciones Coral y Coral 5G movió al menos 4,500 millones de pesos",
+      "url": "https://pgr.gob.do/red-de-corrupcion-desmantelada-con-las-operaciones-coral-y-coral-5g-movio-al-menos-4500-millones-de-pesos/",
+      "period": "2012–2020",
+      "cut": "2021",
+      "accessed": "4 dic 2026",
+      "unit": "RD$",
+      "geography": "República Dominicana",
+      "formula": "Al menos RD$4,500M movidos por la red Coral y Coral 5G, según el Ministerio Público.",
+      "confidence": "B",
+      "notes": "Cifra del MP al anunciar el desmantelamiento; no es una condena ni un decomiso."
+    },
+    {
+      "id": "MEDUSA-PROCESO",
+      "org": "N Digital",
+      "title": "Caso Medusa: audiencia contra Jean Alain Rodríguez del 23 de noviembre de 2026",
+      "url": "https://n.com.do/2026/11/23/caso-medusa-audiencia-jean-alain-rodriguez-23-noviembre-2026/",
+      "period": "2016–2020",
+      "cut": "23 nov 2026",
+      "accessed": "4 dic 2026",
+      "unit": "personas y RD$",
+      "geography": "República Dominicana",
+      "formula": "Perjuicio superior a RD$6,000M; juicio de fondo en curso; audiencia reanudada el 23 nov 2026.",
+      "confidence": "C",
+      "notes": "El juicio se ha aplazado varias veces; la defensa pidió extinguir la acción por dilación."
+    },
+    {
+      "id": "MEDUSA-IMPUTADOS",
+      "org": "El Veedor Digital",
+      "title": "Ministerio Público finaliza lectura de las 12,274 páginas del expediente Medusa",
+      "url": "https://elveedordigital.com/ministerio-publico-finaliza-lectura-de-las-12274-paginas-del-expediente-medusa/",
+      "period": "2016–2020",
+      "cut": "2 dic 2023",
+      "accessed": "4 dic 2026",
+      "unit": "personas y RD$",
+      "geography": "República Dominicana",
+      "formula": "63 imputados: 41 personas físicas y 22 empresas; estafa al Estado superior a RD$6,000M.",
+      "confidence": "C",
+      "notes": "Recuento de la acusación del MP. Al 3 dic 2026 el juicio de fondo seguía en curso."
+    },
+    {
+      "id": "MEDUSA-ACUERDOS",
+      "org": "La República",
+      "title": "Los 26 imputados que admitieron su culpabilidad en el caso Medusa",
+      "url": "https://larepublicaonline.com/los-26-imputados-que-admitieron-su-culpabilidad-en-el-caso-medusa/",
+      "period": "2021–2025",
+      "cut": "2025",
+      "accessed": "4 dic 2026",
+      "unit": "personas",
+      "geography": "República Dominicana",
+      "formula": "26 imputados admitieron culpabilidad tras acuerdos con el MP.",
+      "confidence": "C",
+      "notes": "No todos los acuerdos implican devolución de efectivo. El juicio contra los principales continúa."
+    },
+    {
+      "id": "OPERACION-13-SC",
+      "org": "El Día",
+      "title": "Operación 13: Suprema ratifica condenas por fraude en la Lotería Nacional",
+      "url": "https://eldia.com.do/operacion-13-suprema-ratifica-condenas-por-fraude-en-la-loteria-nacional",
+      "period": "2021–2026",
+      "cut": "feb 2026",
+      "accessed": "4 dic 2026",
+      "unit": "personas y RD$",
+      "geography": "República Dominicana",
+      "formula": "8 condenados y 2 absueltos, entre ellos Luis Maisichell Dicent; penas firmes de 3 a 5 años; RD$3M de indemnización; SCJ rechazó casación.",
+      "confidence": "C",
+      "notes": "Hecho del 1 may 2021. Decisión SCJ-SS-25-1227 del 31 oct 2025, notificada en feb 2026. Fraude imputado superior a RD$500M. Las penas de 7 y 6 años fueron ajustadas en apelación a 5 y 3 años."
+    },
+    {
+      "id": "CALAMAR-DL",
+      "org": "Diario Libre",
+      "title": "Caso Calamar: Ministerio Público acusa a imputados de distraer más de RD$41 mil millones",
+      "url": "https://www.diariolibre.com/actualidad/justicia/2024/05/15/caso-calamar-acusados-distrajeron-mas-de-rd41-mil-millones/2723385",
+      "period": "2020–2024",
+      "cut": "15 may 2024",
+      "accessed": "4 dic 2026",
+      "unit": "RD$",
+      "geography": "República Dominicana",
+      "formula": "RD$41,185,964,839.76 atribuidos en la investigación.",
+      "confidence": "C",
+      "notes": "Cifra de la investigación. La acusación que va a juicio sostiene más de RD$19,000M; no es una suma."
+    },
+    {
+      "id": "PGR-CALAMAR",
+      "org": "Procuraduría General de la República",
+      "title": "Ministerio Público obtiene apertura a juicio contra 35 de 40 acusados en el expediente de la Operación Calamar",
+      "url": "https://pgr.gob.do/ministerio-publico-obtiene-apertura-a-juicio-contra-35-de-40-acusados-de-corrupcion-en-expediente-de-la-operacion-calamar",
+      "period": "2020–2026",
+      "cut": "30 may 2026",
+      "accessed": "4 dic 2026",
+      "unit": "personas y RD$",
+      "geography": "República Dominicana",
+      "formula": "35 de 40 enviados a juicio; perjuicio superior a RD$19,000M; 5 autos de no ha lugar apelados.",
+      "confidence": "A",
+      "notes": "Resolución del Cuarto Juzgado de la Instrucción del Distrito Nacional. Juicio de fondo iniciado el 19 ago 2026."
+    },
+    {
+      "id": "INTRANT-PC9",
+      "org": "Participación Ciudadana",
+      "title": "Noveno Informe: envío a juicio de fondo del caso INTRANT",
+      "url": "https://publicaciones.pciudadana.org/documentos/9-informe-del-observatorio-de-los-casos-de-corrupcion-administrativa",
+      "period": "2022–2026",
+      "cut": "12 jul 2026",
+      "accessed": "4 dic 2026",
+      "unit": "personas y RD$",
+      "geography": "República Dominicana",
+      "formula": "Contrato de RD$1,317,350,997.00; 9 personas y 7 empresas enviadas a juicio; primera audiencia 11 ago 2026.",
+      "confidence": "B",
+      "notes": "Resolución del Sexto Juzgado de la Instrucción del Distrito Nacional del 5 jun 2026. Caso conocido como Operación Camaleón."
+    },
+    {
+      "id": "SENASA",
+      "org": "Ensegundos",
+      "title": "Operación Cobra: desfalco de RD$15,921 millones por modus operandi premeditado dejó a SENASA en quiebra técnica",
+      "url": "https://ensegundos.do/2025/12/09/operacion-cobra-desfalco-de-rd15921-millones-por-modus-operandi-premeditado-dejo-a-senasa-en-quiebra-tecnica",
+      "period": "2020–2025",
+      "cut": "9 dic 2025",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "Perjuicio superior a RD$15,921M; hechos entre 2020 y 2025; Santiago Hazim como principal imputado.",
+      "confidence": "C",
+      "notes": "Operación Cobra. El MP pidió prórroga en ago 2026 para presentar la acusación formal; al 3 dic 2026 sigue en investigación."
+    },
+    {
+      "id": "SENASA-CCRD",
+      "org": "Acento",
+      "title": "Investigación de la CCRD detecta en Senasa indicios penales y administrativos por RD$20,500 millones",
+      "url": "https://acento.com.do/actualidad/investigacion-de-la-ccrd-detecta-en-senasa-indicios-penales-y-administrativos-por-rd-20500-millones-durante-la-gestion-de-santiago-hazim-9800766.html",
+      "period": "2020–2025",
+      "cut": "2026",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "Indicios penales: RD$12,289,734,728; administrativos: RD$8,257,047,970; total: RD$20,546,782,698.",
+      "confidence": "B",
+      "notes": "Auditoría especial de la Cámara de Cuentas. El titular redondea a RD$20,500M; el total exacto es RD$20,546M. No es una acusación ni un decomiso; los indicios penales y administrativos no se suman a la cifra del MP."
+    },
+    {
+      "id": "INCABIDE",
+      "org": "Diario Libre",
+      "title": "Desde Calamar a Quirino y Figueroa Agosto, bienes incautados",
+      "url": "https://www.diariolibre.com/actualidad/justicia/2024/11/21/desde-calamar-a-quirino-y-figueroa-agosto-bienes-incautados/2918401",
+      "period": "2024",
+      "cut": "21 nov 2024",
+      "accessed": "4 dic 2026",
+      "unit": "RD$ / US$ / bienes",
+      "geography": "República Dominicana",
+      "formula": "RD$3,242,886,258.32 + US$1,417,600; 169 inmuebles; 238 vehículos; 28 inmuebles de Calamar.",
+      "confidence": "C",
+      "notes": "Primera entrega de la PGR al INCABIDE. Incluye bienes de narcotráfico (Quirino, Figueroa Agosto), no solo corrupción administrativa."
+    },
+    {
+      "id": "LEY-60-23",
+      "org": "Congreso Nacional",
+      "title": "Ley 60-23 sobre custodia, administración y destino de bienes incautados, decomisados y en extinción de dominio",
+      "url": "https://incabide.gob.do/transparencia/index.php/base-legal/leyes",
+      "period": "2023",
+      "cut": "27 oct 2023",
+      "accessed": "4 dic 2026",
+      "unit": "texto legal",
+      "geography": "República Dominicana",
+      "formula": "Marco legal para la custodia, administración, decomiso y destino de bienes.",
+      "confidence": "A",
+      "notes": "La ley separa custodia, decomiso y extinción de dominio. Las definiciones de la lámina 07 son operativas."
+    },
+    {
+      "id": "MIT-FALSEDAD-2018",
+      "org": "MIT / Science",
+      "title": "Study: On Twitter, false news travels faster than true stories",
+      "url": "https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308",
+      "period": "2018",
+      "cut": "8 mar 2018",
+      "accessed": "1 dic 2026",
+      "unit": "veces; %",
+      "geography": "Global (Twitter)",
+      "formula": "126,000 historias; 3 millones de usuarios; 2006–2017",
+      "confidence": "A",
+      "notes": "Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos."
+    },
+    {
+      "id": "UNESCO-DESINFORMACION-2023",
+      "org": "UNESCO / Ipsos",
+      "title": "Survey on the impact of online disinformation and hate speech",
+      "url": "https://www.unesco.org/en/internet-trust/working-papers",
+      "period": "2023",
+      "cut": "nov 2023",
+      "accessed": "1 dic 2026",
+      "unit": "%",
+      "geography": "16 países",
+      "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas",
+      "confidence": "A",
+      "notes": "85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda."
+    }
+  ],
+  "slides": [
+    {
+      "key": "1",
+      "title": "Portada",
+      "type": "cover",
+      "act": "Apertura y método",
+      "objective": "Abrir el tema, el período y el hallazgo principal sin sensacionalismo.",
+      "duration": 25,
+      "data": "RD$26,000M en bienes decomisados o inmovilizados al 1 dic 2026; RD$6,500M recuperados según el Gobierno.",
+      "visual": "Portada tipográfica en dos líneas.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "PGR-DIC-2026",
+        "PRESIDENCIA-2025"
+      ],
+      "notes": "La portada no promete un total de corrupción: promete separar las categorías. El desarrollo empieza en la lámina 07.",
+      "copy": {
+        "headline": "CORRUPCIÓN\n**RD 2020–2026**",
+        "sub": "2020 — 3 DIC 2026"
+      }
+    },
+    {
+      "key": "2",
+      "title": "Tesis",
+      "type": "thesis",
+      "act": "Apertura y método",
+      "objective": "Instalar el principio de marca: el dato vence al relato.",
+      "duration": 20,
+      "data": "—",
+      "visual": "Tesis con isotipo a la derecha.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "notes": "No cambiar: es el slogan del proyecto.",
+      "copy": {
+        "lines": [
+          "EL DATO",
+          "VENCE AL",
+          "**RELATO.**"
+        ]
+      }
+    },
+    {
+      "key": "~",
+      "title": "Método",
+      "type": "statement",
+      "act": "Apertura y método",
+      "objective": "Establecer el criterio de verificación antes de mirar cifras.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "notes": "No cambiar el orden ni la última línea.",
+      "copy": {
+        "size": "clamp(2.6rem, 6vw, 5.8rem)",
+        "lines": [
+          {
+            "text": "Un relato se repite.",
+            "tone": "dim"
+          },
+          "Un dato se verifica.",
+          "El dato vence al relato."
+        ]
+      },
+      "footnote": ""
+    },
+    {
+      "key": "¬",
+      "title": "Toy' Jalto",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Nombrar el hartazgo frente al parte oficial sin expediente y la cifra sin contexto.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Lámina noir con lockup Toy' Jalto.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "Obligatoria. Sin rojo, sin kicker ni footline; se invierte con el tema.",
+      "copy": {
+        "variant": "manifesto",
+        "hero": "Yo toy'",
+        "heroDim": "jalto.",
+        "lines": [
+          "De la manipulación.",
+          "De los datos sesgados.",
+          "De las mentiras viles.",
+          "**De la ignorancia colectiva.**"
+        ]
+      },
+      "classes": [
+        "slide--noir"
+      ]
+    },
+    {
+      "key": "§",
+      "title": "La mentira colectiva",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Invitar a la educación mediática, la verificación y la decisión informada.",
+      "duration": 45,
+      "data": "—",
+      "visual": "Lámina noir con 3 pasos y pie Racionalítico × Toy' Jalto.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.",
+      "copy": {
+        "variant": "lie",
+        "title": "La mentira colectiva",
+        "titleLead": "se vuelve",
+        "titleDim": "ignorancia común.",
+        "sub": "Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos y sesgados.",
+        "steps": [
+          {
+            "label": "Educación mediática",
+            "text": "Leer el dato, no el titular. Preguntar quién lo publica y qué gana con que se repita."
+          },
+          {
+            "label": "Verificación",
+            "text": "Fuente, fecha, unidad y método. Si falta uno, no se comparte."
+          },
+          {
+            "label": "Decisión",
+            "text": "Reclamar con razón. No reclamar por inercia. No apoyar a quien vive de tu enojo."
+          }
+        ],
+        "close": "No repitamos lo que escuchamos.",
+        "closeDim": "Molestarse no resuelve nada, y menos con datos incompletos y algún interés detrás."
+      },
+      "classes": [
+        "slide--noir"
+      ]
+    },
+    {
+      "key": "j",
+      "title": "La posverdad no miente, te enseña lo que ya crees verdad",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.",
+      "duration": 35,
+      "data": "",
+      "visual": "Noir stack: titular en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre.",
+      "animation": "Entrada escalonada del titular, la bajada, las cifras y el cierre.",
+      "source": [
+        "MIT-FALSEDAD-2018",
+        "UNESCO-DESINFORMACION-2023"
+      ],
+      "notes": "Obligatoria y fija en 06. La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor. Cierre: una mentira se desmiente con un dato; el sesgo la hace verdad otra vez.",
+      "copy": {
+        "variant": "posttruth",
+        "title": "La posverdad no miente,",
+        "titleLead": "",
+        "titleDim": "te enseña lo que ya crees verdad.",
+        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.",
+        "stats": [
+          {
+            "value": "6×",
+            "text": "más rápido se difunde una noticia falsa que una verdadera (MIT, Science, 2018)."
+          },
+          {
+            "value": "70%",
+            "text": "más probable es que se comparta una noticia falsa que una verdadera (mismo estudio)."
+          },
+          {
+            "value": "85%",
+            "text": "de las personas dice preocuparle la desinformación en línea (UNESCO/Ipsos, 2023)."
+          }
+        ],
+        "close": "Una mentira se desmiente con un dato.",
+        "closeDim": "Tu sesgo de confirmación la hace verdad."
+      },
+      "classes": [
+        "slide--noir"
+      ],
+      "footnote": ""
+    },
+    {
+      "key": "p",
+      "title": "Cinco palabras que no son lo mismo",
+      "type": "table",
+      "act": "El marco contable",
+      "objective": "Fijar el vocabulario contable antes de entrar en los casos.",
+      "duration": 60,
+      "data": "Investigado, imputado, decomisado, inmovilizado y recuperado.",
+      "visual": "Tabla de tres columnas y cinco filas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "LEY-60-23"
+      ],
+      "footnote": "Definiciones operativas a partir de la Ley 60-23 y del Código Procesal Penal.",
+      "notes": "El resto del deck usa estas cinco categorías. No mezclar una con otra.",
+      "copy": {
+        "title": "Cinco palabras que no son lo mismo",
+        "sub": "Un caso puede estar investigado, decomisado y todavía no recuperado.",
+        "columns": [
+          {
+            "label": "Palabra",
+            "align": "left"
+          },
+          {
+            "label": "Qué significa",
+            "align": "left"
+          },
+          {
+            "label": "Qué no significa",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          [
+            "Investigado",
+            "Hay una pesquisa abierta.",
+            "No hay acusación ni culpable."
+          ],
+          [
+            "Imputado",
+            "El Ministerio Público formuló cargos.",
+            "No hay condena."
+          ],
+          [
+            "Decomisado",
+            "Un juez ordenó pasar el bien al Estado.",
+            "No siempre es efectivo; puede apelarse."
+          ],
+          [
+            "Inmovilizado",
+            "El bien está retenido mientras se decide.",
+            "Todavía no es del Estado."
+          ],
+          [
+            "Recuperado",
+            "El Estado ya recibió dinero o bienes.",
+            "No mide el daño total."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "c",
+      "title": "Un expediente no es un cheque",
+      "type": "statement",
+      "act": "El marco contable",
+      "objective": "Separar expediente, decomiso y cobro.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "Las tres cosas se confunden en los titulares; el expediente no paga.",
+      "notes": "No usar 'recuperado' como sinónimo de 'decomisado' ni de 'imputado'.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.6vw, 5.4rem)",
+        "lines": [
+          {
+            "text": "Un expediente no es un cheque.",
+            "tone": "dim"
+          },
+          "Un decomiso no es efectivo.",
+          "Una condena no es una cobranza."
+        ]
+      }
+    },
+    {
+      "key": "w",
+      "title": "El último corte suma RD$26,000M",
+      "type": "waterfall",
+      "act": "El marco contable",
+      "objective": "Mostrar la composición del último corte de la Procuraduría.",
+      "duration": 55,
+      "data": "12,000M decomisados + 14,000M inmovilizados = 26,000M.",
+      "visual": "Cascada de dos tramos y un total.",
+      "animation": "Los tramos suben desde cero; el total queda en glaseado.",
+      "source": [
+        "PGR-DIC-2026"
+      ],
+      "footnote": "PGR, 1 dic 2026. 46% con sentencia firme o de primer grado; el resto sigue inmovilizado.",
+      "notes": "El waterfall no dice que 26,000M sean efectivo. La lámina siguiente lo aclara.",
+      "copy": {
+        "title": "El último corte suma **RD$26,000M**.",
+        "sub": "Bienes decomisados e inmovilizados por corrupción al 1 de diciembre de 2026.",
+        "unit": "RD$M",
+        "items": [
+          {
+            "label": "Decomisados",
+            "value": 12000,
+            "display": "12,000",
+            "type": "start"
+          },
+          {
+            "label": "Inmovilizados",
+            "value": 14000,
+            "display": "14,000"
+          },
+          {
+            "label": "Total",
+            "value": 26000,
+            "display": "26,000",
+            "type": "total",
+            "loop": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "v",
+      "title": "Doce mil millones en bienes no son efectivo",
+      "type": "statement",
+      "act": "El marco contable",
+      "objective": "Evitar que el decomiso se lea como dinero disponible.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "PGR-DIC-2026"
+      ],
+      "footnote": "Incluye inmuebles, vehículos, empresas y cuentas; el efectivo es solo una parte.",
+      "notes": "El 12,000M no es una cuenta bancaria. Es una mezcla de bienes y derechos.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.4vw, 5.2rem)",
+        "lines": [
+          {
+            "text": "Doce mil millones",
+            "tone": "dim"
+          },
+          "en bienes no son",
+          "doce mil millones en efectivo."
+        ]
+      }
+    },
+    {
+      "key": "k",
+      "title": "Cuatro cifras, cuatro cortes",
+      "type": "table",
+      "act": "El marco contable",
+      "objective": "Comparar los anuncios del Gobierno y de la Procuraduría sin sumarlos.",
+      "duration": 70,
+      "data": "6,500M; 130,000M; 12,000M; 14,000M.",
+      "visual": "Tabla de cuatro filas y cuatro columnas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "PRESIDENCIA-2025",
+        "PGR-DIC-2026"
+      ],
+      "footnote": "Presidencia, 14 jul 2025; PGR, 1 dic 2026. Los dos universos no son comparables.",
+      "notes": "La tabla es el corazón contable del deck. No sumar las filas.",
+      "copy": {
+        "title": "Cuatro cifras, cuatro cortes",
+        "sub": "No se suman: miden cosas distintas y en fechas distintas.",
+        "columns": [
+          {
+            "label": "Anuncio",
+            "align": "left"
+          },
+          {
+            "label": "Cifra",
+            "align": "right"
+          },
+          {
+            "label": "Qué mide",
+            "align": "left"
+          },
+          {
+            "label": "Corte",
+            "align": "right"
+          }
+        ],
+        "rows": [
+          [
+            "Gobierno",
+            "RD$6,500M",
+            "Recuperado: 3,500 directos + 3,000 EDES",
+            "14 jul 2025"
+          ],
+          [
+            "Gobierno",
+            "RD$130,000M",
+            "En casos en curso, no recuperado",
+            "14 jul 2025"
+          ],
+          [
+            "Ministerio Público",
+            "RD$12,000M",
+            "Bienes decomisados; 46% del total",
+            "1 dic 2026"
+          ],
+          [
+            "Ministerio Público",
+            "RD$14,000M",
+            "Bienes inmovilizados; 54% del total",
+            "1 dic 2026"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "n",
+      "title": "Los casos no se suman",
+      "type": "statement",
+      "act": "El marco contable",
+      "objective": "Cerrar el marco contable con una regla simple.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "Cada expediente tiene su propia acusación, etapa y período de hechos.",
+      "notes": "No existe un total nacional de corrupción sumando expedientes.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.4vw, 5.2rem)",
+        "lines": [
+          "Los casos no se suman.",
+          "Las cifras no se comparan",
+          "sin la misma vara."
+        ]
+      }
+    },
+    {
+      "key": "3",
+      "title": "Siete expedientes, siete etapas",
+      "type": "table",
+      "act": "Los expedientes",
+      "objective": "Dar el mapa completo de casos, montos y etapas.",
+      "duration": 90,
+      "data": "Antipulpo 4,796M; Coral 4,500M+; Medusa 6,000M+; Operación 13 500M+; Calamar 41,186M/19,000M+; INTRANT 1,317M; SENASA 15,921M+.",
+      "visual": "Tabla de siete filas y cuatro columnas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "PC-9",
+        "ANTIPULPO-MONTO",
+        "PGR-CORAL",
+        "MEDUSA-IMPUTADOS",
+        "OPERACION-13-SC",
+        "CALAMAR-DL",
+        "PGR-CALAMAR",
+        "INTRANT-PC9",
+        "SENASA"
+      ],
+      "footnote": "Montos imputados o atribuidos por el MP; no son decomisos ni recuperaciones. Cortes 2022–2026.",
+      "notes": "La columna de hechos es la que separa corrupción heredada de la propia.",
+      "copy": {
+        "title": "Siete expedientes, siete etapas",
+        "sub": "Montos imputados por el Ministerio Público; no son decomisos ni recuperaciones.",
+        "columns": [
+          {
+            "label": "Caso",
+            "align": "left"
+          },
+          {
+            "label": "Monto imputado",
+            "align": "right"
+          },
+          {
+            "label": "Etapa",
+            "align": "left"
+          },
+          {
+            "label": "Hechos",
+            "align": "right"
+          }
+        ],
+        "rows": [
+          [
+            "Antipulpo",
+            "RD$4,796M",
+            "Condena de primer grado; apelación",
+            "2012–2020"
+          ],
+          [
+            "Coral y Coral 5G",
+            "RD$4,500M+",
+            "Condena de primer grado; apelación",
+            "2012–2020"
+          ],
+          [
+            "Medusa",
+            "RD$6,000M+",
+            "Juicio de fondo en curso",
+            "2016–2020"
+          ],
+          [
+            "Operación 13",
+            "RD$500M+",
+            "Condena firme",
+            "2021"
+          ],
+          [
+            "Calamar",
+            "RD$41,186M / RD$19,000M+",
+            "Juicio de fondo en curso",
+            "2020"
+          ],
+          [
+            "INTRANT",
+            "RD$1,317M",
+            "Juicio de fondo en curso",
+            "2022–2023"
+          ],
+          [
+            "SENASA / Cobra",
+            "RD$15,921M+",
+            "Investigación; acusación pendiente",
+            "2020–2025"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "g",
+      "title": "Tres casos ocurrieron bajo Abinader",
+      "type": "ranges",
+      "act": "Los expedientes",
+      "objective": "Separar la corrupción heredada de la ocurrida bajo el gobierno actual.",
+      "duration": 80,
+      "data": "Antipulpo, Coral, Medusa y Calamar: 2012–2020. Operación 13: 2021. INTRANT: 2022–2023. SENASA: 2020–2025.",
+      "visual": "Gantt de siete casos; gris para hechos heredados, rojo para hechos bajo Abinader.",
+      "animation": "Entrada escalonada de las barras.",
+      "source": [
+        "PC-9",
+        "ANTIPULPO-SENTENCIA",
+        "CORAL-SENTENCIA",
+        "MEDUSA-PROCESO",
+        "PGR-CALAMAR",
+        "INTRANT-PC9",
+        "SENASA"
+      ],
+      "footnote": "Períodos según acusaciones; el corte es la fecha de los hechos, no la de la investigación.",
+      "notes": "No decir que un caso investigado bajo Abinader es corrupción de Abinader. La fecha de los hechos manda.",
+      "copy": {
+        "title": "Tres casos ocurrieron bajo Abinader",
+        "sub": "Gris: hechos bajo Danilo Medina; rojo: bajo Luis Abinader. Investigar no es gobernar.",
+        "min": 2012,
+        "max": 2026,
+        "ticks": [
+          2012,
+          2016,
+          2020,
+          2023,
+          2026
+        ],
+        "tickLabels": [
+          "2012",
+          "2016",
+          "2020",
+          "2023",
+          "2026"
+        ],
+        "rows": [
+          {
+            "label": "Antipulpo",
+            "sub": "2012–2020",
+            "from": 2012,
+            "to": 2020,
+            "tone": "muted"
+          },
+          {
+            "label": "Coral y Coral 5G",
+            "sub": "2012–2020",
+            "from": 2012,
+            "to": 2020,
+            "tone": "muted"
+          },
+          {
+            "label": "Medusa",
+            "sub": "2016–2020",
+            "from": 2016,
+            "to": 2020,
+            "tone": "muted"
+          },
+          {
+            "label": "Calamar",
+            "sub": "abr–jun 2020",
+            "from": 2020,
+            "to": 2020.5,
+            "tone": "muted"
+          },
+          {
+            "label": "Operación 13",
+            "sub": "may 2021",
+            "from": 2021,
+            "to": 2021.4,
+            "tone": "accent"
+          },
+          {
+            "label": "INTRANT",
+            "sub": "2022–2023",
+            "from": 2022.6,
+            "to": 2023.9,
+            "tone": "accent"
+          },
+          {
+            "label": "SENASA / Cobra",
+            "sub": "2020–2025",
+            "from": 2020.6,
+            "to": 2025.9,
+            "tone": "accent"
+          }
+        ]
+      }
+    },
+    {
+      "key": "4",
+      "title": "Antipulpo condenó a ocho y absolvió a trece",
+      "type": "metrics",
+      "act": "Los expedientes",
+      "objective": "Resumir el resultado de primera instancia y su falta de firmeza.",
+      "duration": 70,
+      "data": "4,796M imputados; 7 años a Alexis Medina; 8 condenados; 13 absueltos; 500M de indemnización.",
+      "visual": "Tira de cuatro KPI.",
+      "animation": "KPI escalonados.",
+      "source": [
+        "ANTIPULPO-SENTENCIA",
+        "ANTIPULPO-MONTO",
+        "ANTIPULPO-APELACION",
+        "PC-9"
+      ],
+      "footnote": "Sentencia del 14 ago 2025; apelación pautada para enero de 2027. El monto es de la acusación, no un decomiso.",
+      "notes": "No decir que la condena es firme. La apelación revisa condenas y absoluciones.",
+      "copy": {
+        "title": "Antipulpo condenó a **ocho** y absolvió a **trece**.",
+        "sub": "La apelación sigue abierta; la sentencia no está firme.",
+        "items": [
+          {
+            "label": "Monto imputado",
+            "value": "4,796",
+            "unit": "RD$M",
+            "sub": "acusación del MP"
+          },
+          {
+            "label": "Condena",
+            "value": "7",
+            "unit": "años",
+            "sub": "Alexis Medina"
+          },
+          {
+            "label": "Condenados",
+            "value": "8",
+            "sub": "personas"
+          },
+          {
+            "label": "Absueltos",
+            "value": "13",
+            "sub": "apelación en curso"
+          }
+        ]
+      }
+    },
+    {
+      "key": "r",
+      "title": "Coral condenó a 29 de 36 imputados",
+      "type": "metrics",
+      "act": "Los expedientes",
+      "objective": "Mostrar la escala de la condena y la diferencia entre decomiso e indemnización.",
+      "duration": 70,
+      "data": "29 condenados de 36; hasta 20 años; 5,000M de indemnización; 160 inmuebles y 115 vehículos.",
+      "visual": "Tira de cuatro KPI.",
+      "animation": "KPI escalonados.",
+      "source": [
+        "CORAL-SENTENCIA",
+        "PC-9"
+      ],
+      "footnote": "Fallo del 16 jun 2026; sentencia íntegra leída el 14 ago 2026. Decomiso y multa son cosas distintas.",
+      "notes": "El decomiso de 160 inmuebles y 115 vehículos no es efectivo; la indemnización de 5,000M es una orden.",
+      "copy": {
+        "title": "Coral condenó a **29 de 36** imputados.",
+        "sub": "Sentencia de primer grado del 16 de junio de 2026; cabe apelación.",
+        "items": [
+          {
+            "label": "Condenados",
+            "value": "29",
+            "sub": "de 36 imputados"
+          },
+          {
+            "label": "Pena máxima",
+            "value": "20",
+            "unit": "años",
+            "sub": "a los principales"
+          },
+          {
+            "label": "Indemnización",
+            "value": "5,000",
+            "unit": "RD$M",
+            "sub": "ordenada al Estado"
+          },
+          {
+            "label": "Decomiso",
+            "value": "160",
+            "sub": "inmuebles + 115 vehículos"
+          }
+        ]
+      }
+    },
+    {
+      "key": "5",
+      "title": "Medusa sigue en juicio y ya devolvió 457 millones",
+      "type": "metrics",
+      "act": "Los expedientes",
+      "objective": "Separar los acuerdos del juicio principal.",
+      "duration": 70,
+      "data": "63 imputados; 6,000M imputados; 26 admitieron; 457M devueltos en efectivo.",
+      "visual": "Tira de cuatro KPI.",
+      "animation": "KPI escalonados.",
+      "source": [
+        "MEDUSA-IMPUTADOS",
+        "MEDUSA-PROCESO",
+        "MEDUSA-ACUERDOS",
+        "NDIGITAL-2025"
+      ],
+      "footnote": "MP y prensa; acuerdos al 4 sep 2025. El juicio de fondo se reanudó el 23 nov 2026.",
+      "notes": "Un acuerdo no cierra el caso ni borra la investigación.",
+      "copy": {
+        "title": "Medusa sigue en juicio y ya devolvió **457 millones**.",
+        "sub": "63 imputados; 26 admitieron culpabilidad y el juicio contra los principales continúa.",
+        "items": [
+          {
+            "label": "Imputados",
+            "value": "63",
+            "sub": "41 personas y 22 empresas"
+          },
+          {
+            "label": "Monto imputado",
+            "value": "6,000",
+            "unit": "RD$M",
+            "sub": "perjuicio estimado"
+          },
+          {
+            "label": "Admitieron",
+            "value": "26",
+            "sub": "acuerdos con el MP"
+          },
+          {
+            "label": "Efectivo",
+            "value": "457",
+            "unit": "RD$M",
+            "sub": "devuelto por acuerdos"
+          }
+        ]
+      }
+    },
+    {
+      "key": "6",
+      "title": "Un acuerdo no es una condena",
+      "type": "statement",
+      "act": "Los expedientes",
+      "objective": "Evitar que un acuerdo se lea como cierre del caso.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "MEDUSA-IMPUTADOS",
+        "MEDUSA-ACUERDOS"
+      ],
+      "footnote": "En Medusa, 26 imputados admitieron culpabilidad; el juicio contra los principales sigue.",
+      "notes": "Un acuerdo puede incluir devolución, pena abreviada o colaboración. No es una sentencia del tribunal.",
+      "copy": {
+        "size": "clamp(2.4rem, 5.2vw, 5rem)",
+        "lines": [
+          "Un acuerdo no es una condena.",
+          "Una devolución no es una absolución.",
+          "El caso sigue."
+        ]
+      }
+    },
+    {
+      "key": "o",
+      "title": "Operación 13 ya tiene sentencia firme",
+      "type": "metrics",
+      "act": "Los expedientes",
+      "objective": "Marcar el único caso con sentencia firme y su escala.",
+      "duration": 60,
+      "data": "500M+ de fraude; 8 condenados; 2 absueltos; 3M de indemnización.",
+      "visual": "Tira de cuatro KPI.",
+      "animation": "KPI escalonados.",
+      "source": [
+        "OPERACION-13-SC"
+      ],
+      "footnote": "Hecho del 1 may 2021; SCJ ratificó las condenas el 31 oct 2025, notificadas en feb 2026.",
+      "notes": "Es el único caso del deck con sentencia firme. La cifra de 500M es el fraude imputado, no lo recuperado.",
+      "copy": {
+        "title": "Operación 13 ya tiene **sentencia firme**.",
+        "sub": "Ocho condenados, dos absueltos y tres millones de indemnización.",
+        "items": [
+          {
+            "label": "Fraude",
+            "value": "500",
+            "unit": "RD$M+",
+            "sub": "en la Lotería"
+          },
+          {
+            "label": "Condenados",
+            "value": "8",
+            "sub": "penas de 3 a 5 años"
+          },
+          {
+            "label": "Absueltos",
+            "value": "2",
+            "sub": "Dicent y Perdomo"
+          },
+          {
+            "label": "Indemnización",
+            "value": "3",
+            "unit": "RD$M",
+            "sub": "ordenada al Estado"
+          }
+        ]
+      }
+    },
+    {
+      "key": "l",
+      "title": "Calamar pasó de 41,186 a 19,000 millones",
+      "type": "metrics",
+      "act": "Los expedientes",
+      "objective": "Explicar las dos cifras de Calamar como etapas, no como suma.",
+      "duration": 75,
+      "data": "41,186M en la investigación; 19,000M+ en la acusación; 35 de 40 a juicio; 433M + 1,916M devueltos.",
+      "visual": "Tira de cuatro KPI.",
+      "animation": "KPI escalonados.",
+      "source": [
+        "CALAMAR-DL",
+        "PGR-CALAMAR",
+        "NDIGITAL-2025",
+        "PC-9"
+      ],
+      "footnote": "Investigación may 2024; auto de juicio may 2026; juicio de fondo desde ago 2026.",
+      "notes": "No presentar la diferencia como una suma ni como un error. La acusación acota el caso que el tribunal va a conocer.",
+      "copy": {
+        "title": "Calamar pasó de **41,186** a **19,000 millones**.",
+        "sub": "La diferencia es de etapa: la investigación atribuye más que la acusación que va a juicio.",
+        "items": [
+          {
+            "label": "Investigación",
+            "value": "41,186",
+            "unit": "RD$M",
+            "sub": "atribuidos por el MP"
+          },
+          {
+            "label": "Acusación",
+            "value": "19,000",
+            "unit": "RD$M+",
+            "sub": "sostenidos en juicio"
+          },
+          {
+            "label": "A juicio",
+            "value": "35",
+            "sub": "de 40 imputados"
+          },
+          {
+            "label": "Devuelto",
+            "value": "433",
+            "unit": "RD$M",
+            "sub": "efectivo; +1,916M en bienes"
+          }
+        ]
+      }
+    },
+    {
+      "key": "i",
+      "title": "INTRANT va a juicio por 1,317 millones",
+      "type": "metrics",
+      "act": "Los expedientes",
+      "objective": "Mostrar un caso de la gestión actual y su etapa.",
+      "duration": 60,
+      "data": "1,317M de contrato; hechos 2022–2023; 16 imputados; apertura a juicio el 5 jun 2026.",
+      "visual": "Tira de cuatro KPI.",
+      "animation": "KPI escalonados.",
+      "source": [
+        "INTRANT-PC9"
+      ],
+      "footnote": "Contrato INTRANT-CCC-LPN-2023-0001; 16 imputados enviados a juicio el 5 jun 2026.",
+      "notes": "Caso de la gestión actual: los hechos ocurrieron entre agosto de 2022 y noviembre de 2023.",
+      "copy": {
+        "title": "INTRANT va a juicio por un contrato de **1,317 millones**.",
+        "sub": "El contrato de la red semafórica se adjudicó en 2023; la primera audiencia fue en agosto de 2026.",
+        "items": [
+          {
+            "label": "Contrato",
+            "value": "1,317",
+            "unit": "RD$M",
+            "sub": "red semafórica"
+          },
+          {
+            "label": "Hechos",
+            "value": "2022–2023",
+            "sub": "bajo el actual gobierno"
+          },
+          {
+            "label": "A juicio",
+            "value": "16",
+            "sub": "9 personas y 7 empresas"
+          },
+          {
+            "label": "Apertura",
+            "value": "5 JUN",
+            "sub": "2026 · juicio de fondo"
+          }
+        ]
+      }
+    },
+    {
+      "key": "e",
+      "title": "SENASA no es corrupción heredada",
+      "type": "panel",
+      "act": "Los expedientes",
+      "objective": "Aclarar que los hechos imputados en SENASA ocurrieron bajo el gobierno actual.",
+      "duration": 65,
+      "data": "15,921M+ de perjuicio; hechos 2020–2025; acusación formal pendiente.",
+      "visual": "Panel de acento a sangre con tres métricas.",
+      "animation": "Entrada escalonada de las líneas y las métricas.",
+      "source": [
+        "SENASA",
+        "PC-9"
+      ],
+      "footnote": "Operación Cobra; hechos imputados bajo la gestión de Abinader. Acusación formal pendiente.",
+      "notes": "No presentar SENASA como corrupción heredada. El expediente es de la gestión actual, aunque el gobierno anterior también tuvo casos.",
+      "copy": {
+        "lines": [
+          {
+            "text": "La corrupción heredada",
+            "tone": "paper"
+          },
+          {
+            "text": "no explica todo.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "15,921",
+            "label": "RD$M+ de perjuicio imputado · 2020–2025"
+          },
+          {
+            "value": "2020–2025",
+            "label": "período de los hechos"
+          },
+          {
+            "value": "PENDIENTE",
+            "label": "Acusación formal al 3 dic 2026"
+          }
+        ]
+      }
+    },
+    {
+      "key": "d",
+      "title": "Lo devuelto no cubre lo imputado",
+      "type": "table",
+      "act": "El dinero",
+      "objective": "Comparar devoluciones y órdenes judiciales por caso.",
+      "duration": 80,
+      "data": "Calamar 433M; Medusa 457M; Antipulpo 124M; Coral 18.4M; órdenes de 500M, 5,000M y 3M.",
+      "visual": "Tabla de siete filas y cuatro columnas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "NDIGITAL-2025",
+        "ANTIPULPO-SENTENCIA",
+        "CORAL-SENTENCIA",
+        "PC-9",
+        "PGR-DIC-2026"
+      ],
+      "footnote": "N Digital, 4 sep 2025; sentencias. Coral decomisó además 160 inmuebles y 115 vehículos. Cifras parciales.",
+      "notes": "Las columnas de devolución son acuerdos o entregas; la de orden judicial es una condena, no un cobro.",
+      "copy": {
+        "title": "Lo devuelto no cubre lo imputado",
+        "sub": "Efectivo y bienes reportados por caso; las órdenes judiciales no equivalen a cobros.",
+        "columns": [
+          {
+            "label": "Caso",
+            "align": "left"
+          },
+          {
+            "label": "Efectivo devuelto",
+            "align": "right"
+          },
+          {
+            "label": "Bienes devueltos",
+            "align": "right"
+          },
+          {
+            "label": "Orden judicial",
+            "align": "right"
+          }
+        ],
+        "rows": [
+          [
+            "Calamar",
+            "RD$433M",
+            "RD$1,916M",
+            "—"
+          ],
+          [
+            "Medusa",
+            "RD$457M",
+            "—",
+            "—"
+          ],
+          [
+            "Antipulpo",
+            "RD$124M",
+            "RD$3M",
+            "RD$500M"
+          ],
+          [
+            "Coral",
+            "RD$18.4M",
+            "—",
+            "RD$5,000M"
+          ],
+          [
+            "Operación 13",
+            "—",
+            "—",
+            "RD$3M"
+          ],
+          [
+            "INTRANT",
+            "—",
+            "—",
+            "—"
+          ],
+          [
+            "SENASA",
+            "—",
+            "—",
+            "—"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "u",
+      "title": "El INCABIDE recibió 169 inmuebles, no una cuenta",
+      "type": "metrics",
+      "act": "El dinero",
+      "objective": "Mostrar que la entrega de bienes incluye narcotráfico y no es una cifra de corrupción.",
+      "duration": 65,
+      "data": "3,242.9M + US$1.417M; 169 inmuebles; 238 vehículos; 28 de Calamar.",
+      "visual": "Tira de cuatro KPI.",
+      "animation": "KPI escalonados.",
+      "source": [
+        "INCABIDE"
+      ],
+      "footnote": "PGR–INCABIDE, 15 nov 2024. La entrega incluyó bienes de Quirino y Figueroa Agosto.",
+      "notes": "No usar esta cifra como total de corrupción: incluye narcotráfico y otros delitos.",
+      "copy": {
+        "title": "El INCABIDE recibió **169 inmuebles**, no una cuenta.",
+        "sub": "La entrega de noviembre de 2024 mezcló corrupción con narcotráfico.",
+        "items": [
+          {
+            "label": "Dinero",
+            "value": "3,242.9",
+            "unit": "RD$M",
+            "sub": "más US$1.417M"
+          },
+          {
+            "label": "Inmuebles",
+            "value": "169",
+            "sub": "recibidos"
+          },
+          {
+            "label": "Vehículos",
+            "value": "238",
+            "sub": "incluye lujo"
+          },
+          {
+            "label": "De Calamar",
+            "value": "28/169",
+            "sub": "inmuebles"
+          }
+        ]
+      }
+    },
+    {
+      "key": "7",
+      "title": "Un decomiso no paga una nómina",
+      "type": "statement",
+      "act": "El dinero",
+      "objective": "Explicar por qué un bien decomisado no es dinero disponible.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "PGR-DIC-2026",
+        "INCABIDE"
+      ],
+      "footnote": "Los bienes deben administrarse, venderse o alquilarse antes de convertirse en dinero.",
+      "notes": "El Estado puede ser dueño de un inmueble y no tener caja. La administración es el paso que falta.",
+      "copy": {
+        "size": "clamp(2.4rem, 5.2vw, 5rem)",
+        "lines": [
+          "Un decomiso no paga una nómina.",
+          "Un inmueble no financia",
+          "un hospital."
+        ]
+      }
+    },
+    {
+      "key": "s",
+      "title": "El Gobierno suma RD$6,500M recuperados",
+      "type": "sharebar",
+      "act": "El dinero",
+      "objective": "Descomponer la cifra oficial de recuperación.",
+      "duration": 60,
+      "data": "6,500M = 3,500M directos + 3,000M EDES.",
+      "visual": "Barra de participación 100% con dos segmentos.",
+      "animation": "La barra se llena; el segmento EDES queda en glaseado.",
+      "source": [
+        "PRESIDENCIA-2025"
+      ],
+      "footnote": "Presidencia, 14 jul 2025. El corte es anterior al de la PGR de dic 2026.",
+      "notes": "No llamar 'corrupción' a los 3,000M de EDES sin verificar el caso. El Gobierno los suma al total de recuperación.",
+      "copy": {
+        "title": "El Gobierno suma **RD$6,500M recuperados**.",
+        "sub": "3,500 millones directos y 3,000 millones del caso EDES.",
+        "chartTitle": "Composición del total",
+        "chartValue": "RD$6,500M",
+        "total": 6500,
+        "segments": [
+          {
+            "label": "Recuperación directa",
+            "value": 3500,
+            "display": "RD$3,500M",
+            "barDisplay": "54%",
+            "tone": "text"
+          },
+          {
+            "label": "Caso EDES",
+            "value": 3000,
+            "display": "RD$3,000M",
+            "barDisplay": "46%",
+            "tone": "accent",
+            "loop": true
+          }
+        ],
+        "insight": "Casi la mitad del total viene de las EDES, no de los expedientes de corrupción."
+      }
+    },
+    {
+      "key": "q",
+      "title": "Falta el desglose",
+      "type": "statement",
+      "act": "El dinero",
+      "objective": "Pedir el puente entre las dos cifras públicas.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "PRESIDENCIA-2025",
+        "PGR-DIC-2026"
+      ],
+      "footnote": "Dos cifras públicas, dos cortes y ningún puente verificable.",
+      "notes": "No afirmar que las cifras se contradicen. Afirmar que no se pueden conciliar con la información pública.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.4vw, 5.2rem)",
+        "lines": [
+          "Falta el desglose.",
+          "Sin él, 6,500 y 26,000",
+          "no se pueden conciliar."
+        ]
+      }
+    },
+    {
+      "key": "y",
+      "title": "Solo un caso tiene sentencia firme",
+      "type": "table",
+      "act": "Etapa y prescripción",
+      "objective": "Ordenar los casos por etapa procesal y firmeza.",
+      "duration": 80,
+      "data": "Antipulpo apelación; Coral apelación; Medusa juicio; Operación 13 firme; Calamar juicio; INTRANT juicio; SENASA investigación.",
+      "visual": "Tabla de siete filas y cuatro columnas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "PC-9",
+        "ANTIPULPO-APELACION",
+        "CORAL-SENTENCIA",
+        "OPERACION-13-SC",
+        "MEDUSA-PROCESO",
+        "PGR-CALAMAR",
+        "INTRANT-PC9",
+        "SENASA"
+      ],
+      "footnote": "Cortes al 3 dic 2026. La apelación de Antipulpo está pautada para enero de 2027.",
+      "notes": "La firmeza es la única que convierte una condena en cosa juzgada. No usar 'condenado' y 'firme' como sinónimos.",
+      "copy": {
+        "title": "Solo un caso tiene **sentencia firme**.",
+        "sub": "La etapa procesal cambia lo que la cifra significa.",
+        "columns": [
+          {
+            "label": "Caso",
+            "align": "left"
+          },
+          {
+            "label": "Primera instancia",
+            "align": "left"
+          },
+          {
+            "label": "Apelación",
+            "align": "left"
+          },
+          {
+            "label": "Firmeza",
+            "align": "right"
+          }
+        ],
+        "rows": [
+          [
+            "Antipulpo",
+            "Condena ago 2025",
+            "Pendiente, ene 2027",
+            "No"
+          ],
+          [
+            "Coral",
+            "Condena jun 2026",
+            "Anunciada",
+            "No"
+          ],
+          [
+            "Medusa",
+            "Juicio en curso",
+            "—",
+            "No"
+          ],
+          [
+            "Operación 13",
+            "Condena 2023",
+            "Firme feb 2026",
+            "**Sí**"
+          ],
+          [
+            "Calamar",
+            "Juicio en curso",
+            "—",
+            "No"
+          ],
+          [
+            "INTRANT",
+            "A juicio de fondo",
+            "—",
+            "No"
+          ],
+          [
+            "SENASA",
+            "Investigación",
+            "—",
+            "No"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "x",
+      "title": "SENASA tiene tres cifras y ninguna es un decomiso",
+      "type": "table",
+      "act": "Etapa y prescripción",
+      "objective": "Separar el perjuicio imputado de los indicios de auditoría.",
+      "duration": 70,
+      "data": "15,921M+ MP; 20,546M CCRD; 12,289M penales.",
+      "visual": "Tabla de tres filas y tres columnas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "SENASA",
+        "SENASA-CCRD"
+      ],
+      "footnote": "MP dic 2025; CCRD 2026. 20,546M = 12,289M penales + 8,257M administrativos.",
+      "notes": "No sumar 15,921 + 20,546. La auditoría y la acusación no miden lo mismo.",
+      "copy": {
+        "title": "SENASA tiene tres cifras y **ninguna es un decomiso**.",
+        "sub": "El perjuicio imputado, los indicios penales y los administrativos miden cosas distintas.",
+        "columns": [
+          {
+            "label": "Cifra",
+            "align": "left"
+          },
+          {
+            "label": "Quién la calcula",
+            "align": "left"
+          },
+          {
+            "label": "Qué mide",
+            "align": "left"
+          }
+        ],
+        "rows": [
+          [
+            "RD$15,921M+",
+            "Ministerio Público",
+            "Perjuicio imputado, 2020–2025"
+          ],
+          [
+            "RD$20,546M",
+            "Cámara de Cuentas",
+            "Indicios penales y administrativos"
+          ],
+          [
+            "RD$12,289M",
+            "Cámara de Cuentas",
+            "Solo indicios penales"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "h",
+      "title": "La prescripción no espera",
+      "type": "statement",
+      "act": "Etapa y prescripción",
+      "objective": "Introducir el costo de la dilación judicial.",
+      "duration": 35,
+      "data": "—",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "MEDUSA-PROCESO",
+        "PC-9"
+      ],
+      "footnote": "La defensa de Medusa pidió extinguir la acción por dilación; el tribunal lo rechazó.",
+      "notes": "No afirmar que los casos van a prescribir. Señalar el riesgo y la discusión judicial.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.4vw, 5.2rem)",
+        "lines": [
+          "La prescripción no espera.",
+          "Cada aplazamiento",
+          "acerca el archivo."
+        ]
+      }
+    },
+    {
+      "key": "z",
+      "title": "Tres cosas que faltan en el debate",
+      "type": "stack",
+      "act": "Etapa y prescripción",
+      "objective": "Cerrar con una prescripción temática verificable.",
+      "duration": 55,
+      "data": "Desglose, etapa y destino.",
+      "visual": "Pila de tres capas; la última en acento.",
+      "animation": "Entrada escalonada de las capas.",
+      "source": [
+        "PGR-DIC-2026",
+        "PRESIDENCIA-2025",
+        "NDIGITAL-2025"
+      ],
+      "footnote": "La cuenta completa no existe en un solo documento público.",
+      "notes": "Prescripción temática: qué exigir, no qué indignarse.",
+      "copy": {
+        "title": "Tres cosas que faltan en el debate",
+        "layers": [
+          {
+            "label": "Desglose por caso",
+            "note": "efectivo, bienes, fechas y responsables"
+          },
+          {
+            "label": "Etapa procesal",
+            "note": "investigación, juicio, apelación o firmeza"
+          },
+          {
+            "label": "Destino del dinero",
+            "note": "Tesorería, INCABIDE o subasta",
+            "tone": "base"
+          }
+        ],
+        "note": "Sin esto, cada cifra nueva parece una noticia distinta."
+      }
+    },
+    {
+      "key": "<",
+      "title": "Piensa, verifica, decide",
+      "type": "statement",
+      "act": "Cierre",
+      "objective": "Cerrar con la prescripción de marca.",
+      "duration": 25,
+      "data": "",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "Racionalítico · Corrupción RD 2020–3 dic 2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
+      "notes": "No cambiar el orden ni la última línea.",
+      "copy": {
+        "lines": [
+          "Piensa.",
+          "Verifica.",
+          "Decide."
+        ]
+      }
+    },
+    {
+      "key": "-",
+      "title": "Racionalítico",
+      "type": "closing",
+      "act": "Cierre",
+      "objective": "Cerrar con la marca y el slogan.",
+      "duration": 15,
+      "data": "—",
+      "visual": "Wordmark Racionalítico y slogan.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "",
+      "copy": {
+        "sub": "Donde **el dato vence al relato**."
+      }
+    },
+    {
+      "key": "=",
+      "title": "Fuentes",
+      "type": "sources",
+      "act": "Cierre",
+      "objective": "Listar las fuentes, sus cortes y su nivel de confianza.",
+      "duration": 30,
+      "data": "22 fichas: PGR, Presidencia, Participación Ciudadana, prensa y estudios.",
+      "visual": "Tres columnas compactas generadas desde sources.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "Cortes y confianza en FUENTES.md.",
+      "notes": "",
+      "copy": {
+        "title": "Fuentes y método",
+        "compact": true
+      }
+    }
+  ]
+}
