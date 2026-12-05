@@ -14,7 +14,7 @@ Cada dato publicado en las láminas debe poder rastrearse hasta aquí.
 
 ## 1. Energía y mercado mayorista — MEM / CDEEE
 
-**Usos en el deck:** láminas 7, 8, 9, 10, 11, 13, 14, 15, 18, 20, 22, 24, 25, 28, 30, 33, 34, 36, 43.
+**Usos en el deck:** láminas 7, 8, 9, 10, 11, 13, 14, 15, 18, 20, 22, 24, 25, 28, 29, 31, 34, 37, 38, 40, 47.
 
 | Dato | Valor usado | Corte |
 |---|---|---|
@@ -120,7 +120,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 3. Tarifas y regulación — SIE
 
-**Usos en el deck:** láminas 26 (factura de 355 kWh y tramos), 27 (consumo y pago mensual) y 42 (factura residencial cubierta por el Estado).
+**Usos en el deck:** láminas 26 (factura de 355 kWh y tramos), 30 (consumo y pago mensual), 46 (factura residencial cubierta por el Estado) y 27 (tarifa residencial comparada).
 
 **Factura residencial real (355 kWh, nov 2026)**
 
@@ -216,7 +216,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 4. Reclamos y protección al usuario — SIE / PROTECOM
 
-**Usos en el deck:** láminas 38 y 39.
+**Usos en el deck:** láminas 42 y 43.
 
 | Dato | Valor |
 |---|---|
@@ -259,7 +259,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 5. Combustibles — MICM / REFIDOMSA
 
-**Usos en el deck:** láminas 28, 29, 31, 32, 33, 34, 35, 36, 41.
+**Usos en el deck:** láminas 31, 32, 33, 35, 36, 37, 38, 39, 40, 45.
 
 ### Precios al público (RD$/galón)
 
@@ -281,8 +281,8 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 - ~79% de los combustibles se importa ya refinado.
 - Refidomsa cubre ~21% y procesa ~30,000 bpd.
-- Consumo nacional: 140,000–145,000 bpd.
-- Refinería de ~100,000 bpd costaría US$5,000–8,000M y tomaría 4–6 años.
+- Consumo nacional: 145,000–150,000 bpd.
+- Refinería de 90,000–150,000 bpd costaría US$3,600–6,000M y tomaría 5–7 años (detalle en §19).
 
 **Fuentes**
 
@@ -299,7 +299,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 **Cálculos derivados**
 
 - Diferencial crudo–producto: el WTI sube +40–53% y la premium +56.6%; el resto lo explican refinación, dólar y volumen.
-- Subsidio combustibles: **RD$45,598M al 20 nov 2026** y **RD$46,145M al 27 nov 2026** (MICM); proyección lineal ~**RD$50,000M** al cierre. La lámina 32 usa el corte del 27 nov; la 40, el del 20 nov. Son fechas distintas, no cifras contradictorias.
+- Subsidio combustibles: **RD$45,598M al 20 nov 2026** y **RD$46,145M al 27 nov 2026** (MICM); proyección lineal ~**RD$50,000M** al cierre. La lámina 36 usa el corte del 27 nov; la 44, el del 20 nov. Son fechas distintas, no cifras contradictorias.
 - Costo de mantener GLP y gas natural congelados: ~**RD$2,000M por semana** (MICM, sept 2026).
 
 **Nota:** el deck usa “gasoil” como sinónimo de diésel. Los precios incluyen impuestos y márgenes.
@@ -308,7 +308,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 6. Macro y tipo de cambio — BCRD
 
-**Usos en el deck:** láminas 20, 24, 28, 30, 31, 32, 34, 36, 41.
+**Usos en el deck:** láminas 20, 24, 31, 34, 35, 36, 38, 40, 45.
 
 | Año | RD$/US$ (promedio anual, venta) |
 |---|---|
@@ -341,7 +341,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 7. Factura petrolera — BCRD
 
-**Usos en el deck:** lámina 31.
+**Usos en el deck:** lámina 35.
 
 | Año | US$M |
 |---|---|
@@ -386,11 +386,11 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 **Cálculos derivados**
 
 - PIB implícito: `365,968 ÷ 0.042 = RD$8,713,524M`; el MMP reporta RD$8,723,358.7M. Diferencia <0.2% por redondeo.
-- Peso de los subsidios: `~RD$165B ÷ RD$8,723,358.7M ≈ 1.9% del PIB`.
+- Peso de los subsidios: `~RD$170B ÷ RD$8,723,358.7M ≈ 1.9% del PIB`.
 
 ### 8.1 Presupuesto 2026 por destino — para dimensionar los subsidios
 
-**Usos en el deck:** lámina 36 (“La paz social cuesta casi toda la salud”).
+**Usos en el deck:** lámina 36 (“La paz social cuesta más que la salud”).
 
 | Rubro | Monto | % del PIB |
 |---|---|---|
@@ -399,7 +399,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 | Intereses de deuda | RD$362,550.0M | 4.2% |
 | Inversión pública | RD$215,284.7M | 2.5% |
 | Obras públicas (MOPC) | RD$74,058.9M | 0.8% |
-| **Subsidios de energía (eléctrico + combustibles)** | **~RD$165B** | **1.9%** |
+| **Subsidios de energía (eléctrico + combustibles)** | **~RD$170B** | **1.9%** |
 
 **Fuente primaria:** DIGEPRES, *Informe Explicativo y Marco Presupuestario de Mediano Plazo — PGE 2027* (sep 2026), tablas de gasto por clasificación institucional y económica:
 <https://digepres.gob.do/wp-content/uploads/2026/09/2.-Informe-Explicativo-PGE-2027.pdf>
@@ -518,7 +518,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 12. FMI y focalización
 
-**Usos en el deck:** lámina 42.
+**Usos en el deck:** lámina 46.
 
 **Fuente**
 
@@ -534,14 +534,14 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 13. Subsidio eléctrico y ejecución
 
-**Usos en el deck:** láminas 18, 33, 34, 35, 36, 40, 41, 42, 44.
+**Usos en el deck:** láminas 18, 37, 38, 39, 40, 44, 45, 46, 48.
 
 | Dato | Valor |
 |---|---|
 | Subsidio eléctrico al 23 oct 2026 | RD$98,132.8M |
 | Proyección al cierre 2026 | ~RD$121,000M |
 | Subsidio eléctrico 2025 | RD$105,849M |
-| Subsidio diario 2026 | ~RD$3,315M |
+| Subsidio diario 2026 | ~RD$331.5M |
 | Combustibles al 20 nov 2026 | RD$45,598M |
 | Combustibles al 27 nov 2026 | RD$46,145M |
 | Proyección combustibles 2026 | ~RD$50,000M |
@@ -556,8 +556,9 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 **Cálculos derivados**
 
 - Proyección eléctrica: `98,132.8 ÷ 296 días × 365 ≈ RD$121,022M`.
+- Promedio diario: `98,132.8 ÷ 296 ≈ RD$331.5M`. El titular de Diario Libre dice “RD$3,315 millones cada día”; la aritmética con el acumulado da RD$331.5M/día, que es la cifra que usa el deck.
 - Proyección combustibles: `45,598 ÷ 324 días × 365 ≈ RD$51,363M`; el deck redondea a ~RD$50,000M.
-- Total subsidios 2026: `~121,000 + ~50,000 = ~RD$171,000M`; el deck usa **RD$160–170B** para dar holgura.
+- Total subsidios 2026: `~121,000 + ~50,000 = ~RD$171,000M`; el deck usa **~RD$170B** (redondeo de RD$171B) y lo presenta como 1.9% del PIB.
 
 ---
 
@@ -641,3 +642,149 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 - El deck es un solo HTML autocontenido; los logos van embebidos como data URI.
 - Fecha de cierre de datos: **26 nov 2026**.
 - Si una fuente cambia, actualizar primero este documento y luego la lámina correspondiente.
+
+---
+
+## 18. Comparación regional — tarifa, ingreso, pérdidas y apagones
+
+**Usos en el deck:** láminas 27 (`5`) y 28 (`6`).
+
+**Tarifa residencial media y peso en el ingreso (marzo 2026)**
+
+| País | Tarifa US$/kWh | PIB pc 2024 (US$) | Ingreso mensual estimado (US$) | Peso de 355 kWh |
+|---|---:|---:|---:|---:|
+| El Salvador | 0.272 | 5,506 | 459 | 21.1% |
+| Uruguay | 0.262 | 24,313 | 2,026 | 4.6% |
+| Colombia | 0.234 | 7,957 | 663 | 12.5% |
+| Costa Rica | 0.194 | 18,852 | 1,571 | 4.4% |
+| **Rep. Dominicana** | **0.112** | **10,875** | **906** | **5.4%** |
+| México | 0.107 | 13,995 | 1,166 | 3.3% |
+| Venezuela | ~0 | 4,249 | 354 | n/d |
+
+- Tarifa residencial media: Global Petrol Prices, marzo 2026. Es un promedio residencial, no la tarifa industrial ni el costo de compra del MEM.
+- Ingreso mensual: PIB per cápita 2024 (Banco Mundial) ÷ 12. Es una **aproximación de ingreso medio**, no ingreso disponible del hogar.
+- Peso: `355 kWh × tarifa ÷ ingreso mensual`. Para RD se usa la factura real de noviembre 2026 (RD$2,950.03 ÷ 60.15 = US$49.05), que incluye cargo fijo y tramos: `49.05 ÷ 906.25 = 5.4%`. Cálculos propios.
+- Venezuela: la tarifa nominal es casi cero y el sistema está colapsado; no hay ingreso comparable. La lámina lo trata como caso aparte, no como “luz barata”.
+
+**Factura de 355 kWh en la región (cálculo derivado)**
+
+| País | Tarifa US$/kWh | Energía de 355 kWh (US$) | Vs. RD |
+|---|---:|---:|---:|
+| El Salvador | 0.272 | 96.56 | 2.06× |
+| Uruguay | 0.262 | 93.01 | 1.98× |
+| Colombia | 0.234 | 83.07 | 1.77× |
+| Costa Rica | 0.194 | 68.87 | 1.47× |
+| **Rep. Dominicana** | **0.132** | **46.92** | **1.00×** |
+| México | 0.107 | 37.99 | 0.81× |
+| Venezuela | ~0 | ~0 | — |
+
+- Energía de 355 kWh = `355 × tarifa`. Para RD no se usa la tarifa promedio de GPP (0.112), sino la energía real de la factura: `RD$2,822.20 ÷ 355 = RD$7.9499/kWh ÷ 60.15 = US$0.1322`. La factura total es `RD$2,950.03 ÷ 60.15 = US$49.05` e incluye `RD$127.83` de cargo fijo.
+- Vs. RD = `tarifa del país ÷ 0.1322`. Es una razón de energía activa, no de factura total; por eso RD queda en 1.00×.
+- Peso en el ingreso: `energía de 355 kWh ÷ ingreso mensual`. Para RD se usa la factura total (`49.05 ÷ 906.25 = 5.4%`), que es la cifra de la lámina 26. En los demás países no se suma cargo fijo porque no se dispone de él; el peso es una estimación mínima.
+- La diferencia entre 0.112 (GPP) y 0.132 (factura real) refleja que la tarifa residencial promedio y la tarifa efectiva por tramos no son lo mismo. La lámina muestra ambas bases de forma explícita.
+
+**Pérdidas totales de electricidad, 2024**
+
+| País | Pérdidas |
+|---|---:|
+| Rep. Dominicana | 37.6% |
+| América Latina y el Caribe (promedio) | 13.6% |
+| México | 10.7% |
+| El Salvador | 9.3% |
+| Costa Rica | 9.1% |
+| Uruguay | 8.5% |
+| Colombia | 7.8% |
+
+- RD: pérdidas totales (energía + cobranza), MEM 2024. El promedio LAC y los países comparados: OLADE / Banco Mundial, 2024.
+- **Usuarios ilegales:** ~**800,000** (CUED, 2024). Como control: 298,649 de 3.17 millones de clientes sin medidor (MEM, dic-2024).
+- **SAIDI (horas sin luz al año):** RD 175–245 h (MEM/EDE, 2024–2025); Uruguay 10.6 h; México 16.7 h; Colombia 25.5 h; Chile 27.6 h (OLADE/BM, 2024).
+- **Cálculo derivado:** `37.6 ÷ 13.6 = 2.76 ≈ 2.8 veces` el promedio de América Latina.
+
+**Fuentes**
+
+- Global Petrol Prices, *Electricity prices* (marzo 2026): <https://www.globalpetrolprices.com/electricity_prices/>
+- Banco Mundial, *GDP per capita (current US$)* 2024: <https://data.worldbank.org/indicator/NY.GDP.PCAP.CD>
+- OLADE / Banco Mundial, indicadores de pérdidas y SAIDI 2024.
+- MEM, *Informe de desempeño del sector eléctrico* 2024–2025.
+- CUED, declaraciones sobre usuarios ilegales (2024), vía prensa dominicana.
+
+**Nota:** las tarifas y los ingresos son promedios nacionales; dentro de cada país hay dispersión. La comparación sirve para orden de magnitud, no para fijar una tarifa.
+
+---
+
+## 19. Refinería, demanda e inversión — REFIDOMSA / MICM
+
+**Uso en el deck:** lámina 33 (`*`).
+
+| Dato | Valor | Corte |
+|---|---|---|
+| Consumo nacional de combustibles | 145,000–150,000 bpd | 2026 |
+| Refidomsa procesa | ~30,000 bpd (capacidad 34,000) | 2026 |
+| Importado ya refinado | ~115,000–120,000 bpd (79%) | 2026 |
+| Capex refinería nueva | US$3.6–6.0 mil millones | benchmarks 2026 |
+| Rango de capacidad | 90,000–150,000 bpd | — |
+| Tiempo de construcción | 5–7 años | — |
+| Crecimiento de demanda 2015–2024 | +2.10% anual (CAGR) | serie histórica |
+| Demanda 2019–2024 | −0.14% anual | serie histórica |
+| Crecimiento supuesto 2026–2036 | +1.5% anual | escenario |
+| Demanda adicional a 2036 | +23,278 bpd | cálculo |
+| Capex adicional | US$582–931M | cálculo |
+| Inversión anual de seguimiento | US$54–87M/año | cálculo |
+| Regla por punto de crecimiento | ≈ +1,450 bpd/año ≈ US$36–58M/año | cálculo |
+| Subsidio a combustibles 2026 | RD$46,145M ÷ 60.21 = US$766M | 27 nov 2026 |
+| Años de subsidio equivalentes a US$6.0B | 7.8 | cálculo |
+
+- **Capex:** `US$40,000/bpd × 90,000–150,000 bpd = US$3.6–6.0B`. Es una estimación de orden de magnitud con benchmarks EPC 2026; no incluye financiamiento, permisos ambientales ni terreno.
+- **Demanda:** CAGR 2015–2024 = +2.10%; 2019–2024 = −0.14%. El deck usa el +2.1% histórico y un escenario conservador de +1.5% anual.
+- **Demanda adicional:** `145,000 × [(1.015)^10 − 1] ≈ 23,278 bpd` a 2036. Capex adicional: `23,278 × US$25,000–40,000 = US$582–931M`.
+- **Inversión anual:** `US$582–931M ÷ 10 años = US$54–87M/año`.
+- **Regla:** cada 1% de crecimiento ≈ +1,450 bpd/año; a US$25,000–40,000/bpd ≈ US$36–58M/año.
+- **Equivalencia con el subsidio:** `6,000 ÷ 766 = 7.83 ≈ 7.8 años`.
+- **Almacenamiento:** 25–30 días de cobertura hoy; meta 60–90 días. US$20M en 2027 para 2 de 9 tanques.
+
+**Fuentes**
+
+- Refidomsa, Samuel Pereyra, declaraciones del 26 nov 2026 (consumo, refinación, capex y tiempos).
+- MICM, precios y volúmenes de combustibles 2026.
+- Benchmarks EPC 2026 para refinerías de 90,000–150,000 bpd.
+- Serie histórica de demanda de combustibles: MICM / BCRD, 2015–2024.
+
+**Nota:** refinar localmente no elimina la importación de crudo; sustituye parte del producto refinado importado por crudo y reduce el margen de refino pagado fuera. El ahorro estimado de margen es US$210–420M/año, con payback de 14–29 años.
+
+---
+
+## 20. Contrafactual de cobranza y obras ajustadas por inflación
+
+**Uso en el deck:** láminas 29 (`_`) y 41 (`,`).
+
+**Serie de pérdida total y abastecimiento (MEM)**
+
+| Año | Pérdida total (100% − CRI) | Abastecimiento |
+|---|---:|---:|
+| 2019 | 30.6% | 87.2% |
+| 2020 | 36.5% | 96.5% |
+| 2026 | 43.9% (ene–ago) | 97.8% (ene–ago) |
+
+- **Cálculo derivado:** la lámina 29 usa la serie del propio deck (30.6% → 36.5%, +5.9 pp), no el “~10 puntos” que a veces se cita en la discusión pública. La serie MEM no sostiene 10 puntos entre 2019 y 2020.
+- **Choques externos citados:** pandemia (2020), invasión de Ucrania (2022), aranceles de EE.UU. (2025) y cierre de Hormuz / nueva guerra (2026).
+- **“Toy' Jalto”:** expresión editorial del autor; no es un dato ni una medición.
+
+**Obras ajustadas a RD$ de octubre 2026 (IPC 142.04)**
+
+| Obra | Costo nominal | Año base | Costo ajustado | Veces que cabe ~RD$170B |
+|---|---:|---|---:|---:|
+| Túnel Plaza Banderas | RD$3.3B | 2025–26 | RD$3.42B | ~50× |
+| Av. República Colombia | RD$10B | 2025 | RD$10.35B | ~16× |
+| Metro L2C | RD$32.3B | 2022–26 | RD$35.54B | ~4.8× |
+
+- Ajuste: `costo nominal × (142.04 ÷ IPC del año base)`. Para el Túnel y la Av. Colombia se usa el IPC de 2025–26; para el Metro L2C se ajusta tramo por tramo.
+- La lámina 41 redondea a **~50×**, **~16×** y **~4.8×**; la longitud de las barras indica cuántas veces cabe el subsidio, no el costo de la obra.
+
+**Fuentes**
+
+- MEM, serie de pérdidas y abastecimiento 2019–2026 (§1 de este documento).
+- BCRD, IPC octubre 2026 = **142.04**.
+- OPRET / MOPC / Presidencia, costos de las obras (§9 de este documento).
+- Cálculos propios de ajuste y de equivalencia.
+
+**Nota:** el ajuste por inflación hace comparables obras de distintos años; no incorpora sobrecostos ni cambios de alcance.

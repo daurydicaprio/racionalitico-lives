@@ -14,9 +14,9 @@
     "series": "Racionalítico Lives",
     "number": "001",
     "status": "review",
-    "version": "0.9.0",
+    "version": "0.9.4",
     "created": "2026-11-29",
-    "updated": "2026-12-03",
+    "updated": "2026-12-04",
     "emission": {
       "planned": null,
       "published": null,
@@ -38,9 +38,37 @@
         "version": "0.9.0",
         "note": "Migración a decks/00X, metadata y ciclo de vida.",
         "slides": []
+      },
+      {
+        "type": "revision",
+        "date": "2026-12-04",
+        "version": "0.9.1",
+        "note": "Corrección de títulos, cifras y gráficos: subsidio total ~RD$170B, reclamos sobre 3.03M facturados, 19 puntos para <20%, timelines proporcionales, composición de importación y limpieza de líneas decorativas.",
+        "slides": [1, 8, 10, 12, 13, 14, 15, 18, 23, 24, 29, 31, 34, 35, 36, 37, 38, 40, 41, 42, 44, 47]
+      },
+      {
+        "type": "revision",
+        "date": "2026-12-04",
+        "version": "0.9.2",
+        "note": "Comparación regional (tarifa, ingreso, pérdidas y apagones), contrafactual de cobranza y lámina de inversión en refinería. Factura 26 con total animado en rojo. Unificación de cifras de refinería y reajuste de 46 a 50 láminas.",
+        "slides": [26, 27, 28, 29, 32, 33, 41, 44, 50]
+      },
+      {
+        "type": "revision",
+        "date": "2026-12-04",
+        "version": "0.9.3",
+        "note": "Panel 19 con versión clara invertida y métricas unificadas; corrección de fechas de la emergencia; cronología del caso Odebrecht; acento en el título 25; encabezado centrado en la factura 26; tabla de la factura de 355 kWh y energía activa vs. RD en la 27.",
+        "slides": [19, 23, 25, 26, 27]
+      },
+      {
+        "type": "revision",
+        "date": "2026-12-05",
+        "version": "0.9.4",
+        "note": "Títulos sin punto final en las 38 láminas que lo tenían; títulos centrados en 10 y 18, con bajada descriptiva en 10; jerarquía de título y bajada en una línea en 23 y 25; corte del timeline 18 separado del hito U1; receta de panel invertible guardada en la skill.",
+        "slides": [10, 18, 19, 23, 25]
       }
     ],
-    "slideCount": 47,
+    "slideCount": 50,
     "summary": "Anatomía del sector eléctrico dominicano: generación, compra, pérdidas, subsidio y decisiones (2019–2026).",
     "period": "2019–2026",
     "description": "Del apagón de 2020 al costo del kWh: generación, compra, pérdidas, subsidio y decisiones en el sector eléctrico dominicano."
@@ -59,22 +87,22 @@
     {
       "name": "Contexto y decisiones",
       "from": 16,
-      "to": 22
+      "to": 23
     },
     {
       "name": "Anatomía del precio",
-      "from": 23,
-      "to": 32
+      "from": 24,
+      "to": 36
     },
     {
       "name": "Quién paga",
-      "from": 33,
-      "to": 39
+      "from": 37,
+      "to": 43
     },
     {
       "name": "Decisión y cierre",
-      "from": 40,
-      "to": 47
+      "from": 44,
+      "to": 50
     }
   ],
   "sources": [],

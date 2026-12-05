@@ -327,22 +327,57 @@ dos niveles, las 12 filas, la fila de total y el remate.
 - El grupo `.glass-water` sube; la línea `.glass-surface` respira.
 - Escalona los vasos `.15 / .35 / .55 s`.
 
-## 11. Panel de acento a sangre
+## 11. Panel de acento a sangre (invertible)
 
 ```html
 <section class="slide slide--stmt slide--panel" data-key="{{K}}" data-title="{{TÍTULO}}">
   <div class="stmt stmt--panel">
-    <div class="stmt-lines anim">
-      <span>{{LÍNEA_1}}</span>
-      <span class="red">{{LÍNEA_2}}</span>
+    <div class="stmt-lines anim" style="max-width: none; font-size: clamp(2.2rem, 5vw, 4.4rem); white-space: nowrap;">
+      <span class="paper">La emergencia duró <span class="ink" style="display: inline;">3 años y 3 meses</span></span>
     </div>
-    <p class="stmt-foot anim d1">{{REMATE}}</p>
+    <p class="panel-sub anim d1">{{BAJADA}}</p>
+    <div class="stmt-metrics anim d1">
+      <div class="stmt-metric">
+        <div class="mono">{{ETIQUETA_1}}</div>
+        <b>{{CIFRA_1}}</b>
+        <span>{{DETALLE_1}}</span>
+      </div>
+      <!-- 2 métricas más -->
+    </div>
+    <p class="stmt-foot anim d2">{{FUENTE}}</p>
   </div>
 </section>
 ```
 
+```css
+.slide--panel {
+  --panel-ink: #111;
+  --panel-soft: rgba(17, 17, 17, 0.72);
+  --panel-card: rgba(255, 255, 255, 0.16);
+  background: var(--accent);
+  color: var(--panel-ink);
+}
+html[data-theme="light"] .slide--panel {
+  --panel-ink: #F9F9F9;
+  --panel-soft: rgba(249, 249, 249, 0.74);
+  --panel-card: rgba(255, 255, 255, 0.09);
+  background: #111;
+}
+.slide--panel .stmt-metric {
+  background: var(--panel-card);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.slide--panel .stmt-metric b,
+.slide--panel .stmt-metric span { color: var(--panel-ink); }
+.slide--panel .stmt-metric .mono { color: var(--panel-ink); opacity: .72; }
+```
+
 - El fondo lo pinta `.slide--panel`; el `.stmt` debe ser transparente.
-- `goTo()` añade `body.on-accent` para invertir el chrome.
+- En oscuro: rojo + tinta `#111`. En claro: negro + tinta `#F9F9F9`, y `.ink` en `--accent`. No dejar el panel solo en oscuro.
+- `goTo()` añade `body.on-accent` para invertir el chrome: `#111` en oscuro, `#F9F9F9` en claro.
+- Las tres métricas comparten el mismo `--panel-card`; no mezclar transparencias ni bordes de colores.
+- Para un titular de una sola línea, el `.ink` interior debe ser `display: inline`; si no, `.stmt-lines span { display:block }` lo baja a otra línea.
 - No metas una regla roja lateral.
 
 ## 12. Cierre de marca
@@ -495,7 +530,7 @@ sin numeritos.
 </section>
 ```
 
-## 14. Gráficos del deck de 47 láminas
+## 14. Gráficos del deck de 50 láminas
 
 Recetas nuevas que ya viven en el canónico. Copiar la estructura; el CSS está
 en el shell.

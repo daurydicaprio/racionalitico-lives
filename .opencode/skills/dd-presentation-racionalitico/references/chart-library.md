@@ -153,6 +153,68 @@ equivalente; justificar antes de usarlo.
 
 ---
 
+## 4.1 Integridad del dato y del gráfico
+
+Un gráfico que miente es peor que no tener gráfico. Antes de elegir el
+arquetipo, verifica estas reglas.
+
+### Tiempo y escala
+
+- **Timeline proporcional o corte explícito.** La distancia entre hitos debe
+  representar el tiempo. Si dos intervalos desiguales se comprimen para que
+  quepan, se marca `CORTE` y se rotula la duración real del tramo largo. Nunca
+  se reparten los hitos a intervalos iguales cuando las fechas no lo son.
+- **Eje x honesto.** Un punto por año, no un punto por categoría. Si el último
+  dato es un rango (2022–26), se dibuja una banda; no se inventa un punto en
+  2026 como si fuera una observación anual.
+- **Cambio porcentual con base explícita.** `+22.7% desde 2019`, no `+22.7%`
+  colgando de un gráfico que empieza en 2016. La base y el período van en la
+  misma frase o en la etiqueta.
+
+### Magnitud, área y conteo
+
+- **Área proporcional.** En círculos, el diámetro se recalcula cuando cambia el
+  valor: `d2 = d1 × √(v2/v1)`. Si el texto dice `~RD$170B`, el círculo no puede
+  conservar el tamaño de `~RD$165B`.
+- **Puntos uno a uno.** Cada punto = una unidad. Para `<20%` se pintan como
+  máximo **19/100**; para `≤20%`, 20/100. El redondeo visual nunca contradice
+  el signo de la desigualdad.
+- **Barras desde cero.** Si se compara magnitud, el eje empieza en cero. Un eje
+  truncado solo se admite para una serie de tiempo con nota visible, nunca para
+  barras.
+- **Composición no es tendencia.** Si la idea es “de dónde sale el galón”, usa
+  una barra 79/21; no una línea de WTI que no responde la pregunta.
+
+### Denominadores y totales
+
+- **El título usa el mismo denominador que la tasa.** Si el 3% se calcula sobre
+  clientes facturados (`3,033,945`), el título dice “3.03 millones de clientes
+  facturados”, no “3.3 millones”.
+- **Un total para todo el deck.** Si el subsidio combinado es
+  `~RD$121B + ~RD$50B ≈ RD$171B`, se presenta como `~RD$170B` en todas las
+  láminas y el footnote muestra la suma. No conviven `160–170B`, `165B` y
+  `170B`.
+- **La suma se ve.** En un ledger o una comparación, las partes deben sumar el
+  total declarado (o el footnote debe explicar el redondeo).
+
+### Proyecciones y series
+
+- **Sólido = observado; punteado = proyectado.** La leyenda va visible, no solo
+  en un asterisco. El número proyectado se etiqueta como tal.
+- **No mezclar ejecución parcial con cierre anual.** `RD$98,132.8 MM` al 23 de
+  octubre no es el total del año; el cierre es `~RD$121B`.
+- **Períodos comparables.** No se compara un año completo con ocho meses sin
+  decirlo; se anualiza o se marca el corte.
+
+### Unidades
+
+- Una sola unidad por bloque: `MM` en ledgers con decimales, `B` en titulares.
+- La unidad va en el encabezado o en la cifra, no en un span diminuto.
+- Si cambia una cifra, se actualizan todas sus apariciones: HTML, `guion.md`,
+  `FUENTES.md`, `deck.json` y footnote.
+
+---
+
 ## 5. Cómo elegir y cómo cambiarlo
 
 ### Al crear una lámina
@@ -181,6 +243,11 @@ arquetipo; el renderer lo produce con los tokens de la marca.
 - [ ] La pregunta de la lámina se responde sin leer el footnote.
 - [ ] El eje o la escala es explícito; no hay ejes truncados sin aviso.
 - [ ] Las unidades y el período están visibles.
+- [ ] La distancia o el área es proporcional al dato (timeline, círculos, puntos).
+- [ ] El título usa el mismo denominador y la misma base que la tasa.
+- [ ] Las partes suman el total declarado o el footnote explica el redondeo.
+- [ ] Proyección con leyenda sólido/punteado, no solo asterisco.
+- [ ] Una sola unidad por bloque (`MM` o `B`), sin mezclar.
 - [ ] El acento señala una sola idea.
 - [ ] Cabe a 1366×768 y 1920×1080, light y dark.
 - [ ] El estado final (sin animación) sigue siendo legible.

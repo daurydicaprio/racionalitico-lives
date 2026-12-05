@@ -613,7 +613,8 @@ costas); ver `plan.md`, Fase 9.
 
 - [ ] `npm run deck:build -- 00X` reconstruye sin errores.
 - [ ] `npm run deck:check -- 00X` sin errores.
-- [ ] `npm run title:audit -- --only 00X` sin hallazgos graves.
+- [ ] `npm run title:audit -- --only 00X` en 0 (lee el `<h2>` visible).
+- [ ] `npm run legibility:audit -- 00X --strict` en 0 (incluye SVG).
 - [ ] `npm run deck:qa -- 00X` sin overflow a 1366×768 y 1920×1080, light y dark.
 - [ ] Las láminas se alcanzan con flechas **y** con su tecla, sin usar `T/B/F/M/A`.
 - [ ] Contador correcto en la primera y la última (`01 / NN`, `NN / NN`).
@@ -635,6 +636,14 @@ costas); ver `plan.md`, Fase 9.
 - [ ] Los bloques de datos tienen aire (`--space-5` arriba, `--space-3` en notas).
 - [ ] Los gráficos animan y terminan en los valores correctos (06: agua y chorro).
 - [ ] Cada gráfico responde una sola pregunta de `chart-library.md` §1.
+- [ ] La distancia o el área es proporcional al dato; las timelines desiguales
+      llevan `CORTE` y duración rotulada.
+- [ ] El título usa el mismo denominador y la misma base que la tasa; las
+      partes suman el total o el footnote explica el redondeo.
+- [ ] Los puntos, barras y círculos no contradicen el signo de la cifra
+      (`<20%` = máximo 19/100).
+- [ ] Las proyecciones llevan leyenda sólido/punteado, no solo asterisco.
+- [ ] Una sola unidad por bloque (`MM` o `B`), sin mezclar.
 - [ ] Los gráficos nuevos (`step`, `sharebar`, `stackbar`, `waterfall`, `dots`,
       `ranges`, `heatmap`, `stack`) caben y se leen en ambos tamaños.
 - [ ] La lámina `monthly` pasa sus `checks` (oficial + subsidio = sin subsidio),

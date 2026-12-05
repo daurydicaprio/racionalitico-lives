@@ -5,6 +5,9 @@
  * Uso:
  *   node legibility-audit.mjs <deck|--all> [--threshold 12] [--json] [--strict]
  *
+ * `--strict` incluye los SVG y usa el código de salida 1 si hay hallazgos:
+ * es la puerta de CI. Sin `--strict` el audit es informativo.
+ *
  * Mide el tamaño renderizado a 1366×768 y reporta cualquier texto funcional
  * por debajo del umbral. No cuenta las fuentes al pie (`.footnote`, `.ed-foot`,
  * `.stmt-foot`) ni el chrome de navegación: esas excepciones están permitidas.
@@ -34,6 +37,8 @@ function parseArgs(argv) {
   }
   if (!opts.all && !opts.target) throw new Error('Falta el deck. Usa 002, el slug o --all.');
   if (!Number.isFinite(opts.threshold) || opts.threshold <= 0) throw new Error('Umbral inválido.');
+  // `--strict` es la puerta de CI: incluye SVG y falla con cualquier hallazgo.
+  if (opts.strict) opts.includeSvg = true;
   return opts;
 }
 

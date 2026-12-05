@@ -25,6 +25,8 @@ o a hilo de redes, sobra.
 9. **La bajada no repite el titular.** Aporta unidad, corte o advertencia.
 10. **El `title` interno también se escribe llano.** Es el tooltip del dot y
     aparece en `guion.md`.
+11. **Sin punto final.** El titular no cierra con punto. Los puntos internos
+    que separan dos oraciones se conservan si son necesarios; el último, no.
 
 ## Fórmulas útiles
 
@@ -54,6 +56,10 @@ npm run title:audit -- --strict
 npm run title:audit -- --only 005
 ```
 
-El auditor marca longitud, dos puntos, doble pregunta, mayúsculas completas,
-clickbait, títulos repetidos y bajadas de más de 140 caracteres. No sustituye
-la lectura humana: la pasada final se hace contigo, deck por deck.
+El auditor lee el `<h2>` **visible** de cada `<section class="slide">` con un
+parser que respeta comillas (por eso no pierde `data-key=">"`). No audita
+`data-title`, que es una etiqueta interna, salvo que no exista `<h2>`. Marca
+longitud, dos puntos, doble pregunta, mayúsculas completas, clickbait, títulos
+repetidos y bajadas de más de 140 caracteres. `--strict` falla el comando si
+hay cualquier hallazgo. No sustituye la lectura humana: la pasada final se hace
+contigo, deck por deck.

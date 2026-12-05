@@ -30,7 +30,7 @@
 - **Fuente:** ficha de `FUENTES.md` o footnote.
 - **Duración:** segundos objetivo; suma al final.
 
-## Tabla maestra de 47 láminas (blueprint base)
+## Tabla maestra del blueprint base (45 láminas)
 
 > **Apertura fija:** las láminas 01–06 son la introducción del autor y no
 > cambian entre decks: Portada (`1`), Tesis (`2`), Método (`~`), Toy' Jalto

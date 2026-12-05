@@ -156,10 +156,10 @@ entre presentaciones.
 
 ## 7. Ritmo sugerido
 
-- El arco de 47 láminas ≈ 47–58 minutos a ~1 minuto por lámina. Si el live es
-  de 45 min, recorta contexto (16–17) o la segunda mitad de 31.
-- Láminas densas (10, 15, 20, 26, 30, 34, 44): 90–120 s.
-- Láminas de impacto (02, 07, 11, 14, 19, 33, 39, 46): 20–40 s.
+- El arco de 50 láminas ≈ 50–62 minutos a ~1 minuto por lámina. Si el live es
+  de 45 min, recorta contexto (16–17) o la segunda mitad de 35.
+- Láminas densas (10, 15, 20, 26, 27, 28, 29, 33, 34, 38, 46): 90–120 s.
+- Láminas de impacto (02, 07, 11, 14, 19, 37, 43, 49): 20–40 s.
 - Pausas naturales: 14, 19, 20, 24, 30, 34, 36, 41, 45.
 - El blackout (`B`) funciona como pausa para preguntas.
 

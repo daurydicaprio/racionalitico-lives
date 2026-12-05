@@ -64,7 +64,11 @@ function visibleTitle(slide) {
 }
 
 function stripHtml(value) {
-  const text = String(value || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+  const text = String(value || '')
+    .replace(/<br\s*\/?>/gi, ' ')
+    .replace(/<[^>]*>/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
   return plain(decode(text));
 }
 
@@ -103,14 +107,70 @@ function issuesFor(deck, slideNumber, key, field, title, sub, type = '') {
   return issues.map((reason) => ({ deck, slide: slideNumber, key, field, title: text, reason }));
 }
 
+function attr(tag, name) {
+  // Los valores pueden contener `>` (p. ej. data-key=">"). Se leen entre
+  // comillas para no cortar la etiqueta a mitad de atributo.
+  const match = tag.match(new RegExp(`\\b${name}\\s*=\\s*(?:"([^"]*)"|'([^']*)'|([^\\s>]+))`, 'i'));
+  if (!match) return '';
+  return decode(match[1] ?? match[2] ?? match[3] ?? '');
+}
+
+function sections(html) {
+  // Recorre las etiquetas <section> respetando comillas: un `>` dentro de un
+  // atributo no cierra la etiqueta. El regex anterior perdía la lámina 18
+  // (`data-key=">"`) y daba por bueno un título con dos puntos.
+  const out = [];
+  const re = /<section\b/gi;
+  let match;
+  while ((match = re.exec(html))) {
+    let i = re.lastIndex;
+    let quote = null;
+    while (i < html.length) {
+      const ch = html[i];
+      if (quote) {
+        if (ch === quote) quote = null;
+      } else if (ch === '"' || ch === "'") {
+        quote = ch;
+      } else if (ch === '>') {
+        break;
+      }
+      i += 1;
+    }
+    const tag = html.slice(match.index, i + 1);
+    const close = html.indexOf('</section>', i + 1);
+    const inner = html.slice(i + 1, close === -1 ? html.length : close);
+    out.push({ tag, inner });
+    re.lastIndex = close === -1 ? html.length : close + '</section>'.length;
+  }
+  return out;
+}
+
+function visibleFromSection(inner) {
+  const h2 = inner.match(/<h2\b[^>]*>([\s\S]*?)<\/h2>/i);
+  let sub = '';
+  for (const p of inner.matchAll(/<p\b[^>]*class="([^"]*)"[^>]*>([\s\S]*?)<\/p>/gi)) {
+    const text = stripHtml(p[2]);
+    if (/\b(?:sub|ed-context)\b/.test(p[1]) || (/\bstatement\b/.test(p[1]) && text.length <= 140)) {
+      sub = text;
+      break;
+    }
+  }
+  return { title: h2 ? stripHtml(h2[1]) : '', sub };
+}
+
 function canonicalTitles(deck) {
   const html = readFileSync(deck.htmlFile, 'utf8');
-  return [...html.matchAll(/<section\b[^>]*class="[^"]*\bslide\b[^"]*"[^>]*>/g)].map((match, i) => {
-    const tag = match[0];
-    const title = decode((tag.match(/\bdata-title="([^"]*)"/) || [])[1]);
-    const key = decode((tag.match(/\bdata-key="([^"]*)"/) || [])[1]);
-    return { number: i + 1, key, title, sub: '', type: '' };
-  });
+  return sections(html)
+    .filter(({ tag }) => attr(tag, 'class').split(/\s+/).includes('slide'))
+    .map(({ tag, inner }, i) => {
+      const fromHtml = visibleFromSection(inner);
+      const key = attr(tag, 'data-key');
+      const dataTitle = attr(tag, 'data-title');
+      // Se audita lo que se ve. Si no hay <h2> (portada, declaraciones), se
+      // omite: `data-title` es una etiqueta interna y puede diferir del copy.
+      return { number: i + 1, key, title: fromHtml.title, sub: fromHtml.sub, type: '', dataTitle };
+    })
+    .filter((row) => row.title);
 }
 
 function main() {
@@ -121,7 +181,7 @@ function main() {
   for (const deck of decks) {
     if (deck.canonical) {
       for (const row of canonicalTitles(deck)) {
-        all.push(...issuesFor(`${deck.number}-${deck.slug}`, row.number, row.key, 'data-title', row.title, row.sub, row.type));
+        all.push(...issuesFor(`${deck.number}-${deck.slug}`, row.number, row.key, 'visible', row.title, row.sub, row.type));
       }
       continue;
     }

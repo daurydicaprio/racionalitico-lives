@@ -56,8 +56,10 @@ está calibrado. Si el texto no se lee sin acercarse, no es texto: es ruido.
   lámina, no el atributo `font-size`. El audit multiplica el `font-size` por la
   escala del `getScreenCTM()`: un `10.5` dentro de un `viewBox` de 800 que se
   dibuja a 1120 px mide 14.7 px reales, no 10.5.
-- La auditoría excluye SVG por defecto. Para revisarlo:
-  `npm run legibility:audit -- 002 --include-svg`.
+- La auditoría excluye SVG por defecto para no mezclar chrome con datos. Para
+  revisar etiquetas, leyendas y números dentro de gráficos:
+  `npm run legibility:audit -- 002 --include-svg`. `--strict` hace lo mismo y
+  además falla el comando si hay cualquier hallazgo: úsalo en CI.
 
 ## Cómo medir
 
@@ -71,7 +73,7 @@ npm run legibility:audit -- --all
 # Otro umbral
 npm run legibility:audit -- 002 --threshold 14
 
-# Salida JSON o fallo en CI
+# Salida JSON o fallo en CI (incluye SVG y exige 0)
 npm run legibility:audit -- 002 --json
 npm run legibility:audit -- 002 --strict
 ```
@@ -82,7 +84,7 @@ animaciones y excluye las fuentes al pie y el chrome.
 
 ## Baseline actual
 
-A 3 de diciembre de 2026, los cinco decks tienen **0 textos funcionales por
+A 4 de diciembre de 2026, los cinco decks tienen **0 textos funcionales por
 debajo de 12 px** a 1366×768, excluyendo fuentes al pie y SVG:
 
 | Deck | Hallazgos <12 px |
@@ -94,7 +96,7 @@ debajo de 12 px** a 1366×768, excluyendo fuentes al pie y SVG:
 | 005-muertes-accion-policial-rd | 0 |
 
 Con `--include-svg` la medición es efectiva: multiplica el `font-size` del
-`viewBox` por la escala con que se dibuja. A 3 de diciembre de 2026 los cinco
+`viewBox` por la escala con que se dibuja. A 4 de diciembre de 2026 los cinco
 decks están en 0 también dentro de los gráficos:
 
 | Deck | Hallazgos SVG <12 px |

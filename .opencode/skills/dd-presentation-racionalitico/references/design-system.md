@@ -79,11 +79,13 @@ sobra texto o sobra un elemento. El espacio no se rellena: se respeta.
 | Subtítulo | `.sub` | `var(--fs-sub)` | 500 | `var(--lh-body)`; opacity .74; mt `--space-1`; max `--measure-sub` |
 | Footnote | `.footnote` | `var(--fs-foot)` | normal | muted; mt `--space-4`; max 102ch |
 | Cifra | `.big-num` | `clamp(2.4rem, 4.5vw, 4rem)` | 900 | tabular-nums; −.04em |
-| Mono | `.mono` | hereda | — | JetBrains Mono, ui-monospace |
+| Mono | `.mono` | hereda | — | `ui-monospace`, `SFMono-Regular`, Consolas, monospace |
 
-Familias declaradas: `"Inter", "Segoe UI", system-ui, -apple-system, sans-serif`
-y `"JetBrains Mono", ui-monospace, monospace`. **No se cargan**; el deck usa el
-fallback del sistema. Ver audit P0-6.
+Familias: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` y
+`ui-monospace, "SFMono-Regular", Consolas, monospace`. El deck es offline y no
+carga fuentes: el stack del sistema es explícito para que el render sea
+predecible. Si se embeben subsets woff2, se declaran con `@font-face` y se
+prueba el peso 850/900 en el equipo del live.
 
 Reglas:
 
@@ -94,6 +96,11 @@ Reglas:
   elimina o se cambia el gráfico. Ver `legibilidad.md`.
 - Los títulos no deben pasar de 2 líneas; `.title` está limitado a 32ch.
 - `.big-num` siempre con unidad y periodo cuando aplique.
+- **Unidad consistente dentro de un bloque.** En un ledger o tabla con
+  decimales se usa `MM` (millones) en todas las celdas; en titulares y
+  comparaciones se usa `B` (miles de millones). No se mezcla `M`, `MM` y `B` en
+  la misma fila. Ejemplo: `RD$98,132.8 MM` → `RD$118,000–121,000 MM` →
+  `RD$331.5 MM`; el remate puede decir `~RD$170B`.
 
 ### 3.1 Reglas de lectura (no negociables)
 
@@ -174,9 +181,12 @@ El `font-size` inline (2.3–2.8rem) varía por lámina. Estandarizar en
 ritmo. El énfasis va en `<span class="accent">`; el remate puede ir en
 `<span class="muted">`.
 
-### 5.4 Regla roja
-`.red-rule`: 48×4 px, centrada, `margin: 22px auto 0`. Se usa como cierre
-visual en 01, 07, 10.
+### 5.4 Sin líneas decorativas
+
+No existe `.red-rule` ni ningún separador ornamental. La jerarquía se construye
+con tamaño, peso, color y espacio. Las reglas horizontales de una tabla de datos
+sí se permiten porque son lectura, no decoración. Si un shell legado conserva
+`.red-rule`, se elimina en la siguiente pasada; no se reutiliza.
 
 ### 5.4b Texto enriquecido en el spec
 
@@ -361,7 +371,8 @@ en acento.
 ### 5.15 Factura personal (`.invoice-grid` / `.invoice`)
 Dos columnas: tarjeta de factura a la izquierda, lectura grande a la derecha.
 La tarjeta usa `--surface`, radio 14, cabecera con borde inferior grueso y filas
-mono de tres columnas (concepto, tarifa, monto). El total va en 900.
+mono de tres columnas (concepto, tarifa, monto). El total va en 900 y en
+`--accent`; al entrar, sube con `count-up`.
 
 ```html
 <div class="invoice-grid anim d1">
@@ -369,7 +380,10 @@ mono de tres columnas (concepto, tarifa, monto). El total va en 900.
     <div class="invoice-head"><strong>MI FACTURA</strong><span>31 DÍAS · NOV 2026</span></div>
     <div class="invoice-row"><span>Cargo fijo</span><span>—</span><span>RD$127.83</span></div>
     …
-    <div class="invoice-total"><span>TOTAL</span><b>RD$2,950.03</b></div>
+    <div class="invoice-total"><span>TOTAL</span>
+      <b class="count-up count-up--accent" data-countup data-to="2950.03"
+         data-decimals="2" data-prefix="RD$" data-final="RD$2,950.03"
+         data-dur="1700">RD$2,950.03</b></div>
   </div>
   <div class="invoice-side">…</div>
 </div>
@@ -381,13 +395,16 @@ mono de tres columnas (concepto, tarifa, monto). El total va en 900.
 - La lámina 26 usa la factura de **355 kWh**: cargo fijo RD$127.83; tramos
   RD$6.17 / RD$8.71 / RD$13.04; total RD$2,950.03; sin subsidio RD$5,572.77;
   subsidio RD$2,622.74 (47.1 %); promedio RD$8.31/kWh.
+- La columna derecha se reduce a: “COSTO SIN SUBSIDIO” en gris, cifra
+  RD$5,572.77 en gris y barra 52.9 / 47.1 con los dos montos debajo. **No**
+  lleva dona ni párrafo explicativo: el total rojo es el protagonista.
 - Bajo el título va un `.sub` con `Noviembre 2026`, antes de la tarjeta.
-- La lámina 27 añade la serie mensual (ene–nov 2026) en barras verticales con
+- La lámina 30 añade la serie mensual (ene–nov 2026) en barras verticales con
   la línea de pagos encima; ver §5.23.
 
 ### 5.16 Ledger de datos (`.ledger`)
 Tres celdas con borde superior; la primera puede ir en acento. Sirve para
-acumulado / proyección / promedio diario (lámina 34).
+acumulado / proyección / promedio diario (lámina 38).
 
 ```html
 <div class="ledger anim d1">
@@ -406,19 +423,24 @@ acumulado / proyección / promedio diario (lámina 34).
 
 ### 5.17 Tarjetas de precio (`.price-grid` / `.price-card`)
 Dos tarjetas con borde superior de 3 px; la de acento usa `--accent`. Cifra
-grande, delta mono y una nota de una línea. **Sin uso en el deck de 47
+grande, delta mono y una nota de una línea. **Sin uso en el deck de 50
 láminas**: la comparación de precios de combustibles se resolvió con tabla y
-KPI strip (lámina 31). Se conserva como receta para otros decks.
+KPI strip (lámina 35). Se conserva como receta para otros decks.
 
 - `.price-num`: `clamp(2.8rem, 5.4vw, 4.8rem)`, 900, line-height .92.
 - `.price-delta`: mono 800, `--text`.
 - `.price-note`: `--muted`, 1.35 de interlineado.
 
 ### 5.18 Barras grandes para % del PIB (`.hbar--lg`)
-Variante de `.hbars` para comparar magnitudes macro (lámina 36):
+Variante de `.hbars` para comparar magnitudes macro (lámina 40):
 `grid-template-columns: minmax(150px, .95fr) minmax(0, 2.6fr) minmax(120px, auto)`.
 Etiqueta 0.95–1.1rem, track 16–22 px, valor 1–1.25rem. La escala se fija al
 rubro mayor (4.2% del PIB) y los demás se dibujan en proporción.
+
+La misma variante sirve para la comparación regional (lámina 27): escala fija a
+la tarifa mayor (El Salvador), RD en `--accent` y el % del ingreso en la
+leyenda de cada fila. El país propio siempre va en acento; el resto en
+`--muted` o `--text`, sin colores por país.
 
 ### 5.19 Variantes sin línea
 Para las láminas rediseñadas se evita la regla roja lateral. Usar:
@@ -443,25 +465,34 @@ Cuando una lámina cambia el fondo a color, el color debe llegar a los cuatro
 bordes del viewport, no quedar como un recuadro dentro de la lámina. Hoy solo
 la usa la lámina 19 (`?`, COVID). La llamada a la
 reflexión (40) se queda en versión clara porque tiene tres métricas y un
-footnote: el panel rojo la apretaría.
+footnote: el panel la apretaría.
 
 ```html
-<section class="slide slide--stmt slide--panel" data-key="5" data-title="…">
+<section class="slide slide--stmt slide--panel" data-key="?" data-title="…">
   <div class="stmt stmt--panel">…</div>
 </section>
 ```
 
-- `.slide--panel { background: var(--accent); }` — la `<section>` ya es
-  `position:absolute; inset:0`, así que el color cubre también el área del
-  chrome.
+- En tema oscuro: `background: var(--accent)` (rojo) con tinta `#111`.
+- En tema claro se invierte: `background: #111` con tinta `#F9F9F9` y el
+  remate `.ink` en `--accent`. No dejar una lámina de panel solo en oscuro.
 - `.slide--panel .stmt--panel` es transparente, sin radio y conserva solo su
   padding para mantener la posición del contenido.
+- Las métricas del panel usan `--panel-card` y
+  `--panel-ink`; no fijar `#111` ni `rgba(255,255,255,…)` a mano. Sin bordes
+  de colores distintos: un solo fondo translúcido por tarjeta.
 - El script alterna `body.on-accent` en `goTo()` según
   `slides[current].classList.contains('slide--panel')`. Ese estado invierte el
   chrome (barra de progreso, contador, botones, dots, hints y `kbd`) a `#111`
-  y cambia el logo a su variante oscura para que se lea sobre rojo.
+  en oscuro y a `#F9F9F9` en claro, y cambia el logo a la variante que
+  corresponda.
 - No usar un `background` de acento en un `div` interno: siempre en la
   `<section>` y con la clase `slide--panel`.
+
+**Encabezado centrado (26).** Para centrar título y bajada, `text-align:center`
+en el contenedor no basta si el subtítulo tiene `max-width`: la caja sigue
+pegada a la izquierda. Añadir `margin-inline: auto` al subtítulo. La tarjeta y
+las barras de la lámina siguen alineadas a la izquierda.
 
 ### 5.21 Tarjetas de decisión (`.choice-grid` / `.choice`)
 Estilo aprobado de la lámina 13 (`8`, Dilema 2020): dos opciones enfrentadas,
@@ -718,18 +749,17 @@ Puente mono entre los cuatro pasos del precio:
 - Resultados en `--accent` 900; operadores en `--muted`.
 - Debe caber en una línea a 1366×768; si no, permitir `flex-wrap`.
 
-### 5.32 Donut dentro de la factura (24)
-Donut pequeño (76×76, `viewBox 0 0 100 100`, r=40, C=251.3) junto a la cifra
-que cubre el Estado.
+### 5.32 Donut dentro de la factura (retirada)
+La lámina 26 usaba un donut de 76×76 para codificar el 47.1 %. En la revisión de
+diciembre se sustituyó por una **barra 52.9 / 47.1** con los dos montos debajo,
+porque el total rojo ya es el protagonista y el donut competía con él.
 
-- Arco: `stroke-dasharray="118.4 251.3"` = 47.1 %; `stroke-linecap: round`;
+- Se conserva la receta para otros decks: `viewBox 0 0 100 100`, r=40, C=251.3,
+  arco `stroke-dasharray="118.4 251.3"`, `stroke-linecap: round`,
   `transform="rotate(-90 50 50)"`.
-- Anillo de fondo `--border`, arco `--accent`; texto central 18 px/900 en
-  `--accent`.
-- `.donut-seg` con `--len: 118.4` y `--d: .2s`.
-- No añadir un segundo arco: el donut solo codifica 47.1 %.
+- No reintroducir el donut en 26 sin quitar la barra.
 
-### 5.33 Línea indexada 2019 = 100 (26)
+### 5.33 Línea indexada 2019 = 100 (31)
 Dos series en la misma escala sin ejes duales: dólar (117) y kWh comprado (123).
 
 - `viewBox="0 0 800 250"`; eje 80–140 con cuatro guías punteadas.

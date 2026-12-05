@@ -1,9 +1,10 @@
 # Auditoría del deck — Sector Eléctrico RD (2019–2026)
 
-Estado: **45 láminas** en el HTML canónico (snapshot de nov 2026; el deck actual tiene **47**), un archivo, sin dependencias. La
-base técnica es sólida; los problemas abiertos se concentran en **legibilidad
-en proyector**, **consistencia de escalas SVG**, **navegación táctil** y
-**precisión de alcance de algunas cifras**.
+Estado: **50 láminas** en el HTML canónico (dic 2026), un archivo, sin dependencias. La
+base técnica es sólida; los problemas abiertos se concentran en **navegación
+táctil**, **fallback sin JavaScript** y **pulido de mantenibilidad**. La
+legibilidad y la integridad de las cifras quedaron cerradas en la pasada de
+diciembre.
 
 Severidad:
 
@@ -11,16 +12,33 @@ Severidad:
 - **P1** — confunde o debilita el argumento. Corregir en la siguiente pasada.
 - **P2** — pulido, mantenibilidad y extras.
 
-> **Nota de vigencia (dic 2026):** esta auditoría documenta la versión de
-> **45 láminas** (nov 2026). El deck actual tiene **47**: se añadieron la
-> posverdad (**06 `j`**) y el barrio (**21 `u`**). Las referencias de lámina de
-> este documento corresponden a la versión de 45; para el estado actual manda
-> `deck-map.md`. Se conservaron las piezas fundamentales: **35 `s` Amortiguar**,
-> **37 `,` Equivalencia Obras**, **38 `@` Reclamos** y **39 `&` Analogía
-> Restaurante**. El segmento **Toy' Jalto + posverdad** va en **04 `¬`**,
+> **Nota de vigencia (dic 2026):** el deck tiene **50 láminas**. Las secciones
+> P0/P1/P2 de abajo conservan el diagnóstico original de la versión de 45
+> láminas (nov 2026) como registro histórico; la tabla «Estado actual» manda
+> para la versión vigente. Se añadieron la posverdad (**06 `j`**), el barrio
+> (**21 `u`**), la comparación regional (**27 `5`** y **28 `6`**), el
+> contrafactual de cobranza (**29 `_`**) y la inversión en refinería
+> (**33 `*`**). El segmento **Toy' Jalto + posverdad** va en **04 `¬`**,
 > **05 `§`** y **06 `j`** con `.slide--noir`, y **se invierte con el tema**.
 
-## Estado de resolución
+## Estado actual (dic 2026)
+
+| Área | Estado | Evidencia |
+|---|---|---|
+| Láminas y teclas | Resuelto | 50 láminas; contador `01 / 50`; modal y rangos sincronizados; `check-deck` sin errores estructurales. |
+| Títulos | Resuelto | `title:audit` lee el `<h2>` visible; 0 hallazgos. Sin dos puntos, sin dobles preguntas. |
+| Legibilidad | Resuelto | `legibility:audit --strict` en 0 a 1366×768; piso de 12 px. |
+| Tipografía | Resuelto | Se eliminaron `Inter` y `JetBrains Mono` no cargados; el deck usa el stack del sistema de forma explícita. |
+| Integridad de cifras | Resuelto | Subsidio total ~RD$170B (eléctrico ~RD$121B + combustibles ~RD$50B ≈ 171B); reclamos sobre 3.03M facturados; 19/100 puntos para `<20%`; suma y denominadores consistentes. |
+| Comparación regional | Resuelto | Tabla de 355 kWh: tarifa, energía, vs. RD y peso en el ingreso de 7 países; RD en acento; Venezuela como caso aparte. Fuente en `FUENTES.md` §18. |
+| Tema y paneles | Resuelto | La lámina 19 invierte fondo y tinta con el tema; métricas con un solo fondo translúcido y chrome claro/oscuro coherente. |
+| Contrafactual y refinería | Resuelto | Serie de pérdida total 2019/2020/2026; cuatro choques; capex US$3.6–6.0B, demanda +2.1%/año y 7.8 años de subsidio. Fuente en `FUENTES.md` §19–§20. |
+| Gráficos | Resuelto | Timelines proporcionales con corte explícito; proyección con leyenda sólido/punteado; composición 79/21 en vez de una línea de WTI irrelevante. |
+| Líneas decorativas | Resuelto | `.red-rule` eliminada de 01 y 40; kicker `REFLEXIÓN` eliminado. |
+| Navegación táctil | Abierto | P0-3. |
+| Fallback sin JS | Abierto | P1-11. |
+
+## Estado de resolución (snapshot 45 láminas)
 
 | ID | Estado | Nota |
 |---|---|---|
@@ -28,9 +46,9 @@ Severidad:
 | P0-2 | Resuelto | `--accent-text` para texto pequeño; AA en dark y light. |
 | P0-3 | Abierto | Sin navegación táctil; el deck asume teclado. |
 | P0-4 | Resuelto | `.svg-line-dashed` para series secundarias. |
-| P0-5 | Parcial | Mayoría en viewBox 800; quedan 120 (vasos 10), 640 (mapa 15), 300 (29), 900 (30) y 150 (donuts 36). El checker avisa `spread 2.61`. |
-| P0-6 | Abierto | Inter/JetBrains Mono siguen sin cargarse; warning del checker. |
-| P0-7 | Resuelto | Footnotes de alcance en 34; `RD$98.1B` = ejecución eléctrica, `RD$118–121B` = cierre eléctrico, `RD$160–170B` = eléctrico + combustibles. |
+| P0-5 | Mitigado | Mayoría en viewBox 800; excepciones documentadas (120 vasos, 640 mapa, 300 mini gráfico, 900 serie larga, 150 donuts). `legibility:audit --include-svg` mide el tamaño efectivo y está en 0; el checker mantiene el aviso estático `spread 2.61`. |
+| P0-6 | Resuelto | Se eliminaron `Inter` y `JetBrains Mono` no cargados; el stack del sistema es explícito y el checker ya no advierte. |
+| P0-7 | Resuelto | Footnotes de alcance en 34; `RD$98,132.8 MM` = ejecución eléctrica, `RD$118,000–121,000 MM` = cierre eléctrico, `~RD$170B` = eléctrico + combustibles. |
 | P1-1 | Resuelto | Serie de pérdidas con 8 años y eje explícito. |
 | P1-2 | Resuelto | La equivalencia de obras se restauró en 37; el Metro vive en 41 con lectura de costo. |
 | P1-3 | Resuelto | Serie de importaciones con línea base y footnote. |
@@ -40,13 +58,40 @@ Severidad:
 | P1-7 | Abierto | La tabla maestra (09) sigue densa; es intencional. |
 | P1-8 | Resuelto | Énfasis simétrico en las comparaciones. |
 | P1-9 | Resuelto | Los donuts de 36 codifican proporciones reales; la analogía de 37 usa una rejilla de 100 iconos. |
-| P1-10 | Mitigado | Contador y modal hardcodeados a 45; `check-deck.mjs` los valida. |
+| P1-10 | Resuelto | Contador y modal generados desde `slides.length`; `check-deck.mjs` los valida contra 47. |
 | P1-11 | Abierto | Sin fallback si falla JavaScript. |
 | P1-12 | Resuelto | Daggers eliminados; footnotes en texto plano. |
 | P1-13 | Resuelto | Galones mensuales con serie DGII, no promedio diario fijo; tabla `monthly` parametrizada y con checks de aritmética/variación. |
 | P2-7 | Resuelto | `prefers-reduced-motion` deja todo en estado final y elimina los bucles. |
 | P2-12 | Resuelto | Stagger con `--d` en barras, hbars, puntos, donas y vasos. |
 | P2-24 | Resuelto | Un bucle por lámina, solo en `.slide.active`; `A` pausa/reanuda. |
+
+> **Pasada dic 2026 (comparación regional, contrafactual y refinería):** se
+> añadieron **27 `5` La luz en la región**, **28 `6` Pérdidas y apagones**,
+> **29 `_` Contrafactual de cobranza** y **33 `*` Refinar todo el combustible**;
+> el deck pasó de 46 a 50 láminas y se actualizaron contador, modal, comentarios
+> y rangos. La **26** se simplificó: total en rojo con `count-up`, “costo sin
+> subsidio” en gris y barra 52.9/47.1, sin dona ni párrafo explicativo. Se
+> unificaron las cifras de refinería de **32** y **33** (145–150k bpd;
+> US$3.6–6.0B; 5–7 años). Se corrigieron 8 etiquetas de 0.72 a 0.75 rem y tres
+> textos SVG de 10.5 a 12 px; `title:audit` y `legibility:audit --strict` en 0.
+> QA visual 1366×768 y 1920×1080, light y dark, en 26, 27, 28, 29 y 33: sin
+> overflow. `FUENTES.md` añade §18–§20.
+
+> **Pasada dic 2026 (integridad de cifras y gráficos):** se corrigieron los
+> títulos con dos puntos (13, 14, 18, 23, 24, 31, 37, 42, 44) y el auditor de
+> títulos pasó a leer el `<h2>` visible con un parser que respeta comillas. Se
+> unificó el subsidio total en **~RD$170B** (eléctrico ~RD$121B + combustibles
+> ~RD$50B ≈ 171B) en 34, 35, 36, 41, 44 y FUENTES. Se corrigió el promedio
+> diario a **RD$331.5 MM** (98,132.8 ÷ 296) y se documentó la discrepancia con
+> el titular de prensa. La lámina 38 pasó a **3.03M clientes facturados**, 42 a
+> **19/100 puntos** para `<20%`, y 41 se rescaló al nuevo total. Las timelines
+> 12 y 18 se reconstruyeron con distancia proporcional y corte explícito; 29
+> cambió la línea de WTI por una composición 79/21; 31 añadió leyenda
+> sólido/punteado; 08 corrigió la aritmética del aire (625 W × 8 h × 30 ≈ 150
+> kWh). Se eliminaron `.red-rule` (01, 40) y el kicker `REFLEXIÓN` (40). QA:
+> títulos 0, legibilidad 0 con SVG, checker sin errores; queda solo el aviso
+> estático de escalas SVG.
 
 > **Pasada nov 2026 (reducción 69 → 45):** se eliminaron 22 láminas repetidas y
 > se fusionó su dato secundario en las supervivientes; una segunda pasada retiró
@@ -108,31 +153,29 @@ Severidad:
 - **Dónde:** `viewBox` de 120 a 900 con `width="100%"` y `max-width` variable.
 - **Evidencia:** el checker reporta `spread 2.61`: 120→160 px (1.33×),
   800→1120 px (1.40×), 640→1400 px (2.19×), 300→1120 px (3.73×),
-  900→1120 px (1.24×). Un texto de 12 px se ve a ~17 px en unas láminas y a
-  ~12 px en otras.
-- **Impacto:** inconsistencia visual al pasar de una línea a una de barras;
-  algunas etiquetas quedan demasiado pequeñas.
-- **Fix:** estandarizar `viewBox="0 0 800 H"` y contenedor `max-width: 1000px`.
-  Recalcular x y anchos con `x' = x * 800 / W`. Excepciones documentadas: mapa
-  (ilustración, 640), 29 (mini gráfico 300) y 30 (serie larga 900). Si se
-  mantienen, igualar el `max-width` al ancho del `viewBox` para escala 1.0.
+  900→1120 px (1.24×). El cálculo del checker es estático y en algunos casos
+  sobreestima el ancho real (el mini gráfico de 29 vive en una columna de
+  ~300 px, no de 1120).
+- **Estado:** mitigado. `legibility:audit --include-svg` mide el tamaño
+  efectivo con `getScreenCTM()` y está en **0 hallazgos** a 1366×768. El aviso
+  del checker se conserva como señal de consistencia, no como bloqueo.
+- **Fix pendiente (P2):** si se quiere silenciar el aviso, igualar el
+  `max-width` del contenedor al ancho del `viewBox` o enseñar al checker a leer
+  `grid-template-columns`. No bajar `font-size` para “cuadrar” la escala.
 - **Nota:** el mapa de 15 es una ilustración, no un gráfico de datos; no
   necesita la misma escala tipográfica. Los donuts de 36 son pequeños por
   diseño.
 
 ### P0-6 · Inter y JetBrains Mono no se cargan
-- **Dónde:** `font-family` declara `"Inter"` y `"JetBrains Mono"`, pero no hay
-  `@font-face`, `<link>` ni fuente embebida.
-- **Evidencia:** el navegador cae a `Segoe UI`/`system-ui` y `ui-monospace`.
-  Además se piden pesos `850` y `900`, que muchos fallbacks no tienen.
-- **Impacto:** la identidad tipográfica no es la diseñada; el render cambia
-  entre el laptop de ensayo y el del live.
-- **Fix:** decidir una de dos:
-  - **Offline estricto:** quedarse con el stack del sistema y normalizar pesos a
-    700/800; probar en el equipo real del live.
-  - **Fidelidad de marca:** embeber subsets woff2 de Inter y JetBrains Mono en
-    base64 (mantiene el archivo único; suma ~50–80 KB).
-  No usar Google Fonts: rompe el requisito offline.
+- **Dónde:** `font-family` declaraba `"Inter"` y `"JetBrains Mono"`, pero no
+  había `@font-face`, `<link>` ni fuente embebida.
+- **Estado:** resuelto. Se eliminaron las familias no cargadas y el stack es
+  explícito: `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif` y
+  `ui-monospace, "SFMono-Regular", Consolas, monospace`. El archivo sigue
+  offline y el checker ya no advierte.
+- **Decisión de marca:** si más adelante se quiere fidelidad tipográfica,
+  embeber subsets woff2 en base64 (~50–80 KB) y volver a declarar las familias.
+  No usar Google Fonts.
 
 ---
 
@@ -146,13 +189,14 @@ Severidad:
   láminas; (c) añadir una leyenda de filas resaltadas (“años bisagra”).
 
 ### P1-10 · Contador y modal hardcodeados
-- **Dónde:** `<span id="slideCounter">01 / 45</span>` y
-  `Atajos del deck (45 láminas)` + rangos de teclas.
-- **Estado:** sincronizado a 45 y validado por `scripts/check-deck.mjs`.
-- **Problema:** si se agrega/quita una lámina, quedan desincronizados hasta que
-  se actualizan a mano.
-- **Fix:** generar el texto del modal desde `slides.length` y los rangos desde
-  `data-key`; mientras tanto, actualizar ambos y verificarlos con el checker.
+- **Dónde:** `<span id="slideCounter">01 / 50</span>` y
+  `Atajos del deck (50 láminas)` + rangos de teclas.
+- **Estado:** resuelto en la pasada dic 2026: el contador y el modal se generan
+  desde `slides.length`; `scripts/check-deck.mjs` los valida contra 50.
+- **Problema histórico:** si se agrega/quita una lámina, quedan desincronizados
+  hasta que se actualizan a mano.
+- **Fix:** mantener la generación desde `slides.length` y los rangos desde
+  `data-key`; no volver a escribir los números a mano.
 
 ### P1-11 · Sin fallback si falla JavaScript
 - **Dónde:** `body { cursor: none }`, `.chrome { opacity: 0 }`, navegación solo
@@ -163,13 +207,14 @@ Severidad:
   y un aviso “Activa JavaScript para navegar”.
 
 ### P1-13 · Alcance del subsidio en tres cifras
-- **Dónde:** 34 (`RD$98.1B` y `RD$118–121B`), 35 y 41 (`RD$160–170B`).
-- **Estado:** mitigado con footnotes; el alcance está escrito.
-- **Riesgo:** un oponente puede citar `RD$98.1B` contra `RD$160–170B` sin leer
-  el footnote. Al hablar, decir siempre “eléctrico” vs “eléctrico +
-  combustibles”.
-- **Fix:** si se quiere cerrar del todo, añadir un mini-gráfico de composición
-  en 34 (eléctrico vs combustibles) sin sumar una lámina.
+- **Dónde:** 34 (`RD$98,132.8 MM` y `RD$118,000–121,000 MM`), 35, 36, 41 y 44
+  (`~RD$170B`).
+- **Estado:** resuelto. El total combinado es `~RD$170B` (eléctrico ~RD$121B +
+  combustibles ~RD$50B ≈ RD$171B, redondeado). Todas las láminas usan la misma
+  cifra y el footnote muestra la suma.
+- **Riesgo residual:** al hablar, decir siempre “eléctrico” vs “eléctrico +
+  combustibles”; no mezclar la ejecución parcial (`RD$98,132.8 MM`) con el
+  cierre anual (`~RD$121B`).
 
 ### P1-14 · Metro: dos series que no cuadran
 - **Dónde:** 17 (L2C RD$32.3B) y 41 (L1+L2A US$1,575M ≈ RD$126B hoy).
@@ -188,20 +233,20 @@ Severidad:
   clientes residenciales” y no dar porcentaje.
 
 ### P1-16 · Serie semanal de gasolina con vacíos
-- **Dónde:** 31.
+- **Dónde:** 36.
 - **Problema:** faltan semanas feb–abr; la línea conecta observaciones
   publicadas sin interpolar.
 - **Fix:** mantener la nota; si se quiere una serie continua, usar solo meses
   con dato o marcar los huecos con puntos abiertos.
 
 ### P1-17 · Factura de junio 2026 con solape
-- **Dónde:** 25.
+- **Dónde:** 30.
 - **Problema:** el período declarado se solapa con mayo.
 - **Fix:** mantener la advertencia en el footnote; no presentar la serie como
   medida perfecta.
 
 ### P1-18 · Rangos de consumo por ingreso sin fuente oficial
-- **Dónde:** 24.
+- **Dónde:** 26.
 - **Problema:** 300–500 kWh es una referencia aproximada, no estadística 2026.
 - **Fix:** mantener la nota “rangos aproximados de referencia”; si aparece una
   encuesta oficial, actualizar `FUENTES.md` y la lámina.
@@ -246,7 +291,7 @@ Severidad:
 3. Añadir footnote `†` en 21 si queda algún dagger.
 4. Igualar `max-width` de los SVG al ancho de su `viewBox` (fix rápido de P0-5).
 5. Ejecutar `node .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs decks/001-sector-electrico/racionalitico-sector-electrico.html` y dejar el reporte en cero errores.
-6. Verificar `4` abre 10 (`10 / 45`) y `=` abre 45 (`45 / 45`).
+6. Verificar `4` abre 10 (`10 / 50`) y `=` abre 50 (`50 / 50`).
 
 ## Preguntas abiertas
 

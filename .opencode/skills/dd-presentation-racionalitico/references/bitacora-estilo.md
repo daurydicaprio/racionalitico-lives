@@ -284,3 +284,127 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   el mapa y los gráficos son piezas reutilizables, no copias.
 - **Regla:** `SKILL.md` §3 reglas 9 y 33–35, §3.1, §4, §8; `design-system.md`
   §5.11, §5.24 y §5.24b; `visual-library.md`; esta bitácora.
+
+---
+
+## 2026-12-04 — Integridad de cifras, títulos y gráficos (001)
+
+- **Deck:** 001 Sector Eléctrico, 47 láminas.
+- **Títulos:** el auditor leía `data-title` con un regex que cortaba la etiqueta
+  en `data-key=">"` y no veía el `<h2>` renderizado. Se cambió a un parser de
+  `<section>` que respeta comillas y audita el texto visible. Aparecieron 9
+  títulos con dos puntos (13, 14, 18, 23, 24, 31, 37, 42, 44); se reescribieron
+  en voz llana. El auditor queda como puerta: 0 hallazgos.
+- **Subsidio:** convivían `RD$98.1B`, `RD$118–121B`, `RD$160–170B` y
+  `RD$165B`. Se fijó el total combinado en `~RD$170B` (eléctrico ~RD$121B +
+  combustibles ~RD$50B ≈ 171B) y se actualizaron 34, 35, 36, 41, 44, `guion.md`
+  y `FUENTES.md`. El promedio diario se corrigió a `RD$331.5 MM`
+  (98,132.8 ÷ 296) y se documentó la discrepancia con el titular de prensa.
+- **Denominadores:** 38 usaba `3.3M` clientes en el título pero `3,033,945`
+  facturados en el cálculo del 3%. El título pasó a `3.03 millones de clientes
+  facturados`. 42 pintaba 20/100 puntos para `<20%`; ahora pinta 19/100.
+- **Timelines:** 12 y 18 espaciaban hitos por igual. Se reconstruyeron con
+  distancia temporal proporcional; la 18 añade un `CORTE` visible y rotula
+  `5 años y 7 meses` para el tramo 2013–2019.
+- **Gráficos que no respondían la pregunta:** 29 usaba una línea de WTI para
+  hablar de refinación; se sustituyó por una barra de composición 79/21
+  (importado refinado vs Refidomsa). 31 añadió leyenda sólido/punteado para la
+  proyección oct–dic. 24 cambió el último punto por una banda 15.8–17.4¢ para
+  2022–26 y rotuló `desde 2019: +22.7%`.
+- **Aritmética:** 08 mostraba `750 W × 8 h × 30 días ≈ 150 kWh`, que da 180.
+  Se corrigió a `625 W` promedio y se explicó el caso de 750 W nominales.
+- **Líneas decorativas:** se eliminó `.red-rule` de 01 y 40, y el kicker
+  `REFLEXIÓN` de 40. La jerarquía queda en tamaño, peso, color y espacio.
+- **Tipografía:** se quitaron `Inter` y `JetBrains Mono` no cargados. El stack
+  del sistema es explícito y el checker ya no advierte. El deck sigue offline.
+- **Auditoría:** `title:audit` 0; `legibility:audit --include-svg` 0;
+  `check-deck` sin errores (queda el aviso estático de escalas SVG, mitigado
+  porque la medición efectiva está en 0).
+- **Motivo:** un deck puede verse bien y aun así contradecirse. La regla no es
+  “que pase el checker”, sino que cada cifra tenga un denominador, una base y
+  un total consistentes en todas sus apariciones.
+- **Regla:** `chart-library.md` §4.1; `design-system.md` §3 y §5.4;
+  `legibilidad.md`; `audit.md`; esta bitácora.
+
+---
+
+## 2026-12-04 — El total sube, la comparación baja y la culpa se reparte (001)
+
+- **Deck:** 001 Sector Eléctrico, 50 láminas.
+- **Factura 26:** el total pasó a rojo y sube con `count-up`
+  (`data-to="2950.03"`, `data-dur="1700"`); el “costo sin subsidio” quedó en
+  gris y la barra 52.9/47.1 sin párrafo explicativo. **Motivo:** el ojo debía
+  aterrizar en lo que paga el usuario y no en una explicación redundante.
+  **Regla:** un solo dato protagonista por tarjeta; el secundario se atenúa, no
+  se elimina.
+- **Comparación regional 27–28:** se usó el mismo patrón `.hbars` para tarifa y
+  pérdidas, con RD en acento. **Motivo:** comparar sin que el lector reaprenda
+  el gráfico; el acento marca la posición propia, no decora.
+  **Regla:** en comparaciones internacionales, el país propio va en acento y el
+  resto en `--muted`/`--text`; el % del ingreso vive en la leyenda de la fila.
+- **Contrafactual 29:** tres preguntas en columnas, no una línea de tiempo.
+  **Motivo:** repartir la culpa sin convertirla en un solo causal;
+  “Toy' Jalto” cierra con PLD y Fuerza del Pueblo. **Regla:** un contrafactual
+  se presenta como pregunta, no como afirmación; la serie del deck manda sobre
+  la cifra de conversación (30.6% → 36.5%, no “~10 puntos”).
+- **Refinería 33:** barra 79/21 + tres tarjetas (capex, demanda, inversión de
+  seguimiento). **Motivo:** traducir una decisión de hace 20 años a una cifra
+  comparable con el subsidio (7.8 años). **Regla:** cuando una lámina cuantifica
+  una inversión, debe incluir el costo de no hacerla y una equivalencia con el
+  gasto corriente.
+- **Consistencia 32/33:** se unificaron consumo (145–150k bpd), importado
+  (115–120k), capex (US$3.6–6.0B) y tiempo (5–7 años). **Motivo:** dos láminas
+  contiguas no pueden dar cifras distintas de la misma refinería.
+  **Regla:** toda cifra que aparezca en dos láminas se define una vez en
+  `FUENTES.md` y se copia; no se recalcula con otro supuesto.
+- **Legibilidad:** 0.72 → 0.75 rem en 8 etiquetas; SVG 10.5 → 12 px en 41.
+  **Motivo:** el piso de 12 px también aplica a etiquetas dentro de SVG.
+  **Regla:** `legibilidad.md`; `legibility:audit --strict` como puerta.
+- **Auditoría:** `title:audit` 0; `legibility:audit --strict` 0; `check-deck`
+  50 láminas sin errores; QA visual de 26, 27, 28, 29 y 33 a 1366×768 y
+  1920×1080, light y dark, sin overflow.
+- **Regla:** `deck-map.md` §1 y §5; `design-system.md` §7; `legibilidad.md`;
+  `chart-library.md`; `audit.md`; esta bitácora.
+
+---
+
+## 2026-12-04 — El panel también cambia de tema y la factura se vuelve tabla (001)
+
+- **Panel 19:** el fondo de acento ahora se invierte con el tema: rojo con tinta
+  `#111` en oscuro, negro con tinta `#F9F9F9` y remate en `--accent` en claro.
+  Las tres métricas usan un solo fondo translúcido (`--panel-card`), sin bordes
+  ni recuadros de colores distintos. **Motivo:** el panel era la única lámina
+  que no respondía al cambio de tema y los recuadros mezclaban tres
+  transparencias. **Regla:** `design-system.md` §5.20; toda lámina con fondo
+  propio debe tener versión clara y oscura.
+- **Título y subtítulo 19:** se corrigió la cronología. La emergencia global
+  duró 3a 3m 5d (30 ene 2020 → 5 may 2023); las restricciones en RD, 1a 10m 28d
+  (19 mar 2020 → 16 feb 2022); el estado de emergencia, 1a 2m 21d. **Motivo:** el
+  subtítulo anterior decía que las restricciones llegaban a mayo 2023, cuando
+  terminaron en febrero 2022. **Regla:** una fecha de cierre no se estira para
+  que combine con el titular; se corrige el titular.
+- **Odebrecht 23:** se añadió una cronología tipográfica 2016 → 2021 → 2024.
+  **Motivo:** la lámina tenía cifras y comparación internacional, pero ninguna
+  forma que mostrara el arco judicial. **Regla:** cuando una lámina denuncia una
+  impunidad, debe mostrar el recorrido, no solo el resultado.
+- **Título 25:** se puso el acento en “precio del kWh”.
+  **Motivo:** el patrón del deck es que el concepto central del titular lleve
+  acento; 25 era el único título grande sin él.
+- **Factura 26:** título y bajada centrados; la tarjeta y la barra siguen
+  alineadas a la izquierda. **Motivo:** el encabezado centrado separa la
+  presentación personal del detalle numérico sin desalinear la tabla.
+  **Regla:** centrar un subtítulo con `max-width` exige `margin-inline: auto`;
+  `text-align: center` solo centra el texto dentro de una caja que sigue
+  pegada a la izquierda.
+- **Región 27:** la comparación pasó de barras de tarifa a una tabla de cinco
+  columnas: país, tarifa, energía de 355 kWh, vs. RD y peso en el ingreso.
+  **Motivo:** el usuario pedía el costo de su factura en cada país y la energía
+  activa relativa, no solo la tarifa. **Regla:** una comparación internacional
+  que involucre una factura concreta se resuelve con tabla, no con barras.
+  La fila de RD usa la energía real de la factura (13.2¢/kWh) y la razón 1.00×;
+  el peso usa la factura total (5.4%).
+- **Auditoría:** `title:audit` 0; `legibility:audit --strict` 0; `check-deck`
+  50 láminas sin errores; QA 19, 23, 25, 26 y 27 a 1366×768 y 1920×1080, light
+  y dark, sin overflow.
+- **Regla:** `deck-map.md` §1 y §5; `design-system.md` §5.20; `audit.md`;
+  `guion.md`; esta bitácora.
