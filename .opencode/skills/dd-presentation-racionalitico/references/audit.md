@@ -1,6 +1,6 @@
 # Auditoría del deck — Sector Eléctrico RD (2019–2026)
 
-Estado: **55 láminas** en el HTML canónico (dic 2026), un archivo, sin dependencias. La
+Estado: **46 láminas** en el HTML canónico (dic 2026), un archivo, sin dependencias. La
 base técnica es sólida; los problemas abiertos se concentran en **navegación
 táctil**, **fallback sin JavaScript** y **pulido de mantenibilidad**. La
 legibilidad y la integridad de las cifras quedaron cerradas en la pasada de
@@ -12,7 +12,7 @@ Severidad:
 - **P1** — confunde o debilita el argumento. Corregir en la siguiente pasada.
 - **P2** — pulido, mantenibilidad y extras.
 
-> **Nota de vigencia (dic 2026):** el deck tiene **55 láminas**. Las secciones
+> **Nota de vigencia (dic 2026):** el deck tiene **46 láminas**. Las secciones
 > P0/P1/P2 de abajo conservan el diagnóstico original de la versión de 45
 > láminas (nov 2026) como registro histórico; la tabla «Estado actual» manda
 > para la versión vigente. Se añadieron la verdad (**04 `¿`**), la posverdad
@@ -28,16 +28,16 @@ Severidad:
 
 | Área | Estado | Evidencia |
 |---|---|---|
-| Láminas y teclas | Resuelto | 55 láminas; contador `01 / 55`; modal y rangos sincronizados (1–10, 11–19, 20–28, 29–37, 38–46, 47–55); `check-deck` sin errores estructurales. |
-| Títulos | Revisar | `title:audit` marca 1 hallazgo: el titular de la lámina 32 `v` usa dos puntos (“Lo que la tabla no muestra: contexto clave”), por copy explícito del autor. El resto cumple. |
+| Láminas y teclas | Resuelto | 46 láminas; contador `01 / 46`; modal y rangos sincronizados (1–10, 11–19, 20–28, 29–37, 38–46); `check-deck` sin errores estructurales. |
+| Títulos | Resuelto | `title:audit` sin hallazgos tras retirar la lámina 32 `v`; los títulos vigentes cumplen la voz llana. |
 | Legibilidad | Resuelto | `legibility:audit --strict` en 0 a 1366×768; piso de 12 px. |
 | Tipografía | Resuelto | Se eliminaron `Inter` y `JetBrains Mono` no cargados; el deck usa el stack del sistema de forma explícita. |
 | Integridad de cifras | Resuelto | Serie de pérdidas corregida contra el MEM de agosto 2026: 2019 29.6%, 2020 36.8%, 2025 41.0%, 2026 39.2% energía / 42.0% caja; costo real 26.0¢ y cascada RD$53.2B. Subsidio total ~RD$170B (eléctrico ~RD$121B + combustibles ~RD$50B ≈ 171B); reclamos sobre 3.03M facturados; 19/100 puntos para `<20%`; suma y denominadores consistentes. |
-| Comparación regional | Resuelto | Tabla de 355 kWh con 15 países: tarifa efectiva, energía en RD$ y US$, vs. RD contra la factura total, salario medio (OIT/ILOSTAT), PIB pc y PIB país 2026 (FMI); peso recalculado sobre el salario; RD en acento; Venezuela excluida por falta de salario comparable. La lámina 32 `v` añade el contexto metodológico (perfil de consumo, umbral de subsidio, tarifa ≠ servicio). Fuente en `FUENTES.md` §18. |
-| Tema y paneles | Resuelto | La lámina 20 invierte fondo y tinta con el tema; la 04 hace lo propio con el panel de la verdad; métricas con un solo fondo translúcido y chrome claro/oscuro coherente. |
+| Comparación regional | Resuelto | Tabla de 355 kWh con 15 países: tarifa efectiva, energía en RD$ y US$, vs. RD contra la factura total, salario medio (OIT/ILOSTAT), PIB pc y PIB país 2026 (FMI); peso recalculado sobre el salario; RD en acento; Venezuela excluida por falta de salario comparable. La lámina 27 `5` añade el contexto metodológico en el pie (perfil de consumo, umbral de subsidio, tarifa ≠ servicio). Fuente en `FUENTES.md` §18. |
+| Tema y paneles | Resuelto | La lámina 19 invierte fondo y tinta con el tema; la 04 hace lo propio con el panel de la verdad; métricas con un solo fondo translúcido y chrome claro/oscuro coherente. |
 | Contrafactual y refinería | Resuelto | Serie de pérdida total 2019/2020/2026 (29.6% / 36.8% / 42.0%); cuatro choques; capex US$3.6–6.0B, demanda +2.1%/año y 7.8 años de subsidio. Fuente en `FUENTES.md` §19–§20. |
 | Gráficos | Resuelto | Timelines proporcionales con corte explícito; proyección con leyenda sólido/punteado; composición 79/21 en vez de una línea de WTI irrelevante. La cascada de 39 usa la serie corregida (RD$53.2B). |
-| Animación de iconos | Resuelto | La figura final de la 48 `&` entra con opacidad y desplazamiento, sin `scale()`; así no se separan cabeza y cuerpo. |
+| Animación de iconos | Resuelto | La figura final de la 39 `&` entra con opacidad y desplazamiento, sin `scale()`; así no se separan cabeza y cuerpo. |
 | Líneas decorativas | Resuelto | `.red-rule` eliminada de 01 y 41; kicker `REFLEXIÓN` eliminado. |
 | Navegación táctil | Abierto | P0-3. |
 | Fallback sin JS | Abierto | P1-11. |
@@ -204,10 +204,10 @@ Severidad:
   láminas; (c) añadir una leyenda de filas resaltadas (“años bisagra”).
 
 ### P1-10 · Contador y modal hardcodeados
-- **Dónde:** `<span id="slideCounter">01 / 55</span>` y
-  `Atajos del deck (55 láminas)` + rangos de teclas.
+- **Dónde:** `<span id="slideCounter">01 / 46</span>` y
+  `Atajos del deck (46 láminas)` + rangos de teclas.
 - **Estado:** resuelto en la pasada dic 2026: el contador y el modal se generan
-  desde `slides.length`; `scripts/check-deck.mjs` los valida contra 55.
+  desde `slides.length`; `scripts/check-deck.mjs` los valida contra 46.
 - **Problema histórico:** si se agrega/quita una lámina, quedan desincronizados
   hasta que se actualizan a mano.
 - **Fix:** mantener la generación desde `slides.length` y los rangos desde

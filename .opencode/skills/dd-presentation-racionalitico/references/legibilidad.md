@@ -77,6 +77,23 @@ está calibrado. Si el texto no se lee sin acercarse, no es texto: es ruido.
   `npm run legibility:audit -- 002 --include-svg`. `--strict` hace lo mismo y
   además falla el comando si hay cualquier hallazgo: úsalo en CI.
 
+## Fusiones y láminas absorbidas
+
+- Cuando dos láminas se fusionan, el dato secundario pasa al footnote, a una
+  tarjeta o a una línea de contexto; **no** se resuelve con una etiqueta más
+  pequeña ni con un segundo gráfico diminuto.
+- El footnote fusionado puede crecer: se permite partirlo en dos líneas o
+  mover el detalle a `FUENTES.md`. Nunca se baja de 11 px.
+- Si la lámina absorbida tenía un gráfico propio, se conserva solo si aporta una
+  lectura nueva; si repite la cifra, se elimina. La regla es una idea por
+  lámina, no un gráfico por dato.
+- Revisa la lámina fusionada a 1366×768: el título, la bajada, las tarjetas y el
+  pie deben seguir sin overflow. Si no cabe, se acorta el copy, no la letra.
+- Caso 001 (55 → 46): 18 absorbe el sobrecosto de Punta Catalina; 32 absorbe la
+  dona 79/21; 39 absorbe la rejilla de reclamos; 27 absorbe el contexto
+  metodológico; 31 absorbe la comparación 2020–2026. Los pies crecieron y se
+  validaron a 12 px.
+
 ## Cómo medir
 
 ```bash
@@ -100,7 +117,7 @@ animaciones y excluye las fuentes al pie y el chrome.
 
 ## Baseline actual
 
-A 4 de diciembre de 2026, los cinco decks tienen **0 textos funcionales por
+A 6 de diciembre de 2026, los decks tienen **0 textos funcionales por
 debajo de 12 px** a 1366×768, excluyendo fuentes al pie y SVG:
 
 | Deck | Hallazgos <12 px |
@@ -112,8 +129,8 @@ debajo de 12 px** a 1366×768, excluyendo fuentes al pie y SVG:
 | 005-muertes-accion-policial-rd | 0 |
 
 Con `--include-svg` la medición es efectiva: multiplica el `font-size` del
-`viewBox` por la escala con que se dibuja. A 4 de diciembre de 2026 los cinco
-decks están en 0 también dentro de los gráficos:
+`viewBox` por la escala con que se dibuja. A 6 de diciembre de 2026 los decks
+están en 0 también dentro de los gráficos:
 
 | Deck | Hallazgos SVG <12 px |
 |---|---:|
@@ -143,3 +160,5 @@ fuentes al pie y el chrome.
 - [ ] Capturas de las láminas de tabla, gráfico y cierre revisadas a 1366×768.
 - [ ] Si cambió una regla, actualiza `design-system.md`, `SKILL.md` y
       `bitacora-estilo.md`.
+- [ ] Si fusionaste láminas, revisa el footnote ampliado a 12 px y confirma que
+      no repite la bajada ni el remate.

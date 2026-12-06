@@ -272,9 +272,9 @@ negativo igual al primer arco.
 Circunferencias usadas: r=72 → **452.4**; r=82 → **515.2**.
 
 Regla: un donut solo codifica un porcentaje real. Si el centro es una etiqueta
-cualitativa, dejar solo el anillo de fondo sin arco de color. Los donuts de la
-lámina 38 codifican proporciones reales de clientes y decisiones; no llevan
-arco decorativo.
+cualitativa, dejar solo el anillo de fondo sin arco de color. El donut de la
+lámina 32 codifica la composición importado/Refidomsa (79/21); no lleva arco
+decorativo.
 
 Animación: cada arco lleva `.donut-seg` con `--len` igual a su longitud y `--d`
 escalonado (.15/.35/.55 s). El arco se dibuja de 0 a `--len`; no se anima el
@@ -283,7 +283,7 @@ escalonado (.15/.35/.55 s). El arco se dibuja de 0 a `--len`; no se anima el
 ### 5.10 Timeline de puntos (estilo aprobado)
 Línea horizontal + círculos + tres niveles de texto (fecha mono, hecho, detalle).
 El último hito va en acento y con radio mayor. Es el estilo aprobado de las
-láminas 12 y 18; usarlo a menudo, horizontal o vertical.
+láminas 13 y 18; usarlo a menudo, horizontal o vertical.
 
 - Track: `stroke="var(--border)"`, 3 px.
 - Nodos: 7–8 px; el primero puede ir en `--muted`; los intermedios en `--text`;
@@ -429,7 +429,7 @@ mono de tres columnas (concepto, tarifa, monto). El total va en 900 y en
 
 ### 5.16 Ledger de datos (`.ledger`)
 Tres celdas con borde superior; la primera puede ir en acento. Sirve para
-acumulado / proyección / promedio diario (lámina 38).
+acumulado / proyección / promedio diario (lámina 37).
 
 ```html
 <div class="ledger anim d1">
@@ -448,7 +448,7 @@ acumulado / proyección / promedio diario (lámina 38).
 
 ### 5.17 Tarjetas de precio (`.price-grid` / `.price-card`)
 Dos tarjetas con borde superior de 3 px; la de acento usa `--accent`. Cifra
-grande, delta mono y una nota de una línea. **Sin uso en el deck de 50
+grande, delta mono y una nota de una línea. **Sin uso en el deck de 46
 láminas**: la comparación de precios de combustibles se resolvió con tabla y
 KPI strip (lámina 35). Se conserva como receta para otros decks.
 
@@ -457,7 +457,7 @@ KPI strip (lámina 35). Se conserva como receta para otros decks.
 - `.price-note`: `--muted`, 1.35 de interlineado.
 
 ### 5.18 Barras grandes para % del PIB (`.hbar--lg`)
-Variante de `.hbars` para comparar magnitudes macro (lámina 40):
+Variante de `.hbars` para comparar magnitudes macro (lámina 38):
 `grid-template-columns: minmax(150px, .95fr) minmax(0, 2.6fr) minmax(120px, auto)`.
 Etiqueta 0.95–1.1rem, track 16–22 px, valor 1–1.25rem. La escala se fija al
 rubro mayor (4.2% del PIB) y los demás se dibujan en proporción.
@@ -479,7 +479,7 @@ Para las láminas rediseñadas se evita la regla roja lateral. Usar:
   separadores verticales de cada `.kpi`. Disponible; en el deck actual la
   mayoría de las láminas usa `.kpi-strip` directo.
 - `.split-line.split-line--plain` — quita la línea vertical (y la horizontal en
-  móvil) y el padding del segundo bloque. Se usa en la lámina 47.
+  móvil) y el padding del segundo bloque. Se usa en la lámina 46.
 
 Regla: si una lámina nueva usa `.ed-context`, `.ed-foot`, `.ed-insight` o
 `.kpi-strip`, añade la variante `--plain` para no reintroducir la línea roja que
@@ -488,8 +488,8 @@ el autor no quiere en su sistema.
 ### 5.20 Fondo de acento a sangre completa (`.slide--panel`)
 Cuando una lámina cambia el fondo a color, el color debe llegar a los cuatro
 bordes del viewport, no quedar como un recuadro dentro de la lámina. Hoy la usan
-la lámina 20 (`?`, COVID) y el panel de la verdad (04), que tiene su propia
-clase `.slide--truth`. La llamada a la reflexión (41) se queda en versión clara
+la lámina 19 (`?`, emergencia) y el panel de la verdad (04), que tiene su propia
+clase `.slide--truth`. La llamada a la reflexión (40) se queda en versión clara
 porque tiene tres métricas y un footnote: el panel la apretaría.
 
 ```html
@@ -560,7 +560,7 @@ pero con composición propia:
   acorta.
 
 ### 5.21 Tarjetas de decisión (`.choice-grid` / `.choice`)
-Estilo aprobado de la lámina 13 (`8`, Dilema 2020): dos opciones enfrentadas,
+Estilo aprobado de la lámina 14 (`8`, Dilema 2020): dos opciones enfrentadas,
 sin líneas, con fondo `--surface` y radio grande.
 
 - `.choice-grid`: 2 columnas, gap 22–40 px.
@@ -572,19 +572,18 @@ sin líneas, con fondo `--surface` y radio grande.
   12.8 % significa **demanda no cubierta / menos horas de luz**, no clientes sin
   servicio.
 
-### 5.22 Donuts de reclamos (lámina 47)
-Tres SVG de 150×150 dentro de `.cols-3`: clientes sin reclamo, clientes con
-reclamo y decisiones a favor del usuario. Anillo de fondo `--elevated` y arco
-de acento con `stroke-dasharray` proporcional al porcentaje real.
+### 5.22 Dona de importación (lámina 32)
+Un SVG de 150×150 con dos segmentos: 79 % importado y 21 % Refidomsa. Anillo
+de fondo `--elevated` y arcos de acento con `stroke-dasharray` proporcional al
+porcentaje real.
 
 - Circunferencia: r=60 → **377.0**; ajustar el arco al porcentaje exacto.
-- Texto interior 22–24 px; debajo, título 700 y una línea `--muted`.
-- No añadir un cuarto donut ni leyenda: las tres cifras grandes ya cuentan la
-  historia.
-- El remate es una línea dividida: `En 100 clientes: 3 se quejan. 1 tiene
-  razón.`
+- Centro con el total o la etiqueta «combustibles»; debajo, la leyenda 79/21.
+- No añadir un tercer segmento ni un segundo donut.
+- Los donuts de reclamos se retiraron con la lámina 47; su dato vive en la
+  rejilla de 100 de la lámina 39.
 
-### 5.23 Barras mensuales + línea de pagos (lámina 26)
+### 5.23 Barras mensuales + línea de pagos (lámina 30)
 Serie de 11–12 barras verticales de kWh con una línea roja de RD$ pagados
 encima, en ejes duales. Las barras del período destacado van en `--accent` al
 52 % de opacidad; el resto en `--elevated`. El rojo va en las barras, no en el
@@ -827,7 +826,7 @@ porque el total rojo ya es el protagonista y el donut competía con él.
   `transform="rotate(-90 50 50)"`.
 - No reintroducir el donut en 26 sin quitar la barra.
 
-### 5.33 Línea indexada 2019 = 100 (36)
+### 5.33 Línea indexada 2019 = 100 (31)
 Dos series en la misma escala sin ejes duales: dólar (117) y kWh comprado (123).
 
 - `viewBox="0 0 800 250"`; eje 80–140 con cuatro guías punteadas.
@@ -893,7 +892,7 @@ Un icono de persona por cliente, 10×10, en SVG (`viewBox 0 0 340 340`).
 - La rejilla sustituye a las barras: hace visible la proporción sin ejes.
 - Sin bucle; el énfasis va en el bloque de 20, no en un punto que late.
 
-### 5.39 Barras 3.24 % vs 4.20 % (45)
+### 5.39 Barras 3.24 % vs 4.20 % (receta retirada)
 Dos `.hbar` con la misma escala: meta original 77.1 % del ancho (3.24/4.20) y
 nueva meta 100 %.
 
@@ -905,17 +904,17 @@ nueva meta 100 %.
 - Animación: `.hbar-fill` con `--d` .1/.25 s.
 
 ### 5.40 Barras proporcionales Metro vs subsidio (receta retirada)
-**Ya no se usa en 39:** esa lámina pasó a dos círculos a escala (§5.41). Se
+**Ya no se usa en 41:** esa lámina pasó a dos círculos a escala (§5.41). Se
 conserva para otros decks que prefieran barras. Dos `.hbar` en la misma escala:
-Metro ajustado ~RD$126B (76.4 %) y subsidios ~RD$165B (100 %).
+Metro ajustado ~RD$126B (74.1 %) y subsidios ~RD$170B (100 %).
 
 - Metro en `--muted`; subsidios en `--accent`.
 - Etiquetas con el monto y una nota (`ajustado a pesos de hoy`).
-- No mezclar con la lámina 37: aquí la longitud codifica **costo**, no “veces
+- No mezclar con la lámina 32: aquí la longitud codifica **costo**, no “veces
   que cabe”.
 - Remate: `Un año de subsidios cuesta más que 8 años de Metro.`
 
-### 5.41 Dos círculos a escala (50)
+### 5.41 Dos círculos a escala (41)
 Comparación de área: el diámetro crece con la raíz del dato, no con el dato.
 Sirve para “¿cuánto es esto al lado de aquello?” con una frase, sin ejes.
 
@@ -1131,7 +1130,7 @@ y = base - ((v-min)/(max-min)) * plotH
 ```
 Dominio fijo por lámina; no mezclar escalas entre láminas comparables.
 
-### 6.5 Cascada de pérdidas (38)
+### 6.5 Cascada de pérdidas (33)
 Cuatro barras verticales que descomponen un total: inicio (2020), delta de
 volumen, delta de precio y total (2026). Las barras de delta flotan entre el
 nivel anterior y el nuevo; las líneas punteadas conectan el cierre de una con
@@ -1235,20 +1234,20 @@ No confundirlas. `--d` no reinicia el bucle; `--delay` no escalona la entrada.
 
 | Recurso | Entrada | Bucle | Dónde |
 |---|---|---|---|
-| Vaso de abastecimiento | agua sube; 3 vasos a .15/.35/.55 s | superficie ±1.4 u, 4.8 s | 10 |
-| Barras horizontales comparadas | `--d` .05→.55 s | — | 13, 28, 29, 36, 37, 43 |
-| Unidades grifo/balde | paneles `d1`/`d2`; agua 1 s | chorro fluye; gotas respiran | 06 |
+| Vaso de abastecimiento | agua sube; 3 vasos a .15/.35/.55 s | superficie ±1.4 u, 4.8 s | 12 |
+| Barras horizontales comparadas | `--d` .05→.55 s | — | 15, 28, 29, 36, 38, 43 |
+| Unidades grifo/balde | paneles `d1`/`d2`; agua 1 s | chorro fluye; gotas respiran | 08 |
 | Dos círculos a escala | `.anim-pop` 0/.12 s | — | 41 |
-| Timeline de puntos | `.anim-pop` .05→.35 s | anillo en el punto final, 3.8 s | 11, 17 |
-| Mapa de choques | puntos de impacto `.anim-pop` .35→.8 s | guiones fluyen, 4.6 s | 15 |
-| Línea temporal | trazo 1.1 s | anillo en el punto final, 3.8 s | 22, 26, 31 |
-| Barras verticales | `--d` .04→.44 s | `.loop-glow` en el pico, 3.6 s | 25 |
-| Barras agrupadas | `--d` .05/.2 s por par | — | 20 |
-| Línea con corte | trazo 1.1 s | `.pulse-ring` en el punto resaltado | 14, 18 |
-| Puntos, círculos, participación o cascada | entrada estándar | `.loop-glow` en el dato señalado, 3.6 s | 12, 20, 21, 23 |
-| Donas | arco `--len` .15/.35/.55 s | — | 24, 38 |
-| Rejillas de puntos/iconos | `.anim-pop` .01→.9 s | — | 32, 39, 42 |
-| Filas con puntos | `.dumb-dot` .1/.2/.3 s | — | 28 |
+| Timeline de puntos | `.anim-pop` .05→.35 s | anillo en el punto final, 3.8 s | 13, 18 |
+| Mapa de choques | puntos de impacto `.anim-pop` .35→.8 s | guiones fluyen, 4.6 s | 17 |
+| Línea temporal | trazo 1.1 s | anillo en el punto final, 3.8 s | 24, 31, 35 |
+| Barras verticales | `--d` .04→.44 s | `.loop-glow` en el pico, 3.6 s | 30 |
+| Barras agrupadas | `--d` .05/.2 s por par | — | 21 |
+| Línea con corte | trazo 1.1 s | `.pulse-ring` en el punto resaltado | 13, 18 |
+| Puntos, círculos, participación o cascada | entrada estándar | `.loop-glow` en el dato señalado, 3.6 s | 17, 33, 39 |
+| Donas | arco `--len` .15/.35/.55 s | — | 32 |
+| Rejillas de puntos/iconos | `.anim-pop` .01→.9 s | — | 39, 42 |
+| Filas con puntos | `.dumb-dot` .1/.2/.3 s | — | 29 |
 
 ### 7.4 Reglas de implementación
 
@@ -1294,26 +1293,28 @@ No confundirlas. `--d` no reinicia el bucle; `--delay` no escalona la entrada.
 
 | Lámina | Entrada | Bucle | Intención |
 |---|---|---|---|
-| 06 | paneles d1/d2; agua 1 s; contador 1.1 s | chorro + gotas | caudal vs volumen; el total acumulado |
-| 10 | agua sube .15/.35/.55 | superficie | el nivel es el dato |
-| 11 | dots .05→.35 | anillo final | “todo cambió antes de agosto” |
-| 13 | hbars .05→.55 | — | 2019 vs 2020, dos por bloque |
-| 15 | impactos .35→.8 | guiones | choques que llegan de fuera |
-| 17 | dots .05→.35 | anillo final | seis años, siete meses |
-| 20 | barras agrupadas .05/.2 | — | líquidos caen, gas y carbón suben |
-| 22 | línea 1.1 s | anillo final | +22.7% entre 2019 y 2026 |
-| 25 | barras .04→.44 | marca + anillo SEP | el pago sigue al consumo |
-| 26 | líneas 1.1 s | anillo final | dólar 17% vs kWh 23% |
-| 28 | cascada .05/.18/.31/.44 | — | volumen vs precio en las pérdidas |
-| 29 | mini barras .05/.2/.35 | — | no todo es crudo |
-| 30 | líneas 1.1 s | anillo Premium | la brecha la pagó el subsidio |
-| 34 | hbars .05→.55 | — | subsidios vs salud |
-| 36 | donas .15/.35/.55 | — | 3% y 38% |
-| 37 | 100 iconos .01→.6 | — | 3 de 100 se quejan |
-| 39 | círculos pop 0/.12 s | — | 126 vs. 165, área a escala |
-| 40 | 100 puntos .01→.6 | glow en <20% | ocho de cada diez pesos |
-| 41 | hbars .05→.5 | — | EdeEste pierde más de la mitad |
-| 42 | hbars .1/.25 | — | 3.24% → 4.20% |
+| 08 | paneles d1/d2; agua 1 s; contador 1.1 s | chorro + gotas | caudal vs volumen; el total acumulado |
+| 12 | agua sube .15/.35/.55 | superficie | el nivel es el dato |
+| 13 | puntos .05→.35 | anillo en 16 AGO | “todo cambió antes de agosto” |
+| 15 | hbars .05→.55 | — | 2019 vs 2020, dos por bloque |
+| 17 | impactos .35→.8 | guiones | choques que llegan de fuera |
+| 18 | puntos .05→.35 | anillo en inauguración | seis años, siete meses |
+| 21 | barras .05/.2 | — | líquidos caen, gas y carbón suben |
+| 22 | columnas .06→.2 | — | creció la capacidad; también el costo |
+| 24 | línea 1.1 s | anillo en 2026 | +22.7% entre 2019 y 2026 |
+| 26 | total 0 → RD$2,950.03 en 1.7 s | — | la factura completa y el 47.1% |
+| 27 | tabla .07→.28 | fila RD en acento | factura menor, energía perdida |
+| 28 | hbars .05→.47 | — | 37.6% se pierde |
+| 29 | tarjetas .07→.28 | — | herencia y cuatro choques |
+| 30 | barras .04→.44 | marca y anillo en SEP | el pago sigue al consumo |
+| 31 | línea 1.1 s | anillo en 2026 | dólar 17% vs kWh 23% |
+| 32 | barra 79/21 y tarjetas .05→.28 | — | refinar costaría hasta US$6,000M |
+| 33 | barras .05/.18/.31/.44 | — | volumen vs precio en las pérdidas |
+| 34 | mini barras .05/.2/.35; puntos | — | no todo es crudo |
+| 35 | líneas 1.1 s | anillo en Premium | la brecha la pagó el subsidio |
+| 38 | hbars .05→.55 | — | subsidios vs salud |
+| 42 | 100 puntos .01→.6 | brillo en 20% | ocho de cada diez pesos |
+| 43 | hbars .05→.5 | — | EdeEste pierde más de la mitad |
 
 Si una lámina nueva no está en esta tabla, no necesita bucle: la entrada
 estándar es suficiente.

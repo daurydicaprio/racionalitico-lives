@@ -14,7 +14,7 @@
     "series": "Racionalítico Lives",
     "number": "001",
     "status": "review",
-    "version": "0.9.13",
+    "version": "0.9.14",
     "created": "2026-11-29",
     "updated": "2026-12-06",
     "emission": {
@@ -211,9 +211,29 @@
         "slides": [
           51
         ]
+      },
+      {
+        "type": "revision",
+        "date": "2026-12-06",
+        "version": "0.9.14",
+        "note": "Reducción de 55 a 46 láminas: nueve duplicados retirados y cinco fusiones (Punta Catalina con sobrecosto auditado, refinería con la dona 79/21, reclamos en la rejilla de 100, tabla regional con perfil y umbral, dólar con la comparación 2020–2026). Se conservaron las láminas con el gráfico más fuerte. Sin cifras nuevas.",
+        "slides": [
+          11,
+          18,
+          19,
+          22,
+          27,
+          29,
+          32,
+          35,
+          37,
+          38,
+          39,
+          41
+        ]
       }
     ],
-    "slideCount": 55,
+    "slideCount": 46,
     "summary": "Anatomía del sector eléctrico dominicano: generación, compra, pérdidas, subsidio y decisiones (2019–2026).",
     "period": "2019–2026",
     "description": "Del apagón de 2020 al costo del kWh: generación, compra, pérdidas, subsidio y decisiones en el sector eléctrico dominicano."
@@ -232,22 +252,22 @@
     {
       "name": "Contexto y decisiones",
       "from": 17,
-      "to": 27
+      "to": 23
     },
     {
       "name": "Anatomía del precio",
-      "from": 28,
-      "to": 41
+      "from": 24,
+      "to": 35
     },
     {
       "name": "Quién paga",
-      "from": 42,
-      "to": 48
+      "from": 36,
+      "to": 39
     },
     {
       "name": "Decisión y cierre",
-      "from": 49,
-      "to": 55
+      "from": 40,
+      "to": 46
     }
   ],
   "sources": [],

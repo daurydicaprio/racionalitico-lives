@@ -3550,7 +3550,7 @@
       background: rgba(229, 36, 33, 0.07);
     }
 
-    /* Contrafactual de cobranza (lámina 34): la pérdida sube con ambos
+    /* Contrafactual de cobranza (lámina 29): la pérdida sube con ambos
        gobiernos y el abastecimiento también. Se compara con barras legibles,
        no con tarjetas de hipótesis que mezclan unidades. */
     .blame-grid {
@@ -3650,30 +3650,8 @@
       line-height: 1.4;
       color: var(--text-sec);
     }
-    .shock-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: clamp(5px, 0.8vh, 8px);
-    }
-    .shock-list li {
-      display: grid;
-      grid-template-columns: 3.6rem 1fr;
-      align-items: baseline;
-      gap: 10px;
-      font-size: clamp(0.92rem, 1.08vw, 1.02rem);
-      font-weight: 650;
-      line-height: 1.25;
-    }
-    .shock-list li span {
-      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-      font-size: 0.75rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: var(--accent-text);
-    }
 
-    /* Dona de importación (lámina 34) */
+    /* Dona de importación (lámina 32) */
     .import-donut { display: flex; align-items: center; justify-content: center; }
     .import-donut svg { width: clamp(210px, 26vw, 300px); height: auto; }
     .import-legend {
@@ -3701,7 +3679,7 @@
     }
     .slide.active .anim-bar { transform: scaleX(1); }
 
-    /* FMI: propuestas + rejilla de 100 puntos (lámina 51) */
+    /* FMI: propuestas + rejilla de 100 puntos (lámina 42) */
     .fmi-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -3785,7 +3763,7 @@
     .fmi-highlight .big { font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 900; color: var(--accent); }
     .fmi-highlight p { font-size: 0.92rem; color: var(--text-sec); margin-top: 4px; }
 
-    /* Cabecitas del restaurante (lámina 44): llenado en cascada, luego
+    /* Cabecitas del restaurante (lámina 39): llenado en cascada, luego
        las 3 quejas y al final la que tiene razón. Una sola secuencia. */
     .diner {
       opacity: 0;
@@ -3897,7 +3875,7 @@
       <span>RACIONALÍTICO</span>
     </div>
     <div class="slide-meta">
-      <span id="slideCounter">01 / 55</span>
+      <span id="slideCounter">01 / 46</span>
       <button class="ui-btn" id="themeBtn">TEMA (T)</button>
       <button class="ui-btn" id="helpBtn">ATAJOS (M)</button>
     </div>
@@ -4152,7 +4130,6 @@
         </footer>
       </div>
     </section>
-
 
     <!-- 08 · Unidades -->
 <section class="slide" data-key="z" data-title="Unidades">
@@ -4411,9 +4388,6 @@
       </div>
     </section>
 
-
-
-
     <!-- 13 · Línea Tiempo 2020 -->
 <section class="slide" data-key="7" data-title="Línea Tiempo 2020">
       <div class="stage">
@@ -4522,9 +4496,6 @@
       </div>
     </section>
 
-
-
-
     <!-- 16 · Crecimiento y compras -->
 <section class="slide" data-key="w" data-title="Crecimiento y compras">
       <div class="stage stage--ed">
@@ -4562,8 +4533,6 @@
         </div>
       </div>
     </section>
-
-
 
     <!-- 17 · Isla y Choques -->
 <section class="slide" data-key="e" data-title="Isla y Choques">
@@ -4613,32 +4582,7 @@
       </div>
     </section>
 
-    <!-- 18 · Lo complejo lleva tiempo -->
-<section class="slide" data-key="%" data-title="Lo complejo lleva tiempo">
-      <div class="stage">
-        <h2 class="title anim" style="max-width: none; font-size: clamp(2rem, 3.6vw, 3.2rem);">Las cosas complejas <span class="accent">llevan tiempo</span></h2>
-        <div class="cols-3 anim d1" style="margin-top: clamp(28px, 4.5vh, 48px); gap: 48px; align-items: start;">
-          <div>
-            <div class="mono accent" style="font-size: 0.8rem; font-weight: 800; letter-spacing: .1em;">BAJAR DE PESO</div>
-            <div style="font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.04em; margin-top: 10px;">100 libras.</div>
-            <p class="sub" style="font-size: clamp(0.95rem, 1.15vw, 1.08rem); margin-top: 8px;">Meses o años. No semanas.</p>
-          </div>
-          <div>
-            <div class="mono accent" style="font-size: 0.8rem; font-weight: 800; letter-spacing: .1em;">UNA INVERSIÓN</div>
-            <div style="font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.04em; margin-top: 10px;">La ganancia.</div>
-            <p class="sub" style="font-size: clamp(0.95rem, 1.15vw, 1.08rem); margin-top: 8px;">Madura con el tiempo.</p>
-          </div>
-          <div>
-            <div class="mono accent" style="font-size: 0.8rem; font-weight: 800; letter-spacing: .1em;">EL PROBLEMA ELÉCTRICO</div>
-            <div style="font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.04em; margin-top: 10px;">30 años.</div>
-            <p class="sub" style="font-size: clamp(0.95rem, 1.15vw, 1.08rem); margin-top: 8px;">No se arregla en un trimestre.</p>
-          </div>
-        </div>
-        <p class="statement anim d2" style="margin-top: clamp(32px, 5.5vh, 58px); max-width: none; font-size: clamp(1.7rem, 2.9vw, 2.6rem);">El chiste: otros gobiernos duraron más, sin guerra.<br />Y critican <span class="accent">lo que no hicieron</span>.</p>
-      </div>
-    </section>
-
-    <!-- 19 · Punta Catalina: 752 MW y costo -->
+    <!-- 18 · Punta Catalina: 752 MW y costo -->
 <section class="slide" data-key=">" data-title="Punta Catalina, 752 MW y costo">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none; font-size: clamp(1.9rem, 3.4vw, 3rem); text-align: center;">Punta Catalina tardó <span class="accent">6 años, 7 meses y 14 días</span></h2>
@@ -4671,9 +4615,9 @@
         </div>
         <div class="pc-cards anim d2">
           <div class="pc-card">
-            <div class="pc-label">CAPACIDAD</div>
+            <div class="pc-label">CAPACIDAD Y COSTO</div>
             <div class="pc-num">752 MW</div>
-            <p>2 unidades de 376 MW<br />inversión ~US$2,340M</p>
+            <p>2 unidades de 376 MW<br />desembolsado US$3,276M (+68.4%)</p>
           </div>
           <div class="pc-card">
             <div class="pc-label">EQUIVALE A</div>
@@ -4687,11 +4631,11 @@
           </div>
         </div>
         <p class="statement anim d2" style="margin-top: clamp(18px, 3vh, 30px); max-width: 62ch; margin-left: auto; margin-right: auto; text-align: center; font-size: clamp(1.4rem, 2.4vw, 2rem);">Cada dólar ahí fue un dólar que <span class="accent">no estuvo en otra parte</span>.</p>
-        <p class="footnote anim d2">Capacidad 752 MW (2×376 MW). Inversión ~US$2,340M ≈ RD$140,800M (El Día; El Dinero). Primer palazo dic 2013; inauguración 29 jul 2020 = 6 años, 7 meses y 14 días (El Dinero). Fue una buena decisión de infraestructura: llegó tarde y con un proceso contractual manchado, pero hoy es la columna vertebral térmica. Equivalencias: Metro L2C RD$32.3B; subsidio eléctrico 2026 ~RD$121,000M; tipo de cambio RD$60.15/US$.</p>
+        <p class="footnote anim d2">Capacidad 752 MW (2×376 MW). Inversión ~US$2,340M ≈ RD$140,800M (El Día; El Dinero). Contrato 2013 US$1,945M; desembolsado 2013–2021 US$3,276M; sobrecosto US$1,331M (+68.4%) (Cámara de Cuentas, auditoría CTPC 2013–2021, 2 sep 2025; incluye RD$21,100.1M no validados y RD$10,091.0M pagados por Hacienda fuera de la CDEEE). Generación ene–ago 2026: 2,757.2 GWh (16.6% del SENI, −14.8%); venta 13.13 US¢/kWh (MEM). Primer palazo dic 2013; inauguración 29 jul 2020 = 6 años, 7 meses y 14 días (El Dinero). Llegó tarde y con un contrato manchado, pero hoy es la columna vertebral térmica.</p>
       </div>
     </section>
 
-    <!-- 20 · La emergencia duró 3 años y 3 meses -->
+    <!-- 19 · La emergencia duró 3 años y 3 meses -->
 <section class="slide slide--stmt slide--panel" data-key="?" data-title="La emergencia duró 3 años y 3 meses">
       <div class="stmt stmt--panel">
         <div class="stmt-lines anim" style="max-width: none; font-size: clamp(2.2rem, 5vw, 4.4rem); white-space: nowrap;">
@@ -4719,37 +4663,7 @@
       </div>
     </section>
 
-    <!-- 21 · 2019, 2020 y 2026 -->
-<section class="slide" data-key="y" data-title="2019, 2020 y 2026">
-  <div class="stage stage--ed">
-    <div class="ed">
-      <div class="ed-head">
-        <div>
-          <h2 class="ed-title anim">Más luz, más pérdidas, <span class="accent">más costo</span></h2>
-        </div>
-        <p class="ed-context ed-context--plain anim d1">2019 es el punto de partida; 2020, lo heredado; 2026, lo de hoy.</p>
-      </div>
-      <table class="data-table anim d1">
-        <thead>
-          <tr><th>Variable</th><th>2019</th><th>2020</th><th class="col-hi">2026</th><th>2019→2026</th><th>2020→2026</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Abastecimiento</td><td>87.2%</td><td>96.5%</td><td class="col-hi">97.8%</td><td>+10.6 pp</td><td>+1.3 pp</td></tr>
-          <tr><td>Pérdidas MEM</td><td>27.0%</td><td>33.1%</td><td class="col-hi">39.2%</td><td>+12.2 pp</td><td>+6.1 pp</td></tr>
-          <tr><td>Pérdidas totales</td><td>29.6%</td><td>36.8%</td><td class="col-hi">42.0%</td><td>+12.4 pp</td><td>+5.2 pp</td></tr>
-          <tr><td>Compra kWh</td><td>12.89¢</td><td>10.94¢</td><td class="col-hi">15.82¢</td><td>+22.7%</td><td>+44.6%</td></tr>
-          <tr><td>Dólar RD$/US$</td><td>51.25</td><td>56.47</td><td class="col-hi">60.15</td><td>+17.4%</td><td>+6.5%</td></tr>
-        </tbody>
-      </table>
-      <div class="ed-insight ed-insight--plain anim d2" style="margin-top: 16px;">
-        <div><span class="big">El dólar no es el culpable principal.</span> Subió 6.5% entre 2020 y 2026; la compra en dólares, 44.6%. En pesos, RD$6.61 → RD$9.52 (+44.1%). El abastecimiento ganó 10.6 pp desde 2019; las pérdidas MEM, 12.2 pp; las totales, 12.4 pp.</div>
-      </div>
-      <p class="ed-foot ed-foot--plain anim d2">2019 y 2020: años completos. 2026: pérdidas y CRI, año móvil a agosto; compra y abastecimiento, ene–ago. Pérdidas MEM: energía comprada que no se factura. Pérdidas totales: incluyen además lo facturado que no se cobra (caja). Compra en pesos = 12.89¢ × 51.25 = RD$6.61 (2019); 15.82¢ × 60.15 = RD$9.52 (2026). Fuente: MEM / BCRD.</p>
-    </div>
-  </div>
-</section>
-
-    <!-- 22 · El barrio no explica todo el déficit -->
+    <!-- 20 · El barrio no explica todo el déficit -->
 <section class="slide" data-key="u" data-title="El barrio no explica todo el déficit">
   <div class="stage stage--ed">
     <div class="ed">
@@ -4774,10 +4688,7 @@
   </div>
 </section>
 
-
-
-
-    <!-- 23 · Matriz 2019 vs 2026 -->
+    <!-- 21 · Matriz 2019 vs 2026 -->
 <section class="slide" data-key="o" data-title="Matriz 2019 vs 2026">
       <div class="stage">
           <div class="ed-head">
@@ -4814,61 +4725,7 @@
       </div>
     </section>
 
-    <!-- 24 · Punta Catalina -->
-<section class="slide" data-key="q" data-title="Gracias Danilo por Punta Catalina">
-      <div class="stage stage--center">
-        <h2 class="title anim title--wide">Gracias Danilo por <span class="accent">Punta Catalina</span></h2>
-        <p class="sub anim d1" style="max-width: 62ch; margin-top: 10px;">La planta existe y genera; el sobrecosto también.</p>
-        <div class="pc-cards anim d1">
-          <div class="pc-card">
-            <div class="pc-label">CAPACIDAD</div>
-            <div class="pc-num">752 MW</div>
-            <p>Dos unidades de carbón en operación comercial.</p>
-          </div>
-          <div class="pc-card">
-            <div class="pc-label">CONTRATO · 2013</div>
-            <div class="pc-num">US$1,945M</div>
-            <p>Precio estipulado antes de construir.</p>
-          </div>
-          <div class="pc-card">
-            <div class="pc-label">DESEMBOLSADO · 2013–2021</div>
-            <div class="pc-num accent">US$3,276M</div>
-            <p>Lo que terminó pagando el Estado.</p>
-          </div>
-        </div>
-        <p class="statement anim d2" style="font-size: clamp(1.15rem, 1.9vw, 1.55rem); margin-top: clamp(20px, 3vh, 30px); max-width: none;">US$1,331M más que el contrato: <span class="accent">+68.4%</span>.</p>
-        <p class="footnote anim d2" style="text-align: center;">Cámara de Cuentas, auditoría CTPC 2013–2021 (2 sep 2025); incluye RD$21,100.1M no validados y RD$10,091.0M pagados por Hacienda fuera de la contabilidad de la CDEEE. Generación ene–ago 2026: 2,757.2 GWh, 16.6% del SENI, −14.8% interanual; precio de venta 13.13 US¢/kWh (MEM).</p>
-      </div>
-    </section>
-
-    <!-- 25 · Herencia 2020 -->
-<section class="slide" data-key="r" data-title="Lo que Danilo dejó en agosto de 2020">
-      <div class="stage stage--data">
-        <h2 class="title anim title--wide">Lo que Danilo dejó en <span class="accent">agosto de 2020</span></h2>
-        <p class="sub anim d1" style="max-width: none; margin-top: 10px;">Pandemia, déficit y pérdidas: ese fue el punto de partida.</p>
-        <div class="kpi-strip kpi-strip--plain anim d1" style="margin-top: clamp(26px, 4.4vh, 44px);">
-          <div class="kpi">
-            <div class="kpi-label">Pérdidas MEM</div>
-            <div class="kpi-num">33.1<span class="unit">%</span></div>
-            <div class="kpi-sub">de la energía comprada no se facturaba</div>
-          </div>
-          <div class="kpi kpi--accent">
-            <div class="kpi-label">Pérdida total</div>
-            <div class="kpi-num">36.8<span class="unit">%</span></div>
-            <div class="kpi-sub">incluida la factura que no se cobraba</div>
-          </div>
-          <div class="kpi">
-            <div class="kpi-label">Aportes a las EDE</div>
-            <div class="kpi-num">US$578.6<span class="unit">M</span></div>
-            <div class="kpi-sub">del Gobierno para cubrir el déficit operativo</div>
-          </div>
-        </div>
-        <p class="statement anim d2" style="font-size: clamp(1.15rem, 1.9vw, 1.55rem); margin-top: clamp(24px, 4vh, 38px); max-width: none;">La pandemia no fue la única herencia.</p>
-        <p class="footnote anim d2">PIB −6.7% en 2020; pobreza 23.4%; deuda con generadores US$36.9M; capacidad instalada 3,981 MW en 2018. Fuente: MEM, informes dic 2019 y dic 2020; BCRD; MEPyD; CNE.</p>
-      </div>
-    </section>
-
-    <!-- 26 · Balance 2020–2026 -->
+    <!-- 22 · Balance 2020–2026 -->
 <section class="slide" data-key="k" data-title="Más capacidad, más renovables y más subsidio">
       <div class="stage stage--data">
         <h2 class="title anim title--wide">Más capacidad, más renovables y <span class="accent">más subsidio</span></h2>
@@ -4906,7 +4763,7 @@
       </div>
     </section>
 
-    <!-- 27 · Odebrecht -->
+    <!-- 23 · Odebrecht -->
 <section class="slide" data-key="`" data-title="Odebrecht">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none; margin-bottom: 12px; line-height: 1.12;">Hubo sobornos de Odebrecht, <span class="accent">no condenas firmes</span></h2>
@@ -4957,9 +4814,7 @@
       </div>
     </section>
 
-
-
-    <!-- 28 · 4 Épocas -->
+    <!-- 24 · 4 Épocas -->
 <section class="slide" data-key="d" data-title="4 Épocas">
       <div class="stage">
         <h2 class="title anim" style="max-width: none; font-size: clamp(1.6rem, 2.6vw, 2.25rem);">Cuatro épocas y <span class="accent">+22.7% desde 2019</span></h2>
@@ -5010,7 +4865,7 @@
       </div>
     </section>
 
-    <!-- 29 · Origen del Precio kWh -->
+    <!-- 25 · Origen del Precio kWh -->
 <section class="slide" data-key="g" data-title="Origen del Precio kWh">
       <div class="stage stage--center">
         <h2 class="title anim title--wide">¿De dónde sale el <span class="accent">precio del kWh</span>?</h2>
@@ -5056,9 +4911,7 @@
       </div>
     </section>
 
-
-
-    <!-- 30 · Tu Factura 355 kWh -->
+    <!-- 26 · Tu Factura 355 kWh -->
 <section class="slide" data-key=":" data-title="Tu Factura 355 kWh">
       <div class="stage stage--ed">
         <div class="ed">
@@ -5096,7 +4949,7 @@
       </div>
     </section>
 
-    <!-- 31 · La luz en la región -->
+    <!-- 27 · La luz en la región -->
 <section class="slide" data-key="5" data-title="La luz en la región">
       <div class="stage stage--ed">
         <div class="ed">
@@ -5273,44 +5126,12 @@
             </tbody>
           </table>
           <div class="ed-insight ed-insight--plain anim d2" style="margin-top: 12px;"><div>En Guatemala los mismos 355 kWh cuestan <span class="big">US$106.85</span> (<span class="big">2.18×</span>) y pesan <span class="big">21.3%</span> del salario. En RD pesan <span class="big">10.1%</span> con subsidio; sin subsidio costarían <span class="big">RD$5,573</span> (US$92.65), similar a Uruguay o El Salvador.</div></div>
-          <p class="ed-foot ed-foot--plain anim d2">RD usa su factura total real con cargo fijo (RD$2,950.03 = US$49.04; 13.8¢/kWh, tramo subsidiado &lt;700 kWh). Tarifa del resto: Global Petrol Prices (Q3 2026), promedio residencial 2023–2026. Energía en RD$ a 60.15/US$. Salario: OIT/ILOSTAT, 2025 (Uruguay y Chile 2024). PIB pc y PIB país 2026: FMI, WEO oct-2026. Peso: 355 kWh ÷ salario. Venezuela excluida: sin salario comparable. Cálculos propios.</p>
+          <p class="ed-foot ed-foot--plain anim d2">RD usa su factura total real con cargo fijo (RD$2,950.03 = US$49.04; 13.8¢/kWh, tramo subsidiado &lt;700 kWh). 355 kWh: hogar de clase media o media-baja; el promedio consume menos (0–200 y 201–300 kWh). La tarifa promedia energía, cargos fijos e impuestos; no mide apagones ni respaldo. Tarifa del resto: Global Petrol Prices (Q3 2026), promedio residencial 2023–2026. Energía en RD$ a 60.15/US$. Salario: OIT/ILOSTAT, 2025 (Uruguay y Chile 2024). PIB pc y PIB país 2026: FMI, WEO oct-2026. Peso: 355 kWh ÷ salario. Venezuela excluida: sin salario comparable. Cálculos propios.</p>
         </div>
       </div>
     </section>
 
-    <!-- 32 · Contexto metodológico -->
-<section class="slide" data-key="v" data-title="Lo que la tabla no muestra: contexto clave">
-      <div class="stage stage--ed">
-        <div class="ed">
-          <div class="ed-head">
-            <div>
-              <h2 class="ed-title anim">Lo que la tabla no muestra: <span class="accent">contexto clave</span></h2>
-              <p class="ed-context ed-context--plain anim d1">Tres matices para comparar tarifas sin mezclar consumo, subsidio y calidad.</p>
-            </div>
-          </div>
-          <div class="context-grid anim d1">
-            <div class="context-item">
-              <div class="context-label">Consumo</div>
-              <div class="context-figure">355 kWh</div>
-              <p class="context-line">El hogar promedio consume menos.</p>
-            </div>
-            <div class="context-item">
-              <div class="context-label">Subsidio</div>
-              <div class="context-figure context-figure--accent">700 kWh</div>
-              <p class="context-line">Por encima, la factura pasa a tarifa plena.</p>
-            </div>
-            <div class="context-item">
-              <div class="context-label">Servicio</div>
-              <div class="context-figure context-figure--words">Tarifa <span class="accent">≠</span> Servicio</div>
-              <p class="context-line">El precio no mide apagones ni respaldo.</p>
-            </div>
-          </div>
-          <p class="ed-foot ed-foot--plain anim d2">355 kWh: hogar de clase media o media-baja con equipamiento básico; el promedio consume menos (0–200 y 201–300 kWh). Subsidio escalonado hasta 700 kWh; al superarlo, la factura pasa a tarifa plena (~RD$13.04+/kWh). Otros países usan umbrales &lt;100–150 kWh, estrato socioeconómico o subsidio a la generación. La tarifa promedia energía, cargos fijos e impuestos; no mide apagones ni respaldo.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- 33 · Pérdidas y apagones -->
+    <!-- 28 · Pérdidas y apagones -->
 <section class="slide" data-key="6" data-title="Pérdidas y apagones">
       <div class="stage stage--ed">
         <div class="ed">
@@ -5378,7 +5199,7 @@
       </div>
     </section>
 
-    <!-- 34 · ¿Y si la cobranza hubiera mejorado antes de 2020? -->
+    <!-- 29 · ¿Y si la cobranza hubiera mejorado antes de 2020? -->
 <section class="slide" data-key="_" data-title="¿Y si la cobranza hubiera mejorado antes de 2020?">
       <div class="stage stage--ed">
         <div class="ed">
@@ -5416,12 +5237,7 @@
               </div>
               <div>
                 <div class="blame-label">Cuatro choques externos</div>
-                <ul class="shock-list">
-                  <li><span>2020</span>Pandemia</li>
-                  <li><span>2022</span>Ucrania</li>
-                  <li><span>2025</span>Aranceles de EE.UU.</li>
-                  <li><span>2026</span>Cierre de Hormuz</li>
-                </ul>
+                <p class="blame-note">Pandemia (2020) · Ucrania (2022) · Aranceles (2025) · Hormuz (2026).</p>
               </div>
             </div>
           </div>
@@ -5431,7 +5247,7 @@
       </div>
     </section>
 
-    <!-- 35 · Consumo y pago mes a mes -->
+    <!-- 30 · Consumo y pago mes a mes -->
 <section class="slide" data-key="&quot;" data-title="Consumo y pago mes a mes">
       <div class="stage">
         <h2 class="title anim">Consumo y factura <span class="accent">suben juntos</span></h2>
@@ -5550,66 +5366,23 @@
       </div>
     </section>
 
-
-    <!-- 36 · Curva Dólar -->
+    <!-- 31 · Curva Dólar -->
 <section class="slide" data-key="{" data-title="Curva Dólar">
       <div class="stage">
         <h2 class="title anim">El dólar subió <span class="accent">17%</span>. El kWh en dólares, <span class="accent">23%</span></h2>
         <div class="chart-wrap anim d1"><svg viewBox="0 0 800 250" width="100%" height="auto" role="img" aria-label="Índice 2019 = 100: dólar y kWh comprado, 2019 a 2026"><line x1="58" y1="200.0" x2="748" y2="200.0" stroke="var(--border)" stroke-dasharray="3 5" opacity="1"/><text x="48" y="204.0" text-anchor="end" fill="var(--muted)" font-size="10" class="mono">80</text><line x1="58" y1="146.7" x2="748" y2="146.7" stroke="var(--border)" stroke-dasharray="3 5" opacity="0.55"/><text x="48" y="150.7" text-anchor="end" fill="var(--muted)" font-size="10" class="mono">100</text><line x1="58" y1="93.3" x2="748" y2="93.3" stroke="var(--border)" stroke-dasharray="3 5" opacity="1"/><text x="48" y="97.3" text-anchor="end" fill="var(--muted)" font-size="10" class="mono">120</text><line x1="58" y1="40.0" x2="748" y2="40.0" stroke="var(--border)" stroke-dasharray="3 5" opacity="1"/><text x="48" y="44.0" text-anchor="end" fill="var(--muted)" font-size="10" class="mono">140</text><polyline class="svg-line" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="70,146.7 164,119.5 258,115.7 352,126.7 446,121.1 540,103.5 634,90.7 728,100.3"/><polyline class="svg-line" style="--d: .2s;" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="70,146.7 164,186.9 258,153.9 352,65.9 446,53.3 540,101.1 634,105.1 728,86.1"/><circle cx="70" cy="146.7" r="3.6" fill="var(--muted)"/><circle cx="70" cy="146.7" r="4" fill="var(--accent-text)"/><text x="70" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2019</text><circle cx="164" cy="119.5" r="3.6" fill="var(--muted)"/><circle cx="164" cy="186.9" r="4" fill="var(--accent-text)"/><text x="164" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2020</text><circle cx="258" cy="115.7" r="3.6" fill="var(--muted)"/><circle cx="258" cy="153.9" r="4" fill="var(--accent-text)"/><text x="258" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2021</text><circle cx="352" cy="126.7" r="3.6" fill="var(--muted)"/><circle cx="352" cy="65.9" r="4" fill="var(--accent-text)"/><text x="352" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2022</text><circle cx="446" cy="121.1" r="3.6" fill="var(--muted)"/><circle cx="446" cy="53.3" r="4" fill="var(--accent-text)"/><text x="446" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2023</text><circle cx="540" cy="103.5" r="3.6" fill="var(--muted)"/><circle cx="540" cy="101.1" r="4" fill="var(--accent-text)"/><text x="540" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2024</text><circle cx="634" cy="90.7" r="3.6" fill="var(--muted)"/><circle cx="634" cy="105.1" r="4" fill="var(--accent-text)"/><text x="634" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2025</text><circle cx="728" cy="100.3" r="3.6" fill="var(--muted)"/><circle cx="728" cy="86.1" r="4" fill="var(--accent)"/><text x="728" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2026</text><text x="748" y="118.3" text-anchor="end" fill="var(--muted)" font-size="11" font-weight="800" class="mono">Dólar 117</text><text x="748" y="74.1" text-anchor="end" fill="var(--accent)" font-size="11" font-weight="900" class="mono">kWh 123</text><text x="446" y="43.3" text-anchor="middle" fill="var(--muted)" font-size="10" class="mono">pico 2023: 135</text></svg><div class="anim d2" style="display: flex; justify-content: center; gap: 26px; margin-top: 4px; font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; font-size: .75rem; color: var(--muted);"><span><span style="display:inline-block;width:16px;height:3px;background:var(--muted);vertical-align:middle;margin-right:6px;"></span>Dólar RD$/US$</span><span><span style="display:inline-block;width:16px;height:3px;background:var(--accent);vertical-align:middle;margin-right:6px;"></span>kWh comprado</span></div></div><p class="statement anim d2" style="font-size: clamp(1.2rem, 1.9vw, 1.6rem); margin-top: 12px; max-width: 68ch;">El kWh comprado pasó de <span class="accent">RD$6.61</span> a <span class="accent">RD$9.52</span> (+44%): <span class="accent">RD$1.15</span> vienen del dólar y <span class="accent">RD$1.76</span> del precio internacional. Ninguno de los dos lo fija el Gobierno.</p>
-        <p class="footnote anim d2">Índice 2019 = 100 para comparar dos escalas distintas. Dólar: promedio anual BCRD venta; 2026 al 25 nov. kWh: compra MEM, 2019 completo y 2026 ene–ago. En pesos, el kWh pasó de RD$6.61 a RD$9.52 (+44.1%).</p>
+        <p class="footnote anim d2">Índice 2019 = 100 para comparar dos escalas distintas. Dólar: promedio anual BCRD venta; 2026 al 25 nov. kWh: compra MEM, 2019 completo y 2026 ene–ago. En pesos, el kWh pasó de RD$6.61 a RD$9.52 (+44.1%). Entre 2020 y 2026 el dólar subió 6.5% y la compra en dólares 44.6%: el dólar no explica la mayor parte.</p>
       </div>
     </section>
 
-    <!-- 37 · Petróleo y Refinación -->
-<section class="slide" data-key="}" data-title="Petróleo y Refinación">
-      <div class="stage stage--center">
-        <h2 class="title anim title--wide">El <span class="accent">79%</span> de los combustibles llega ya refinado</h2>
-        <p class="sub anim d1" style="max-width: 56ch; margin-top: 10px;">Refidomsa cubre el 21% restante.</p>
-        <div class="chart-wrap anim d2" style="margin-top: clamp(22px, 3.4vh, 34px); max-width: 920px;">
-          <svg viewBox="0 0 800 150" width="100%" height="auto" role="img" aria-label="Composición del consumo de combustibles: 79% importado ya refinado y 21% Refidomsa">
-            <defs>
-              <clipPath id="fuelBarClip"><rect x="0" y="34" width="800" height="58" rx="10"/></clipPath>
-            </defs>
-            <text x="0" y="20" fill="var(--text)" font-size="13" font-weight="800">De dónde sale cada galón</text>
-            <text x="0" y="36" fill="var(--muted)" font-size="11" class="mono">participación del consumo nacional</text>
-            <g clip-path="url(#fuelBarClip)">
-              <rect class="svg-hbar" x="0" y="44" width="632" height="58" fill="var(--accent)" style="--d: .1s;"/>
-              <rect x="632" y="44" width="168" height="58" fill="var(--text)"/>
-            </g>
-            <text x="16" y="80" fill="#F9F9F9" font-size="15" font-weight="900" class="mono">79% importado refinado</text>
-            <text x="784" y="80" text-anchor="end" fill="var(--bg)" font-size="15" font-weight="900" class="mono">21%</text>
-            <text x="0" y="124" fill="var(--muted)" font-size="11" class="mono">~115–120k bpd importados</text>
-            <text x="800" y="124" text-anchor="end" fill="var(--muted)" font-size="11" class="mono">~30k bpd Refidomsa</text>
-            <text x="400" y="146" text-anchor="middle" fill="var(--text-sec)" font-size="12" font-weight="700">Consumo nacional: 145,000–150,000 bpd</text>
-          </svg>
-        </div>
-        <div class="cols-3 anim d3" style="margin-top: clamp(22px, 3.4vh, 34px); max-width: 1000px; text-align: left; gap: clamp(20px, 3vw, 40px);">
-          <div>
-            <div class="big-num" style="font-size: 1.9rem;">~30k bpd</div>
-            <div class="sub" style="font-size: .88rem;">Refidomsa, de 145–150k que consume el país.</div>
-          </div>
-          <div>
-            <div class="big-num" style="font-size: 1.9rem;">US$3.6–6.0B</div>
-            <div class="sub" style="font-size: .88rem;">una refinería de 90–150k bpd; 5–7 años.</div>
-          </div>
-          <div>
-            <div class="big-num" style="font-size: 1.9rem;">21%</div>
-            <div class="sub" style="font-size: .88rem;">del consumo lo cubre Refidomsa.</div>
-          </div>
-        </div>
-        <p class="statement anim d3" style="font-size: clamp(1.05rem, 1.6vw, 1.35rem); margin-top: clamp(18px, 2.8vh, 28px); max-width: 76ch;">Una refinería no elimina la importación de crudo: cambia el margen.</p>
-        <p class="footnote anim d3">79% se importa ya refinado; Refidomsa cubre ~21% y procesa ~30,000 bpd. Consumo nacional: 145,000–150,000 bpd. Estimación de refinería: US$40k/bpd × 90–150k bpd = US$3.6–6.0B; 5–7 años. No incluye financiamiento ni permisos ambientales.</p>
-      </div>
-    </section>
-
-    <!-- 38 · Refinar todo el combustible -->
+    <!-- 32 · Refinar todo el combustible -->
 <section class="slide" data-key="*" data-title="Refinar todo el combustible">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
             <div>
               <h2 class="ed-title anim">Refinar todo el combustible costaría hasta <span class="accent">US$6,000M</span></h2>
-              <p class="ed-context ed-context--plain anim d1">Una refinería de 150 mil bpd no elimina la importación de crudo.</p>
+              <p class="ed-context ed-context--plain anim d1">Una refinería de 150 mil bpd no elimina la importación de crudo: cambia el margen.</p>
             </div>
           </div>
           <div class="ed-grid-2 anim d1" style="align-items: center; gap: clamp(28px, 4vw, 56px); margin-top: clamp(16px, 2.4vh, 26px);">
@@ -5633,7 +5406,7 @@
               <div class="pc-card" style="text-align: left; align-items: flex-start;">
                 <div class="pc-label">INVERSIÓN</div>
                 <div class="pc-num">US$3.6–6.0B</div>
-                <p>refinería de 90–150k bpd</p>
+                <p>refinería de 90–150k bpd · 5–7 años</p>
               </div>
               <div class="pc-card" style="text-align: left; align-items: flex-start;">
                 <div class="pc-label">DEMANDA</div>
@@ -5653,7 +5426,7 @@
       </div>
     </section>
 
-    <!-- 39 · Pérdidas 2026 vs 2020 -->
+    <!-- 33 · Pérdidas 2026 vs 2020 -->
 <section class="slide" data-key="[" data-title="Pérdidas 2026 vs 2020">
       <div class="stage stage--data">
         <h2 class="title anim">Ocho meses de pérdidas ya cuestan más que <span class="accent">todo 2020</span></h2>
@@ -5705,7 +5478,7 @@
       </div>
     </section>
 
-    <!-- 40 · Petróleo vs Gasolina -->
+    <!-- 34 · Petróleo vs Gasolina -->
 <section class="slide" data-key="l" data-title="Petróleo vs Gasolina">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none; font-size: clamp(1.5rem, 2.4vw, 2.2rem);">La factura petrolera subió 78%, <span class="accent">no solo por el crudo</span></h2>
@@ -5760,8 +5533,7 @@
       </div>
     </section>
 
-
-    <!-- 41 · Gasolina ene–dic 2026 -->
+    <!-- 35 · Gasolina ene–dic 2026 -->
 <section class="slide" data-key="$" data-title="Gasolina ene–dic 2026">
       <div class="stage stage--ed">
         <div class="ed">
@@ -5847,8 +5619,7 @@
       </div>
     </section>
 
-
-    <!-- 42 · Tres presiones -->
+    <!-- 36 · Tres presiones -->
 <section class="slide" data-key="n" data-title="Tres presiones">
       <div class="stage">
         <h2 class="title anim">El subsidio tiene <span class="accent">tres causas</span>, no una</h2>
@@ -5887,7 +5658,7 @@
       </div>
     </section>
 
-    <!-- 43 · Subsidio diario -->
+    <!-- 37 · Subsidio diario -->
 <section class="slide" data-key="|" data-title="Subsidio diario">
       <div class="stage stage--ed">
         <div class="ed">
@@ -5929,28 +5700,7 @@
       </div>
     </section>
 
-
-    <!-- 44 · Amortiguar Precios -->
-<section class="slide" data-key="s" data-title="Amortiguar Precios">
-      <div class="stage">
-        <div class="big-num accent anim">~RD$170B</div>
-        <h2 class="title anim d1" style="margin-top: 14px;"><span class="accent">~1.9% del PIB</span> en subsidios de energía</h2>
-        <div class="split anim d2">
-          <div>
-            <div style="font-size: 1.35rem; font-weight: 800;">Menos obras y más deuda</div>
-            <div class="sub" style="font-size: 0.96rem;">Para amortiguar gasolina, GLP y electricidad</div>
-          </div>
-          <div class="split-line">
-            <div style="font-size: 1.35rem; font-weight: 800;">Factura popular</div>
-            <div class="sub" style="font-size: 0.96rem;">Se sacrifica inversión visible y <span class="accent">aun así crece el descontento</span></div>
-          </div>
-        </div>
-        <div class="anim d3" style="margin-top: clamp(14px, 2.4vh, 26px); font-size: clamp(1.6rem, 3.2vw, 2.6rem); font-weight: 900; letter-spacing: -.04em; line-height: 1.1; color: var(--text);">Si el subsidio amortigua, <span style="color: var(--muted);">¿por qué crece el descontento?</span></div>
-        <p class="footnote anim d2">Incluye subsidio eléctrico (~RD$121B anualizado) + combustibles (~RD$50B) ≈ RD$171B; se redondea a ~RD$170B. PIB nominal 2026: RD$8,723,358.7 MM (MMP 2026–2030, ago 2026); 170 ÷ 8,723.4 ≈ 1.9%. El detalle eléctrico está en la lámina 34.</p>
-      </div>
-    </section>
-
-    <!-- 45 · Subsidios vs PIB -->
+    <!-- 38 · Subsidios vs PIB -->
 <section class="slide" data-key=")" data-title="Subsidios vs PIB">
       <div class="stage stage--ed">
         <div class="ed">
@@ -5998,114 +5748,11 @@
       </div>
     </section>
 
-
-    <!-- 46 · Equivalencia Obras -->
-<section class="slide" data-key="," data-title="Equivalencia Obras">
-      <div class="stage stage--center">
-        <h2 class="title anim title--wide" style="font-size: clamp(1.5rem, 2.6vw, 2.4rem);">Un año de subsidios equivale a <span class="accent">50 túneles o 4.8 L2C</span></h2>
-        <p class="sub anim d1" style="max-width: none; margin-top: 10px;">~RD$170B compran 50 túneles, 16 avenidas o 4.8 líneas L2C.</p>
-        <div class="chart-wrap anim d2" style="margin-top: clamp(20px, 3vh, 30px); max-width: 900px;">
-          <svg viewBox="0 0 900 230" width="100%" height="auto" role="img" aria-label="Comparación: un año de subsidios equivale a 50 túneles Plaza Bandera, 16 avenidas República Colombia o 4.8 líneas Metro L2C, con costos ajustados a pesos de octubre 2026">
-            <text x="0" y="34" fill="var(--text)" font-size="13" font-weight="800">Túnel Plaza Bandera · RD$3.42B</text>
-            <text x="0" y="50" fill="var(--muted)" font-size="12" class="mono">2025–26 · ajustado a hoy</text>
-            <rect x="280" y="16" width="420" height="30" rx="4" fill="var(--surface)"/>
-            <rect class="svg-hbar" x="280" y="16" width="417.9" height="30" rx="4" fill="var(--accent)"/>
-            <text x="706" y="37" fill="var(--accent)" font-size="16" font-weight="900" class="mono">~50 veces</text>
-
-            <text x="0" y="104" fill="var(--text)" font-size="13" font-weight="800">Av. República Colombia · RD$10.35B</text>
-            <text x="0" y="120" fill="var(--muted)" font-size="12" class="mono">2025 · ajustado a hoy</text>
-            <rect x="280" y="86" width="420" height="30" rx="4" fill="var(--surface)"/>
-            <rect class="svg-hbar" x="280" y="86" width="137.9" height="30" rx="4" fill="var(--text)"/>
-            <text x="426" y="107" fill="var(--text)" font-size="16" font-weight="900" class="mono">~16 veces</text>
-
-            <text x="0" y="174" fill="var(--text)" font-size="13" font-weight="800">Metro L2C Alcarrizos · RD$35.54B</text>
-            <text x="0" y="190" fill="var(--muted)" font-size="12" class="mono">2022–26 · ajustado tramo por tramo</text>
-            <rect x="280" y="156" width="420" height="30" rx="4" fill="var(--surface)"/>
-            <rect class="svg-hbar" x="280" y="156" width="40.2" height="30" rx="4" fill="var(--muted)"/>
-            <text x="328" y="177" fill="var(--accent)" font-size="16" font-weight="900" class="mono">~4.8 veces</text>
-          </svg>
-        </div>
-        <div class="chart-legend anim d2" style="max-width: 900px; text-align: center;">
-          <div><div class="legend-key">Túnel · 2025–26</div><div class="legend-desc">RD$3.3B nominal → RD$3.42B de hoy<br /><span style="color: var(--muted);">factor 1.035 · IPC oct-2026</span></div></div>
-          <div><div class="legend-key">Av. Colombia · 2025</div><div class="legend-desc">RD$10.0B nominal → RD$10.35B de hoy<br /><span style="color: var(--muted);">factor 1.035 · IPC oct-2026</span></div></div>
-          <div><div class="legend-key">Metro L2C · 2022–26</div><div class="legend-desc">RD$32.3B nominal → RD$35.54B de hoy<br /><span style="color: var(--muted);">ajuste anual tramo por tramo</span></div></div>
-        </div>
-        <p class="footnote anim d2" style="text-align: center;">Barras proporcionales a las veces que cabe un año de subsidios (~RD$170B) en cada obra, no al costo de la obra. Costos en RD$ de octubre 2026; IPC BCRD 142.04 (base 2019–2020 = 100).</p>
-      </div>
-    </section>
-
-    <!-- 47 · Reclamos de Usuarios -->
-<section class="slide" data-key="@" data-title="Reclamos de Usuarios">
-      <div class="stage">
-        <h2 class="title title--wide anim" style="font-size: clamp(1.7rem, 2.8vw, 2.4rem);">3.03 millones de clientes y <span class="accent">solo 3% reclama</span></h2>
-
-        <div class="reclamos-stats anim d1" style="margin-top: clamp(18px, 2.6vh, 28px);">
-          <div>
-            <div class="mono muted" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em;">RECLAMOS · 2025</div>
-            <div class="big-num" style="font-size: clamp(2rem, 3vw, 2.6rem); margin-top: 6px;">90,589</div>
-            <div class="sub" style="font-size: 0.84rem;">63,140 decisiones · 38% a favor</div>
-          </div>
-          <div>
-            <div class="mono muted" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em;">ENE–SEP · 2026</div>
-            <div class="big-num" style="font-size: clamp(2rem, 3vw, 2.6rem); margin-top: 6px;">67,778</div>
-            <div class="sub" style="font-size: 0.84rem;">33% a favor en el 1er semestre</div>
-          </div>
-          <div>
-            <div class="mono accent" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em;">PROYECCIÓN · 2026</div>
-            <div class="big-num accent" style="font-size: clamp(2rem, 3vw, 2.6rem); margin-top: 6px;">~90,000</div>
-            <div class="sub" style="font-size: 0.84rem;">~1 de cada 3 decisiones, a favor</div>
-          </div>
-        </div>
-
-        <div class="reclamos-donuts anim d2" style="margin-top: clamp(18px, 2.8vh, 30px);">
-          <div class="reclamos-card">
-            <svg viewBox="0 0 150 150" width="122" height="122" role="img" aria-label="97% de los clientes sin reclamo">
-              <circle cx="75" cy="75" r="60" fill="none" stroke="var(--border)" stroke-width="14"/>
-              <circle class="donut-seg" style="--len: 365.7; --d: .15s;" cx="75" cy="75" r="60" fill="none" stroke="var(--text)" stroke-width="14"
-                stroke-dasharray="365.7 377" stroke-linecap="round" transform="rotate(-90 75 75)"/>
-              <text x="75" y="82" text-anchor="middle" fill="var(--text)" font-size="26" font-weight="900" class="mono">97%</text>
-            </svg>
-            <div class="reclamos-card__label">sin reclamo</div>
-            <div class="reclamos-card__note">97 de cada 100 clientes</div>
-          </div>
-          <div class="reclamos-card">
-            <svg viewBox="0 0 150 150" width="122" height="122" role="img" aria-label="3% de los clientes con reclamo">
-              <circle cx="75" cy="75" r="60" fill="none" stroke="var(--border)" stroke-width="14"/>
-              <circle class="donut-seg" style="--len: 11.3; --d: .3s;" cx="75" cy="75" r="60" fill="none" stroke="var(--accent)" stroke-width="14"
-                stroke-dasharray="11.3 377" stroke-linecap="round" transform="rotate(-90 75 75)"/>
-              <text x="75" y="82" text-anchor="middle" fill="var(--accent)" font-size="26" font-weight="900" class="mono">3%</text>
-            </svg>
-            <div class="reclamos-card__label">con reclamo</div>
-            <div class="reclamos-card__note">~1 de cada 33 clientes</div>
-          </div>
-          <div class="reclamos-card">
-            <svg viewBox="0 0 150 150" width="122" height="122" role="img" aria-label="38% de las decisiones a favor del usuario">
-              <circle cx="75" cy="75" r="60" fill="none" stroke="var(--border)" stroke-width="14"/>
-              <circle class="donut-seg" style="--len: 143.3; --d: .45s;" cx="75" cy="75" r="60" fill="none" stroke="var(--accent)" stroke-width="14"
-                stroke-dasharray="143.3 377" stroke-linecap="round" transform="rotate(-90 75 75)"/>
-              <text x="75" y="82" text-anchor="middle" fill="var(--accent)" font-size="26" font-weight="900" class="mono">38%</text>
-            </svg>
-            <div class="reclamos-card__label">a favor del usuario</div>
-            <div class="reclamos-card__note">~24,000 de 63,140 decisiones</div>
-          </div>
-        </div>
-
-        <div class="reclamos-insight anim d2" style="margin-top: clamp(18px, 2.8vh, 30px);">
-          <div style="font-size: clamp(1.25rem, 2vw, 1.7rem); font-weight: 800; line-height: 1.25;">En 100 clientes: 3 se quejan. <span class="accent">1 tiene razón.</span></div>
-          <p class="sub" style="margin-top: 8px; font-size: 0.92rem; max-width: 78ch;">3% reclama; 1 de cada 3 decisiones es a favor. Los 97 contentos no escriben reseñas.</p>
-        </div>
-
-        <p class="footnote anim d2">Reclamos formales ante las EDE y decisiones de la Superintendencia, 2025–2026. Clientes: 3,033,945 facturados (MEM, ago 2026). Reclamos 2025: 90,589; decisiones 63,140 (38% a favor ≈ 24,000). 2026 ene–sep: 67,778; proyección ~90,000. 3% = reclamos/clientes; usuarios únicos ~2%.</p>
-      </div>
-    </section>
-
-
-
-    <!-- 48 · Analogía Restaurante -->
+    <!-- 39 · Analogía Restaurante -->
 <section class="slide" data-key="&" data-title="Analogía Restaurante">
       <div class="stage">
         <h2 class="title anim" style="max-width: none; font-size: clamp(1.6rem, 2.6vw, 2.25rem);">100 clientes. <span class="accent">3 se quejan. 1 tiene razón</span></h2>
-        <p class="statement anim d1" style="font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 80ch;">La misma proporción del sistema eléctrico, llevada a un restaurante.</p>
+        <p class="statement anim d1" style="font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 80ch;">La misma proporción de los 3.03 millones de clientes del sistema, llevada a un restaurante.</p>
         <div class="split anim d2" style="margin-top: clamp(24px, 3.6vh, 38px); align-items: center; gap: clamp(36px, 4.4vw, 64px);">
           <div style="order: 2;">
             <svg viewBox="0 0 340 340" width="100%" height="auto" style="max-width: 350px; display: block; margin: 0 auto;">
@@ -6251,7 +5898,7 @@
       </div>
     </section>
 
-    <!-- 49 · Reflexión Subsidios -->
+    <!-- 40 · Reflexión Subsidios -->
 <section class="slide" data-key="(" data-title="Reflexión Subsidios">
       <div class="stage">
         <h2 class="title anim d1" style="max-width: none; margin-top: 0;">¿Qué estamos pagando con los subsidios?</h2>
@@ -6278,7 +5925,7 @@
       </div>
     </section>
 
-    <!-- 50 · Metro vs 1 Año -->
+    <!-- 41 · Metro vs 1 Año -->
 <section class="slide" data-key="/" data-title="Metro vs 1 Año">
       <div class="stage">
         <h2 class="title anim">8 años de Metro vs. <span class="accent">1 año</span> de subsidios</h2>
@@ -6297,7 +5944,7 @@
       </div>
     </section>
 
-    <!-- 51 · Focalizar Subsidios -->
+    <!-- 42 · Focalizar Subsidios -->
 <section class="slide" data-key="." data-title="Focalizar Subsidios">
       <div class="stage stage--ed">
         <div class="ed">
@@ -6335,7 +5982,7 @@
       </div>
     </section>
 
-    <!-- 52 · Las 3 EDE -->
+    <!-- 43 · Las 3 EDE -->
 <section class="slide" data-key="'" data-title="Las 3 EDE">
       <div class="stage stage--ed">
         <div class="ed">
@@ -6379,7 +6026,7 @@
       </div>
     </section>
 
-    <!-- 53 · Piensa, verifica, decide -->
+    <!-- 44 · Piensa, verifica, decide -->
 <section class="slide slide--stmt" data-key="<" data-title="Piensa, verifica, decide">
       <div class="stmt">
         <div class="stmt-lines anim">
@@ -6391,7 +6038,7 @@
       </div>
     </section>
 
-    <!-- 54 · Racionalítico -->
+    <!-- 45 · Racionalítico -->
 <section class="slide" data-key="-" data-title="Racionalítico">
       <div class="stage">
                 <div id="brandLogoSlot" class="brand-closing anim">
@@ -6402,7 +6049,7 @@
       </div>
     </section>
 
-    <!-- 55 · Fuentes -->
+    <!-- 46 · Fuentes -->
 <section class="slide" data-key="=" data-title="Fuentes">
       <div class="stage stage--data">
         <h2 class="title anim">Fuentes oficiales</h2>
@@ -6470,14 +6117,13 @@
 
   <div class="modal" id="modal">
     <div class="modal-box">
-      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">Atajos del deck (55 láminas)</h3>
+      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">Atajos del deck (46 láminas)</h3>
       <div class="s-row"><span>Navegar</span><span><kbd>→</kbd> / <kbd>←</kbd></span></div>
       <div class="s-row"><span>Láminas 1 – 10</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>~</kbd> <kbd>¿</kbd> <kbd>¬</kbd> <kbd>§</kbd> <kbd>j</kbd> <kbd>z</kbd> <kbd>ñ</kbd> <kbd>+</kbd></span></div>
-      <div class="s-row"><span>Láminas 11 – 19</span><span><kbd>3</kbd> <kbd>4</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd> <kbd>w</kbd> <kbd>e</kbd> <kbd>%</kbd> <kbd>&gt;</kbd></span></div>
-      <div class="s-row"><span>Láminas 20 – 28</span><span><kbd>?</kbd> <kbd>y</kbd> <kbd>u</kbd> <kbd>o</kbd> <kbd>q</kbd> <kbd>r</kbd> <kbd>k</kbd> <kbd>`</kbd> <kbd>d</kbd></span></div>
-      <div class="s-row"><span>Láminas 29 – 37</span><span><kbd>g</kbd> <kbd>:</kbd> <kbd>5</kbd> <kbd>v</kbd> <kbd>6</kbd> <kbd>_</kbd> <kbd>&quot;</kbd> <kbd>{</kbd> <kbd>}</kbd></span></div>
-      <div class="s-row"><span>Láminas 38 – 46</span><span><kbd>*</kbd> <kbd>[</kbd> <kbd>l</kbd> <kbd>$</kbd> <kbd>n</kbd> <kbd>|</kbd> <kbd>s</kbd> <kbd>)</kbd> <kbd>,</kbd></span></div>
-      <div class="s-row"><span>Láminas 47 – 55</span><span><kbd>@</kbd> <kbd>&amp;</kbd> <kbd>(</kbd> <kbd>/</kbd> <kbd>.</kbd> <kbd>&#x27;</kbd> <kbd>&lt;</kbd> <kbd>-</kbd> <kbd>=</kbd></span></div>
+      <div class="s-row"><span>Láminas 11 – 19</span><span><kbd>3</kbd> <kbd>4</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd> <kbd>w</kbd> <kbd>e</kbd> <kbd>&gt;</kbd> <kbd>?</kbd></span></div>
+      <div class="s-row"><span>Láminas 20 – 28</span><span><kbd>u</kbd> <kbd>o</kbd> <kbd>k</kbd> <kbd>`</kbd> <kbd>d</kbd> <kbd>g</kbd> <kbd>:</kbd> <kbd>5</kbd> <kbd>6</kbd></span></div>
+      <div class="s-row"><span>Láminas 29 – 37</span><span><kbd>_</kbd> <kbd>&quot;</kbd> <kbd>{</kbd> <kbd>*</kbd> <kbd>[</kbd> <kbd>l</kbd> <kbd>$</kbd> <kbd>n</kbd> <kbd>|</kbd></span></div>
+      <div class="s-row"><span>Láminas 38 – 46</span><span><kbd>)</kbd> <kbd>&amp;</kbd> <kbd>(</kbd> <kbd>/</kbd> <kbd>.</kbd> <kbd>&#x27;</kbd> <kbd>&lt;</kbd> <kbd>-</kbd> <kbd>=</kbd></span></div>
       <div class="s-row"><span>Tema / Animación / Negro / Full</span><span><kbd>T</kbd> / <kbd>A</kbd> / <kbd>B</kbd> / <kbd>F</kbd></span></div>
       <div class="s-row"><span><kbd>A</kbd> pausa solo los bucles; la entrada sigue</span><span>WCAG 2.2.2</span></div>
     </div>

@@ -685,3 +685,30 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   prohibiciones y §Gráficos; `design-system.md` catálogo `.fmi-grid`.
 - **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
   `decks/001-sector-electrico/guion.md`; `references/deck-map.md` §3.21.
+
+## 2026-12-06 — Reducción 55 → 46 y láminas absorbidas
+
+- **Deck:** 001 · Sector Eléctrico RD.
+- **Cambio:** se retiraron nueve láminas que repetían un dato o una idea y se
+  conservaron las de gráfico más fuerte. Quedaron 46: 18 Punta Catalina absorbe
+  el sobrecosto auditado en una tarjeta y el detalle en el pie; 32 Refinar
+  absorbe la dona 79/21 y el plazo de 5–7 años; 39 Analogía absorbe la rejilla
+  de reclamos; 27 La luz en la región absorbe el perfil de 355 kWh, el umbral de
+  700 kWh y «tarifa ≠ servicio»; 31 Curva Dólar absorbe la comparación 2020–2026;
+  29 comprime los cuatro choques a una línea; 22 Balance conserva la herencia de
+  2020. Se retiraron las láminas de lo complejo (18), la tabla de tres cortes
+  (21), la segunda de Punta Catalina (24), la herencia como lámina suelta (25),
+  el contexto metodológico (32), la refinación duplicada (37), amortiguar (44),
+  equivalencia de obras (46) y donas de reclamos (47).
+- **Motivo:** el autor detectó el mismo dato dos veces —refinación, Punta
+  Catalina, reclamos y subsidio— y pidió priorizar los gráficos bonitos sin
+  sobrecargar las supervivientes. La reducción también baja el riesgo de
+  contradicción entre láminas y acorta la emisión.
+- **Regla nueva:** `SKILL.md` regla 10 («cada dato vive en una sola lámina»);
+  `references/legibilidad.md` §Fusiones; `references/deck-map.md` con 46 filas y
+  rangos 1–10, 11–19, 20–28, 29–37, 38–46; `guion.md` §4 con la trazabilidad de
+  los nueve recortes.
+- **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `decks/001-sector-electrico/guion.md`; `deck.json` (0.9.14);
+  `FUENTES.md`; `references/deck-map.md`; `references/design-system.md`;
+  `references/legibilidad.md`; `SKILL.md`.

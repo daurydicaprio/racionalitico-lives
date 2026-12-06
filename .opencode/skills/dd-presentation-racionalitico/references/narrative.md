@@ -46,10 +46,10 @@ contenido de 02–07 no cambian entre presentaciones.
 |---|---|---|---|
 | I. Apertura y método | 01–10 | Hook, tesis, método, verdad, Toy' Jalto + posverdad, unidades, ejemplo y glosario | ¿De qué vamos a hablar y en qué unidades? |
 | II. El giro de 2020 | 11–16 | Tabla base, vaso del abastecimiento, timeline, decisión, 2019 vs 2020 y crecimiento | ¿De dónde venimos y qué pasó en 2020? |
-| III. Contexto y decisiones | 17–27 | Isla, complejidad, Punta Catalina, COVID, comparación trianual, barrio, matriz, Punta Catalina (balance), herencia 2020, balance 2020–2026 y Odebrecht | ¿Qué estaba fuera de control y qué se eligió? |
-| IV. Anatomía del precio | 28–41 | Épocas, origen del precio, factura, región, método, pérdidas, contrafactual, consumo, dólar, petróleo, refinería, pérdidas 2026 y combustibles | ¿Por qué cuesta más el kWh? |
-| V. Quién paga | 42–48 | Presiones, subsidio diario, amortiguar, PIB, obras, reclamos y restaurante | ¿Cuánto cuesta amortiguar y qué siente la gente? |
-| VI. Decisión y cierre | 49–55 | Reflexión, Metro, focalización, 3 EDE, CTA, marca y fuentes | ¿Qué hacemos con esto? |
+| III. Contexto y decisiones | 17–23 | Isla, Punta Catalina, COVID, barrio, matriz, balance 2020–2026 y Odebrecht | ¿Qué estaba fuera de control y qué se eligió? |
+| IV. Anatomía del precio | 24–35 | Épocas, origen del precio, factura, región, pérdidas, contrafactual, consumo, dólar, refinería, pérdidas 2026, petróleo y gasolina | ¿Por qué cuesta más el kWh? |
+| V. Quién paga | 36–39 | Presiones, subsidio diario, PIB y restaurante | ¿Cuánto cuesta amortiguar y qué siente la gente? |
+| VI. Decisión y cierre | 40–46 | Reflexión, Metro, focalización, 3 EDE, CTA, marca y fuentes | ¿Qué hacemos con esto? |
 
 ## 4. Cadena argumental
 
@@ -65,90 +65,87 @@ contenido de 02–07 no cambian entre presentaciones.
    ocurrió antes de agosto de 2020 (13).
 6. **En 4 meses, cortar la luz era detonar el conflicto** (14): la gente no
    trabajaba y además le quitaban el servicio.
-7. **La pandemia explica el salto** (20): quedarse en casa exigía luz, y la
+7. **La pandemia explica el salto** (19): quedarse en casa exigía luz, y la
    emergencia no duró 105 días.
 8. **El crecimiento económico aumenta la demanda** (16): no todo es gestión; el
    volumen creció 41% y el costo 74%.
-9. **La comparación 2019/2020/2026 es metodológicamente válida** (21): el
+9. **La comparación 2019/2020/2026 es metodológicamente válida** (15 y 29): el
    abastecimiento ganó 10.6 pp, pero las pérdidas MEM ganaron 12.2 pp y la
    pérdida total 12.4 pp; el dólar no es el culpable principal.
 10. **La isla recibe choques externos** (17): petróleo, guerras, aranceles,
     inflación. No es justificar; es ser racionales.
-11. **Lo complejo lleva tiempo** (18): bajar 100 libras, ver la ganancia de una
-    inversión o arreglar 30 años de problema eléctrico no se resuelven en
-    semanas. Otros gobiernos duraron más, sin guerra, y critican lo que no
-    hicieron.
-12. **Punta Catalina fue una buena decisión de infraestructura** (19), aunque
-    llegó tarde y con un proceso contractual manchado. La 24 separa la planta
-    que existe del sobrecosto: US$3,276M desembolsados contra US$1,945M de
-    contrato (+68.4%).
+11. **La emergencia duró 3 años y 3 meses** (19): no fue un trimestre ni un año.
+12. **Punta Catalina fue una buena decisión de infraestructura** (18), aunque
+    llegó tarde y con un proceso contractual manchado. La misma lámina separa la
+    planta que existe del sobrecosto: US$3,276M desembolsados contra US$1,945M
+    de contrato (+68.4%).
 13. **La herencia de agosto de 2020 y el balance 2020–2026 se miran juntos**
-    (25–26): 33.1% de pérdidas MEM y 36.8% de pérdida total al salir Danilo;
-    seis años después, 42.0% de pérdida total y US$1,659M de aportes a las EDE.
-14. **Odebrecht confesó US$92M y no dejó condenados firmes** (27): el caso no
+    (22): 33.1% de pérdidas MEM y 36.8% de pérdida total al salir Danilo; seis
+    años después, 42.0% de pérdida total y US$1,659M de aportes a las EDE.
+14. **Odebrecht confesó US$92M y no dejó condenados firmes** (23): el caso no
     fue solo dominicano.
-15. **La matriz cambió de verdad** (23): los líquidos pasaron de 45.6% a 11.5%;
+15. **La matriz cambió de verdad** (21): los líquidos pasaron de 45.6% a 11.5%;
     la renovable no hidro, de 5.8% a 17.7%. Pero 75.7% sigue siendo térmico.
-16. **Cada época tiene su precio** (28): 2016, 2019, 2020 y 2022–2026; el kWh
+16. **Cada época tiene su precio** (24): 2016, 2019, 2020 y 2022–2026; el kWh
     sube +22.7% entre 2019 y 2026.
-17. **El precio del kWh se descompone** (29): compra 15.82¢, pérdidas 39.2%,
+17. **El precio del kWh se descompone** (25): compra 15.82¢, pérdidas 39.2%,
     costo real 26.0¢, tarifa 17.7¢; el Estado cubre 8.3¢.
-18. **Comprar cuesta más y cobrar cubre menos** (30): la factura de 355 kWh paga
+18. **Comprar cuesta más y cobrar cubre menos** (26): la factura de 355 kWh paga
     RD$2,950.03; sin subsidio costaría RD$5,572.77; el Estado cubre 47.1%.
-19. **El problema se concentra en EdeEste** (52): 56.7% de pérdidas de energía;
+19. **El problema se concentra en EdeEste** (43): 56.7% de pérdidas de energía;
     el promedio 39.2% mezcla territorios muy distintos.
-20. **El dólar explica una parte, no todo** (36): RD$1.15 del aumento viene del
+20. **El dólar explica una parte, no todo** (31): RD$1.15 del aumento viene del
     dólar y RD$1.76 del precio internacional.
-21. **No refinamos: compramos ~79% del combustible ya hecho** (37). Una
-    refinería costaría US$5–8B y 4–6 años.
-22. **Ocho meses de pérdidas ya cuestan más que todo 2020** (39): RD$53.2B vs
+21. **No refinamos: compramos ~79% del combustible ya hecho** (32). Una
+    refinería costaría US$3.6–6.0B y 5–7 años.
+22. **Ocho meses de pérdidas ya cuestan más que todo 2020** (33): RD$53.2B vs
     RD$32.1B; el precio explica RD$18.7B y el volumen RD$2.4B.
-23. **El crudo no explica todo** (40): refinación, dólar y volumen también
+23. **El crudo no explica todo** (34): refinación, dólar y volumen también
     pesan; la factura petrolera sube más que el WTI.
-24. **Los combustibles de 2019 fijan la línea base** (40): +52.1% promedio; el
+24. **Los combustibles de 2019 fijan la línea base** (34): +52.1% promedio; el
     GLP es la excepción.
-25. **El aumento local fue menor que el de EE.UU.** (41): +17.6% vs +48.7%; la
+25. **El aumento local fue menor que el de EE.UU.** (35): +17.6% vs +48.7%; la
     diferencia la pagó el subsidio.
-26. **No hay una sola presión, hay tres** (42): pérdidas, tarifa congelada y
-    precio externo. La proyección vive en la 43.
-27. **El subsidio cuesta ~RD$331.5M al día** (43): RD$98.1B al 23 oct, cierre
+26. **No hay una sola presión, hay tres** (36): pérdidas, tarifa congelada y
+    precio externo. La proyección vive en la 37.
+27. **El subsidio cuesta ~RD$331.5M al día** (37): RD$98.1B al 23 oct, cierre
     RD$118–121B; con combustibles, RD$160–170B = 1.9% del PIB.
-28. **Eso es casi el presupuesto de salud** (45): 98% de salud, 2.3 veces obras
+28. **Eso es casi el presupuesto de salud** (38): 98% de salud, 2.3 veces obras
     públicas y 52% de educación.
-29. **Un año de subsidios cuesta más que 8 años de Metro** (50), incluso
+29. **Un año de subsidios cuesta más que 8 años de Metro** (41), incluso
     ajustando el Metro a pesos de hoy.
-30. **La tarifa está congelada, pero la factura no** (30–31): el tramo alto solo
+30. **La tarifa está congelada, pero la factura no** (26–27): el tramo alto solo
     se cobra sobre el excedente de 300 kWh; la factura de 355 kWh paga
     RD$2,950.03 y el Estado cubre 47.1%.
-31. **El pago sigue al consumo** (35): en verano suben kWh y RD$; septiembre
+31. **El pago sigue al consumo** (30): en verano suben kWh y RD$; septiembre
     marca 479 kWh y RD$4,566.99.
-32. **Los reclamos importan, pero son ~3% de los clientes** (47–48): y 1 de cada
-    3 decisiones favorece al usuario. La analogía del restaurante lo hace
+32. **Los reclamos importan, pero son ~3% de los clientes** (39): y 1 de cada 3
+    decisiones favorece al usuario. La analogía del restaurante lo hace
     intuitivo.
-33. **El subsidio ya obligó a suspender la regla fiscal** (52): meta 3.24% →
+33. **El subsidio ya obligó a suspender la regla fiscal** (36–38): meta 3.24% →
     4.20% del PIB en nov 2026.
-34. **La pregunta correcta es qué compra el subsidio** (49): alivio hoy, no
+34. **La pregunta correcta es qué compra el subsidio** (40): alivio hoy, no
     redes, ni generación, ni independencia.
-35. **La salida técnica es focalizar** (51), como recomienda el FMI, pero tiene
+35. **La salida técnica es focalizar** (42), como recomienda el FMI, pero tiene
     costo político.
-36. **La marca cierra con la tesis** (53–54) y **las fuentes sostienen todo**
-    (55).
+36. **La marca cierra con la tesis** (44–45) y **las fuentes sostienen todo**
+    (46).
 
 ## 5. Recursos retóricos
 
 | Recurso | Dónde | Efecto |
 |---|---|---|
-| Frase-tesis repetida | 02 y 54 | Coherencia de marca; cierre circular. |
-| Metáfora física | 12 (vaso), 08 (grifo/balde), 48 (restaurante) | Traduce una cifra abstracta a una imagen cotidiana. |
-| Contraste de épocas | 15, 28, 35 | Relativiza la coyuntura. |
-| Pregunta como transición | 29, 49, 51 | Convierte objeción en estructura. |
-| Concesión + pivote | 17 (“No es justificar”), 19 y 24 (“la planta existe… el sobrecosto también”) | Desarma la defensiva. |
-| Cifra ancla | 21 (+12.2 pp), 39 (+RD$21.1B), 43 (1.9% PIB), 50 (1 año > 8 años de Metro) | Memoria del live. |
-| Contrafactual | 34 y 39 | Reparte la herencia y aísla la variable precio. |
-| Equivalencia física | 46, 48, 50 | Traduce miles de millones a obras. |
-| Autoridad externa | 51 (FMI y economistas) | Despersonaliza la prescripción. |
-| Desagregación territorial | 52 (EdeEste) | Evita el ataque genérico. |
-| Footnote sistemático | 11, 15, 19, 21, 24, 25, 26, 29, 39, 40, 41, 42, 43, 46, 55 | Inmuniza contra "¿fuente?". |
+| Frase-tesis repetida | 02 y 45 | Coherencia de marca; cierre circular. |
+| Metáfora física | 12 (vaso), 08 (grifo/balde), 39 (restaurante) | Traduce una cifra abstracta a una imagen cotidiana. |
+| Contraste de épocas | 15, 24, 30 | Relativiza la coyuntura. |
+| Pregunta como transición | 25, 40, 42 | Convierte objeción en estructura. |
+| Concesión + pivote | 17 (“No es justificar”) y 18 (“la planta existe… el sobrecosto también”) | Desarma la defensiva. |
+| Cifra ancla | 15 (+12.2 pp), 33 (+RD$21.1B), 37 (1.9% PIB), 41 (1 año > 8 años de Metro) | Memoria del live. |
+| Contrafactual | 29 y 33 | Reparte la herencia y aísla la variable precio. |
+| Equivalencia física | 18, 39, 41 | Traduce miles de millones a obras. |
+| Autoridad externa | 42 (FMI y economistas) | Despersonaliza la prescripción. |
+| Desagregación territorial | 43 (EdeEste) | Evita el ataque genérico. |
+| Footnote sistemático | 11, 15, 18, 21, 22, 26, 27, 29, 31, 32, 33, 36, 37, 38, 42, 43, 46 | Inmuniza contra "¿fuente?". |
 
 ## 6. Tono y estilo
 
@@ -163,11 +160,11 @@ contenido de 02–07 no cambian entre presentaciones.
 
 ## 7. Ritmo sugerido
 
-- El arco de 55 láminas ≈ 52–64 minutos a ~1 minuto por lámina. Si el live es
-  de 45 min, recorta contexto (17–18) o la segunda mitad de 40.
-- Láminas densas (11, 16, 21, 30, 31, 32, 33, 38, 39, 42, 50): 90–120 s.
-- Láminas de impacto (02, 08, 12, 15, 20, 41, 47, 53): 20–40 s.
-- Pausas naturales: 15, 20, 21, 28, 34, 39, 42, 46, 51.
+- El arco de 46 láminas ≈ 45–55 minutos a ~1 minuto por lámina. Si el live es
+  de 45 min, recorta contexto (17–20) o la segunda mitad de 34.
+- Láminas densas (11, 16, 21, 27, 30, 32, 33, 38, 39, 42, 43): 90–120 s.
+- Láminas de impacto (02, 08, 12, 15, 19, 41, 44): 20–40 s.
+- Pausas naturales: 15, 19, 21, 24, 29, 33, 36, 38, 42, 46.
 - El blackout (`B`) funciona como pausa para preguntas.
 
 ### 7.1 Cues de animación para el presentador

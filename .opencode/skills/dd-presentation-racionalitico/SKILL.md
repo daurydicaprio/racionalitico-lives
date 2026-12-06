@@ -108,7 +108,7 @@ deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
 | `references/chart-library.md` | Biblioteca de arquetipos de gráfico, tabla de decisión por pregunta, aproximaciones y QA. | Antes de elegir el gráfico de una lámina o cuando el usuario pide otro. |
 | `references/visual-library.md` | Catálogo único de estilos: colores, márgenes, figuras, gráficos, animaciones y assets reutilizables con su receta copiable. | Antes de inventar un componente o al pedir «el mismo estilo que…». |
 | `references/monthly-subsidy.md` | Guía de la lámina `monthly`: modelo de datos, fuentes DGII/MICM, reglas de proyección y aritmética declarada. | Al construir una serie mensual de precio, subsidio o volumen. |
-| `references/guion.md` | Las 55 láminas del canónico en orden: mensaje, datos, visual, footnote y duración. | Antes de editar copy o reordenar el canónico. |
+| `references/guion.md` | Las 46 láminas del canónico en orden: mensaje, datos, visual, footnote y duración. | Antes de editar copy o reordenar el canónico. |
 | `references/deck-map.md` | Tecla, `data-title`, componentes, rangos del modal, inventario SVG y contrato de animación. | Antes de tocar estructura o teclado. |
 | `references/narrative.md` | Tesis, audiencia, arco de 6 actos, recursos retóricos, riesgos y cues de animación. | Antes de cambiar el argumento. |
 | `references/design-system.md` | Tokens, tipografía, componentes, recetas de gráficos, sistema de animación, chrome y teclado. | Antes de crear o rediseñar una lámina. |
@@ -202,13 +202,16 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
    recordar que no se tiene la verdad absoluta: invita a investigar, analizar y
    decidir, no a ganar la discusión.
 10. **Estilos aprobados que se repiten:** 08 ejemplo cotidiano kW vs kWh
-    (tres columnas, sin tarjetas); 11 vaso del abastecimiento (tres SVG
-    proporcionales); 14 barras comparativas 2019/2020; 12 y 18 timeline de
-    puntos; 13 tarjetas de decisión; 19 panel rojo a sangre con métricas; 29
-    cascada de pérdidas (volumen vs precio); 16 mapa de La Española; 17 “las
-    cosas complejas llevan tiempo”; 25 factura de 355 kWh + donut 47.1%; 26
-    consumo y pago con barras de verano en rojo; 39 llamada a la reflexión en
-    versión clara; 44 cierre de método.
+    (tres columnas, sin tarjetas); 12 vaso del abastecimiento (tres SVG
+    proporcionales); 15 barras comparativas 2019/2020; 13 y 18 timeline de
+    puntos; 14 tarjetas de decisión; 19 panel rojo a sangre con métricas; 29
+    cascada de pérdidas (volumen vs precio); 17 mapa de La Española; 26 factura
+    de 355 kWh + barra 52.9/47.1; 30 consumo y pago con barras de verano en
+    rojo; 40 llamada a la reflexión en versión clara; 44 cierre de método.
+    **Cada dato vive en una sola lámina.** Si dos láminas repiten la misma cifra
+    o la misma idea, se conserva la de mejor gráfico y el dato secundario pasa
+    al footnote o a una tarjeta; no se suman dos gráficos para justificar la
+    permanencia.
 11. **QA visual obligatorio:** 1920×1080 y 1366×768, dark y light. Revisar
     overflow, contraste, chrome, fondo a sangre, animación final y pausa.
 12. **No renombrar ni reordenar `data-key`** sin actualizar contador, modal y
@@ -229,7 +232,7 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     una barra única, una equivalencia visual— centra titular, bajada, gráfico y
     leyenda con `.stage--center` y `.title--wide`. No mezcles un titular
     centrado con una tabla pegada al borde izquierdo. Modelos: lámina 30
-    (datos a la izquierda) y lámina 43 (gráfico centrado).
+    (datos a la izquierda) y lámina 41 (gráfico centrado).
 16. **Compara con área cuando el tamaño sea la idea.** Usa `.circle-compare`
     (dos círculos, diámetro ∝ √valor) y di una vez “área proporcional”. Para
     “cuántas veces cabe”, barras; para “cuánto es esto al lado de aquello”,
@@ -493,7 +496,7 @@ backportea al canónico.
 Es el **proceso de clonar el sistema para otro tema** sin rehacer CSS, JS ni
 animaciones. Vive en `replication.md` y `new-deck-playbook.md`. El pipeline
 extrae el shell del canónico y recompone las láminas desde `deck.json`; nunca se
-copian las 55 láminas a mano. El spec nuevo define acts, fuentes y láminas; las
+copian las 46 láminas a mano. El spec nuevo define acts, fuentes y láminas; las
 mejoras genéricas vuelven al deck canónico y al `design-system.md`.
 
 ### 5.6 Mejora continua (regla de cada interacción)
@@ -576,8 +579,8 @@ rápida y consistente.
 5. Reutiliza `investigacion-fuentes` para toda cifra nueva y actualízala en
    `sources`.
 6. Apunta a 40–47 láminas y conserva el esqueleto obligatorio: portada → tesis
-   → método → Toy' Jalto + posverdad (04–06) → contenido → prescripción →
-   cierre con logo → fuentes. Ajusta el arco de `replication.md`, no lo improvises lámina a lámina.
+   → método → ¿Qué es la verdad? → Toy' Jalto + posverdad (04–07) → contenido
+   → prescripción → cierre con logo → fuentes. Ajusta el arco de `replication.md`, no lo improvises lámina a lámina.
 7. El deck abre en **dark** (`theme: "dark"` o sin `theme`); el light es la
    variante que se alterna con `T`.
 8. **Inclúyelo en el índice:** `npm run thumbs:build -- <deck> --force`,
@@ -589,7 +592,7 @@ rápida y consistente.
 10. Al emitir: `npm run deck:issue -- 00X --date AAAA-MM-DD --platform ... --url ...`.
     Cada corrección posterior: `npm run deck:revise -- 00X --note "..." --slides 14`.
 
-Nunca copies a mano las 55 láminas del canónico ni bifurques el CSS. Si un
+Nunca copies a mano las 46 láminas del canónico ni bifurques el CSS. Si un
 componente nuevo hace falta, nace en el canónico y se convierte en renderer.
 
 ### D. Auditar / afinar

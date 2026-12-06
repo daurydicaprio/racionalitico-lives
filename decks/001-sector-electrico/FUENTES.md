@@ -14,7 +14,7 @@ Cada dato publicado en las láminas debe poder rastrearse hasta aquí.
 
 ## 1. Energía y mercado mayorista — MEM / CDEEE
 
-**Usos en el deck:** láminas 7, 8, 9, 10, 11, 13, 14, 15, 18, 20, 22, 23, 24, 25, 28, 29, 31, 32, 34, 37, 38, 40, 47, 51.
+**Usos en el deck:** láminas 7, 8, 9, 10, 11, 13, 14, 15, 19, 20, 21, 24, 25, 27, 29, 32, 34 y 42.
 
 | Dato | Valor usado | Corte |
 |---|---|---|
@@ -61,7 +61,7 @@ Cada dato publicado en las láminas debe poder rastrearse hasta aquí.
 - Costo de las pérdidas 2026 (cascada 38): `5,590 GWh × 0.1582 US$/kWh = US$884.3M × 60.15 = RD$53,190M ≈ RD$53.2B`.
 - Contrafactual 2026 a precios 2020 (cascada 38): mismo volumen `5,590 GWh` al precio y tipo de cambio de 2020 = `US$611.5M × 56.47 = RD$34,532M ≈ RD$34.5B`.
 - Descomposición del delta (cascada 38): total `53.2 − 32.1 = +RD$21.1B`; volumen `+400 GWh` valorado a precios 2020 = `+RD$2.4B`; precio `53.2 − 34.5 = +RD$18.7B`.
-- Compras 2026 a precios 2019 (cálculo de apoyo de la lámina 35): `14,260 GWh × 0.1289 × 51.25 = RD$94.2B`; a precios 2020, `RD$88.1B`; costo real 2026, `RD$135.7B`.
+- Compras 2026 a precios 2019 (cálculo de apoyo de la lámina 30): `14,260 GWh × 0.1289 × 51.25 = RD$94.2B`; a precios 2020, `RD$88.1B`; costo real 2026, `RD$135.7B`.
 
 ### 1.1 Demanda del SENI — serie canónica (OC-SENI)
 
@@ -89,7 +89,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 2. Matriz de generación — CNE / Organismo Coordinador
 
-**Usos en el deck:** lámina 22.
+**Usos en el deck:** lámina 21.
 
 | Tecnología | 2019 (GWh · %) | 2026 ene–jun (GWh · %) |
 |---|---|---|
@@ -121,7 +121,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 3. Tarifas y regulación — SIE
 
-**Usos en el deck:** láminas 29 (factura de 355 kWh y tramos), 34 (consumo y pago mensual), 51 (factura residencial cubierta por el Estado) y 30 (tarifa residencial comparada).
+**Usos en el deck:** láminas 25 (factura de 355 kWh y tramos), 29 (consumo y pago mensual), 42 (factura residencial cubierta por el Estado) y 26 (tarifa residencial comparada).
 
 **Factura residencial real (355 kWh, nov 2026)**
 
@@ -138,7 +138,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 - Promedio total: `2,950.03 ÷ 355 = RD$8.31/kWh`. Solo energía: `2,822.20 ÷ 355 = RD$7.95/kWh`.
 - Tarifa congelada desde **julio 2022**: Resolución **SIE-068-2022-TF**.
 - Tarifa media de venta MEM: **17.68 ¢/kWh** (jul 2026); es un promedio del sistema, no la tarifa residencial.
-- Tarifa de referencia usada en la lámina 29: ~RD$15.50/kWh.
+- Tarifa de referencia usada en la lámina 25: ~RD$15.50/kWh.
 
 **Consumo por nivel de ingreso (referencia de trabajo)**
 
@@ -147,7 +147,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 | Ingresos bajos | menos de 200 kWh |
 | Ingresos medios | 300–500 kWh |
 
-- No es una estadística oficial 2026: son rangos de referencia para ordenar el argumento. La lámina 29 los rotula como “rangos aproximados de referencia”.
+- No es una estadística oficial 2026: son rangos de referencia para ordenar el argumento. La lámina 25 los rotula como “rangos aproximados de referencia”.
 - La factura de 355 kWh (nov 2026) cae en el rango medio; el tramo 0–200 kWh concentra el consumo típico de ingresos bajos.
 
 **Ejemplos de factura por consumo (misma tarifa, nov 2026)**
@@ -175,10 +175,10 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 | Ago | 445 | RD$4,123.63 | — |
 | Sep | 479 | RD$4,566.99 | máximo del año |
 | Oct | 406 | RD$3,615.07 | factura usada en la serie mensual (34) |
-| Nov | 355 | RD$2,950.03 | factura vigente de la lámina 29 |
+| Nov | 355 | RD$2,950.03 | factura vigente de la lámina 25 |
 
-- La factura de **junio (438 kWh)** se asignó por secuencia mensual; su período declarado presenta un solape con el de mayo. Se marca en la nota al pie de la lámina 34.
-- Ago–sep (445 y 479 kWh) vs. feb (306 kWh): `479 ÷ 306 − 1 = +56.5%`; la lámina 34 redondea a **hasta 57% más**.
+- La factura de **junio (438 kWh)** se asignó por secuencia mensual; su período declarado presenta un solape con el de mayo. Se marca en la nota al pie de la lámina 29.
+- Ago–sep (445 y 479 kWh) vs. feb (306 kWh): `479 ÷ 306 − 1 = +56.5%`; la lámina 29 redondea a **hasta 57% más**.
 - El pico de verano coincide con **El Niño 2026**: más calor y más aire acondicionado, no un cambio de tarifa.
 
 **Fuentes**
@@ -198,7 +198,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 - Estado: **El Niño Advisory**. El Niño se fortaleció; se espera condición fuerte a muy fuerte hasta ene–mar 2027 (>79% de probabilidad).
 - Niño 3.4: **+1.45 °C** en JJA y **+2.2 °C** en ASO (promedios estacionales). El último reporte (12 nov 2026) registra +2.5 °C en el índice.
-- Uso en la lámina 34: el pico de consumo de jun–sep coincide con el verano y con El Niño; las barras de jun–sep van en rojo y el corchete marca el segmento. Es contexto, no una relación causal medida en la factura.
+- Uso en la lámina 29: el pico de consumo de jun–sep coincide con el verano y con El Niño; las barras de jun–sep van en rojo y el corchete marca el segmento. Es contexto, no una relación causal medida en la factura.
 
 **Cálculos derivados**
 
@@ -211,13 +211,13 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 - Sin subsidio (406 kWh): RD$6,364.80; subsidio RD$2,749.73; `2,749.73 ÷ 6,364.80 = 43.2%`.
 - Costo MEM por kWh vendido: `15.82 ÷ (1−0.392) = 26.0¢`; por kWh cobrado `15.82 ÷ 0.580 = 27.3¢`; a RD$60.15/US$ = RD$15.66/kWh. Es una referencia de costo del sistema, no el importe sin subsidio del pliego.
 
-**Discrepancia resuelta:** el ministro citó RD$6.09 y RD$8.59; las facturas reales de oct–nov 2026 usan **RD$6.17, RD$8.71 y RD$13.04**, más cargo fijo de RD$127.83. El deck usa la factura real y lo indica en la lámina 29. La versión anterior (RD$6.09 / RD$8.59 / RD$13.09 y “tramo alto a todos los kWh”) queda descartada.
+**Discrepancia resuelta:** el ministro citó RD$6.09 y RD$8.59; las facturas reales de oct–nov 2026 usan **RD$6.17, RD$8.71 y RD$13.04**, más cargo fijo de RD$127.83. El deck usa la factura real y lo indica en la lámina 25. La versión anterior (RD$6.09 / RD$8.59 / RD$13.09 y “tramo alto a todos los kWh”) queda descartada.
 
 ---
 
 ## 4. Reclamos y protección al usuario — SIE / PROTECOM
 
-**Usos en el deck:** láminas 46 y 47.
+**Usos en el deck:** lámina 39.
 
 | Dato | Valor |
 |---|---|
@@ -260,7 +260,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 5. Combustibles — MICM / REFIDOMSA
 
-**Usos en el deck:** láminas 36, 37, 39, 40 y 41.
+**Usos en el deck:** láminas 31, 32, 34 y 35.
 
 ### Precios al público (RD$/galón)
 
@@ -300,7 +300,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 **Cálculos derivados**
 
 - Diferencial crudo–producto: el WTI sube +40–53% y la premium +56.6%; el resto lo explican refinación, dólar y volumen.
-- Subsidio combustibles: **RD$45,598M al 20 nov 2026** y **RD$46,145M al 27 nov 2026** (MICM); proyección lineal ~**RD$50,000M** al cierre. La lámina 40 usa el corte del 27 nov; la 48, el del 20 nov. Son fechas distintas, no cifras contradictorias.
+- Subsidio combustibles: **RD$45,598M al 20 nov 2026** y **RD$46,145M al 27 nov 2026** (MICM); proyección lineal ~**RD$50,000M** al cierre. La lámina 34 usa el corte del 27 nov; la 40, el del 20 nov. Son fechas distintas, no cifras contradictorias.
 - Costo de mantener GLP y gas natural congelados: ~**RD$2,000M por semana** (MICM, sept 2026).
 
 **Nota:** el deck usa “gasoil” como sinónimo de diésel. Los precios incluyen impuestos y márgenes.
@@ -309,7 +309,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 6. Macro y tipo de cambio — BCRD
 
-**Usos en el deck:** láminas 20, 24, 31, 34, 35, 36, 38, 40, 45.
+**Usos en el deck:** láminas 19, 27, 29, 30, 31, 32, 34 y 38.
 
 | Año | RD$/US$ (promedio anual, venta) |
 |---|---|
@@ -342,7 +342,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 7. Factura petrolera — BCRD
 
-**Usos en el deck:** lámina 39.
+**Usos en el deck:** lámina 34.
 
 | Año | US$M |
 |---|---|
@@ -363,7 +363,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 8. Fiscal — DIGEPRES / Congreso / Ley 35-24
 
-**Usos en el deck:** láminas 42, 43 y 54.
+**Usos en el deck:** láminas 36, 37, 38 y 41.
 
 | Dato | Valor |
 |---|---|
@@ -391,7 +391,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ### 8.1 Presupuesto 2026 por destino — para dimensionar los subsidios
 
-**Usos en el deck:** lámina 44 (“La paz social cuesta más que la salud”).
+**Usos en el deck:** lámina 38 (“La paz social cuesta más que la salud”).
 
 | Rubro | Monto | % del PIB |
 |---|---|---|
@@ -421,7 +421,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 9. Metro y obras — OPRET / MOPC / Presidencia
 
-**Usos en el deck:** láminas 18, 45 y 49.
+**Usos en el deck:** láminas 18 y 41.
 
 | Obra | Costo | Duración |
 |---|---|---|
@@ -462,7 +462,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 10. Punta Catalina — MEM / CDEEE / prensa
 
-**Usos en el deck:** lámina 18 (costo de oportunidad y ficha técnica) y lámina 23 (balance de Punta Catalina).
+**Usos en el deck:** lámina 18 (timeline, costo de oportunidad y ficha técnica).
 
 | Dato | Valor |
 |---|---|
@@ -495,7 +495,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 11. Odebrecht — SCJ / prensa
 
-**Usos en el deck:** lámina 26.
+**Usos en el deck:** lámina 23.
 
 | Dato | Valor |
 |---|---|
@@ -519,7 +519,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 12. FMI y focalización
 
-**Usos en el deck:** lámina 50.
+**Usos en el deck:** lámina 42.
 
 **Fuente**
 
@@ -535,7 +535,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 13. Subsidio eléctrico y ejecución
 
-**Usos en el deck:** láminas 18, 24, 25, 37, 38, 39, 40, 44, 45, 46, 48.
+**Usos en el deck:** láminas 18, 32, 37, 38, 40 y 41.
 
 | Dato | Valor |
 |---|---|
@@ -565,7 +565,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 14. COVID-19 — cronología de la emergencia
 
-**Usos en el deck:** láminas 12, 13 y 19.
+**Usos en el deck:** láminas 13, 17 y 19.
 
 | Fecha | Hito | Fuente |
 |---|---|---|
@@ -615,11 +615,11 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 16. Discrepancias y pendientes
 
-1. **Tarifa residencial:** resuelta con las facturas reales de 355 y 406 kWh (oct–nov 2026): cargo fijo RD$127.83; tramos RD$6.17 / RD$8.71 / RD$13.04; el tramo alto solo aplica al consumo que excede 300 kWh. El ministro había citado RD$6.09 / RD$8.59 el 19 oct 2026; el deck usa la factura y lo indica en la lámina 29.
+1. **Tarifa residencial:** resuelta con las facturas reales de 355 y 406 kWh (oct–nov 2026): cargo fijo RD$127.83; tramos RD$6.17 / RD$8.71 / RD$13.04; el tramo alto solo aplica al consumo que excede 300 kWh. El ministro había citado RD$6.09 / RD$8.59 el 19 oct 2026; el deck usa la factura y lo indica en la lámina 25.
 2. **“~70% recibe tarifa subsidiada”:** no hay publicación oficial 2026; la referencia más sólida es CDEEE 2016. Se mantiene como orden de magnitud.
-3. **Facturas reales del usuario:** serie completa ene–nov 2026 en §3. La factura vigente de la lámina 29 es la de 355 kWh (nov 2026); la de 406 kWh (oct 2026) queda como mes anterior y se usa en la serie de la lámina 34. La factura de junio (438 kWh) tiene un período declarado que se solapa con mayo; se marca en la nota al pie.
-4. **Tipo de cambio 2019:** unificado en **51.25** (promedio anual BCRD). El cálculo `12.89¢ × 51.25 = RD$6.61` se usa en las láminas 20, 28, 33 y 35.
-5. **Proyecciones 2026:** son lineales desde el último dato oficial (ene–ago para GWh; ene–sep/nov para gasto). No incorporan estacionalidad de diciembre ni cambios tarifarios. La proyección de compras es ~21,390 GWh y ~US$3.39B (láminas 15, 20).
+3. **Facturas reales del usuario:** serie completa ene–nov 2026 en §3. La factura vigente de la lámina 25 es la de 355 kWh (nov 2026); la de 406 kWh (oct 2026) queda como mes anterior y se usa en la serie de la lámina 29. La factura de junio (438 kWh) tiene un período declarado que se solapa con mayo; se marca en la nota al pie.
+4. **Tipo de cambio 2019:** unificado en **51.25** (promedio anual BCRD). El cálculo `12.89¢ × 51.25 = RD$6.61` se usa en las láminas 19, 24, 28 y 30.
+5. **Proyecciones 2026:** son lineales desde el último dato oficial (ene–ago para GWh; ene–sep/nov para gasto). No incorporan estacionalidad de diciembre ni cambios tarifarios. La proyección de compras es ~21,390 GWh y ~US$3.39B (láminas 15 y 19).
 6. **PIB nominal 2026:** RD$8,723,358.7M (MMP 2026–2030, ago 2026). Si se revisa, el “~1.9% del PIB” se mueve en décimas.
 
 ---
@@ -648,7 +648,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 18. Comparación regional — tarifa, salario, PIB y peso en el ingreso
 
-**Usos en el deck:** láminas 30 (`5`), 31 (`v`) y 32 (`6`).
+**Usos en el deck:** láminas 26 (`:`) y 27 (`5`).
 
 **Tarifa residencial, salario y PIB (2026)**
 
@@ -678,11 +678,11 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 - **Energía en RD$:** `energía US$ × 60.15` (tipo de cambio de la factura, RD$/US$). Para RD se usa el monto real de la factura total: `RD$2,950.03`. El monto en RD$ se muestra primero y el US$ después, en tamaño menor y más opaco.
 - **Vs. RD:** `energía de 355 kWh en US$ del país ÷ 49.04`. Es una razón contra la **factura total** dominicana, no contra la energía activa; por eso RD queda en 1.00×. Diez países quedan por encima de RD (Guatemala, Uruguay, El Salvador, Honduras, Chile, Colombia, Perú, Panamá, Costa Rica y Brasil); cuatro por debajo (México, Ecuador, Argentina y Paraguay).
 - **Peso en salario:** `energía de 355 kWh ÷ salario medio`. Para RD se usa la factura total (`49.04 ÷ 485.14 = 10.1%`); si se usara solo la energía, el peso sería `9.7%`. En los demás países no se suma cargo fijo porque no se dispone de él; el peso es una estimación mínima.
-- **Sin subsidio (RD):** `RD$5,572.77 ÷ 60.15 = US$92.65`, equivalente a `RD$15.70/kWh` (`0.261 US$/kWh`). Es el costo sin el aporte del Estado que muestra la lámina 29; queda en el rango de Uruguay (`0.255`) y El Salvador (`0.255`). Cálculo: `RD$5,572.77 = 355 × RD$15.70`.
+- **Sin subsidio (RD):** `RD$5,572.77 ÷ 60.15 = US$92.65`, equivalente a `RD$15.70/kWh` (`0.261 US$/kWh`). Es el costo sin el aporte del Estado que muestra la lámina 25; queda en el rango de Uruguay (`0.255`) y El Salvador (`0.255`). Cálculo: `RD$5,572.77 = 355 × RD$15.70`.
 - **Venezuela:** excluida. No hay salario medio comparable en ILOSTAT y la tarifa nominal casi cero no representa el costo real de un sistema colapsado.
 - **Bolivia y Nicaragua:** excluidas de la tabla por falta de salario medio reciente en US$ (Bolivia sin serie USD; Nicaragua, último dato 2014).
 
-**Contexto metodológico (lámina 31 `v`)**
+**Contexto metodológico (lámina 27 `5`)**
 
 - **Perfil de consumo:** `355 kWh/mes` es un hogar de clase media o media-baja con equipamiento básico. El hogar dominicano promedio consume menos y cae en los tramos `0–200` y `201–300 kWh`; su factura y peso en el ingreso suelen ser menores que el caso mostrado.
 - **Umbral de subsidio:** en RD el subsidio es escalonado hasta `700 kWh`. Por encima de ese límite se pierde y la factura pasa a tarifa plena (`~RD$13.04+/kWh`), el tramo más caro de la región. Otros países usan subsidios focalizados por consumo muy bajo (`<100–150 kWh` en Centroamérica), por estrato socioeconómico (Colombia, Perú) o subsidios directos a la generación (Paraguay, Ecuador, Argentina, México).
@@ -731,7 +731,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 19. Refinería, demanda e inversión — REFIDOMSA / MICM
 
-**Uso en el deck:** lámina 37 (`*`).
+**Uso en el deck:** lámina 32 (`*`).
 
 | Dato | Valor | Corte |
 |---|---|---|
@@ -772,7 +772,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 20. Contrafactual de cobranza y obras ajustadas por inflación
 
-**Uso en el deck:** láminas 33 (`_`) y 45 (`,`).
+**Uso en el deck:** láminas 28 (`_`, contrafactual) y 41 (`/`, Metro ajustado).
 
 **Serie de pérdida total y abastecimiento (MEM)**
 
@@ -782,7 +782,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 | 2020 | 36.8% | 96.5% |
 | 2026 | 42.0% (año móvil a ago) | 97.8% (ene–ago) |
 
-- **Cálculo derivado:** la lámina 33 usa la serie del propio deck (29.6% → 36.8%, +7.2 pp), no el “~10 puntos” que a veces se cita en la discusión pública. La serie MEM no sostiene 10 puntos entre 2019 y 2020.
+- **Cálculo derivado:** la lámina 28 usa la serie del propio deck (29.6% → 36.8%, +7.2 pp), no el “~10 puntos” que a veces se cita en la discusión pública. La serie MEM no sostiene 10 puntos entre 2019 y 2020.
 - **Choques externos citados:** pandemia (2020), invasión de Ucrania (2022), aranceles de EE.UU. (2025) y cierre de Hormuz / nueva guerra (2026).
 - **“Toy' Jalto”:** expresión editorial del autor; no es un dato ni una medición.
 
@@ -795,7 +795,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 | Metro L2C | RD$32.3B | 2022–26 | RD$35.54B | ~4.8× |
 
 - Ajuste: `costo nominal × (142.04 ÷ IPC del año base)`. Para el Túnel y la Av. Colombia se usa el IPC de 2025–26; para el Metro L2C se ajusta tramo por tramo.
-- La lámina 45 redondea a **~50×**, **~16×** y **~4.8×**; la longitud de las barras indica cuántas veces cabe el subsidio, no el costo de la obra.
+- La lámina 41 usa el Metro L1 + L2A ajustado (~RD$126B) frente a un año de subsidios (~RD$170B). Las equivalencias ~50×, ~16× y ~4.8× se retiraron con la lámina de equivalencia de obras; la tabla queda como respaldo de cálculo.
 
 **Fuentes**
 
@@ -808,13 +808,13 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ---
 
-## 21. Puente de gestión 2020–2026 — láminas 23, 24 y 25
+## 21. Puente de gestión 2020–2026 — láminas 18, 22 y 29
 
-**Uso en el deck:** lámina 23 (`q`, Punta Catalina), lámina 24 (`r`, herencia de agosto 2020) y lámina 25 (`k`, balance 2020–2026).
+**Uso en el deck:** lámina 18 (`>`, Punta Catalina), lámina 29 (`_`, herencia y choques) y lámina 22 (`k`, balance 2020–2026).
 
-**Regla de lectura:** la lámina 23 juzga el activo y su sobrecosto, no la gestión completa; la auditoría cubre 2013–2021 e incluye el primer año de Abinader. Las láminas 24 y 25 separan el punto de partida (agosto 2020) del resultado a agosto 2026. No se mezclan denominadores: capacidad, generación y pérdidas usan cortes distintos y se declaran en cada fila.
+**Regla de lectura:** la lámina 18 juzga el activo y su sobrecosto, no la gestión completa; la auditoría cubre 2013–2021 e incluye el primer año de Abinader. Las láminas 22 y 29 separan el punto de partida (agosto 2020) del resultado a agosto 2026. No se mezclan denominadores: capacidad, generación y pérdidas usan cortes distintos y se declaran en cada fila.
 
-### 21.1 Punta Catalina (lámina 23)
+### 21.1 Punta Catalina (lámina 18)
 
 | Dato | Valor | Corte | Fuente | Conf. |
 |---|---|---|---|---|
@@ -830,7 +830,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 - **No usar** un “costo final único”: conviven US$1,945M (contrato), US$3,276M (desembolso auditado) y ~US$2,340M (estimación de prensa, §10). La lámina usa contrato y desembolso, que son los dos extremos documentados.
 - La generación de 2026 cae frente a 2025 (3,235.3 GWh comparables); no se usa para negar la planta, sino para mostrar que su aporte ya no crece.
 
-### 21.2 Herencia de agosto de 2020 (lámina 24)
+### 21.2 Herencia de agosto de 2020 (láminas 22 y 29)
 
 | Dato | Valor | Corte | Fuente | Conf. |
 |---|---|---|---|---|
@@ -845,7 +845,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 - La capacidad de 3,981 MW es el último dato comparable antes de 2020; se usa como base del crecimiento, no como foto de agosto de 2020.
 - **No usar** salario mínimo, inversión pública ni deuda pública de 2020: no hay base comparable verificada (§16 y dossier §7).
 
-### 21.3 Balance 2020–2026 (lámina 25)
+### 21.3 Balance 2020–2026 (lámina 22)
 
 | Dato | 2020 | 2026 | Cálculo / corte | Fuente | Conf. |
 |---|---|---|---|---|---|
@@ -874,4 +874,4 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 - MEPyD, *Boletín de pobreza monetaria* (A6-N8) y prensa de oct 2026.
 - Cálculos propios de sobrecosto, crecimiento, participación y pérdida total.
 
-**Nota editorial:** las tres láminas describen un balance, no una absolución ni una condena. La 23 reconoce la planta y separa el sobrecosto; la 24 fija el punto de partida; la 25 muestra que la capacidad y las renovables crecieron, pero la economía de la distribución y el subsidio empeoraron.
+**Nota editorial:** el puente describe un balance, no una absolución ni una condena. La 18 reconoce la planta y separa el sobrecosto; la 22 fija el punto de partida y muestra que la capacidad y las renovables crecieron, pero la economía de la distribución y el subsidio empeoraron; la 29 reparte la herencia entre ambos gobiernos y los choques externos.
