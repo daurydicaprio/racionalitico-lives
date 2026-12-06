@@ -1,0 +1,350 @@
+{
+  "version": 1,
+  "grid": 24,
+  "stroke": 1.75,
+  "description": "Iconos de línea 24×24 para las láminas de Racionalítico. Trazo 1.75, currentColor, sin relleno salvo puntos explícitos.",
+  "categories": [
+    {
+      "id": "comida",
+      "label": "Comida",
+      "icons": [
+        {
+          "name": "manzana",
+          "label": "Manzana",
+          "file": "comida/manzana.svg",
+          "tags": [
+            "fruta",
+            "apple",
+            "comida"
+          ]
+        },
+        {
+          "name": "pera",
+          "label": "Pera",
+          "file": "comida/pera.svg",
+          "tags": [
+            "fruta",
+            "pear",
+            "comida"
+          ]
+        },
+        {
+          "name": "mango",
+          "label": "Mango",
+          "file": "comida/mango.svg",
+          "tags": [
+            "fruta",
+            "mango",
+            "comida"
+          ]
+        },
+        {
+          "name": "aguacate",
+          "label": "Aguacate",
+          "file": "comida/aguacate.svg",
+          "tags": [
+            "fruta",
+            "avocado",
+            "comida"
+          ]
+        },
+        {
+          "name": "platano",
+          "label": "Plátano",
+          "file": "comida/platano.svg",
+          "tags": [
+            "fruta",
+            "banana",
+            "comida"
+          ]
+        },
+        {
+          "name": "naranja",
+          "label": "Naranja",
+          "file": "comida/naranja.svg",
+          "tags": [
+            "fruta",
+            "orange",
+            "citrico",
+            "comida"
+          ]
+        },
+        {
+          "name": "maiz",
+          "label": "Maíz",
+          "file": "comida/maiz.svg",
+          "tags": [
+            "grano",
+            "maiz",
+            "corn",
+            "comida"
+          ]
+        },
+        {
+          "name": "arroz",
+          "label": "Saco de arroz",
+          "file": "comida/arroz.svg",
+          "tags": [
+            "grano",
+            "arroz",
+            "rice",
+            "comida"
+          ]
+        },
+        {
+          "name": "pescado",
+          "label": "Pescado",
+          "file": "comida/pescado.svg",
+          "tags": [
+            "pescado",
+            "fish",
+            "proteina",
+            "comida"
+          ]
+        },
+        {
+          "name": "huevo",
+          "label": "Huevo",
+          "file": "comida/huevo.svg",
+          "tags": [
+            "huevo",
+            "egg",
+            "proteina",
+            "comida"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "energia",
+      "label": "Energía",
+      "icons": [
+        {
+          "name": "rayo",
+          "label": "Rayo",
+          "file": "energia/rayo.svg",
+          "tags": [
+            "energia",
+            "electricidad",
+            "bolt",
+            "energia"
+          ]
+        },
+        {
+          "name": "torre",
+          "label": "Torre eléctrica",
+          "file": "energia/torre.svg",
+          "tags": [
+            "energia",
+            "red",
+            "transmision",
+            "tower"
+          ]
+        },
+        {
+          "name": "panel-solar",
+          "label": "Panel solar",
+          "file": "energia/panel-solar.svg",
+          "tags": [
+            "energia",
+            "solar",
+            "renovable",
+            "panel"
+          ]
+        },
+        {
+          "name": "aerogenerador",
+          "label": "Aerogenerador",
+          "file": "energia/aerogenerador.svg",
+          "tags": [
+            "energia",
+            "eolica",
+            "viento",
+            "wind"
+          ]
+        },
+        {
+          "name": "medidor",
+          "label": "Medidor",
+          "file": "energia/medidor.svg",
+          "tags": [
+            "energia",
+            "consumo",
+            "kwh",
+            "meter"
+          ]
+        },
+        {
+          "name": "enchufe",
+          "label": "Enchufe",
+          "file": "energia/enchufe.svg",
+          "tags": [
+            "energia",
+            "electricidad",
+            "plug",
+            "tomacorriente"
+          ]
+        },
+        {
+          "name": "bateria",
+          "label": "Batería",
+          "file": "energia/bateria.svg",
+          "tags": [
+            "energia",
+            "almacenamiento",
+            "battery"
+          ]
+        },
+        {
+          "name": "barril",
+          "label": "Barril de crudo",
+          "file": "energia/barril.svg",
+          "tags": [
+            "energia",
+            "petroleo",
+            "combustible",
+            "oil"
+          ]
+        },
+        {
+          "name": "sol",
+          "label": "Sol",
+          "file": "energia/sol.svg",
+          "tags": [
+            "energia",
+            "solar",
+            "sol",
+            "sun"
+          ]
+        },
+        {
+          "name": "bombilla",
+          "label": "Bombilla",
+          "file": "energia/bombilla.svg",
+          "tags": [
+            "energia",
+            "idea",
+            "luz",
+            "bulb"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economia",
+      "label": "Economía",
+      "icons": [
+        {
+          "name": "moneda",
+          "label": "Moneda",
+          "file": "economia/moneda.svg",
+          "tags": [
+            "economia",
+            "dinero",
+            "peso",
+            "coin"
+          ]
+        },
+        {
+          "name": "billete",
+          "label": "Billete",
+          "file": "economia/billete.svg",
+          "tags": [
+            "economia",
+            "dinero",
+            "billete",
+            "cash"
+          ]
+        },
+        {
+          "name": "factura",
+          "label": "Factura",
+          "file": "economia/factura.svg",
+          "tags": [
+            "economia",
+            "recibo",
+            "pago",
+            "receipt"
+          ]
+        },
+        {
+          "name": "barras",
+          "label": "Gráfico de barras",
+          "file": "economia/barras.svg",
+          "tags": [
+            "economia",
+            "grafico",
+            "datos",
+            "chart"
+          ]
+        },
+        {
+          "name": "tendencia",
+          "label": "Tendencia",
+          "file": "economia/tendencia.svg",
+          "tags": [
+            "economia",
+            "crecimiento",
+            "linea",
+            "trend"
+          ]
+        },
+        {
+          "name": "billetera",
+          "label": "Billetera",
+          "file": "economia/billetera.svg",
+          "tags": [
+            "economia",
+            "dinero",
+            "wallet",
+            "pago"
+          ]
+        },
+        {
+          "name": "carrito",
+          "label": "Carrito de compra",
+          "file": "economia/carrito.svg",
+          "tags": [
+            "economia",
+            "consumo",
+            "compra",
+            "cart"
+          ]
+        },
+        {
+          "name": "banco",
+          "label": "Banco",
+          "file": "economia/banco.svg",
+          "tags": [
+            "economia",
+            "institucion",
+            "deuda",
+            "bank"
+          ]
+        },
+        {
+          "name": "porcentaje",
+          "label": "Porcentaje",
+          "file": "economia/porcentaje.svg",
+          "tags": [
+            "economia",
+            "tasa",
+            "por ciento",
+            "percent"
+          ]
+        },
+        {
+          "name": "balanza",
+          "label": "Balanza",
+          "file": "economia/balanza.svg",
+          "tags": [
+            "economia",
+            "justicia",
+            "equilibrio",
+            "scale"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -14,6 +14,7 @@ export const SLIDE_TYPES = [
   'thesis',
   'statement',
   'panel',
+  'truth',
   'metrics',
   'table',
   'monthly',
@@ -189,8 +190,8 @@ export function validateSpec(spec) {
     if (slide.source.length === 0 && !slide.footnote && !sinDato && slide.index > 6) {
       warnings.push(`${label}: sin fuente ni footnote.`);
     }
-    if (slide.index >= 2 && slide.index <= 6 && slide.footnote) {
-      warnings.push(`${label}: la apertura 02–06 no lleva footline ni microcopy.`);
+    if (slide.index >= 2 && slide.index <= 7 && slide.type !== 'truth' && slide.footnote) {
+      warnings.push(`${label}: la apertura 02–07 no lleva footline ni microcopy.`);
     }
     if (!slide.objective) warnings.push(`${label}: falta "objective" (guion).`);
     if (!slide.visual) warnings.push(`${label}: falta "visual" (guion).`);
@@ -218,11 +219,11 @@ export function validateSpec(spec) {
     }
   }
 
-  const introKeys = ['1', '2', '~', '¬', '§', 'j'];
-  const actualKeys = spec.slides.slice(0, 6).map((s) => s.key);
+  const introKeys = ['1', '2', '~', '¿', '¬', '§', 'j'];
+  const actualKeys = spec.slides.slice(0, 7).map((s) => s.key);
   if (actualKeys.join('|') !== introKeys.join('|')) {
     warnings.push(
-      `La apertura 01–06 debe usar las teclas ${introKeys.join(' ')} (Portada, Tesis, Método, Toy' Jalto, Mentira, Posverdad); ahora usa ${actualKeys.join(' ')}.`
+      `La apertura 01–07 debe usar las teclas ${introKeys.join(' ')} (Portada, Tesis, Método, Verdad, Toy' Jalto, Mentira, Posverdad); ahora usa ${actualKeys.join(' ')}.`
     );
   }
 
@@ -235,7 +236,7 @@ export function validateSpec(spec) {
 
   if (spec.slides.length < 40) {
     warnings.push(
-      `El deck tiene ${spec.slides.length} láminas. El canónico usa 47; un deck completo suele tener 40–47.`
+      `El deck tiene ${spec.slides.length} láminas. El canónico usa 55; un deck completo suele tener 40–55.`
     );
   }
 

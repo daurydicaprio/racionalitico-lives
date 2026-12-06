@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Medidor">
+  <rect x="4.5" y="3.5" width="15" height="17" rx="2"/>
+  <path d="M8.2 14.2a3.8 3.8 0 0 1 7.6 0"/>
+  <path d="M12 14.2l2.4-2.9"/>
+  <circle cx="12" cy="14.2" r=".8" fill="currentColor" stroke="none"/>
+  <path d="M8.5 18h7"/>
+</svg>

@@ -153,6 +153,7 @@
             "thesis",
             "statement",
             "panel",
+            "truth",
             "metrics",
             "table",
             "monthly",
@@ -268,6 +269,8 @@
         "title": { "type": "string" },
         "sub": { "type": "string" },
         "text": { "type": "string" },
+        "quote": { "type": "string", "description": "Línea grande de type=truth." },
+        "body": { "type": "string", "description": "Explicación de type=truth." },
         "lines": {
           "oneOf": [
             { "type": "string" },

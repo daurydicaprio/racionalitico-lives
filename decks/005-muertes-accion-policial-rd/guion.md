@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 005** · **En revisión** · **v0.9.0** · 31 láminas
-- **Período:** 2000–20 nov 2026 · **Actualizado:** 2026-12-03
+- **Deck 005** · **En revisión** · **v0.9.2** · 32 láminas
+- **Período:** 2000–20 nov 2026 · **Actualizado:** 2026-12-06
 - **Emisión por definir**
 - **Slug:** `muertes-accion-policial-rd`
-- **Láminas:** 31
+- **Láminas:** 32
 - **Tema por defecto:** dark
-- **Duración estimada:** 24 min (1435 s)
-- **Fuentes:** 16
+- **Duración estimada:** 25 min (1480 s)
+- **Fuentes:** 17
 
 ## Mapa de teclas
 
@@ -19,34 +19,35 @@
 | 01 | `1` | Portada | cover | Apertura y método | 25 |
 | 02 | `2` | Tesis | thesis | Apertura y método | 20 |
 | 03 | `~` | Método | statement | Apertura | 25 |
-| 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
-| 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
-| 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 35 |
-| 07 | `z` | Cinco formas de contar | ranges | Apertura y método | 55 |
-| 08 | `3` | Radiografía 2026 | metrics | El hallazgo 2026 | 50 |
-| 09 | `4` | Serie mensual 2026 | bars | El hallazgo 2026 | 50 |
-| 10 | `5` | Geografía de noviembre | hbars | El hallazgo 2026 | 45 |
-| 11 | `6` | El robo pesa más que el homicidio | hbars | El hallazgo 2026 | 45 |
-| 12 | `7` | Brecha de transparencia | metrics | El hallazgo 2026 | 40 |
-| 13 | `0` | Delincuencia 2016–2026 | table | La delincuencia en contexto | 80 |
-| 14 | `c` | La caída comparable | line | La delincuencia en contexto | 55 |
-| 15 | `e` | Comparación regional | hbars | La delincuencia en contexto | 50 |
-| 16 | `h` | Intervención legal | stackbar | La delincuencia en contexto | 55 |
-| 17 | `8` | Homicidios y acción policial | panel | El caso y la serie | 55 |
-| 18 | `9` | 6,340 muertes en 27 años | line | El caso y la serie | 60 |
-| 19 | `w` | Serie completa 2000–2026 | table | El caso y la serie | 85 |
-| 20 | `g` | El peso de cada gobierno | circles | El caso y la serie | 65 |
-| 21 | `l` | 44 de cada 100 muertes ocurrieron con Leonel Fernández | sharebar | El caso y la serie | 45 |
-| 22 | `r` | Promedios por gestión | hbars | El caso y la serie | 50 |
-| 23 | `y` | Los siete tramos suman 6,340 muertes | waterfall | El caso y la serie | 60 |
-| 24 | `u` | Fechas que cambian la lectura | timeline | El caso y la serie | 50 |
-| 25 | `q` | ¿La fuerza letal reduce la delincuencia? | raw | Auditoría, debate y cierre | 70 |
-| 26 | `i` | Límites del dato | statement | Auditoría, debate y cierre | 40 |
-| 27 | `d` | Pena de muerte y ejecuciones sin juicio | raw | Auditoría, debate y cierre | 55 |
-| 28 | `s` | Prescripción | statement | Auditoría, debate y cierre | 35 |
-| 29 | `<` | Piensa, verifica, decide | statement | Cierre | 25 |
-| 30 | `-` | Racionalítico | closing | Auditoría, debate y cierre | 15 |
-| 31 | `=` | Fuentes | sources | Fuentes | 25 |
+| 04 | `¿` | ¿Qué es la verdad? | truth | Apertura | 45 |
+| 05 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
+| 06 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
+| 07 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 35 |
+| 08 | `z` | Cinco formas de contar | ranges | Apertura y método | 55 |
+| 09 | `3` | Radiografía 2026 | metrics | El hallazgo 2026 | 50 |
+| 10 | `4` | Serie mensual 2026 | bars | El hallazgo 2026 | 50 |
+| 11 | `5` | Geografía de noviembre | hbars | El hallazgo 2026 | 45 |
+| 12 | `6` | El robo pesa más que el homicidio | hbars | El hallazgo 2026 | 45 |
+| 13 | `7` | Brecha de transparencia | metrics | El hallazgo 2026 | 40 |
+| 14 | `0` | Delincuencia 2016–2026 | table | La delincuencia en contexto | 80 |
+| 15 | `c` | La caída comparable | line | La delincuencia en contexto | 55 |
+| 16 | `e` | Comparación regional | hbars | La delincuencia en contexto | 50 |
+| 17 | `h` | Intervención legal | stackbar | La delincuencia en contexto | 55 |
+| 18 | `8` | Homicidios y acción policial | panel | El caso y la serie | 55 |
+| 19 | `9` | 6,340 muertes en 27 años | line | El caso y la serie | 60 |
+| 20 | `w` | Serie completa 2000–2026 | table | El caso y la serie | 85 |
+| 21 | `g` | El peso de cada gobierno | circles | El caso y la serie | 65 |
+| 22 | `l` | 44 de cada 100 muertes ocurrieron con Leonel Fernández | sharebar | El caso y la serie | 45 |
+| 23 | `r` | Promedios por gestión | hbars | El caso y la serie | 50 |
+| 24 | `y` | Los siete tramos suman 6,340 muertes | waterfall | El caso y la serie | 60 |
+| 25 | `u` | Fechas que cambian la lectura | timeline | El caso y la serie | 50 |
+| 26 | `q` | ¿La fuerza letal reduce la delincuencia? | raw | Auditoría, debate y cierre | 70 |
+| 27 | `i` | Límites del dato | statement | Auditoría, debate y cierre | 40 |
+| 28 | `d` | Pena de muerte y ejecuciones sin juicio | raw | Auditoría, debate y cierre | 55 |
+| 29 | `s` | Prescripción | statement | Auditoría, debate y cierre | 35 |
+| 30 | `<` | Piensa, verifica, decide | statement | Cierre | 25 |
+| 31 | `-` | Racionalítico | closing | Auditoría, debate y cierre | 15 |
+| 32 | `=` | Fuentes | sources | Fuentes | 25 |
 
 ## Acto · Apertura y método
 
@@ -86,9 +87,20 @@
 - **Fuente:** —
 - **Notas:** No cambiar el orden ni la última línea.
 
+### 04 · ¿Qué es la verdad?
+
+- **Tecla:** `¿` · **Tipo:** `truth` · **Duración:** 45 s
+- **Objetivo:** Recordar que toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir con evidencia.
+- **Titular:** ¿Qué es la verdad?
+- **Datos:** —
+- **Visual:** Panel de acento a sangre con comilla de marca y cita al pie.
+- **Animación:** Entrada escalonada del titular, la línea grande, la explicación y el remate.
+- **Fuente:** `NIETZSCHE-FRAGMENTOS`
+- **Footnote:** Friedrich Nietzsche, fragmentos póstumos (1886–1888).
+
 ## Acto · Apertura y método
 
-### 04 · Toy' Jalto
+### 05 · Toy' Jalto
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente al parte oficial sin expediente y la cifra sin contexto.
@@ -99,7 +111,7 @@
 - **Fuente:** —
 - **Notas:** Obligatoria. Sin rojo, sin kicker ni footline; se invierte con el tema.
 
-### 05 · La mentira colectiva
+### 06 · La mentira colectiva
 
 - **Tecla:** `§` · **Tipo:** `toy` · **Duración:** 45 s
 - **Objetivo:** Invitar a la educación mediática, la verificación y la decisión informada.
@@ -111,7 +123,7 @@
 - **Fuente:** —
 - **Notas:** La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.
 
-### 06 · La posverdad no miente, te enseña lo que ya crees verdad
+### 07 · La posverdad no miente, te enseña lo que ya crees verdad
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 35 s
 - **Objetivo:** Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.
@@ -123,7 +135,7 @@
 - **Fuente:** `MIT-FALSEDAD-2018`, `UNESCO-DESINFORMACION-2023`
 - **Notas:** Obligatoria y fija en 06. La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor. Cierre: una mentira se desmiente con un dato; el sesgo la hace verdad otra vez.
 
-### 07 · Cinco formas de contar
+### 08 · Cinco formas de contar
 
 - **Tecla:** `z` · **Tipo:** `ranges` · **Duración:** 55 s
 - **Objetivo:** Mostrar que una sola serie cambia de fuente y de definición cinco veces.
@@ -138,7 +150,7 @@
 
 ## Acto · El hallazgo 2026
 
-### 08 · Radiografía 2026
+### 09 · Radiografía 2026
 
 - **Tecla:** `3` · **Tipo:** `metrics` · **Duración:** 50 s
 - **Objetivo:** Entregar la foto oficial de 2026 y su comparación con 2025.
@@ -151,7 +163,7 @@
 - **Fuente:** `DL-DIC-2026`, `ELDIA-2025`
 - **Footnote:** PN al 20 nov 2026, citado por Diario Libre; cierre 2025: El Día. +52% vs. 2025.
 
-### 09 · Serie mensual 2026
+### 10 · Serie mensual 2026
 
 - **Tecla:** `4` · **Tipo:** `bars` · **Duración:** 50 s
 - **Objetivo:** Mostrar la forma real del año: no es una línea plana ni un promedio.
@@ -164,7 +176,7 @@
 - **Fuente:** `DL-DIC-2026`
 - **Footnote:** PN, cierre al 20 nov 2026; nov* = 1–20. Suma: 19+17+20+25+35+26+4+11+55+41+31 = 284.
 
-### 10 · Geografía de noviembre
+### 11 · Geografía de noviembre
 
 - **Tecla:** `5` · **Tipo:** `hbars` · **Duración:** 45 s
 - **Objetivo:** Mostrar dónde se concentraron los casos documentados de noviembre.
@@ -177,7 +189,7 @@
 - **Fuente:** `DL-DIC-2026`
 - **Footnote:** Recuento de prensa sobre partes de la PN, 1–20 nov 2026; no sustituye el dato oficial.
 
-### 11 · El robo pesa más que el homicidio
+### 12 · El robo pesa más que el homicidio
 
 - **Tecla:** `6` · **Tipo:** `hbars` · **Duración:** 45 s
 - **Objetivo:** Mostrar que la mayoría de los casos documentados no eran homicidios.
@@ -190,7 +202,7 @@
 - **Fuente:** `DL-DIC-2026`
 - **Footnote:** Diario Libre sobre 26 de los 31 casos oficiales; las categorías se solapan.
 
-### 12 · Brecha de transparencia
+### 13 · Brecha de transparencia
 
 - **Tecla:** `7` · **Tipo:** `metrics` · **Duración:** 40 s
 - **Objetivo:** Señalar la diferencia entre el conteo oficial y la documentación pública caso por caso.
@@ -206,7 +218,7 @@
 
 ## Acto · La delincuencia en contexto
 
-### 13 · Delincuencia 2016–2026
+### 14 · Delincuencia 2016–2026
 
 - **Tecla:** `0` · **Tipo:** `table` · **Duración:** 80 s
 - **Objetivo:** Entregar la serie anual de homicidios y tasas, separando lo comparable de lo que no.
@@ -221,7 +233,7 @@
 - **Footnote:** CADSECI 2025 y S1 2026; 2018–23 UNODC/BM; 2024–26 PN. 2016–17 solo generales; 2026 parcial.
 - **Notas:** La serie comparable empieza en 2018. El salto de 2017 a 2018 mezcla la caída real con el cambio de definición. No presentar 2016–17 como si fueran intencionales.
 
-### 14 · La caída comparable
+### 15 · La caída comparable
 
 - **Tecla:** `c` · **Tipo:** `line` · **Duración:** 55 s
 - **Objetivo:** Mostrar la tendencia real desde que existe una serie comparable de homicidios intencionales.
@@ -234,7 +246,7 @@
 - **Footnote:** 2018–23 UNODC/BM; 2024–25 PN/CADSECI; 2026 anualizada (382 casos S1); PN reporta 7.26.
 - **Notas:** De 9.9 en 2018 a 8.7 en 2025: −12%. El pico de 2022 (12.4) muestra que la caída no fue lineal. 2026 es un dato parcial.
 
-### 15 · Comparación regional
+### 16 · Comparación regional
 
 - **Tecla:** `e` · **Tipo:** `hbars` · **Duración:** 50 s
 - **Objetivo:** Ubicar la tasa dominicana frente a la mediana y a los países seleccionados de la región.
@@ -248,7 +260,7 @@
 - **Footnote:** InSight Crime 2025. Mediana 17.6; El Salvador usa una definición más estrecha.
 - **Notas:** No decir que RD es el país más seguro de la región: Argentina (3.7) y El Salvador (1.3) tienen tasas menores. La comparación es de mediana, no de ranking absoluto. El Salvador excluye cuerpos en fosas, muertes en prisión y muertes por policía; su 1.3 no es comparable sin esa advertencia.
 
-### 16 · Intervención legal
+### 17 · Intervención legal
 
 - **Tecla:** `h` · **Tipo:** `stackbar` · **Duración:** 55 s
 - **Objetivo:** Mostrar que la baja de homicidios coincide con más muertes por uso de la fuerza estatal.
@@ -264,7 +276,7 @@
 
 ## Acto · El caso y la serie
 
-### 17 · Homicidios y acción policial
+### 18 · Homicidios y acción policial
 
 - **Tecla:** `8` · **Tipo:** `panel` · **Duración:** 55 s
 - **Objetivo:** Separar dos fenómenos que suelen confundirse: homicidios intencionales y muertes por acción policial.
@@ -276,7 +288,7 @@
 - **Fuente:** `CADSECI-2025`, `ONE-ANUARIO-2024`
 - **Footnote:** Fuente: CADSECI 2025 (homicidios); ONE 2024 (acción policial o militar).
 
-### 18 · 6,340 muertes en 27 años
+### 19 · 6,340 muertes en 27 años
 
 - **Tecla:** `9` · **Tipo:** `line` · **Duración:** 60 s
 - **Objetivo:** Recorrer la serie anual y mostrar el pico de 2008, el mínimo de 2021, el rebote de 2026 y el acumulado de 6,340.
@@ -288,7 +300,7 @@
 - **Fuente:** `DL-SEP-2026`, `DL-DIC-2026`
 - **Footnote:** Serie anual; 2000–04 con asterisco por compilación; 2026 al 20 nov. Suma: 6,340.
 
-### 19 · Serie completa 2000–2026
+### 20 · Serie completa 2000–2026
 
 - **Tecla:** `w` · **Tipo:** `table` · **Duración:** 85 s
 - **Objetivo:** Entregar los 27 años en una sola tabla, con fuente y categoría por año.
@@ -303,7 +315,7 @@
 - **Footnote:** PGR/MEPyD/ONE/PN por tramo; 2000–04* prensa/CNDH/CIDH. Total: 6,340; 2026 al 20 nov.
 - **Notas:** Una sola tabla reemplaza las dos mitades. El bloque derecho cierra con el total general; los subtotales se verifican en la nota.
 
-### 20 · El peso de cada gobierno
+### 21 · El peso de cada gobierno
 
 - **Tecla:** `g` · **Tipo:** `circles` · **Duración:** 65 s
 - **Objetivo:** Comparar el total de muertes por bloque de gobierno y señalar el peso del período parcial.
@@ -317,7 +329,7 @@
 - **Footnote:** Bloques 2000–03 a 2024–26*; transiciones al gobierno entrante. * Al 20 nov.
 - **Notas:** El total del bloque parcial no se compara como cuatrienio completo. Fernández I es el mayor total; Abinader II ya supera a Abinader I y a Medina II.
 
-### 21 · 44 de cada 100 muertes ocurrieron con Leonel Fernández
+### 22 · 44 de cada 100 muertes ocurrieron con Leonel Fernández
 
 - **Tecla:** `l` · **Tipo:** `sharebar` · **Duración:** 45 s
 - **Objetivo:** Repartir el acumulado por presidente, sumando sus bloques de gobierno, sin atribuir causalidad personal.
@@ -330,7 +342,7 @@
 - **Footnote:** Fuente: PGR/MEPyD/ONE/PN, serie 2000–2026; bloques por toma de posesión.
 - **Notas:** No atribuir causalidad personal: es la suma de las muertes ocurridas durante cada gobierno. Los años de transición se asignan al gobierno entrante, como en la lámina 20.
 
-### 22 · Promedios por gestión
+### 23 · Promedios por gestión
 
 - **Tecla:** `r` · **Tipo:** `hbars` · **Duración:** 50 s
 - **Objetivo:** Comparar promedios anuales de años completos sin mezclar transiciones.
@@ -343,7 +355,7 @@
 - **Fuente:** `DL-SEP-2026`
 - **Footnote:** Promedios sobre 2,427; 1,144 y 808. Serie citada por Diario Libre (28 sep 2026).
 
-### 23 · Los siete tramos suman 6,340 muertes
+### 24 · Los siete tramos suman 6,340 muertes
 
 - **Tecla:** `y` · **Tipo:** `waterfall` · **Duración:** 60 s
 - **Objetivo:** Mostrar que la suma de los siete tramos cierra en 6,340.
@@ -356,7 +368,7 @@
 - **Fuente:** `DL-SEP-2026`, `DL-DIC-2026`, `ELDIA-2025`
 - **Footnote:** Suma: 1,361+2,427+1,380+157+544+187+284 = 6,340.
 
-### 24 · Fechas que cambian la lectura
+### 25 · Fechas que cambian la lectura
 
 - **Tecla:** `u` · **Tipo:** `timeline` · **Duración:** 50 s
 - **Objetivo:** Fijar los hitos que explican picos, mínimos y cambios de categoría.
@@ -370,7 +382,7 @@
 
 ## Acto · Auditoría, debate y cierre
 
-### 25 · ¿La fuerza letal reduce la delincuencia?
+### 26 · ¿La fuerza letal reduce la delincuencia?
 
 - **Tecla:** `q` · **Tipo:** `raw` · **Duración:** 70 s
 - **Objetivo:** Responder con evidencia si la fuerza letal reduce la delincuencia y qué estrategias sí lo hacen.
@@ -383,7 +395,7 @@
 - **Footnote:** Mummolo, PNAS 2018; Igarapé 2018; NASEM 2018. La serie mide muertes, no efectividad policial.
 - **Notas:** No atribuir causalidad a la serie. La evidencia es de estudios de EE. UU. y América Latina; la conclusión es sobre disuasión y confianza, no sobre la legalidad de cada caso.
 
-### 26 · Límites del dato
+### 27 · Límites del dato
 
 - **Tecla:** `i` · **Tipo:** `statement` · **Duración:** 40 s
 - **Objetivo:** Decir con claridad qué no mide la serie antes de sacar conclusiones.
@@ -395,7 +407,7 @@
 - **Footnote:** La serie cuenta muertes, no operativos, disparos, investigaciones ni sentencias.
 - **Notas:** Lámina clave para evitar conclusiones causales o jurídicas que la serie no sostiene.
 
-### 27 · Pena de muerte y ejecuciones sin juicio
+### 28 · Pena de muerte y ejecuciones sin juicio
 
 - **Tecla:** `d` · **Tipo:** `raw` · **Duración:** 55 s
 - **Objetivo:** Separar el hecho constitucional, la regla de debido proceso y mi posición personal sobre la pena de muerte.
@@ -408,7 +420,7 @@
 - **Footnote:** Constitución de la República Dominicana (2024), art. 37. La posición es mía y no se deriva de la serie.
 - **Notas:** No afirmar que las muertes de la serie sean ejecuciones. La posición personal va marcada como «Yo digo» y no como dato.
 
-### 28 · Prescripción
+### 29 · Prescripción
 
 - **Tecla:** `s` · **Tipo:** `statement` · **Duración:** 35 s
 - **Objetivo:** Cerrar con una decisión informada, no con indignación vacía.
@@ -422,7 +434,7 @@
 
 ## Acto · Cierre
 
-### 29 · Piensa, verifica, decide
+### 30 · Piensa, verifica, decide
 
 - **Tecla:** `<` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Cerrar con la prescripción de marca.
@@ -436,7 +448,7 @@
 
 ## Acto · Auditoría, debate y cierre
 
-### 30 · Racionalítico
+### 31 · Racionalítico
 
 - **Tecla:** `-` · **Tipo:** `closing` · **Duración:** 15 s
 - **Objetivo:** Cerrar con la marca y el slogan.
@@ -448,7 +460,7 @@
 
 ## Acto · Fuentes
 
-### 31 · Fuentes
+### 32 · Fuentes
 
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 25 s
 - **Objetivo:** Listar las fuentes, sus cortes y su nivel de confianza.

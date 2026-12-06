@@ -1,6 +1,6 @@
 # Assets compartidos
 
-Mapas, iconos y figuras reutilizables que no son marca.
+Mapas y figuras reutilizables que no son marca.
 
 - Los assets de varios decks viven aquí. Los de un solo deck, en
   `decks/00X-<slug>/assets/`.

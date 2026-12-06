@@ -408,3 +408,262 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   y dark, sin overflow.
 - **Regla:** `deck-map.md` §1 y §5; `design-system.md` §5.20; `audit.md`;
   `guion.md`; esta bitácora.
+
+---
+
+## 2026-12-05 — Centrado selectivo, una línea y aire entre datos
+
+- **Decks:** 001.
+- **Cambio:** se pulieron las láminas 07, 18, 19, 20, 24, 25, 30 y 33–37,
+  39–44, 47–48. Se añadieron `.stage--center`, `.title--wide`,
+  `.statement--one-line`, `.scenario-*`, `.import-donut`, `.fmi-*`,
+  `.pc-cards`, `.diner` y `.anim-bar`; `.stage--data .title` pasó de 34ch a
+  48ch.
+- **Motivo:** varias láminas con el gráfico como protagonista tenían el título
+  a la izquierda y flotaban sobre un gráfico centrado; otras partían el
+  titular en dos líneas por un ancho máximo heredado. Al mismo tiempo, la
+  bajada repetía cifras del titular y del remate, y el detalle metodológico
+  competía con el dato.
+- **Regla:** `SKILL.md` reglas 15, 20, 36–38; `design-system.md` §4 y §5.44;
+  `legibilidad.md` (piso sin cambios). El centrado es una decisión de
+  composición, no un default: tabla y muchas series se quedan a la izquierda.
+
+### Casos concretos
+
+- **07 · unidades:** se quitaron «por segundo», «energía acumulada» y las
+  equivalencias; los rayos, el rayo de la batería y la carcasa ahora animan.
+- **18 · Punta Catalina:** «U1/U2» → «Unidad 1/2»; tarjetas `.pc-cards`;
+  remate centrado; «O A» → «O AL SUBSIDIO».
+- **20 · 2019/2020/2026:** la columna 2026 se resalta con `.col-hi`.
+- **25 · origen del kWh:** el gráfico de costo real va primero y centrado; los
+  cuatro pasos quedan debajo con copy corto.
+- **30 · contrafactual:** tarjetas de escenario con barras y puntos animados;
+  se eliminó el kicker y el texto pasó a `.scenario-title`.
+- **33 · refinación:** una sola barra continua con `clipPath` (sin costura),
+  centrada, con tres datos y menos copy.
+- **34 · refinar todo:** dona 79/21 animada; se eliminó el recuadro que
+  repetía los galones del subtítulo.
+- **36 · petróleo vs gasolina:** una sola leyenda bajo el gráfico
+  («ENE–SEP real · US$4,737M» / «OCT–DIC proyectado · US$1,580M»); la nota de
+  la tabla pasó al footnote. La proyección superior son bloques animados.
+- **37 · gasolina:** titular en una línea («La gasolina premium subió 24.8% en
+  lo que va de 2026»); la bajada ya no repite las dos cifras.
+- **39 · subsidio diario:** se quitó la barra de composición repetida; el
+  acumulado sube con count-up; una sola proyección (~RD$121,000M); remate de
+  una línea y barra del 1.9% animada.
+- **40 · amortiguar:** la pregunta retórica va en blanco, no en rojo, para
+  bajar la saturación.
+- **42 · equivalencia:** título, bajada, gráfico y leyenda centrados; la
+  bajada resume los tres equivalentes.
+- **43 · reclamos:** titular en una línea y márgenes reducidos; la nota
+  metodológica pasó al footnote.
+- **44 · restaurante:** las 100 cabecitas entran en cascada, luego las 3 que
+  reclaman y al final la que tiene razón; más aire entre columnas.
+- **47 · focalizar:** rejilla FMI con puntos animados y propuestas en tarjetas;
+  «8 de cada 10» va debajo, centrado y con ancho máximo.
+- **48 · las 3 EDE:** se eliminó la tabla y los KPI repetidos; la caja pasó a
+  la leyenda de cada barra y el remate corrigió «2.1 veces más» por «2.1
+  veces».
+
+---
+
+## 2026-12-05 — Serie de pérdidas MEM y tres láminas de balance
+
+- **Decks:** 001.
+- **Cambio:** se corrigió la serie de pérdidas contra el MEM de agosto de 2026:
+  2019 29.6%, 2020 36.8%, 2025 41.0%, 2026 39.2% de energía y 42.0% de caja.
+  Se recalcularon el costo real (26.0¢), la cascada de pérdidas (RD$53.2B;
+  +RD$2.4B volumen y +RD$18.7B precio) y todas las láminas afectadas. Se
+  insertaron tres láminas tras la matriz: **23 `q` Gracias Danilo por Punta
+  Catalina**, **24 `r` Lo que Danilo dejó en agosto de 2020** y **25 `k` Más
+  capacidad, más renovables y más subsidio**. El deck pasó de 51 a 54 láminas.
+- **Motivo:** la tabla anterior usaba una pérdida total derivada de un CRI
+  acumulado (30.6% / 36.5% / 43.9%) que no coincidía con el CRI oficial del
+  MEM. La serie correcta es año móvil a agosto y debe citarse así. Además, el
+  contraste de gestión necesitaba separar tres ideas que estaban mezcladas en
+  la matriz y en Odebrecht: lo que se heredó, lo que se construyó y lo que
+  cambió en seis años.
+- **Regla:** `FUENTES.md` §3 y §20; `guion.md` §2 y §3; `deck-map.md` §1, §3.9 y
+  §4; `design-system.md` §5.44 y §6.5; `audit.md`; `deck.json` 0.9.8. La serie
+  de pérdidas y el CRI se citan **año móvil a agosto**; compra y abastecimiento
+  siguen **ene–ago**. No volver a derivar la pérdida total de un CRI acumulado
+  distinto del oficial.
+
+### Casos concretos
+
+- **09 · siglas:** pérdidas MEM 39.2% y pérdida total 42.0%; las mini barras
+  conservan la marca de 2019.
+- **10 · serie anual:** 2019 29.6%, 2020 36.8%, 2025 41.0%, 2026 39.2%/42.0%;
+  footnote aclara el corte año móvil.
+- **20 · tabla trianual:** pérdidas MEM +12.2 pp y pérdida total +12.4 pp;
+  ya no se usa +13.2/+13.3.
+- **28 · origen del kWh:** costo real 26.0¢ y Estado cubre 8.3¢.
+- **38 · cascada:** 2026 RD$53.2B; el precio explica RD$18.7B y el volumen
+  RD$2.4B.
+- **23 · Punta Catalina:** tres tarjetas (752 MW, US$1,945M de contrato,
+  US$3,276M desembolsado) y remate +68.4%; no repite la timeline de la 18.
+- **24 · herencia 2020:** KPI strip sin bordes con 33.1%, 36.8% y US$578.6M;
+  el footnote añade PIB, pobreza, deuda con generadores y capacidad de 2018.
+- **25 · balance:** dos columnas MEJORÓ / NO MEJORÓ; el remate evita celebrar
+  solo la capacidad o condenar solo el subsidio.
+
+---
+
+## 2026-12-06 — Pulido de 14, 31, 37, 41, 47 y 50
+
+- **Decks:** 001.
+- **Cambio:** la 14 centró el titular; la 37 quitó la rotación CSS del SVG para
+  que el «79%» quede horizontal; la 41 completó el titular como «El subsidio
+  tiene tres causas, no una»; la 47 cambió la entrada de la figura final; la 50
+  redujo el remate a una línea y dejó el acento solo en la primera frase.
+- **Motivo:** los títulos partidos, los números girados y los remates en dos
+  líneas rompen la lectura en vivo. En la 48, escalar el icono completo separa
+  la cabeza del cuerpo y parece un error de dibujo.
+- **Regla:** los iconos compuestos (persona, vaso, edificio) no se escalan para
+  animarse: se animan con opacidad y desplazamiento, o se escala un contenedor
+  que no deforme las partes. Los donuts no llevan `transform: rotate()` en el
+  SVG si los segmentos ya traen su propia rotación. `FUENTES.md` §21; `guion.md`
+  §2–§3; `deck-map.md` §3.20, §3.21 y §3.26; `audit.md`.
+
+### Casos concretos
+
+- **15 · 2019 vs 2020:** titular centrado y ancho completo; el gráfico no se
+  movió.
+- **32 · contexto metodológico:** se rehízo el esquema: tres tarjetas sin borde,
+  cifra grande y una sola línea; el detalle pasó al footnote. Se conserva el
+  colon por copy explícito del autor; sigue siendo el único hallazgo de
+  `title:audit`.
+- **38 · refinar todo:** el «79%» del donut queda horizontal y centrado.
+- **42 · tres presiones:** titular completo; tres círculos en vez de columnas
+  de texto.
+- **48 · restaurante:** la figura final entra sin `scale()`; se conserva el
+  contraste sólido/hueco.
+- **51 · focalizar:** una sola línea de remate, acento solo en «Ocho de cada
+  diez pesos»; sin KPI strip ni párrafo secundario.
+
+---
+
+## 2026-12-06 — Índice editorial con la primera lámina
+
+- **Decks:** todos.
+- **Cambio:** `site/index.html` pasó de una rejilla de tarjetas con mucho texto
+  a un índice editorial: miniatura 16:9 de la primera lámina, número, título
+  corto, período, láminas y estado. Oscuro por defecto con toggle claro. Sin
+  descripciones largas, sin tags y sin decoración.
+- **Motivo:** la portada de cada deck ya es la mejor vista previa; el índice
+  debe mostrar la obra, no repetir el guion. Menos texto, más jerarquía y una
+  tarjeta destacada para el deck 000.
+- **Regla:** la miniatura es la primera lámina, se genera con
+  `npm run thumbs:build`, se versiona en `assets/thumbs/` y `site:build` solo la
+  copia. Si cambia una portada, se regenera. No se generan en CI porque Pages
+  no tiene Chromium.
+
+---
+
+## 2026-12-06 — Biblioteca de iconos de línea
+
+- **Decks:** todos.
+- **Cambio:** nace `assets/icons/` con 30 iconos SVG de línea en comida,
+  energía y economía. Grid 24×24, trazo 1.75, remates redondos y
+  `currentColor`. Manifiesto `icons.json`, sprite `sprite.svg`, catálogo
+  navegable `preview.html` y comando `npm run icons:build`.
+- **Motivo:** las láminas necesitan pictogramas pequeños y consistentes, no
+  emoji ni ilustraciones improvisadas. Un icono de línea hereda el color del
+  texto, se lee a 20 px y no obliga a mantener una variante por tema.
+- **Regla:** el icono acompaña una etiqueta o un dato; no la sustituye. Se
+  inyecta una vez como `<symbol>` y se usa con `<use href="#i-nombre">`. El
+  color se hereda del contenedor; dentro del SVG no hay hex, `rgb()` ni
+  `var(--…)`. Se revisa a 20 px en dark y light. Un icono por idea; una fila
+  de pictogramas no es una lámina.
+- **Criterio:** comida con formas cerradas y reconocibles; energía con objetos
+  del sistema eléctrico; economía con dinero, precio y decisión. Nada de
+  rellenos, sombras, degradados ni texto dentro del SVG.
+- **Archivos:** `assets/icons/README.md`, `icons.json`, `sprite.svg`,
+  `preview.html`, `assets/icons/{comida,energia,economia}/`,
+  `scripts/build-icons.mjs`, `design-system.md` §5.11b y
+  `visual-library.md` §6.3.
+
+---
+
+## 2026-12-06 — Lámina constante «¿Qué es la verdad?»
+
+- **Decks:** todos.
+- **Cambio:** se añade la lámina **04 `¿` ¿Qué es la verdad?** a la apertura
+  fija, entre Método (03) y Toy' Jalto (05). Es un panel de acento a sangre
+  completa con comilla tipográfica de marca de agua, línea grande, explicación,
+  remate y cita a Nietzsche al pie. Se implementa como tipo propio `truth` en
+  `deck.json` para que `deck:check` la exija y valide su copy.
+- **Motivo:** el deck no vende certezas. Toda cifra tiene un marco y el
+  objetivo es investigar, comparar y decidir, no ganar la discusión. La lámina
+  baja la guardia antes del manifiesto y evita que el dato se lea como dogma.
+- **Copy canónico:** `No hay hechos sin mirada.` · `Lo que diría Nietzsche: para
+  él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo,
+  qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya
+  lleva dentro una interpretación previa. No hay hechos, solo interpretaciones;
+  no es que todo valga igual: es que toda cifra tiene un marco.` · `Verifica,
+  compara y decide.` · pie `Friedrich Nietzsche, fragmentos póstumos
+  (1886–1888).` No se adapta al tema ni se acorta.
+- **Regla:** en oscuro, rojo con tinta negra; en claro, negro con tinta blanca.
+  `goTo()` activa `body.on-accent` también para `.slide--truth`, así el chrome
+  y el logo cambian a la tinta correcta. La comilla es marca de agua, no
+  decoración: no compite con la línea grande.
+- **Consecuencia:** la apertura pasa de 01–06 a **01–07** y todo lo que venía
+  después se renumera +1. El 001 queda en **55 láminas**, versión `0.9.10`;
+  los decks 002–007 reciben la misma lámina en la posición 04.
+- **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`,
+  `deck.json`, `guion.md`; `scripts/lib/renderers.mjs`,
+  `scripts/check-deck.mjs`, `references/deck.schema.json`;
+  `SKILL.md`, `design-system.md` §5.20b, `deck-spec.md` §3.4b,
+  `slide-snippets.md` §3a, `deck-map.md` §3.16, `narrative.md` §0 y
+  `AGENTS.md`.
+
+---
+
+## 2026-12-06 — Verdad ampliada y área segura vertical
+
+- **Decks:** todos.
+- **Cambio:** la explicación de la lámina **04** se amplía para decir que el
+  dato no habla solo: alguien decide qué medir, cómo medirlo, qué dejar fuera y
+  cómo presentarlo. Se conserva el cierre de Nietzsche y la idea de que toda
+  cifra tiene un marco. El copy sigue siendo canónico y `deck:check` lo exige.
+- **Cambio visual:** `.slide` pasa a un padding vertical simétrico
+  `clamp(64px, 8vh, 96px)`. El topbar y los dots viven dentro de ese margen; el
+  contenido se centra y deja el mismo aire arriba y abajo. En la 04 se elimina
+  el `padding-bottom` asimétrico de `.truth` y la comilla arranca debajo del
+  topbar para no chocar con el logo.
+- **Motivo:** el autor recorta la parte superior e inferior en sus transmisiones.
+  Si el contenido invade esos márgenes, el recorte se lo come. Las láminas
+  densas deben compactar la tabla o el interlineado, no reducir la letra ni
+  pegarse al chrome.
+- **Caso 31 · La luz en la región:** se conserva la tabla y su jerarquía; solo
+  se compacta el alto de fila en pantallas bajas (`4px` vertical) y se ajusta el
+  margen superior de la tabla para que el titular no toque el topbar.
+- **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `deck.json` de 000–007; `scripts/check-deck.mjs`;
+  `scripts/lib/spec.mjs`; `references/design-system.md` §5.12 y §5.20b;
+  `references/slide-snippets.md` §3a; `references/deck-spec.md`;
+  `references/deck-map.md`; `references/narrative.md`; `SKILL.md`.
+
+---
+
+## 2026-12-06 — Timeline 19 sin solape y contrafactual 34 reorganizado
+
+- **Deck:** 001 · Sector Eléctrico RD.
+- **19 · Punta Catalina:** el tramo final del timeline juntaba «Unidad 2 en
+  línea» con «Inauguración» y la palabra «CORTE» tocaba el primer hito. Se
+  acortaron los hechos a «Unidad 1» y «Unidad 2», se eliminó «CORTE» (las dos
+  diagonales ya marcan el corte) y se conservó el detalle en las fechas y el
+  `aria-label`. Ninguna etiqueta baja de 12 px.
+- **34 · ¿Y si la cobranza…?:** las tres tarjetas de hipótesis mezclaban
+  unidades y no se leían como un argumento. Se sustituyeron por `.blame-grid`:
+  barras de pérdida total 2019 `29.6%`, 2020 `36.8%`, 2026 `42.0%` con el
+  gobierno de cada año; a la derecha, abastecimiento `87.2% → 96.5% → 97.8%` y
+  los cuatro choques externos. El remate reparte la culpa sin la frase “Toy'
+  Jalto con PLD y Fuerza del Pueblo”, que se leía como apoyo partidario.
+- **Regla nueva:** en un timeline, si dos hitos caen cerca se acorta el hecho o
+  se usa una segunda fila; no se reduce la letra. En una comparación, cada
+  barra declara su escala y no mezcla métricas.
+- **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `decks/001-sector-electrico/guion.md`; `references/deck-map.md` §3.29;
+  `references/design-system.md` §5.10 y catálogo; `references/slide-snippets.md`
+  §7 y §7b.

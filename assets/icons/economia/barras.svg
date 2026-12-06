@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Gráfico de barras">
+  <path d="M4 20.5h16"/>
+  <rect x="5.5" y="12.5" width="3.4" height="6" rx=".6"/>
+  <rect x="10.3" y="8" width="3.4" height="10.5" rx=".6"/>
+  <rect x="15.1" y="4" width="3.4" height="14.5" rx=".6"/>
+</svg>

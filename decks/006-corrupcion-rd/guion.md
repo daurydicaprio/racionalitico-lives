@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 006** · **En revisión** · **v0.9.0** · 34 láminas
-- **Período:** 2020–3 dic 2026 · **Actualizado:** 2026-12-04
+- **Deck 006** · **En revisión** · **v0.9.2** · 35 láminas
+- **Período:** 2020–3 dic 2026 · **Actualizado:** 2026-12-06
 - **Emisión por definir**
 - **Slug:** `corrupcion-rd`
-- **Láminas:** 34
+- **Láminas:** 35
 - **Tema por defecto:** dark
-- **Duración estimada:** 28 min (1690 s)
-- **Fuentes:** 22
+- **Duración estimada:** 29 min (1735 s)
+- **Fuentes:** 23
 
 ## Mapa de teclas
 
@@ -19,37 +19,38 @@
 | 01 | `1` | Portada | cover | Apertura y método | 25 |
 | 02 | `2` | Tesis | thesis | Apertura y método | 20 |
 | 03 | `~` | Método | statement | Apertura y método | 25 |
-| 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
-| 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
-| 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 35 |
-| 07 | `p` | Cinco palabras que no son lo mismo | table | El marco contable | 60 |
-| 08 | `c` | Un expediente no es un cheque | statement | El marco contable | 30 |
-| 09 | `w` | El último corte suma RD$26,000M | waterfall | El marco contable | 55 |
-| 10 | `v` | Doce mil millones en bienes no son efectivo | statement | El marco contable | 30 |
-| 11 | `k` | Cuatro cifras, cuatro cortes | table | El marco contable | 70 |
-| 12 | `n` | Los casos no se suman | statement | El marco contable | 25 |
-| 13 | `3` | Siete expedientes, siete etapas | table | Los expedientes | 90 |
-| 14 | `g` | Tres casos ocurrieron bajo Abinader | ranges | Los expedientes | 80 |
-| 15 | `4` | Antipulpo condenó a ocho y absolvió a trece | metrics | Los expedientes | 70 |
-| 16 | `r` | Coral condenó a 29 de 36 imputados | metrics | Los expedientes | 70 |
-| 17 | `5` | Medusa sigue en juicio y ya devolvió 457 millones | metrics | Los expedientes | 70 |
-| 18 | `6` | Un acuerdo no es una condena | statement | Los expedientes | 30 |
-| 19 | `o` | Operación 13 ya tiene sentencia firme | metrics | Los expedientes | 60 |
-| 20 | `l` | Calamar pasó de 41,186 a 19,000 millones | metrics | Los expedientes | 75 |
-| 21 | `i` | INTRANT va a juicio por 1,317 millones | metrics | Los expedientes | 60 |
-| 22 | `e` | SENASA no es corrupción heredada | panel | Los expedientes | 65 |
-| 23 | `d` | Lo devuelto no cubre lo imputado | table | El dinero | 80 |
-| 24 | `u` | El INCABIDE recibió 169 inmuebles, no una cuenta | metrics | El dinero | 65 |
-| 25 | `7` | Un decomiso no paga una nómina | statement | El dinero | 30 |
-| 26 | `s` | El Gobierno suma RD$6,500M recuperados | sharebar | El dinero | 60 |
-| 27 | `q` | Falta el desglose | statement | El dinero | 30 |
-| 28 | `y` | Solo un caso tiene sentencia firme | table | Etapa y prescripción | 80 |
-| 29 | `x` | SENASA tiene tres cifras y ninguna es un decomiso | table | Etapa y prescripción | 70 |
-| 30 | `h` | La prescripción no espera | statement | Etapa y prescripción | 35 |
-| 31 | `z` | Tres cosas que faltan en el debate | stack | Etapa y prescripción | 55 |
-| 32 | `<` | Piensa, verifica, decide | statement | Cierre | 25 |
-| 33 | `-` | Racionalítico | closing | Cierre | 15 |
-| 34 | `=` | Fuentes | sources | Cierre | 30 |
+| 04 | `¿` | ¿Qué es la verdad? | truth | Apertura y método | 45 |
+| 05 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
+| 06 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
+| 07 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 35 |
+| 08 | `p` | Cinco palabras que no son lo mismo | table | El marco contable | 60 |
+| 09 | `c` | Un expediente no es un cheque | statement | El marco contable | 30 |
+| 10 | `w` | El último corte suma RD$26,000M | waterfall | El marco contable | 55 |
+| 11 | `v` | Doce mil millones en bienes no son efectivo | statement | El marco contable | 30 |
+| 12 | `k` | Cuatro cifras, cuatro cortes | table | El marco contable | 70 |
+| 13 | `n` | Los casos no se suman | statement | El marco contable | 25 |
+| 14 | `3` | Siete expedientes, siete etapas | table | Los expedientes | 90 |
+| 15 | `g` | Tres casos ocurrieron bajo Abinader | ranges | Los expedientes | 80 |
+| 16 | `4` | Antipulpo condenó a ocho y absolvió a trece | metrics | Los expedientes | 70 |
+| 17 | `r` | Coral condenó a 29 de 36 imputados | metrics | Los expedientes | 70 |
+| 18 | `5` | Medusa sigue en juicio y ya devolvió 457 millones | metrics | Los expedientes | 70 |
+| 19 | `6` | Un acuerdo no es una condena | statement | Los expedientes | 30 |
+| 20 | `o` | Operación 13 ya tiene sentencia firme | metrics | Los expedientes | 60 |
+| 21 | `l` | Calamar pasó de 41,186 a 19,000 millones | metrics | Los expedientes | 75 |
+| 22 | `i` | INTRANT va a juicio por 1,317 millones | metrics | Los expedientes | 60 |
+| 23 | `e` | SENASA no es corrupción heredada | panel | Los expedientes | 65 |
+| 24 | `d` | Lo devuelto no cubre lo imputado | table | El dinero | 80 |
+| 25 | `u` | El INCABIDE recibió 169 inmuebles, no una cuenta | metrics | El dinero | 65 |
+| 26 | `7` | Un decomiso no paga una nómina | statement | El dinero | 30 |
+| 27 | `s` | El Gobierno suma RD$6,500M recuperados | sharebar | El dinero | 60 |
+| 28 | `q` | Falta el desglose | statement | El dinero | 30 |
+| 29 | `y` | Solo un caso tiene sentencia firme | table | Etapa y prescripción | 80 |
+| 30 | `x` | SENASA tiene tres cifras y ninguna es un decomiso | table | Etapa y prescripción | 70 |
+| 31 | `h` | La prescripción no espera | statement | Etapa y prescripción | 35 |
+| 32 | `z` | Tres cosas que faltan en el debate | stack | Etapa y prescripción | 55 |
+| 33 | `<` | Piensa, verifica, decide | statement | Cierre | 25 |
+| 34 | `-` | Racionalítico | closing | Cierre | 15 |
+| 35 | `=` | Fuentes | sources | Cierre | 30 |
 
 ## Acto · Apertura y método
 
@@ -87,7 +88,18 @@
 - **Fuente:** —
 - **Notas:** No cambiar el orden ni la última línea.
 
-### 04 · Toy' Jalto
+### 04 · ¿Qué es la verdad?
+
+- **Tecla:** `¿` · **Tipo:** `truth` · **Duración:** 45 s
+- **Objetivo:** Recordar que toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir con evidencia.
+- **Titular:** ¿Qué es la verdad?
+- **Datos:** —
+- **Visual:** Panel de acento a sangre con comilla de marca y cita al pie.
+- **Animación:** Entrada escalonada del titular, la línea grande, la explicación y el remate.
+- **Fuente:** `NIETZSCHE-FRAGMENTOS`
+- **Footnote:** Friedrich Nietzsche, fragmentos póstumos (1886–1888).
+
+### 05 · Toy' Jalto
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente al parte oficial sin expediente y la cifra sin contexto.
@@ -98,7 +110,7 @@
 - **Fuente:** —
 - **Notas:** Obligatoria. Sin rojo, sin kicker ni footline; se invierte con el tema.
 
-### 05 · La mentira colectiva
+### 06 · La mentira colectiva
 
 - **Tecla:** `§` · **Tipo:** `toy` · **Duración:** 45 s
 - **Objetivo:** Invitar a la educación mediática, la verificación y la decisión informada.
@@ -110,7 +122,7 @@
 - **Fuente:** —
 - **Notas:** La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.
 
-### 06 · La posverdad no miente, te enseña lo que ya crees verdad
+### 07 · La posverdad no miente, te enseña lo que ya crees verdad
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 35 s
 - **Objetivo:** Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.
@@ -124,7 +136,7 @@
 
 ## Acto · El marco contable
 
-### 07 · Cinco palabras que no son lo mismo
+### 08 · Cinco palabras que no son lo mismo
 
 - **Tecla:** `p` · **Tipo:** `table` · **Duración:** 60 s
 - **Objetivo:** Fijar el vocabulario contable antes de entrar en los casos.
@@ -139,7 +151,7 @@
 - **Footnote:** Definiciones operativas a partir de la Ley 60-23 y del Código Procesal Penal.
 - **Notas:** El resto del deck usa estas cinco categorías. No mezclar una con otra.
 
-### 08 · Un expediente no es un cheque
+### 09 · Un expediente no es un cheque
 
 - **Tecla:** `c` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Separar expediente, decomiso y cobro.
@@ -151,7 +163,7 @@
 - **Footnote:** Las tres cosas se confunden en los titulares; el expediente no paga.
 - **Notas:** No usar 'recuperado' como sinónimo de 'decomisado' ni de 'imputado'.
 
-### 09 · El último corte suma RD$26,000M
+### 10 · El último corte suma RD$26,000M
 
 - **Tecla:** `w` · **Tipo:** `waterfall` · **Duración:** 55 s
 - **Objetivo:** Mostrar la composición del último corte de la Procuraduría.
@@ -165,7 +177,7 @@
 - **Footnote:** PGR, 1 dic 2026. 46% con sentencia firme o de primer grado; el resto sigue inmovilizado.
 - **Notas:** El waterfall no dice que 26,000M sean efectivo. La lámina siguiente lo aclara.
 
-### 10 · Doce mil millones en bienes no son efectivo
+### 11 · Doce mil millones en bienes no son efectivo
 
 - **Tecla:** `v` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Evitar que el decomiso se lea como dinero disponible.
@@ -177,7 +189,7 @@
 - **Footnote:** Incluye inmuebles, vehículos, empresas y cuentas; el efectivo es solo una parte.
 - **Notas:** El 12,000M no es una cuenta bancaria. Es una mezcla de bienes y derechos.
 
-### 11 · Cuatro cifras, cuatro cortes
+### 12 · Cuatro cifras, cuatro cortes
 
 - **Tecla:** `k` · **Tipo:** `table` · **Duración:** 70 s
 - **Objetivo:** Comparar los anuncios del Gobierno y de la Procuraduría sin sumarlos.
@@ -192,7 +204,7 @@
 - **Footnote:** Presidencia, 14 jul 2025; PGR, 1 dic 2026. Los dos universos no son comparables.
 - **Notas:** La tabla es el corazón contable del deck. No sumar las filas.
 
-### 12 · Los casos no se suman
+### 13 · Los casos no se suman
 
 - **Tecla:** `n` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Cerrar el marco contable con una regla simple.
@@ -206,7 +218,7 @@
 
 ## Acto · Los expedientes
 
-### 13 · Siete expedientes, siete etapas
+### 14 · Siete expedientes, siete etapas
 
 - **Tecla:** `3` · **Tipo:** `table` · **Duración:** 90 s
 - **Objetivo:** Dar el mapa completo de casos, montos y etapas.
@@ -221,7 +233,7 @@
 - **Footnote:** Montos imputados o atribuidos por el MP; no son decomisos ni recuperaciones. Cortes 2022–2026.
 - **Notas:** La columna de hechos es la que separa corrupción heredada de la propia.
 
-### 14 · Tres casos ocurrieron bajo Abinader
+### 15 · Tres casos ocurrieron bajo Abinader
 
 - **Tecla:** `g` · **Tipo:** `ranges` · **Duración:** 80 s
 - **Objetivo:** Separar la corrupción heredada de la ocurrida bajo el gobierno actual.
@@ -235,7 +247,7 @@
 - **Footnote:** Períodos según acusaciones; el corte es la fecha de los hechos, no la de la investigación.
 - **Notas:** No decir que un caso investigado bajo Abinader es corrupción de Abinader. La fecha de los hechos manda.
 
-### 15 · Antipulpo condenó a ocho y absolvió a trece
+### 16 · Antipulpo condenó a ocho y absolvió a trece
 
 - **Tecla:** `4` · **Tipo:** `metrics` · **Duración:** 70 s
 - **Objetivo:** Resumir el resultado de primera instancia y su falta de firmeza.
@@ -249,7 +261,7 @@
 - **Footnote:** Sentencia del 14 ago 2025; apelación pautada para enero de 2027. El monto es de la acusación, no un decomiso.
 - **Notas:** No decir que la condena es firme. La apelación revisa condenas y absoluciones.
 
-### 16 · Coral condenó a 29 de 36 imputados
+### 17 · Coral condenó a 29 de 36 imputados
 
 - **Tecla:** `r` · **Tipo:** `metrics` · **Duración:** 70 s
 - **Objetivo:** Mostrar la escala de la condena y la diferencia entre decomiso e indemnización.
@@ -263,7 +275,7 @@
 - **Footnote:** Fallo del 16 jun 2026; sentencia íntegra leída el 14 ago 2026. Decomiso y multa son cosas distintas.
 - **Notas:** El decomiso de 160 inmuebles y 115 vehículos no es efectivo; la indemnización de 5,000M es una orden.
 
-### 17 · Medusa sigue en juicio y ya devolvió 457 millones
+### 18 · Medusa sigue en juicio y ya devolvió 457 millones
 
 - **Tecla:** `5` · **Tipo:** `metrics` · **Duración:** 70 s
 - **Objetivo:** Separar los acuerdos del juicio principal.
@@ -277,7 +289,7 @@
 - **Footnote:** MP y prensa; acuerdos al 4 sep 2025. El juicio de fondo se reanudó el 23 nov 2026.
 - **Notas:** Un acuerdo no cierra el caso ni borra la investigación.
 
-### 18 · Un acuerdo no es una condena
+### 19 · Un acuerdo no es una condena
 
 - **Tecla:** `6` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Evitar que un acuerdo se lea como cierre del caso.
@@ -289,7 +301,7 @@
 - **Footnote:** En Medusa, 26 imputados admitieron culpabilidad; el juicio contra los principales sigue.
 - **Notas:** Un acuerdo puede incluir devolución, pena abreviada o colaboración. No es una sentencia del tribunal.
 
-### 19 · Operación 13 ya tiene sentencia firme
+### 20 · Operación 13 ya tiene sentencia firme
 
 - **Tecla:** `o` · **Tipo:** `metrics` · **Duración:** 60 s
 - **Objetivo:** Marcar el único caso con sentencia firme y su escala.
@@ -303,7 +315,7 @@
 - **Footnote:** Hecho del 1 may 2021; SCJ ratificó las condenas el 31 oct 2025, notificadas en feb 2026.
 - **Notas:** Es el único caso del deck con sentencia firme. La cifra de 500M es el fraude imputado, no lo recuperado.
 
-### 20 · Calamar pasó de 41,186 a 19,000 millones
+### 21 · Calamar pasó de 41,186 a 19,000 millones
 
 - **Tecla:** `l` · **Tipo:** `metrics` · **Duración:** 75 s
 - **Objetivo:** Explicar las dos cifras de Calamar como etapas, no como suma.
@@ -317,7 +329,7 @@
 - **Footnote:** Investigación may 2024; auto de juicio may 2026; juicio de fondo desde ago 2026.
 - **Notas:** No presentar la diferencia como una suma ni como un error. La acusación acota el caso que el tribunal va a conocer.
 
-### 21 · INTRANT va a juicio por 1,317 millones
+### 22 · INTRANT va a juicio por 1,317 millones
 
 - **Tecla:** `i` · **Tipo:** `metrics` · **Duración:** 60 s
 - **Objetivo:** Mostrar un caso de la gestión actual y su etapa.
@@ -331,7 +343,7 @@
 - **Footnote:** Contrato INTRANT-CCC-LPN-2023-0001; 16 imputados enviados a juicio el 5 jun 2026.
 - **Notas:** Caso de la gestión actual: los hechos ocurrieron entre agosto de 2022 y noviembre de 2023.
 
-### 22 · SENASA no es corrupción heredada
+### 23 · SENASA no es corrupción heredada
 
 - **Tecla:** `e` · **Tipo:** `panel` · **Duración:** 65 s
 - **Objetivo:** Aclarar que los hechos imputados en SENASA ocurrieron bajo el gobierno actual.
@@ -346,7 +358,7 @@
 
 ## Acto · El dinero
 
-### 23 · Lo devuelto no cubre lo imputado
+### 24 · Lo devuelto no cubre lo imputado
 
 - **Tecla:** `d` · **Tipo:** `table` · **Duración:** 80 s
 - **Objetivo:** Comparar devoluciones y órdenes judiciales por caso.
@@ -361,7 +373,7 @@
 - **Footnote:** N Digital, 4 sep 2025; sentencias. Coral decomisó además 160 inmuebles y 115 vehículos. Cifras parciales.
 - **Notas:** Las columnas de devolución son acuerdos o entregas; la de orden judicial es una condena, no un cobro.
 
-### 24 · El INCABIDE recibió 169 inmuebles, no una cuenta
+### 25 · El INCABIDE recibió 169 inmuebles, no una cuenta
 
 - **Tecla:** `u` · **Tipo:** `metrics` · **Duración:** 65 s
 - **Objetivo:** Mostrar que la entrega de bienes incluye narcotráfico y no es una cifra de corrupción.
@@ -375,7 +387,7 @@
 - **Footnote:** PGR–INCABIDE, 15 nov 2024. La entrega incluyó bienes de Quirino y Figueroa Agosto.
 - **Notas:** No usar esta cifra como total de corrupción: incluye narcotráfico y otros delitos.
 
-### 25 · Un decomiso no paga una nómina
+### 26 · Un decomiso no paga una nómina
 
 - **Tecla:** `7` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Explicar por qué un bien decomisado no es dinero disponible.
@@ -387,7 +399,7 @@
 - **Footnote:** Los bienes deben administrarse, venderse o alquilarse antes de convertirse en dinero.
 - **Notas:** El Estado puede ser dueño de un inmueble y no tener caja. La administración es el paso que falta.
 
-### 26 · El Gobierno suma RD$6,500M recuperados
+### 27 · El Gobierno suma RD$6,500M recuperados
 
 - **Tecla:** `s` · **Tipo:** `sharebar` · **Duración:** 60 s
 - **Objetivo:** Descomponer la cifra oficial de recuperación.
@@ -401,7 +413,7 @@
 - **Footnote:** Presidencia, 14 jul 2025. El corte es anterior al de la PGR de dic 2026.
 - **Notas:** No llamar 'corrupción' a los 3,000M de EDES sin verificar el caso. El Gobierno los suma al total de recuperación.
 
-### 27 · Falta el desglose
+### 28 · Falta el desglose
 
 - **Tecla:** `q` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Pedir el puente entre las dos cifras públicas.
@@ -415,7 +427,7 @@
 
 ## Acto · Etapa y prescripción
 
-### 28 · Solo un caso tiene sentencia firme
+### 29 · Solo un caso tiene sentencia firme
 
 - **Tecla:** `y` · **Tipo:** `table` · **Duración:** 80 s
 - **Objetivo:** Ordenar los casos por etapa procesal y firmeza.
@@ -430,7 +442,7 @@
 - **Footnote:** Cortes al 3 dic 2026. La apelación de Antipulpo está pautada para enero de 2027.
 - **Notas:** La firmeza es la única que convierte una condena en cosa juzgada. No usar 'condenado' y 'firme' como sinónimos.
 
-### 29 · SENASA tiene tres cifras y ninguna es un decomiso
+### 30 · SENASA tiene tres cifras y ninguna es un decomiso
 
 - **Tecla:** `x` · **Tipo:** `table` · **Duración:** 70 s
 - **Objetivo:** Separar el perjuicio imputado de los indicios de auditoría.
@@ -445,7 +457,7 @@
 - **Footnote:** MP dic 2025; CCRD 2026. 20,546M = 12,289M penales + 8,257M administrativos.
 - **Notas:** No sumar 15,921 + 20,546. La auditoría y la acusación no miden lo mismo.
 
-### 30 · La prescripción no espera
+### 31 · La prescripción no espera
 
 - **Tecla:** `h` · **Tipo:** `statement` · **Duración:** 35 s
 - **Objetivo:** Introducir el costo de la dilación judicial.
@@ -457,7 +469,7 @@
 - **Footnote:** La defensa de Medusa pidió extinguir la acción por dilación; el tribunal lo rechazó.
 - **Notas:** No afirmar que los casos van a prescribir. Señalar el riesgo y la discusión judicial.
 
-### 31 · Tres cosas que faltan en el debate
+### 32 · Tres cosas que faltan en el debate
 
 - **Tecla:** `z` · **Tipo:** `stack` · **Duración:** 55 s
 - **Objetivo:** Cerrar con una prescripción temática verificable.
@@ -472,7 +484,7 @@
 
 ## Acto · Cierre
 
-### 32 · Piensa, verifica, decide
+### 33 · Piensa, verifica, decide
 
 - **Tecla:** `<` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Cerrar con la prescripción de marca.
@@ -484,7 +496,7 @@
 - **Footnote:** Racionalítico · Corrupción RD 2020–3 dic 2026. Cada cifra de este deck se puede rastrear en FUENTES.md.
 - **Notas:** No cambiar el orden ni la última línea.
 
-### 33 · Racionalítico
+### 34 · Racionalítico
 
 - **Tecla:** `-` · **Tipo:** `closing` · **Duración:** 15 s
 - **Objetivo:** Cerrar con la marca y el slogan.
@@ -494,7 +506,7 @@
 - **Animación:** Entrada estándar.
 - **Fuente:** —
 
-### 34 · Fuentes
+### 35 · Fuentes
 
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 30 s
 - **Objetivo:** Listar las fuentes, sus cortes y su nivel de confianza.

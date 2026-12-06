@@ -68,7 +68,7 @@
       overflow: hidden;
       background-color: var(--bg);
       color: var(--text);
-      font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.25s ease, color 0.25s ease;
       user-select: none;
@@ -141,7 +141,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.76rem;
       color: var(--muted);
     }
@@ -164,7 +164,7 @@
     .slide {
       position: absolute;
       inset: 0;
-      padding: clamp(52px, 7vh, 84px) clamp(48px, 6vw, 96px);
+      padding: clamp(64px, 8vh, 96px) clamp(48px, 6vw, 96px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -195,7 +195,7 @@
       text-align: left;
       max-width: var(--stage-max-wide);
     }
-    .stage--data .title { max-width: 34ch; }
+    .stage--data .title { max-width: 48ch; }
     .stage--data .chart-wrap { margin-left: 0; margin-right: 0; max-width: 100%; }
     .stage--data .footnote { margin-left: 0; }
 
@@ -273,7 +273,7 @@
     svg text[fill="var(--accent)"][font-size="13"],
     svg text[fill="var(--accent)"][font-size="14"] { fill: var(--accent-text); }
     .muted { color: var(--muted); }
-    .mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+    .mono { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; }
 
     .big-num {
       font-size: clamp(2.4rem, 4.5vw, 4rem);
@@ -291,7 +291,7 @@
       text-align: center;
     }
     .glass-era {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -307,7 +307,7 @@
       margin-top: 6px;
     }
     .glass-gap {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 700;
       color: var(--muted);
@@ -315,7 +315,6 @@
     }
     .glass-gap.is-alert { color: var(--accent-text); }
 
-    .red-rule { width: 48px; height: 4px; background: var(--accent); margin: 22px auto 0; }
 
     .data-table {
       width: 100%;
@@ -325,7 +324,7 @@
       text-align: right;
     }
     .data-table th {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
@@ -343,11 +342,74 @@
     .data-table th:first-child,
     .data-table td:first-child {
       text-align: left;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-weight: 800;
     }
     .data-table tr.row-hi td { background: rgba(229, 36, 33, 0.08); }
-    .data-table tr.row-hi td:first-child { color: var(--accent); }
+    .data-table tr.row-hi td:first-child { color: var(--accent-text); }
+
+    /* Tabla de comparación regional: misma factura, distinto país. */
+    .data-table--compare { margin-top: 16px; }
+    .data-table--compare th { padding: 9px 12px; font-size: 0.72rem; }
+    .data-table--compare td { padding: 9px 12px; font-size: 0.9rem; }
+    .data-table--compare td:first-child {
+      font-family: inherit;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .data-table--compare .ratio { font-weight: 900; }
+    .data-table--compare .ratio--hi { color: var(--accent-text); }
+    .data-table--compare .money { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .data-table--compare .usd {
+      display: inline-block;
+      margin-left: 4px;
+      font-size: max(0.75rem, 0.85em);
+      font-weight: 600;
+      opacity: 0.6;
+    }
+
+    /* Contexto metodológico: tres matices, cifra grande y una línea. */
+    .context-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(18px, 3vw, 40px);
+      width: 100%;
+      margin-top: clamp(18px, 3vh, 30px);
+    }
+    .context-item {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: clamp(18px, 2vw, 26px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .context-label {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-text);
+    }
+    .context-figure {
+      font-size: clamp(2rem, 3vw, 2.8rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .context-figure--accent { color: var(--accent-text); }
+    .context-figure--words { font-size: clamp(1.5rem, 2.1vw, 2rem); }
+    .context-line {
+      font-size: clamp(0.95rem, 1.15vw, 1.05rem);
+      line-height: 1.4;
+      color: var(--text-sec);
+      text-wrap: pretty;
+    }
 
     .split {
       display: grid;
@@ -415,7 +477,7 @@
       flex-direction: column;
     }
     .unit-label {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.86rem;
       font-weight: 800;
       letter-spacing: 0.06em;
@@ -434,7 +496,7 @@
       top: 4px;
       right: 2px;
       text-align: right;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.06em;
@@ -455,7 +517,7 @@
       line-height: 1.05;
     }
     .unit-eq {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.86rem;
       color: var(--muted);
       margin-top: 10px;
@@ -518,7 +580,7 @@
     }
     .circle-scale {
       margin-top: var(--space-1);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -658,7 +720,7 @@
     }
     .works-hero__caption { display: flex; flex-direction: column; gap: 2px; }
     .works-hero__caption span {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.06em;
@@ -690,7 +752,7 @@
       background: var(--surface);
       border: 2px solid var(--border);
       color: var(--text-sec);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 900;
       line-height: 1;
@@ -707,14 +769,14 @@
     .works-item__times {
       display: inline-block;
       margin-top: 5px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 800;
       color: var(--accent-text);
     }
     .works-scale {
       margin-top: var(--space-4);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -748,7 +810,7 @@
     }
     .choke-point__num {
       fill: var(--bg);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 13px;
       font-weight: 900;
       text-anchor: middle;
@@ -807,7 +869,7 @@
     }
     .choke-country__label {
       fill: var(--text-sec);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 13.5px;
       font-weight: 700;
       letter-spacing: 0.01em;
@@ -830,7 +892,7 @@
     }
     .choke-home__label {
       fill: var(--accent);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 13.5px;
       font-weight: 900;
       paint-order: stroke;
@@ -863,7 +925,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 900;
       line-height: 1;
@@ -880,7 +942,7 @@
       line-height: 1.2;
     }
     .choke-legend__detail {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.02em;
@@ -896,7 +958,7 @@
     .choke-legend__note { color: var(--accent-text) !important; font-weight: 700; }
     .map-scale {
       margin-top: var(--space-3);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       letter-spacing: 0.04em;
       color: var(--muted);
@@ -914,7 +976,7 @@
       text-align: left;
     }
     .legend-key {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.05em;
@@ -932,28 +994,28 @@
     .reclamos-stats {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: clamp(24px, 4vw, 56px);
-      margin-top: clamp(22px, 3.6vh, 38px);
+      gap: clamp(28px, 4.4vw, 64px);
+      margin-top: clamp(30px, 4.4vh, 48px);
       text-align: left;
     }
     .reclamos-stats .sub { margin-top: 6px; }
     .reclamos-donuts {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: clamp(16px, 2.4vw, 28px);
-      margin-top: clamp(20px, 3.2vh, 34px);
+      gap: clamp(22px, 3vw, 36px);
+      margin-top: clamp(28px, 4.2vh, 44px);
     }
     .reclamos-card {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 14px 16px 16px;
+      padding: 20px 20px 22px;
       background: var(--elevated);
       border-radius: 14px;
     }
     .reclamos-card__label { font-weight: 800; font-size: 0.95rem; margin-top: 4px; }
     .reclamos-card__note { font-size: 0.76rem; color: var(--muted); margin-top: 2px; text-align: center; }
-    .reclamos-insight { margin-top: clamp(20px, 3vh, 32px); }
+    .reclamos-insight { margin-top: clamp(28px, 4vh, 44px); }
 
     /* SVG Animations */
     .svg-bar {
@@ -1042,6 +1104,25 @@
       animation-delay: var(--d, 1.2s);
     }
 
+    /* Unidades: bombillo que respira (kW) y batería que se llena (kWh). */
+    .bulb-glow {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bulbGlow 2.8s ease-in-out infinite;
+      animation-delay: var(--delay, 1.2s);
+    }
+    @keyframes bulbGlow {
+      0%, 100% { opacity: 0.35; transform: scale(0.96); }
+      50%      { opacity: 1;    transform: scale(1.04); }
+    }
+    .battery-fill {
+      transform-box: fill-box;
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.3s);
+    }
+    .slide.active .battery-fill { transform: scaleX(1); }
+
     /* --- Bucles de ambiente --- */
     @keyframes pulseRing {
       0%   { transform: scale(0.9); opacity: 0.5; }
@@ -1079,7 +1160,7 @@
       stroke-width: 1;
     }
     .line-trace-card text {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
     }
 
     @keyframes dashFlow { to { stroke-dashoffset: -22; } }
@@ -1147,6 +1228,7 @@
       transition: color 0.55s ease;
     }
     .count-up.is-counting { color: var(--muted) !important; }
+    .count-up--accent.is-counting { color: var(--accent-text) !important; }
 
     /* Primera barra de subsidios: respiración muy leve del relleno. */
     @keyframes barGlow {
@@ -1187,6 +1269,7 @@
     body.motion-paused .slide.active .loop-dash,
     body.motion-paused .slide.active .loop-dash path,
     body.motion-paused .slide.active .unit-drop,
+    body.motion-paused .slide.active .bulb-glow,
     body.motion-paused .slide.active .glass-surface,
     body.motion-paused .slide.active .loop-glow,
     body.motion-paused .slide.active .bubble,
@@ -1202,7 +1285,7 @@
     @media (prefers-reduced-motion: reduce) {
       .slide, .slide .anim, .slide .svg-bar, .slide .svg-hbar, .slide .svg-line,
       .slide .hbar-fill, .slide .anim-pop, .slide .donut-seg, .slide .glass-water,
-      .slide .unit-water, .slide .dumb-dot, .slide .flow-row, .slide .choke-countries {
+      .slide .unit-water, .slide .battery-fill, .slide .dumb-dot, .slide .flow-row, .slide .choke-countries {
         transition: none !important;
       }
       .slide .anim, .slide .anim-pop, .slide .flow-row, .slide .choke-countries { opacity: 1; transform: none; }
@@ -1212,7 +1295,9 @@
       .slide .donut-seg { stroke-dasharray: var(--len, 377) 377; }
       .slide .glass-water { transform: none; }
       .slide .unit-water { transform: none; opacity: 1; }
+      .slide .battery-fill { transform: none; }
       .slide.active .pulse-ring,
+      .slide.active .bulb-glow,
       .slide.active .loop-dash,
       .slide.active .loop-dash path,
       .slide.active .unit-drop,
@@ -1254,7 +1339,7 @@
     .dot.active { width: 16px; background: var(--accent); }
 
     .hint-inline {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       color: var(--muted);
       display: flex;
@@ -1420,7 +1505,7 @@
     .kpi:first-child { padding-left: 0; }
     .kpi:last-child { padding-right: 0; }
     .kpi-label {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.06em;
@@ -1449,7 +1534,7 @@
     .kpi--accent .kpi-label { color: var(--accent-text); }
     .kpi-delta {
       display: inline-block;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 900;
       color: var(--accent-text);
@@ -1471,7 +1556,7 @@
     .hbar-label { font-size: 0.9rem; font-weight: 700; line-height: 1.2; }
     .hbar-label small { display: block; font-size: 0.78rem; font-weight: 500; color: var(--muted); margin-top: 3px; line-height: 1.3; }
     .hbar-meta {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 600;
       color: var(--muted);
@@ -1486,7 +1571,7 @@
     .hbar--header .hbar-label,
     .hbar--header .hbar-meta,
     .hbar--header .hbar-val {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -1520,7 +1605,7 @@
     .hbar-fill--accent { background: var(--accent); }
     .hbar-fill--muted { background: var(--muted); }
     .hbar-val {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.88rem;
       font-weight: 800;
       text-align: right;
@@ -1557,7 +1642,7 @@
     }
     .compare-label { font-size: 0.9rem; font-weight: 700; line-height: 1.2; }
     .compare-val {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.92rem;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
@@ -1585,7 +1670,7 @@
     .slide.active .compare-bar > span { transform: scaleX(1); }
     .compare-bar--now > span { background: var(--accent); }
     .compare-delta {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.92rem;
       font-weight: 900;
       color: var(--accent-text);
@@ -1595,7 +1680,7 @@
     .compare-legend {
       display: flex;
       gap: 18px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 700;
       letter-spacing: 0.05em;
@@ -1618,7 +1703,7 @@
       align-items: center;
     }
     .dumb-head {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: 0.1em;
@@ -1647,7 +1732,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 4px;
       text-align: right;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.84rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
@@ -1655,7 +1740,7 @@
     }
     .dumb-vals b { color: var(--text); font-weight: 900; }
     .dumb-delta {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.86rem;
       font-weight: 900;
       color: var(--accent-text);
@@ -1738,7 +1823,7 @@
       box-shadow: 0 0 0 1px var(--accent);
     }
     .tl-date {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.07em;
@@ -1764,7 +1849,7 @@
     .flow-step:last-child { padding-right: 0; }
     .flow-step--accent { border-top-color: var(--accent); }
     .flow-num {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 800;
       color: var(--accent-text);
@@ -1841,7 +1926,7 @@
       text-align: right;
     }
     .ed-table th {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 800;
       text-transform: uppercase;
@@ -1861,7 +1946,7 @@
     .ed-table th:first-child,
     .ed-table td:first-child {
       text-align: left;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-weight: 800;
     }
     .ed-table tr.row-hi td { background: rgba(229, 36, 33, 0.09); }
@@ -1891,6 +1976,14 @@
       .dumb { gap: 9px; }
       .ed-insight { margin-top: 8px; padding: 8px 12px; font-size: 0.88rem; line-height: 1.35; }
       .ed-foot { margin-top: 8px; font-size: 0.7rem; line-height: 1.35; }
+      .data-table--compare { margin-top: 10px; }
+      .data-table--compare th { padding: 4px 8px; }
+      .data-table--compare td { padding: 4px 8px; }
+      .context-grid { gap: 14px; }
+      .context-item { padding: 14px 16px; gap: 8px; }
+      .context-figure { font-size: clamp(1.7rem, 2.6vw, 2.2rem); }
+      .context-figure--words { font-size: clamp(1.35rem, 1.9vw, 1.7rem); }
+      .context-line { font-size: 0.95rem; line-height: 1.35; }
       .map-layout { margin-top: 12px; gap: 22px; }
       .map-scale { margin-top: 10px; }
       .works-layout { margin-top: 12px; }
@@ -1899,7 +1992,7 @@
 
     @media (max-width: 860px) {
       .slide { padding: 48px 24px; }
-      .split, .cols-3, .cols-4, .grid-2x2, .ed-head, .ed-grid-2, .thesis-grid { grid-template-columns: 1fr; gap: 20px; }
+      .split, .cols-3, .cols-4, .grid-2x2, .ed-head, .ed-grid-2, .thesis-grid, .context-grid { grid-template-columns: 1fr; gap: 20px; }
       .map-layout, .works-layout { grid-template-columns: 1fr; gap: 24px; }
       .works-list { grid-template-columns: 1fr; gap: 22px; }
       .choke-legend { flex-direction: row; flex-wrap: wrap; gap: 14px 24px; }
@@ -1956,7 +2049,7 @@
       left: 0;
       right: 0;
       bottom: 0;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.6rem, 0.72vw, 0.76rem);
       line-height: 1.55;
       color: var(--muted);
@@ -1964,10 +2057,31 @@
     }
     .stmt-foot strong { color: var(--text-sec); font-weight: 800; }
 
-    /* Panel rojo a sangre completa: el color llega a los bordes */
+    /* Panel de acento a sangre completa: rojo en oscuro, negro en claro.
+       El cambio de tema invierte fondo y tinta, igual que las láminas noir. */
     .slide--panel {
+      --panel-ink: #111111;
+      --panel-soft: rgba(17, 17, 17, 0.72);
+      --panel-rule: rgba(17, 17, 17, 0.28);
+      --panel-card: rgba(255, 255, 255, 0.16);
       background: var(--accent);
+      color: var(--panel-ink);
     }
+    html[data-theme="light"] .slide--panel {
+      --panel-ink: #F9F9F9;
+      --panel-soft: rgba(249, 249, 249, 0.74);
+      --panel-rule: rgba(249, 249, 249, 0.24);
+      --panel-card: rgba(255, 255, 255, 0.09);
+      background: #111111;
+    }
+    .slide--panel .stmt-metric {
+      background: transparent;
+      border-radius: 0;
+      padding: 0;
+    }
+    .slide--panel .stmt-metric b,
+    .slide--panel .stmt-metric span { color: var(--panel-ink); }
+    .slide--panel .stmt-metric .mono { color: var(--panel-ink); opacity: .72; }
     .slide--panel .stmt--panel {
       max-width: none;
       background: transparent;
@@ -1980,12 +2094,111 @@
       line-height: 1.0;
       max-width: 20ch;
     }
+    .slide--panel .stmt-lines .paper { color: #FFFFFF; }
+    .slide--panel .stmt-lines .ink { color: #111111; }
+    html[data-theme="light"] .slide--panel .stmt-lines .paper { color: #FFFFFF; }
+    html[data-theme="light"] .slide--panel .stmt-lines .ink { color: var(--accent); }
+    .panel-sub {
+      margin-top: 10px;
+      font-size: clamp(0.98rem, 1.3vw, 1.18rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--panel-ink);
+      max-width: 82ch;
+    }
     .stmt--panel .stmt-foot {
       left: clamp(38px, 5vw, 80px);
       right: clamp(38px, 5vw, 80px);
       bottom: clamp(26px, 3.4vh, 42px);
-      color: #111111;
+      color: var(--panel-soft);
       font-weight: 600;
+    }
+
+    /* ¿Qué es la verdad? — lámina constante de todas las presentaciones.
+       Panel de acento a sangre completa: rojo con tinta negra en oscuro,
+       negro con tinta blanca en claro. La comilla es marca de agua, no
+       decoración: no compite con la línea grande. */
+    .slide--truth {
+      --truth-ink: #111111;
+      --truth-soft: rgba(17, 17, 17, 0.76);
+      background: var(--accent);
+      color: var(--truth-ink);
+    }
+    html[data-theme="light"] .slide--truth {
+      --truth-ink: #F9F9F9;
+      --truth-soft: rgba(249, 249, 249, 0.76);
+      background: #111111;
+    }
+    .truth {
+      position: relative;
+      width: 100%;
+      max-width: 1260px;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-bottom: 0;
+    }
+    .truth-mark {
+      position: absolute;
+      top: clamp(-16px, -1.2vw, 0px);
+      left: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(9rem, 22vw, 20rem);
+      line-height: 0.7;
+      font-weight: 700;
+      color: var(--truth-ink);
+      opacity: 0.14;
+      pointer-events: none;
+      user-select: none;
+    }
+    .truth-main {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+    }
+    .truth-title {
+      margin: 0 0 clamp(14px, 2.2vh, 24px);
+      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .truth-quote {
+      max-width: 18ch;
+      margin: 0;
+      font-size: clamp(2.7rem, 6.4vw, 6.4rem);
+      font-weight: 900;
+      line-height: 0.96;
+      letter-spacing: -0.055em;
+      text-wrap: balance;
+    }
+    .truth-body {
+      max-width: 62ch;
+      margin: clamp(20px, 3.2vh, 32px) 0 0;
+      font-size: clamp(1rem, 1.5vw, 1.32rem);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--truth-soft);
+    }
+    .truth-close {
+      margin: clamp(18px, 2.8vh, 28px) 0 0;
+      font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+      font-weight: 900;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .truth-foot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      max-width: 96ch;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(0.64rem, 0.72vw, 0.76rem);
+      line-height: 1.5;
+      color: var(--truth-soft);
     }
 
     /* Costo de oportunidad: panel rojo con titular, titular y tres vectores
@@ -2047,7 +2260,7 @@
       font-variant-numeric: tabular-nums;
     }
     .opp-label {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.75rem, 0.86vw, 1rem);
       font-weight: 700;
       letter-spacing: 0.09em;
@@ -2065,7 +2278,7 @@
     .opp-foot {
       flex: 0 0 auto;
       margin-top: clamp(18px, 2.6vh, 30px);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.75rem, 0.78vw, 0.78rem);
       line-height: 1.55;
       color: #111;
@@ -2158,7 +2371,7 @@
       letter-spacing: -0.02em;
     }
     .invoice-head span {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       color: var(--muted);
     }
@@ -2168,7 +2381,7 @@
       gap: 14px;
       padding: 9px 0;
       border-bottom: 1px solid var(--border);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.78rem, 1vw, 0.9rem);
     }
     .invoice-row span:nth-child(2),
@@ -2186,9 +2399,10 @@
       font-weight: 900;
       letter-spacing: -0.04em;
       font-variant-numeric: tabular-nums;
+      color: var(--accent-text);
     }
     .invoice-total span {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       color: var(--muted);
       text-transform: uppercase;
@@ -2199,7 +2413,7 @@
     .invoice-side .sub { max-width: 30ch; }
     .invoice-note {
       margin-top: 18px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.75rem, 0.8vw, 0.78rem);
       color: var(--muted);
       line-height: 1.5;
@@ -2212,7 +2426,7 @@
       margin-top: clamp(14px, 2.2vh, 24px);
     }
     .tier-range {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.66rem, 0.85vw, 0.8rem);
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -2241,14 +2455,14 @@
       margin-top: clamp(14px, 2vh, 22px);
     }
     .tier-label {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.64rem, 0.8vw, 0.76rem);
       font-weight: 800;
       letter-spacing: 0.1em;
       color: var(--muted);
     }
     .tier-chip {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.8rem, 1.1vw, 0.95rem);
       font-weight: 700;
       color: var(--text-sec);
@@ -2271,7 +2485,7 @@
     }
     .ledger-cell--accent { border-top-color: var(--accent); }
     .ledger-label {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.75rem, 0.78vw, 0.76rem);
       font-weight: 800;
       letter-spacing: 0.1em;
@@ -2319,7 +2533,7 @@
     }
     .price-card--accent { border-top-color: var(--accent); }
     .price-card .price-label {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.78rem;
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -2336,7 +2550,7 @@
     .price-card--accent .price-num { color: var(--accent); }
     .price-card .price-delta {
       margin-top: 8px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.8rem, 1vw, 0.95rem);
       font-weight: 800;
       color: var(--text);
@@ -2363,7 +2577,7 @@
       text-align: left;
     }
     .choice-label {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.72rem, 0.9vw, 0.85rem);
       font-weight: 800;
       letter-spacing: 0.1em;
@@ -2405,7 +2619,7 @@
     .growth-side { text-align: left; }
     .growth-side--accent { text-align: right; }
     .growth-year {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.8rem, 1vw, 0.95rem);
       font-weight: 800;
       letter-spacing: 0.1em;
@@ -2444,7 +2658,7 @@
     .growth-arrow span {
       display: block;
       margin-top: 4px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.8rem, 1vw, 1.05rem);
       font-weight: 900;
       letter-spacing: 0.04em;
@@ -2563,6 +2777,26 @@
       background: rgba(17, 17, 17, 0.08);
       border-color: rgba(17, 17, 17, 0.3);
       color: #111;
+    }
+    /* Panel negro en tema claro: el chrome vuelve a tinta clara. */
+    html[data-theme="light"] body.on-accent .progress-bar { background: #F9F9F9; }
+    html[data-theme="light"] body.on-accent .brand-lockup { color: #F9F9F9; }
+    html[data-theme="light"] body.on-accent .brand-mark--dark { display: block; }
+    html[data-theme="light"] body.on-accent .brand-mark--light { display: none; }
+    html[data-theme="light"] body.on-accent .slide-meta { color: rgba(249, 249, 249, 0.85); }
+    html[data-theme="light"] body.on-accent .ui-btn {
+      background: rgba(249, 249, 249, 0.08);
+      border-color: rgba(249, 249, 249, 0.34);
+      color: #F9F9F9;
+    }
+    html[data-theme="light"] body.on-accent .ui-btn:hover { border-color: #F9F9F9; color: #F9F9F9; }
+    html[data-theme="light"] body.on-accent .dot { background: rgba(249, 249, 249, 0.35); }
+    html[data-theme="light"] body.on-accent .dot.active { background: #F9F9F9; }
+    html[data-theme="light"] body.on-accent .hint-inline { color: rgba(249, 249, 249, 0.72); }
+    html[data-theme="light"] body.on-accent kbd {
+      background: rgba(249, 249, 249, 0.1);
+      border-color: rgba(249, 249, 249, 0.32);
+      color: #F9F9F9;
     }
 
     /* ============================================================
@@ -2827,12 +3061,12 @@
       gap: 18px; margin-bottom: 10px;
     }
     .rc-chart-title {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: .75rem; font-weight: 800; letter-spacing: .08em;
       text-transform: uppercase; color: var(--muted);
     }
     .rc-chart-value {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 1rem; font-weight: 900; color: var(--accent);
     }
     .rc-legend { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; }
@@ -2860,7 +3094,7 @@
     .rc-sharebar-seg {
       height: 100%; display: flex; align-items: center; justify-content: center;
       min-width: 2px; color: var(--bg);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem; font-weight: 900;
       transform-origin: left; transform: scaleX(0);
       transition: transform .8s cubic-bezier(.22, 1, .36, 1) var(--d, 0s);
@@ -2875,7 +3109,7 @@
       gap: 10px 18px;
     }
     .rc-sharebar-label b {
-      display: block; font-family: "JetBrains Mono", ui-monospace, monospace;
+      display: block; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 1.02rem; font-weight: 900; color: var(--text);
     }
     .rc-sharebar-label span {
@@ -2925,7 +3159,7 @@
     }
     .rc-column { display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(24vw, 150px); }
     .rc-column-total {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(1.1rem, 1.8vw, 1.55rem); font-weight: 900; color: var(--text);
     }
     .rc-column-total--accent { color: var(--accent); }
@@ -2937,7 +3171,7 @@
     .rc-column-seg {
       width: 100%; min-height: 2px;
       display: flex; align-items: center; justify-content: center;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: .78rem; font-weight: 900;
       color: var(--bg); border-top: 2px solid var(--bg);
       transform: scaleY(0); transform-origin: bottom;
@@ -2960,7 +3194,7 @@
     .rc-dots-group { display: flex; flex-direction: column; gap: 8px; }
     .rc-dots-head { display: flex; align-items: baseline; gap: 12px; }
     .rc-dots-head b {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(1.05rem, 1.7vw, 1.4rem); font-weight: 900; color: var(--text);
     }
     .rc-dots-head span { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
@@ -3001,7 +3235,7 @@
     }
     .rc-range-scale {
       display: flex; justify-content: space-between;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem; color: var(--muted); font-weight: 700;
       padding-left: calc(25% + 16px); margin-top: 2px;
     }
@@ -3011,7 +3245,7 @@
     .rc-heatmap th:first-child,
     .rc-heatmap td:first-child { width: 26%; }
     .rc-heatmap th {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem; font-weight: 800; color: var(--muted);
       text-transform: uppercase; letter-spacing: .04em;
       padding: 4px 6px; text-align: center;
@@ -3019,13 +3253,13 @@
     .rc-heatmap th:first-child { text-align: left; }
     .rc-heatmap td {
       padding: clamp(7px, 1.1vh, 12px) 8px;
-      text-align: center; font-family: "JetBrains Mono", ui-monospace, monospace;
+      text-align: center; font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(.7rem, .9vw, .84rem); font-weight: 800;
       border-radius: 4px; color: var(--text);
     }
     .rc-heatmap td:first-child {
       text-align: left; background: transparent !important;
-      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       font-weight: 800; color: var(--text);
     }
     .rc-heatmap td.rc-heat--hi { color: #FFFFFF; }
@@ -3049,7 +3283,7 @@
       display: inline-flex; align-items: center; justify-content: center;
       width: 1.5em; height: 1.5em; border-radius: 50%;
       background: var(--surface); color: var(--muted);
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem; font-weight: 900; margin-right: 8px;
     }
     .hbar-icon {
@@ -3063,7 +3297,7 @@
       background: var(--accent); opacity: .85;
     }
     .hbar-benchmark-label {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem; font-weight: 800; color: var(--accent);
       margin-top: 6px;
     }
@@ -3072,7 +3306,7 @@
       align-items: center;
       gap: 8px;
       margin-top: 10px;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem;
       font-weight: 800;
       letter-spacing: .06em;
@@ -3083,7 +3317,7 @@
 
     /* --- Anotaciones de línea --- */
     .rc-note {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: 0.75rem; font-weight: 800; fill: var(--accent);
     }
 
@@ -3142,7 +3376,7 @@
       aspect-ratio: 1;
       margin: 0 auto;
     }
-    .import-donut svg { width: 100%; height: 100%; transform: rotate(-90deg); display: block; }
+    .import-donut svg { width: 100%; height: 100%; display: block; }
     .import-donut__track { fill: none; stroke: var(--elevated); stroke-width: 13; }
     .import-donut__arc {
       fill: none;
@@ -3171,7 +3405,7 @@
       font-variant-numeric: tabular-nums;
     }
     .import-donut__label {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(.75rem, .8vw, .78rem);
       font-weight: 800;
       letter-spacing: .16em;
@@ -3216,7 +3450,7 @@
     .opp-card--deep .opp-label { opacity: .86; }
     .opp-card--paper .opp-label { opacity: .72; }
     .opp-cost {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.75rem, 0.82vw, 0.8rem);
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -3234,7 +3468,7 @@
       font-variant-numeric: tabular-nums;
     }
     .fuel-table th {
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.75rem, 0.82vw, 0.84rem);
       font-weight: 800;
       letter-spacing: 0.04em;
@@ -3265,7 +3499,7 @@
     }
     .fuel-table td:first-child {
       text-align: left;
-      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
       font-size: clamp(0.75rem, 0.82vw, 0.84rem);
       font-weight: 800;
       letter-spacing: 0.04em;
@@ -3295,6 +3529,359 @@
       .slide.active .chain-progress { animation: none !important; }
       .chain-progress { transform: scaleY(1); opacity: .5; }
     }
+    /* --- Composición: centrar cuando el gráfico es el protagonista --- */
+    .stage--center {
+      align-items: center;
+      text-align: center;
+      max-width: var(--stage-max);
+    }
+    .stage--center .title,
+    .stage--center .statement,
+    .stage--center .sub,
+    .stage--center .footnote { margin-left: auto; margin-right: auto; }
+    .title--wide { max-width: none; }
+    .statement--wide { max-width: none; }
+    .statement--one-line { max-width: none; white-space: nowrap; }
+    @media (max-width: 900px) { .statement--one-line { white-space: normal; } }
+
+    /* Columna destacada en tablas */
+    .data-table th.col-hi { color: var(--accent-text); }
+    .data-table td.col-hi {
+      color: var(--accent-text);
+      font-weight: 900;
+      background: rgba(229, 36, 33, 0.07);
+    }
+
+    /* Contrafactual de cobranza (lámina 34): la pérdida sube con ambos
+       gobiernos y el abastecimiento también. Se compara con barras legibles,
+       no con tarjetas de hipótesis que mezclan unidades. */
+    .blame-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: clamp(26px, 4vw, 56px);
+      align-items: start;
+      width: 100%;
+      margin-top: clamp(16px, 2.4vh, 26px);
+    }
+    .blame-label {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: clamp(10px, 1.6vh, 16px);
+    }
+    .loss-row {
+      display: grid;
+      grid-template-columns: 6.6rem minmax(0, 1fr) 4.8rem;
+      align-items: center;
+      gap: clamp(10px, 1.4vw, 18px);
+      margin-bottom: clamp(10px, 1.6vh, 16px);
+    }
+    .loss-row:last-child { margin-bottom: 0; }
+    .loss-year {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 0.86rem;
+      font-weight: 800;
+      line-height: 1.05;
+      color: var(--text);
+    }
+    .loss-year em {
+      display: block;
+      margin-top: 3px;
+      font-style: normal;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .loss-track {
+      height: clamp(14px, 1vw, 18px);
+      border-radius: 999px;
+      background: var(--border);
+      overflow: hidden;
+    }
+    .loss-track > i {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+    }
+    .slide.active .loss-track > i { transform: scaleX(1); }
+    .loss-val {
+      font-size: clamp(1.5rem, 2.2vw, 2rem);
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .blame-side {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(18px, 2.6vh, 28px);
+    }
+    .supply-flow {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: clamp(6px, 0.8vw, 12px);
+    }
+    .supply-flow span {
+      font-size: clamp(1.35rem, 2vw, 1.8rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .supply-flow span:last-child { color: var(--accent-text); }
+    .supply-flow b {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--muted);
+    }
+    .blame-note {
+      margin-top: 10px;
+      max-width: 34ch;
+      font-size: clamp(0.86rem, 1vw, 0.95rem);
+      line-height: 1.4;
+      color: var(--text-sec);
+    }
+    .shock-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(5px, 0.8vh, 8px);
+    }
+    .shock-list li {
+      display: grid;
+      grid-template-columns: 3.6rem 1fr;
+      align-items: baseline;
+      gap: 10px;
+      font-size: clamp(0.92rem, 1.08vw, 1.02rem);
+      font-weight: 650;
+      line-height: 1.25;
+    }
+    .shock-list li span {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--accent-text);
+    }
+
+    /* Dona de importación (lámina 34) */
+    .import-donut { display: flex; align-items: center; justify-content: center; }
+    .import-donut svg { width: clamp(210px, 26vw, 300px); height: auto; }
+    .import-legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: var(--text-sec);
+    }
+    .import-legend span { display: flex; align-items: center; gap: 8px; }
+    .import-legend i {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+
+    /* Barra HTML genérica que crece al activar la lámina */
+    .anim-bar {
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s);
+    }
+    .slide.active .anim-bar { transform: scaleX(1); }
+
+    /* FMI: rejilla de 100 puntos + propuestas (lámina 47) */
+    .fmi-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+      gap: clamp(28px, 4vw, 56px);
+      align-items: center;
+      margin-top: clamp(16px, 2.4vh, 26px);
+    }
+    .fmi-dot-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .fmi-dots {
+      display: grid;
+      grid-template-columns: repeat(10, 16px);
+      gap: 6px;
+      justify-content: center;
+    }
+    .fmi-dots i {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--border);
+      display: block;
+    }
+    .fmi-dots i.on { background: var(--accent); }
+    .fmi-dots i.on { opacity: 0; transform: scale(0.35); }
+    .slide.active .fmi-dots i.on {
+      animation: fmiDot 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation-delay: calc(var(--i, 0) * 0.035s + 0.25s);
+    }
+    @keyframes fmiDot {
+      to { opacity: 1; transform: scale(1); }
+    }
+    .fmi-big {
+      font-size: clamp(2.4rem, 4vw, 3.6rem);
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .fmi-caption {
+      font-size: 0.9rem;
+      color: var(--text-sec);
+      max-width: 30ch;
+      text-align: center;
+    }
+    .fmi-proposals { display: flex; flex-direction: column; gap: 12px; }
+    .fmi-proposal {
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .fmi-proposal b { font-size: 1rem; line-height: 1.2; }
+    .fmi-proposal p {
+      font-size: 0.86rem;
+      line-height: 1.35;
+      color: var(--text-sec);
+      opacity: 0.82;
+      margin-top: 2px;
+    }
+    .fmi-num {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-weight: 900;
+      color: var(--accent-text);
+      font-size: 1.05rem;
+      line-height: 1.2;
+    }
+    .fmi-highlight {
+      max-width: 860px;
+      margin: clamp(18px, 2.6vh, 28px) auto 0;
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 16px 22px;
+      text-align: center;
+    }
+    .fmi-highlight .big { font-size: clamp(1.4rem, 2vw, 1.9rem); font-weight: 900; color: var(--accent); }
+    .fmi-highlight p { font-size: 0.92rem; color: var(--text-sec); margin-top: 4px; }
+
+    /* Cabecitas del restaurante (lámina 44): llenado en cascada, luego
+       las 3 quejas y al final la que tiene razón. Una sola secuencia. */
+    .diner {
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.45s ease var(--din, 0s),
+                  transform 0.45s ease var(--din, 0s);
+    }
+    .slide.active .diner { opacity: 0.38; transform: none; }
+    .slide.active .diner.diner-claim { animation: dinerClaim 0.65s ease 1.55s both; }
+    .slide.active .diner.diner-right { animation: dinerRight 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 2.45s both; }
+    @keyframes dinerClaim {
+      from { opacity: 0.38; transform: translateY(4px); }
+      to   { opacity: 1;    transform: none; }
+    }
+    @keyframes dinerRight {
+      0%   { opacity: 0; transform: translateY(5px); }
+      100% { opacity: 1; transform: none; }
+    }
+
+    /* Tarjetas de Punta Catalina (lámina 18) */
+    .pc-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 2.2vw, 28px);
+      width: 100%;
+      margin-top: clamp(22px, 3.4vh, 36px);
+    }
+    .pc-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: clamp(16px, 2vw, 22px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .pc-card .pc-label {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--accent-text);
+    }
+    .pc-card .pc-num {
+      font-size: clamp(1.9rem, 3vw, 2.6rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .pc-card p {
+      font-size: clamp(0.9rem, 1.05vw, 1rem);
+      color: var(--text-sec);
+      opacity: 0.78;
+      line-height: 1.3;
+    }
+    .pc-cards .pc-card:nth-child(2) .pc-num { color: var(--text); }
+
+    /* Bombillo y batería: rayos y rayo con vida propia */
+    .bulb-ray {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: bulbRay 2.8s ease-in-out infinite;
+      animation-delay: var(--r, 0s);
+    }
+    @keyframes bulbRay {
+      0%, 100% { opacity: 0.35; transform: scale(0.94); }
+      50%      { opacity: 1;    transform: scale(1.06); }
+    }
+    .battery-bolt {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: boltPulse 2.6s ease-in-out infinite 0.9s;
+    }
+    @keyframes boltPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.94); }
+      50%      { opacity: 1;    transform: scale(1.06); }
+    }
+    .battery-shell { animation: shellPulse 2.8s ease-in-out infinite; }
+    @keyframes shellPulse {
+      0%, 100% { stroke-opacity: 0.65; }
+      50%      { stroke-opacity: 1; }
+    }
+
+    body.motion-paused .bulb-ray,
+    body.motion-paused .battery-bolt,
+    body.motion-paused .battery-shell,
+    body.motion-paused .diner-claim,
+    body.motion-paused .diner-right { animation-play-state: paused; }
+    body.motion-paused .diner { transition: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .bulb-ray, .battery-bolt, .battery-shell,
+      .diner-claim, .diner-right { animation: none !important; }
+      .diner { opacity: 0.38 !important; transform: none !important; transition: none !important; }
+      .diner.diner-claim, .diner.diner-right { opacity: 1 !important; }
+      .fmi-dots i.on { opacity: 1 !important; transform: none !important; animation: none !important; }
+    }
+
   </style>
 </head>
 <body class="show-ui">
@@ -3307,7 +3894,7 @@
       <span>RACIONALÍTICO</span>
     </div>
     <div class="slide-meta">
-      <span id="slideCounter">01 / 30</span>
+      <span id="slideCounter">01 / 31</span>
       <button class="ui-btn" id="themeBtn">TEMA (T)</button>
       <button class="ui-btn" id="helpBtn">ATAJOS (M)</button>
     </div>
@@ -3352,7 +3939,21 @@
       </div>
     </section>
 
-    <!-- 04 · Toy' Jalto -->
+    <!-- 04 · ¿Qué es la verdad? -->
+    <section class="slide slide--truth" data-key="¿" data-title="¿Qué es la verdad?">
+      <div class="truth">
+        <div class="truth-mark anim" aria-hidden="true">“</div>
+        <div class="truth-main">
+          <h2 class="truth-title anim d1">¿Qué es la verdad?</h2>
+          <p class="truth-quote anim d1">No hay hechos sin mirada.</p>
+          <p class="truth-body anim d2">Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.</p>
+          <p class="truth-close anim d3">Verifica, compara y decide.</p>
+        </div>
+        <p class="truth-foot anim d4">Friedrich Nietzsche, fragmentos póstumos (1886–1888).</p>
+      </div>
+    </section>
+
+    <!-- 05 · Toy' Jalto -->
     <section class="slide slide--noir" data-key="¬" data-title="Toy' Jalto">
       <div class="noir-shell">
         <div class="noir-main noir-main--close">
@@ -3373,7 +3974,7 @@
       </div>
     </section>
 
-    <!-- 05 · La mentira colectiva -->
+    <!-- 06 · La mentira colectiva -->
     <section class="slide slide--noir" data-key="§" data-title="La mentira colectiva">
       <div class="noir-shell">
         <div class="noir-main noir-main--stack">
@@ -3414,7 +4015,7 @@
       </div>
     </section>
 
-    <!-- 06 · La posverdad refuerza lo que ya crees -->
+    <!-- 07 · La posverdad refuerza lo que ya crees -->
     <section class="slide slide--noir" data-key="j" data-title="La posverdad refuerza lo que ya crees">
       <div class="noir-shell">
         <div class="noir-main noir-main--stack">
@@ -3455,7 +4056,7 @@
       </div>
     </section>
 
-    <!-- 07 · La misma vara -->
+    <!-- 08 · La misma vara -->
     <section class="slide slide--stmt" data-key="v" data-title="La misma vara">
       <div class="stmt">
         <div class="stmt-lines anim" style="font-size: clamp(2.5rem, 5.6vw, 5.4rem);">
@@ -3467,7 +4068,7 @@
       </div>
     </section>
 
-    <!-- 08 · Cinco términos que no son lo mismo -->
+    <!-- 09 · Cinco términos que no son lo mismo -->
     <section class="slide" data-key="k" data-title="Cinco términos que no son lo mismo">
       <div class="stage stage--data">
         <h2 class="title anim">Cinco términos que no son lo mismo.</h2>
@@ -3488,7 +4089,7 @@
       </div>
     </section>
 
-    <!-- 09 · Un peso de 2016 no es un peso de 2026 -->
+    <!-- 10 · Un peso de 2016 no es un peso de 2026 -->
     <section class="slide slide--stmt" data-key="n" data-title="Un peso de 2016 no es un peso de 2026">
       <div class="stmt">
         <div class="stmt-lines anim" style="font-size: clamp(2.5rem, 5.6vw, 5.4rem);">
@@ -3500,7 +4101,7 @@
       </div>
     </section>
 
-    <!-- 10 · En pesos constantes, la partida se duplicó -->
+    <!-- 11 · En pesos constantes, la partida se duplicó -->
     <section class="slide" data-key="s" data-title="En pesos constantes, la partida se duplicó">
       <div class="stage stage--data">
         <h2 class="title anim">En pesos constantes, la partida se duplicó.</h2>
@@ -3553,7 +4154,7 @@
       </div>
     </section>
 
-    <!-- 11 · La partida amplia no es publicidad pura -->
+    <!-- 12 · La partida amplia no es publicidad pura -->
     <section class="slide slide--stmt" data-key="i" data-title="La partida amplia no es publicidad pura">
       <div class="stmt">
         <div class="stmt-lines anim" style="font-size: clamp(2.5rem, 5.6vw, 5.4rem);">
@@ -3565,7 +4166,7 @@
       </div>
     </section>
 
-    <!-- 12 · Publicidad y propaganda, no impresión -->
+    <!-- 13 · Publicidad y propaganda, no impresión -->
     <section class="slide" data-key="e" data-title="Publicidad y propaganda, no impresión">
       <div class="stage stage--data">
         <h2 class="title anim">Publicidad y propaganda, no impresión.</h2>
@@ -3588,7 +4189,7 @@
       </div>
     </section>
 
-    <!-- 13 · El gasto específico llegó a su pico en 2024 -->
+    <!-- 14 · El gasto específico llegó a su pico en 2024 -->
     <section class="slide" data-key="w" data-title="El gasto específico llegó a su pico en 2024">
       <div class="stage stage--data">
         <h2 class="title anim">El gasto específico llegó a su pico en 2024.</h2>
@@ -3633,7 +4234,7 @@
       </div>
     </section>
 
-    <!-- 14 · Tres cifras resumen el período -->
+    <!-- 15 · Tres cifras resumen el período -->
     <section class="slide" data-key="h" data-title="Tres cifras resumen el período">
       <div class="stage stage--data">
         <h2 class="title anim">El total, el pico y la caída.</h2>
@@ -3659,7 +4260,7 @@
       </div>
     </section>
 
-    <!-- 15 · El pico no es el promedio -->
+    <!-- 16 · El pico no es el promedio -->
     <section class="slide slide--stmt" data-key="p" data-title="El pico no es el promedio">
       <div class="stmt">
         <div class="stmt-lines anim" style="font-size: clamp(2.5rem, 5.6vw, 5.4rem);">
@@ -3671,7 +4272,7 @@
       </div>
     </section>
 
-    <!-- 16 · Las ayudas no son publicidad -->
+    <!-- 17 · Las ayudas no son publicidad -->
     <section class="slide" data-key="y" data-title="Las ayudas no son publicidad">
       <div class="stage stage--data">
         <h2 class="title anim">Las ayudas no son publicidad.</h2>
@@ -3690,7 +4291,7 @@
       </div>
     </section>
 
-    <!-- 17 · Sumar ayuda con publicidad infla el gasto -->
+    <!-- 18 · Sumar ayuda con publicidad infla el gasto -->
     <section class="slide slide--stmt" data-key="q" data-title="Sumar ayuda con publicidad infla el gasto">
       <div class="stmt">
         <div class="stmt-lines anim" style="font-size: clamp(2.5rem, 5.6vw, 5.4rem);">
@@ -3702,7 +4303,7 @@
       </div>
     </section>
 
-    <!-- 18 · El Metro no tiene un solo costo -->
+    <!-- 19 · El Metro no tiene un solo costo -->
     <section class="slide slide--stmt" data-key="r" data-title="El Metro no tiene un solo costo">
       <div class="stmt">
         <div class="stmt-lines anim" style="font-size: clamp(2.5rem, 5.6vw, 5.4rem);">
@@ -3714,7 +4315,7 @@
       </div>
     </section>
 
-    <!-- 19 · Tres líneas, tres alcances -->
+    <!-- 20 · Tres líneas, tres alcances -->
     <section class="slide" data-key="0" data-title="Tres líneas, tres alcances">
       <div class="stage stage--data">
         <h2 class="title anim">Tres líneas, tres alcances.</h2>
@@ -3733,7 +4334,7 @@
       </div>
     </section>
 
-    <!-- 20 · Tres costos reportados, no tres liquidaciones -->
+    <!-- 21 · Tres costos reportados, no tres liquidaciones -->
     <section class="slide" data-key="c" data-title="Tres costos reportados, no tres liquidaciones">
       <div class="stage stage--data">
         <h2 class="title anim">Tres costos reportados, no tres liquidaciones.</h2>
@@ -3752,7 +4353,7 @@
       </div>
     </section>
 
-    <!-- 21 · La Línea 1 también tiene dos cifras -->
+    <!-- 22 · La Línea 1 también tiene dos cifras -->
     <section class="slide slide--stmt" data-key="d" data-title="La Línea 1 también tiene dos cifras">
       <div class="stmt">
         <div class="stmt-lines anim" style="font-size: clamp(2.5rem, 5.6vw, 5.4rem);">
@@ -3764,7 +4365,7 @@
       </div>
     </section>
 
-    <!-- 22 · Por kilómetro, la brecha se reduce -->
+    <!-- 23 · Por kilómetro, la brecha se reduce -->
     <section class="slide" data-key="g" data-title="Por kilómetro, la brecha se reduce">
       <div class="stage stage--data">
         <h2 class="title anim">Por kilómetro, la brecha se reduce.</h2>
@@ -3790,7 +4391,7 @@
       </div>
     </section>
 
-    <!-- 23 · La Línea 2C tiene dos componentes -->
+    <!-- 24 · La Línea 2C tiene dos componentes -->
     <section class="slide" data-key="u" data-title="La Línea 2C tiene dos componentes">
       <div class="stage stage--data">
         <h2 class="title anim">La Línea 2C tiene dos componentes.</h2>
@@ -3818,7 +4419,7 @@
       </div>
     </section>
 
-    <!-- 24 · La Línea 2C no tiene una cifra única -->
+    <!-- 25 · La Línea 2C no tiene una cifra única -->
     <section class="slide" data-key="l" data-title="La Línea 2C no tiene una cifra única">
       <div class="stage stage--data">
         <h2 class="title anim">La Línea 2C no tiene una cifra única.</h2>
@@ -3838,7 +4439,7 @@
       </div>
     </section>
 
-    <!-- 25 · Un registro no es una liquidación -->
+    <!-- 26 · Un registro no es una liquidación -->
     <section class="slide slide--stmt" data-key="x" data-title="Un registro no es una liquidación">
       <div class="stmt">
         <div class="stmt-lines anim" style="font-size: clamp(2.5rem, 5.6vw, 5.4rem);">
@@ -3850,7 +4451,7 @@
       </div>
     </section>
 
-    <!-- 26 · Un gasto recurrente no se suma a una inversión -->
+    <!-- 27 · Un gasto recurrente no se suma a una inversión -->
     <section class="slide" data-key="o" data-title="Un gasto recurrente no se suma a una inversión">
       <div class="stage stage--data">
         <h2 class="title anim">Un gasto recurrente no se suma a una inversión.</h2>
@@ -3868,7 +4469,7 @@
       </div>
     </section>
 
-    <!-- 27 · Tres cosas que faltan en el debate -->
+    <!-- 28 · Tres cosas que faltan en el debate -->
     <section class="slide" data-key="z" data-title="Tres cosas que faltan en el debate">
       <div class="stage stage--data">
         <h2 class="title anim">Tres cosas que faltan en el debate.</h2>
@@ -3892,7 +4493,7 @@
       </div>
     </section>
 
-    <!-- 28 · Piensa, verifica, decide -->
+    <!-- 29 · Piensa, verifica, decide -->
     <section class="slide slide--stmt" data-key="&lt;" data-title="Piensa, verifica, decide">
       <div class="stmt">
         <div class="stmt-lines anim">
@@ -3904,7 +4505,7 @@
       </div>
     </section>
 
-    <!-- 29 · Racionalítico -->
+    <!-- 30 · Racionalítico -->
     <section class="slide" data-key="-" data-title="Racionalítico">
       <div class="stage">
         <div id="brandLogoSlot" class="brand-closing anim">
@@ -3915,7 +4516,7 @@
       </div>
     </section>
 
-    <!-- 30 · Fuentes -->
+    <!-- 31 · Fuentes -->
     <section class="slide" data-key="=" data-title="Fuentes">
       <div class="stage stage--data">
         <h2 class="title anim">Fuentes y método</h2>
@@ -3983,6 +4584,10 @@
               <div class="mono accent" style="font-size: .75rem; line-height: 1.2; font-weight: 800;">Ministerio de Hacienda · 2025</div>
               <div class="sub" style="margin-top: 1px; font-size: .75rem; line-height: 1.2;">Informe anual de ejecución de proyectos de inversión pública 2025 · corte 31 dic 2025</div>
             </div>
+            <div>
+              <div class="mono accent" style="font-size: .75rem; line-height: 1.2; font-weight: 800;">Friedrich Nietzsche · 1886–1888</div>
+              <div class="sub" style="margin-top: 1px; font-size: .75rem; line-height: 1.2;">Fragmentos póstumos (1886–1888) · corte 1888</div>
+            </div>
           </div>
         </div>
         <p class="footnote anim d2">Cortes, fórmulas y confianza en FUENTES.md.</p>
@@ -4007,14 +4612,14 @@
 
   <div class="modal" id="modal">
         <div class="modal-box">
-      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">Atajos del deck (30 láminas)</h3>
+      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">Atajos del deck (31 láminas)</h3>
       <div class="s-row"><span>Navegar</span><span><kbd>→</kbd> / <kbd>←</kbd></span></div>
-      <div class="s-row"><span>Láminas 1 – 6</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>~</kbd> <kbd>¬</kbd> <kbd>§</kbd> <kbd>j</kbd></span></div>
-      <div class="s-row"><span>Láminas 7 – 11</span><span><kbd>v</kbd> <kbd>k</kbd> <kbd>n</kbd> <kbd>s</kbd> <kbd>i</kbd></span></div>
-      <div class="s-row"><span>Láminas 12 – 17</span><span><kbd>e</kbd> <kbd>w</kbd> <kbd>h</kbd> <kbd>p</kbd> <kbd>y</kbd> <kbd>q</kbd></span></div>
-      <div class="s-row"><span>Láminas 18 – 25</span><span><kbd>r</kbd> <kbd>0</kbd> <kbd>c</kbd> <kbd>d</kbd> <kbd>g</kbd> <kbd>u</kbd> <kbd>l</kbd> <kbd>x</kbd></span></div>
-      <div class="s-row"><span>Láminas 26 – 28</span><span><kbd>o</kbd> <kbd>z</kbd> <kbd>&lt;</kbd></span></div>
-      <div class="s-row"><span>Láminas 29 – 30</span><span><kbd>-</kbd> <kbd>=</kbd></span></div>
+      <div class="s-row"><span>Láminas 1 – 7</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>~</kbd> <kbd>¿</kbd> <kbd>¬</kbd> <kbd>§</kbd> <kbd>j</kbd></span></div>
+      <div class="s-row"><span>Láminas 8 – 12</span><span><kbd>v</kbd> <kbd>k</kbd> <kbd>n</kbd> <kbd>s</kbd> <kbd>i</kbd></span></div>
+      <div class="s-row"><span>Láminas 13 – 18</span><span><kbd>e</kbd> <kbd>w</kbd> <kbd>h</kbd> <kbd>p</kbd> <kbd>y</kbd> <kbd>q</kbd></span></div>
+      <div class="s-row"><span>Láminas 19 – 26</span><span><kbd>r</kbd> <kbd>0</kbd> <kbd>c</kbd> <kbd>d</kbd> <kbd>g</kbd> <kbd>u</kbd> <kbd>l</kbd> <kbd>x</kbd></span></div>
+      <div class="s-row"><span>Láminas 27 – 29</span><span><kbd>o</kbd> <kbd>z</kbd> <kbd>&lt;</kbd></span></div>
+      <div class="s-row"><span>Láminas 30 – 31</span><span><kbd>-</kbd> <kbd>=</kbd></span></div>
       <div class="s-row"><span>Tema / Animación / Negro / Full</span><span><kbd>T</kbd> / <kbd>A</kbd> / <kbd>B</kbd> / <kbd>F</kbd></span></div>
       <div class="s-row"><span><kbd>A</kbd> pausa solo los bucles; la entrada sigue</span><span>WCAG 2.2.2</span></div>
     </div>
@@ -4334,7 +4939,7 @@
       current = idx;
       slides[current].classList.add('active');
       dots[current].classList.add('active');
-      document.body.classList.toggle('on-accent', slides[current].classList.contains('slide--panel'));
+      document.body.classList.toggle('on-accent', slides[current].classList.contains('slide--panel') || slides[current].classList.contains('slide--truth'));
       document.body.classList.toggle('on-noir', slides[current].classList.contains('slide--noir'));
       progressBar.style.width = `${((current + 1) / slides.length) * 100}%`;
       counter.textContent = `${String(current + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;

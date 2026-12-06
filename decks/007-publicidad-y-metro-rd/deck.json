@@ -12,9 +12,9 @@
     "series": "Racionalítico Lives",
     "number": "007",
     "status": "review",
-    "version": "0.2.0",
+    "version": "0.2.2",
     "created": "2026-12-04",
-    "updated": "2026-12-04",
+    "updated": "2026-12-06",
     "period": "2016–2026",
     "description": "Gasto en publicidad y propaganda del Gobierno Central (sep 2020–may 2026), la serie amplia de publicidad, impresión y encuadernación (2016–2024) y el costo de las Líneas 1, 2A y 2C del Metro de Santo Domingo, con ajuste por inflación y advertencias de alcance.",
     "summary": "RD$36,417.0M en publicidad y propaganda; RD$69,885.3M en la cuenta amplia ajustada; tres líneas de Metro con cifras que no son liquidaciones auditadas.",
@@ -56,6 +56,24 @@
           "24",
           "26"
         ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-06",
+        "version": "0.2.1",
+        "note": "Nueva lámina constante 04 «¿Qué es la verdad?» después de Método: perspectivismo de Nietzsche, humildad ante el dato e invitación a verificar y decidir. Se renumeraron las láminas siguientes.",
+        "slides": [
+          4
+        ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-06",
+        "version": "0.2.2",
+        "note": "Copy ampliado de la lámina 04 «¿Qué es la verdad?»: el dato no habla por sí solo y toda cifra lleva una interpretación previa. Se aplica el margen vertical seguro e igualitario del shell canónico.",
+        "slides": [
+          4
+        ]
       }
     ]
   },
@@ -63,32 +81,32 @@
     {
       "name": "Apertura y método",
       "from": 1,
-      "to": 6
+      "to": 7
     },
     {
       "name": "La misma vara",
-      "from": 7,
-      "to": 11
+      "from": 8,
+      "to": 12
     },
     {
       "name": "La publicidad",
-      "from": 12,
-      "to": 17
+      "from": 13,
+      "to": 18
     },
     {
       "name": "El Metro",
-      "from": 18,
-      "to": 25
+      "from": 19,
+      "to": 26
     },
     {
       "name": "El cruce y la prescripción",
-      "from": 26,
-      "to": 28
+      "from": 27,
+      "to": 29
     },
     {
       "name": "Cierre",
-      "from": 29,
-      "to": 30
+      "from": 30,
+      "to": 31
     }
   ],
   "sources": [
@@ -301,6 +319,20 @@
       "formula": "Línea 2C (SNIP 14558): costo presupuestario RD$38,111.5M; presupuesto vigente RD$8,076.8M; ejecutado RD$7,877.4M (97.5%).",
       "confidence": "A",
       "notes": "Registro oficial de inversión pública. El costo presupuestario no equivale al costo total del proyecto ni a una liquidación."
+    },
+    {
+      "id": "NIETZSCHE-FRAGMENTOS",
+      "org": "Friedrich Nietzsche",
+      "title": "Fragmentos póstumos (1886–1888)",
+      "url": "",
+      "period": "1886–1888",
+      "cut": "1888",
+      "accessed": "6 dic 2026",
+      "unit": "—",
+      "geography": "—",
+      "formula": "—",
+      "confidence": "A",
+      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa."
     }
   ],
   "slides": [
@@ -368,6 +400,28 @@
         ]
       },
       "footnote": ""
+    },
+    {
+      "key": "¿",
+      "title": "¿Qué es la verdad?",
+      "type": "truth",
+      "act": "Apertura y método",
+      "objective": "Recordar que toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir con evidencia.",
+      "duration": 45,
+      "data": "—",
+      "visual": "Panel de acento a sangre con comilla de marca y cita al pie.",
+      "animation": "Entrada escalonada del titular, la línea grande, la explicación y el remate.",
+      "source": [
+        "NIETZSCHE-FRAGMENTOS"
+      ],
+      "copy": {
+        "title": "¿Qué es la verdad?",
+        "quote": "No hay hechos sin mirada.",
+        "body": "Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.",
+        "close": "Verifica, compara y decide.",
+        "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
+      },
+      "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
     },
     {
       "key": "¬",

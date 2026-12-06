@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 004** · **En revisión** · **v0.9.0** · 26 láminas
-- **Período:** 2000–2026 · **Actualizado:** 2026-12-03
+- **Deck 004** · **En revisión** · **v0.9.2** · 27 láminas
+- **Período:** 2000–2026 · **Actualizado:** 2026-12-06
 - **Emisión por definir**
 - **Slug:** `economia-y-deuda-rd`
-- **Láminas:** 26
+- **Láminas:** 27
 - **Tema por defecto:** dark
-- **Duración estimada:** 19 min (1140 s)
-- **Fuentes:** 8
+- **Duración estimada:** 20 min (1185 s)
+- **Fuentes:** 9
 
 ## Mapa de teclas
 
@@ -19,29 +19,30 @@
 | 01 | `1` | Portada | cover | Apertura y método | 25 |
 | 02 | `2` | Tesis | thesis | Apertura y método | 20 |
 | 03 | `~` | Método | statement | Apertura | 25 |
-| 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
-| 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
-| 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 40 |
-| 07 | `z` | Cómo medir la deuda | circles | Apertura y método | 50 |
-| 08 | `3` | Radiografía 2026 | metrics | Radiografía 2026 | 60 |
-| 09 | `4` | Dos bolsas distintas | sharebar | Radiografía 2026 | 45 |
-| 10 | `7` | Más dólares, menos PIB | bars | Radiografía 2026 | 55 |
-| 11 | `8` | Externa vs Interna | donut | Radiografía 2026 | 40 |
-| 12 | `9` | Sin contradicción | statement | Radiografía 2026 | 30 |
-| 13 | `w` | Cuatro gobiernos, cuatro resultados | table | Quién se endeudó más | 90 |
-| 14 | `e` | Por año, Mejía subió más | bars | Quién se endeudó más | 55 |
-| 15 | `r` | Curva 2000–2026 | line | Quién se endeudó más | 60 |
-| 16 | `5` | Línea Tiempo 2020 | timeline | Quién se endeudó más | 45 |
-| 17 | `6` | La deuda ya estaba en 2020. | raw | Quién se endeudó más | 45 |
-| 18 | `d` | Qué explica cada salto | timeline | Quién se endeudó más | 55 |
-| 19 | `y` | De 30.6% a 49.7% en ocho años | bars | Quién se endeudó más | 50 |
-| 20 | `o` | En noviembre de 2026 el déficit subió a 4.2% | panel | Reglas y presiones | 45 |
-| 21 | `g` | Reglas fiscales en tensión | hbars | Reglas y presiones | 50 |
-| 22 | `l` | La vulnerabilidad real | ranges | Reglas y presiones | 55 |
-| 23 | `s` | Estabilidad macro, ajuste pendiente | raw | Veredicto y cierre | 70 |
-| 24 | `<` | Piensa, verifica, decide | statement | Cierre | 25 |
-| 25 | `-` | Racionalítico | closing | Veredicto y cierre | 15 |
-| 26 | `=` | Fuentes | sources | Veredicto y cierre | 20 |
+| 04 | `¿` | ¿Qué es la verdad? | truth | Apertura | 45 |
+| 05 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
+| 06 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
+| 07 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 40 |
+| 08 | `z` | Cómo medir la deuda | circles | Apertura y método | 50 |
+| 09 | `3` | Radiografía 2026 | metrics | Radiografía 2026 | 60 |
+| 10 | `4` | Dos bolsas distintas | sharebar | Radiografía 2026 | 45 |
+| 11 | `7` | Más dólares, menos PIB | bars | Radiografía 2026 | 55 |
+| 12 | `8` | Externa vs Interna | donut | Radiografía 2026 | 40 |
+| 13 | `9` | Sin contradicción | statement | Radiografía 2026 | 30 |
+| 14 | `w` | Cuatro gobiernos, cuatro resultados | table | Quién se endeudó más | 90 |
+| 15 | `e` | Por año, Mejía subió más | bars | Quién se endeudó más | 55 |
+| 16 | `r` | Curva 2000–2026 | line | Quién se endeudó más | 60 |
+| 17 | `5` | Línea Tiempo 2020 | timeline | Quién se endeudó más | 45 |
+| 18 | `6` | La deuda ya estaba en 2020. | raw | Quién se endeudó más | 45 |
+| 19 | `d` | Qué explica cada salto | timeline | Quién se endeudó más | 55 |
+| 20 | `y` | De 30.6% a 49.7% en ocho años | bars | Quién se endeudó más | 50 |
+| 21 | `o` | En noviembre de 2026 el déficit subió a 4.2% | panel | Reglas y presiones | 45 |
+| 22 | `g` | Reglas fiscales en tensión | hbars | Reglas y presiones | 50 |
+| 23 | `l` | La vulnerabilidad real | ranges | Reglas y presiones | 55 |
+| 24 | `s` | Estabilidad macro, ajuste pendiente | raw | Veredicto y cierre | 70 |
+| 25 | `<` | Piensa, verifica, decide | statement | Cierre | 25 |
+| 26 | `-` | Racionalítico | closing | Veredicto y cierre | 15 |
+| 27 | `=` | Fuentes | sources | Veredicto y cierre | 20 |
 
 ## Acto · Apertura y método
 
@@ -79,9 +80,20 @@
 - **Fuente:** —
 - **Notas:** No cambiar el orden ni la última línea.
 
+### 04 · ¿Qué es la verdad?
+
+- **Tecla:** `¿` · **Tipo:** `truth` · **Duración:** 45 s
+- **Objetivo:** Recordar que toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir con evidencia.
+- **Titular:** ¿Qué es la verdad?
+- **Datos:** —
+- **Visual:** Panel de acento a sangre con comilla de marca y cita al pie.
+- **Animación:** Entrada escalonada del titular, la línea grande, la explicación y el remate.
+- **Fuente:** `NIETZSCHE-FRAGMENTOS`
+- **Footnote:** Friedrich Nietzsche, fragmentos póstumos (1886–1888).
+
 ## Acto · Apertura y método
 
-### 04 · Toy' Jalto
+### 05 · Toy' Jalto
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente a la manipulación y los datos sesgados.
@@ -91,7 +103,7 @@
 - **Animación:** Entrada estándar.
 - **Fuente:** —
 
-### 05 · La mentira colectiva
+### 06 · La mentira colectiva
 
 - **Tecla:** `§` · **Tipo:** `toy` · **Duración:** 45 s
 - **Objetivo:** Invitar a la educación mediática, la verificación y la decisión informada.
@@ -102,7 +114,7 @@
 - **Animación:** Entrada estándar.
 - **Fuente:** —
 
-### 06 · La posverdad no miente, te enseña lo que ya crees verdad
+### 07 · La posverdad no miente, te enseña lo que ya crees verdad
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 40 s
 - **Objetivo:** Explicar en una sola idea qué es la posverdad y por qué el dato deja de importar.
@@ -114,7 +126,7 @@
 - **Fuente:** `MIT-FALSEDAD-2018`, `UNESCO-DESINFORMACION-2023`
 - **Notas:** La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor: buscamos lo que nos da la razón y descartamos lo que nos contradice. Las cifras no adoctrinan; muestran que el problema es de todos. Cierre: una mentira se desmiente con un dato; el sesgo de confirmación la hace verdad otra vez.
 
-### 07 · Cómo medir la deuda
+### 08 · Cómo medir la deuda
 
 - **Tecla:** `z` · **Tipo:** `circles` · **Duración:** 50 s
 - **Objetivo:** Explicar la diferencia entre deuda del SPNF, Banco Central y deuda consolidada.
@@ -130,7 +142,7 @@
 
 ## Acto · Radiografía 2026
 
-### 08 · Radiografía 2026
+### 09 · Radiografía 2026
 
 - **Tecla:** `3` · **Tipo:** `metrics` · **Duración:** 60 s
 - **Objetivo:** Entregar la foto consolidada de deuda y déficit al cierre de oct.–nov. 2026.
@@ -143,7 +155,7 @@
 - **Fuente:** `DGCP-SPNF-2026`, `BCRD-DEUDA-2026`, `DIGEPRES-PRES-2026`
 - **Footnote:** SPNF al 31 oct 2026 (DGCP); BC y Consolidada Q2–Q3 2026 (BCRD); déficit reformulado nov 2026 (DIGEPRES).
 
-### 09 · Dos bolsas distintas
+### 10 · Dos bolsas distintas
 
 - **Tecla:** `4` · **Tipo:** `sharebar` · **Duración:** 45 s
 - **Objetivo:** Mostrar cuánto pesa el SPNF frente al pasivo heredado del Banco Central.
@@ -155,7 +167,7 @@
 - **Fuente:** `DGCP-SPNF-2026`, `BCRD-DEUDA-2026`
 - **Footnote:** Proporción aproximada usando SPNF oct 2026 (US$67.6B) y punto medio del BC (US$16.6B) sobre US$84.2B. Fuente: DGCP / BCRD.
 
-### 10 · Más dólares, menos PIB
+### 11 · Más dólares, menos PIB
 
 - **Tecla:** `7` · **Tipo:** `bars` · **Duración:** 55 s
 - **Objetivo:** Resolver la aparente paradoja entre subir el saldo en dólares y bajar el porcentaje del PIB.
@@ -168,7 +180,7 @@
 - **Fuente:** `DGCP-SPNF-2026`
 - **Footnote:** PIB nominal estimado 2026: US$145,026.7M. Saldo SPNF subió +US$6,079.4M (+9.9%) frente a cierre 2025. Fuente: DGCP.
 
-### 11 · Externa vs Interna
+### 12 · Externa vs Interna
 
 - **Tecla:** `8` · **Tipo:** `donut` · **Duración:** 40 s
 - **Objetivo:** Mostrar la exposición cambiaria de la deuda del SPNF.
@@ -181,7 +193,7 @@
 - **Fuente:** `DGCP-SPNF-2026`
 - **Footnote:** Composición del saldo SPNF (US$67,629.3M) al 31 de octubre de 2026. Fuente: DGCP / Ministerio de Hacienda.
 
-### 12 · Sin contradicción
+### 13 · Sin contradicción
 
 - **Tecla:** `9` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Fijar la deducción clave sobre denominador y numerador antes de entrar al comparativo histórico.
@@ -193,7 +205,7 @@
 
 ## Acto · Quién se endeudó más
 
-### 13 · Cuatro gobiernos, cuatro resultados
+### 14 · Cuatro gobiernos, cuatro resultados
 
 - **Tecla:** `w` · **Tipo:** `table` · **Duración:** 90 s
 - **Objetivo:** Entregar la tabla completa 2000–2026 ordenada por variación neta de la Deuda Consolidada / PIB.
@@ -207,7 +219,7 @@
 - **Fuente:** `SERIE-HISTORICA-2000-2026`, `DGCP-SPNF-2026`, `BCRD-DEUDA-2026`
 - **Footnote:** Ordenado de mayor a menor incremento en Deuda Consolidada / PIB. Corte actual: oct 2026. Fuente: DGCP / BCRD.
 
-### 14 · Por año, Mejía subió más
+### 15 · Por año, Mejía subió más
 
 - **Tecla:** `e` · **Tipo:** `bars` · **Duración:** 55 s
 - **Objetivo:** Visualizar quién aumentó y quién redujo el peso relativo de la deuda consolidada.
@@ -220,7 +232,7 @@
 - **Fuente:** `SERIE-HISTORICA-2000-2026`
 - **Footnote:** Variación neta en Deuda Consolidada / PIB dividida entre los años de cada gestión. Cálculos propios.
 
-### 15 · Curva 2000–2026
+### 16 · Curva 2000–2026
 
 - **Tecla:** `r` · **Tipo:** `line` · **Duración:** 60 s
 - **Objetivo:** Mostrar la trayectoria completa de la deuda consolidada con sus puntos de inflexión.
@@ -233,7 +245,7 @@
 - **Fuente:** `SERIE-HISTORICA-2000-2026`, `LEY-35-24`
 - **Footnote:** Hitos de cierre/corte en % del PIB. Línea roja punteada: meta de deuda de la Ley 35-24 (<40% PIB a 2035, Gobierno General).
 
-### 16 · Línea Tiempo 2020
+### 17 · Línea Tiempo 2020
 
 - **Tecla:** `5` · **Tipo:** `timeline` · **Duración:** 45 s
 - **Objetivo:** Mostrar con fechas que la deuda pandémica (~61.0% PIB) se desarrolló antes del cambio de mando de agosto de 2020.
@@ -245,7 +257,7 @@
 - **Fuente:** `SERIE-HISTORICA-2000-2026`
 - **Footnote:** La gestión 2012–2020 gobernó hasta el 16 de agosto de 2020; ese corte cerró en ~61.0% de deuda consolidada.
 
-### 17 · La deuda ya estaba en 2020.
+### 18 · La deuda ya estaba en 2020.
 
 - **Tecla:** `6` · **Tipo:** `raw` · **Duración:** 45 s
 - **Objetivo:** Enmarcar sin justificar: los datos muestran una deuda pandémica heredada en agosto de 2020 más choques externos posteriores.
@@ -256,7 +268,7 @@
 - **Fuente:** `SERIE-HISTORICA-2000-2026`, `DIGEPRES-PRES-2026`
 - **Footnote:** No es justificar: es leer el punto de partida (~61.0% PIB en ago 2020) y los choques externos.
 
-### 18 · Qué explica cada salto
+### 19 · Qué explica cada salto
 
 - **Tecla:** `d` · **Tipo:** `timeline` · **Duración:** 55 s
 - **Objetivo:** Contextualizar los choques que dispararon o moderaron la deuda en cada período.
@@ -269,7 +281,7 @@
 - **Fuente:** `SERIE-HISTORICA-2000-2026`, `DIGEPRES-PRES-2026`
 - **Footnote:** Fuente: DGCP / BCRD, serie 2000–2026; cierres y cortes de cada tramo.
 
-### 19 · De 30.6% a 49.7% en ocho años
+### 20 · De 30.6% a 49.7% en ocho años
 
 - **Tecla:** `y` · **Tipo:** `bars` · **Duración:** 50 s
 - **Objetivo:** Mostrar que sin el Banco Central, la gestión 2020–2026 también baja el SPNF/PIB (-3.1 pts).
@@ -284,7 +296,7 @@
 
 ## Acto · Reglas y presiones
 
-### 20 · En noviembre de 2026 el déficit subió a 4.2%
+### 21 · En noviembre de 2026 el déficit subió a 4.2%
 
 - **Tecla:** `o` · **Tipo:** `panel` · **Duración:** 45 s
 - **Objetivo:** Destacar el quiebre fiscal de noviembre de 2026 y la ampliación del déficit.
@@ -296,7 +308,7 @@
 - **Fuente:** `DIGEPRES-PRES-2026`, `LEY-35-24`
 - **Footnote:** Segundo presupuesto complementario aprobado en noviembre de 2026. Fuente: DIGEPRES / Congreso Nacional.
 
-### 21 · Reglas fiscales en tensión
+### 22 · Reglas fiscales en tensión
 
 - **Tecla:** `g` · **Tipo:** `hbars` · **Duración:** 50 s
 - **Objetivo:** Explicar que aprobar leyes fiscales no basta si se activan excepciones en el primer apriete.
@@ -309,7 +321,7 @@
 - **Fuente:** `LEY-35-24`, `LEY-30-26`, `DIGEPRES-PRES-2026`
 - **Footnote:** Fuente: DIGEPRES, reformulado nov. 2026; Ley 35-24 (meta 3.24%).
 
-### 22 · La vulnerabilidad real
+### 23 · La vulnerabilidad real
 
 - **Tecla:** `l` · **Tipo:** `ranges` · **Duración:** 55 s
 - **Objetivo:** Mostrar que el riesgo fiscal hoy pasa por intereses, subsidios y baja presión tributaria.
@@ -324,7 +336,7 @@
 
 ## Acto · Veredicto y cierre
 
-### 23 · Estabilidad macro, ajuste pendiente
+### 24 · Estabilidad macro, ajuste pendiente
 
 - **Tecla:** `s` · **Tipo:** `raw` · **Duración:** 70 s
 - **Objetivo:** Presentar un veredicto equilibrado y verificable: logros macroeconómicos frente a deudas estructurales pendientes.
@@ -337,7 +349,7 @@
 
 ## Acto · Cierre
 
-### 24 · Piensa, verifica, decide
+### 25 · Piensa, verifica, decide
 
 - **Tecla:** `<` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Cerrar con la prescripción de marca.
@@ -351,7 +363,7 @@
 
 ## Acto · Veredicto y cierre
 
-### 25 · Racionalítico
+### 26 · Racionalítico
 
 - **Tecla:** `-` · **Tipo:** `closing` · **Duración:** 15 s
 - **Objetivo:** Cierre de marca Racionalítico.
@@ -361,7 +373,7 @@
 - **Animación:** Entrada estándar.
 - **Fuente:** —
 
-### 26 · Fuentes
+### 27 · Fuentes
 
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 20 s
 - **Objetivo:** Listar las fuentes primarias oficiales y sus cortes.

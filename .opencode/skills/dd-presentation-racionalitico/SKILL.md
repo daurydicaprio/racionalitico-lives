@@ -71,11 +71,27 @@ El catálogo de campos y renderers está en `references/deck-spec.md`; el esquem
 formal, en `references/deck.schema.json`; la decisión de qué gráfico usar por
 lámina, en `references/chart-library.md`.
 
+### 0.1 Ahorro de contexto
+
+El HTML del canónico pesa ~450 KB y ronda las 6,700 líneas. Para una corrección
+puntual **no se lee completo**:
+
+1. Lee primero `guion.md`, `deck-map.md` y `audit.md`.
+2. Localiza la lámina con `npm run deck:find -- 001 "subsidio"`.
+3. Abre solo lo necesario con
+   `npm run deck:context -- 001 --slides 14,31`.
+4. En decks generados, edita `deck.json`; `deck:context` imprime la spec y el
+   HTML de cada lámina seleccionada.
+5. Para CSS o clases concretas, usa `rg` sobre el archivo, no una lectura
+   completa.
+6. Si una corrección afecta una cifra, actualiza todas sus apariciones y
+   `FUENTES.md`; el ahorro de contexto no justifica dejar datos desincronizados.
+
 ## 1. Deck canónico
 
 - Ruta (desde esta skill): `../../../decks/001-sector-electrico/racionalitico-sector-electrico.html`
 - Ruta absoluta: `/home/daury/projects/racionalitico-lives/decks/001-sector-electrico/racionalitico-sector-electrico.html`
-- 47 láminas · 6 actos · un archivo · offline · español es-DO.
+- 54 láminas · 6 actos · un archivo · offline · español es-DO.
 - Título: `Racionalítico — Sector Eléctrico RD (2019–2026)`.
 - Guion: `decks/001-sector-electrico/guion.md` (copia en `references/guion.md`).
 - Fuentes: `decks/001-sector-electrico/FUENTES.md`.
@@ -92,7 +108,7 @@ deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
 | `references/chart-library.md` | Biblioteca de arquetipos de gráfico, tabla de decisión por pregunta, aproximaciones y QA. | Antes de elegir el gráfico de una lámina o cuando el usuario pide otro. |
 | `references/visual-library.md` | Catálogo único de estilos: colores, márgenes, figuras, gráficos, animaciones y assets reutilizables con su receta copiable. | Antes de inventar un componente o al pedir «el mismo estilo que…». |
 | `references/monthly-subsidy.md` | Guía de la lámina `monthly`: modelo de datos, fuentes DGII/MICM, reglas de proyección y aritmética declarada. | Al construir una serie mensual de precio, subsidio o volumen. |
-| `references/guion.md` | Las 47 láminas del canónico en orden: mensaje, datos, visual, footnote y duración. | Antes de editar copy o reordenar el canónico. |
+| `references/guion.md` | Las 55 láminas del canónico en orden: mensaje, datos, visual, footnote y duración. | Antes de editar copy o reordenar el canónico. |
 | `references/deck-map.md` | Tecla, `data-title`, componentes, rangos del modal, inventario SVG y contrato de animación. | Antes de tocar estructura o teclado. |
 | `references/narrative.md` | Tesis, audiencia, arco de 6 actos, recursos retóricos, riesgos y cues de animación. | Antes de cambiar el argumento. |
 | `references/design-system.md` | Tokens, tipografía, componentes, recetas de gráficos, sistema de animación, chrome y teclado. | Antes de crear o rediseñar una lámina. |
@@ -115,13 +131,19 @@ deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
 | `scripts/repo-check.mjs` | Valida estructura, metadata, assets y limpieza de git. | Antes de publicar el repo. |
 | `scripts/title-audit.mjs` | Auditoría de títulos llanos. | Antes de emitir o al pulir copy. |
 | `scripts/legibility-audit.mjs` | Mide el texto renderizado a 1366×768 y marca lo que baja de 12 px. | Antes de emitir o al tocar tablas, leyendas y anotaciones. |
-| `scripts/build-site.mjs` | Genera el índice de GitHub Pages y copia los decks. | En CI o al publicar. |
+| `scripts/build-site.mjs` | Genera el índice editorial de GitHub Pages y copia los decks y las miniaturas. | En CI o al publicar. |
+| `scripts/build-thumbs.mjs` | Captura la primera lámina de cada deck y genera `assets/thumbs/<deck>.webp`. | Al crear un deck o cambiar su portada. |
+| `scripts/build-icons.mjs` | Valida `assets/icons/` y genera el sprite y el catálogo. | Al añadir un icono o antes de embeberlo en un deck. |
+| `scripts/deck-context.mjs` | Imprime el mapa del deck o solo las láminas pedidas, con spec y HTML. | Antes de editar una lámina. |
+| `scripts/deck-find.mjs` | Busca texto o regex en las láminas y devuelve número, líneas y snippet. | Para localizar una cifra o un copy sin abrir todo el HTML. |
 | `scripts/lib/*.mjs` | Librería del pipeline: `util`, `decks`, `spec`, `renderers`, `shell`, `docs`. | Al extender el pipeline. |
 | `references/titles.md` | Reglas de voz y títulos llanos. | Antes de escribir o corregir un titular. |
 | `assets/shared/map-la-espanola.svg` | Mapa base reutilizable de La Española (640×360), sin flechas. | Lámina de contexto geográfico. |
 | `assets/shared/map-la-espanola-choques.svg` | Capa opcional de choques externos (4 flechas + etiquetas) sobre el mapa base. | Solo cuando las flechas explican el argumento (001, lámina 12). |
 | `assets/charts/` | Plantillas SVG de barras, línea, dona, timeline y cascada con tokens y clases de animación. | Para una figura `raw` que no justifica un renderer nuevo. |
-| `package.json` (raíz) | Atajos `npm run decks/deck:*/repo:check/title:audit/site:build`. | Para ejecutar el pipeline. |
+| `assets/icons/` | 30 iconos de línea 24×24 con manifiesto, sprite y preview. | Para acompañar etiquetas, datos y tarjetas sin ilustraciones. |
+| `assets/thumbs/` | Miniaturas WebP de la primera lámina de cada deck. | Alimentan las tarjetas del índice. Se versionan. |
+| `package.json` (raíz) | Atajos `npm run decks/deck:*/repo:check/title:audit/icons:build/thumbs:build/site:build`. | Para ejecutar el pipeline. |
 | Skill `investigacion-fuentes` | Verificación y fichas de cifras. | Antes de publicar cualquier dato nuevo. |
 
 ## 3. Preferencias del autor (no negociables)
@@ -141,8 +163,9 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
 3. **Fondo de color a sangre completa.** Si una lámina cambia el fondo (p. ej.
    rojo), el color llega a los cuatro bordes del viewport, no es un recuadro.
    Usar `.slide--panel` en la `<section>`, `.stmt--panel` transparente y
-   `body.on-accent` para invertir el chrome. Ver `design-system.md` §5.20.
-4. **La lámina 09 (tabla maestra MEM) se queda tal cual.** Es la prueba
+   `body.on-accent` para invertir el chrome. La lámina «¿Qué es la verdad?»
+   usa el mismo mecanismo con `.slide--truth`; ver `design-system.md` §5.20b.
+4. **La lámina 10 (tabla maestra MEM) se queda tal cual.** Es la prueba
    verificable del deck; no rediseñarla ni cambiar su composición.
 5. **El 12.8% de 2019 significa demanda no cubierta / menos horas de luz al
    día.** No significa clientes sin servicio. No volver a introducir esa
@@ -153,30 +176,39 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
 7. **Marca:** usar las 5 imágenes de `assets/` embebidas como data-URI. No
    duplicar paths SVG a mano.
 8. **Jerarquía:** una línea secundaria no se convierte en un bloque gigante
-   centrado. Lección de la lámina 09: “Te invito a comprobarlo.” va pequeño y
+   centrado. Lección de la lámina 10: “Te invito a comprobarlo.” va pequeño y
    en gris debajo del statement; no como remate enorme.
 9. **Apertura fija, en este orden y en todos los decks:** tema (01) → slogan
    del proyecto (02: “El dato vence al relato.”) → frase del método (03: “Un
-   relato se repite. Un dato se verifica. El dato vence al relato.”) → Toy'
-   Jalto (04: `¬`) → mentira colectiva (05: `§`) → posverdad (06: `j`). Solo
-   la 01 cambia de tema y período; **02–06 se copian verbatim**. La 02
-   mantiene **texto a la izquierda y logo a la derecha**; la 03 usa el mismo
-   tratamiento (`.slide--stmt`). La 02–06 no lleva footline, remate, kicker ni
-   microcopy decorativo. `check-deck.mjs` verifica las teclas `1 2 ~ ¬ § j`.
-   La 03 es idéntica en los cinco decks: **primera línea atenuada (`tone:
-   "dim"`), segunda en tinta y última en rojo**. Toy' Jalto lleva exactamente
-   cuatro líneas (`manipulación`, `datos sesgados`, `mentiras viles`,
-   `ignorancia colectiva`) y la posverdad no lleva footnote visible: sus
-   fuentes (MIT 2018, UNESCO 2023) se declaran en `sources` y se citan dentro
-   de la lámina.
-10. **Estilos aprobados que se repiten:** 07 ejemplo cotidiano kW vs kWh
-    (tres columnas, sin tarjetas); 10 vaso del abastecimiento (tres SVG
-    proporcionales); 13 barras comparativas 2019/2020; 11 y 17 timeline de
-    puntos; 12 tarjetas de decisión; 18 panel rojo a sangre con métricas; 28
-    cascada de pérdidas (volumen vs precio); 15 mapa de La Española; 16 “las
-    cosas complejas llevan tiempo”; 24 factura de 355 kWh + donut 47.1%; 25
-    consumo y pago con barras de verano en rojo; 38 llamada a la reflexión en
-    versión clara; 43 cierre de método.
+   relato se repite. Un dato se verifica. El dato vence al relato.”) → ¿Qué es
+   la verdad? (04: `¿`) → Toy' Jalto (05: `¬`) → mentira colectiva (06: `§`) →
+   posverdad (07: `j`). Solo la 01 cambia de tema y período; **02–07 se copian
+   verbatim**. La 02 mantiene **texto a la izquierda y logo a la derecha**; la
+   03 usa el mismo tratamiento (`.slide--stmt`). La 02–07 no lleva footline,
+   remate, kicker ni microcopy decorativo. `check-deck.mjs` verifica las teclas
+   `1 2 ~ ¿ ¬ § j` y exige el copy canónico de la verdad. La 03 es idéntica en
+   los cinco decks: **primera línea atenuada (`tone: "dim"`), segunda en tinta
+   y última en rojo**. Toy' Jalto lleva exactamente cuatro líneas
+   (`manipulación`, `datos sesgados`, `mentiras viles`, `ignorancia colectiva`)
+   y la posverdad no lleva footnote visible: sus fuentes (MIT 2018, UNESCO
+   2023) se declaran en `sources` y se citan dentro de la lámina.
+   **La verdad es constante y no se reescribe:** `No hay hechos sin mirada.` /
+   `Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien
+   decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso,
+   incluso un dato estadístico ya lleva dentro una interpretación previa. No hay
+   hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra
+   tiene un marco.` / `Verifica, compara y decide.` y pie `Friedrich Nietzsche,
+   fragmentos póstumos (1886–1888).` Su objetivo es
+   recordar que no se tiene la verdad absoluta: invita a investigar, analizar y
+   decidir, no a ganar la discusión.
+10. **Estilos aprobados que se repiten:** 08 ejemplo cotidiano kW vs kWh
+    (tres columnas, sin tarjetas); 11 vaso del abastecimiento (tres SVG
+    proporcionales); 14 barras comparativas 2019/2020; 12 y 18 timeline de
+    puntos; 13 tarjetas de decisión; 19 panel rojo a sangre con métricas; 29
+    cascada de pérdidas (volumen vs precio); 16 mapa de La Española; 17 “las
+    cosas complejas llevan tiempo”; 25 factura de 355 kWh + donut 47.1%; 26
+    consumo y pago con barras de verano en rojo; 39 llamada a la reflexión en
+    versión clara; 44 cierre de método.
 11. **QA visual obligatorio:** 1920×1080 y 1366×768, dark y light. Revisar
     overflow, contraste, chrome, fondo a sangre, animación final y pausa.
 12. **No renombrar ni reordenar `data-key`** sin actualizar contador, modal y
@@ -185,19 +217,27 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     dato que el presentador señala. Si no comunica nada, se quita. `A` pausa
     los bucles; `prefers-reduced-motion` deja todo en estado final.
 14. **El texto respira.** Usa los tokens `--fs-*`, `--measure-*` y `--space-*`
-    de `design-system.md` §2.1; no inventes tamaños ni márgenes. Si una lámina
-    necesita más de ~120 palabras visibles, mueve el detalle al footnote o a
-    `FUENTES.md`: la lámina es para mirar, no para leer.
-15. **Alinea el eje.** Las láminas de datos usan `.stage--data` (título y
-    gráfico a la izquierda); las narrativas usan `.stage` centrado. No mezcles
-    un titular centrado con una tabla o barras pegadas al borde izquierdo.
+    de `design-system.md` §2.1; no inventes tamaños ni márgenes. El área segura
+    vertical es simétrica (`clamp(64px, 8vh, 96px)`): el topbar y los dots viven
+    dentro de ese margen y el contenido no lo invade. Si una lámina densa no
+    cabe, se compacta la tabla o el interlineado; nunca el margen ni la letra.
+    Si una lámina necesita más de ~120 palabras visibles, mueve el detalle al
+    footnote o a `FUENTES.md`: la lámina es para mirar, no para leer.
+15. **Alinea el eje, con centrado selectivo.** Las láminas con tabla, muchas
+    series o columnas densas usan `.stage--data` / `.stage--ed` (título y
+    contenido a la izquierda). Cuando el gráfico es el protagonista —una dona,
+    una barra única, una equivalencia visual— centra titular, bajada, gráfico y
+    leyenda con `.stage--center` y `.title--wide`. No mezcles un titular
+    centrado con una tabla pegada al borde izquierdo. Modelos: lámina 30
+    (datos a la izquierda) y lámina 43 (gráfico centrado).
 16. **Compara con área cuando el tamaño sea la idea.** Usa `.circle-compare`
     (dos círculos, diámetro ∝ √valor) y di una vez “área proporcional”. Para
     “cuántas veces cabe”, barras; para “cuánto es esto al lado de aquello”,
     círculos.
 17. **Las láminas noir se invierten con el tema.** El segmento Toy' Jalto + posverdad
-    (04–06) no es un fondo negro fijo: en dark es negro con tinta blanca; en
-    light es blanco con tinta negra, incluido el chrome y los logos. Se usan
+    (05–07) no es un fondo negro fijo: en dark es negro con tinta blanca; en
+    light es blanco con tinta negra, incluido el chrome y los logos. La verdad
+    (04) no es noir: es un panel de acento a sangre con su propio chrome. Se usan
     variables `--noir-*`, SVG con `currentColor` / `var(--noir-bg)` y el estado
     `body.on-noir`; nunca colores literales dentro de la lámina. Sin rojo y sin
     letras mono pequeñas de relleno (kicker, footline, numeritos).
@@ -215,11 +255,12 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     gráfico o una tabla (p. ej. el nombre de una serie), nunca un adorno encima
     o debajo del título.
 20. **Titular → una bajada → datos → fuente.** Una línea de contexto, no dos.
-    La bajada puede llegar a 140 caracteres, pero debe caber en una línea a
-    1366×768; si de verdad necesita una segunda línea, debe aportar unidad,
-    corte o advertencia esencial. **No se pone un segundo párrafo después del
-    gráfico**: `copy.note` y `copy.insight` se funden con la bajada, con el
-    titular o se eliminan.
+    La bajada apunta a **≤100 caracteres** y una sola línea a 1366×768; 140 es
+    el máximo absoluto y solo si aporta unidad, corte o advertencia esencial.
+    Si una lámina acumula mucha información, acorta la bajada y mueve el
+    detalle a la leyenda del gráfico o al footnote: no omitas el dato, cámbialo
+    de sitio. **No se pone un segundo párrafo después del gráfico**: `copy.note`
+    y `copy.insight` se funden con la bajada, con el titular o se eliminan.
     La fuente también va en una línea (≤110 caracteres): cita mínima en la
     lámina, metodología y URL en `FUENTES.md`. Modelo: lámina 14 de muertes en
     acción policial. `build-deck.mjs` advierte si se rompe cualquiera de estas
@@ -291,12 +332,13 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     existiendo con paridad real y se alterna con `T`; no se persiste. Un deck
     solo puede abrir en light si el autor lo pide explícitamente (`theme:
     "light"`).
-34. **Toda presentación entra al índice.** El índice de GitHub Pages se genera
-    desde el directorio `decks/`: un deck nuevo aparece solo cuando existe su
-    carpeta con `deck.json`. Al crear o publicar un deck, ejecuta
-    `npm run site:build` y verifica que aparezca con número, período, versión,
-    láminas y estado. No se edita `site/index.html` a mano. El índice se
-    rediseñará y el sitio se moverá a subdominio según `plan.md`, Fase 9.
+34. **Toda presentación entra al índice con su primera lámina.** El índice de
+    GitHub Pages se genera desde `decks/`: un deck nuevo aparece solo cuando
+    existe su carpeta con `deck.json`. Genera su miniatura con
+    `npm run thumbs:build -- <deck> --force`, ejecuta `npm run site:build` y
+    verifica la tarjeta. No se edita `site/index.html` a mano. Las miniaturas
+    se versionan en `assets/thumbs/`; no se generan en CI. El sitio se moverá a
+    subdominio según `plan.md`, Fase 9.
 35. **El cierre también es constante.** Después del contenido van siempre tres
     láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
     última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada
@@ -304,6 +346,26 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     wordmark `RACIONALÍTICO` y «Donde el dato vence al relato.»; (3) `sources`
     «Fuentes oficiales» como última lámina. `check-deck.mjs` exige el orden;
     no se inserta nada después de las fuentes.
+36. **El titular no se parte solo.** A 1366×768 usa el ancho útil completo
+    (`title--wide`, `max-width: none` o ≥48ch). Dos líneas se aceptan solo si
+    el titular es largo y la segunda completa la idea; nunca dejes una palabra
+    huérfana ni fuerces un salto con `white-space` cuando el texto crece. Si el
+    gráfico ocupa mucho alto, prioriza un titular de una línea y mueve el
+    detalle a la bajada.
+37. **Una idea, una cifra, un remate.** No repitas la misma cifra en titular,
+    bajada, tarjeta, remate y footnote. El titular enuncia; la bajada
+    contextualiza; el dato aparece una vez en el gráfico o la tarjeta; el
+    remate interpreta sin repetir el número; el footnote cita y calcula. Si una
+    línea no aporta nada nuevo, se elimina.
+38. **La leyenda es para el presentador, no para el público.** Los datos de
+    apoyo (fechas de corte, conversiones, fórmulas cortas) van en la leyenda o
+    en el footnote, no en un párrafo visible. La lámina se mira; el pie se
+    consulta.
+39. **Un dato observado no se disfraza de hipótesis.** Si el dato existe
+    (pérdida 2019/2020/2026), se compara en barras o tabla con su escala
+    declarada. Las tarjetas de escenario se reservan para contrafactuales
+    explícitos; no mezcles en la misma fila una cifra observada, un conteo de
+    choques y una hipótesis.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 
@@ -315,16 +377,18 @@ las crea y `check-deck.mjs` las exige. El deck abre siempre en **tema oscuro**:
 | 01 | `cover` | Portada | Tema + período. Única pieza variable de la apertura. |
 | 02 | `thesis` | Tesis | Texto a la izquierda, logo a la derecha. Sin footline. |
 | 03 | `statement` / `panel` | Método | Cierra la apertura. Primera línea atenuada, última en rojo. Sin footline. |
-| 04 | `toy` (`manifesto`) | Toy' Jalto | `¬`: “Yo toy' jalto.” + cuatro líneas + lockup. |
-| 05 | `toy` (`lie`) | La mentira colectiva | `§`: tres pasos + pie Racionalítico × Toy' Jalto. |
-| 06 | `toy` (`posttruth`) | La posverdad no miente | `j`: titular en dos líneas + sesgo de confirmación + tres cifras + cierre. Sin footnote visible. |
+| 04 | `truth` | ¿Qué es la verdad? | `¿`: panel de acento a sangre, línea grande, explicación y cita a Nietzsche al pie. Copy constante. |
+| 05 | `toy` (`manifesto`) | Toy' Jalto | `¬`: “Yo toy' jalto.” + cuatro líneas + lockup. |
+| 06 | `toy` (`lie`) | La mentira colectiva | `§`: tres pasos + pie Racionalítico × Toy' Jalto. |
+| 07 | `toy` (`posttruth`) | La posverdad no miente | `j`: titular en dos líneas + sesgo de confirmación + tres cifras + cierre. Sin footnote visible. |
 | … | — | Contenido | Actos del tema. |
 | n−2 | `statement` | Prescripción | «Piensa. Verifica. Decide.» + pie de trazabilidad. Última línea en rojo. |
 | n−1 | `closing` | Cierre con logo | Wordmark `RACIONALÍTICO` + slogan. |
 | n | `sources` | Fuentes | Última lámina, siempre. |
 
-Toy' Jalto va en 04–05 y la posverdad en 06 (después del método, antes del
-contenido). No tienen rojo, kicker ni footline, y se invierten con el tema. El
+La verdad va en 04 y Toy' Jalto en 05–06; la posverdad en 07 (después del
+método, antes del contenido). La verdad es un panel de acento; las noir no
+tienen rojo, kicker ni footline, y se invierten con el tema. El
 cierre usa el wordmark completo `logo-white.png` / `logo-black.png`
 (RACIONALÍTICO con la corbata en la O); no el isotipo cuadrado ni texto HTML
 duplicado. El orden del cierre es fijo: prescripción → logo → fuentes; no se
@@ -336,7 +400,7 @@ inserta nada después de las fuentes.
   fuentes embebidos (inline SVG, base64 o stack del sistema).
 - **Español es-DO**, tono directo y probatorio: *"el dato vence al relato"*.
 - **Escenario 16:9**, `.stage` con `max-width: 1120px` (excepciones justificadas,
-  como el mapa de la lámina 15 a 1400 px).
+  como el mapa de la lámina 16 a 1400 px).
 - **Dark y light con paridad real.** `T` alterna `data-theme` en `<html>`; todo
   deck abre en dark (`data-theme="dark"`, `theme: "dark"`) y el estado no
   persiste. El light es una variante completa, no el default.
@@ -358,7 +422,7 @@ inserta nada después de las fuentes.
 
 Es la **argumentación** antes del copy: tesis, audiencia, postura, arco de seis
 actos y riesgos. Vive en `narrative.md`. Una narrativa bien definida permite
-escribir o reescribir 47 láminas sin perder el hilo.
+escribir o reescribir 54 láminas sin perder el hilo.
 
 - Tesis en una línea.
 - Audiencia y qué debe creer/pensar/hacer al final.
@@ -421,7 +485,7 @@ backportea al canónico.
 Es el **proceso de clonar el sistema para otro tema** sin rehacer CSS, JS ni
 animaciones. Vive en `replication.md` y `new-deck-playbook.md`. El pipeline
 extrae el shell del canónico y recompone las láminas desde `deck.json`; nunca se
-copian las 47 láminas a mano. El spec nuevo define acts, fuentes y láminas; las
+copian las 55 láminas a mano. El spec nuevo define acts, fuentes y láminas; las
 mejoras genéricas vuelven al deck canónico y al `design-system.md`.
 
 ### 5.6 Mejora continua (regla de cada interacción)
@@ -508,15 +572,16 @@ rápida y consistente.
    cierre con logo → fuentes. Ajusta el arco de `replication.md`, no lo improvises lámina a lámina.
 7. El deck abre en **dark** (`theme: "dark"` o sin `theme`); el light es la
    variante que se alterna con `T`.
-8. **Inclúyelo en el índice:** `npm run site:build` y verifica que aparezca en
-   `site/index.html` con su número, período, versión y estado. El índice se
+8. **Inclúyelo en el índice:** `npm run thumbs:build -- <deck> --force`,
+   `npm run site:build` y verifica que aparezca en `site/index.html` con su
+   miniatura, número, período, láminas y estado. El índice se
    genera solo desde `decks/`; no se edita a mano.
 9. Pasa `npm run deck:check -- 00X`, `npm run title:audit -- --only 00X` y el QA
    visual completo (`npm run deck:qa -- 00X`).
 10. Al emitir: `npm run deck:issue -- 00X --date AAAA-MM-DD --platform ... --url ...`.
     Cada corrección posterior: `npm run deck:revise -- 00X --note "..." --slides 14`.
 
-Nunca copies a mano las 47 láminas del canónico ni bifurques el CSS. Si un
+Nunca copies a mano las 55 láminas del canónico ni bifurques el CSS. Si un
 componente nuevo hace falta, nace en el canónico y se convierte en renderer.
 
 ### D. Auditar / afinar
@@ -542,7 +607,11 @@ Estados: `draft → review → ready → published → archived`.
 | `npm run deck:issue -- 00X --date …` | Marca emisión, fija `published`, sube a `1.0.0`, crea tag. |
 | `npm run deck:revise -- 00X --note "…" --slides 14` | Sube patch, registra corrección y láminas. |
 | `npm run repo:check` | Valida estructura, metadata, assets y limpieza de git. |
-| `npm run site:build` | Genera el índice de GitHub Pages. |
+| `npm run deck:find -- <deck> "texto"` | Localiza láminas por texto, clave o clase. |
+| `npm run deck:context -- <deck> --slides 14,31` | Imprime solo esas láminas y su spec. |
+| `npm run icons:build` | Valida y regenera el sprite y el catálogo de iconos. |
+| `npm run thumbs:build -- <deck> --force` | Genera la miniatura WebP de la primera lámina. |
+| `npm run site:build` | Genera el índice y copia decks y miniaturas. |
 
 Reglas de versión: `0.x` antes de emitir; `1.0.0` en la primera emisión;
 `1.x.0` para láminas nuevas o cambio de argumento; `1.0.x` para corregir un
@@ -573,13 +642,13 @@ Puntos de marca en el deck:
 |---|---|---|---|
 | Topbar | `.brand-mark--dark` / `.brand-mark--light` | 22 px de alto | Isotipo monocromo según tema |
 | Cierre | `.brand-closing__word` | clamp(52px, 8vw, 92px) | Wordmark `RACIONALÍTICO` según tema |
-| Pie noir (05) | `.noir-sign__rac` + `.noir-sign__toy` | clamp | Isotipo + texto y lockup Toy' Jalto, invertidos con el tema |
+| Pie noir (06) | `.noir-sign__rac` + `.noir-sign__toy` | clamp | Isotipo + texto y lockup Toy' Jalto, invertidos con el tema |
 | Favicon | `<link rel="icon">` | 64×64 | Isotipo a color embebido |
 
 Regla: los PNG de `assets/brand/` se embeben como data-URI para mantener el archivo
 único. El topbar usa `isotipo-dark.png` en dark e `isotipo-light.png` en light.
 El cierre usa `logo-white.png` en dark y `logo-black.png` en light: es el
-wordmark completo, sin isotipo ni texto HTML adicional. El pie de la 05 usa
+wordmark completo, sin isotipo ni texto HTML adicional. El pie de la 06 usa
 isotipo + texto junto al lockup Toy' Jalto. El favicon sale de
 `isotipo-black-and-red.png`. No dupliques paths SVG a mano.
 
@@ -625,7 +694,8 @@ costas); ver `plan.md`, Fase 9.
 - [ ] La 03 es idéntica en todos los decks: primera línea atenuada, última en
       rojo; Toy' Jalto tiene cuatro líneas; la posverdad no tiene footnote.
 - [ ] El cierre respeta el orden: Piensa/Verifica/Decide → logo → fuentes.
-- [ ] El deck aparece en el índice (`npm run site:build`).
+- [ ] El deck aparece en el índice con su primera lámina
+      (`npm run thumbs:build -- <deck> --force` y `npm run site:build`).
 - [ ] Las láminas noir (04–06) invierten fondo, texto, chrome y logos en dark y
       light; sin rojo ni letras mono de relleno.
 - [ ] Dark y light legibles.
@@ -673,9 +743,9 @@ Detalle y fixes en `references/audit.md`.
 - “~70% recibe tarifa subsidiada”: no hay publicación oficial 2026; la
   referencia más sólida es CDEEE 2016. No usar como dato duro.
 - Serie semanal de gasolina RD: vacíos feb–abr; no interpolar sin advertirlo.
-- La tabla maestra (09) ya tiene 7 columnas; vigilar densidad a 1366×768.
+- La tabla maestra (10) ya tiene 7 columnas; vigilar densidad a 1366×768.
 - Factura de junio 2026 (438 kWh): el período declarado se solapa con mayo; la
-  lámina 25 lo advierte en el footnote. No presentar la serie como medida
+  lámina 26 lo advierte en el footnote. No presentar la serie como medida
   perfecta.
 - El Niño 2026 es contexto del pico de verano, no una relación causal medida en
   la factura. La fuente es NOAA CPC (12 nov 2026).

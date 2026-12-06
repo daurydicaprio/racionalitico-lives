@@ -3,50 +3,51 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 006** · **En revisión** · **v0.9.0** · 34 láminas
-- **Período:** 2020–3 dic 2026 · **Actualizado:** 2026-12-04
+- **Deck 006** · **En revisión** · **v0.9.2** · 35 láminas
+- **Período:** 2020–3 dic 2026 · **Actualizado:** 2026-12-06
 - **Emisión por definir**
 
 ## Cobertura
 
-- **Láminas:** 34
-- **Con fuente o footnote:** 29 / 34
+- **Láminas:** 35
+- **Con fuente o footnote:** 30 / 35
 - **Sin fuente:** 5
 
 | # | Lámina | Estado |
 |---:|---|---|
 | 02 | Tesis | Falta fuente o footnote |
 | 03 | Método | Falta fuente o footnote |
-| 04 | Toy' Jalto | Falta fuente o footnote |
-| 05 | La mentira colectiva | Falta fuente o footnote |
-| 33 | Racionalítico | Falta fuente o footnote |
+| 05 | Toy' Jalto | Falta fuente o footnote |
+| 06 | La mentira colectiva | Falta fuente o footnote |
+| 34 | Racionalítico | Falta fuente o footnote |
 
 ## Tabla de fuentes
 
 | ID | Organización | Fuente | Período | Corte | Acceso | Conf. | Láminas |
 |---|---|---|---|---|---|---|---|
-| `PGR-DIC-2026` | Procuraduría General / Diario Libre | Ministerio Público reporta RD$26,000 millones en bienes decomisados e inmovilizados | 2020–1 dic 2026 | 1 dic 2026 | 4 dic 2026 | B | 01, 09, 10, 11, 23, 25, 27, 31 |
-| `PRESIDENCIA-2025` | Presidencia de la República | Presidente Abinader continúa ofensiva total contra la corrupción: RD$6,500 millones recuperados y RD$130,000 millones bajo investigación | 2020–14 jul 2025 | 14 jul 2025 | 4 dic 2026 | A | 01, 11, 26, 27, 31 |
-| `NDIGITAL-2025` | N Digital | Van más de 7 mil millones recursos recuperados en condenas y negociaciones casos de corrupción | 2021–4 sep 2025 | 4 sep 2025 | 4 dic 2026 | C | 17, 20, 23, 31 |
-| `PC-9` | Participación Ciudadana | Noveno Informe del Observatorio de los Casos de Corrupción Administrativa | 2025–2026 | 12 jul 2026 | 4 dic 2026 | B | 13, 14, 15, 16, 20, 22, 23, 28, 30 |
-| `ANTIPULPO-SENTENCIA` | Acento | Caso Antipulpo: estos fueron los condenados y absueltos en el caso de corrupción | 2012–2020 | 14 ago 2025 | 4 dic 2026 | C | 14, 15, 23 |
-| `ANTIPULPO-MONTO` | Acento | Las defensas piden aplazamiento del juicio preliminar del caso Antipulpo | 2012–2020 | 7 feb 2022 | 4 dic 2026 | C | 13, 15 |
-| `ANTIPULPO-APELACION` | Hoy | Corte reabre Antipulpo con 9 recursos de apelación | 2026 | nov 2026 | 4 dic 2026 | C | 15, 28 |
-| `CORAL-SENTENCIA` | Infobae | Histórico fallo en la Operación Coral: 29 condenados y el desmantelamiento de un millonario fraude militar | 2012–2020 | 16 jun 2026 | 4 dic 2026 | C | 14, 16, 23, 28 |
-| `PGR-CORAL` | Procuraduría General de la República | Red de corrupción desmantelada con las operaciones Coral y Coral 5G movió al menos 4,500 millones de pesos | 2012–2020 | 2021 | 4 dic 2026 | B | 13 |
-| `MEDUSA-PROCESO` | N Digital | Caso Medusa: audiencia contra Jean Alain Rodríguez del 23 de noviembre de 2026 | 2016–2020 | 23 nov 2026 | 4 dic 2026 | C | 14, 17, 28, 30 |
-| `MEDUSA-IMPUTADOS` | El Veedor Digital | Ministerio Público finaliza lectura de las 12,274 páginas del expediente Medusa | 2016–2020 | 2 dic 2023 | 4 dic 2026 | C | 13, 17, 18 |
-| `MEDUSA-ACUERDOS` | La República | Los 26 imputados que admitieron su culpabilidad en el caso Medusa | 2021–2025 | 2025 | 4 dic 2026 | C | 17, 18 |
-| `OPERACION-13-SC` | El Día | Operación 13: Suprema ratifica condenas por fraude en la Lotería Nacional | 2021–2026 | feb 2026 | 4 dic 2026 | C | 13, 19, 28 |
-| `CALAMAR-DL` | Diario Libre | Caso Calamar: Ministerio Público acusa a imputados de distraer más de RD$41 mil millones | 2020–2024 | 15 may 2024 | 4 dic 2026 | C | 13, 20 |
-| `PGR-CALAMAR` | Procuraduría General de la República | Ministerio Público obtiene apertura a juicio contra 35 de 40 acusados en el expediente de la Operación Calamar | 2020–2026 | 30 may 2026 | 4 dic 2026 | A | 13, 14, 20, 28 |
-| `INTRANT-PC9` | Participación Ciudadana | Noveno Informe: envío a juicio de fondo del caso INTRANT | 2022–2026 | 12 jul 2026 | 4 dic 2026 | B | 13, 14, 21, 28 |
-| `SENASA` | Ensegundos | Operación Cobra: desfalco de RD$15,921 millones por modus operandi premeditado dejó a SENASA en quiebra técnica | 2020–2025 | 9 dic 2025 | 4 dic 2026 | C | 13, 14, 22, 28, 29 |
-| `SENASA-CCRD` | Acento | Investigación de la CCRD detecta en Senasa indicios penales y administrativos por RD$20,500 millones | 2020–2025 | 2026 | 4 dic 2026 | B | 29 |
-| `INCABIDE` | Diario Libre | Desde Calamar a Quirino y Figueroa Agosto, bienes incautados | 2024 | 21 nov 2024 | 4 dic 2026 | C | 24, 25 |
-| `LEY-60-23` | Congreso Nacional | Ley 60-23 sobre custodia, administración y destino de bienes incautados, decomisados y en extinción de dominio | 2023 | 27 oct 2023 | 4 dic 2026 | A | 07 |
-| `MIT-FALSEDAD-2018` | MIT / Science | Study: On Twitter, false news travels faster than true stories | 2018 | 8 mar 2018 | 1 dic 2026 | A | 06 |
-| `UNESCO-DESINFORMACION-2023` | UNESCO / Ipsos | Survey on the impact of online disinformation and hate speech | 2023 | nov 2023 | 1 dic 2026 | A | 06 |
+| `PGR-DIC-2026` | Procuraduría General / Diario Libre | Ministerio Público reporta RD$26,000 millones en bienes decomisados e inmovilizados | 2020–1 dic 2026 | 1 dic 2026 | 4 dic 2026 | B | 01, 10, 11, 12, 24, 26, 28, 32 |
+| `PRESIDENCIA-2025` | Presidencia de la República | Presidente Abinader continúa ofensiva total contra la corrupción: RD$6,500 millones recuperados y RD$130,000 millones bajo investigación | 2020–14 jul 2025 | 14 jul 2025 | 4 dic 2026 | A | 01, 12, 27, 28, 32 |
+| `NDIGITAL-2025` | N Digital | Van más de 7 mil millones recursos recuperados en condenas y negociaciones casos de corrupción | 2021–4 sep 2025 | 4 sep 2025 | 4 dic 2026 | C | 18, 21, 24, 32 |
+| `PC-9` | Participación Ciudadana | Noveno Informe del Observatorio de los Casos de Corrupción Administrativa | 2025–2026 | 12 jul 2026 | 4 dic 2026 | B | 14, 15, 16, 17, 21, 23, 24, 29, 31 |
+| `ANTIPULPO-SENTENCIA` | Acento | Caso Antipulpo: estos fueron los condenados y absueltos en el caso de corrupción | 2012–2020 | 14 ago 2025 | 4 dic 2026 | C | 15, 16, 24 |
+| `ANTIPULPO-MONTO` | Acento | Las defensas piden aplazamiento del juicio preliminar del caso Antipulpo | 2012–2020 | 7 feb 2022 | 4 dic 2026 | C | 14, 16 |
+| `ANTIPULPO-APELACION` | Hoy | Corte reabre Antipulpo con 9 recursos de apelación | 2026 | nov 2026 | 4 dic 2026 | C | 16, 29 |
+| `CORAL-SENTENCIA` | Infobae | Histórico fallo en la Operación Coral: 29 condenados y el desmantelamiento de un millonario fraude militar | 2012–2020 | 16 jun 2026 | 4 dic 2026 | C | 15, 17, 24, 29 |
+| `PGR-CORAL` | Procuraduría General de la República | Red de corrupción desmantelada con las operaciones Coral y Coral 5G movió al menos 4,500 millones de pesos | 2012–2020 | 2021 | 4 dic 2026 | B | 14 |
+| `MEDUSA-PROCESO` | N Digital | Caso Medusa: audiencia contra Jean Alain Rodríguez del 23 de noviembre de 2026 | 2016–2020 | 23 nov 2026 | 4 dic 2026 | C | 15, 18, 29, 31 |
+| `MEDUSA-IMPUTADOS` | El Veedor Digital | Ministerio Público finaliza lectura de las 12,274 páginas del expediente Medusa | 2016–2020 | 2 dic 2023 | 4 dic 2026 | C | 14, 18, 19 |
+| `MEDUSA-ACUERDOS` | La República | Los 26 imputados que admitieron su culpabilidad en el caso Medusa | 2021–2025 | 2025 | 4 dic 2026 | C | 18, 19 |
+| `OPERACION-13-SC` | El Día | Operación 13: Suprema ratifica condenas por fraude en la Lotería Nacional | 2021–2026 | feb 2026 | 4 dic 2026 | C | 14, 20, 29 |
+| `CALAMAR-DL` | Diario Libre | Caso Calamar: Ministerio Público acusa a imputados de distraer más de RD$41 mil millones | 2020–2024 | 15 may 2024 | 4 dic 2026 | C | 14, 21 |
+| `PGR-CALAMAR` | Procuraduría General de la República | Ministerio Público obtiene apertura a juicio contra 35 de 40 acusados en el expediente de la Operación Calamar | 2020–2026 | 30 may 2026 | 4 dic 2026 | A | 14, 15, 21, 29 |
+| `INTRANT-PC9` | Participación Ciudadana | Noveno Informe: envío a juicio de fondo del caso INTRANT | 2022–2026 | 12 jul 2026 | 4 dic 2026 | B | 14, 15, 22, 29 |
+| `SENASA` | Ensegundos | Operación Cobra: desfalco de RD$15,921 millones por modus operandi premeditado dejó a SENASA en quiebra técnica | 2020–2025 | 9 dic 2025 | 4 dic 2026 | C | 14, 15, 23, 29, 30 |
+| `SENASA-CCRD` | Acento | Investigación de la CCRD detecta en Senasa indicios penales y administrativos por RD$20,500 millones | 2020–2025 | 2026 | 4 dic 2026 | B | 30 |
+| `INCABIDE` | Diario Libre | Desde Calamar a Quirino y Figueroa Agosto, bienes incautados | 2024 | 21 nov 2024 | 4 dic 2026 | C | 25, 26 |
+| `LEY-60-23` | Congreso Nacional | Ley 60-23 sobre custodia, administración y destino de bienes incautados, decomisados y en extinción de dominio | 2023 | 27 oct 2023 | 4 dic 2026 | A | 08 |
+| `MIT-FALSEDAD-2018` | MIT / Science | Study: On Twitter, false news travels faster than true stories | 2018 | 8 mar 2018 | 1 dic 2026 | A | 07 |
+| `UNESCO-DESINFORMACION-2023` | UNESCO / Ipsos | Survey on the impact of online disinformation and hate speech | 2023 | nov 2023 | 1 dic 2026 | A | 07 |
+| `NIETZSCHE-FRAGMENTOS` | Friedrich Nietzsche | Fragmentos póstumos (1886–1888) | 1886–1888 | 1888 | 6 dic 2026 | A | 04 |
 
 ## Fichas
 
@@ -61,7 +62,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 12,000M decomisados + 14,000M inmovilizados = 26,000M; 46% y 54% del total.
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 09 · El último corte suma RD$26,000M; 10 · Doce mil millones en bienes no son efectivo; 11 · Cuatro cifras, cuatro cortes; 23 · Lo devuelto no cubre lo imputado; 25 · Un decomiso no paga una nómina; 27 · Falta el desglose; 31 · Tres cosas que faltan en el debate
+- **Láminas:** 01 · Portada; 10 · El último corte suma RD$26,000M; 11 · Doce mil millones en bienes no son efectivo; 12 · Cuatro cifras, cuatro cortes; 24 · Lo devuelto no cubre lo imputado; 26 · Un decomiso no paga una nómina; 28 · Falta el desglose; 32 · Tres cosas que faltan en el debate
 - **Notas:** Discurso de Yeni Berenice Reynoso en la IACC. Los 12,000M incluyen sentencias definitivas y de primer grado; los 14,000M siguen en proceso de decomiso. También reportado por Acento y Revista Mercado.
 
 ### PRESIDENCIA-2025 · Presidencia de la República
@@ -75,7 +76,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 6,500M = 3,500M de recuperación directa + 3,000M del caso EDES; 130,000M en casos en curso.
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 11 · Cuatro cifras, cuatro cortes; 26 · El Gobierno suma RD$6,500M recuperados; 27 · Falta el desglose; 31 · Tres cosas que faltan en el debate
+- **Láminas:** 01 · Portada; 12 · Cuatro cifras, cuatro cortes; 27 · El Gobierno suma RD$6,500M recuperados; 28 · Falta el desglose; 32 · Tres cosas que faltan en el debate
 - **Notas:** Cifra oficial del Poder Ejecutivo. No desglosa los 3,500M por caso ni aclara si los 3,000M de EDES son corrupción.
 
 ### NDIGITAL-2025 · N Digital
@@ -89,7 +90,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 7,002M recuperados en condenas y negociaciones; desglose por caso: Calamar 433M efectivo + 1,916M bienes; Medusa 457M efectivo; Antipulpo 124M efectivo; Coral 18.4M efectivo.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 17 · Medusa sigue en juicio y ya devolvió 457 millones; 20 · Calamar pasó de 41,186 a 19,000 millones; 23 · Lo devuelto no cubre lo imputado; 31 · Tres cosas que faltan en el debate
+- **Láminas:** 18 · Medusa sigue en juicio y ya devolvió 457 millones; 21 · Calamar pasó de 41,186 a 19,000 millones; 24 · Lo devuelto no cubre lo imputado; 32 · Tres cosas que faltan en el debate
 - **Notas:** Reportaje de Arisleidy Santos. Incluye acuerdos con terceros no identificados. Las cifras por caso son parciales y no suman el total.
 
 ### PC-9 · Participación Ciudadana
@@ -103,7 +104,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Seguimiento judicial de Calamar, Coral e INTRANT; cifras de acusaciones y resoluciones.
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Siete expedientes, siete etapas; 14 · Tres casos ocurrieron bajo Abinader; 15 · Antipulpo condenó a ocho y absolvió a trece; 16 · Coral condenó a 29 de 36 imputados; 20 · Calamar pasó de 41,186 a 19,000 millones; 22 · SENASA no es corrupción heredada; 23 · Lo devuelto no cubre lo imputado; 28 · Solo un caso tiene sentencia firme; 30 · La prescripción no espera
+- **Láminas:** 14 · Siete expedientes, siete etapas; 15 · Tres casos ocurrieron bajo Abinader; 16 · Antipulpo condenó a ocho y absolvió a trece; 17 · Coral condenó a 29 de 36 imputados; 21 · Calamar pasó de 41,186 a 19,000 millones; 23 · SENASA no es corrupción heredada; 24 · Lo devuelto no cubre lo imputado; 29 · Solo un caso tiene sentencia firme; 31 · La prescripción no espera
 - **Notas:** PDF de 32 páginas. Calamar: 41,000M atribuidos, 40 imputados, 35 a juicio, 85 inmuebles y 46 vehículos. Coral: 160 inmuebles, 115 vehículos, RD$39.7M y US$283,515 decomisados, RD$5,000M de indemnización. INTRANT: 16 imputados, contrato de RD$1,317,350,997.00, juicio el 5 jun 2026.
 
 ### ANTIPULPO-SENTENCIA · Acento
@@ -117,7 +118,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 8 condenados y 13 absueltos; Alexis Medina, 7 años; RD$500M de indemnización.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · Tres casos ocurrieron bajo Abinader; 15 · Antipulpo condenó a ocho y absolvió a trece; 23 · Lo devuelto no cubre lo imputado
+- **Láminas:** 15 · Tres casos ocurrieron bajo Abinader; 16 · Antipulpo condenó a ocho y absolvió a trece; 24 · Lo devuelto no cubre lo imputado
 - **Notas:** Sentencia del Segundo Tribunal Colegiado del Distrito Nacional. El MP había pedido 20 años y atribuyó más de RD$5,000M; el escrito de acusación usa RD$4,796M.
 
 ### ANTIPULPO-MONTO · Acento
@@ -131,7 +132,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** El Ministerio Público atribuye a la red de Alexis Medina la sustracción de RD$4,796M.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Siete expedientes, siete etapas; 15 · Antipulpo condenó a ocho y absolvió a trece
+- **Láminas:** 14 · Siete expedientes, siete etapas; 16 · Antipulpo condenó a ocho y absolvió a trece
 - **Notas:** Cifra de la acusación, no de la sentencia ni de un decomiso.
 
 ### ANTIPULPO-APELACION · Hoy
@@ -145,7 +146,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 9 recursos: 8 condenados y 13 absueltos; audiencia pautada para enero de 2027.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 15 · Antipulpo condenó a ocho y absolvió a trece; 28 · Solo un caso tiene sentencia firme
+- **Láminas:** 16 · Antipulpo condenó a ocho y absolvió a trece; 29 · Solo un caso tiene sentencia firme
 - **Notas:** La sentencia de primer grado no está firme. La apelación revisa condenas y absoluciones.
 
 ### CORAL-SENTENCIA · Infobae
@@ -159,7 +160,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 29 condenados de 36 imputados; penas de 5 a 20 años; juicio iniciado en jun 2024.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · Tres casos ocurrieron bajo Abinader; 16 · Coral condenó a 29 de 36 imputados; 23 · Lo devuelto no cubre lo imputado; 28 · Solo un caso tiene sentencia firme
+- **Láminas:** 15 · Tres casos ocurrieron bajo Abinader; 17 · Coral condenó a 29 de 36 imputados; 24 · Lo devuelto no cubre lo imputado; 29 · Solo un caso tiene sentencia firme
 - **Notas:** Fallo del Primer Tribunal Colegiado del Distrito Nacional. La sentencia íntegra se leyó el 14 ago 2026. PC9 añade 160 inmuebles, 115 vehículos y RD$5,000M de indemnización.
 
 ### PGR-CORAL · Procuraduría General de la República
@@ -173,7 +174,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Al menos RD$4,500M movidos por la red Coral y Coral 5G, según el Ministerio Público.
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Siete expedientes, siete etapas
+- **Láminas:** 14 · Siete expedientes, siete etapas
 - **Notas:** Cifra del MP al anunciar el desmantelamiento; no es una condena ni un decomiso.
 
 ### MEDUSA-PROCESO · N Digital
@@ -187,7 +188,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Perjuicio superior a RD$6,000M; juicio de fondo en curso; audiencia reanudada el 23 nov 2026.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · Tres casos ocurrieron bajo Abinader; 17 · Medusa sigue en juicio y ya devolvió 457 millones; 28 · Solo un caso tiene sentencia firme; 30 · La prescripción no espera
+- **Láminas:** 15 · Tres casos ocurrieron bajo Abinader; 18 · Medusa sigue en juicio y ya devolvió 457 millones; 29 · Solo un caso tiene sentencia firme; 31 · La prescripción no espera
 - **Notas:** El juicio se ha aplazado varias veces; la defensa pidió extinguir la acción por dilación.
 
 ### MEDUSA-IMPUTADOS · El Veedor Digital
@@ -201,7 +202,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 63 imputados: 41 personas físicas y 22 empresas; estafa al Estado superior a RD$6,000M.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Siete expedientes, siete etapas; 17 · Medusa sigue en juicio y ya devolvió 457 millones; 18 · Un acuerdo no es una condena
+- **Láminas:** 14 · Siete expedientes, siete etapas; 18 · Medusa sigue en juicio y ya devolvió 457 millones; 19 · Un acuerdo no es una condena
 - **Notas:** Recuento de la acusación del MP. Al 3 dic 2026 el juicio de fondo seguía en curso.
 
 ### MEDUSA-ACUERDOS · La República
@@ -215,7 +216,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 26 imputados admitieron culpabilidad tras acuerdos con el MP.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 17 · Medusa sigue en juicio y ya devolvió 457 millones; 18 · Un acuerdo no es una condena
+- **Láminas:** 18 · Medusa sigue en juicio y ya devolvió 457 millones; 19 · Un acuerdo no es una condena
 - **Notas:** No todos los acuerdos implican devolución de efectivo. El juicio contra los principales continúa.
 
 ### OPERACION-13-SC · El Día
@@ -229,7 +230,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 8 condenados y 2 absueltos, entre ellos Luis Maisichell Dicent; penas firmes de 3 a 5 años; RD$3M de indemnización; SCJ rechazó casación.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Siete expedientes, siete etapas; 19 · Operación 13 ya tiene sentencia firme; 28 · Solo un caso tiene sentencia firme
+- **Láminas:** 14 · Siete expedientes, siete etapas; 20 · Operación 13 ya tiene sentencia firme; 29 · Solo un caso tiene sentencia firme
 - **Notas:** Hecho del 1 may 2021. Decisión SCJ-SS-25-1227 del 31 oct 2025, notificada en feb 2026. Fraude imputado superior a RD$500M. Las penas de 7 y 6 años fueron ajustadas en apelación a 5 y 3 años.
 
 ### CALAMAR-DL · Diario Libre
@@ -243,7 +244,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** RD$41,185,964,839.76 atribuidos en la investigación.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Siete expedientes, siete etapas; 20 · Calamar pasó de 41,186 a 19,000 millones
+- **Láminas:** 14 · Siete expedientes, siete etapas; 21 · Calamar pasó de 41,186 a 19,000 millones
 - **Notas:** Cifra de la investigación. La acusación que va a juicio sostiene más de RD$19,000M; no es una suma.
 
 ### PGR-CALAMAR · Procuraduría General de la República
@@ -257,7 +258,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** 35 de 40 enviados a juicio; perjuicio superior a RD$19,000M; 5 autos de no ha lugar apelados.
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Siete expedientes, siete etapas; 14 · Tres casos ocurrieron bajo Abinader; 20 · Calamar pasó de 41,186 a 19,000 millones; 28 · Solo un caso tiene sentencia firme
+- **Láminas:** 14 · Siete expedientes, siete etapas; 15 · Tres casos ocurrieron bajo Abinader; 21 · Calamar pasó de 41,186 a 19,000 millones; 29 · Solo un caso tiene sentencia firme
 - **Notas:** Resolución del Cuarto Juzgado de la Instrucción del Distrito Nacional. Juicio de fondo iniciado el 19 ago 2026.
 
 ### INTRANT-PC9 · Participación Ciudadana
@@ -271,7 +272,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Contrato de RD$1,317,350,997.00; 9 personas y 7 empresas enviadas a juicio; primera audiencia 11 ago 2026.
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Siete expedientes, siete etapas; 14 · Tres casos ocurrieron bajo Abinader; 21 · INTRANT va a juicio por 1,317 millones; 28 · Solo un caso tiene sentencia firme
+- **Láminas:** 14 · Siete expedientes, siete etapas; 15 · Tres casos ocurrieron bajo Abinader; 22 · INTRANT va a juicio por 1,317 millones; 29 · Solo un caso tiene sentencia firme
 - **Notas:** Resolución del Sexto Juzgado de la Instrucción del Distrito Nacional del 5 jun 2026. Caso conocido como Operación Camaleón.
 
 ### SENASA · Ensegundos
@@ -285,7 +286,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Perjuicio superior a RD$15,921M; hechos entre 2020 y 2025; Santiago Hazim como principal imputado.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · Siete expedientes, siete etapas; 14 · Tres casos ocurrieron bajo Abinader; 22 · SENASA no es corrupción heredada; 28 · Solo un caso tiene sentencia firme; 29 · SENASA tiene tres cifras y ninguna es un decomiso
+- **Láminas:** 14 · Siete expedientes, siete etapas; 15 · Tres casos ocurrieron bajo Abinader; 23 · SENASA no es corrupción heredada; 29 · Solo un caso tiene sentencia firme; 30 · SENASA tiene tres cifras y ninguna es un decomiso
 - **Notas:** Operación Cobra. El MP pidió prórroga en ago 2026 para presentar la acusación formal; al 3 dic 2026 sigue en investigación.
 
 ### SENASA-CCRD · Acento
@@ -299,7 +300,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Indicios penales: RD$12,289,734,728; administrativos: RD$8,257,047,970; total: RD$20,546,782,698.
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 29 · SENASA tiene tres cifras y ninguna es un decomiso
+- **Láminas:** 30 · SENASA tiene tres cifras y ninguna es un decomiso
 - **Notas:** Auditoría especial de la Cámara de Cuentas. El titular redondea a RD$20,500M; el total exacto es RD$20,546M. No es una acusación ni un decomiso; los indicios penales y administrativos no se suman a la cifra del MP.
 
 ### INCABIDE · Diario Libre
@@ -313,7 +314,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** RD$3,242,886,258.32 + US$1,417,600; 169 inmuebles; 238 vehículos; 28 inmuebles de Calamar.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 24 · El INCABIDE recibió 169 inmuebles, no una cuenta; 25 · Un decomiso no paga una nómina
+- **Láminas:** 25 · El INCABIDE recibió 169 inmuebles, no una cuenta; 26 · Un decomiso no paga una nómina
 - **Notas:** Primera entrega de la PGR al INCABIDE. Incluye bienes de narcotráfico (Quirino, Figueroa Agosto), no solo corrupción administrativa.
 
 ### LEY-60-23 · Congreso Nacional
@@ -327,7 +328,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Marco legal para la custodia, administración, decomiso y destino de bienes.
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 07 · Cinco palabras que no son lo mismo
+- **Láminas:** 08 · Cinco palabras que no son lo mismo
 - **Notas:** La ley separa custodia, decomiso y extinción de dominio. Las definiciones de la lámina 07 son operativas.
 
 ### MIT-FALSEDAD-2018 · MIT / Science
@@ -341,7 +342,7 @@
 - **Geografía:** Global (Twitter)
 - **Fórmula / tabla:** 126,000 historias; 3 millones de usuarios; 2006–2017
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 06 · La posverdad no miente, te enseña lo que ya crees verdad
+- **Láminas:** 07 · La posverdad no miente, te enseña lo que ya crees verdad
 - **Notas:** Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos.
 
 ### UNESCO-DESINFORMACION-2023 · UNESCO / Ipsos
@@ -355,8 +356,21 @@
 - **Geografía:** 16 países
 - **Fórmula / tabla:** Encuesta Ipsos para UNESCO; más de 8,000 personas
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 06 · La posverdad no miente, te enseña lo que ya crees verdad
+- **Láminas:** 07 · La posverdad no miente, te enseña lo que ya crees verdad
 - **Notas:** 85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda.
+
+### NIETZSCHE-FRAGMENTOS · Friedrich Nietzsche
+
+- **Qué mide:** Fragmentos póstumos (1886–1888)
+- **Período:** 1886–1888
+- **Corte:** 1888
+- **Acceso:** 6 dic 2026
+- **Unidad:** —
+- **Geografía:** —
+- **Fórmula / tabla:** —
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 04 · ¿Qué es la verdad?
+- **Notas:** Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa.
 
 ## Reglas
 

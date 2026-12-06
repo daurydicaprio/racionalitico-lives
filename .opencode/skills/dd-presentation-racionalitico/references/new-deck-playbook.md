@@ -268,7 +268,7 @@ modal de atajos y los rangos se recalculan desde el spec: no los edites a mano.
 
 1. **Empezar por el HTML.** El diseño no arregla una tesis débil.
 2. **Inventar cifras.** Una cifra sin fuente contamina todo el deck.
-3. **Copiar las 50 láminas del canónico.** El pipeline genera láminas desde el
+3. **Copiar las 54 láminas del canónico.** El pipeline genera láminas desde el
    spec; el canónico solo aporta CSS, JS y chrome.
 4. **Meter dos ideas por lámina.** El público lee una, no dos.
 5. **Animar todo.** El movimiento pierde significado si compite consigo mismo.

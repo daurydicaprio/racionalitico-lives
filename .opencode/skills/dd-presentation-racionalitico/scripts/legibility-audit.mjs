@@ -10,7 +10,8 @@
  *
  * Mide el tamaño renderizado a 1366×768 y reporta cualquier texto funcional
  * por debajo del umbral. No cuenta las fuentes al pie (`.footnote`, `.ed-foot`,
- * `.stmt-foot`) ni el chrome de navegación: esas excepciones están permitidas.
+ * `.stmt-foot`, `.truth-foot`) ni el chrome de navegación: esas excepciones
+ * están permitidas.
  *
  * El umbral por defecto son 12 px. Un texto de 10 px no se lee proyectado:
  * o se agranda, o se elimina. La regla vive en `references/legibilidad.md`.
@@ -62,7 +63,7 @@ function measureScript(threshold, includeSvg) {
 (function () {
   const THRESHOLD = ${threshold};
   const INCLUDE_SVG = ${includeSvg ? 'true' : 'false'};
-  const SKIP = '.footnote, .ed-foot, .stmt-foot, .opp-foot, .noir-sign, .sr-only, .kbd, .hud, .dot-nav, .keys';
+  const SKIP = '.footnote, .ed-foot, .stmt-foot, .truth-foot, .opp-foot, .noir-sign, .sr-only, .kbd, .hud, .dot-nav, .keys';
   function visible(el) {
     const cs = getComputedStyle(el);
     if (cs.display === 'none' || cs.visibility === 'hidden') return false;

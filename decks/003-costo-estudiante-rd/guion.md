@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 003** · **En revisión** · **v0.9.0** · 39 láminas
-- **Período:** 2025–2026 · **Actualizado:** 2026-12-03
+- **Deck 003** · **En revisión** · **v0.9.2** · 40 láminas
+- **Período:** 2025–2026 · **Actualizado:** 2026-12-06
 - **Emisión por definir**
 - **Slug:** `costo-estudiante-rd`
-- **Láminas:** 39
+- **Láminas:** 40
 - **Tema por defecto:** dark
-- **Duración estimada:** 27 min (1625 s)
-- **Fuentes:** 26
+- **Duración estimada:** 28 min (1670 s)
+- **Fuentes:** 27
 
 ## Mapa de teclas
 
@@ -19,42 +19,43 @@
 | 01 | `1` | Portada | cover | Apertura y método | 30 |
 | 02 | `2` | Tesis | thesis | Apertura y método | 20 |
 | 03 | `~` | Método | statement | Apertura | 25 |
-| 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
-| 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
-| 06 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 40 |
-| 07 | `4` | Del 4% prometido al 4% incumplido | timeline | La promesa del 4% | 50 |
-| 08 | `%` | El 4% solo se cumplió en 2020 | line | La promesa del 4% | 55 |
-| 09 | `3` | 29 años, una vez | metrics | La promesa del 4% | 40 |
-| 10 | `!` | ¿Para eso fue el 4%? | panel | La promesa del 4% | 35 |
-| 11 | `z` | Once años para 11 puntos | line | La promesa del 4% | 50 |
-| 12 | `0` | 9 de cada 10 no llegan al mínimo | hbars | La promesa del 4% | 40 |
-| 13 | `e` | La prueba nacional confirma el 6% | hbars | La promesa del 4% | 40 |
-| 14 | `$` | El promedio esconde la brecha | hbars | El costo y el aula | 50 |
-| 15 | `#` | Casi todo es gasto corriente | sharebar | El costo y el aula | 45 |
-| 16 | `@` | La nómina se lleva 55.7% | hbars | El costo y el aula | 55 |
-| 17 | `&` | El costo se explica por la nómina | waterfall | El costo y el aula | 55 |
-| 18 | `*` | RD paga más que Chile y aprende menos | table | El costo y el aula | 60 |
-| 19 | `l` | El salario subió; PISA no | line | El costo y el aula | 50 |
-| 20 | `(` | El sueldo se va 73.6% en la canasta | donut | El costo y el aula | 45 |
-| 21 | `)` | Cuatro cifras del bolsillo docente | metrics | El costo y el aula | 40 |
-| 22 | `-` | La ADP tiene secuestrados a 2 millones de niños | panel | El secuestro del aula | 40 |
-| 23 | `_` | El monitor de EDUCA | metrics | El secuestro del aula | 50 |
-| 24 | `+` | Uno de cada tres días sin clases | donut | El secuestro del aula | 40 |
-| 25 | `[` | El paro costó RD$4,471 millones | metrics | El secuestro del aula | 50 |
-| 26 | `{` | El paro no es solo dominicano | table | El secuestro del aula | 65 |
-| 27 | `}` | Anatomía de un paro | stack | El secuestro del aula | 45 |
-| 28 | `:` | La demanda puede ser justa. El método no. | statement | El secuestro del aula | 30 |
-| 29 | `"` | ¿Quién decide las clases? | panel | ¿Quién tiene la culpa? | 40 |
-| 30 | `<` | La culpa no es del niño | table | ¿Quién tiene la culpa? | 60 |
-| 31 | `>` | La brecha no se cerró. Quedan 124 puntos | bars | ¿Quién tiene la culpa? | 45 |
-| 32 | `?` | El paro golpea a 1.4 millones | metrics | ¿Quién tiene la culpa? | 45 |
-| 33 | `/` | La educación es un derecho fundamental | panel | ¿Quién tiene la culpa? | 35 |
-| 34 | `;` | La ADP debe desaparecer | panel | ¿Quién tiene la culpa? | 45 |
-| 35 | `.` | Tres reglas para salir del conflicto | metrics | Decisión y cierre | 45 |
-| 36 | `'` | Si la demanda es justa, que no la pague el niño | statement | Decisión y cierre | 30 |
-| 37 | `c` | Piensa, verifica, decide | statement | Cierre | 25 |
-| 38 | `k` | Racionalítico | closing | Decisión y cierre | 15 |
-| 39 | `=` | Fuentes | sources | Decisión y cierre | 25 |
+| 04 | `¿` | ¿Qué es la verdad? | truth | Apertura | 45 |
+| 05 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
+| 06 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
+| 07 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 40 |
+| 08 | `4` | Del 4% prometido al 4% incumplido | timeline | La promesa del 4% | 50 |
+| 09 | `%` | El 4% solo se cumplió en 2020 | line | La promesa del 4% | 55 |
+| 10 | `3` | 29 años, una vez | metrics | La promesa del 4% | 40 |
+| 11 | `!` | ¿Para eso fue el 4%? | panel | La promesa del 4% | 35 |
+| 12 | `z` | Once años para 11 puntos | line | La promesa del 4% | 50 |
+| 13 | `0` | 9 de cada 10 no llegan al mínimo | hbars | La promesa del 4% | 40 |
+| 14 | `e` | La prueba nacional confirma el 6% | hbars | La promesa del 4% | 40 |
+| 15 | `$` | El promedio esconde la brecha | hbars | El costo y el aula | 50 |
+| 16 | `#` | Casi todo es gasto corriente | sharebar | El costo y el aula | 45 |
+| 17 | `@` | La nómina se lleva 55.7% | hbars | El costo y el aula | 55 |
+| 18 | `&` | El costo se explica por la nómina | waterfall | El costo y el aula | 55 |
+| 19 | `*` | RD paga más que Chile y aprende menos | table | El costo y el aula | 60 |
+| 20 | `l` | El salario subió; PISA no | line | El costo y el aula | 50 |
+| 21 | `(` | El sueldo se va 73.6% en la canasta | donut | El costo y el aula | 45 |
+| 22 | `)` | Cuatro cifras del bolsillo docente | metrics | El costo y el aula | 40 |
+| 23 | `-` | La ADP tiene secuestrados a 2 millones de niños | panel | El secuestro del aula | 40 |
+| 24 | `_` | El monitor de EDUCA | metrics | El secuestro del aula | 50 |
+| 25 | `+` | Uno de cada tres días sin clases | donut | El secuestro del aula | 40 |
+| 26 | `[` | El paro costó RD$4,471 millones | metrics | El secuestro del aula | 50 |
+| 27 | `{` | El paro no es solo dominicano | table | El secuestro del aula | 65 |
+| 28 | `}` | Anatomía de un paro | stack | El secuestro del aula | 45 |
+| 29 | `:` | La demanda puede ser justa. El método no. | statement | El secuestro del aula | 30 |
+| 30 | `"` | ¿Quién decide las clases? | panel | ¿Quién tiene la culpa? | 40 |
+| 31 | `<` | La culpa no es del niño | table | ¿Quién tiene la culpa? | 60 |
+| 32 | `>` | La brecha no se cerró. Quedan 124 puntos | bars | ¿Quién tiene la culpa? | 45 |
+| 33 | `?` | El paro golpea a 1.4 millones | metrics | ¿Quién tiene la culpa? | 45 |
+| 34 | `/` | La educación es un derecho fundamental | panel | ¿Quién tiene la culpa? | 35 |
+| 35 | `;` | La ADP debe desaparecer | panel | ¿Quién tiene la culpa? | 45 |
+| 36 | `.` | Tres reglas para salir del conflicto | metrics | Decisión y cierre | 45 |
+| 37 | `'` | Si la demanda es justa, que no la pague el niño | statement | Decisión y cierre | 30 |
+| 38 | `c` | Piensa, verifica, decide | statement | Cierre | 25 |
+| 39 | `k` | Racionalítico | closing | Decisión y cierre | 15 |
+| 40 | `=` | Fuentes | sources | Decisión y cierre | 25 |
 
 ## Acto · Apertura y método
 
@@ -94,9 +95,20 @@
 - **Fuente:** —
 - **Notas:** No cambiar el orden ni la última línea.
 
+### 04 · ¿Qué es la verdad?
+
+- **Tecla:** `¿` · **Tipo:** `truth` · **Duración:** 45 s
+- **Objetivo:** Recordar que toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir con evidencia.
+- **Titular:** ¿Qué es la verdad?
+- **Datos:** —
+- **Visual:** Panel de acento a sangre con comilla de marca y cita al pie.
+- **Animación:** Entrada escalonada del titular, la línea grande, la explicación y el remate.
+- **Fuente:** `NIETZSCHE-FRAGMENTOS`
+- **Footnote:** Friedrich Nietzsche, fragmentos póstumos (1886–1888).
+
 ## Acto · Apertura y método
 
-### 04 · Toy' Jalto
+### 05 · Toy' Jalto
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente a la manipulación y los datos sesgados.
@@ -107,7 +119,7 @@
 - **Fuente:** —
 - **Notas:** El hartazgo no es un argumento, pero sí un punto de partida. Estamos jalto de la manipulación, de los datos sesgados, de las mentiras viles y de la ignorancia colectiva. La respuesta no es gritar más: es verificar mejor.
 
-### 05 · La mentira colectiva
+### 06 · La mentira colectiva
 
 - **Tecla:** `§` · **Tipo:** `toy` · **Duración:** 45 s
 - **Objetivo:** Invitar a la educación mediática, la verificación y la decisión informada.
@@ -119,7 +131,7 @@
 - **Fuente:** —
 - **Notas:** La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.
 
-### 06 · La posverdad no miente, te enseña lo que ya crees verdad
+### 07 · La posverdad no miente, te enseña lo que ya crees verdad
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 40 s
 - **Objetivo:** Explicar en una sola idea qué es la posverdad y por qué el dato deja de importar.
@@ -133,7 +145,7 @@
 
 ## Acto · La promesa del 4%
 
-### 07 · Del 4% prometido al 4% incumplido
+### 08 · Del 4% prometido al 4% incumplido
 
 - **Tecla:** `4` · **Tipo:** `timeline` · **Duración:** 50 s
 - **Objetivo:** Fijar la cronología de la promesa educativa: la ley es de 1997, el 4% se asigna en 2013 y solo se cumple en 2020.
@@ -146,7 +158,7 @@
 - **Footnote:** Gasto del MINERD como % del PIB. La Ley 66-97 ordena 4% del PIB o 16% del gasto público. Cortes: 1997, 2012–2013, 2020, 2025.
 - **Notas:** La cronología importa porque corrige dos relatos. Uno dice que el 4% nunca existió: falso, se asignó por primera vez en el presupuesto 2013. Otro dice que ya se cumplió: falso, solo en 2020, cuando el PIB se desplomó por la pandemia. En 2025 se ejecutó 3.89%.
 
-### 08 · El 4% solo se cumplió en 2020
+### 09 · El 4% solo se cumplió en 2020
 
 - **Tecla:** `%` · **Tipo:** `line` · **Duración:** 55 s
 - **Objetivo:** Mostrar la serie completa del gasto educativo como % del PIB y desmontar la idea de que el 4% se sostuvo.
@@ -159,7 +171,7 @@
 - **Footnote:** Fuente: MINERD, Informe sobre Eficiencia del Gasto Educativo 2013–2025. Gasto del MINERD como % del PIB nominal. Corte: 2025.
 - **Notas:** La serie es plana alrededor de 3.6%–3.9%, con un solo pico en 2020. Ese pico no fue un esfuerzo fiscal: el PIB cayó 12.8% y el cociente subió. Si se mira el nivel de ejecución, el 4% nunca se sostuvo. La ley tiene 29 años; el cumplimiento, un año.
 
-### 09 · 29 años, una vez
+### 10 · 29 años, una vez
 
 - **Tecla:** `3` · **Tipo:** `metrics` · **Duración:** 40 s
 - **Objetivo:** Resumir la promesa incumplida en cuatro cifras.
@@ -173,7 +185,7 @@
 - **Footnote:** RD$49,493M no ejecutados entre 2013 y 2024 (MINERD, Índice de Ejecución Presupuestaria). Corte: 2024.
 - **Notas:** Cuatro cifras ordenan la historia: la ley es de 1997; solo un año se llegó al 4%; en 2025 se ejecutó 3.89%; y entre 2013 y 2024 quedaron RD$49,493M sin ejecutar. El problema no es solo cuánto se asigna, sino cuánto se ejecuta y qué se compra con eso.
 
-### 10 · ¿Para eso fue el 4%?
+### 11 · ¿Para eso fue el 4%?
 
 - **Tecla:** `!` · **Tipo:** `panel` · **Duración:** 35 s
 - **Objetivo:** Confrontar el hito del gasto con el resultado: más dinero no compró más aprendizaje.
@@ -186,7 +198,7 @@
 - **Footnote:** Gasto: MINERD, 2013–2025. PISA 2025: RD 339 en matemática; 91% por debajo del nivel 2. OCDE: 463.
 - **Notas:** Esta es la bisagra del deck. El 4% fue una promesa de recursos, no de resultados. Se gastó más, se pagó mejor y el aprendizaje no se movió al ritmo del gasto. La pregunta no es si el 4% fue necesario: es para qué se usó.
 
-### 11 · Once años para 11 puntos
+### 12 · Once años para 11 puntos
 
 - **Tecla:** `z` · **Tipo:** `line` · **Duración:** 50 s
 - **Objetivo:** Mostrar la evolución de PISA desde 2015 y la lentitud del avance en matemática.
@@ -199,7 +211,7 @@
 - **Footnote:** Fuente: OCDE, PISA 2015–2025. Puntajes de República Dominicana. Corte: 2025.
 - **Notas:** En once años, matemática subió 11.3 puntos: de 327.7 a 339. Lectura está 11.7 puntos por debajo de 2015. Ciencias subió 29.4, pero desde una base muy baja. A este ritmo, cerrar la brecha con la OCDE tomaría décadas, no un período de gobierno.
 
-### 12 · 9 de cada 10 no llegan al mínimo
+### 13 · 9 de cada 10 no llegan al mínimo
 
 - **Tecla:** `0` · **Tipo:** `hbars` · **Duración:** 40 s
 - **Objetivo:** Cuantificar la proporción de estudiantes por debajo del nivel mínimo de competencia en PISA 2025.
@@ -213,7 +225,7 @@
 - **Footnote:** Fuente: OCDE, PISA 2025. Nivel 2 es el mínimo para usar lo aprendido en situaciones reales. Corte: 2025.
 - **Notas:** El dato más duro no es el promedio: es la distribución. 91% de los estudiantes dominicanos no alcanza el nivel 2 en matemática; 77% en lectura; 74% en ciencias. Eso significa que la mayoría no puede usar lo aprendido para resolver problemas cotidianos.
 
-### 13 · La prueba nacional confirma el 6%
+### 14 · La prueba nacional confirma el 6%
 
 - **Tecla:** `e` · **Tipo:** `hbars` · **Duración:** 40 s
 - **Objetivo:** Confirmar con la evaluación nacional lo que PISA muestra: el aprendizaje satisfactorio es excepcional, no la regla.
@@ -229,7 +241,7 @@
 
 ## Acto · El costo y el aula
 
-### 14 · El promedio esconde la brecha
+### 15 · El promedio esconde la brecha
 
 - **Tecla:** `$` · **Tipo:** `hbars` · **Duración:** 50 s
 - **Objetivo:** Mostrar que el costo promedio es una media simple y que el costo por nivel varía casi 64%.
@@ -243,7 +255,7 @@
 - **Footnote:** Fuente: MINERD, costo educativo 2025 (promedio simple de inicial, primaria y secundaria). Corte: 2025.
 - **Notas:** El dato central no es una tarifa única: es un promedio simple. Primaria cuesta RD$175,625 por estudiante; inicial, RD$106,867; secundaria, RD$110,661. La brecha entre inicial y primaria es RD$68,758 al año, casi 64% más. Cualquier discusión que use solo el promedio esconde esa diferencia.
 
-### 15 · Casi todo es gasto corriente
+### 16 · Casi todo es gasto corriente
 
 - **Tecla:** `#` · **Tipo:** `sharebar` · **Duración:** 45 s
 - **Objetivo:** Mostrar la rigidez del presupuesto: 90.8% opera y solo 9.2% puede invertir.
@@ -256,7 +268,7 @@
 - **Footnote:** Fuente: Ley 99-25 (presupuesto aprobado 2026). Corriente RD$301,553.6M; capital RD$30,477.0M.
 - **Notas:** El presupuesto 2026 aprobado es RD$332,030.6M. De eso, RD$301,553.6M (90.8%) es gasto corriente y RD$30,477.0M (9.2%) es capital. La inversión no es cero, pero el margen es estrecho: menos de 10 centavos de cada peso. Eso explica por qué cambiar la planta física es tan difícil.
 
-### 16 · La nómina se lleva 55.7%
+### 17 · La nómina se lleva 55.7%
 
 - **Tecla:** `@` · **Tipo:** `hbars` · **Duración:** 55 s
 - **Objetivo:** Descomponer el gasto por objeto y mostrar el peso de las remuneraciones.
@@ -270,7 +282,7 @@
 - **Footnote:** Fuente: DIGEPRES, clasificación por objeto del gasto 2026. Remuneraciones RD$184,995.4M; transferencias RD$56,919.4M; servicios RD$48,761.2M; capital RD$30,477.0M; materiales RD$10,877.5M.
 - **Notas:** Por objeto del gasto: remuneraciones RD$184,995.4M (55.7%), transferencias corrientes RD$56,919.4M (17.1%), servicios RD$48,761.2M (14.7%), capital RD$30,477.0M (9.2%), materiales RD$10,877.5M (3.3%). La nómina es el centro del costo y también el principal límite para reasignar.
 
-### 17 · El costo se explica por la nómina
+### 18 · El costo se explica por la nómina
 
 - **Tecla:** `&` · **Tipo:** `waterfall` · **Duración:** 55 s
 - **Objetivo:** Traducir la estructura porcentual a pesos por estudiante mediante una cascada.
@@ -284,7 +296,7 @@
 - **Footnote:** Fuente: DIGEPRES (objeto 2026); MINERD (costo 2025). Anatomía calculada aplicando la participación oficial del gasto al costo promedio.
 - **Notas:** Anatomía: aplicamos la participación de cada objeto del gasto 2026 al costo promedio 2025. Personal RD$73,017; transferencias RD$22,466; servicios RD$19,246; capital RD$12,029; materiales RD$4,293. Suma RD$131,051. Es una descomposición analítica, no una contabilidad por estudiante.
 
-### 18 · RD paga más que Chile y aprende menos
+### 19 · RD paga más que Chile y aprende menos
 
 - **Tecla:** `*` · **Tipo:** `table` · **Duración:** 60 s
 - **Objetivo:** Comparar salario docente y resultado PISA en cinco países de la región.
@@ -299,7 +311,7 @@
 - **Footnote:** Salario promedio docente 2022 en USD corrientes (MINERD, vía Acento). PISA matemática 2022 (OCDE). Sin ajuste PPP ni carga horaria: la comparación es indicativa.
 - **Notas:** Esta tabla rompe el relato de que el problema es solo salarial. RD paga 74% más que Chile y obtiene 73 puntos menos en PISA matemática. Costa Rica, Perú y Uruguay pagan más y obtienen más; Chile paga mucho menos y obtiene más. El salario importa, pero no explica solo el aprendizaje.
 
-### 19 · El salario subió; PISA no
+### 20 · El salario subió; PISA no
 
 - **Tecla:** `l` · **Tipo:** `line` · **Duración:** 50 s
 - **Objetivo:** Mostrar que el salario docente creció de forma sostenida mientras el aprendizaje se estancó.
@@ -312,7 +324,7 @@
 - **Footnote:** Fuente: MINERD, IIEE 2025 e histórico salarial 1996–2024. Salario promedio docente de aula, RD$ corrientes. Corte: 2025.
 - **Notas:** El salario nominal se duplicó en poco más de una década. En términos reales, primaria creció 84% entre 2014 y 2024. Eso no es un fracaso salarial: es un avance. El problema es que ese avance no se tradujo en aprendizaje. La conclusión no es pagar menos; es exigir que el aumento venga con evaluación y con clases.
 
-### 20 · El sueldo se va 73.6% en la canasta
+### 21 · El sueldo se va 73.6% en la canasta
 
 - **Tecla:** `(` · **Tipo:** `donut` · **Duración:** 45 s
 - **Objetivo:** Aterrizar el salario docente en el costo de vida: cuánto queda después de la canasta básica.
@@ -326,7 +338,7 @@
 - **Footnote:** Salario: promedio simple de primaria RD$66,508 y secundaria RD$62,598 (MINERD, 2025). Canasta: RD$47,534.46 en septiembre de 2025 (BCRD, vía Diario Libre).
 - **Notas:** El salario promedio docente cubre 1.36 canastas: RD$47,534 de RD$64,553, o 73.6%. Quedan RD$17,019 al mes para todo lo demás. La demanda salarial es real. Lo que no es real es que el niño tenga que pagarla con el calendario.
 
-### 21 · Cuatro cifras del bolsillo docente
+### 22 · Cuatro cifras del bolsillo docente
 
 - **Tecla:** `)` · **Tipo:** `metrics` · **Duración:** 40 s
 - **Objetivo:** Resumir la relación salario–canasta en cuatro KPI.
@@ -342,7 +354,7 @@
 
 ## Acto · El secuestro del aula
 
-### 22 · La ADP tiene secuestrados a 2 millones de niños
+### 23 · La ADP tiene secuestrados a 2 millones de niños
 
 - **Tecla:** `-` · **Tipo:** `panel` · **Duración:** 40 s
 - **Objetivo:** Dimensionar el costo humano del paro: no es un conflicto gremial abstracto, son 2 millones de estudiantes.
@@ -355,7 +367,7 @@
 - **Footnote:** Matrícula pública 2025–26 y docentes: MINERD (143,913). Centros públicos 2024–25: Anuario MINERD. Días afectados: EDUCA 2025–26.
 - **Notas:** Esta lámina nombra el costo humano. No son 2 millones de expedientes: son 2,062,061 niños y adolescentes. 7,807 centros públicos. 143,913 docentes. Y uno de cada tres días del calendario tuvo algún centro sin docencia. La ADP no secuestra personas: secuestra el calendario.
 
-### 23 · El monitor de EDUCA
+### 24 · El monitor de EDUCA
 
 - **Tecla:** `_` · **Tipo:** `metrics` · **Duración:** 50 s
 - **Objetivo:** Presentar las cifras del monitoreo de paros 2025–26 con su alcance y su disputa metodológica.
@@ -369,7 +381,7 @@
 - **Footnote:** Fuente: EDUCA, Monitor Económico de Suspensión de Clases, jun 2026. Calendario 2025–26: 191 días y 1,528 horas (Diario Libre). La ADP disputa la metodología.
 - **Notas:** El monitor de EDUCA registra 55 llamados, 61 días afectados, 1,384 horas acumuladas y 7,921 centros. El calendario tiene 191 días: 61 es 31.9%. La ADP disputa la metodología y dice que no convocó huelga nacional en tres años. Ambas cosas pueden ser ciertas: los paros son locales y se suman.
 
-### 24 · Uno de cada tres días sin clases
+### 25 · Uno de cada tres días sin clases
 
 - **Tecla:** `+` · **Tipo:** `donut` · **Duración:** 40 s
 - **Objetivo:** Traducir los días afectados a una proporción comprensible del calendario escolar.
@@ -383,7 +395,7 @@
 - **Footnote:** Fuente: EDUCA (61 días) y calendario 2025–26 de 191 días (Diario Libre). La ADP cuestiona el cálculo.
 - **Notas:** No es un paro nacional continuo. Es una suma de paros locales y asambleas que, al final, cubren uno de cada tres días del calendario. Esa es la diferencia entre un conflicto gremial y una pérdida sistémica: la pérdida se reparte, pero no se recupera.
 
-### 25 · El paro costó RD$4,471 millones
+### 26 · El paro costó RD$4,471 millones
 
 - **Tecla:** `[` · **Tipo:** `metrics` · **Duración:** 50 s
 - **Objetivo:** Cuantificar el costo económico del paro y aterrizarlo por estudiante.
@@ -397,7 +409,7 @@
 - **Footnote:** Costo por día y acumulado: EDUCA. Cálculo por estudiante: RD$4,471M / 2,062,061. No incluye el aprendizaje no recuperado.
 - **Notas:** EDUCA estima RD$883M por día de paro nacional y RD$4,471M acumulados: unos 5.06 días nacionales equivalentes. Dividido entre 2,062,061 estudiantes, son RD$2,168 por estudiante. La ADP disputa la metodología, y es válido discutirla. Lo que no se puede discutir es que las horas no se reponen.
 
-### 26 · El paro no es solo dominicano
+### 27 · El paro no es solo dominicano
 
 - **Tecla:** `{` · **Tipo:** `table` · **Duración:** 65 s
 - **Objetivo:** Comparar episodios recientes de paros docentes en la región y mostrar que el fenómeno no es exclusivo de RD.
@@ -412,7 +424,7 @@
 - **Footnote:** Episodios documentados, no una base homogénea. Cada país mide y convoca distinto. Cortes: 2023–2026.
 - **Notas:** La comparación no es para consuelo: es para mostrar que el paro docente es un patrón regional. México llegó a 12 días en Oaxaca; Chile convocó un paro indefinido; Colombia y Uruguay hicieron paros de uno y 24 horas; El Salvador protestó sin paro nacional; Costa Rica negoció en mesa. RD se distingue por la frecuencia y por la falta de reposición.
 
-### 27 · Anatomía de un paro
+### 28 · Anatomía de un paro
 
 - **Tecla:** `}` · **Tipo:** `stack` · **Duración:** 45 s
 - **Objetivo:** Descomponer el paro en cuatro capas: llamado, suspensión, reposición y pérdida.
@@ -425,7 +437,7 @@
 - **Footnote:** Fuente: EDUCA (2026) y Diario Libre (2025). La ADP afirma que no convocó huelga nacional en tres años.
 - **Notas:** El paro no es un evento único: es una cadena. Alguien convoca; el centro suspende; nadie repone; el estudiante pierde. La capa roja es la que importa: la pérdida. La ADP dice que no convocó huelga nacional en tres años. Aun así, el aula se suspende y el calendario no se recupera.
 
-### 28 · La demanda puede ser justa. El método no.
+### 29 · La demanda puede ser justa. El método no.
 
 - **Tecla:** `:` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Separar la legitimidad de la demanda de la legitimidad del método.
@@ -438,7 +450,7 @@
 
 ## Acto · ¿Quién tiene la culpa?
 
-### 29 · ¿Quién decide las clases?
+### 30 · ¿Quién decide las clases?
 
 - **Tecla:** `"` · **Tipo:** `panel` · **Duración:** 40 s
 - **Objetivo:** Responder la pregunta central de responsabilidad: el estudiante no decide, el docente acata, la ADP convoca.
@@ -451,7 +463,7 @@
 - **Footnote:** El estudiante no convoca. El docente acata. La ADP decide el calendario.
 - **Notas:** La pregunta es tramposa si se plantea como estudiante contra profesor. El estudiante no tiene poder de convocatoria; el docente acata una decisión gremial; la ADP y sus seccionales convocan. La responsabilidad es de quien controla el calendario.
 
-### 30 · La culpa no es del niño
+### 31 · La culpa no es del niño
 
 - **Tecla:** `<` · **Tipo:** `table` · **Duración:** 60 s
 - **Objetivo:** Asignar poder y responsabilidad por actor para evitar la culpa difusa.
@@ -466,7 +478,7 @@
 - **Footnote:** Poder y responsabilidad por actor. La ADP es la única con capacidad de convocar y suspender docencia a escala nacional.
 - **Notas:** Esta tabla evita la culpa difusa. El estudiante no decide. El docente tiene poder en el aula, no sobre el calendario nacional. La ADP convoca y suspende. El MINERD fija el calendario y ejecuta el presupuesto. Las familias exigen. La responsabilidad principal es de quien puede suspender y no reponer.
 
-### 31 · La brecha no se cerró. Quedan 124 puntos
+### 32 · La brecha no se cerró. Quedan 124 puntos
 
 - **Tecla:** `>` · **Tipo:** `bars` · **Duración:** 45 s
 - **Objetivo:** Comparar PISA 2025 de RD con la OCDE en las tres materias y dimensionar la brecha.
@@ -480,7 +492,7 @@
 - **Footnote:** Fuente: OCDE, PISA 2025. Promedios OCDE: matemática 463; lectura 461; ciencias 482. Corte: 2025.
 - **Notas:** La brecha con la OCDE no se cerró: en matemática es de 124 puntos (339 vs 463); en lectura, 115; en ciencias, 121. RD está 27% por debajo de la OCDE en matemática. No es un problema de un año: es el resultado acumulado de un sistema que no produce aprendizaje al ritmo del gasto.
 
-### 32 · El paro golpea a 1.4 millones
+### 33 · El paro golpea a 1.4 millones
 
 - **Tecla:** `?` · **Tipo:** `metrics` · **Duración:** 45 s
 - **Objetivo:** Mostrar el sesgo social del paro: afecta más a los estudiantes pobres y a las regiones más vulnerables.
@@ -494,7 +506,7 @@
 - **Footnote:** Fenapmaes: 1.4M estudiantes y 4,800 centros en el primer cuatrimestre 2024–25. Provincias con paros 2025: Duarte, Monseñor Nouel, Azua, Santo Domingo, San Juan, Tenares, San Pedro de Macorís y Barahona.
 - **Notas:** El paro no afecta igual a todos. Fenapmaes registró 1.4 millones de estudiantes y 4,800 centros afectados en el primer cuatrimestre de 2024–25. Las regiones del sur, las más pobres, fueron las más afectadas. El que tiene recursos paga tutoría; el que no, pierde el año.
 
-### 33 · La educación es un derecho fundamental
+### 34 · La educación es un derecho fundamental
 
 - **Tecla:** `/` · **Tipo:** `panel` · **Duración:** 35 s
 - **Objetivo:** Encuadrar el paro como una suspensión de un derecho fundamental, no como un conflicto laboral más.
@@ -507,7 +519,7 @@
 - **Footnote:** MINERD, 4 de marzo de 2026: los paros 'vulneran el derecho fundamental a la educación'. Calendario: 191 días y 1,528 horas.
 - **Notas:** La educación no es un servicio opcional: es un derecho fundamental. Cuando se suspende el aula, se suspende el derecho. El propio MINERD lo dijo en marzo de 2026: los paros vulneran el derecho fundamental a la educación. El problema es que decirlo no basta: hay que garantizar el calendario.
 
-### 34 · La ADP debe desaparecer
+### 35 · La ADP debe desaparecer
 
 - **Tecla:** `;` · **Tipo:** `panel` · **Duración:** 45 s
 - **Objetivo:** Formular la tesis central del deck: no se propone eliminar la demanda docente, sino el método que usa el calendario como rehén.
@@ -522,7 +534,7 @@
 
 ## Acto · Decisión y cierre
 
-### 35 · Tres reglas para salir del conflicto
+### 36 · Tres reglas para salir del conflicto
 
 - **Tecla:** `.` · **Tipo:** `metrics` · **Duración:** 45 s
 - **Objetivo:** Convertir la tesis en una prescripción concreta y verificable.
@@ -536,7 +548,7 @@
 - **Footnote:** Propuesta Racionalítico: protesta fuera del horario lectivo, servicio mínimo y reposición obligatoria.
 - **Notas:** La salida no es prohibir la protesta: es sacarla del horario del niño. Tres reglas: negociar en sábado; garantizar servicio mínimo con aula abierta; reponer cada hora perdida con un calendario público. Si la demanda es justa, el método no puede costarle el año al estudiante.
 
-### 36 · Si la demanda es justa, que no la pague el niño
+### 37 · Si la demanda es justa, que no la pague el niño
 
 - **Tecla:** `'` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Cerrar la argumentación con una regla moral simple: el costo del conflicto no lo paga el estudiante.
@@ -549,7 +561,7 @@
 
 ## Acto · Cierre
 
-### 37 · Piensa, verifica, decide
+### 38 · Piensa, verifica, decide
 
 - **Tecla:** `c` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Cerrar con la prescripción de marca.
@@ -563,7 +575,7 @@
 
 ## Acto · Decisión y cierre
 
-### 38 · Racionalítico
+### 39 · Racionalítico
 
 - **Tecla:** `k` · **Tipo:** `closing` · **Duración:** 15 s
 - **Objetivo:** Cierre de marca Racionalítico con el wordmark completo.
@@ -573,7 +585,7 @@
 - **Animación:** Entrada estándar.
 - **Fuente:** —
 
-### 39 · Fuentes
+### 40 · Fuentes
 
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 25 s
 - **Objetivo:** Listar las fuentes primarias, sus cortes y la promesa de trazabilidad.

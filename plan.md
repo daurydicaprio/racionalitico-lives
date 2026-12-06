@@ -78,7 +78,7 @@
 - [x] Documentar `references/legibilidad.md` y `references/bitacora-estilo.md`.
 - [x] Actualizar `SKILL.md`, `AGENTS.md`, `deck-spec.md` y `design-system.md`
   con el piso de 12 px, la prohibición de kickers y la regla de evolución.
-- [x] Decisión sobre `001`: sigue canónico. Es la fuente del shell y sus 47
+- [x] Decisión sobre `001`: sigue canónico. Es la fuente del shell y sus 54
   láminas tienen composiciones a mano que el renderer aún no cubre (grifo/balde,
   mapa, matriz de puntos, cascada, factura). Se convertirá cuando esas cinco
   composiciones tengan renderer estable y el build reproduzca el HTML sin
@@ -87,9 +87,10 @@
 
 ## Fase 9 — Futuro (pendiente)
 
-- [ ] **Rediseñar el índice del sitio** (`site/index.html`, `build-site.mjs`).
-  El índice actual es funcional, no definitivo: falta jerarquía visual,
-  portadas, estados y una navegación pensada para crecer.
+- [x] **Rediseñar el índice del sitio** (`site/index.html`, `build-site.mjs`).
+  Índice editorial en oscuro/claro con tarjetas, miniatura de la primera lámina,
+  número, período, estado y navegación mínima. Las miniaturas se versionan en
+  `assets/thumbs/` y se generan con `npm run thumbs:build`.
 - [ ] **Mover el sitio a un subdominio propio** (p. ej.
   `lives.racionalitico.com`): `CNAME`, DNS, y actualizar `homepage`, README,
   workflows y URLs canónicas. Mientras tanto, GitHub Pages es la URL
@@ -103,11 +104,27 @@
   este, costas y penínsulas. Debe regenerarse desde Natural Earth y consumirse
   desde `assets/shared/` sin duplicar paths.
 
+## Fase 10 — Sistema (en curso)
+
+- [x] Índice editorial con miniaturas de la primera lámina.
+- [ ] **Deck 000 — Sistema.** Presentación pública y breve que explica el
+  método, los gráficos, los componentes, el color y la réplica en otro proyecto.
+- [x] **Biblioteca de iconos SVG.** 30 iconos de línea 24×24 en comida,
+  energía y economía; `currentColor`, manifiesto, sprite, preview y
+  `npm run icons:build`. Los iconos se inyectan en el deck como símbolos.
+- [x] **Herramientas de contexto.** `deck:context` y `deck:find` para editar
+  una lámina sin releer el HTML completo. `CONTEXT.md` queda como resumen
+  opcional por deck.
+- [ ] **Migrar 002–007 a la base del 001.** Misma estructura, mismos patrones,
+  mismos criterios de QA.
+
 ## Criterios de cierre
 
 - [x] `npm run repo:check` pasa.
+- [x] `npm run icons:build -- --check` valida los 30 iconos.
 - [x] `npm run deck:all` construye y valida los decks generados.
 - [x] `npm run deck:check -- 001` valida el canónico.
-- [x] `npm run site:build` genera el índice.
-- [x] Los cinco decks abren desde GitHub Pages.
+- [x] `npm run thumbs:build` genera las miniaturas.
+- [x] `npm run site:build` genera el índice y copia las miniaturas.
+- [x] Los siete decks abren desde GitHub Pages.
 - [x] No hay PDFs, `.qa/` ni `site/` en el historial de git.

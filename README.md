@@ -15,12 +15,12 @@ emisión.
 
 | # | Deck | Estado | Láminas | Período |
 |---|---|---|---|---|
-| 001 | [Sector Eléctrico RD](decks/001-sector-electrico/) | En revisión | 47 | 2019–2026 |
+| 001 | [Sector Eléctrico RD](decks/001-sector-electrico/) | En revisión | 54 | 2019–2026 |
 | 002 | [Combustibles RD](decks/002-combustibles-en-rd/) | En revisión | 32 | 2019–2026 |
 | 003 | [El costo real del estudiante público](decks/003-costo-estudiante-rd/) | En revisión | 39 | 2025–2026 |
 | 004 | [Economía y Deuda RD](decks/004-economia-y-deuda-rd/) | En revisión | 26 | 2000–2026 |
 | 005 | [Muertes por acción policial RD](decks/005-muertes-accion-policial-rd/) | En revisión | 31 | 2000–20 nov 2026 |
-| 006 | [Corrupción RD](decks/006-corrupcion-rd/) | Borrador | 34 | 2020–3 dic 2026 |
+| 006 | [Corrupción RD](decks/006-corrupcion-rd/) | En revisión | 34 | 2020–3 dic 2026 |
 | 007 | [Publicidad estatal y Metro RD](decks/007-publicidad-y-metro-rd/) | En revisión | 30 | 2016–2026 |
 
 Cada deck vive en `decks/<NNN>-<slug>/`. La fuente de verdad de un deck
@@ -43,7 +43,10 @@ racionalitico-lives/
 ├── decks/                 # un directorio por deck, numerado
 ├── assets/
 │   ├── brand/             # logos, isotipos, wordmarks
-│   └── shared/            # mapas e iconos reutilizables
+│   ├── charts/            # plantillas SVG de gráficos
+│   ├── icons/             # 30 iconos SVG 24×24 (comida, energía, economía)
+│   ├── shared/            # mapas y recursos reutilizables
+│   └── thumbs/            # miniaturas del índice (WebP versionado)
 ├── docs/                  # estructura, ciclo de vida, títulos, publicación
 ├── .opencode/skills/      # skills del proyecto
 ├── AGENTS.md              # reglas para agentes
@@ -61,6 +64,8 @@ npm run deck:new -- 006-slug "Título" --period "2026–2027"
 npm run deck:build -- 002
 npm run deck:check -- 002
 npm run deck:qa -- 002 --shots 1,4
+npm run deck:context -- 001 --slides 14,31
+npm run deck:find -- 001 "subsidio"
 npm run title:audit -- 002
 npm run legibility:audit -- 002 --include-svg
 npm run deck:issue -- 002 --date 2026-12-10 --platform YouTube
@@ -68,6 +73,8 @@ npm run deck:revise -- 002 --note "Ajuste de cifra" --slides 14
 npm run deck:all
 npm run repo:check
 npm run title:audit
+npm run icons:build               # valida y regenera sprite + catálogo
+npm run thumbs:build -- --force   # regenera miniaturas (requiere Chromium)
 npm run site:build
 ```
 

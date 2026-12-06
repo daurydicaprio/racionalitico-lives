@@ -5,7 +5,7 @@
 
 - **Deck:** 001
 - **Estado:** En revisión
-- **Versión:** 0.9.4
+- **Versión:** 0.9.12
 - **Emisión:** Emisión por definir
 
 | Fecha | Tipo | Versión | Detalle | Láminas |
@@ -16,6 +16,14 @@
 | 2026-12-04 | revision | 0.9.2 | Comparación regional (tarifa, ingreso, pérdidas y apagones), contrafactual de cobranza y lámina de inversión en refinería. Factura 26 con total animado en rojo. Unificación de cifras de refinería y reajuste de 46 a 50 láminas. | 26, 27, 28, 29, 32, 33, 41, 44, 50 |
 | 2026-12-04 | revision | 0.9.3 | Panel 19 con versión clara invertida y métricas unificadas; corrección de fechas de la emergencia; cronología del caso Odebrecht; acento en el título 25; encabezado centrado en la factura 26; tabla de la factura de 355 kWh y energía activa vs. RD en la 27. | 19, 23, 25, 26, 27 |
 | 2026-12-05 | revision | 0.9.4 | Títulos sin punto final en las 38 láminas que lo tenían; títulos centrados en 10 y 18, con bajada descriptiva en 10; jerarquía de título y bajada en una línea en 23 y 25; corte del timeline 18 separado del hito U1; receta de panel invertible guardada en la skill. | 10, 18, 19, 23, 25 |
+| 2026-12-05 | revision | 0.9.5 | Comparación regional ampliada a 15 países con salario medio (OIT/ILOSTAT) y PIB per cápita 2026 (FMI); peso en el salario recalculado; Venezuela excluida por falta de salario comparable. | 27 |
+| 2026-12-05 | revision | 0.9.6 | Lámina 27: columna de PIB país 2026 (FMI) junto al PIB per cápita; energía de 355 kWh en RD$ primero y US$ después, en tamaño menor y más opaco. | 27 |
+| 2026-12-05 | revision | 0.9.7 | Lámina 27: factura total real de RD (0.138, RD$2,950, US$49.04, 10.1%) y Vs. RD recalculado contra US$49.04; nuevo titular y remate con el costo sin subsidio. Nueva lámina 28 sobre contexto metodológico (perfil de consumo, umbral de 700 kWh, tarifa ≠ servicio). | 27, 28 |
+| 2026-12-05 | revision | 0.9.8 | Corrección de la serie de pérdidas contra el MEM de agosto 2026: 39.2% de energía y 42.0% de caja en 2026; 29.6% y 36.8% en 2019/2020; 41.0% en 2025. Se recalcularon costo real (26.0¢), cascada de pérdidas (RD$53.2B) y todas las láminas afectadas. Se insertaron tres láminas tras la matriz: Punta Catalina, herencia de agosto 2020 y balance 2020–2026. Deck de 54 láminas con teclas q, r y k. | 9, 10, 14, 20, 23, 24, 25, 28, 33, 38, 41, 48 |
+| 2026-12-06 | revision | 0.9.9 | Pulido visual: título centrado en la 14; lámina 31 rehecha con tres tarjetas de una línea y detalle al pie; donut de la 37 sin rotación CSS; titular completo en la 41; animación de la 47 sin escalar los iconos; remate de una línea en la 50. Sin cambios de cifras. | 14, 31, 37, 41, 47, 50 |
+| 2026-12-06 | correction | 0.9.10 | Nueva lámina constante 04 «¿Qué es la verdad?» después de Método: perspectivismo de Nietzsche, humildad ante el dato e invitación a verificar y decidir. Se renumeraron las láminas 04–54 a 05–55 y el deck pasó a 55 láminas. | 4 |
+| 2026-12-06 | correction | 0.9.11 | Copy ampliado de la lámina 04 «¿Qué es la verdad?»: el dato no habla por sí solo y toda cifra lleva una interpretación previa. Margen vertical seguro e igualitario en todas las láminas; la 31 se compacta para no invadir el topbar. | 4, 31 |
+| 2026-12-06 | correction | 0.9.12 | Timeline 19 sin solape: etiquetas cortas «Unidad 1» y «Unidad 2», sin «CORTE». Lámina 34 rehecha como comparación de pérdida total 2019/2020/2026 con gobierno, abastecimiento y cuatro choques externos; remate de culpa compartida sin la frase partidaria. | 19, 34 |
 
 ## Convención de versiones
 

@@ -8,11 +8,12 @@ edita ni se copia a mano para crear otro tema**. El pipeline extrae su shell
 > Los comandos de esta guía se ejecutan desde la raíz del proyecto
 > `racionalitico-lives/`.
 >
-> **Vigencia (dic 2026):** el deck canónico tiene **50 láminas** y 6 actos. El
+> **Vigencia (dic 2026):** el deck canónico tiene **54 láminas** y 6 actos. El
 > blueprint de §3 es la **base reutilizable**; el canónico añade el segmento
-> Toy' Jalto + posverdad (04–06), el ejemplo kW/kWh (08) y las láminas de
-> comparación regional, contrafactual y refinería (27–29, 33). Al replicar, usa
-> el blueprint como esqueleto y ajusta el conteo en `deck.json`.
+> Toy' Jalto + posverdad (04–06), el ejemplo kW/kWh (08), el balance de gestión
+> 2020–2026 (23–25) y las láminas de comparación regional, contrafactual y
+> refinería (30, 33, 36–37). Al replicar, usa el blueprint como esqueleto y
+> ajusta el conteo en `deck.json`.
 
 ## 0. Ruta del pipeline
 
@@ -81,7 +82,7 @@ npm run deck:new -- sector-<tema> "Racionalítico — <Tema> RD (<período>)" \
 ```
 El scaffolder crea `decks/00X-<slug>/deck.json` con 9 láminas de arranque,
 metadata de ciclo de vida, `data/`, `README.md` y construye un primer HTML.
-**No** copia las 50 láminas del canónico.
+**No** copia las 54 láminas del canónico.
 
 A partir de aquí, el HTML es un artefacto: se regenera, no se edita.
 
@@ -199,9 +200,9 @@ fusiona o se elimina, y crear la lámina correspondiente en `slides`.
 - **32–36 láminas:** fusionar 08+09, 15+16, 21+22, 28+29, 36+37; retirar una
   capa de contexto. La metáfora física (08) puede caer si el tema no tiene un
   porcentaje central.
-- **50 láminas:** deck canónico actual (incluye Toy' Jalto + posverdad 04–06, el ejemplo
-  kW/kWh 08). Es el objetivo de referencia.
-- **48–52 láminas:** separar la tabla maestra en dos, abrir la matriz en dos
+- **54 láminas:** deck canónico actual (incluye Toy' Jalto + posverdad 04–06, el
+  ejemplo kW/kWh 08 y el balance de gestión 23–25). Es el objetivo de referencia.
+- **52–56 láminas:** separar la tabla maestra en dos, abrir la matriz en dos
   láminas y dar una lámina propia a cada combustible.
 - **Formato corto (12–15):** conservar 01, 02, 07, 08, 09, 11, 14, 19, 26, 33,
   34, 35, 41, 42, 43, 45.
@@ -243,7 +244,7 @@ Con el pipeline, casi todo se recalcula solo. Aun así, verifica:
 **No hacer**
 
 - Editar el HTML generado a mano (se pierde en el próximo build).
-- Copiar las 50 láminas del canónico a un deck nuevo.
+- Copiar las 54 láminas del canónico a un deck nuevo.
 - Cargar fuentes/imágenes desde CDN.
 - Duplicar CSS por tema.
 - Publicar una cifra que no esté en `sources` o en un footnote.

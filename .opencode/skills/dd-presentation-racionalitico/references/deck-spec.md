@@ -142,7 +142,7 @@ Campos comunes:
 
 ### 2.1 Apertura fija y patrón de lectura
 
-Las primeras seis láminas son la introducción del autor y no cambian entre
+Las primeras siete láminas son la introducción del autor y no cambian entre
 decks, salvo la portada:
 
 | # | `key` | Tipo | Contenido fijo |
@@ -150,14 +150,17 @@ decks, salvo la portada:
 | 01 | `1` | `cover` | Tema y período del deck. |
 | 02 | `2` | `thesis` | “El dato vence al relato.” Texto izquierda, logo derecha. |
 | 03 | `~` | `statement` | “Un relato se repite. Un dato se verifica. El dato vence al relato.” |
-| 04 | `¬` | `toy` (`manifesto`) | Toy' Jalto + cuatro líneas + lockup. |
-| 05 | `§` | `toy` (`lie`) | La mentira colectiva + tres pasos. |
-| 06 | `j` | `toy` (`posttruth`) | La posverdad + tres cifras. |
+| 04 | `¿` | `truth` | “¿Qué es la verdad?” + línea grande + Nietzsche + remate. |
+| 05 | `¬` | `toy` (`manifesto`) | Toy' Jalto + cuatro líneas + lockup. |
+| 06 | `§` | `toy` (`lie`) | La mentira colectiva + tres pasos. |
+| 07 | `j` | `toy` (`posttruth`) | La posverdad + tres cifras. |
 
 Reglas duras:
 
-- 02–06 se copian verbatim; no se rediseñan ni se adaptan al tema.
-- La 02–06 no lleva `footnote`, `stmt-foot`, kicker ni microcopy. La 01 no
+- 02–07 se copian verbatim; no se rediseñan ni se adaptan al tema.
+- La 04 lleva el copy canónico de la verdad y cita a Nietzsche en el pie;
+  `check-deck.mjs` lo exige.
+- La 02–07 no lleva `footnote`, `stmt-foot`, kicker ni microcopy. La 01 no
   lleva `footnote`: solo tema y período; si el dato de portada importa, va en el
   subtítulo o en una lámina de datos.
 - Patrón de contenido: **titular → una bajada → datos → footnote**. La bajada
@@ -238,6 +241,33 @@ Panel de acento a sangre con líneas y métricas.
   }
 }
 ```
+
+### 3.4b `truth`
+
+Lámina constante de todas las presentaciones: recuerda que toda cifra tiene un
+marco y que el objetivo es investigar, comparar y decidir, no ganar la
+discusión. Es un panel de acento a sangre completa (`.slide--truth`), con
+comilla tipográfica de marca de agua y cita al pie.
+
+```json
+{
+  "type": "truth",
+  "copy": {
+    "title": "¿Qué es la verdad?",
+    "quote": "No hay hechos sin mirada.",
+    "body": "Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.",
+    "close": "Verifica, compara y decide.",
+    "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
+  }
+}
+```
+
+- `quote` es la línea grande; `body` la explicación; `close` el remate.
+- El copy es canónico: no se adapta al tema ni se acorta. `check-deck.mjs`
+  valida `quote`, `body`, `close` y la cita a Nietzsche.
+- Va en la posición 04, después de Método y antes de Toy' Jalto.
+- En oscuro es rojo con tinta negra; en claro es negro con tinta blanca. El
+  chrome se invierte con `body.on-accent`.
 
 ### 3.5 `metrics`
 
@@ -989,9 +1019,9 @@ kicker y sin footline; se invierten con el tema:
 
 | Variante | Tecla canónica | Copy |
 |---|---|---|
-| `manifesto` | `¬` (04) | `hero`, `heroDim` y `lines`: “Yo toy' jalto.” + cuatro líneas. |
-| `lie` | `§` (05) | `title`, `titleLead`, `titleDim`, `sub`, `steps[]` y `close`/`closeDim`. |
-| `posttruth` | `j` (06) | `title`, `titleLead`, `titleDim`, `sub`, `stats[]` y `close`/`closeDim`. |
+| `manifesto` | `¬` (05) | `hero`, `heroDim` y `lines`: “Yo toy' jalto.” + cuatro líneas. |
+| `lie` | `§` (06) | `title`, `titleLead`, `titleDim`, `sub`, `steps[]` y `close`/`closeDim`. |
+| `posttruth` | `j` (07) | `title`, `titleLead`, `titleDim`, `sub`, `stats[]` y `close`/`closeDim`. |
 
 ```json
 {

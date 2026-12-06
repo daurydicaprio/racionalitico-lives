@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 007** · **En revisión** · **v0.2.0** · 30 láminas
-- **Período:** 2016–2026 · **Actualizado:** 2026-12-04
+- **Deck 007** · **En revisión** · **v0.2.2** · 31 láminas
+- **Período:** 2016–2026 · **Actualizado:** 2026-12-06
 - **Emisión por definir**
 - **Slug:** `publicidad-y-metro-rd`
-- **Láminas:** 30
+- **Láminas:** 31
 - **Tema por defecto:** dark
-- **Duración estimada:** 20 min (1225 s)
-- **Fuentes:** 15
+- **Duración estimada:** 21 min (1270 s)
+- **Fuentes:** 16
 
 ## Mapa de teclas
 
@@ -19,33 +19,34 @@
 | 01 | `1` | Portada | cover | Apertura y método | 25 |
 | 02 | `2` | Tesis | thesis | Apertura y método | 20 |
 | 03 | `~` | Método | statement | Apertura y método | 25 |
-| 04 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
-| 05 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
-| 06 | `j` | La posverdad refuerza lo que ya crees | toy | Apertura y método | 35 |
-| 07 | `v` | La misma vara | statement | La misma vara | 30 |
-| 08 | `k` | Cinco términos que no son lo mismo | table | La misma vara | 60 |
-| 09 | `n` | Un peso de 2016 no es un peso de 2026 | statement | La misma vara | 30 |
-| 10 | `s` | En pesos constantes, la partida se duplicó | line | La misma vara | 60 |
-| 11 | `i` | La partida amplia no es publicidad pura | statement | La misma vara | 25 |
-| 12 | `e` | Publicidad y propaganda, no impresión | table | La publicidad | 70 |
-| 13 | `w` | El gasto específico llegó a su pico en 2024 | bars | La publicidad | 55 |
-| 14 | `h` | Tres cifras resumen el período | metrics | La publicidad | 45 |
-| 15 | `p` | El pico no es el promedio | statement | La publicidad | 25 |
-| 16 | `y` | Las ayudas no son publicidad | table | La publicidad | 55 |
-| 17 | `q` | Sumar ayuda con publicidad infla el gasto | statement | La publicidad | 25 |
-| 18 | `r` | El Metro no tiene un solo costo | statement | El Metro | 30 |
-| 19 | `0` | Tres líneas, tres alcances | table | El Metro | 60 |
-| 20 | `c` | Tres costos reportados, no tres liquidaciones | table | El Metro | 70 |
-| 21 | `d` | La Línea 1 también tiene dos cifras | statement | El Metro | 30 |
-| 22 | `g` | Por kilómetro, la brecha se reduce | hbars | El Metro | 55 |
-| 23 | `u` | La Línea 2C tiene dos componentes | sharebar | El Metro | 45 |
-| 24 | `l` | La Línea 2C no tiene una cifra única | table | El Metro | 70 |
-| 25 | `x` | Un registro no es una liquidación | statement | El Metro | 30 |
-| 26 | `o` | Un gasto recurrente no se suma a una inversión | table | El cruce y la prescripción | 55 |
-| 27 | `z` | Tres cosas que faltan en el debate | stack | El cruce y la prescripción | 55 |
-| 28 | `<` | Piensa, verifica, decide | statement | Cierre | 25 |
-| 29 | `-` | Racionalítico | closing | Cierre | 15 |
-| 30 | `=` | Fuentes | sources | Cierre | 30 |
+| 04 | `¿` | ¿Qué es la verdad? | truth | Apertura y método | 45 |
+| 05 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
+| 06 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
+| 07 | `j` | La posverdad refuerza lo que ya crees | toy | Apertura y método | 35 |
+| 08 | `v` | La misma vara | statement | La misma vara | 30 |
+| 09 | `k` | Cinco términos que no son lo mismo | table | La misma vara | 60 |
+| 10 | `n` | Un peso de 2016 no es un peso de 2026 | statement | La misma vara | 30 |
+| 11 | `s` | En pesos constantes, la partida se duplicó | line | La misma vara | 60 |
+| 12 | `i` | La partida amplia no es publicidad pura | statement | La misma vara | 25 |
+| 13 | `e` | Publicidad y propaganda, no impresión | table | La publicidad | 70 |
+| 14 | `w` | El gasto específico llegó a su pico en 2024 | bars | La publicidad | 55 |
+| 15 | `h` | Tres cifras resumen el período | metrics | La publicidad | 45 |
+| 16 | `p` | El pico no es el promedio | statement | La publicidad | 25 |
+| 17 | `y` | Las ayudas no son publicidad | table | La publicidad | 55 |
+| 18 | `q` | Sumar ayuda con publicidad infla el gasto | statement | La publicidad | 25 |
+| 19 | `r` | El Metro no tiene un solo costo | statement | El Metro | 30 |
+| 20 | `0` | Tres líneas, tres alcances | table | El Metro | 60 |
+| 21 | `c` | Tres costos reportados, no tres liquidaciones | table | El Metro | 70 |
+| 22 | `d` | La Línea 1 también tiene dos cifras | statement | El Metro | 30 |
+| 23 | `g` | Por kilómetro, la brecha se reduce | hbars | El Metro | 55 |
+| 24 | `u` | La Línea 2C tiene dos componentes | sharebar | El Metro | 45 |
+| 25 | `l` | La Línea 2C no tiene una cifra única | table | El Metro | 70 |
+| 26 | `x` | Un registro no es una liquidación | statement | El Metro | 30 |
+| 27 | `o` | Un gasto recurrente no se suma a una inversión | table | El cruce y la prescripción | 55 |
+| 28 | `z` | Tres cosas que faltan en el debate | stack | El cruce y la prescripción | 55 |
+| 29 | `<` | Piensa, verifica, decide | statement | Cierre | 25 |
+| 30 | `-` | Racionalítico | closing | Cierre | 15 |
+| 31 | `=` | Fuentes | sources | Cierre | 30 |
 
 ## Acto · Apertura y método
 
@@ -83,7 +84,18 @@
 - **Fuente:** —
 - **Notas:** No cambiar el orden ni la última línea.
 
-### 04 · Toy' Jalto
+### 04 · ¿Qué es la verdad?
+
+- **Tecla:** `¿` · **Tipo:** `truth` · **Duración:** 45 s
+- **Objetivo:** Recordar que toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir con evidencia.
+- **Titular:** ¿Qué es la verdad?
+- **Datos:** —
+- **Visual:** Panel de acento a sangre con comilla de marca y cita al pie.
+- **Animación:** Entrada escalonada del titular, la línea grande, la explicación y el remate.
+- **Fuente:** `NIETZSCHE-FRAGMENTOS`
+- **Footnote:** Friedrich Nietzsche, fragmentos póstumos (1886–1888).
+
+### 05 · Toy' Jalto
 
 - **Tecla:** `¬` · **Tipo:** `toy` · **Duración:** 25 s
 - **Objetivo:** Nombrar el hartazgo frente al parte oficial sin expediente y la cifra sin contexto.
@@ -94,7 +106,7 @@
 - **Fuente:** —
 - **Notas:** Obligatoria. Sin rojo, sin kicker ni footline; se invierte con el tema.
 
-### 05 · La mentira colectiva
+### 06 · La mentira colectiva
 
 - **Tecla:** `§` · **Tipo:** `toy` · **Duración:** 45 s
 - **Objetivo:** Invitar a la educación mediática, la verificación y la decisión informada.
@@ -106,7 +118,7 @@
 - **Fuente:** —
 - **Notas:** La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.
 
-### 06 · La posverdad refuerza lo que ya crees
+### 07 · La posverdad refuerza lo que ya crees
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 35 s
 - **Objetivo:** Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.
@@ -120,7 +132,7 @@
 
 ## Acto · La misma vara
 
-### 07 · La misma vara
+### 08 · La misma vara
 
 - **Tecla:** `v` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Fijar la regla de comparación antes de entrar en publicidad y Metro.
@@ -132,7 +144,7 @@
 - **Footnote:** La inflación, la categoría y el componente deciden qué se puede comparar.
 - **Notas:** Esta lámina es el contrato del deck: no comparar nominal con constante, publicidad con ayudas, ni el total de una obra con los kilómetros de tren.
 
-### 08 · Cinco términos que no son lo mismo
+### 09 · Cinco términos que no son lo mismo
 
 - **Tecla:** `k` · **Tipo:** `table` · **Duración:** 60 s
 - **Objetivo:** Fijar el vocabulario contable antes de mirar montos.
@@ -147,7 +159,7 @@
 - **Footnote:** La cuenta 2.2.2 incluye publicidad y propaganda (2.2.2.1) e impresión y encuadernación (2.2.2.2).
 - **Notas:** El resto del deck usa estas cinco categorías. No mezclar una con otra ni sumar las que miden cosas distintas.
 
-### 09 · Un peso de 2016 no es un peso de 2026
+### 10 · Un peso de 2016 no es un peso de 2026
 
 - **Tecla:** `n` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Introducir el ajuste por inflación antes de comparar años.
@@ -159,7 +171,7 @@
 - **Footnote:** Ajuste con el IPC del Banco Central a octubre de 2026: inflación acumulada 3.53%; índice aproximado 142.04.
 - **Notas:** Sin ajuste, cualquier serie nominal de nueve años parece más grande de lo que fue en términos reales.
 
-### 10 · En pesos constantes, la partida se duplicó
+### 11 · En pesos constantes, la partida se duplicó
 
 - **Tecla:** `s` · **Tipo:** `line` · **Duración:** 60 s
 - **Objetivo:** Mostrar la serie amplia nominal y ajustada por inflación.
@@ -172,7 +184,7 @@
 - **Footnote:** Cuenta 2.2.2, 2016–2024. Total: RD$54,539.3M nominal y RD$69,885.3M en pesos de oct 2026.
 - **Notas:** La caída de 2021 y el repunte de 2022–2024 se ven mejor en la serie constante. No usar la nominal para decir que el gasto se triplicó.
 
-### 11 · La partida amplia no es publicidad pura
+### 12 · La partida amplia no es publicidad pura
 
 - **Tecla:** `i` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Evitar que la cuenta 2.2.2 se lea como pauta publicitaria.
@@ -186,7 +198,7 @@
 
 ## Acto · La publicidad
 
-### 12 · Publicidad y propaganda, no impresión
+### 13 · Publicidad y propaganda, no impresión
 
 - **Tecla:** `e` · **Tipo:** `table` · **Duración:** 70 s
 - **Objetivo:** Presentar la serie específica y su ajuste por inflación.
@@ -201,7 +213,7 @@
 - **Footnote:** 2020 y 2026 son períodos parciales. No incluye impresión ni ayudas. Ajuste con IPC a octubre de 2026.
 - **Notas:** El total nominal de la serie es 36,417.0M. La suma de los valores ajustados no se presenta porque cada año usa una base distinta; el total real no es una cifra publicada.
 
-### 13 · El gasto específico llegó a su pico en 2024
+### 14 · El gasto específico llegó a su pico en 2024
 
 - **Tecla:** `w` · **Tipo:** `bars` · **Duración:** 55 s
 - **Objetivo:** Mostrar la forma de la serie específica en pesos constantes.
@@ -215,7 +227,7 @@
 - **Footnote:** Valores en RD$ millones de octubre de 2026. 2020 y 2026 son parciales.
 - **Notas:** 2024 fue año electoral; la lámina registra el máximo, no atribuye causalidad.
 
-### 14 · Tres cifras resumen el período
+### 15 · Tres cifras resumen el período
 
 - **Tecla:** `h` · **Tipo:** `metrics` · **Duración:** 45 s
 - **Objetivo:** Fijar el total, el pico y la caída nominal.
@@ -229,7 +241,7 @@
 - **Footnote:** Cifras nominales; el total cubre sep 2020–may 2026.
 - **Notas:** La caída de 2025 es 17.1%: (7,782.5 − 9,385.3) ÷ 9,385.3.
 
-### 15 · El pico no es el promedio
+### 16 · El pico no es el promedio
 
 - **Tecla:** `p` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Evitar tomar el año electoral como regla.
@@ -241,7 +253,7 @@
 - **Footnote:** 2024 fue año electoral; el deck registra el máximo de la serie y no atribuye causalidad.
 - **Notas:** No usar 2024 como si fuera el gasto de todos los años.
 
-### 16 · Las ayudas no son publicidad
+### 17 · Las ayudas no son publicidad
 
 - **Tecla:** `y` · **Tipo:** `table` · **Duración:** 55 s
 - **Objetivo:** Separar publicidad de ayudas directas.
@@ -256,7 +268,7 @@
 - **Footnote:** El total combinado de RD$58,254.9M solo sirve como contexto; no es una sola categoría de gasto.
 - **Notas:** No presentar el combinado como si todo fuera publicidad. La ayuda directa es una transferencia, no pauta.
 
-### 17 · Sumar ayuda con publicidad infla el gasto
+### 18 · Sumar ayuda con publicidad infla el gasto
 
 - **Tecla:** `q` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Cerrar la sección con la advertencia metodológica.
@@ -270,7 +282,7 @@
 
 ## Acto · El Metro
 
-### 18 · El Metro no tiene un solo costo
+### 19 · El Metro no tiene un solo costo
 
 - **Tecla:** `r` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Introducir la separación entre costo de obra, componente y período.
@@ -282,7 +294,7 @@
 - **Footnote:** Una obra puede tener costo de presupuesto, costo registrado y costo ejecutado; no son lo mismo.
 - **Notas:** La idea central: el costo total de una línea no es una sola cifra pública.
 
-### 19 · Tres líneas, tres alcances
+### 20 · Tres líneas, tres alcances
 
 - **Tecla:** `0` · **Tipo:** `table` · **Duración:** 60 s
 - **Objetivo:** Comparar longitud, estaciones y tiempo de construcción.
@@ -297,7 +309,7 @@
 - **Footnote:** L2A tomó 40 meses; L2C abrió el 24 feb 2026 y no es una línea completa.
 - **Notas:** Las estaciones de L1 son 16 y las de L2A son 14. L2C tiene 5. No comparar una extensión de 7.3 km con una línea completa sin advertirlo.
 
-### 20 · Tres costos reportados, no tres liquidaciones
+### 21 · Tres costos reportados, no tres liquidaciones
 
 - **Tecla:** `c` · **Tipo:** `table` · **Duración:** 70 s
 - **Objetivo:** Presentar los costos reportados y su equivalente a octubre de 2026.
@@ -312,7 +324,7 @@
 - **Footnote:** Tipo de cambio de la época; ajuste con IPC a oct 2026. No son liquidaciones auditadas.
 - **Notas:** La Línea 1 tiene una cifra alternativa de US$571.6M; se trata en la lámina siguiente. La L2C incluye obras viales que no son ferrocarril.
 
-### 21 · La Línea 1 también tiene dos cifras
+### 22 · La Línea 1 también tiene dos cifras
 
 - **Tecla:** `d` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Reconocer la discrepancia en la fuente de L1 antes de comparar.
@@ -324,7 +336,7 @@
 - **Footnote:** US$699M es la estimación técnica; US$571.6M la declaración de Hacienda en 2010. Sin conciliación.
 - **Notas:** No presentar US$699M como la única cifra posible. La discrepancia de L1 es la misma advertencia que se aplica a L2C.
 
-### 22 · Por kilómetro, la brecha se reduce
+### 23 · Por kilómetro, la brecha se reduce
 
 - **Tecla:** `g` · **Tipo:** `hbars` · **Duración:** 55 s
 - **Objetivo:** Normalizar el costo por kilómetro usando solo el componente ferroviario.
@@ -338,7 +350,7 @@
 - **Footnote:** Solo componente ferroviario; L2C excluye US$110M de obras viales. Comparación orientativa.
 - **Notas:** La comparación por kilómetro es orientativa: el costo por km no captura la mezcla de obra subterránea, elevada y vial.
 
-### 23 · La Línea 2C tiene dos componentes
+### 24 · La Línea 2C tiene dos componentes
 
 - **Tecla:** `u` · **Tipo:** `sharebar` · **Duración:** 45 s
 - **Objetivo:** Separar el tren de las obras viales.
@@ -351,7 +363,7 @@
 - **Footnote:** Paquete original ajustado a octubre de 2026: US$396M tren + US$110M obras viales.
 - **Notas:** Comparar el total del paquete con los kilómetros de tren infla el costo por km. La carretera marginal no es ferrocarril.
 
-### 24 · La Línea 2C no tiene una cifra única
+### 25 · La Línea 2C no tiene una cifra única
 
 - **Tecla:** `l` · **Tipo:** `table` · **Duración:** 70 s
 - **Objetivo:** Registrar las cifras discrepantes sin llamarlas sobrecosto.
@@ -366,7 +378,7 @@
 - **Footnote:** Cortes y alcances distintos; ninguna es una liquidación auditada.
 - **Notas:** No decir que 43,403.6M es un sobrecosto. El informe anual 2025 de Hacienda registra 38,111.5M de costo presupuestario para el mismo proyecto, lo que confirma que no hay una cifra única.
 
-### 25 · Un registro no es una liquidación
+### 26 · Un registro no es una liquidación
 
 - **Tecla:** `x` · **Tipo:** `statement` · **Duración:** 30 s
 - **Objetivo:** Cerrar la sección sin afirmar sobrecosto.
@@ -380,7 +392,7 @@
 
 ## Acto · El cruce y la prescripción
 
-### 26 · Un gasto recurrente no se suma a una inversión
+### 27 · Un gasto recurrente no se suma a una inversión
 
 - **Tecla:** `o` · **Tipo:** `table` · **Duración:** 55 s
 - **Objetivo:** Cerrar la comparación entre publicidad y Metro sin sumarlas.
@@ -395,7 +407,7 @@
 - **Footnote:** Un flujo de casi seis años no se suma con una inversión de capital. Son clases distintas.
 - **Notas:** No comparar los montos como si fueran la misma base: una cifra es nominal y la otra está ajustada. La lámina clasifica, no suma.
 
-### 27 · Tres cosas que faltan en el debate
+### 28 · Tres cosas que faltan en el debate
 
 - **Tecla:** `z` · **Tipo:** `stack` · **Duración:** 55 s
 - **Objetivo:** Prescribir qué exigir para comparar mejor.
@@ -409,7 +421,7 @@
 
 ## Acto · Cierre
 
-### 28 · Piensa, verifica, decide
+### 29 · Piensa, verifica, decide
 
 - **Tecla:** `<` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Cerrar con la prescripción de marca.
@@ -421,7 +433,7 @@
 - **Footnote:** Racionalítico · Publicidad y Metro 2016–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.
 - **Notas:** No cambiar el orden ni la última línea.
 
-### 29 · Racionalítico
+### 30 · Racionalítico
 
 - **Tecla:** `-` · **Tipo:** `closing` · **Duración:** 15 s
 - **Objetivo:** Cerrar con la marca y el slogan.
@@ -431,7 +443,7 @@
 - **Animación:** Entrada estándar.
 - **Fuente:** —
 
-### 30 · Fuentes
+### 31 · Fuentes
 
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 30 s
 - **Objetivo:** Listar las fuentes, sus cortes y su nivel de confianza.

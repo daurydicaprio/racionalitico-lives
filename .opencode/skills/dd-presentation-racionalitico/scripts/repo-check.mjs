@@ -52,7 +52,7 @@ function main() {
   const unique = new Set(numbers);
   if (unique.size !== numbers.length) errors.push('Hay números de deck repetidos.');
   const sorted = [...numbers].sort();
-  if (sorted.length && sorted[0] !== '001') warnings.push('La numeración no empieza en 001.');
+  if (sorted.length && sorted[0] !== '000') warnings.push('La numeración no empieza en 000.');
   for (let i = 1; i < sorted.length; i += 1) {
     if (Number(sorted[i]) !== Number(sorted[i - 1]) + 1) {
       warnings.push(`Hay un salto de numeración entre ${sorted[i - 1]} y ${sorted[i]}.`);
@@ -102,8 +102,21 @@ function main() {
   }
 
   const pkg = JSON.parse(readFileSync(join(projectRoot, 'package.json'), 'utf8'));
-  for (const script of ['decks', 'deck:build', 'deck:check', 'deck:qa', 'deck:issue', 'deck:revise', 'deck:all', 'repo:check', 'title:audit', 'site:build']) {
+  for (const script of ['decks', 'deck:build', 'deck:check', 'deck:qa', 'deck:issue', 'deck:revise', 'deck:all', 'repo:check', 'title:audit', 'site:build', 'icons:build']) {
     if (!pkg.scripts || !pkg.scripts[script]) errors.push(`package.json: falta el script "${script}".`);
+  }
+
+  const iconsManifest = join(projectRoot, 'assets', 'icons', 'icons.json');
+  if (existsSync(iconsManifest)) {
+    const result = spawnSync(
+      process.execPath,
+      [join(projectRoot, '.opencode', 'skills', 'dd-presentation-racionalitico', 'scripts', 'build-icons.mjs'), '--check'],
+      { cwd: projectRoot, encoding: 'utf8' }
+    );
+    if (result.status !== 0) {
+      const detail = (result.stderr || result.stdout || '').trim().split('\n').filter(Boolean).pop();
+      errors.push(`Iconos: ${detail || 'validación fallida'}`);
+    }
   }
 
   const tracked = trackedFiles();

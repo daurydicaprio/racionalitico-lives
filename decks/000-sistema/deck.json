@@ -1,0 +1,813 @@
+{
+  "$schema": "../../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json",
+  "slug": "sistema",
+  "title": "Racionalítico — Sistema",
+  "shortTitle": "Sistema",
+  "subtitle": "Cómo se construye un deck Racionalítico: reglas, tipos de lámina y flujo de trabajo.",
+  "lang": "es",
+  "theme": "dark",
+  "footer": "El sistema completo vive en la skill.",
+  "meta": {
+    "author": "Racionalítico",
+    "series": "Racionalítico Lives",
+    "number": "000",
+    "status": "draft",
+    "version": "0.1.1",
+    "created": "2026-12-06",
+    "updated": "2026-12-06",
+    "period": "2026",
+    "description": "Deck público y breve del sistema de presentaciones Racionalítico: apertura fija, reglas de una idea por lámina, tipos de renderer, trazabilidad de cifras y flujo de construcción.",
+    "summary": "20 láminas para explicar el método: apertura 01–07, reglas no negociables, tipos de lámina, verdad como criterio y flujo deck.json → build → check → QA → thumbs.",
+    "emission": {
+      "planned": null,
+      "published": null,
+      "platform": "GitHub Pages",
+      "url": null
+    },
+    "nextReview": null,
+    "history": [
+      {
+        "type": "created",
+        "date": "2026-12-06",
+        "version": "0.1.0",
+        "note": "Creación del deck de sistema: 20 láminas, apertura 01–07 y verdad como criterio.",
+        "slides": []
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-06",
+        "version": "0.1.1",
+        "note": "Copy ampliado de la lámina 04 «¿Qué es la verdad?»: el dato no habla por sí solo y toda cifra lleva una interpretación previa. Se aplica el margen vertical seguro e igualitario del shell canónico.",
+        "slides": [
+          4
+        ]
+      }
+    ]
+  },
+  "acts": [
+    {
+      "name": "Apertura y método",
+      "from": 1,
+      "to": 7
+    },
+    {
+      "name": "El sistema",
+      "from": 8,
+      "to": 12
+    },
+    {
+      "name": "La evidencia",
+      "from": 13,
+      "to": 17
+    },
+    {
+      "name": "Cierre",
+      "from": 18,
+      "to": 20
+    }
+  ],
+  "sources": [
+    {
+      "id": "NIETZSCHE-FRAGMENTOS",
+      "org": "Friedrich Nietzsche",
+      "title": "Fragmentos póstumos (1886–1888)",
+      "url": "",
+      "period": "1886–1888",
+      "cut": "1888",
+      "accessed": "6 dic 2026",
+      "unit": "—",
+      "geography": "—",
+      "formula": "—",
+      "confidence": "A",
+      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada."
+    },
+    {
+      "id": "MIT-FALSEDAD-2018",
+      "org": "MIT / Science",
+      "title": "Study: On Twitter, false news travels faster than true stories",
+      "url": "https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308",
+      "period": "2018",
+      "cut": "8 mar 2018",
+      "accessed": "6 dic 2026",
+      "unit": "veces; %",
+      "geography": "Global (Twitter)",
+      "formula": "126,000 historias; 3 millones de usuarios; 2006–2017.",
+      "confidence": "A",
+      "notes": "Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas."
+    },
+    {
+      "id": "UNESCO-DESINFORMACION-2023",
+      "org": "UNESCO / Ipsos",
+      "title": "Survey on the impact of online disinformation and hate speech",
+      "url": "https://www.unesco.org/en/internet-trust/working-papers",
+      "period": "2023",
+      "cut": "nov 2023",
+      "accessed": "6 dic 2026",
+      "unit": "%",
+      "geography": "16 países",
+      "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas.",
+      "confidence": "A",
+      "notes": "85% de las personas está preocupada por la desinformación en línea."
+    },
+    {
+      "id": "RACIONALITICO-REPO",
+      "org": "Racionalítico",
+      "title": "Repositorio racionalitico-lives",
+      "url": "https://github.com/daurydicaprio/racionalitico-lives",
+      "period": "2026",
+      "cut": "6 dic 2026",
+      "accessed": "6 dic 2026",
+      "unit": "—",
+      "geography": "—",
+      "formula": "—",
+      "confidence": "A",
+      "notes": "Sistema, scripts y documentación del proyecto."
+    },
+    {
+      "id": "W3C-WCAG22",
+      "org": "W3C",
+      "title": "Web Content Accessibility Guidelines 2.2",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "period": "2023",
+      "cut": "5 oct 2023",
+      "accessed": "6 dic 2026",
+      "unit": "—",
+      "geography": "Global",
+      "formula": "—",
+      "confidence": "A",
+      "notes": "Contraste, tamaño de texto y movimiento reducido."
+    },
+    {
+      "id": "MDN-REDUCED-MOTION",
+      "org": "MDN Web Docs",
+      "title": "prefers-reduced-motion",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion",
+      "period": "2026",
+      "cut": "6 dic 2026",
+      "accessed": "6 dic 2026",
+      "unit": "—",
+      "geography": "—",
+      "formula": "—",
+      "confidence": "A",
+      "notes": "La animación se detiene si el usuario lo pide."
+    }
+  ],
+  "slides": [
+    {
+      "key": "1",
+      "title": "Portada",
+      "type": "cover",
+      "act": "Apertura y método",
+      "objective": "Abrir el sistema sin prometer más de lo que el método sostiene.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Portada tipográfica en dos líneas.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "notes": "La portada solo cambia de tema; el resto de la apertura es constante.",
+      "copy": {
+        "headline": "SISTEMA\n**RACIONALÍTICO**",
+        "sub": "2026"
+      }
+    },
+    {
+      "key": "2",
+      "title": "Tesis",
+      "type": "thesis",
+      "act": "Apertura y método",
+      "objective": "Instalar el principio de marca: el dato vence al relato.",
+      "duration": 20,
+      "data": "—",
+      "visual": "Tesis con isotipo a la derecha.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "notes": "No cambiar: es el slogan del proyecto.",
+      "copy": {
+        "lines": [
+          "EL DATO",
+          "VENCE AL",
+          "**RELATO.**"
+        ]
+      }
+    },
+    {
+      "key": "~",
+      "title": "Método",
+      "type": "statement",
+      "act": "Apertura y método",
+      "objective": "Establecer el criterio de verificación antes de mirar cifras.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "notes": "No cambiar el orden ni la última línea.",
+      "copy": {
+        "size": "clamp(2.6rem, 6vw, 5.8rem)",
+        "lines": [
+          {
+            "text": "Un relato se repite.",
+            "tone": "dim"
+          },
+          "Un dato se verifica.",
+          "El dato vence al relato."
+        ]
+      },
+      "footnote": ""
+    },
+    {
+      "key": "¿",
+      "title": "¿Qué es la verdad?",
+      "type": "truth",
+      "act": "Apertura y método",
+      "objective": "Recordar que toda cifra tiene un marco y que el objetivo es decidir con evidencia.",
+      "duration": 40,
+      "data": "—",
+      "visual": "Panel de acento a sangre con comilla de marca y cita al pie.",
+      "animation": "Entrada escalonada del titular, la línea grande, la explicación y el remate.",
+      "source": [
+        "NIETZSCHE-FRAGMENTOS"
+      ],
+      "copy": {
+        "title": "¿Qué es la verdad?",
+        "quote": "No hay hechos sin mirada.",
+        "body": "Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.",
+        "close": "Verifica, compara y decide.",
+        "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
+      },
+      "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
+    },
+    {
+      "key": "¬",
+      "title": "Toy' Jalto",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Nombrar el hartazgo sin insulto: manipulación, datos sesgados, mentiras viles e ignorancia colectiva.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Lámina noir con lockup Toy' Jalto.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "Obligatoria. Sin rojo, sin kicker ni footline; se invierte con el tema.",
+      "copy": {
+        "variant": "manifesto",
+        "hero": "Yo toy'",
+        "heroDim": "jalto.",
+        "lines": [
+          "De la manipulación.",
+          "De los datos sesgados.",
+          "De las mentiras viles.",
+          "**De la ignorancia colectiva.**"
+        ]
+      },
+      "classes": [
+        "slide--noir"
+      ]
+    },
+    {
+      "key": "§",
+      "title": "La mentira colectiva",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Invitar a la educación mediática, la verificación y la decisión informada.",
+      "duration": 45,
+      "data": "—",
+      "visual": "Lámina noir con 3 pasos y pie Racionalítico × Toy' Jalto.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "",
+      "notes": "La mentira repetida se vuelve ignorancia común. La salida tiene tres pasos: educación mediática, verificación y decisión.",
+      "copy": {
+        "variant": "lie",
+        "title": "La mentira colectiva",
+        "titleLead": "se vuelve",
+        "titleDim": "ignorancia común.",
+        "sub": "Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos y sesgados.",
+        "steps": [
+          {
+            "label": "Educación mediática",
+            "text": "Leer el dato, no el titular. Preguntar quién lo publica y qué gana con que se repita."
+          },
+          {
+            "label": "Verificación",
+            "text": "Fuente, fecha, unidad y método. Si falta uno, no se comparte."
+          },
+          {
+            "label": "Decisión",
+            "text": "Reclamar con razón. No reclamar por inercia. No apoyar a quien vive de tu enojo."
+          }
+        ],
+        "close": "No repitamos lo que escuchamos.",
+        "closeDim": "Molestarse no resuelve nada, y menos con datos incompletos y algún interés detrás."
+      },
+      "classes": [
+        "slide--noir"
+      ]
+    },
+    {
+      "key": "j",
+      "title": "La posverdad refuerza lo que ya crees",
+      "type": "toy",
+      "act": "Apertura y método",
+      "objective": "Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.",
+      "duration": 35,
+      "data": "",
+      "visual": "Noir stack: titular en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre.",
+      "animation": "Entrada escalonada del titular, la bajada, las cifras y el cierre.",
+      "source": [
+        "MIT-FALSEDAD-2018",
+        "UNESCO-DESINFORMACION-2023"
+      ],
+      "notes": "Obligatoria y fija en 07. La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente.",
+      "copy": {
+        "variant": "posttruth",
+        "title": "La posverdad no miente,",
+        "titleLead": "",
+        "titleDim": "te enseña lo que ya crees verdad.",
+        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.",
+        "stats": [
+          {
+            "value": "6×",
+            "text": "más rápido se difunde una noticia falsa que una verdadera (MIT, Science, 2018)."
+          },
+          {
+            "value": "70%",
+            "text": "más probable es que se comparta una noticia falsa que una verdadera (mismo estudio)."
+          },
+          {
+            "value": "85%",
+            "text": "de las personas dice preocuparle la desinformación en línea (UNESCO/Ipsos, 2023)."
+          }
+        ],
+        "close": "Una mentira se desmiente con un dato.",
+        "closeDim": "Tu sesgo de confirmación la hace verdad."
+      },
+      "classes": [
+        "slide--noir"
+      ],
+      "footnote": ""
+    },
+    {
+      "key": "z",
+      "title": "Qué es este sistema",
+      "type": "statement",
+      "act": "El sistema",
+      "objective": "Definir el deck como una cadena de pruebas, no como una colección de láminas.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "El sistema completo vive en la skill y en docs/.",
+      "copy": {
+        "size": "clamp(2.4rem, 5.6vw, 5.4rem)",
+        "lines": [
+          {
+            "text": "Un deck no es una colección de láminas.",
+            "tone": "dim"
+          },
+          "Es una cadena de pruebas.",
+          "**Cada idea se sostiene con un dato.**"
+        ]
+      }
+    },
+    {
+      "key": "ñ",
+      "title": "Las reglas que no se negocian",
+      "type": "table",
+      "act": "El sistema",
+      "objective": "Fijar las seis reglas que separan un deck Racionalítico de una plantilla.",
+      "duration": 55,
+      "data": "Seis reglas: una idea, cifra rastreable, título llano, sin líneas, fondo a sangre y piso de 12 px.",
+      "visual": "Tabla de dos columnas y seis filas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "Reglas de AGENTS.md y de la skill del proyecto.",
+      "copy": {
+        "title": "Las reglas que no se negocian",
+        "columns": [
+          "Regla",
+          "Qué exige"
+        ],
+        "rows": [
+          [
+            "Una idea por lámina",
+            "Titular, una bajada, 1–3 datos y fuente."
+          ],
+          [
+            "Cada cifra es rastreable",
+            "Fuente, fecha, unidad y método."
+          ],
+          [
+            "Títulos llanos",
+            "Sin dos puntos, sin jerga, sin adjetivos vacíos."
+          ],
+          [
+            "Sin líneas decorativas",
+            "La jerarquía se hace con tamaño, peso y espacio."
+          ],
+          [
+            "Fondos a sangre completa",
+            "El color llega a los cuatro bordes del viewport."
+          ],
+          [
+            "Piso de 12 px",
+            "Si no cabe, se acorta; no se reduce la letra."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "+",
+      "title": "La apertura no se toca",
+      "type": "table",
+      "act": "El sistema",
+      "objective": "Mostrar el orden fijo de las primeras siete láminas y su función.",
+      "duration": 50,
+      "data": "01 Portada; 02 Tesis; 03 Método; 04 Verdad; 05 Toy' Jalto; 06 Mentira colectiva; 07 Posverdad.",
+      "visual": "Tabla de tres columnas y siete filas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "Solo la portada cambia de tema y período; 02–07 se copian verbatim.",
+      "copy": {
+        "title": "La apertura no se toca",
+        "columns": [
+          "#",
+          "Tecla",
+          "Lámina"
+        ],
+        "rows": [
+          [
+            "01",
+            "1",
+            "Portada"
+          ],
+          [
+            "02",
+            "2",
+            "Tesis"
+          ],
+          [
+            "03",
+            "~",
+            "Método"
+          ],
+          [
+            "04",
+            "¿",
+            "¿Qué es la verdad?"
+          ],
+          [
+            "05",
+            "¬",
+            "Toy' Jalto"
+          ],
+          [
+            "06",
+            "§",
+            "Mentira colectiva"
+          ],
+          [
+            "07",
+            "j",
+            "Posverdad"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "3",
+      "title": "Un solo archivo",
+      "type": "metrics",
+      "act": "El sistema",
+      "objective": "Explicar la promesa técnica: un HTML autocontenido, offline y con teclado.",
+      "duration": 40,
+      "data": "1 archivo HTML; 0 dependencias; 100% offline; 1 teclado.",
+      "visual": "Cuatro KPI; el primero en acento.",
+      "animation": "Entrada escalonada de los KPI.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "Logos y fuentes embebidos; sin CDN, sin build en el navegador y sin red.",
+      "copy": {
+        "title": "Un solo archivo",
+        "sub": "El deck no depende de la red ni de una plataforma.",
+        "items": [
+          {
+            "label": "Archivo",
+            "value": "1",
+            "unit": "HTML",
+            "sub": "todo embebido",
+            "accent": true
+          },
+          {
+            "label": "Dependencias",
+            "value": "0",
+            "unit": "",
+            "sub": "sin CDN"
+          },
+          {
+            "label": "Offline",
+            "value": "100",
+            "unit": "%",
+            "sub": "sin conexión"
+          },
+          {
+            "label": "Teclado",
+            "value": "1",
+            "unit": "sistema",
+            "sub": "flechas y atajos"
+          }
+        ]
+      }
+    },
+    {
+      "key": "4",
+      "title": "Los tipos de lámina",
+      "type": "table",
+      "act": "El sistema",
+      "objective": "Agrupar los renderers por función narrativa, no por capricho visual.",
+      "duration": 45,
+      "data": "Cuatro familias: apertura, dato, gráfico y cierre.",
+      "visual": "Tabla de dos columnas y cuatro filas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "El catálogo completo y sus campos viven en deck-spec.md.",
+      "copy": {
+        "title": "Los tipos de lámina",
+        "columns": [
+          "Familia",
+          "Para qué sirve"
+        ],
+        "rows": [
+          [
+            "Apertura",
+            "Portada, tesis, método, verdad y manifiesto."
+          ],
+          [
+            "Dato",
+            "Tabla, métricas, ledger y comparación."
+          ],
+          [
+            "Gráfico",
+            "Barras, línea, cascada, dona y mapa."
+          ],
+          [
+            "Cierre",
+            "Prescripción, marca y fuentes."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "7",
+      "title": "El color marca una idea",
+      "type": "panel",
+      "act": "La evidencia",
+      "objective": "Mostrar que el acento no decora: señala la idea que hay que recordar.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Panel de acento a sangre; una línea en papel y otra en tinta.",
+      "animation": "Entrada de las dos líneas.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "El rojo es acento, no decoración: una sola idea por lámina.",
+      "copy": {
+        "lines": [
+          {
+            "text": "El rojo no decora.",
+            "tone": "paper"
+          },
+          {
+            "text": "Señala lo que hay que recordar.",
+            "tone": "ink"
+          }
+        ]
+      }
+    },
+    {
+      "key": "8",
+      "title": "Tres niveles de lectura",
+      "type": "table",
+      "act": "La evidencia",
+      "objective": "Fijar la jerarquía tipográfica y sus límites de longitud.",
+      "duration": 40,
+      "data": "Titular ≤ 60 caracteres; bajada ≤ 140; dato 1–3 por lámina.",
+      "visual": "Tabla de tres columnas y tres filas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "Si el titular no cabe, se acorta; no se reduce la letra.",
+      "copy": {
+        "title": "Tres niveles de lectura",
+        "columns": [
+          "Nivel",
+          "Qué hace",
+          "Límite"
+        ],
+        "rows": [
+          [
+            "Titular",
+            "Abre la idea",
+            "≤ 60 caracteres"
+          ],
+          [
+            "Bajada",
+            "La explica en una línea",
+            "≤ 140 caracteres"
+          ],
+          [
+            "Dato",
+            "La prueba",
+            "1–3 por lámina"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "9",
+      "title": "Cada cifra tiene fuente",
+      "type": "statement",
+      "act": "La evidencia",
+      "objective": "Convertir la trazabilidad en criterio de publicación.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "Si falta uno de los cuatro, la cifra no se publica.",
+      "copy": {
+        "size": "clamp(2.5rem, 5.8vw, 5.6rem)",
+        "lines": [
+          {
+            "text": "Si falta fuente, fecha, unidad o método,",
+            "tone": "dim"
+          },
+          "no es un dato.",
+          "**Es un rumor.**"
+        ]
+      }
+    },
+    {
+      "key": "w",
+      "title": "El sistema vive en la skill",
+      "type": "table",
+      "act": "La evidencia",
+      "objective": "Señalar los documentos que gobiernan el sistema y qué contiene cada uno.",
+      "duration": 45,
+      "data": "Cinco documentos: SKILL, design-system, deck-spec, legibilidad y bitácora.",
+      "visual": "Tabla de dos columnas y cinco filas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "La skill evoluciona con cada corrección: la bitácora registra el porqué.",
+      "copy": {
+        "title": "El sistema vive en la skill",
+        "columns": [
+          "Documento",
+          "Qué contiene"
+        ],
+        "rows": [
+          [
+            "SKILL.md",
+            "Reglas, flujo y criterios."
+          ],
+          [
+            "design-system.md",
+            "Componentes, color y tipografía."
+          ],
+          [
+            "deck-spec.md",
+            "Contrato de deck.json y renderers."
+          ],
+          [
+            "legibilidad.md",
+            "Piso de 12 px y pruebas."
+          ],
+          [
+            "bitacora-estilo.md",
+            "Decisiones y su porqué."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "e",
+      "title": "Cómo se construye un deck",
+      "type": "table",
+      "act": "La evidencia",
+      "objective": "Mostrar el flujo reproducible desde el spec hasta la miniatura del índice.",
+      "duration": 50,
+      "data": "deck.json → deck:build → deck:check → deck:qa → thumbs:build.",
+      "visual": "Tabla de tres columnas y cinco filas.",
+      "animation": "Tabla entra completa.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "Cada paso tiene un comando y una validación; nada se publica a mano.",
+      "copy": {
+        "title": "Cómo se construye un deck",
+        "columns": [
+          "Paso",
+          "Comando",
+          "Qué valida"
+        ],
+        "rows": [
+          [
+            "Escribir",
+            "deck.json",
+            "Contenido y fuentes."
+          ],
+          [
+            "Construir",
+            "npm run deck:build",
+            "HTML, guion y fuentes."
+          ],
+          [
+            "Validar",
+            "npm run deck:check",
+            "Apertura, teclas y copy."
+          ],
+          [
+            "Mirar",
+            "npm run deck:qa",
+            "Overflow y capturas."
+          ],
+          [
+            "Publicar",
+            "npm run thumbs:build",
+            "Miniatura del índice."
+          ]
+        ]
+      }
+    },
+    {
+      "key": "%",
+      "title": "Piensa, verifica, decide",
+      "type": "statement",
+      "act": "Cierre",
+      "objective": "Cerrar la argumentación con el método en tres verbos.",
+      "duration": 25,
+      "data": "—",
+      "visual": "Statement a sangre; tres líneas y remate.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [
+        "RACIONALITICO-REPO"
+      ],
+      "footnote": "Piensa antes de compartir. Verifica antes de creer. Decide con evidencia.",
+      "copy": {
+        "lines": [
+          "Piensa.",
+          "Verifica.",
+          "Decide."
+        ]
+      }
+    },
+    {
+      "key": ">",
+      "title": "Racionalítico",
+      "type": "closing",
+      "act": "Cierre",
+      "objective": "Cerrar la marca con la tesis invertida.",
+      "duration": 20,
+      "data": "—",
+      "visual": "Wordmark completo y claim.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "notes": "El cierre usa el wordmark completo, no el isotipo.",
+      "copy": {
+        "sub": "Donde **el dato vence al relato**."
+      }
+    },
+    {
+      "key": "?",
+      "title": "Fuentes y documentos",
+      "type": "sources",
+      "act": "Cierre",
+      "objective": "Demostrar que el sistema también se apoya en fuentes verificables.",
+      "duration": 30,
+      "data": "—",
+      "visual": "Fuentes en dos columnas.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "copy": {
+        "title": "Fuentes y documentos",
+        "sub": "Todo lo que el sistema cita se puede abrir y comprobar."
+      }
+    }
+  ]
+}

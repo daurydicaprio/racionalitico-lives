@@ -12,20 +12,25 @@ racionalitico-lives/
 ├── assets/
 │   ├── brand/
 │   ├── charts/
-│   └── shared/
+│   ├── icons/
+│   ├── shared/
+│   └── thumbs/
 ├── decks/
 │   ├── 001-sector-electrico/
 │   ├── 002-combustibles-en-rd/
 │   ├── 003-costo-estudiante-rd/
 │   ├── 004-economia-y-deuda-rd/
-│   └── 005-muertes-accion-policial-rd/
+│   ├── 005-muertes-accion-policial-rd/
+│   ├── 006-corrupcion-rd/
+│   └── 007-publicidad-y-metro-rd/
 └── .opencode/skills/
 ```
 
 ## Reglas de nombres
 
 - Carpeta: `decks/<NNN>-<slug>/`.
-- `NNN`: tres dígitos, secuencial, sin huecos (`001`, `002`, …).
+- `NNN`: tres dígitos, secuencial, sin huecos (`001`, `002`, …). El `000` se
+  reserva para el deck de sistema; la serie temática empieza en `001`.
 - `slug`: minúsculas, sin acentos, con guiones (`sector-electrico`).
 - HTML: `racionalitico-<slug>.html`.
 - El número no se repite en el nombre del HTML; vive en la carpeta y en
@@ -59,11 +64,16 @@ demás decks. No se reconstruye desde `slides`.
 
 - `assets/brand/`: logos, isotipos, wordmarks y Toy' Jalto. Se embeben como
   data-URI.
-- `assets/shared/`: mapas e iconos reutilizables. El mapa de La Española vive
+- `assets/shared/`: mapas y recursos reutilizables. El mapa de La Española vive
   como base limpia (`map-la-espanola.svg`) y capa opcional de choques
   (`map-la-espanola-choques.svg`).
 - `assets/charts/`: plantillas SVG de gráficos con tokens y clases de
   animación; se copian dentro de una lámina `raw`.
+- `assets/icons/`: 30 iconos de línea 24×24 (comida, energía y economía) con
+  manifiesto, sprite y catálogo. Se usan con `<use href="#i-nombre">`; reglas en
+  `assets/icons/README.md`.
+- `assets/thumbs/`: miniaturas WebP de la primera lámina de cada deck. Se
+  generan con `npm run thumbs:build`, se versionan y alimentan el índice.
 - `decks/00X/assets/`: recursos de un solo deck.
 
 ## Datos
@@ -80,6 +90,11 @@ npm run decks
 npm run deck:build -- 002
 npm run deck:check -- 002
 npm run deck:qa -- 002 --shots 1,4
+npm run deck:context -- 001 --slides 14,31
+npm run deck:find -- 001 "subsidio"
+npm run icons:build
 npm run deck:all
 npm run repo:check
+npm run thumbs:build -- --force
+npm run site:build
 ```

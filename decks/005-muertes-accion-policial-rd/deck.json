@@ -14,9 +14,9 @@
     "series": "Racionalítico Lives",
     "number": "005",
     "status": "review",
-    "version": "0.9.0",
+    "version": "0.9.2",
     "created": "2026-12-02",
-    "updated": "2026-12-03",
+    "updated": "2026-12-06",
     "emission": {
       "planned": null,
       "published": null,
@@ -38,6 +38,24 @@
         "version": "0.9.0",
         "note": "Migración a decks/00X, metadata y ciclo de vida.",
         "slides": []
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-06",
+        "version": "0.9.1",
+        "note": "Nueva lámina constante 04 «¿Qué es la verdad?» después de Método: perspectivismo de Nietzsche, humildad ante el dato e invitación a verificar y decidir. Se renumeraron las láminas siguientes.",
+        "slides": [
+          4
+        ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-06",
+        "version": "0.9.2",
+        "note": "Copy ampliado de la lámina 04 «¿Qué es la verdad?»: el dato no habla por sí solo y toda cifra lleva una interpretación previa. Se aplica el margen vertical seguro e igualitario del shell canónico.",
+        "slides": [
+          4
+        ]
       }
     ],
     "summary": "Serie auditada de muertes por acción policial en República Dominicana (2000–20 nov 2026), contexto de la delincuencia, comparación regional y evidencia sobre disuasión."
@@ -46,32 +64,32 @@
     {
       "name": "Apertura y método",
       "from": 1,
-      "to": 7
+      "to": 8
     },
     {
       "name": "El hallazgo 2026",
-      "from": 8,
-      "to": 12
+      "from": 9,
+      "to": 13
     },
     {
       "name": "La delincuencia en contexto",
-      "from": 13,
-      "to": 16
+      "from": 14,
+      "to": 17
     },
     {
       "name": "El caso y la serie",
-      "from": 17,
-      "to": 24
+      "from": 18,
+      "to": 25
     },
     {
       "name": "Auditoría, debate y cierre",
-      "from": 25,
-      "to": 30
+      "from": 26,
+      "to": 31
     },
     {
       "name": "Fuentes",
-      "from": 31,
-      "to": 31
+      "from": 32,
+      "to": 32
     }
   ],
   "sources": [
@@ -298,6 +316,20 @@
       "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas",
       "confidence": "A",
       "notes": "85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda."
+    },
+    {
+      "id": "NIETZSCHE-FRAGMENTOS",
+      "org": "Friedrich Nietzsche",
+      "title": "Fragmentos póstumos (1886–1888)",
+      "url": "",
+      "period": "1886–1888",
+      "cut": "1888",
+      "accessed": "6 dic 2026",
+      "unit": "—",
+      "geography": "—",
+      "formula": "—",
+      "confidence": "A",
+      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa."
     }
   ],
   "slides": [
@@ -365,6 +397,28 @@
         ]
       },
       "footnote": ""
+    },
+    {
+      "key": "¿",
+      "title": "¿Qué es la verdad?",
+      "type": "truth",
+      "act": "Apertura",
+      "objective": "Recordar que toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir con evidencia.",
+      "duration": 45,
+      "data": "—",
+      "visual": "Panel de acento a sangre con comilla de marca y cita al pie.",
+      "animation": "Entrada escalonada del titular, la línea grande, la explicación y el remate.",
+      "source": [
+        "NIETZSCHE-FRAGMENTOS"
+      ],
+      "copy": {
+        "title": "¿Qué es la verdad?",
+        "quote": "No hay hechos sin mirada.",
+        "body": "Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.",
+        "close": "Verifica, compara y decide.",
+        "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
+      },
+      "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
     },
     {
       "key": "¬",

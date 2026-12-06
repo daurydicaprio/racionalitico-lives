@@ -15,11 +15,21 @@ está calibrado. Si el texto no se lee sin acercarse, no es texto: es ruido.
 - No se arregla bajando el `letter-spacing`, la opacidad o el contraste: se
   agranda, se acorta o se elimina.
 
+## Área segura vertical
+
+- El padding vertical de `.slide` es simétrico: `clamp(64px, 8vh, 96px)`.
+  A 1366×768 son 64 px arriba y 64 px abajo.
+- El topbar y los dots viven dentro de ese margen. El contenido no debe
+  invadirlo: si una lámina densa no cabe, se compacta la tabla, el interlineado
+  o el copy; nunca el margen ni la letra.
+- El margen se mantiene igual en todas las láminas para que el recorte de
+  transmisión (arriba y abajo) no se coma contenido.
+
 ## Excepciones permitidas
 
-- **Fuentes al pie**: `.footnote`, `.ed-foot`, `.stmt-foot`, `.opp-foot`. Son
-  citas de método, no contenido narrativo. Aun así, por debajo de 11 px se leen
-  mal; si caben, 11–12 px.
+- **Fuentes al pie**: `.footnote`, `.ed-foot`, `.stmt-foot`, `.truth-foot`,
+  `.opp-foot`. Son citas de método, no contenido narrativo. Aun así, por debajo
+  de 11 px se leen mal; si caben, 11–12 px.
 - **Chrome de navegación**: `.hud`, `.kbd`, dots, contador y botones. No es
   contenido de la lámina.
 - **Texto decorativo dentro de SVG** que no transmite un dato (por ejemplo, una

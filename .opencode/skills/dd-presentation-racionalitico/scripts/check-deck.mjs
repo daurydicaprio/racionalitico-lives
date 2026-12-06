@@ -86,19 +86,27 @@ const slides = sectionTags.map((tag, i) => ({
   tag,
 }));
 
-// La apertura 01–06 es fija en todos los decks: Portada, Tesis, Método,
-// Toy' Jalto, Mentira colectiva y Posverdad. Sin footlines ni microcopy.
-const introKeys = ['1', '2', '~', '¬', '§', 'j'];
-const actualIntro = slides.slice(0, 6).map((s) => s.key);
+// La apertura 01–07 es fija en todos los decks: Portada, Tesis, Método,
+// ¿Qué es la verdad?, Toy' Jalto, Mentira colectiva y Posverdad.
+const introKeys = ['1', '2', '~', '¿', '¬', '§', 'j'];
+const actualIntro = slides.slice(0, 7).map((s) => s.key);
 if (actualIntro.join('|') !== introKeys.join('|')) {
   warnings.push(
-    `La apertura 01–06 debe usar las teclas ${introKeys.join(' ')}; ahora usa ${actualIntro.join(' ')}.`
+    `La apertura 01–07 debe usar las teclas ${introKeys.join(' ')}; ahora usa ${actualIntro.join(' ')}.`
   );
 }
 const sectionBodies = [
   ...html.matchAll(/<section\b(?:"[^"]*"|'[^']*'|[^>])*>[\s\S]*?<\/section>/g),
 ].map((m) => m[0]);
-for (let i = 1; i < Math.min(6, sectionBodies.length); i += 1) {
+const truthIndex = sectionBodies.findIndex((body) =>
+  /class="[^"]*\bslide--truth\b[^"]*"/.test(body)
+);
+if (truthIndex !== 3) {
+  errors.push(
+    'La lámina 04 debe ser la constante "¿Qué es la verdad?" (type "truth", clase .slide--truth), después de Método y antes de Toy\' Jalto.'
+  );
+}
+for (let i = 1; i < Math.min(7, sectionBodies.length); i += 1) {
   if (/class="(?:footnote|stmt-foot)\b/.test(sectionBodies[i])) {
     warnings.push(
       `Lámina ${String(i + 1).padStart(2, '0')}: la apertura 02–06 no lleva footline ni microcopy decorativo.`
@@ -413,8 +421,8 @@ if (existsSync(specFile)) {
       }
 
       // ---------- Esqueleto obligatorio ----------
-      // Todo deck Racionalítico lleva: portada → tesis → método → Toy' Jalto
-      // (manifiesto y mentira) → ... → cierre con logo → fuentes.
+      // Todo deck Racionalítico lleva: portada → tesis → método → verdad →
+      // Toy' Jalto (manifiesto y mentira) → ... → cierre con logo → fuentes.
       const types = spec.slides.map((s) => s.type);
       const isToy = (s, variant) => s.type === 'toy' && (variant === 'lie'
         ? s.copy && s.copy.variant === 'lie'
@@ -428,6 +436,9 @@ if (existsSync(specFile)) {
       }
       if (!['statement', 'panel'].includes(types[2])) {
         errors.push('Falta el método obligatorio: la tercera lámina debe ser type "statement" o "panel".');
+      }
+      if (types[3] !== 'truth') {
+        errors.push('Falta "¿Qué es la verdad?": la cuarta lámina debe ser type "truth", después de Método.');
       }
       if (!spec.slides.some((s) => isToy(s))) {
         errors.push('Falta Toy\' Jalto: agrega una lámina type "toy" con copy.variant "manifesto".');
@@ -469,11 +480,33 @@ if (existsSync(specFile)) {
         errors.push('Toy\' Jalto (04) debe llevar exactamente las cuatro líneas canónicas: manipulación, datos sesgados, mentiras viles e ignorancia colectiva.');
       }
 
+      // La verdad es constante: mismo titular, misma línea, mismo remate.
+      const truthSlide = spec.slides[3];
+      const TRUTH = {
+        quote: 'No hay hechos sin mirada.',
+        body: 'Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.',
+        close: 'Verifica, compara y decide.',
+      };
+      if (truthSlide && truthSlide.type === 'truth') {
+        for (const [field, expected] of Object.entries(TRUTH)) {
+          const actual = truthSlide.copy && truthSlide.copy[field];
+          if (String(actual || '').replace(/\*\*/g, '') !== expected) {
+            errors.push(
+              `La lámina 04 (¿Qué es la verdad?) debe llevar copy.${field} exacto: "${expected}".`
+            );
+          }
+        }
+        const truthFoot = (truthSlide.copy && truthSlide.copy.footnote) || truthSlide.footnote || '';
+        if (!/Nietzsche/i.test(truthFoot)) {
+          errors.push('La lámina 04 (¿Qué es la verdad?) debe citar a Nietzsche en el pie.');
+        }
+      }
+
       const posttruth = spec.slides.find((s) =>
         s.type === 'toy' && s.copy && s.copy.variant === 'posttruth'
       );
       if (posttruth && posttruth.footnote) {
-        errors.push('La posverdad (06) no lleva footnote visible: declara MIT y UNESCO en sources.');
+        errors.push('La posverdad (07) no lleva footnote visible: declara MIT y UNESCO en sources.');
       }
 
       // Cierre constante: prescripción → logo → fuentes.
@@ -496,14 +529,14 @@ if (existsSync(specFile)) {
       const posttruthIndex = spec.slides.findIndex((s) =>
         s.type === 'toy' && s.copy && s.copy.variant === 'posttruth'
       );
-      if (manifestoIndex >= 0 && lieIndex >= 0 && !(manifestoIndex === 3 && lieIndex === 4)) {
+      if (manifestoIndex >= 0 && lieIndex >= 0 && !(manifestoIndex === 4 && lieIndex === 5)) {
         warnings.push(
-          `Toy' Jalto está en las láminas ${manifestoIndex + 1} y ${lieIndex + 1}; el canónico lo fija en 04 y 05.`
+          `Toy' Jalto está en las láminas ${manifestoIndex + 1} y ${lieIndex + 1}; el canónico lo fija en 05 y 06.`
         );
       }
-      if (posttruthIndex >= 0 && posttruthIndex !== 5) {
+      if (posttruthIndex >= 0 && posttruthIndex !== 6) {
         warnings.push(
-          `La posverdad está en la lámina ${posttruthIndex + 1}; el canónico la fija en 06, después de Toy' Jalto.`
+          `La posverdad está en la lámina ${posttruthIndex + 1}; el canónico la fija en 07, después de Toy' Jalto.`
         );
       }
       if (!/id="brandLogoSlot"/.test(html) || !/brand-closing__word/.test(html)) {

@@ -344,7 +344,33 @@ Se embeben como data-URI; el HTML sigue siendo un archivo único.
 | `assets/shared/map-la-espanola.svg` | Mapa base, sin flechas |
 | `assets/shared/map-la-espanola-choques.svg` | Capa opcional de choques |
 
-### 6.3 Plantillas de gráfico
+### 6.3 Iconos
+
+`assets/icons/` es la biblioteca de línea: **24×24**, trazo **1.75**,
+`currentColor`, sin relleno salvo puntos. Hay 30 iconos en comida, energía y
+economía. Se inyectan una vez como `<symbol>` y se usan con `<use>`:
+
+```html
+<svg class="icon" width="20" height="20" aria-hidden="true">
+  <use href="#i-rayo"/>
+</svg>
+```
+
+```css
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+```
+
+Reglas: leer a 20 px, un icono por idea, color por herencia (nunca hex dentro
+del SVG) y `aria-hidden` cuando la etiqueta ya está al lado. Catálogo y
+manifiesto en `assets/icons/`; se regenera con `npm run icons:build`.
+
+### 6.4 Plantillas de gráfico
 
 `assets/charts/` guarda SVG de arranque con tokens, clases de animación y datos
 de ejemplo. Son para una figura `raw` que no justifica un renderer nuevo; si el
@@ -363,7 +389,7 @@ patrón se repite, se convierte en renderer.
 Cada plantilla usa `var(--…)` con fallback para que se vea incluso fuera del
 deck. Antes de publicar, mide el texto con `--include-svg`.
 
-### 6.4 Cómo insertar una figura
+### 6.5 Cómo insertar una figura
 
 1. Copia el SVG en `slide.html` (tipo `raw`) o crea un renderer si se repite.
 2. Conserva `viewBox`, clases de animación y tokens; no cambies colores a mano.

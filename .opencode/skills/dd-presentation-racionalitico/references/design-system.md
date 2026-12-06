@@ -139,6 +139,10 @@ Reglas:
 | `.slide` | absolute inset 0, flex center | padding `clamp(52px,7vh,84px) clamp(48px,6vw,96px)` |
 | `.stage` | flex column, center | `max-width: var(--stage-max)` |
 | `.stage--data` | flex column, izquierda | título y gráfico comparten eje; `max-width: var(--stage-max-wide)` |
+| `.stage--center` | flex column, center | gráfico protagonista; título, bajada, leyenda y footnote centrados |
+| `.stage--ed` | flex column, izquierda | narrativa con tabla, tarjetas o muchas series; `max-width: 1200px` |
+| `.title--wide` | — | anula `max-width` del titular para evitar saltos huérfanos |
+| `.statement--one-line` | — | fuerza una línea en desktop; vuelve a `normal` a ≤900 px |
 | `.split` | 2 columnas, gap 48, mt 36 | `align-items: center` |
 | `.split-line` | — | `border-left` + `padding-left: 48px` |
 | `.cols-3` | 3 columnas, gap 36, mt 38 | `align-items: start` |
@@ -287,11 +291,15 @@ láminas 12 y 18; usarlo a menudo, horizontal o vertical.
 - Fechas arriba en mono 13 px/800; hecho 14 px/700; detalle 12 px `--muted`.
 - Sin cajas, sin fondo, sin líneas verticales: solo el track y los nodos.
 - Escala: 800×165 para 4 hitos; el texto no debe bajar de 12 px efectivos.
+- Etiquetas: cuando dos hitos caen cerca, acorta el hecho («Unidad 1»,
+  «Unidad 2») y deja el contexto en la fecha y el `aria-label`. No apiles tres
+  etiquetas largas en el mismo renglón y no resuelvas el choque reduciendo la
+  letra: usa anclas (`text-anchor`) o una segunda fila.
 - Animación: los nodos llevan `.anim-pop` con `--d` .05→.35 s en orden
   cronológico. El nodo final suma `.pulse-ring` con `--delay` ≥ 1.3 s; es el
   único bucle y señala dónde termina la historia. El track no anima.
 
-### 5.11 Mapa de La Española (lámina 16)
+### 5.11 Mapa de La Española (lámina 17)
 Dos paths reales, no un símbolo: costa de Haití y de República Dominicana
 extraída de **Natural Earth 10m** (`ne_10m_admin_0_countries`), simplificada con
 Douglas-Peucker (`ε = 0.005°`) y proyectada en equirectangular con corrección
@@ -320,7 +328,24 @@ etiquetas: úsala solo si el choque externo es parte del argumento (001, lámina
 fallbacks de tokens y el comentario de origen. Se copia el bloque a la lámina;
 no se edita a mano. Se regenera con el script de `replication.md` §Mapa.
 
+### 5.11b Iconos
+- Biblioteca: `assets/icons/` (30 SVG, 24×24, trazo 1.75, `currentColor`).
+- Se pega el sprite una vez (`npm run icons:build -- --inline`) y se usa
+  `<svg class="icon"><use href="#i-rayo"/></svg>`.
+- `.icon` hereda `fill: none`, `stroke: currentColor`, `stroke-width: 1.75`,
+  remates redondos. El acento se aplica con el color del contenedor.
+- Tamaño funcional: 20 px en topbar y etiquetas, 24–32 px en una tarjeta.
+  Nunca por debajo de 16 px ni como decoración gigante.
+- Un icono acompaña una etiqueta o un dato; no la sustituye. Si el icono
+  comunica solo, lleva `role="img"` y `<title>`.
+- No se usan emoji ni iconos de relleno. El catálogo se revisa en
+  `assets/icons/preview.html` a 20 px, dark y light.
+
 ### 5.12 Chrome
+- Área segura vertical: `.slide` usa padding simétrico `clamp(64px, 8vh, 96px)`
+  arriba y abajo. El topbar y los dots viven dentro de ese margen; el contenido
+  no debe invadirlo. Si una lámina densa no cabe, se compacta la tabla o el
+  interlineado, nunca el margen ni la letra.
 - Barra de progreso: 3 px, acento, ancho `(i+1)/N`.
 - Topbar: 24 px arriba, 48 px laterales; brand 20 px + wordmark .78rem/800/
   tracking .16em; meta mono .76rem muted.
@@ -462,10 +487,10 @@ el autor no quiere en su sistema.
 
 ### 5.20 Fondo de acento a sangre completa (`.slide--panel`)
 Cuando una lámina cambia el fondo a color, el color debe llegar a los cuatro
-bordes del viewport, no quedar como un recuadro dentro de la lámina. Hoy solo
-la usa la lámina 19 (`?`, COVID). La llamada a la
-reflexión (40) se queda en versión clara porque tiene tres métricas y un
-footnote: el panel la apretaría.
+bordes del viewport, no quedar como un recuadro dentro de la lámina. Hoy la usan
+la lámina 20 (`?`, COVID) y el panel de la verdad (04), que tiene su propia
+clase `.slide--truth`. La llamada a la reflexión (41) se queda en versión clara
+porque tiene tres métricas y un footnote: el panel la apretaría.
 
 ```html
 <section class="slide slide--stmt slide--panel" data-key="?" data-title="…">
@@ -489,10 +514,50 @@ footnote: el panel la apretaría.
 - No usar un `background` de acento en un `div` interno: siempre en la
   `<section>` y con la clase `slide--panel`.
 
-**Encabezado centrado (26).** Para centrar título y bajada, `text-align:center`
+**Encabezado centrado (27).** Para centrar título y bajada, `text-align:center`
 en el contenedor no basta si el subtítulo tiene `max-width`: la caja sigue
 pegada a la izquierda. Añadir `margin-inline: auto` al subtítulo. La tarjeta y
 las barras de la lámina siguen alineadas a la izquierda.
+
+### 5.20b Panel de la verdad (`.slide--truth`, lámina 04)
+
+Lámina constante de todas las presentaciones. No es un adorno: recuerda que
+toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir,
+no ganar la discusión. Mismo mecanismo de fondo a sangre que `.slide--panel`,
+pero con composición propia:
+
+```html
+<section class="slide slide--truth" data-key="¿" data-title="¿Qué es la verdad?">
+  <div class="truth">
+    <div class="truth-mark anim" aria-hidden="true">“</div>
+    <div class="truth-main">
+      <h2 class="truth-title anim d1">¿Qué es la verdad?</h2>
+      <p class="truth-quote anim d1">No hay hechos sin mirada.</p>
+      <p class="truth-body anim d2">Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.</p>
+      <p class="truth-close anim d3">Verifica, compara y decide.</p>
+    </div>
+    <p class="truth-foot anim d4">Friedrich Nietzsche, fragmentos póstumos (1886–1888).</p>
+  </div>
+</section>
+```
+
+- En oscuro: fondo rojo (`--accent`) con tinta `#111`. En claro: fondo `#111`
+  con tinta `#F9F9F9`. Las variables `--truth-ink` y `--truth-soft` cambian con
+  el tema.
+- La comilla `.truth-mark` es marca de agua (opacidad .14), no decoración: no
+  compite con la línea grande. Arranca dentro del área segura, debajo del
+  topbar, para no chocar con el logo.
+- `.truth` centra `.truth-main` verticalmente y no lleva `padding-bottom`
+  asimétrico: el bloque respira igual arriba y abajo. `.truth-foot` se ancla al
+  pie del área segura y no desplaza el contenido.
+- `.truth-title` va en versalitas pequeñas; `.truth-quote` es la línea grande
+  (`clamp(2.7rem, 6.4vw, 6.4rem)`, `text-wrap: balance`); `.truth-body` explica
+  y `.truth-close` remata; `.truth-foot` cita al pie.
+- `goTo()` activa `body.on-accent` también para `.slide--truth`, así el chrome
+  y el logo cambian a la tinta correcta. En claro, el logo del topbar usa la
+  variante blanca (`brand-mark--dark`).
+- El copy es canónico y `check-deck.mjs` lo valida. No se adapta al tema ni se
+  acorta.
 
 ### 5.21 Tarjetas de decisión (`.choice-grid` / `.choice`)
 Estilo aprobado de la lámina 13 (`8`, Dilema 2020): dos opciones enfrentadas,
@@ -507,7 +572,7 @@ sin líneas, con fondo `--surface` y radio grande.
   12.8 % significa **demanda no cubierta / menos horas de luz**, no clientes sin
   servicio.
 
-### 5.22 Donuts de reclamos (lámina 38)
+### 5.22 Donuts de reclamos (lámina 47)
 Tres SVG de 150×150 dentro de `.cols-3`: clientes sin reclamo, clientes con
 reclamo y decisiones a favor del usuario. Anillo de fondo `--elevated` y arco
 de acento con `stroke-dasharray` proporcional al porcentaje real.
@@ -519,7 +584,7 @@ de acento con `stroke-dasharray` proporcional al porcentaje real.
 - El remate es una línea dividida: `En 100 clientes: 3 se quejan. 1 tiene
   razón.`
 
-### 5.23 Barras mensuales + línea de pagos (lámina 27)
+### 5.23 Barras mensuales + línea de pagos (lámina 26)
 Serie de 11–12 barras verticales de kWh con una línea roja de RD$ pagados
 encima, en ejes duales. Las barras del período destacado van en `--accent` al
 52 % de opacidad; el resto en `--elevated`. El rojo va en las barras, no en el
@@ -544,33 +609,36 @@ fondo.
   pico de septiembre recibe `.anim-pop` y un `.pulse-ring` con `--delay` 2.2 s.
   La línea de RD$ no anima: el ojo debe seguir las barras, no dos trazos.
 
-### 5.24 Constantes de apertura (láminas 01–06)
+### 5.24 Constantes de apertura (láminas 01–07)
 La apertura es **la misma en todos los decks**. Solo la portada cambia de tema
-y período; 02–06 se copian verbatim:
+y período; 02–07 se copian verbatim:
 
 1. **01 · Tema** — portada: `TEMA` + período. Única pieza variable.
 2. **02 · Tesis** — `EL DATO VENCE AL RELATO.` Texto a la izquierda, logo a la
    derecha. Sin footline, sin remate, sin microcopy.
 3. **03 · Método** — `Un relato se repite. Un dato se verifica. El dato vence
    al relato.` Tratamiento `.slide--stmt`. Sin footline.
-4. **04 · Toy' Jalto** — `¬`: “Yo toy' jalto.” + cuatro líneas + lockup.
-5. **05 · Mentira colectiva** — `§`: tres pasos + pie Racionalítico × Toy'
+4. **04 · ¿Qué es la verdad?** — `¿`: panel de acento a sangre (`.slide--truth`)
+   con línea grande, explicación y cita a Nietzsche al pie.
+5. **05 · Toy' Jalto** — `¬`: “Yo toy' jalto.” + cuatro líneas + lockup.
+6. **06 · Mentira colectiva** — `§`: tres pasos + pie Racionalítico × Toy'
    Jalto.
-6. **06 · Posverdad** — `j`: titular en dos líneas + sesgo de confirmación +
+7. **07 · Posverdad** — `j`: titular en dos líneas + sesgo de confirmación +
    tres cifras + cierre.
 
 La 02 no se rediseña: es el layout aprobado. La 03 usa el mismo tratamiento de
 declaración, no una composición nueva, y su copy es **exacto**: primera línea
 `tone: "dim"`, segunda en tinta, última en rojo (`clase .red`). Las láminas
-02–06 no llevan rojo, micro-etiquetas ni footline, y 04–06 se invierten con el
-tema. **No reordenar, no sustituir y no añadir texto pequeño decorativo.**
-`check-deck.mjs` verifica las teclas `1 2 ~ ¬ § j` y que la apertura 02–06 no
-tenga footlines.
+02–07 no llevan rojo, micro-etiquetas ni footline, salvo el panel de acento de
+la 04; 05–07 se invierten con el tema. **No reordenar, no sustituir y no añadir
+texto pequeño decorativo.** `check-deck.mjs` verifica las teclas
+`1 2 ~ ¿ ¬ § j`, exige la 04 y valida su copy canónico.
 
 Toy' Jalto lleva exactamente cuatro líneas: “De la manipulación.”, “De los
 datos sesgados.”, “De las mentiras viles.” y “De la ignorancia colectiva.” La
-posverdad no lleva footnote visible; sus fuentes (MIT 2018, UNESCO 2023) se
-declaran en `sources` y se citan dentro de la lámina.
+verdad cita a Nietzsche y no se reescribe. La posverdad no lleva footnote
+visible; sus fuentes (MIT 2018, UNESCO 2023) se declaran en `sources` y se
+citan dentro de la lámina.
 
 **Tema por defecto:** todo deck abre en `data-theme="dark"`. `theme: "dark"` (o
 sin `theme`) en `deck.json`; el light es variante alternable con `T`.
@@ -589,7 +657,7 @@ El cierre también es idéntico en todos los decks:
 No se inserta nada entre ellas ni después de las fuentes.
 
 
-### 5.25 Ejemplo cotidiano kW vs kWh (lámina 08)
+### 5.25 Ejemplo cotidiano kW vs kWh (lámina 09)
 Tres columnas `.cols-3` sin tarjetas ni bordes; una idea por columna. Explica la
 diferencia entre potencia y energía con electrodomésticos, antes de entrar en
 siglas y datos.
@@ -608,7 +676,7 @@ siglas y datos.
 - Sin líneas decorativas; la jerarquía la da el tamaño y el acento.
 - Ubicación fija: después de Unidades (06), antes de Siglas (08).
 
-### 5.26 Vaso del abastecimiento (lámina 11)
+### 5.26 Vaso del abastecimiento (lámina 12)
 Tres `.glass` dentro de `.cols-3`; cada una es una columna flex centrada con
 etiqueta de época, SVG, cifra y demanda sin cubrir.
 
@@ -630,25 +698,25 @@ etiqueta de época, SVG, cifra y demanda sin cubrir.
   `--delay` para un vaivén de 4.8 s. Escalonar los tres vasos .15 / .35 / .55 s
   para leer 2019 → 2020 → 2026. Sin ejes, sin leyenda, sin cuarto vaso.
 
-### 5.27 Segmento Toy' Jalto + posverdad (`.slide--noir`, láminas 04–06)
-Tres láminas entre Método y Unidades. Lenguaje de manifiesto en blanco y negro
-absoluto, **sin rojo**, que **se invierte con el tema**: en dark, negro con tinta
-blanca; en light, blanco con tinta negra. No es un fondo negro fijo.
+### 5.27 Segmento Toy' Jalto + posverdad (`.slide--noir`, láminas 05–07)
+Tres láminas entre la verdad y Unidades. Lenguaje de manifiesto en blanco y
+negro absoluto, **sin rojo**, que **se invierte con el tema**: en dark, negro
+con tinta blanca; en light, blanco con tinta negra. No es un fondo negro fijo.
 
-- **04 · Toy' Jalto (`¬`)** — `.noir-main noir-main--close` en dos columnas
+- **05 · Toy' Jalto (`¬`)** — `.noir-main noir-main--close` en dos columnas
   `max-content` centradas: a la izquierda el hero `Yo toy' / jalto.` y cuatro
   líneas (manipulación, datos sesgados, mentiras viles, ignorancia colectiva);
   a la derecha el lockup vertical (badge de puños cruzados + wordmark Toy'
   Jalto). El modificador acerca frases y logo al centro óptico; no volver al
   grid ancho 1.35fr/0.65fr. Sin micro-etiquetas, sin footline.
-- **05 · La mentira colectiva (`§`)** — `.noir-main--stack`: titular, bajada,
+- **06 · La mentira colectiva (`§`)** — `.noir-main--stack`: titular, bajada,
   tres pasos sin numeritos y cierre. Pie con Racionalítico (isotipo + texto) ·
   X grande · Toy' Jalto (badge + wordmark).
-- **06 · La posverdad no miente (`j`)** — `.noir-main--stack`: titular en dos
+- **07 · La posverdad no miente (`j`)** — `.noir-main--stack`: titular en dos
   líneas (`La posverdad no miente,` + remate `<em>` atenuado `te enseña lo que ya
   crees verdad.`), bajada que nombra el sesgo de confirmación, tres cifras
   grandes en columna con su explicación y cierre `Una mentira se desmiente con
-  un dato. Tu sesgo de confirmación la hace verdad.` Mismo pie que 05.
+  un dato. Tu sesgo de confirmación la hace verdad.` Mismo pie que 06.
 - **Variables locales** en `.slide--noir`: `--noir-bg`, `--noir-ink`,
   `--noir-hero-dim`, `--noir-body`, `--noir-title-dim`, `--noir-sub`,
   `--noir-step`, `--noir-rule`. En `html[data-theme="light"]` se redefinen a la
@@ -685,7 +753,7 @@ blanca; en light, blanco con tinta negra. No es un fondo negro fijo.
 </section>
 ```
 
-### 5.28 Unidades con grifo y balde (06)
+### 5.28 Unidades con grifo y balde (08)
 Dos `.unit-panel` dentro de `.unit-split`: **POTENCIA · kW** (grifo/caudal) y
 **ENERGÍA · kWh** (balde). El contraste es velocidad vs cantidad.
 
@@ -704,7 +772,7 @@ Dos `.unit-panel` dentro de `.unit-split`: **POTENCIA · kW** (grifo/caudal) y
   `.loop-dash` (flujo continuo) y el agua del balde `.unit-water` (sube 1 s);
   las gotas usan `.unit-drop`. El remate entra en `d3`.
 
-### 5.29 Mini barras de progreso (08)
+### 5.29 Mini barras de progreso (10)
 Cada sigla del grid 2×2 lleva una barra fina que compara 2019 con 2026 sin
 ocupar una lámina extra.
 
@@ -720,7 +788,7 @@ ocupar una lámina extra.
 - Escala 0–100 %; no recortar el eje. La marca de 2019 es el dato de contraste.
 - Sin animación propia: entra con el `.anim` del grid.
 
-### 5.30 Barras verticales agrupadas (20)
+### 5.30 Barras verticales agrupadas (23)
 Cinco fuentes × dos años. `viewBox="0 0 800 205"`, baseline `y=168`, barras de
 30 px, dos por fuente.
 
@@ -732,16 +800,16 @@ Cinco fuentes × dos años. `viewBox="0 0 800 205"`, baseline `y=168`, barras de
   no de GWh absolutos.
 - Animación: `.svg-bar` con `--d` .05 s (2019) y .2 s (2026); sin bucle.
 
-### 5.31 Franja de fórmula (23)
+### 5.31 Franja de fórmula (29)
 Puente mono entre los cuatro pasos del precio:
 
 ```html
 <div class="anim d2" style="display:flex; justify-content:center; gap:9px; flex-wrap:wrap;
      font-family:'JetBrains Mono',ui-monospace,monospace; font-size:clamp(.76rem,1vw,.9rem);
      color:var(--text-sec);">
-  <span>15.82¢</span><span class="muted">÷ (1 − 40.2%)</span><span>=</span>
-  <span class="accent" style="font-weight:900;">26.4¢</span><span class="muted">−</span>
-  <span>17.7¢</span><span>=</span><span class="accent" style="font-weight:900;">8.7¢ que paga el Estado</span>
+  <span>15.82¢</span><span class="muted">÷ (1 − 39.2%)</span><span>=</span>
+  <span class="accent" style="font-weight:900;">26.0¢</span><span class="muted">−</span>
+  <span>17.7¢</span><span>=</span><span class="accent" style="font-weight:900;">8.3¢ que paga el Estado</span>
 </div>
 ```
 
@@ -759,7 +827,7 @@ porque el total rojo ya es el protagonista y el donut competía con él.
   `transform="rotate(-90 50 50)"`.
 - No reintroducir el donut en 26 sin quitar la barra.
 
-### 5.33 Línea indexada 2019 = 100 (31)
+### 5.33 Línea indexada 2019 = 100 (36)
 Dos series en la misma escala sin ejes duales: dólar (117) y kWh comprado (123).
 
 - `viewBox="0 0 800 250"`; eje 80–140 con cuatro guías punteadas.
@@ -787,7 +855,7 @@ día de congelamiento, en HTML/CSS (no SVG):
   SEPTIEMBRE`.
 - Sin bucle; la entrada puede escalonar por filas.
 
-### 5.35 Barra de 1.9 % del PIB (32)
+### 5.35 Barra de 1.9 % del PIB (43)
 Barra fina al pie del ledger, con escala fija al PIB nominal.
 
 - Track `--surface`; relleno `--accent` al ancho del porcentaje (1.9 %).
@@ -797,7 +865,7 @@ Barra fina al pie del ledger, con escala fija al PIB nominal.
   explica la base (RD$8,723,358.7M).
 - Sin animación de bucle; `.anim` estándar.
 
-### 5.36 Equivalencia en obras (35)
+### 5.36 Equivalencia en obras (46)
 Tres barras horizontales proporcionales a **cuántas veces cabe un año de
 subsidio** en cada obra, no al costo de la obra.
 
@@ -808,7 +876,7 @@ subsidio** en cada obra, no al costo de la obra.
 - Título y footnote dicen explícitamente que la longitud es “veces que cabe”.
 - Animación: `.svg-hbar` con `--d` .05/.2/.35 s.
 
-### 5.37 Rejilla de 100 iconos (37)
+### 5.37 Rejilla de 100 iconos (48)
 Un icono de persona por cliente, 10×10, en SVG (`viewBox 0 0 340 340`).
 
 - 97 en `--muted` al 40 %; 3 en `--accent` (contorno o relleno); 1 de los 3
@@ -817,7 +885,7 @@ Un icono de persona por cliente, 10×10, en SVG (`viewBox 0 0 340 340`).
 - Lectura a la derecha en tres filas `100 / 3 / 1` con su explicación.
 - Sin bucle; si se anima, escalonar por filas y terminar en <1 s.
 
-### 5.38 Rejilla de 100 puntos (40)
+### 5.38 Rejilla de 100 puntos (51)
 10×10 puntos de 9 px (radio 50 %), gap 4 px.
 
 - 20 en `--accent`; 80 en `--border`.
@@ -825,7 +893,7 @@ Un icono de persona por cliente, 10×10, en SVG (`viewBox 0 0 340 340`).
 - La rejilla sustituye a las barras: hace visible la proporción sin ejes.
 - Sin bucle; el énfasis va en el bloque de 20, no en un punto que late.
 
-### 5.39 Barras 3.24 % vs 4.20 % (42)
+### 5.39 Barras 3.24 % vs 4.20 % (45)
 Dos `.hbar` con la misma escala: meta original 77.1 % del ancho (3.24/4.20) y
 nueva meta 100 %.
 
@@ -847,7 +915,7 @@ Metro ajustado ~RD$126B (76.4 %) y subsidios ~RD$165B (100 %).
   que cabe”.
 - Remate: `Un año de subsidios cuesta más que 8 años de Metro.`
 
-### 5.41 Dos círculos a escala (39)
+### 5.41 Dos círculos a escala (50)
 Comparación de área: el diámetro crece con la raíz del dato, no con el dato.
 Sirve para “¿cuánto es esto al lado de aquello?” con una frase, sin ejes.
 
@@ -965,6 +1033,72 @@ antes de los cuellos, para que los números queden encima:
   sobre tierra y agua en ambos temas.
 - Si el país es demasiado pequeño, rotula en el mar adyacente y usa `leader`.
 
+### 5.44 Composición selectiva y patrones de la revisión 2026-12
+
+Estas piezas nacieron al pulir el deck 001. No son decoración: resuelven
+problemas concretos de eje, aire y secuencia.
+
+**Centrado selectivo.** `.stage--center` centra título, bajada, gráfico y
+leyenda cuando el gráfico es la idea (dona, barra única, equivalencia). Para
+tablas, muchas series o columnas de datos se mantiene `.stage--data` /
+`.stage--ed`. No mezclar un titular centrado con una tabla alineada a la
+izquierda. `.title--wide` elimina el ancho máximo del titular; `.statement--one-line`
+mantiene el remate en una línea y se libera en móvil.
+
+**Comparación de pérdida y choques (`.blame-grid`).** Dos columnas: a la
+izquierda, filas `.loss-row` con año, gobierno, barra `.loss-track > i` y cifra;
+a la derecha, `.supply-flow` (cifras separadas por flechas) y `.shock-list`
+(año mono en acento + hecho). Se usa cuando la lámina reparte una
+responsabilidad entre gobiernos y factores externos. La barra declara su escala
+en `.blame-label` (`escala 0–50%`) y anima con `transform: scaleX(0→1)`; no se
+mezclan unidades en la misma barra. No usar tarjetas de hipótesis para datos
+observados: si el dato existe, se compara; si es un contrafactual, se dice.
+
+**Dona de importación (`.import-donut` / `.import-legend`).** Dos arcos con
+`stroke-dasharray` calculado sobre `2πr` (r=60 → 377). El acento representa la
+importación; el texto, el aporte local. El número central va en 30 px y la
+leyenda repite solo las dos categorías. Evita una barra de 79/21 cuando la
+proporción es el mensaje.
+
+**Rejilla FMI (`.fmi-grid` / `.fmi-dots` / `.fmi-highlight`).** Columna
+izquierda: 100 puntos (10×10), 20 en acento, cifra `<20%` y caption; columna
+derecha: propuestas en tarjetas con número mono. El remate «8 de cada 10» va
+debajo, en `.fmi-highlight` centrado y con ancho máximo, no dentro de una
+columna. Los puntos en acento entran con `fmiDot` y `--i`; el resto queda fijo.
+
+**Tarjetas de Punta Catalina (`.pc-cards` / `.pc-card`).** Tres tarjetas
+centradas para capacidad, contrato y desembolso. Reemplazan párrafos con `<br>`
+y alinean las tres cifras al mismo eje. La 23 las usa con el remate del
+sobrecosto (US$1,331M, +68.4%) y la 18 conserva la timeline y el costo de
+oportunidad.
+
+**Balance de dos direcciones (`.balance-grid`).** Dos columnas sin tarjetas,
+con rótulo mono `MEJORÓ` / `NO MEJORÓ`, cifra grande y detalle de una línea por
+bloque. Se usa cuando el argumento es que hubo avance y retroceso al mismo
+tiempo; no convertir las dos columnas en cuatro tarjetas. La 25 lo aplica a
+capacidad, renovables, pérdida total y aportes a las EDE.
+
+**Franja de herencia (`.kpi-strip--plain`).** Tres KPI sin bordes ni fondo,
+con una cifra en acento. Sirve para fijar un punto de partida (agosto 2020) sin
+convertirlo en una tabla. La 24 la usa con pérdidas MEM, pérdida total y
+aportes a las EDE.
+
+**Secuencia del restaurante (`.diner`).** Las 100 cabecitas entran en cascada
+(`--din`), luego las 3 que reclaman y al final la que tiene razón. Es una
+secuencia de una sola pasada (`both`), no un bucle infinito; `A` pausa y
+`prefers-reduced-motion` deja el estado final.
+
+**Barra HTML animada (`.anim-bar`).** Para anchos que no justifican un SVG:
+`transform-origin: left`, `scaleX(0→1)` y `--d` para escalonar. Se usa en la
+composición del subsidio, el 1.9% del PIB y la barra de costo real.
+
+**Columna destacada (`.col-hi`).** En una tabla de años, resalta la columna del
+corte actual con `--accent-text` y fondo tenue. Una sola columna por tabla.
+
+**Bombillo y batería (`.bulb-ray`, `.battery-bolt`, `.battery-shell`).** Los
+rayos laten en cascada (`--r`), el rayo de la batería pulsa y la carcasa respira.
+La batería se llena con `.battery-fill`; el bombillo no gira ni cambia de color.
+
 ## 6. Recetas de gráficos
 
 ### 6.1 Regla de oro de escala
@@ -995,14 +1129,16 @@ y = base - ((v-min)/(max-min)) * plotH
 ```
 Dominio fijo por lámina; no mezclar escalas entre láminas comparables.
 
-### 6.5 Cascada de pérdidas (28)
+### 6.5 Cascada de pérdidas (38)
 Cuatro barras verticales que descomponen un total: inicio (2020), delta de
 volumen, delta de precio y total (2026). Las barras de delta flotan entre el
 nivel anterior y el nuevo; las líneas punteadas conectan el cierre de una con
 el inicio de la siguiente. La barra de precio va en `--accent`; el resto en
 `--muted`, `--text-sec` y `--text`. Ecuación visible en el footnote
-(`5,188 GWh × 10.94¢ × 56.47 = RD$32.1B`). `viewBox 860×330`, `.svg-bar` con
-`--d` .05/.18/.31/.44 s. No usar dos escalas ni un eje dual.
+(`5,188 GWh × 10.94¢ × 56.47 = RD$32.1B`; `5,590 GWh × 15.82¢ × 60.15 =
+RD$53.2B`). `viewBox 860×330`, `.svg-bar` con `--d` .05/.18/.31/.44 s. No usar
+dos escalas ni un eje dual. La serie de pérdidas es año móvil a agosto: 2026
+39.2% de energía y 42.0% de caja.
 
 ### 6.6 Equivalencia
 Si la barra codifica "cuántas veces cabe", el título debe decirlo. Si codifica

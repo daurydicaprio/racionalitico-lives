@@ -12,9 +12,9 @@
     "series": "Racionalítico Lives",
     "number": "006",
     "status": "review",
-    "version": "0.9.0",
+    "version": "0.9.2",
     "created": "2026-12-04",
-    "updated": "2026-12-04",
+    "updated": "2026-12-06",
     "period": "2020–3 dic 2026",
     "description": "Corrupción en República Dominicana (2020–3 dic 2026): los expedientes Antipulpo, Coral, Medusa, Operación 13, Calamar, INTRANT y SENASA; la diferencia entre investigado, decomisado, inmovilizado y recuperado; montos imputados, devoluciones y etapa judicial.",
     "summary": "Un balance contable de la corrupción en RD: RD$26,000M en bienes decomisados o inmovilizados, RD$6,500M recuperados según el Gobierno y siete expedientes en etapas distintas.",
@@ -39,6 +39,24 @@
         "version": "0.9.0",
         "note": "Contenido completo: 7 expedientes, 22 fuentes y validación de legibilidad y QA.",
         "slides": []
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-06",
+        "version": "0.9.1",
+        "note": "Nueva lámina constante 04 «¿Qué es la verdad?» después de Método: perspectivismo de Nietzsche, humildad ante el dato e invitación a verificar y decidir. Se renumeraron las láminas siguientes.",
+        "slides": [
+          4
+        ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-06",
+        "version": "0.9.2",
+        "note": "Copy ampliado de la lámina 04 «¿Qué es la verdad?»: el dato no habla por sí solo y toda cifra lleva una interpretación previa. Se aplica el margen vertical seguro e igualitario del shell canónico.",
+        "slides": [
+          4
+        ]
       }
     ]
   },
@@ -46,32 +64,32 @@
     {
       "name": "Apertura y método",
       "from": 1,
-      "to": 7
+      "to": 8
     },
     {
       "name": "El marco contable",
-      "from": 8,
-      "to": 12
+      "from": 9,
+      "to": 13
     },
     {
       "name": "Los expedientes",
-      "from": 13,
-      "to": 22
+      "from": 14,
+      "to": 23
     },
     {
       "name": "El dinero",
-      "from": 23,
-      "to": 27
+      "from": 24,
+      "to": 28
     },
     {
       "name": "Etapa y prescripción",
-      "from": 28,
-      "to": 31
+      "from": 29,
+      "to": 32
     },
     {
       "name": "Cierre",
-      "from": 32,
-      "to": 34
+      "from": 33,
+      "to": 35
     }
   ],
   "sources": [
@@ -382,6 +400,20 @@
       "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas",
       "confidence": "A",
       "notes": "85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda."
+    },
+    {
+      "id": "NIETZSCHE-FRAGMENTOS",
+      "org": "Friedrich Nietzsche",
+      "title": "Fragmentos póstumos (1886–1888)",
+      "url": "",
+      "period": "1886–1888",
+      "cut": "1888",
+      "accessed": "6 dic 2026",
+      "unit": "—",
+      "geography": "—",
+      "formula": "—",
+      "confidence": "A",
+      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa."
     }
   ],
   "slides": [
@@ -449,6 +481,28 @@
         ]
       },
       "footnote": ""
+    },
+    {
+      "key": "¿",
+      "title": "¿Qué es la verdad?",
+      "type": "truth",
+      "act": "Apertura y método",
+      "objective": "Recordar que toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir con evidencia.",
+      "duration": 45,
+      "data": "—",
+      "visual": "Panel de acento a sangre con comilla de marca y cita al pie.",
+      "animation": "Entrada escalonada del titular, la línea grande, la explicación y el remate.",
+      "source": [
+        "NIETZSCHE-FRAGMENTOS"
+      ],
+      "copy": {
+        "title": "¿Qué es la verdad?",
+        "quote": "No hay hechos sin mirada.",
+        "body": "Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.",
+        "close": "Verifica, compara y decide.",
+        "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
+      },
+      "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
     },
     {
       "key": "¬",

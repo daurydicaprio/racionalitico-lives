@@ -15,6 +15,7 @@ site/
 ├── index.html
 ├── .nojekyll
 ├── assets/brand/
+├── assets/thumbs/
 └── decks/00X-.../racionalitico-....html
 ```
 
@@ -26,6 +27,25 @@ https://daurydicaprio.github.io/racionalitico-lives/
 
 El workflow `.github/workflows/pages.yml` construye y publica en cada push a
 `main`. No se versiona `site/`.
+
+## Miniaturas del índice
+
+Cada tarjeta del índice usa la primera lámina del deck como miniatura. Los WebP
+viven versionados en `assets/thumbs/` y se generan en local:
+
+```bash
+npm run thumbs:build -- 001 --force
+npm run thumbs:build -- --force
+```
+
+Requiere Chromium y ImageMagick. El script captura a 1600×900, reduce a
+1200×675 y guarda WebP con calidad 82. Usa el tema de `deck.json`.
+
+- Si cambia la portada de un deck, regenera su miniatura y haz commit del WebP.
+- No se generan en CI: el workflow de Pages no tiene Chromium.
+- `npm run site:build` copia las miniaturas existentes a
+  `site/assets/thumbs/`.
+- Si falta una, el índice muestra un fallback tipográfico con el número.
 
 ## CI
 
@@ -50,7 +70,6 @@ un GitHub Release con el HTML del deck adjunto.
 
 > **Pendiente (dic 2026):** el sitio se moverá a un subdominio propio (p. ej.
 > `lives.racionalitico.com`). La URL de GitHub Pages es la canónica provisional.
-> El índice también tiene un rediseño pendiente; ver `plan.md`, Fase 9.
 
 Si más adelante se usa un dominio de Racionalítico:
 
@@ -65,6 +84,7 @@ Si más adelante se usa un dominio de Racionalítico:
 - [ ] `npm run title:audit` sin hallazgos.
 - [ ] `npm run legibility:audit -- --all --include-svg` en 0.
 - [ ] `npm run deck:qa -- <deck> --no-shots` sin overflow en ambos viewports.
-- [ ] `npm run site:build` genera el índice.
-- [ ] Los cinco decks abren desde Pages.
+- [ ] `npm run thumbs:build -- <deck> --force` si cambió la portada.
+- [ ] `npm run site:build` genera el índice y copia las miniaturas.
+- [ ] Los siete decks abren desde Pages.
 - [ ] No hay PDFs, `.qa/` ni `site/` en git.

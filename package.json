@@ -26,10 +26,14 @@
     "deck:qa": "node .opencode/skills/dd-presentation-racionalitico/scripts/qa-deck.mjs",
     "deck:issue": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-issue.mjs",
     "deck:revise": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-revise.mjs",
+    "deck:context": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-context.mjs",
+    "deck:find": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-find.mjs",
     "deck:all": "node .opencode/skills/dd-presentation-racionalitico/scripts/deck-all.mjs",
     "repo:check": "node .opencode/skills/dd-presentation-racionalitico/scripts/repo-check.mjs",
     "title:audit": "node .opencode/skills/dd-presentation-racionalitico/scripts/title-audit.mjs",
     "legibility:audit": "node .opencode/skills/dd-presentation-racionalitico/scripts/legibility-audit.mjs",
-    "site:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs"
+    "site:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs",
+    "thumbs:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-thumbs.mjs",
+    "icons:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-icons.mjs"
   }
 }

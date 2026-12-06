@@ -73,15 +73,41 @@ y el JS viven en el shell canónico; no los dupliques dentro de una lámina.
 </section>
 ```
 
-Sin `stmt-foot`: la apertura 02–06 no lleva remate ni footline.
+Sin `stmt-foot`: la apertura 02–07 no lleva remate ni footline.
 
-## 3b. Toy' Jalto y posverdad (fijas 04–06)
+## 3a. ¿Qué es la verdad? (fija 04)
+
+Lámina constante de todas las presentaciones. Panel de acento a sangre
+completa: rojo con tinta negra en oscuro, negro con tinta blanca en claro. El
+copy no se adapta al tema.
+
+```html
+<section class="slide slide--truth" data-key="¿" data-title="¿Qué es la verdad?">
+  <div class="truth">
+    <div class="truth-mark anim" aria-hidden="true">“</div>
+    <div class="truth-main">
+      <h2 class="truth-title anim d1">¿Qué es la verdad?</h2>
+      <p class="truth-quote anim d1">No hay hechos sin mirada.</p>
+      <p class="truth-body anim d2">Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.</p>
+      <p class="truth-close anim d3">Verifica, compara y decide.</p>
+    </div>
+    <p class="truth-foot anim d4">Friedrich Nietzsche, fragmentos póstumos (1886–1888).</p>
+  </div>
+</section>
+```
+
+En `deck.json` es `type: "truth"`. `goTo()` activa `body.on-accent` también
+para `.slide--truth`; el chrome y el logo se invierten con el panel. `.truth`
+centra el bloque sin `padding-bottom` asimétrico y la comilla arranca debajo
+del topbar; el pie se ancla al área segura de 64 px.
+
+## 3b. Toy' Jalto y posverdad (fijas 05–07)
 
 Estas tres láminas se copian del canónico sin cambios de copy ni de layout. En
 `deck.json` son `type: "toy"` con `variant: "manifesto"`, `"lie"` y
 `"posttruth"`. No llevan rojo, kicker ni footline, y se invierten con el tema.
 El copy canónico vive en `decks/001-sector-electrico/racionalitico-sector-electrico.html`
-(láminas 04–06) y en `decks/005-muertes-accion-policial-rd/deck.json`; no lo reescribas
+(láminas 05–07) y en `decks/005-muertes-accion-policial-rd/deck.json`; no lo reescribas
 por tema.
 
 ## 4. Tabla maestra
@@ -252,6 +278,55 @@ dos niveles, las 12 filas, la fila de total y el remate.
 </svg>
 ```
 
+Si dos hitos caen cerca, acorta el hecho («Unidad 1», «Unidad 2») antes que
+reducir la letra o apilar etiquetas largas. El detalle va en la fecha, el
+`aria-label` o una segunda fila.
+
+## 7b. Comparación de pérdida y choques
+
+```html
+<div class="blame-grid">
+  <div>
+    <div class="blame-label">Pérdida total · 100% − CRI · escala 0–50%</div>
+    <div class="loss-row">
+      <div class="loss-year">2019<em>PLD</em></div>
+      <div class="loss-track"><i style="width: 59.2%; --d: .1s;"></i></div>
+      <div class="loss-val">29.6%</div>
+    </div>
+    <div class="loss-row">
+      <div class="loss-year">2020<em>PLD saliente</em></div>
+      <div class="loss-track"><i style="width: 73.6%; --d: .2s;"></i></div>
+      <div class="loss-val">36.8%</div>
+    </div>
+    <div class="loss-row">
+      <div class="loss-year">2026<em>PRM</em></div>
+      <div class="loss-track"><i style="width: 84%; --d: .3s;"></i></div>
+      <div class="loss-val">42.0%</div>
+    </div>
+    <p class="blame-note">{{LECTURA_DE_LA_TENDENCIA}}</p>
+  </div>
+  <div class="blame-side">
+    <div>
+      <div class="blame-label">Abastecimiento</div>
+      <div class="supply-flow"><span>{{V1}}</span><b>→</b><span>{{V2}}</span><b>→</b><span>{{V3}}</span></div>
+      <p class="blame-note">{{CONTRASTE}}</p>
+    </div>
+    <div>
+      <div class="blame-label">Cuatro choques externos</div>
+      <ul class="shock-list">
+        <li><span>2020</span>{{CHOQUE_1}}</li>
+        <li><span>2022</span>{{CHOQUE_2}}</li>
+        <li><span>2025</span>{{CHOQUE_3}}</li>
+        <li><span>2026</span>{{CHOQUE_4}}</li>
+      </ul>
+    </div>
+  </div>
+</div>
+```
+
+La barra declara su escala en `.blame-label`; no se mezclan métricas en la
+misma barra. El año y el gobierno van en `.loss-year`.
+
 ## 8. Línea con trazo y punto final
 
 ```html
@@ -398,12 +473,12 @@ html[data-theme="light"] .slide--panel {
 
 ## 12b. Segmento Toy' Jalto + posverdad (noir invertible)
 
-Tres láminas entre Método y el contenido. Se invierten con el tema: en dark,
-negro con tinta blanca; en light, blanco con tinta negra. Sin rojo, sin kicker,
-sin numeritos.
+Tres láminas entre la verdad (04) y el contenido. Se invierten con el tema: en
+dark, negro con tinta blanca; en light, blanco con tinta negra. Sin rojo, sin
+kicker, sin numeritos.
 
 ```html
-<!-- 04 · Toy' Jalto -->
+<!-- 05 · Toy' Jalto -->
 <section class="slide slide--noir" data-key="¬" data-title="Toy' Jalto">
   <div class="noir-shell">
     <div class="noir-main">
@@ -530,7 +605,7 @@ sin numeritos.
 </section>
 ```
 
-## 14. Gráficos del deck de 50 láminas
+## 14. Gráficos del deck de 54 láminas
 
 Recetas nuevas que ya viven en el canónico. Copiar la estructura; el CSS está
 en el shell.
