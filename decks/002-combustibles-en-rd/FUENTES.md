@@ -3,7 +3,7 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 002** · **En revisión** · **v0.9.2** · 33 láminas
+- **Deck 002** · **En revisión** · **v0.9.3** · 33 láminas
 - **Período:** 2019–2026 · **Actualizado:** 2026-12-06
 - **Emisión por definir**
 
@@ -76,7 +76,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Precios oficiales por galón; subsidio semanal y acumulado del año
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · El barril subió 70%; el surtidor local, 17–25%; 10 · El crudo en pesos; 11 · El país importa casi todo el combustible; 12 · La factura petrolera subió 78% desde 2019; 13 · No compramos barriles; compramos galones; 16 · ¿Por qué no refinamos nosotros la gasolina?; 17 · ¿Cuánto costaría ampliar Refidomsa?; 18 · La baja del barril llega tarde; 19 · ¿Por qué la gasolina no baja en República Dominicana?; 20 · Gasolina ene–dic 2026; 21 · La gasolina mes a mes. Lo que costó no pagarla; 22 · El costo importado subió 109%; 25 · La regular subió 17%; en EE.UU., 47%; 26 · El precio se congela; la cuenta no; 27 · El subsidio en una cifra; 28 · Qué se deja de hacer con el subsidio; 29 · El subsidio, en obras; 30 · 14 de cada 100 pesos de Educación
+- **Láminas:** 08 · El barril subió 70%; el surtidor local, 17–25%; 10 · El crudo en pesos; 11 · El país importa casi todo el combustible; 12 · La factura petrolera subió 78% desde 2019; 13 · No compramos barriles; compramos galones; 16 · ¿Por qué no refinamos nosotros la gasolina?; 17 · ¿Cuánto costaría ampliar Refidomsa?; 18 · La baja del barril llega tarde; 19 · ¿Por qué la gasolina no baja en República Dominicana?; 20 · Gasolina ene–dic 2026; 21 · La gasolina mes a mes. Lo que costó no pagarla; 22 · El costo importado subió 109%; 25 · La regular subió 17%; en EE.UU., 47%; 26 · El precio se congela; la cuenta no; 27 · El subsidio en una cifra; 28 · Qué se deja de hacer con el subsidio; 29 · El subsidio, en obras; 30 · 14 de cada 100 pesos del presupuesto de Educación
 - **Notas:** Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Subsidio semanal RD$402.4M; acumulado RD$46,145M; tope RD$1,500M/semana; congelamiento hasta 7 ene 2027.
 
 ### MICM-AVISO-2026 · MICM
@@ -356,7 +356,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Subsidio ÷ presupuesto vigente de cada institución
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 30 · 14 de cada 100 pesos de Educación
+- **Láminas:** 30 · 14 de cada 100 pesos del presupuesto de Educación
 - **Notas:** Presupuesto vigente: MINERD RD$330,030.6M; Salud Pública RD$184,123.8M; MOPC RD$85,909.1M. Presupuesto total 2026: RD$1,744,000M (20.1% del PIB; Presidencia). Subsidio RD$46,145M = 14.0% de MINERD; 25.1% de Salud; 53.7% de MOPC.
 
 ### ONE-POBLACION-2026 · ONE
@@ -370,7 +370,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Subsidio ÷ población estimada
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 30 · 14 de cada 100 pesos de Educación
+- **Láminas:** 30 · 14 de cada 100 pesos del presupuesto de Educación
 - **Notas:** Población 2026: 11,087,418 habitantes. RD$46,145M ÷ 11,087,418 = RD$4,162 por habitante.
 
 ### DINERO-COMBUSTIBLES-2026 · elDinero

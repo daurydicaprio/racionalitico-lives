@@ -3,7 +3,7 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 002** · **En revisión** · **v0.9.2** · 33 láminas
+- **Deck 002** · **En revisión** · **v0.9.3** · 33 láminas
 - **Período:** 2019–2026 · **Actualizado:** 2026-12-06
 - **Emisión por definir**
 - **Slug:** `combustibles-en-rd`
@@ -45,7 +45,7 @@
 | 27 | `7` | El subsidio en una cifra | metrics | El subsidio | 50 |
 | 28 | `9` | Qué se deja de hacer con el subsidio | circles | El subsidio | 50 |
 | 29 | `w` | El subsidio, en obras | circles | El subsidio | 60 |
-| 30 | `q` | 14 de cada 100 pesos de Educación | metrics | El subsidio | 55 |
+| 30 | `q` | 14 de cada 100 pesos del presupuesto de Educación | metrics | El subsidio | 55 |
 | 31 | `0` | Piensa, verifica, decide | statement | Cierre | 25 |
 | 32 | `-` | Racionalítico | closing | Cierre | 25 |
 | 33 | `=` | Fuentes | sources | Cierre | 30 |
@@ -237,7 +237,7 @@
 - **Tecla:** `e` · **Tipo:** `raw` · **Duración:** 45 s
 - **Objetivo:** Explicar por qué la gasolina refinada costó más que el crudo en 2026 y qué factores siguen tensos.
 - **Titular:** El crudo no explica todo. La prima de refino se disparó.
-- **Contexto:** La gasolina refinada costó 71% más que el WTI en 2026. Pesan Hormuz y refinerías al límite; la prima es margen de refino, no un impuesto.
+- **Contexto:** En 2026 la refinada promedió 46% más que el WTI; en julio llegó a 71%. Pesan Hormuz y refinerías al límite: es margen, no impuesto.
 - **Datos:** Prima mensual 2026: ene 43.4%, feb 28.5%, mar 31.9%, abr 35.6%, may 43.6%, jun 49.2%, jul 71.1%, ago 66.3%, sep 61.1%, oct 37.5%. Promedio ene–oct: 46.3% (2017–2025: 27.2%). Utilización de refinerías EE.UU.: 97.5% (semana al 20 nov 2026). Inventarios: diésel 6% bajo el promedio de 5 años; gasolina 3% sobre. Flujo por Hormuz: 4.9 mb/d en 2T2026 vs 21.6 en 4T2025.
 - **Visual:** Gráfico de línea de la prima mensual 2026 con el pico de julio y el promedio histórico; tres razones con cifras actualizadas a noviembre.
 - **Animación:** La línea y el área se dibujan de enero a octubre; las tres razones entran escalonadas.
@@ -376,14 +376,14 @@
 - **Tecla:** `c` · **Tipo:** `hbars` · **Duración:** 55 s
 - **Objetivo:** Comparar el alza dominicana con otros países y atribuir la diferencia al congelamiento.
 - **Titular:** La regular subió 17%; en EE.UU., 47%.
-- **Contexto:** Alza desde el inicio de la guerra, 23 feb 2026. La premium subió 25%; RD congeló y pagó la diferencia.
+- **Contexto:** Alza desde el último precio antes de la guerra. La premium subió 25%; RD congeló y pagó la diferencia.
 - **Barras:** Emiratos Árabes +84% · EE.UU. +47% · Reino Unido +32% · Francia +29% · RD Premium +25% · Alemania +22% · RD Regular +17% · Brasil +4%
 - **Datos:** RD regular +16.7%, Premium +24.9%; EE.UU. +47.3%; Reino Unido +31.6%; Francia +29%; Alemania +22%; Brasil +4%; Emiratos +84%; Nigeria +62.5%.
 - **Visual:** Barras horizontales de alza porcentual; las dos de RD en acento.
 - **Animación:** Barras crecen; la regular dominicana pulsa.
 - **Fuente:** `GPP-2026`, `MICM-PRECIOS-2026`
-- **Footnote:** Alza desde el 23 feb 2026 (inicio de la guerra) hasta oct/nov 2026. RD: MICM, 27 ene → 7 nov 2026. EE.UU.: EIA regular. Resto: GlobalPetrolPrices, gasolina 95. La base y el octanaje varían; compara dirección, no niveles.
-- **Notas:** Sin el congelamiento, la regular dominicana se habría acercado al alza de EE.UU. La diferencia es el subsidio.
+- **Footnote:** Alza desde el 23 feb 2026 (inicio de la guerra) hasta oct/nov 2026. RD: MICM, 27 ene 2026 (último precio antes de la guerra) → 7 nov 2026. EE.UU.: EIA regular. Resto: GlobalPetrolPrices, gasolina 95. La base y el octanaje varían; compara dirección, no niveles.
+- **Notas:** Sin el congelamiento, la regular dominicana se habría acercado al alza de EE.UU. La diferencia es el subsidio. RD se mide desde el 27 ene, el último precio antes de la guerra: por eso el alza regular es 16.7% y no el 16.5% de la lámina 20, que usa el cierre de enero (272.50 → 317.50).
 
 ### 26 · El precio se congela; la cuenta no
 
@@ -443,11 +443,11 @@
 - **Footnote:** Subsidio: MICM, RD$46,145M al 27 nov 2026. Obras en RD$: costo nominal del año, ajustado a RD$ de 2026 con IPC del BCRD (promedio ene–oct 2026). Metro y Teleférico se contrataron en US$: se ajustan con IPC de EE.UU. y se convierten a RD$60.21.
 - **Notas:** Corrección de inflación: obras en pesos, IPC del BCRD base oct 2019–sep 2020 = 100, promedio anual del año de la obra contra promedio ene–oct 2026 (139.59). Factores: 2013 1.653; 2025 1.046; 2026 1.000. Metro L1: US$750M de 2009 × (IPC EE.UU. 2026 332.40 ÷ 2009 214.57) × 60.21 = RD$69,957M. Teleférico: US$60.7M de 2018 × (332.40 ÷ 251.10) × 60.21 = RD$4,838M. La comparación cambia: el subsidio ya no equivale a un Metro completo, sino a 0.66.
 
-### 30 · 14 de cada 100 pesos de Educación
+### 30 · 14 de cada 100 pesos del presupuesto de Educación
 
 - **Tecla:** `q` · **Tipo:** `metrics` · **Duración:** 55 s
 - **Objetivo:** Traducir el subsidio a presupuesto y a costo por habitante; conectar con obras y generaciones futuras.
-- **Titular:** 14 de cada 100 pesos de Educación.
+- **Titular:** 14 de cada 100 pesos del presupuesto de Educación.
 - **Contexto:** El subsidio de 2026 frente a lo que el Estado ya comprometió: se paga con aulas, camas y obras que no se hacen.
 - **Datos:** Presupuesto de Educación: 14.0% · Presupuesto de Salud: 25.1% · Presupuesto de Obras Públicas: 53.7% · Por cada dominicano: 4,162RD$
 - **Datos:** RD$46,145M = 14.0% de MINERD RD$330,030.6M; 25.1% de Salud RD$184,123.8M; 53.7% de MOPC RD$85,909.1M; RD$4,162 por habitante (11,087,418).
