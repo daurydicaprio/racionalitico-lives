@@ -3703,15 +3703,21 @@
     }
     .slide.active .anim-bar { transform: scaleX(1); }
 
-    /* FMI: rejilla de 100 puntos + propuestas (lámina 47) */
+    /* FMI: propuestas + rejilla de 100 puntos (lámina 51) */
     .fmi-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-      gap: clamp(28px, 4vw, 56px);
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 64px);
       align-items: center;
       margin-top: clamp(16px, 2.4vh, 26px);
     }
-    .fmi-dot-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .fmi-dot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
     .fmi-dots {
       display: grid;
       grid-template-columns: repeat(10, 16px);
@@ -3741,13 +3747,12 @@
       line-height: 1;
       color: var(--accent);
     }
-    .fmi-caption {
-      font-size: 0.9rem;
-      color: var(--text-sec);
-      max-width: 30ch;
-      text-align: center;
+    .fmi-proposals {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
     }
-    .fmi-proposals { display: flex; flex-direction: column; gap: 12px; }
     .fmi-proposal {
       background: var(--surface);
       border-radius: 12px;

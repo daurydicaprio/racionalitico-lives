@@ -183,7 +183,7 @@ que actualizar el guion.
 |---|---|---|---|---|---|
 | 49 | `(` | Reflexión Subsidios | Pregunta qué se está comprando realmente con el subsidio: alivio, no infraestructura. | RD$121,000M subsidio eléctrico; 39.2% pérdidas; ~RD$50,000M combustibles. | Tres cajas + remate: “compra alivio hoy, no redes, ni generación, ni independencia.” |
 | 50 | `/` | Metro vs 1 Año | Traduce el subsidio a una obra física: un año cuesta más que 8 años de Metro. | Metro L1+L2A US$1,575M ≈ RD$63B entonces ≈ RD$126B hoy; subsidios 2026 ~RD$170B (eléctrico ~RD$121B + combustibles ~RD$50B). | Dos círculos a escala (área proporcional al costo): Metro ~RD$126B vs subsidios ~RD$170B; el título ya afirma la comparación y solo se añade el footnote con fuentes. |
-| 51 | `.` | Focalizar Subsidios | Presenta la salida técnica del FMI y su costo político: focalizar por ingreso. | Misión FMI 11–20 nov 2026; <20% del gasto llega al quintil más pobre; subsidio eléctrico 98,132.8M al 23 oct; factura residencial 43.2% cubierta por el Estado. | Rejilla de 100 puntos (19 en acento para representar <20%) + tres propuestas numeradas + remate en una línea («Ocho de cada diez pesos no llegan a los más pobres»), con acento solo en la primera frase. |
+| 51 | `.` | Focalizar Subsidios | Presenta la salida técnica del FMI y su costo político: focalizar por ingreso. | Misión FMI 11–20 nov 2026; 20% del gasto llega al quintil más pobre (la fuente dice menos de 20%); subsidio eléctrico 98,132.8M al 23 oct; factura residencial 43.2% cubierta por el Estado. | Tres propuestas numeradas a la izquierda + rejilla de 100 puntos a la derecha (20 en acento) con la cifra 20%; sin rótulos ni caption porque el titular y el footnote ya explican el dato. Remate en una línea («Ocho de cada diez pesos no llegan a los más pobres»). |
 | 52 | `'` | Las 3 EDE | Territorializa el problema antes de la regla fiscal: EDEESTE pierde más de la mitad. | EDEESTE 56.7% energía / 60.3% caja; promedio 39.2% / 44.0%; EDEESTE pierde 2.1× EDENORTE. | KPI strip + barras por EDE + tabla energía vs caja. |
 | 53 | `<` | Piensa, verifica, decide | Cierra la argumentación con el método en tres verbos. | — | Declaración `.slide--stmt`; footnote con la promesa de FUENTES.md. |
 | 54 | `-` | Racionalítico | Cierra la marca con la tesis invertida: “Donde el dato vence al relato.” | — | Wordmark completo “RACIONALÍTICO” + claim. |
@@ -223,7 +223,7 @@ pausan con `A` y desaparecen con `prefers-reduced-motion`.
 | 41 | líneas 1.1 s | anillo en Premium | “La brecha local la pagó el subsidio.” |
 | 45 | hbars .05→.55 s | — | “Un año de subsidios casi iguala toda la salud.” |
 | 47 | donas .15/.35/.55 s | — | “Tres de cada cien se quejan; uno de cada tres tiene razón.” |
-| 51 | rejilla de 100 puntos .01→.6 s | brillo en <20% | “Ocho de cada diez pesos no llegan a los más pobres.” |
+| 51 | rejilla de 100 puntos .01→.6 s | brillo en 20% | “Ocho de cada diez pesos no llegan a los más pobres.” |
 | 52 | hbars .05→.5 s | — | “EDEESTE pierde más de la mitad; el promedio esconde la brecha.” |
 
 Reglas de uso en vivo:

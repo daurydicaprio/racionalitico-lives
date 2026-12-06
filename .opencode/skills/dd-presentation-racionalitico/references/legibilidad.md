@@ -49,6 +49,9 @@ está calibrado. Si el texto no se lee sin acercarse, no es texto: es ruido.
 - Números dentro de segmentos de barra por debajo de 12 px. Si el segmento es
   muy angosto, el número va fuera del segmento.
 - Texto pequeño para explicar un gráfico: se explica en la bajada o se quita.
+- Rótulos y captions que repiten el titular, la bajada, el remate o la fuente.
+  Si la etiqueta no aporta unidad, escala, corte o lectura nueva, se elimina; la
+  precisión que haga falta pasa al footnote.
 
 ## Tablas
 
@@ -62,6 +65,9 @@ está calibrado. Si el texto no se lee sin acercarse, no es texto: es ruido.
 
 - Etiquetas de series, leyendas y anotaciones ≥12 px.
 - Números dentro de barras y columnas ≥12 px.
+- Un gráfico no lleva caption si la bajada, el remate o el footnote ya explican
+  la cifra. La cifra grande se sostiene con el contexto visible; la precisión y
+  la fuente van al pie.
 - El texto del SVG escala con el `viewBox`; mide el tamaño **efectivo** en la
   lámina, no el atributo `font-size`. El audit multiplica el `font-size` por la
   escala del `getScreenCTM()`: un `10.5` dentro de un `viewBox` de 800 que se

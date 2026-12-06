@@ -667,3 +667,21 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `decks/001-sector-electrico/guion.md`; `references/deck-map.md` §3.29;
   `references/design-system.md` §5.10 y catálogo; `references/slide-snippets.md`
   §7 y §7b.
+
+## 2026-12-06 — Lámina 51 simétrica y sin letra pequeña que repita
+
+- **Deck:** 001 · Sector Eléctrico RD.
+- **51 · Focalizar Subsidios:** el gráfico pasó a la derecha y las tres
+  propuestas a la izquierda, en dos columnas iguales y centradas en vertical.
+  Se eliminó el `<` de la cifra grande (`20%`), se quitó el caption «del gasto
+  en subsidios…» porque repetía la lectura y se movió al footnote, y se
+  eliminaron los rótulos «Qué dice el FMI» y «Qué proponen» porque el titular y
+  la bajada ya los dicen.
+- **Motivo:** la lámina tenía tres capas de texto para el mismo dato y el
+  caption diminuto no aportaba nada junto al número grande. El autor lo
+  detectó como patrón recurrente: letra pequeña que repite el párrafo, la
+  fuente o la leyenda.
+- **Regla nueva:** `SKILL.md` regla 40; `references/legibilidad.md`
+  prohibiciones y §Gráficos; `design-system.md` catálogo `.fmi-grid`.
+- **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `decks/001-sector-electrico/guion.md`; `references/deck-map.md` §3.21.

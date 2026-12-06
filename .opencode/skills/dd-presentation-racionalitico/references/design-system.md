@@ -1060,11 +1060,13 @@ importación; el texto, el aporte local. El número central va en 30 px y la
 leyenda repite solo las dos categorías. Evita una barra de 79/21 cuando la
 proporción es el mensaje.
 
-**Rejilla FMI (`.fmi-grid` / `.fmi-dots` / `.fmi-highlight`).** Columna
-izquierda: 100 puntos (10×10), 20 en acento, cifra `<20%` y caption; columna
-derecha: propuestas en tarjetas con número mono. El remate «8 de cada 10» va
-debajo, en `.fmi-highlight` centrado y con ancho máximo, no dentro de una
-columna. Los puntos en acento entran con `fmiDot` y `--i`; el resto queda fijo.
+**Rejilla FMI (`.fmi-grid` / `.fmi-dots` / `.fmi-highlight`).** Dos columnas de
+igual ancho, centradas en vertical. Izquierda: propuestas en tarjetas con número
+mono. Derecha: 100 puntos (10×10), 20 en acento, y la cifra `20%` debajo. Sin
+rótulos de columna ni caption: el titular, la bajada y el footnote ya explican
+qué mide el porcentaje. El remate «8 de cada 10» va debajo, en `.fmi-highlight`
+centrado y con ancho máximo, no dentro de una columna. Los puntos en acento
+entran con `fmiDot` y `--i`; el resto queda fijo.
 
 **Tarjetas de Punta Catalina (`.pc-cards` / `.pc-card`).** Tres tarjetas
 centradas para capacidad, contrato y desembolso. Reemplazan párrafos con `<br>`

@@ -366,6 +366,14 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     declarada. Las tarjetas de escenario se reservan para contrafactuales
     explícitos; no mezcles en la misma fila una cifra observada, un conteo de
     choques y una hipótesis.
+40. **Ninguna etiqueta pequeña repite lo que ya se lee.** Si el titular, la
+    bajada, el remate, la leyenda o el footnote ya dicen qué es el dato, no
+    agregues un caption diminuto bajo el gráfico, un rótulo sobre la columna ni
+    un subtítulo que lo parafrasee. La etiqueta solo se queda si aporta una
+    unidad, una escala, un corte o una lectura que no está en otra parte. Si
+    sobra, se mueve al footnote y se borra del área visible. Esta regla es
+    recurrente: ante la duda, quita la letra pequeña y comprueba si la lámina
+    sigue entendiéndose.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 

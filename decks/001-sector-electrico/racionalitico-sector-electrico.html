@@ -3701,15 +3701,21 @@
     }
     .slide.active .anim-bar { transform: scaleX(1); }
 
-    /* FMI: rejilla de 100 puntos + propuestas (lámina 47) */
+    /* FMI: propuestas + rejilla de 100 puntos (lámina 51) */
     .fmi-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
-      gap: clamp(28px, 4vw, 56px);
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(32px, 5vw, 64px);
       align-items: center;
       margin-top: clamp(16px, 2.4vh, 26px);
     }
-    .fmi-dot-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .fmi-dot-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
     .fmi-dots {
       display: grid;
       grid-template-columns: repeat(10, 16px);
@@ -3739,13 +3745,12 @@
       line-height: 1;
       color: var(--accent);
     }
-    .fmi-caption {
-      font-size: 0.9rem;
-      color: var(--text-sec);
-      max-width: 30ch;
-      text-align: center;
+    .fmi-proposals {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
     }
-    .fmi-proposals { display: flex; flex-direction: column; gap: 12px; }
     .fmi-proposal {
       background: var(--surface);
       border-radius: 12px;
@@ -6303,14 +6308,7 @@
             <p class="ed-context ed-context--plain anim d1">El FMI (nov 2026) propone dirigir el subsidio a los hogares de menores ingresos.</p>
           </div>
           <div class="fmi-grid anim d1">
-            <div class="fmi-dot-wrap">
-              <h3 style="font-size: 1rem; font-weight: 850; letter-spacing: -.01em;">Qué dice el FMI</h3>
-              <div class="fmi-dots" role="img" aria-label="20 de cada 100 pesos de subsidio llegan al quintil más pobre"><i class="on" style="--i: 0;"></i><i class="on" style="--i: 1;"></i><i class="on" style="--i: 2;"></i><i class="on" style="--i: 3;"></i><i class="on" style="--i: 4;"></i><i class="on" style="--i: 5;"></i><i class="on" style="--i: 6;"></i><i class="on" style="--i: 7;"></i><i class="on" style="--i: 8;"></i><i class="on" style="--i: 9;"></i><i class="on" style="--i: 10;"></i><i class="on" style="--i: 11;"></i><i class="on" style="--i: 12;"></i><i class="on" style="--i: 13;"></i><i class="on" style="--i: 14;"></i><i class="on" style="--i: 15;"></i><i class="on" style="--i: 16;"></i><i class="on" style="--i: 17;"></i><i class="on" style="--i: 18;"></i><i class="on" style="--i: 19;"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-              <div class="fmi-big">&lt;20%</div>
-              <div class="fmi-caption">del gasto en subsidios a luz, gas y gasolina llega al quintil más pobre.</div>
-            </div>
             <div class="fmi-proposals">
-              <h3 style="font-size: 1rem; font-weight: 850; letter-spacing: -.01em;">Qué proponen</h3>
               <div class="fmi-proposal">
                 <div class="fmi-num">01</div>
                 <div><b>Focalizar por ingreso</b><p>Ayuda solo para hogares de bajos ingresos.</p></div>
@@ -6324,11 +6322,15 @@
                 <div><b>Reducir pérdidas</b><p>Energía que se compra y no se cobra.</p></div>
               </div>
             </div>
+            <div class="fmi-dot-wrap">
+              <div class="fmi-dots" role="img" aria-label="20 de cada 100 pesos de subsidio llegan al quintil más pobre"><i class="on" style="--i: 0;"></i><i class="on" style="--i: 1;"></i><i class="on" style="--i: 2;"></i><i class="on" style="--i: 3;"></i><i class="on" style="--i: 4;"></i><i class="on" style="--i: 5;"></i><i class="on" style="--i: 6;"></i><i class="on" style="--i: 7;"></i><i class="on" style="--i: 8;"></i><i class="on" style="--i: 9;"></i><i class="on" style="--i: 10;"></i><i class="on" style="--i: 11;"></i><i class="on" style="--i: 12;"></i><i class="on" style="--i: 13;"></i><i class="on" style="--i: 14;"></i><i class="on" style="--i: 15;"></i><i class="on" style="--i: 16;"></i><i class="on" style="--i: 17;"></i><i class="on" style="--i: 18;"></i><i class="on" style="--i: 19;"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="fmi-big">20%</div>
+            </div>
           </div>
           <div class="fmi-highlight anim d2" style="max-width: none;">
             <div class="big" style="font-size: clamp(1.15rem, 1.7vw, 1.45rem); font-weight: 800; color: var(--text);"><span class="accent">Ocho de cada diez pesos</span> no llegan a los más pobres.</div>
           </div>
-          <p class="ed-foot ed-foot--plain anim d2"><strong>FMI</strong>, consulta del Artículo IV 2026 (23 nov); <strong>FMI vía Hoy</strong> (12 oct): &lt;20% al quintil más pobre. <strong>Revista Mercado</strong> (5 nov): RD$98,132.8M al 23 oct. El 43.2% sale de la factura de 406 kWh (26 nov 2026).</p>
+          <p class="ed-foot ed-foot--plain anim d2"><strong>FMI</strong>, consulta del Artículo IV 2026 (23 nov); <strong>FMI vía Hoy</strong> (12 oct): menos de 20% del gasto en subsidios a luz, gas y gasolina llega al quintil más pobre. <strong>Revista Mercado</strong> (5 nov): RD$98,132.8M al 23 oct. El 43.2% sale de la factura de 406 kWh (26 nov 2026).</p>
         </div>
       </div>
     </section>

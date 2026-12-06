@@ -14,7 +14,7 @@
     "series": "Racionalítico Lives",
     "number": "001",
     "status": "review",
-    "version": "0.9.12",
+    "version": "0.9.13",
     "created": "2026-11-29",
     "updated": "2026-12-06",
     "emission": {
@@ -201,6 +201,15 @@
         "slides": [
           19,
           34
+        ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-06",
+        "version": "0.9.13",
+        "note": "Lámina 51 simétrica: propuestas a la izquierda y rejilla de 100 puntos a la derecha; cifra 20% sin «<»; caption movido al footnote y rótulos de columna eliminados.",
+        "slides": [
+          51
         ]
       }
     ],

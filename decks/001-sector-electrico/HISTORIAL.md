@@ -5,7 +5,7 @@
 
 - **Deck:** 001
 - **Estado:** En revisión
-- **Versión:** 0.9.12
+- **Versión:** 0.9.13
 - **Emisión:** Emisión por definir
 
 | Fecha | Tipo | Versión | Detalle | Láminas |
@@ -24,6 +24,7 @@
 | 2026-12-06 | correction | 0.9.10 | Nueva lámina constante 04 «¿Qué es la verdad?» después de Método: perspectivismo de Nietzsche, humildad ante el dato e invitación a verificar y decidir. Se renumeraron las láminas 04–54 a 05–55 y el deck pasó a 55 láminas. | 4 |
 | 2026-12-06 | correction | 0.9.11 | Copy ampliado de la lámina 04 «¿Qué es la verdad?»: el dato no habla por sí solo y toda cifra lleva una interpretación previa. Margen vertical seguro e igualitario en todas las láminas; la 31 se compacta para no invadir el topbar. | 4, 31 |
 | 2026-12-06 | correction | 0.9.12 | Timeline 19 sin solape: etiquetas cortas «Unidad 1» y «Unidad 2», sin «CORTE». Lámina 34 rehecha como comparación de pérdida total 2019/2020/2026 con gobierno, abastecimiento y cuatro choques externos; remate de culpa compartida sin la frase partidaria. | 19, 34 |
+| 2026-12-06 | correction | 0.9.13 | Lámina 51 simétrica: propuestas a la izquierda y rejilla de 100 puntos a la derecha; cifra 20% sin «<»; caption movido al footnote y rótulos de columna eliminados. | 51 |
 
 ## Convención de versiones
 

@@ -88,7 +88,7 @@ Guion narrativo: `guion.md` (qué comunica cada lámina).
 | 48 | `&` | Analogía Restaurante | split + rejilla de 100 iconos + lectura 100/3/1 |
 | 49 | `(` | Reflexión Subsidios | cols-3 + epoch-box + statement |
 | 50 | `/` | Metro vs 1 Año | stage + 2 círculos a escala (área) + footnote |
-| 51 | `.` | Focalizar Subsidios | stage--ed + rejilla de 100 puntos + tres propuestas + remate de una línea |
+| 51 | `.` | Focalizar Subsidios | stage--ed + tres propuestas a la izquierda + rejilla de 100 puntos a la derecha + remate de una línea |
 | 52 | `'` | Las 3 EDE | stage--ed + kpi-strip + ed-table + ed-grid-2 |
 | 53 | `<` | Piensa, verifica, decide | slide--stmt |
 | 54 | `-` | Racionalítico | stage + brand closing (wordmark completo) |
@@ -372,11 +372,15 @@ Reglas:
   error de dibujo.
 
 ### 3.21 Focalizar con rejilla de 100 puntos (51)
-- Rejilla de 100 puntos (10×10): 19 en `--accent`, el resto en `--border`;
-  lectura `<20%` y nota «del gasto en subsidios a luz, gas y gasolina llega al
-  quintil más pobre».
-- Columna derecha: tres propuestas numeradas (focalizar por ingreso, ajustar la
-  tarifa gradualmente, reducir pérdidas).
+- Dos columnas de igual ancho y centradas en vertical: a la izquierda, tres
+  propuestas numeradas (focalizar por ingreso, ajustar la tarifa gradualmente,
+  reducir pérdidas); a la derecha, la rejilla de 100 puntos (10×10) con 20 en
+  `--accent` y el resto en `--border`.
+- La cifra grande es `20%`, sin `<`. La precisión de la fuente («menos de 20%»)
+  y qué mide el porcentaje viven en el footnote, no en un caption bajo el
+  número.
+- Sin rótulos «Qué dice el FMI» ni «Qué proponen»: el titular y la bajada ya
+  nombran al FMI y su propuesta, y las tarjetas se explican solas.
 - Remate en una sola línea: «Ocho de cada diez pesos no llegan a los más
   pobres», con acento solo en la primera frase. Sin KPI strip ni párrafo
   secundario.
