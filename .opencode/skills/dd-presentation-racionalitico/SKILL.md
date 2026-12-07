@@ -345,7 +345,10 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     el deck en pestaña nueva (`target="_blank" rel="noopener"`) y el chrome del
     deck incluye «← INICIO» hacia `../../`; el enlace vive en el shell canónico
     (001), así que los decks generados lo heredan. El tema del índice no se
-    propaga al deck: cada presentación abre en oscuro por la regla 33.
+    propaga al deck: cada presentación abre en oscuro por la regla 33. La
+    rejilla es de cuatro columnas con el 000 a ancho completo; la fecha de cada
+    tarjeta sale de `meta.emission` (no de `meta.updated`) y la cabecera solo
+    muestra «Decks», con GitHub y el tema en el pie.
 35. **El cierre también es constante.** Después del contenido van siempre tres
     láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
     última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada

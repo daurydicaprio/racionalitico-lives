@@ -23,6 +23,21 @@ const STATUS = {
   archived: 'Archivado',
 };
 
+const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+function formatDate(iso) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
+  if (!match) return null;
+  return `${Number(match[3])} ${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
+}
+
+function emissionLabel(meta) {
+  const emission = (meta && meta.emission) || {};
+  if (emission.published) return `Emitido ${formatDate(emission.published) || 'fecha por confirmar'}`;
+  if (emission.planned) return `Emisión prevista ${formatDate(emission.planned) || 'por confirmar'}`;
+  return 'Emisión por confirmar';
+}
+
 function parseArgs(argv) {
   const opts = { out: join(projectRoot, 'public') };
   for (let i = 0; i < argv.length; i += 1) {
@@ -58,6 +73,7 @@ function card(deck, { feature = false, hasThumb = false } = {}) {
       } />`
     : `<span class="deck-fallback" aria-hidden="true">${esc(deck.number)}</span>`;
   const metaParts = [meta.period, slides ? `${slides} láminas` : null].filter(Boolean);
+  const dateLabel = emissionLabel(meta);
 
   return `<article class="${classes}">
   <a class="deck-link" href="${attr(href)}" target="_blank" rel="noopener">
@@ -74,6 +90,7 @@ function card(deck, { feature = false, hasThumb = false } = {}) {
       </div>
       <h2>${esc(title)}</h2>
       <p class="deck-meta">${metaParts.map(esc).join(' <span aria-hidden="true">·</span> ')}</p>
+      <p class="deck-date">${esc(dateLabel)}</p>
       <span class="sr-only">Se abre en una pestaña nueva.</span>
     </div>
   </a>
@@ -149,29 +166,29 @@ function main() {
 <style>
   :root {
     color-scheme: dark;
-    --bg: #0C0C0E;
-    --surface: #151517;
-    --surface-2: #1B1B1E;
-    --text: #F5F5F2;
-    --muted: #9B9BA3;
-    --line: #29292E;
-    --accent: #E52421;
-    --accent-soft: rgba(229, 36, 33, .12);
-    --focus: #F04A47;
-    --radius: 16px;
+    --bg: #0B0B0C;
+    --surface: #121213;
+    --surface-2: #171718;
+    --text: #EDEDE9;
+    --muted: #8F8F97;
+    --line: #242426;
+    --line-strong: #34343A;
+    --accent: #B7564E;
+    --focus: #C97B73;
+    --radius: 14px;
     --max: 1240px;
   }
   html[data-theme="light"] {
     color-scheme: light;
-    --bg: #F7F6F2;
+    --bg: #F6F5F1;
     --surface: #FFFFFF;
-    --surface-2: #F0EEE8;
-    --text: #111113;
-    --muted: #64646C;
-    --line: #E1DED5;
-    --accent: #C8102E;
-    --accent-soft: rgba(200, 16, 46, .08);
-    --focus: #C8102E;
+    --surface-2: #EFEDE6;
+    --text: #141416;
+    --muted: #6A6A72;
+    --line: #E2DFD6;
+    --line-strong: #CFCBC0;
+    --accent: #9E3F37;
+    --focus: #9E3F37;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -201,63 +218,66 @@ function main() {
   .site-header {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 28px 24px;
+    padding: 26px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
   }
   .brand { display: inline-flex; align-items: center; text-decoration: none; }
-  .brand img { height: 26px; width: auto; }
+  .brand img { height: 38px; width: auto; }
   .brand .logo-light { display: none; }
   html[data-theme="light"] .brand .logo-dark { display: none; }
   html[data-theme="light"] .brand .logo-light { display: block; }
   .nav { display: flex; align-items: center; gap: 6px; }
   .nav a {
-    padding: 8px 10px;
-    border-radius: 8px;
+    padding: 8px 0;
     color: var(--muted);
     text-decoration: none;
-    font-size: .9rem;
+    font-size: .88rem;
     font-weight: 600;
+    letter-spacing: .01em;
   }
-  .nav a:hover { color: var(--text); background: var(--surface); }
+  .nav a:hover { color: var(--text); }
   .theme-toggle {
-    width: 38px;
-    height: 38px;
+    width: 34px;
+    height: 34px;
     display: grid;
     place-items: center;
     border: 1px solid var(--line);
     border-radius: 50%;
     background: transparent;
-    color: var(--text);
+    color: var(--muted);
     cursor: pointer;
+    transition: border-color .2s ease, color .2s ease;
   }
-  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
-  .theme-toggle svg { width: 17px; height: 17px; }
+  .theme-toggle:hover { border-color: var(--line-strong); color: var(--text); }
+  .theme-toggle svg { width: 16px; height: 16px; }
   html[data-theme="dark"] .icon-moon { display: none; }
   html[data-theme="light"] .icon-sun { display: none; }
 
   .intro {
-    max-width: var(--max);
+    max-width: 880px;
     margin: 0 auto;
-    padding: clamp(48px, 8vw, 96px) 24px 44px;
+    padding: clamp(56px, 9vw, 112px) 24px clamp(44px, 6vw, 72px);
+    text-align: center;
   }
   .intro h1 {
-    margin: 0;
-    max-width: 12ch;
-    font-size: clamp(2.6rem, 6.4vw, 5.6rem);
+    margin: 0 auto;
+    max-width: 16ch;
+    font-size: clamp(2.4rem, 5.6vw, 4.8rem);
     font-weight: 800;
-    line-height: .95;
+    line-height: .96;
     letter-spacing: -.05em;
     text-wrap: balance;
   }
   .intro p {
-    margin: 20px 0 0;
-    max-width: 46ch;
+    margin: 22px auto 0;
+    max-width: 52ch;
     color: var(--muted);
-    font-size: clamp(1rem, 1.4vw, 1.15rem);
-    line-height: 1.5;
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    line-height: 1.55;
+    text-wrap: pretty;
   }
 
   .deck-grid {
@@ -265,17 +285,17 @@ function main() {
     margin: 0 auto;
     padding: 0 24px 96px;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(20px, 2.5vw, 32px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(16px, 1.6vw, 22px);
   }
   .deck-card {
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     overflow: hidden;
-    transition: border-color .25s ease, transform .25s ease;
+    transition: border-color .25s ease;
   }
-  .deck-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .deck-card:hover { border-color: var(--line-strong); }
   .deck-link {
     display: flex;
     flex-direction: column;
@@ -329,10 +349,10 @@ function main() {
   }
   .deck-body {
     flex: 1;
-    padding: 20px 22px 22px;
+    padding: 17px 18px 20px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .deck-kicker {
     display: flex;
@@ -341,10 +361,10 @@ function main() {
     gap: 12px;
   }
   .deck-num {
-    color: var(--accent);
+    color: var(--muted);
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-    font-size: .78rem;
-    font-weight: 700;
+    font-size: .76rem;
+    font-weight: 600;
     letter-spacing: .12em;
   }
   .deck-status {
@@ -357,36 +377,39 @@ function main() {
     white-space: nowrap;
   }
   .deck-status i {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: currentColor;
+    opacity: .45;
   }
-  .deck-status--review { color: #D99A2B; }
-  .deck-status--published { color: #4FAF6A; }
-  .deck-status--ready { color: #5B8DEF; }
-  .deck-status--draft,
-  .deck-status--archived { color: #8C8C94; }
-  html[data-theme="light"] .deck-status--review { color: #8A5A00; }
-  html[data-theme="light"] .deck-status--published { color: #1F6B35; }
-  html[data-theme="light"] .deck-status--ready { color: #244F9E; }
-  html[data-theme="light"] .deck-status--draft,
-  html[data-theme="light"] .deck-status--archived { color: #6B6B73; }
+  .deck-status--ready,
+  .deck-status--published { color: var(--text); }
+  .deck-status--ready i,
+  .deck-status--published i { background: var(--accent); opacity: 1; }
   .deck-body h2 {
     margin: 0;
-    font-size: clamp(1.35rem, 2.2vw, 1.75rem);
-    font-weight: 750;
-    line-height: 1.08;
-    letter-spacing: -.03em;
+    font-size: clamp(1.08rem, 1.45vw, 1.32rem);
+    font-weight: 700;
+    line-height: 1.14;
+    letter-spacing: -.025em;
     text-wrap: balance;
   }
   .deck-meta {
     margin: 0;
     color: var(--muted);
-    font-size: .9rem;
+    font-size: .84rem;
     line-height: 1.4;
   }
-  .deck-meta span { padding: 0 .35em; color: var(--line); }
+  .deck-meta span { padding: 0 .35em; color: var(--line-strong); }
+  .deck-date {
+    margin: auto 0 0;
+    padding-top: 2px;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
 
   .deck-card--feature { grid-column: 1 / -1; }
   .deck-card--feature .deck-link {
@@ -408,22 +431,38 @@ function main() {
     margin: 0 auto;
     padding: 20px 24px 40px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
     border-top: 1px solid var(--line);
     color: var(--muted);
-    font-size: .82rem;
+    font-size: .8rem;
   }
   .site-footer a { color: var(--muted); text-decoration: none; }
   .site-footer a:hover { color: var(--text); }
+  .footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
 
+  @media (max-width: 1180px) {
+    .deck-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 900px) {
+    .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
   @media (max-width: 860px) {
     .site-header { padding: 20px; }
+    .brand img { height: 34px; }
     .intro { padding: 40px 20px 28px; }
-    .deck-grid { grid-template-columns: 1fr; padding: 0 20px 64px; }
+    .deck-grid { padding: 0 20px 64px; }
     .deck-card--feature .deck-link { grid-template-columns: 1fr; }
     .deck-card--feature .deck-body { padding: 24px; }
-    .site-footer { padding: 20px; flex-direction: column; }
+    .site-footer { padding: 20px; flex-direction: column; align-items: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .deck-grid { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -432,7 +471,6 @@ function main() {
       animation-iteration-count: 1 !important;
       transition-duration: .01ms !important;
     }
-    .deck-card:hover { transform: none; }
     .deck-card:hover .deck-thumb img { transform: none; }
   }
 </style>
@@ -445,6 +483,20 @@ function main() {
   </a>
   <nav class="nav" aria-label="Navegación principal">
     <a href="#decks">Decks</a>
+  </nav>
+</header>
+<main>
+  <section class="intro">
+    <h1>El dato vence al relato.</h1>
+    <p>Presentaciones live sobre República Dominicana. Una idea por lámina, cada cifra con su fuente y el contexto que el titular omite.</p>
+  </section>
+  <section class="deck-grid" id="decks" aria-label="Presentaciones">
+${cards}
+  </section>
+</main>
+<footer class="site-footer">
+  <span>Actualizado ${esc(latest)} · Contenido CC BY-NC-SA 4.0</span>
+  <div class="footer-actions">
     <a href="https://github.com/daurydicaprio/racionalitico-lives">GitHub</a>
     <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro">
       <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
@@ -455,20 +507,7 @@ function main() {
         <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
       </svg>
     </button>
-  </nav>
-</header>
-<main>
-  <section class="intro">
-    <h1>El dato vence al relato.</h1>
-    <p>Presentaciones live sobre República Dominicana. Una idea por lámina. Cada cifra rastreable.</p>
-  </section>
-  <section class="deck-grid" id="decks" aria-label="Presentaciones">
-${cards}
-  </section>
-</main>
-<footer class="site-footer">
-  <span>Actualizado ${esc(latest)} · Contenido CC BY-NC-SA 4.0</span>
-  <a href="https://github.com/daurydicaprio/racionalitico-lives">Repositorio</a>
+  </div>
 </footer>
 <script>
 (function () {

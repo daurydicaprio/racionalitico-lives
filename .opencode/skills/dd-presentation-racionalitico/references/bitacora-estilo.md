@@ -784,3 +784,29 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `deck.json` (000, 002–007); `SKILL.md`; `references/deck-map.md`,
   `narrative.md`, `slide-snippets.md`, `design-system.md`, `guion.md`,
   `deck-spec.md`.
+
+## 2026-12-07 — El índice se vuelve sobrio y muestra fechas
+
+- **Decks:** todos (índice generado en `public/index.html`).
+- **Cambio:** la rejilla pasa de dos a cuatro columnas (tres por debajo de
+  1180 px, dos por debajo de 900 px y una en móvil). La tarjeta del 000 sigue
+  a ancho completo como feature. El hero queda centrado con el titular
+  `El dato vence al relato.` y una bajada más larga. La cabecera conserva solo
+  «Decks»; GitHub y el conmutador de tema bajan al pie. El logo sube de 26 a
+  38 px. Cada tarjeta añade una línea de fecha derivada de `meta.emission`:
+  `Emitido`, `Emisión prevista` o `Emisión por confirmar`.
+- **Motivo:** las tarjetas de dos en dos dejaban demasiado aire y el índice se
+  leía como un blog, no como un catálogo. El rojo de marca y los estados en
+  amarillo, verde y azul competían con las miniaturas. La fecha de emisión es
+  el dato que el lector necesita para saber qué puede ver hoy.
+- **Regla:** el acento del índice es un rojo apagado (`#B7564E` en oscuro,
+  `#9E3F37` en claro) y los estados se distinguen por un punto y el peso del
+  texto, no por colores semáforo. La fecha no sale de `meta.updated`: sale de
+  `meta.emission` (`published` → emitido, `planned` → previsto, ausente → por
+  confirmar). El 001 se marca `ready` con emisión prevista para 2026-12-07.
+- **Consecuencia:** `build-site.mjs` gana `formatDate()` y `emissionLabel()`;
+  `decks/001-sector-electrico/deck.json` actualiza estado, fecha y una entrada
+  de historial. `deck:build -- 001` regenera README e HISTORIAL.
+- **Archivos:** `scripts/build-site.mjs`;
+  `decks/001-sector-electrico/deck.json`, `README.md`, `HISTORIAL.md`;
+  `decks/000-sistema/deck.json` (plataforma a Cloudflare Pages).
