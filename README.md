@@ -7,7 +7,7 @@ emisión.
 
 > **El dato vence al relato.**
 
-- **Sitio:** https://daurydicaprio.github.io/racionalitico-lives/
+- **Sitio:** https://racionalitico.daurydicaprio.com/
 - **Repositorio:** https://github.com/daurydicaprio/racionalitico-lives
 - **Contacto:** Daury DiCaprio
 
@@ -50,6 +50,8 @@ racionalitico-lives/
 ├── docs/                  # estructura, ciclo de vida, títulos, publicación
 ├── .opencode/skills/      # skills del proyecto
 ├── AGENTS.md              # reglas para agentes
+├── public/                # sitio generado para Cloudflare Pages (ignorado)
+├── wrangler.jsonc         # configuración de Cloudflare Pages
 └── package.json           # comandos del pipeline
 ```
 
@@ -83,7 +85,7 @@ npm run site:build
 - [`docs/estructura.md`](docs/estructura.md) — árbol, nombres y archivos.
 - [`docs/ciclo-de-vida.md`](docs/ciclo-de-vida.md) — estados, versiones y emisión.
 - [`docs/titulos.md`](docs/titulos.md) — voz y títulos llanos.
-- [`docs/publicacion.md`](docs/publicacion.md) — GitHub Pages y releases.
+- [`docs/publicacion.md`](docs/publicacion.md) — Cloudflare Pages y releases.
 - [`AGENTS.md`](AGENTS.md) — reglas no negociables para agentes.
 - [`.opencode/skills/dd-presentation-racionalitico/SKILL.md`](.opencode/skills/dd-presentation-racionalitico/SKILL.md) — sistema visual y pipeline.
 

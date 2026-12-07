@@ -43,7 +43,7 @@ docs/                          # reglas de repo, ciclo de vida y títulos
 7. **Animación que explica.** Máximo un bucle por lámina. `A` pausa;
    `prefers-reduced-motion` deja todo quieto.
 8. **QA visual obligatorio.** 1366×768 y 1920×1080, light y dark, sin overflow.
-9. **No versiones PDFs, `.qa/`, `site/` ni `node_modules/`.** Los originales
+9. **No versiones PDFs, `.qa/`, `public/` ni `node_modules/`.** Los originales
    pesados viven en `data/raw/` (ignorado); su procedencia y SHA-256 van en
    `data/README.md`.
 10. **No renombres `data-key` ni reordenes láminas sin actualizar contador,
@@ -110,7 +110,7 @@ npm run site:build
 - `docs/estructura.md` — árbol y convenciones.
 - `docs/ciclo-de-vida.md` — emisión, versión y correcciones.
 - `docs/titulos.md` — voz y títulos llanos.
-- `docs/publicacion.md` — GitHub Pages y releases.
+- `docs/publicacion.md` — Cloudflare Pages y releases.
 - `.opencode/skills/dd-presentation-racionalitico/SKILL.md` — sistema visual.
 - `.opencode/skills/dd-presentation-racionalitico/references/legibilidad.md` — piso de 12 px.
 - `.opencode/skills/dd-presentation-racionalitico/references/visual-library.md` — catálogo de estilos, gráficos, animaciones y assets.

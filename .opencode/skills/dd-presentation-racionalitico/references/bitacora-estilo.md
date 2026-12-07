@@ -713,6 +713,48 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `FUENTES.md`; `references/deck-map.md`; `references/design-system.md`;
   `references/legibilidad.md`; `SKILL.md`.
 
+## 2026-12-07 — Cloudflare Pages reemplaza a GitHub Pages
+
+- **Decks:** todos.
+- **Cambio:** el sitio generado pasa de `site/` a `public/`. Cloudflare Pages
+  construye con `npm run site:build` y publica `public/` en
+  `https://racionalitico.daurydicaprio.com/`. Se retira
+  `.github/workflows/pages.yml`; GitHub queda solo para CI y releases.
+- **Motivo:** un único destino de publicación, con dominio propio y build
+  declarado. GitHub Pages seguía publicando una copia paralela y las URLs
+  canónicas apuntaban al destino viejo.
+- **Regla:** `public/` se ignora en git y `repo:check` lo vigila. El índice
+  conserva su estructura interna; por eso «← INICIO» sigue siendo `../../`.
+  `wrangler.jsonc` declara `pages_build_output_dir: "public"` para despliegues
+  manuales con `npx wrangler pages deploy`.
+- **Consecuencia:** `build-site.mjs` escribe en `public/`; `.gitignore`,
+  `repo-check.mjs`, `package.json`, README, plan, docs y releases apuntan al
+  dominio nuevo.
+- **Archivos:** `scripts/build-site.mjs`, `scripts/repo-check.mjs`;
+  `.gitignore`, `package.json`, `README.md`, `AGENTS.md`, `plan.md`,
+  `docs/estructura.md`, `docs/publicacion.md`, `wrangler.jsonc`,
+  `.github/workflows/release.yml`.
+
+## 2026-12-07 — El índice abre en pestaña nueva y el deck vuelve a casa
+
+- **Decks:** todos (001 canónico y 000, 002–007 generados).
+- **Cambio:** las tarjetas del índice abren el deck en pestaña nueva
+  (`target="_blank" rel="noopener"`) con aviso para lectores de pantalla. El
+  chrome del deck gana «← INICIO» como primer elemento de `.slide-meta`, con
+  `href="../../"` y `aria-label`, para volver al índice desde cualquier lámina.
+- **Motivo:** abrir un deck reemplazaba el índice y no había regreso sin usar el
+  historial del navegador. La pestaña nueva conserva el índice y el enlace
+  devuelve a la home desde la presentación.
+- **Regla:** el enlace vive en el shell canónico (001); los decks generados lo
+  heredan al reconstruirse. Es un `.ui-btn` con `text-decoration: none`, así que
+  respeta el chrome invertido de las láminas de acento. El tema del índice no
+  se propaga: el deck abre en oscuro por la regla 33.
+- **Consecuencia:** `build-site.mjs` emite el `target` y el `.sr-only`; el
+  canónico añade el ancla y el ajuste de `.ui-btn` para enlaces.
+- **Archivos:** `scripts/build-site.mjs`;
+  `decks/001-sector-electrico/racionalitico-sector-electrico.html`; `SKILL.md`;
+  `references/design-system.md`; `docs/publicacion.md`.
+
 ## 2026-12-07 — La verdad gana jerarquía y acento propio
 
 - **Decks:** todos (001 canónico y 000, 002–007 generados).

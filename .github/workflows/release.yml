@@ -55,6 +55,6 @@ jobs:
 
             - HTML autocontenido, offline.
             - `FUENTES.md`, `guion.md` e `HISTORIAL.md` adjuntos.
-            - Sitio: https://daurydicaprio.github.io/racionalitico-lives/
+            - Sitio: https://racionalitico.daurydicaprio.com/
           files: release/*
           generate_release_notes: true

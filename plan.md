@@ -8,7 +8,7 @@
 
 - [x] Crear `plan.md`.
 - [x] Crear `.gitignore`, `README.md`, `AGENTS.md`, `LICENSE`, `LICENSE-CONTENT`, `NOTICE`.
-- [x] Inicializar git y hacer commit del estado actual sin `.qa/`, PDFs ni `site/`.
+- [x] Inicializar git y hacer commit del estado actual sin `.qa/`, PDFs ni `public/`.
 - [x] Guardar copia temporal de PDFs y `.qa/` fuera del repo.
 
 ## Fase 1 — Limpieza
@@ -52,10 +52,11 @@
 ## Fase 6 — Online
 
 - [x] Añadir `.github/workflows/ci.yml`.
-- [x] Añadir `.github/workflows/pages.yml`.
+- [x] Conectar Cloudflare Pages al repositorio (build: `npm run site:build`, salida: `public/`).
 - [x] Implementar `site:build` con índice de decks.
 - [x] Crear repo público y hacer push.
-- [x] Verificar Pages.
+- [x] Verificar Cloudflare Pages en `https://racionalitico.daurydicaprio.com/`.
+- [x] Retirar el workflow de GitHub Pages para dejar un solo destino.
 
 ## Fase 7 — Pulido
 
@@ -87,14 +88,16 @@
 
 ## Fase 9 — Futuro (pendiente)
 
-- [x] **Rediseñar el índice del sitio** (`site/index.html`, `build-site.mjs`).
+- [x] **Rediseñar el índice del sitio** (`public/index.html`, `build-site.mjs`).
   Índice editorial en oscuro/claro con tarjetas, miniatura de la primera lámina,
   número, período, estado y navegación mínima. Las miniaturas se versionan en
   `assets/thumbs/` y se generan con `npm run thumbs:build`.
-- [ ] **Mover el sitio a un subdominio propio** (p. ej.
-  `lives.racionalitico.com`): `CNAME`, DNS, y actualizar `homepage`, README,
-  workflows y URLs canónicas. Mientras tanto, GitHub Pages es la URL
-  provisional.
+- [x] **Publicar en Cloudflare Pages** con dominio provisional
+  `racionalitico.daurydicaprio.com`; build `npm run site:build`, salida
+  `public/`. El workflow de GitHub Pages se retiró.
+- [ ] **Mover el sitio a un dominio propio definitivo** (p. ej.
+  `lives.racionalitico.com`): añadirlo como Custom domain en Cloudflare y
+  actualizar `homepage`, README, releases y URLs canónicas.
 - [x] **Separar el mapa en base y capa de choques.** `assets/shared/` ya tiene
   `map-la-espanola.svg` (base limpia) y `map-la-espanola-choques.svg` (flechas
   opcionales). 004 usa solo la base; 001 conserva la capa porque explica el
@@ -126,5 +129,5 @@
 - [x] `npm run deck:check -- 001` valida el canónico.
 - [x] `npm run thumbs:build` genera las miniaturas.
 - [x] `npm run site:build` genera el índice y copia las miniaturas.
-- [x] Los siete decks abren desde GitHub Pages.
-- [x] No hay PDFs, `.qa/` ni `site/` en el historial de git.
+- [x] Los siete decks abren desde Cloudflare Pages.
+- [x] No hay PDFs, `.qa/` ni `public/` en el historial de git.

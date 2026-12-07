@@ -124,7 +124,7 @@ function main() {
     for (const file of tracked) {
       if (file.endsWith('.pdf')) errors.push(`PDF versionado (no debe estar en git): ${file}`);
       if (file.startsWith('.qa/') || file.includes('/.qa/')) errors.push(`QA versionado: ${file}`);
-      if (file.startsWith('site/')) errors.push(`Sitio generado versionado: ${file}`);
+      if (file.startsWith('public/')) errors.push(`Sitio generado versionado: ${file}`);
       if (file.startsWith('node_modules/')) errors.push(`node_modules versionado: ${file}`);
       if (/^decks\/[^/]+\/data\/raw\//.test(file)) errors.push(`Original pesado versionado: ${file}`);
     }

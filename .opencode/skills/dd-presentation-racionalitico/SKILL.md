@@ -131,7 +131,7 @@ deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
 | `scripts/repo-check.mjs` | Valida estructura, metadata, assets y limpieza de git. | Antes de publicar el repo. |
 | `scripts/title-audit.mjs` | Auditoría de títulos llanos. | Antes de emitir o al pulir copy. |
 | `scripts/legibility-audit.mjs` | Mide el texto renderizado a 1366×768 y marca lo que baja de 12 px. | Antes de emitir o al tocar tablas, leyendas y anotaciones. |
-| `scripts/build-site.mjs` | Genera el índice editorial de GitHub Pages y copia los decks y las miniaturas. | En CI o al publicar. |
+| `scripts/build-site.mjs` | Genera el índice editorial de Cloudflare Pages y copia los decks y las miniaturas. | En CI o al publicar. |
 | `scripts/build-thumbs.mjs` | Captura la primera lámina de cada deck y genera `assets/thumbs/<deck>.webp`. | Al crear un deck o cambiar su portada. |
 | `scripts/build-icons.mjs` | Valida `assets/icons/` y genera el sprite y el catálogo. | Al añadir un icono o antes de embeberlo en un deck. |
 | `scripts/deck-context.mjs` | Imprime el mapa del deck o solo las láminas pedidas, con spec y HTML. | Antes de editar una lámina. |
@@ -336,12 +336,16 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     solo puede abrir en light si el autor lo pide explícitamente (`theme:
     "light"`).
 34. **Toda presentación entra al índice con su primera lámina.** El índice de
-    GitHub Pages se genera desde `decks/`: un deck nuevo aparece solo cuando
-    existe su carpeta con `deck.json`. Genera su miniatura con
-    `npm run thumbs:build -- <deck> --force`, ejecuta `npm run site:build` y
-    verifica la tarjeta. No se edita `site/index.html` a mano. Las miniaturas
-    se versionan en `assets/thumbs/`; no se generan en CI. El sitio se moverá a
-    subdominio según `plan.md`, Fase 9.
+    Cloudflare Pages se genera desde `decks/` en `public/`: un deck nuevo
+    aparece solo cuando existe su carpeta con `deck.json`. Genera su miniatura
+    con `npm run thumbs:build -- <deck> --force`, ejecuta `npm run site:build`
+    y verifica la tarjeta. No se edita `public/index.html` a mano. Las
+    miniaturas se versionan en `assets/thumbs/`; no se generan en CI. La URL
+    canónica es `https://racionalitico.daurydicaprio.com/`. Cada tarjeta abre
+    el deck en pestaña nueva (`target="_blank" rel="noopener"`) y el chrome del
+    deck incluye «← INICIO» hacia `../../`; el enlace vive en el shell canónico
+    (001), así que los decks generados lo heredan. El tema del índice no se
+    propaga al deck: cada presentación abre en oscuro por la regla 33.
 35. **El cierre también es constante.** Después del contenido van siempre tres
     láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
     última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada
@@ -584,7 +588,7 @@ rápida y consistente.
 7. El deck abre en **dark** (`theme: "dark"` o sin `theme`); el light es la
    variante que se alterna con `T`.
 8. **Inclúyelo en el índice:** `npm run thumbs:build -- <deck> --force`,
-   `npm run site:build` y verifica que aparezca en `site/index.html` con su
+   `npm run site:build` y verifica que aparezca en `public/index.html` con su
    miniatura, número, período, láminas y estado. El índice se
    genera solo desde `decks/`; no se edita a mano.
 9. Pasa `npm run deck:check -- 00X`, `npm run title:audit -- --only 00X` y el QA

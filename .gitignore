@@ -10,8 +10,8 @@ decks/*/.qa/
 *.PDF
 decks/*/data/raw/
 
-# Sitio generado para GitHub Pages
-site/
+# Sitio generado para Cloudflare Pages
+public/
 
 # Sistema y editores
 .DS_Store

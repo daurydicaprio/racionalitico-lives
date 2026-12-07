@@ -14,6 +14,7 @@ extenderlo sin romper la coherencia.
   <body>
     .progress-bar
     header.topbar (.brand-lockup, .slide-meta)
+      .slide-meta: ← INICIO · contador · tema · atajos
     main.deck
       section.slide[data-key][data-title] × N
         .stage

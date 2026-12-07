@@ -147,6 +147,9 @@
     }
 
     .ui-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text-sec);
@@ -155,6 +158,9 @@
       cursor: pointer;
       font-size: 0.75rem;
       font-weight: 600;
+      line-height: 1;
+      text-decoration: none;
+      white-space: nowrap;
       transition: border-color 0.2s ease, color 0.2s ease;
     }
     .ui-btn:hover { border-color: var(--accent); color: var(--accent); }
@@ -3880,6 +3886,7 @@
       <span>RACIONALÍTICO</span>
     </div>
     <div class="slide-meta">
+      <a class="ui-btn ui-btn--home" href="../../" title="Volver al índice de presentaciones" aria-label="Volver al índice de presentaciones">← INICIO</a>
       <span id="slideCounter">01 / 20</span>
       <button class="ui-btn" id="themeBtn">TEMA (T)</button>
       <button class="ui-btn" id="helpBtn">ATAJOS (M)</button>

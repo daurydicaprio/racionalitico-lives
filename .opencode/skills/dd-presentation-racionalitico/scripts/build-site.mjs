@@ -1,12 +1,13 @@
 #!/usr/bin/env node
 /**
- * build-site.mjs — genera el índice de GitHub Pages y copia los decks.
+ * build-site.mjs — genera el índice de Cloudflare Pages y copia los decks.
  *
  * Uso:
- *   node build-site.mjs [--out site]
+ *   node build-site.mjs [--out public]
  *
  * Las miniaturas viven en `assets/thumbs/<deck>.webp` y se generan aparte con
- * `npm run thumbs:build`. El workflow de Pages solo copia lo que ya existe.
+ * `npm run thumbs:build`. Cloudflare Pages solo publica lo que ya existe en
+ * el directorio de salida; no genera miniaturas durante el build.
  */
 
 import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -23,7 +24,7 @@ const STATUS = {
 };
 
 function parseArgs(argv) {
-  const opts = { out: join(projectRoot, 'site') };
+  const opts = { out: join(projectRoot, 'public') };
   for (let i = 0; i < argv.length; i += 1) {
     if (argv[i] === '--out') opts.out = resolve(argv[++i]);
     else if (argv[i].startsWith('--')) throw new Error(`Opción desconocida: ${argv[i]}`);
@@ -59,7 +60,7 @@ function card(deck, { feature = false, hasThumb = false } = {}) {
   const metaParts = [meta.period, slides ? `${slides} láminas` : null].filter(Boolean);
 
   return `<article class="${classes}">
-  <a class="deck-link" href="${attr(href)}">
+  <a class="deck-link" href="${attr(href)}" target="_blank" rel="noopener">
     <div class="deck-thumb${hasThumb ? '' : ' deck-thumb--fallback'}">
       ${thumb}
       <span class="deck-arrow" aria-hidden="true">↗</span>
@@ -73,6 +74,7 @@ function card(deck, { feature = false, hasThumb = false } = {}) {
       </div>
       <h2>${esc(title)}</h2>
       <p class="deck-meta">${metaParts.map(esc).join(' <span aria-hidden="true">·</span> ')}</p>
+      <span class="sr-only">Se abre en una pestaña nueva.</span>
     </div>
   </a>
 </article>`;
@@ -184,6 +186,17 @@ function main() {
   img { display: block; max-width: 100%; }
   ::selection { background: var(--accent); color: #fff; }
   :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
 
   .site-header {
     max-width: var(--max);
