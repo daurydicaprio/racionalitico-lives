@@ -1,9 +1,8 @@
 # Racionalítico Lives
 
-Presentaciones live de **Racionalítico**: un solo archivo HTML por deck,
-offline, en español es-DO, con teclado, temas claro/oscuro y gráficos SVG
-animados. Cada cifra es rastreable y cada deck tiene ciclo de vida, historial y
-emisión.
+Decks de **Racionalítico**: un solo archivo HTML por deck, offline, en español
+es-DO, con teclado, temas claro/oscuro y gráficos SVG animados. Cada cifra es
+rastreable y cada deck tiene ciclo de vida, historial y emisión.
 
 > **El dato vence al relato.**
 
@@ -15,13 +14,13 @@ emisión.
 
 | # | Deck | Estado | Láminas | Período |
 |---|---|---|---|---|
-| 001 | [Sector Eléctrico RD](decks/001-sector-electrico/) | En revisión | 54 | 2019–2026 |
-| 002 | [Combustibles RD](decks/002-combustibles-en-rd/) | En revisión | 32 | 2019–2026 |
-| 003 | [El costo real del estudiante público](decks/003-costo-estudiante-rd/) | En revisión | 39 | 2025–2026 |
-| 004 | [Economía y Deuda RD](decks/004-economia-y-deuda-rd/) | En revisión | 26 | 2000–2026 |
-| 005 | [Muertes por acción policial RD](decks/005-muertes-accion-policial-rd/) | En revisión | 31 | 2000–20 nov 2026 |
-| 006 | [Corrupción RD](decks/006-corrupcion-rd/) | En revisión | 34 | 2020–3 dic 2026 |
-| 007 | [Publicidad estatal y Metro RD](decks/007-publicidad-y-metro-rd/) | En revisión | 30 | 2016–2026 |
+| 001 | [Sector Eléctrico RD](decks/001-sector-electrico/) | Listo | 46 | 2019–2026 |
+| 002 | [Combustibles RD](decks/002-combustibles-en-rd/) | En revisión | 33 | 2019–2026 |
+| 003 | [El costo real del estudiante público](decks/003-costo-estudiante-rd/) | En revisión | 40 | 2025–2026 |
+| 004 | [Economía y Deuda RD](decks/004-economia-y-deuda-rd/) | En revisión | 27 | 2000–2026 |
+| 005 | [Muertes por acción policial RD](decks/005-muertes-accion-policial-rd/) | En revisión | 32 | 2000–20 nov 2026 |
+| 006 | [Corrupción RD](decks/006-corrupcion-rd/) | En revisión | 35 | 2020–3 dic 2026 |
+| 007 | [Publicidad estatal y Metro RD](decks/007-publicidad-y-metro-rd/) | En revisión | 31 | 2016–2026 |
 
 Cada deck vive en `decks/<NNN>-<slug>/`. La fuente de verdad de un deck
 generado es `deck.json`; el HTML, `guion.md`, `FUENTES.md`, `README.md` e

@@ -13,7 +13,6 @@ Salida:
 ```text
 public/
 ├── index.html
-├── .nojekyll
 ├── assets/brand/
 ├── assets/thumbs/
 └── decks/00X-.../racionalitico-....html
@@ -26,8 +25,8 @@ https://racionalitico.daurydicaprio.com/
 ```
 
 Cloudflare Pages publica el contenido de `public/` en cada push a `main` mediante
-la integración Git del proyecto. GitHub Pages ya no publica el sitio: el workflow
-`.github/workflows/pages.yml` se retiró para que no haya dos destinos.
+la integración Git del proyecto. Es el único destino de publicación; GitHub solo
+ejecuta CI y releases.
 
 ### Configuración del proyecto en Cloudflare Pages
 

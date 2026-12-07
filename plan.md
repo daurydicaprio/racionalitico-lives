@@ -56,7 +56,7 @@
 - [x] Implementar `site:build` con índice de decks.
 - [x] Crear repo público y hacer push.
 - [x] Verificar Cloudflare Pages en `https://racionalitico.daurydicaprio.com/`.
-- [x] Retirar el workflow de GitHub Pages para dejar un solo destino.
+- [x] Desactivar GitHub Pages y retirar su workflow: un solo destino.
 
 ## Fase 7 — Pulido
 
@@ -94,7 +94,8 @@
   `assets/thumbs/` y se generan con `npm run thumbs:build`.
 - [x] **Publicar en Cloudflare Pages** con dominio provisional
   `racionalitico.daurydicaprio.com`; build `npm run site:build`, salida
-  `public/`. El workflow de GitHub Pages se retiró.
+  `public/`. GitHub Pages quedó desactivado; GitHub solo ejecuta CI y
+  releases.
 - [ ] **Mover el sitio a un dominio propio definitivo** (p. ej.
   `lives.racionalitico.com`): añadirlo como Custom domain en Cloudflare y
   actualizar `homepage`, README, releases y URLs canónicas.

@@ -60,8 +60,6 @@ function statusKey(meta) {
 function card(deck, { feature = false, hasThumb = false } = {}) {
   const meta = deck.meta || {};
   const title = deckTitle(deck);
-  const slides =
-    meta.slideCount || (deck.spec && Array.isArray(deck.spec.slides) ? deck.spec.slides.length : null);
   const href = `decks/${deck.folder}/${basename(deck.htmlFile)}`;
   const status = statusKey(meta);
   const statusLabel = STATUS[status] || status;
@@ -72,24 +70,21 @@ function card(deck, { feature = false, hasThumb = false } = {}) {
         feature ? ' fetchpriority="high"' : ' loading="lazy"'
       } />`
     : `<span class="deck-fallback" aria-hidden="true">${esc(deck.number)}</span>`;
-  const metaParts = [meta.period, slides ? `${slides} láminas` : null].filter(Boolean);
   const dateLabel = emissionLabel(meta);
 
   return `<article class="${classes}">
   <a class="deck-link" href="${attr(href)}" target="_blank" rel="noopener">
     <div class="deck-thumb${hasThumb ? '' : ' deck-thumb--fallback'}">
       ${thumb}
-      <span class="deck-arrow" aria-hidden="true">↗</span>
     </div>
     <div class="deck-body">
-      <div class="deck-kicker">
+      <div class="deck-top">
         <span class="deck-num">${esc(deck.number)}</span>
         <span class="deck-status deck-status--${attr(status)}"><i aria-hidden="true"></i>${esc(
     statusLabel
   )}</span>
       </div>
       <h2>${esc(title)}</h2>
-      <p class="deck-meta">${metaParts.map(esc).join(' <span aria-hidden="true">·</span> ')}</p>
       <p class="deck-date">${esc(dateLabel)}</p>
       <span class="sr-only">Se abre en una pestaña nueva.</span>
     </div>
@@ -100,6 +95,8 @@ function card(deck, { feature = false, hasThumb = false } = {}) {
 function main() {
   const opts = parseArgs(process.argv.slice(2));
   const decks = listDecks();
+  // El 000 es el deck de sistema: material interno, no se publica ni entra al índice.
+  const visibleDecks = decks.filter((deck) => deck.number !== '000');
   const thumbsDir = join(projectRoot, 'assets', 'thumbs');
   const siteThumbsDir = join(opts.out, 'assets', 'thumbs');
 
@@ -112,7 +109,7 @@ function main() {
     if (existsSync(source)) copyFileSync(source, join(opts.out, 'assets', 'brand', file));
   }
 
-  for (const deck of decks) {
+  for (const deck of visibleDecks) {
     if (!existsSync(deck.htmlFile)) continue;
     const destDir = join(opts.out, 'decks', deck.folder);
     mkdirSync(destDir, { recursive: true });
@@ -120,10 +117,10 @@ function main() {
   }
 
   const hasThumb = new Map(
-    decks.map((deck) => [deck.folder, existsSync(join(thumbsDir, `${deck.folder}.webp`))])
+    visibleDecks.map((deck) => [deck.folder, existsSync(join(thumbsDir, `${deck.folder}.webp`))])
   );
 
-  for (const deck of decks) {
+  for (const deck of visibleDecks) {
     if (!hasThumb.get(deck.folder)) continue;
     copyFileSync(
       join(thumbsDir, `${deck.folder}.webp`),
@@ -131,8 +128,8 @@ function main() {
     );
   }
 
-  const feature = decks.find((deck) => deck.number === '000') || null;
-  const rest = decks.filter((deck) => deck !== feature);
+  const feature = visibleDecks.find((deck) => deck.number === '001') || visibleDecks[0] || null;
+  const rest = visibleDecks.filter((deck) => deck !== feature);
   const cards = [
     feature ? card(feature, { feature: true, hasThumb: hasThumb.get(feature.folder) }) : '',
     ...rest.map((deck) => card(deck, { hasThumb: hasThumb.get(deck.folder) })),
@@ -141,7 +138,7 @@ function main() {
     .join('\n');
 
   const latest =
-    decks
+    visibleDecks
       .map((deck) => deck.meta && deck.meta.updated)
       .filter(Boolean)
       .sort()
@@ -216,32 +213,47 @@ function main() {
   }
 
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(14px);
+  }
+  .header-inner {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 26px 24px;
+    padding: 14px 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
   }
   .brand { display: inline-flex; align-items: center; text-decoration: none; }
-  .brand img { height: 38px; width: auto; }
+  .brand img { height: 32px; width: auto; }
   .brand .logo-light { display: none; }
   html[data-theme="light"] .brand .logo-dark { display: none; }
   html[data-theme="light"] .brand .logo-light { display: block; }
   .nav { display: flex; align-items: center; gap: 6px; }
   .nav a {
-    padding: 8px 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
     color: var(--muted);
     text-decoration: none;
-    font-size: .88rem;
+    font-size: .82rem;
     font-weight: 600;
     letter-spacing: .01em;
+    transition: border-color .2s ease, color .2s ease;
   }
-  .nav a:hover { color: var(--text); }
+  .nav a:hover { color: var(--text); border-color: var(--line-strong); }
+  .nav a span { font-size: .9em; }
   .theme-toggle {
-    width: 34px;
-    height: 34px;
+    width: 32px;
+    height: 32px;
     display: grid;
     place-items: center;
     border: 1px solid var(--line);
@@ -252,12 +264,12 @@ function main() {
     transition: border-color .2s ease, color .2s ease;
   }
   .theme-toggle:hover { border-color: var(--line-strong); color: var(--text); }
-  .theme-toggle svg { width: 16px; height: 16px; }
+  .theme-toggle svg { width: 15px; height: 15px; }
   html[data-theme="dark"] .icon-moon { display: none; }
   html[data-theme="light"] .icon-sun { display: none; }
 
   .intro {
-    max-width: 880px;
+    max-width: 860px;
     margin: 0 auto;
     padding: clamp(56px, 9vw, 112px) 24px clamp(44px, 6vw, 72px);
     text-align: center;
@@ -273,10 +285,10 @@ function main() {
   }
   .intro p {
     margin: 22px auto 0;
-    max-width: 52ch;
+    max-width: 56ch;
     color: var(--muted);
     font-size: clamp(1rem, 1.25vw, 1.12rem);
-    line-height: 1.55;
+    line-height: 1.6;
     text-wrap: pretty;
   }
 
@@ -285,8 +297,8 @@ function main() {
     margin: 0 auto;
     padding: 0 24px 96px;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: clamp(16px, 1.6vw, 22px);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 26px);
   }
   .deck-card {
     background: var(--surface);
@@ -297,49 +309,29 @@ function main() {
   }
   .deck-card:hover { border-color: var(--line-strong); }
   .deck-link {
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
     height: 100%;
     text-decoration: none;
   }
   .deck-thumb {
     position: relative;
-    aspect-ratio: 16 / 9;
+    min-height: 148px;
     overflow: hidden;
     background: var(--surface-2);
   }
   .deck-thumb img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform .6s cubic-bezier(.22, 1, .36, 1);
   }
-  .deck-card:hover .deck-thumb img { transform: scale(1.025); }
-  .deck-arrow {
-    position: absolute;
-    right: 16px;
-    bottom: 16px;
-    width: 36px;
-    height: 36px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: #111;
-    color: #fff;
-    font-size: 1rem;
-    opacity: 0;
-    transform: translateY(6px);
-    transition: opacity .25s ease, transform .25s ease;
-  }
-  .deck-card:hover .deck-arrow,
-  .deck-link:focus-visible .deck-arrow {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  .deck-card:hover .deck-thumb img { transform: scale(1.03); }
   .deck-thumb--fallback {
     display: grid;
     place-items: center;
-    background: var(--surface-2);
   }
   .deck-fallback {
     font-size: clamp(3rem, 8vw, 6rem);
@@ -348,13 +340,14 @@ function main() {
     color: var(--line);
   }
   .deck-body {
-    flex: 1;
-    padding: 17px 18px 20px;
+    min-width: 0;
+    padding: 22px 24px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    justify-content: center;
+    gap: 10px;
   }
-  .deck-kicker {
+  .deck-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -363,7 +356,7 @@ function main() {
   .deck-num {
     color: var(--muted);
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-    font-size: .76rem;
+    font-size: .74rem;
     font-weight: 600;
     letter-spacing: .12em;
   }
@@ -389,80 +382,102 @@ function main() {
   .deck-status--published i { background: var(--accent); opacity: 1; }
   .deck-body h2 {
     margin: 0;
-    font-size: clamp(1.08rem, 1.45vw, 1.32rem);
+    font-size: clamp(1.15rem, 1.7vw, 1.45rem);
     font-weight: 700;
-    line-height: 1.14;
+    line-height: 1.16;
     letter-spacing: -.025em;
     text-wrap: balance;
   }
-  .deck-meta {
-    margin: 0;
-    color: var(--muted);
-    font-size: .84rem;
-    line-height: 1.4;
-  }
-  .deck-meta span { padding: 0 .35em; color: var(--line-strong); }
   .deck-date {
-    margin: auto 0 0;
-    padding-top: 2px;
+    margin: 2px 0 0;
     color: var(--muted);
-    font-size: .78rem;
+    font-size: .8rem;
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
   }
 
   .deck-card--feature { grid-column: 1 / -1; }
   .deck-card--feature .deck-link {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(280px, .65fr);
-    align-items: center;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
   }
-  .deck-card--feature .deck-thumb { height: 100%; aspect-ratio: 16 / 9; }
+  .deck-card--feature .deck-thumb { min-height: 360px; }
   .deck-card--feature .deck-body {
-    padding: clamp(24px, 4vw, 48px);
+    padding: clamp(32px, 4vw, 56px);
     gap: 14px;
   }
   .deck-card--feature .deck-body h2 {
-    font-size: clamp(1.8rem, 3.4vw, 3rem);
+    font-size: clamp(2rem, 3.6vw, 3.2rem);
   }
 
   .site-footer {
+    margin-top: 8px;
+    border-top: 1px solid var(--line);
+  }
+  .footer-inner {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 20px 24px 40px;
+    padding: 40px 24px 48px;
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: .8rem;
+    gap: 32px;
   }
-  .site-footer a { color: var(--muted); text-decoration: none; }
-  .site-footer a:hover { color: var(--text); }
-  .footer-actions {
+  .footer-statement {
+    margin: 0;
+    max-width: 38ch;
+    color: var(--text);
+    font-size: .95rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 14px;
+  }
+  .footer-links {
     display: flex;
     align-items: center;
     gap: 16px;
+  }
+  .site-footer a {
+    color: var(--muted);
+    font-size: .82rem;
+    text-decoration: underline;
+    text-decoration-color: var(--line-strong);
+    text-underline-offset: 4px;
+  }
+  .site-footer a:hover { color: var(--text); text-decoration-color: currentColor; }
+  .footer-meta {
+    margin: 0;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
   }
 
-  @media (max-width: 1180px) {
-    .deck-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  }
   @media (max-width: 900px) {
-    .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .deck-grid { grid-template-columns: 1fr; }
+    .deck-card--feature .deck-link { grid-template-columns: 1fr; }
+    .deck-card--feature .deck-thumb { min-height: 240px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-right { align-items: flex-start; }
   }
   @media (max-width: 860px) {
-    .site-header { padding: 20px; }
-    .brand img { height: 34px; }
+    .header-inner { padding: 12px 20px; }
+    .brand img { height: 28px; }
     .intro { padding: 40px 20px 28px; }
     .deck-grid { padding: 0 20px 64px; }
-    .deck-card--feature .deck-link { grid-template-columns: 1fr; }
-    .deck-card--feature .deck-body { padding: 24px; }
-    .site-footer { padding: 20px; flex-direction: column; align-items: flex-start; }
+    .deck-card--feature .deck-body { padding: 28px; }
+    .footer-inner { padding: 32px 20px 40px; }
   }
-  @media (max-width: 560px) {
-    .deck-grid { grid-template-columns: 1fr; }
+  @media (max-width: 640px) {
+    .deck-link { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); }
+    .deck-thumb { min-height: 124px; }
+    .deck-body { padding: 16px 18px; gap: 8px; }
+    .deck-body h2 { font-size: 1.05rem; }
+    .deck-date { font-size: .76rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -477,36 +492,43 @@ function main() {
 </head>
 <body>
 <header class="site-header">
-  <a class="brand" href="./" aria-label="Racionalítico — inicio">
-    <img class="logo-dark" src="assets/brand/logo-white.png" alt="Racionalítico" />
-    <img class="logo-light" src="assets/brand/logo-black.png" alt="Racionalítico" />
-  </a>
-  <nav class="nav" aria-label="Navegación principal">
-    <a href="#decks">Decks</a>
-  </nav>
+  <div class="header-inner">
+    <a class="brand" href="./" aria-label="Racionalítico — inicio">
+      <img class="logo-dark" src="assets/brand/logo-white.png" alt="Racionalítico" />
+      <img class="logo-light" src="assets/brand/logo-black.png" alt="Racionalítico" />
+    </a>
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="#decks">Decks <span aria-hidden="true">↓</span></a>
+    </nav>
+  </div>
 </header>
 <main>
   <section class="intro">
     <h1>El dato vence al relato.</h1>
-    <p>Presentaciones live sobre República Dominicana. Una idea por lámina, cada cifra con su fuente y el contexto que el titular omite.</p>
+    <p>Racionalítico convierte los datos de República Dominicana en argumentos verificables: qué se mide, con qué se compara y qué se deja fuera.</p>
   </section>
-  <section class="deck-grid" id="decks" aria-label="Presentaciones">
+  <section class="deck-grid" id="decks" aria-label="Decks">
 ${cards}
   </section>
 </main>
 <footer class="site-footer">
-  <span>Actualizado ${esc(latest)} · Contenido CC BY-NC-SA 4.0</span>
-  <div class="footer-actions">
-    <a href="https://github.com/daurydicaprio/racionalitico-lives">GitHub</a>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro">
-      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-        <circle cx="12" cy="12" r="4"></circle>
-        <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
-      </svg>
-      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
-      </svg>
-    </button>
+  <div class="footer-inner">
+    <p class="footer-statement">Datos, contexto y fuentes para entender República Dominicana.</p>
+    <div class="footer-right">
+      <div class="footer-links">
+        <a href="https://github.com/daurydicaprio/racionalitico-lives">GitHub</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="footer-meta">Actualizado ${esc(latest)} · Contenido CC BY-NC-SA 4.0</p>
+    </div>
   </div>
 </footer>
 <script>
@@ -535,9 +557,8 @@ ${cards}
 `;
 
   writeFileSync(join(opts.out, 'index.html'), html);
-  writeFileSync(join(opts.out, '.nojekyll'), '');
   console.log(`\n✔ Sitio generado: ${rel(join(opts.out, 'index.html'))}`);
-  console.log(`  Decks: ${decks.length} · Miniaturas: ${[...hasThumb.values()].filter(Boolean).length}\n`);
+  console.log(`  Decks: ${visibleDecks.length} · Miniaturas: ${[...hasThumb.values()].filter(Boolean).length}\n`);
 }
 
 try {

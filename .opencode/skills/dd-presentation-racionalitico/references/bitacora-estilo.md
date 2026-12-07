@@ -810,3 +810,31 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `scripts/build-site.mjs`;
   `decks/001-sector-electrico/deck.json`, `README.md`, `HISTORIAL.md`;
   `decks/000-sistema/deck.json` (plataforma a Cloudflare Pages).
+
+## 2026-12-07 — El índice se vuelve catálogo horizontal
+
+- **Decks:** 001–007. El 000 queda fuera del sitio.
+- **Cambio:** la rejilla baja a dos columnas y cada tarjeta pasa a horizontal,
+  con la miniatura a la izquierda y el cuerpo a la derecha. El 001 ocupa el
+  ancho completo como destacado. La tarjeta solo conserva número, estado,
+  título y fecha de emisión; se retiran período, cantidad de láminas y la
+  flecha «↗». El hero usa un enunciado sobre Racionalítico, no sobre
+  «presentaciones live». La cabecera se vuelve una barra fija con borde y un
+  enlace «Decks» en píldora; el pie se reordena con una frase de cierre,
+  GitHub y el conmutador de tema. El 000 deja de copiarse a `public/` y de
+  aparecer en el índice.
+- **Motivo:** cuatro columnas apretaban el título y el cuerpo; el exceso de
+  metadatos competía con lo único que el lector necesita para decidir si
+  entra. El 000 es material interno para crear decks, no una presentación
+  pública. La flecha y el texto de «presentaciones live» sobraban.
+- **Regla:** el índice es un catálogo de dos columnas; el 001 es el destacado
+  y el 000 no se publica. Se elimina `.nojekyll` del build: era un residuo de
+  GitHub Pages. La URL canónica y el `homepage` del repositorio apuntan a
+  `https://racionalitico.daurydicaprio.com/`; el sitio de GitHub Pages se
+  desactivó.
+- **Consecuencia:** `build-site.mjs` filtra el 000, ya no emite `.nojekyll` ni
+  la flecha, y calcula la fecha desde `meta.emission`. El README se actualiza
+  con estados y láminas reales. El repositorio cambia descripción y homepage.
+- **Archivos:** `scripts/build-site.mjs`; `SKILL.md`; `docs/publicacion.md`;
+  `README.md`; `decks/001-sector-electrico/deck.json`, `README.md`,
+  `HISTORIAL.md`.
