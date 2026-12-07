@@ -345,12 +345,21 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     el deck en pestaña nueva (`target="_blank" rel="noopener"`) y el chrome del
     deck incluye «← INICIO» hacia `../../`; el enlace vive en el shell canónico
     (001), así que los decks generados lo heredan. El tema del índice no se
-    propaga al deck: cada presentación abre en oscuro por la regla 33. La
-    rejilla es de dos columnas con tarjetas horizontales (miniatura a la
-    izquierda); el 001 ocupa el ancho completo como destacado. El 000 no se
+    propaga al deck: cada presentación abre en oscuro por la regla 33. El
+    índice es un catálogo minimalista: antes de los decks va una sección fija
+    («Del relato al dato.») con un gráfico vectorial y el método de tres pasos
+    —Se mide, Se compara, Se verifica—; luego los decks listos como tarjeta
+    destacada a ancho completo y los demás en rejilla de tres columnas. La
+    tarjeta no lleva borde ni flecha: su fondo es distinto al del body, con
+    8 px de margen interior para que el color se vea. Sobre la miniatura van
+    solo el número y el estado. El título del deck no se muestra porque la
+    portada lo dice, pero se conserva oculto (`<h3 class="sr-only">`), en el
+    `alt` y en el JSON-LD `ItemList` para SEO y accesibilidad. El 000 no se
     publica ni entra al índice: es material interno de sistema. La fecha de
-    cada tarjeta sale de `meta.emission` (no de `meta.updated`) y la cabecera
-    solo muestra «Decks», con GitHub y el tema en el pie.
+    cada tarjeta sale de `meta.emission` (no de `meta.updated`) y solo se
+    muestra si hay emisión publicada o prevista. La cabecera es fija, sin
+    línea inferior y de un gris más oscuro que el body; el ancla usa
+    `scroll-padding-top: 84px` para que el header no corte el contenido.
 35. **El cierre también es constante.** Después del contenido van siempre tres
     láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
     última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada

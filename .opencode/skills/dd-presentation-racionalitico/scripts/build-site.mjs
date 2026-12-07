@@ -31,11 +31,15 @@ function formatDate(iso) {
   return `${Number(match[3])} ${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
 }
 
-function emissionLabel(meta) {
+function emissionDate(meta) {
   const emission = (meta && meta.emission) || {};
-  if (emission.published) return `Emitido ${formatDate(emission.published) || 'fecha por confirmar'}`;
-  if (emission.planned) return `Emisión prevista ${formatDate(emission.planned) || 'por confirmar'}`;
-  return 'Emisión por confirmar';
+  if (emission.published) {
+    return `Emitido ${formatDate(emission.published) || 'fecha por confirmar'}`;
+  }
+  if (emission.planned) {
+    return `Emisión prevista ${formatDate(emission.planned) || 'por confirmar'}`;
+  }
+  return null;
 }
 
 function parseArgs(argv) {
@@ -66,28 +70,26 @@ function card(deck, { feature = false, hasThumb = false } = {}) {
   const classes = ['deck-card', feature ? 'deck-card--feature' : ''].filter(Boolean).join(' ');
   const thumbRel = `assets/thumbs/${deck.folder}.webp`;
   const thumb = hasThumb
-    ? `<img src="${attr(thumbRel)}" alt="" width="1200" height="675"${
+    ? `<img src="${attr(thumbRel)}" alt="${attr(`Portada del deck ${title}`)}" width="1200" height="675"${
         feature ? ' fetchpriority="high"' : ' loading="lazy"'
       } />`
     : `<span class="deck-fallback" aria-hidden="true">${esc(deck.number)}</span>`;
-  const dateLabel = emissionLabel(meta);
+  const dateLabel = emissionDate(meta);
+  const ariaLabel = `${title}. ${statusLabel}${dateLabel ? `. ${dateLabel}` : ''}. Se abre en una pestaña nueva.`;
 
   return `<article class="${classes}">
-  <a class="deck-link" href="${attr(href)}" target="_blank" rel="noopener">
+  <a class="deck-link" href="${attr(href)}" target="_blank" rel="noopener" aria-label="${attr(ariaLabel)}">
     <div class="deck-thumb${hasThumb ? '' : ' deck-thumb--fallback'}">
       ${thumb}
-    </div>
-    <div class="deck-body">
-      <div class="deck-top">
+      <div class="deck-tags">
         <span class="deck-num">${esc(deck.number)}</span>
         <span class="deck-status deck-status--${attr(status)}"><i aria-hidden="true"></i>${esc(
     statusLabel
   )}</span>
       </div>
-      <h2>${esc(title)}</h2>
-      <p class="deck-date">${esc(dateLabel)}</p>
-      <span class="sr-only">Se abre en una pestaña nueva.</span>
     </div>
+    ${dateLabel ? `<p class="deck-date">${esc(dateLabel)}</p>` : ''}
+    <h3 class="sr-only">${esc(title)}</h3>
   </a>
 </article>`;
 }
@@ -128,14 +130,51 @@ function main() {
     );
   }
 
-  const feature = visibleDecks.find((deck) => deck.number === '001') || visibleDecks[0] || null;
-  const rest = visibleDecks.filter((deck) => deck !== feature);
-  const cards = [
-    feature ? card(feature, { feature: true, hasThumb: hasThumb.get(feature.folder) }) : '',
-    ...rest.map((deck) => card(deck, { hasThumb: hasThumb.get(deck.folder) })),
+  const rank = { published: 0, ready: 1, review: 2, draft: 3, archived: 4 };
+  const orderedDecks = [...visibleDecks].sort((a, b) => {
+    const left = rank[statusKey(a.meta)] ?? 9;
+    const right = rank[statusKey(b.meta)] ?? 9;
+    return left - right || a.number.localeCompare(b.number);
+  });
+  const readyDecks = orderedDecks.filter((deck) =>
+    ['published', 'ready'].includes(statusKey(deck.meta))
+  );
+  const reviewDecks = orderedDecks.filter(
+    (deck) => !['published', 'ready'].includes(statusKey(deck.meta))
+  );
+  const readyCards = readyDecks
+    .map((deck) => card(deck, { feature: true, hasThumb: hasThumb.get(deck.folder) }))
+    .join('\n');
+  const reviewCards = reviewDecks
+    .map((deck) => card(deck, { hasThumb: hasThumb.get(deck.folder) }))
+    .join('\n');
+  const readyLabel = readyDecks.some((deck) => statusKey(deck.meta) === 'published')
+    ? 'Emitidos'
+    : readyDecks.length > 1
+      ? 'Listos para emitir'
+      : 'Listo para emitir';
+  const summary = [
+    readyDecks.length
+      ? `${readyDecks.length} ${readyDecks.length === 1 ? 'listo' : 'listos'}`
+      : null,
+    reviewDecks.length ? `${reviewDecks.length} en revisión` : null,
   ]
     .filter(Boolean)
-    .join('\n');
+    .join(' · ');
+
+  const siteUrl = 'https://racionalitico.daurydicaprio.com';
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Decks de Racionalítico',
+    itemListElement: orderedDecks.map((deck, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: deckTitle(deck),
+      url: `${siteUrl}/decks/${deck.folder}/${basename(deck.htmlFile)}`,
+    })),
+  };
+  const jsonLd = JSON.stringify(itemList).replace(/</g, '\\u003c');
 
   const latest =
     visibleDecks
@@ -149,11 +188,12 @@ function main() {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Racionalítico — Presentaciones</title>
-<meta name="description" content="Presentaciones live de Racionalítico sobre República Dominicana. Una idea por lámina. Cada cifra rastreable." />
-<meta name="theme-color" content="#0C0C0E" media="(prefers-color-scheme: dark)" />
-<meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
+<title>Racionalítico — Decks</title>
+<meta name="description" content="Datos, contexto y fuentes para entender República Dominicana. Decks sobre energía, economía, educación, corrupción y poder." />
+<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#F5F3ED" media="(prefers-color-scheme: light)" />
 <link rel="icon" href="assets/brand/isotipo-black-and-red.png" />
+<script type="application/ld+json">${jsonLd}</script>
 <script>
   try {
     var saved = localStorage.getItem('racionalitico-theme');
@@ -163,32 +203,34 @@ function main() {
 <style>
   :root {
     color-scheme: dark;
-    --bg: #0B0B0C;
-    --surface: #121213;
-    --surface-2: #171718;
-    --text: #EDEDE9;
-    --muted: #8F8F97;
-    --line: #242426;
-    --line-strong: #34343A;
-    --accent: #B7564E;
-    --focus: #C97B73;
+    --bg: #101012;
+    --header: #08080A;
+    --surface: #17171A;
+    --surface-2: #1E1E22;
+    --text: #F2F1EC;
+    --muted: #8C8C95;
+    --line: #26262B;
+    --line-strong: #3B3B42;
+    --accent: #C05A51;
+    --focus: #D5827A;
     --radius: 14px;
     --max: 1240px;
   }
   html[data-theme="light"] {
     color-scheme: light;
-    --bg: #F6F5F1;
-    --surface: #FFFFFF;
-    --surface-2: #EFEDE6;
-    --text: #141416;
-    --muted: #6A6A72;
-    --line: #E2DFD6;
-    --line-strong: #CFCBC0;
-    --accent: #9E3F37;
-    --focus: #9E3F37;
+    --bg: #F5F3ED;
+    --header: #E8E5DC;
+    --surface: #FBFAF6;
+    --surface-2: #EEECE5;
+    --text: #131315;
+    --muted: #68686F;
+    --line: #E0DDD4;
+    --line-strong: #C9C5BA;
+    --accent: #A2423A;
+    --focus: #A2423A;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
   body {
     margin: 0;
     background: var(--bg);
@@ -216,9 +258,7 @@ function main() {
     position: sticky;
     top: 0;
     z-index: 20;
-    border-bottom: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(14px);
+    background: var(--header);
   }
   .header-inner {
     max-width: var(--max);
@@ -239,17 +279,16 @@ function main() {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 14px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    padding: 6px 0;
+    border-bottom: 1px solid transparent;
     color: var(--muted);
     text-decoration: none;
-    font-size: .82rem;
+    font-size: .84rem;
     font-weight: 600;
     letter-spacing: .01em;
     transition: border-color .2s ease, color .2s ease;
   }
-  .nav a:hover { color: var(--text); border-color: var(--line-strong); }
+  .nav a:hover { color: var(--text); border-bottom-color: var(--line-strong); }
   .nav a span { font-size: .9em; }
   .theme-toggle {
     width: 32px;
@@ -271,7 +310,7 @@ function main() {
   .intro {
     max-width: 860px;
     margin: 0 auto;
-    padding: clamp(56px, 9vw, 112px) 24px clamp(44px, 6vw, 72px);
+    padding: clamp(64px, 9vw, 120px) 24px clamp(44px, 6vw, 72px);
     text-align: center;
   }
   .intro h1 {
@@ -292,43 +331,137 @@ function main() {
     text-wrap: pretty;
   }
 
-  .deck-grid {
+  .about {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 0 24px clamp(72px, 9vw, 120px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
+    gap: clamp(32px, 6vw, 80px);
+    align-items: center;
+  }
+  .about-copy h2 {
+    margin: 0;
+    max-width: 18ch;
+    font-size: clamp(1.8rem, 3.4vw, 2.9rem);
+    font-weight: 750;
+    line-height: 1.05;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+  }
+  .about-copy p {
+    margin: 18px 0 0;
+    max-width: 50ch;
+    color: var(--muted);
+    font-size: clamp(.98rem, 1.2vw, 1.08rem);
+    line-height: 1.65;
+    text-wrap: pretty;
+  }
+  .about-graphic {
+    width: 100%;
+    max-width: 420px;
+    justify-self: end;
+  }
+  .about-graphic svg { display: block; width: 100%; height: auto; }
+  .method {
+    grid-column: 1 / -1;
+    margin: clamp(8px, 2vw, 20px) 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+  }
+  .method li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .method svg {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    color: var(--accent);
+  }
+  .method h3 {
+    margin: 0;
+    font-size: .98rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .method p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: .88rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .decks {
     max-width: var(--max);
     margin: 0 auto;
     padding: 0 24px 96px;
+  }
+  .decks-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .decks-head h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+  }
+  .decks-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .82rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .group-head { margin: 0 0 16px; }
+  .group-head h3 {
+    margin: 0;
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .deck-feature { margin-bottom: clamp(36px, 5vw, 52px); }
+  .deck-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(18px, 2vw, 26px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(16px, 1.8vw, 24px);
   }
   .deck-card {
     background: var(--surface);
-    border: 1px solid var(--line);
     border-radius: var(--radius);
+    padding: 8px;
     overflow: hidden;
-    transition: border-color .25s ease;
+    transition: background-color .2s ease;
   }
-  .deck-card:hover { border-color: var(--line-strong); }
+  .deck-card:hover { background: var(--surface-2); }
   .deck-link {
-    display: grid;
-    grid-template-columns: minmax(0, 38%) minmax(0, 1fr);
+    display: block;
     height: 100%;
     text-decoration: none;
   }
   .deck-thumb {
     position: relative;
-    min-height: 148px;
+    aspect-ratio: 16 / 9;
+    border-radius: calc(var(--radius) - 5px);
     overflow: hidden;
     background: var(--surface-2);
   }
   .deck-thumb img {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform .6s cubic-bezier(.22, 1, .36, 1);
   }
-  .deck-card:hover .deck-thumb img { transform: scale(1.03); }
+  .deck-card:hover .deck-thumb img { transform: scale(1.02); }
   .deck-thumb--fallback {
     display: grid;
     place-items: center;
@@ -339,24 +472,23 @@ function main() {
     letter-spacing: -.06em;
     color: var(--line);
   }
-  .deck-body {
-    min-width: 0;
-    padding: 22px 24px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    gap: 10px;
-  }
-  .deck-top {
+  .deck-tags {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+    color: #F4F3EF;
+    background: linear-gradient(to bottom, rgba(7, 7, 9, .72), rgba(7, 7, 9, 0));
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
   }
   .deck-num {
-    color: var(--muted);
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-    font-size: .74rem;
+    font-size: .76rem;
     font-weight: 600;
     letter-spacing: .12em;
   }
@@ -364,7 +496,6 @@ function main() {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: var(--muted);
     font-size: .76rem;
     font-weight: 600;
     white-space: nowrap;
@@ -374,44 +505,33 @@ function main() {
     height: 6px;
     border-radius: 50%;
     background: currentColor;
-    opacity: .45;
+    opacity: .55;
   }
   .deck-status--ready,
-  .deck-status--published { color: var(--text); }
+  .deck-status--published { color: #FFFFFF; }
   .deck-status--ready i,
   .deck-status--published i { background: var(--accent); opacity: 1; }
-  .deck-body h2 {
-    margin: 0;
-    font-size: clamp(1.15rem, 1.7vw, 1.45rem);
-    font-weight: 700;
-    line-height: 1.16;
-    letter-spacing: -.025em;
-    text-wrap: balance;
-  }
   .deck-date {
-    margin: 2px 0 0;
+    margin: 0;
+    padding: 10px 10px 4px;
     color: var(--muted);
     font-size: .8rem;
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
   }
 
-  .deck-card--feature { grid-column: 1 / -1; }
-  .deck-card--feature .deck-link {
-    grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+  .deck-card--feature .deck-thumb {
+    aspect-ratio: auto;
+    height: clamp(300px, 34vw, 440px);
   }
-  .deck-card--feature .deck-thumb { min-height: 360px; }
-  .deck-card--feature .deck-body {
-    padding: clamp(32px, 4vw, 56px);
-    gap: 14px;
-  }
-  .deck-card--feature .deck-body h2 {
-    font-size: clamp(2rem, 3.6vw, 3.2rem);
+  .deck-card--feature .deck-date {
+    padding: 12px 12px 6px;
+    font-size: .84rem;
   }
 
   .site-footer {
-    margin-top: 8px;
-    border-top: 1px solid var(--line);
+    margin-top: 12px;
+    background: var(--header);
   }
   .footer-inner {
     max-width: var(--max);
@@ -457,27 +577,31 @@ function main() {
     font-variant-numeric: tabular-nums;
   }
 
-  @media (max-width: 900px) {
-    .deck-grid { grid-template-columns: 1fr; }
-    .deck-card--feature .deck-link { grid-template-columns: 1fr; }
-    .deck-card--feature .deck-thumb { min-height: 240px; }
-    .footer-inner { flex-direction: column; align-items: flex-start; }
-    .footer-right { align-items: flex-start; }
+  @media (max-width: 1000px) {
+    .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .about { grid-template-columns: 1fr; }
+    .about-graphic { justify-self: start; max-width: 360px; }
   }
-  @media (max-width: 860px) {
+  @media (max-width: 760px) {
     .header-inner { padding: 12px 20px; }
     .brand img { height: 28px; }
-    .intro { padding: 40px 20px 28px; }
-    .deck-grid { padding: 0 20px 64px; }
-    .deck-card--feature .deck-body { padding: 28px; }
-    .footer-inner { padding: 32px 20px 40px; }
+    .intro { padding: 48px 20px 32px; }
+    .about { padding: 0 20px 72px; }
+    .about-graphic { max-width: 320px; }
+    .method { grid-template-columns: 1fr; gap: 18px; }
+    .decks { padding: 0 20px 72px; }
+    .decks-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .deck-card--feature .deck-thumb { height: 240px; }
+    .footer-inner { padding: 32px 20px 40px; flex-direction: column; align-items: flex-start; }
+    .footer-right { align-items: flex-start; }
   }
-  @media (max-width: 640px) {
-    .deck-link { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); }
-    .deck-thumb { min-height: 124px; }
-    .deck-body { padding: 16px 18px; gap: 8px; }
-    .deck-body h2 { font-size: 1.05rem; }
-    .deck-date { font-size: .76rem; }
+  @media (max-width: 680px) {
+    .deck-grid { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .deck-card--feature .deck-thumb { height: 210px; }
+    .deck-tags { padding: 10px 12px; }
+    .deck-date { padding: 12px 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -507,8 +631,82 @@ function main() {
     <h1>El dato vence al relato.</h1>
     <p>Racionalítico convierte los datos de República Dominicana en argumentos verificables: qué se mide, con qué se compara y qué se deja fuera.</p>
   </section>
-  <section class="deck-grid" id="decks" aria-label="Decks">
-${cards}
+
+  <section class="about" aria-labelledby="about-title">
+    <div class="about-copy">
+      <h2 id="about-title">Del relato al dato.</h2>
+      <p>Toda cifra cambia de sentido según qué se mide, con qué se compara y qué se deja fuera. Cuando una versión se repite más que la evidencia, entra la posverdad.</p>
+      <p>Racionalítico vuelve a la fuente y muestra el contexto que el titular omite.</p>
+    </div>
+    <div class="about-graphic" aria-hidden="true">
+      <svg viewBox="0 0 420 320" fill="none">
+        <rect x="48" y="28" width="220" height="264" rx="14" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5" />
+        <path d="M200 28v60a12 12 0 0 0 12 12h56" stroke="var(--line-strong)" stroke-width="1.5" />
+        <path d="M80 100h84M80 124h124M80 148h100" stroke="var(--line-strong)" stroke-width="5" stroke-linecap="round" />
+        <rect x="80" y="200" width="26" height="60" rx="4" fill="var(--line-strong)" />
+        <rect x="118" y="180" width="26" height="80" rx="4" fill="var(--line-strong)" />
+        <rect x="156" y="156" width="26" height="104" rx="4" fill="var(--accent)" />
+        <circle cx="316" cy="204" r="58" stroke="var(--text)" stroke-width="2" />
+        <path d="M294 204l15 15 30-36" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M359 247l31 31" stroke="var(--text)" stroke-width="6" stroke-linecap="round" />
+      </svg>
+    </div>
+    <ol class="method" aria-label="Cómo se lee un dato">
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 16.5 16.5 4a2.1 2.1 0 0 1 3 3L7 19.5a2.1 2.1 0 0 1-3-3Z" />
+          <path d="M8 13l2 2M11 10l2 2M14 7l2 2" />
+        </svg>
+        <div>
+          <h3>Se mide</h3>
+          <p>Qué entra y qué queda fuera.</p>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4v16M5 8h14M5 8l-3 6h6L5 8ZM19 8l-3 6h6l-3-6Z" />
+          <path d="M8 21h8" />
+        </svg>
+        <div>
+          <h3>Se compara</h3>
+          <p>Contra qué se contrasta.</p>
+        </div>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 3h8l4 4v14H6z" />
+          <path d="M14 3v5h5" />
+          <path d="M9 14l2 2 4-5" />
+        </svg>
+        <div>
+          <h3>Se verifica</h3>
+          <p>En la fuente original.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="decks" id="decks" aria-labelledby="decks-title">
+    <div class="decks-head">
+      <h2 id="decks-title">Decks</h2>
+      <p>${esc(summary)}</p>
+    </div>
+    ${
+      readyCards
+        ? `<div class="group-head"><h3>${esc(readyLabel)}</h3></div>
+    <div class="deck-feature">
+${readyCards}
+    </div>`
+        : ''
+    }
+    ${
+      reviewCards
+        ? `<div class="group-head"><h3>En revisión</h3></div>
+    <div class="deck-grid">
+${reviewCards}
+    </div>`
+        : ''
+    }
   </section>
 </main>
 <footer class="site-footer">

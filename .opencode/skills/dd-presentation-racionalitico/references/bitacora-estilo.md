@@ -838,3 +838,29 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `scripts/build-site.mjs`; `SKILL.md`; `docs/publicacion.md`;
   `README.md`; `decks/001-sector-electrico/deck.json`, `README.md`,
   `HISTORIAL.md`.
+
+## 2026-12-07 — Catálogo de tres columnas con sección de método
+
+- **Decks:** 001–007. El 000 sigue fuera del sitio.
+- **Cambio:** el índice pasa a tres columnas más anchas. El 001 es la tarjeta
+  destacada a ancho completo y los seis decks en revisión van debajo, en una
+  rejilla de 3×2. Desaparece el título visible de cada tarjeta: la portada ya
+  dice de qué trata. Sobre la miniatura quedan solo el número y el estado.
+  La tarjeta pierde borde y flecha; usa un fondo distinto al body con 8 px de
+  margen interior para que el color se vea incluso en oscuro. Antes de los
+  decks se añade la sección «Del relato al dato.»: explicación del proyecto y
+  la posverdad, un SVG de documento/lupa y el método Se mide / Se compara / Se
+  verifica. La cabecera queda fija, sin línea inferior y con un gris más oscuro
+  que el body; el ancla «Decks ↓» usa `scroll-padding-top: 84px`.
+- **Motivo:** el catálogo anterior de dos columnas horizontales obligaba a leer
+  títulos y metadatos que la miniatura ya comunica. Tres columnas dan más aire
+  y permiten separar «listo» de «en revisión» sin ruido. El lector que llega
+  sin contexto necesita una explicación breve antes de elegir un deck.
+- **Regla:** el índice no muestra títulos visibles, pero conserva el título
+  oculto, el `alt` y el JSON-LD para SEO y accesibilidad. Nada de bordes ni
+  flechas en las tarjetas: la jerarquía se hace con color y espacio. La fecha
+  solo aparece si hay emisión publicada o prevista.
+- **Consecuencia:** `build-site.mjs` calcula los grupos por estado
+  (`published`/`ready` arriba), añade la sección explicativa, elimina el
+  borde y la flecha, y suma el ancla con margen para el header fijo.
+- **Archivos:** `scripts/build-site.mjs`; `SKILL.md`; esta bitácora.
