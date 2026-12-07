@@ -880,7 +880,7 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   una página distinta. El contador resumía lo que ya dicen los grupos. El
   enlace a `../../` abría el directorio en local.
 - **Regla:** el sitio tiene su propia escala de aire documentada en
-  `references/design-system.md` §6; no se añaden márgenes sueltos. El rojo de
+  `references/design-system.md` §14; no se añaden márgenes sueltos. El rojo de
   marca se usa como énfasis, no como fondo. La barra es flotante y translúcida
   al hacer scroll.
 - **Consecuencia:** `build-site.mjs` gana `.is-scrolled`, la escala nueva y el
@@ -888,3 +888,49 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   enlace de inicio y los decks se reconstruyen con `npm run deck:all`.
 - **Archivos:** `scripts/build-site.mjs`; `references/design-system.md`;
   `SKILL.md`; `docs/publicacion.md`; decks 000–007.
+
+## 2026-12-07 — Hero con banda propia y barra integrada
+
+- **Cambio:** el hero deja de ser texto suelto y pasa a ser una banda a sangre
+  completa con fondo `--hero`, resplandor radial `--hero-glow` y esquinas
+  inferiores redondeadas. La barra se integra dentro de la banda: el hero la
+  cubre con un margen negativo de `--header-h` (62 px escritorio, 52 px móvil)
+  y en el tope el `.header-inner` es transparente. Al bajar vuelve la píldora
+  translúcida que ya gustaba: fondo al 72 %, blur de 12 px, sombra,
+  `scale(.985)` y logo a `.94`. Los círculos del método crecen a `scale(1.1)`,
+  invierten a `--accent` con icono blanco y sombra roja al pasar el mouse o
+  enfocar. La navegación usa `line-height: 1` para que el alto real coincida
+  con el token.
+- **Motivo:** con el fondo nuevo, el hero seguía viéndose como una sección
+  pegada debajo de la barra. Integrar la barra en la banda lo convierte en la
+  portada del sitio y deja el catálogo como una página aparte. El hover del
+  método explica el gesto de medir/comparar/verificar con una respuesta táctil
+  sin añadir texto.
+- **Regla:** la banda del hero empieza en `y=0`; su padding superior es
+  `calc(var(--header-h) + aire)`, no un número fijo. `--header-h` debe medir
+  el alto real de la barra. El movimiento del método es decorativo y respeta
+  `prefers-reduced-motion`; no se usa para navegar.
+- **Consecuencia:** `build-site.mjs` gana `--hero`, `--hero-glow`,
+  `--header-h`, `.is-scrolled`, `riseIn` y el hover del método. Los decks no
+  cambian; solo se regenera `public/index.html`.
+- **Archivos:** `scripts/build-site.mjs`; `references/design-system.md` §14;
+  esta bitácora.
+
+## 2026-12-07 — Hero a pantalla completa
+
+- **Cambio:** la banda del hero pasa de `clamp` fijo a `min-height: 100vh`
+  (con `100svh` para móvil) y centra su contenido con `display: grid;
+  align-content: center`. Al entrar, la pantalla la ocupa solo el hero; el
+  «about» y el catálogo quedan debajo del pliegue. El padding superior sigue
+  siendo `calc(--header-h + 32px)` y el inferior 48 px.
+- **Motivo:** con la banda integrada, el hero terminaba demasiado pronto
+  (~440 px) y la sección siguiente asomaba en la primera pantalla. El usuario
+  quería que el hero respirara y funcionara como portada real del sitio.
+- **Regla:** el alto del hero es el viewport, no un número de píxeles. Para
+  móvil se usa `100svh` (viewport pequeño) antes que `100dvh` para evitar
+  saltos cuando aparece la barra del navegador. El contenido se centra; no se
+  usan `margin-top` sueltos para empujarlo.
+- **Consecuencia:** cambia solo el CSS de `.intro` en `build-site.mjs` y se
+  regenera `public/index.html`. Los decks no se reconstruyen.
+- **Archivos:** `scripts/build-site.mjs`; `references/design-system.md` §14.2
+  y §14.4; esta bitácora.

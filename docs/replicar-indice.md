@@ -1,0 +1,138 @@
+# Replicar el índice en otro proyecto
+
+Esta guía sirve para llevar la base del índice de Racionalítico a otro
+proyecto sin arrastrar los decks ni la historia de este repositorio.
+
+Hay dos caminos. Elige uno antes de copiar nada.
+
+## Camino A — Solo la página (recomendado si el destino es pequeño)
+
+Copia el índice ya construido y sus assets. El destino no necesita Node ni el
+generador: es un HTML autocontenido con CSS y JS en línea.
+
+### Qué copiar
+
+```text
+index.html                      # public/index.html renombrado
+assets/brand/logo-white.png
+assets/brand/logo-black.png
+assets/thumbs/*.webp            # solo si vas a reutilizar las tarjetas
+```
+
+### Qué cambiar
+
+1. **Colores.** En el `<style>` del HTML, bloque `:root` y
+   `html[data-theme="light"]`:
+   - `--accent` y `--accent-text`: el rojo de marca del proyecto destino.
+   - `--hero` y `--hero-glow`: la banda del hero y su resplandor.
+   - `--bg`, `--surface`, `--text`, `--muted`, `--line`: la paleta base.
+2. **Logo.** Sustituye `assets/brand/logo-white.png` y `logo-black.png` por los
+   del proyecto destino, o cambia los `src` del `.brand`.
+3. **Copy del hero.** `El <span class="accent">dato</span> vence al relato.` y
+   la bajada. La palabra acentuada va en `--accent`; el resto, en `--text`.
+4. **Sección «Del relato al dato».** Los tres pasos del método y el SVG.
+   Si el proyecto no tiene método, elimina el `<ol class="method">` completo;
+   no dejes círculos vacíos.
+5. **Tarjetas.** Cada tarjeta enlaza a una URL propia. Cambia el `href`, el
+   número, el estado, el `alt` de la miniatura y el `<h3 class="sr-only">`.
+6. **Pie.** El enlace a GitHub y la frase de cierre. La fecha se escribe a mano
+   en el HTML copiado.
+7. **Metadatos.** `<title>`, `meta description`, `canonical`, Open Graph y el
+   JSON-LD `ItemList` con las URLs y los títulos reales.
+8. **Clave del tema.** `localStorage.getItem('racionalitico-theme')` y
+   `setItem`. Cámbiala a `<proyecto>-theme` para no mezclar preferencias si los
+   dos sitios comparten dominio.
+
+### Qué no copiar
+
+- `public/` como carpeta: es salida generada.
+- `decks/`, `data/`, `node_modules/`, `.qa/`.
+- El contador resumen («1 listo · 6 en revisión»): ya no existe y no debe
+  volver.
+
+## Camino B — El generador completo (si el destino tendrá varios decks)
+
+Copia la tubería para que el índice se regenere desde `decks/`.
+
+### Qué copiar
+
+```text
+package.json                                  # scripts site:build, deck:all, …
+.opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs
+.opencode/skills/dd-presentation-racionalitico/scripts/lib/     # dependencias
+assets/brand/
+assets/thumbs/
+```
+
+### Qué cambiar
+
+1. `siteUrl` en `build-site.mjs` (hoy `https://racionalitico.daurydicaprio.com`).
+2. El enlace de GitHub del pie.
+3. Los tokens `--accent`, `--accent-text`, `--hero`, `--hero-glow`, `--bg` y
+   `--header` del bloque `<style>`.
+4. Los textos fijos del hero, el «about» y el pie.
+5. Las rutas de los decks: `build-site.mjs` espera `decks/`, `deck.json` y
+   `assets/thumbs/`. Si el destino usa otra estructura, ajusta el lector de
+   decks antes de generar.
+6. La clave de tema en el `<script>` y el JSON-LD.
+
+### Verificación
+
+```bash
+npm run site:build
+npm run repo:check        # si el destino conserva las validaciones
+```
+
+Abre `public/index.html` y comprueba:
+
+- [ ] La banda del hero empieza en `y=0`, ocupa el alto del viewport y la
+      barra está integrada arriba.
+- [ ] Al entrar solo se ve el hero; el catálogo empieza debajo del pliegue.
+- [ ] Al hacer scroll la barra se vuelve píldora translúcida con blur.
+- [ ] El círculo del método crece e invierte a rojo con el mouse y con teclado.
+- [ ] «dato» es lo único en rojo del titular.
+- [ ] A 1366×768, 1920×1080 y 390 px no hay overflow ni texto bajo 12 px.
+- [ ] Claro y oscuro conservan contraste.
+- [ ] `prefers-reduced-motion` deja todo quieto.
+- [ ] Cada tarjeta abre su deck y «← INICIO» vuelve a `../../index.html`.
+
+## Despliegue
+
+### Cloudflare Pages (igual que este repo)
+
+- Build command: `npm run site:build`
+- Output directory: `public`
+- Cada push a `main` publica.
+- El dominio se añade en **Custom domains** y se actualiza `homepage` en
+  `package.json`, el README y `docs/publicacion.md`.
+
+### Hosting estático sin build
+
+Sube `index.html` y `assets/` conservando la estructura relativa. El HTML no
+necesita servidor: funciona en `file://`, salvo que las tarjetas apunten a
+decks que no copiaste.
+
+## Qué no se replica
+
+- Los decks 000–007 y sus fuentes.
+- Los datos de `data/raw/`.
+- Las decisiones de estilo: si el proyecto destino cambia de paleta, actualiza
+  su propio sistema de diseño; no heredes el rojo de Racionalítico por
+  inercia.
+
+## Dónde hacerlo
+
+Conviene hacerlo en una **sesión nueva dentro del proyecto destino**. Esa
+sesión debe leer:
+
+1. Este repositorio, en particular
+   `.opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs`
+   (implementación) y
+   `.opencode/skills/dd-presentation-racionalitico/references/design-system.md`
+   §14 (tokens, escala y comportamiento).
+2. Esta guía.
+3. El `AGENTS.md` del proyecto destino, para respetar sus reglas.
+
+No conviene mezclar dos proyectos en la misma sesión: el agente terminaría
+alternando rutas, tokens y assets de dos repositorios. Copia la base, cambia
+los tokens y el copy en el destino, y valida allí.

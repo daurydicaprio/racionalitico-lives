@@ -84,6 +84,7 @@ npm run site:build
 - [`docs/ciclo-de-vida.md`](docs/ciclo-de-vida.md) — estados, versiones y emisión.
 - [`docs/titulos.md`](docs/titulos.md) — voz y títulos llanos.
 - [`docs/publicacion.md`](docs/publicacion.md) — Cloudflare Pages y releases.
+- [`docs/replicar-indice.md`](docs/replicar-indice.md) — llevar la base del índice a otro proyecto.
 - [`AGENTS.md`](AGENTS.md) — reglas no negociables para agentes.
 - [`.opencode/skills/dd-presentation-racionalitico/SKILL.md`](.opencode/skills/dd-presentation-racionalitico/SKILL.md) — sistema visual y pipeline.
 

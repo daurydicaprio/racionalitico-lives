@@ -111,6 +111,7 @@ npm run site:build
 - `docs/ciclo-de-vida.md` — emisión, versión y correcciones.
 - `docs/titulos.md` — voz y títulos llanos.
 - `docs/publicacion.md` — Cloudflare Pages y releases.
+- `docs/replicar-indice.md` — cómo llevar la base del índice a otro proyecto.
 - `.opencode/skills/dd-presentation-racionalitico/SKILL.md` — sistema visual.
 - `.opencode/skills/dd-presentation-racionalitico/references/legibilidad.md` — piso de 12 px.
 - `.opencode/skills/dd-presentation-racionalitico/references/visual-library.md` — catálogo de estilos, gráficos, animaciones y assets.

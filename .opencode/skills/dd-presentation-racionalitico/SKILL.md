@@ -361,10 +361,11 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     flotante de 1080 px, con radio 12, sin línea y de un gris más oscuro que el
     body; al bajar se vuelve translúcida con blur. La navegación dice solo
     «Decks», sin flecha ni subrayado, y el ancla usa `scroll-padding-top: 84px`
-    para que la barra no corte el contenido. El hero pone solo «dato» en el
-    rojo de marca (`#E52421`); el método va centrado en círculos. El ritmo
-    vertical y los componentes del índice se documentan en
-    `references/design-system.md` §6.
+    para que la barra no corte el contenido. El hero ocupa el alto del
+    viewport (banda a sangre completa, contenido centrado) y pone solo «dato»
+    en el rojo de marca (`#E52421`); el método va centrado en círculos. El
+    ritmo vertical y los componentes del índice se documentan en
+    `references/design-system.md` §14.
 35. **El cierre también es constante.** Después del contenido van siempre tres
     láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
     última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada

@@ -1479,17 +1479,19 @@ Tokens:
 Reglas: una idea por lámina; no añadir tablas, KPIs ni barras; la nota al pie
 solo contiene fuente y cifras de control.
 
-## 6. Sitio índice (catálogo)
+## 14. Sitio índice (catálogo)
 
 El índice de `public/index.html` lo genera `build-site.mjs`; no se edita a mano.
 Comparte la marca con los decks, pero tiene su propia escala: es una página de
 lectura, no una lámina proyectada.
 
-### 6.1 Tokens del sitio
+### 14.1 Tokens del sitio
 
 | Token | Dark | Light | Uso |
 |---|---|---|---|
 | `--bg` | `#101012` | `#F5F3ED` | Fondo de la página |
+| `--hero` | `#151518` | `#EFEBE1` | Banda del hero, un paso sobre el fondo |
+| `--hero-glow` | `rgba(229,36,33,.16)` | `rgba(229,36,33,.10)` | Resplandor radial rojo del hero |
 | `--header` | `#08080A` | `#E8E5DC` | Barra flotante y pie |
 | `--surface` | `#17171A` | `#FBFAF6` | Tarjetas, círculos del método |
 | `--surface-2` | `#1E1E22` | `#EEECE5` | Hover y relleno secundario |
@@ -1498,24 +1500,31 @@ lectura, no una lámina proyectada.
 | `--line` / `--line-strong` | `#26262B` / `#3B3B42` | `#E0DDD4` / `#C9C5BA` | Bordes mínimos |
 | `--accent` | `#E52421` | `#E52421` | Rojo de marca: «dato», barras, nodos |
 | `--accent-text` | `#F04A47` | `#D61F1C` | Iconos y texto pequeño acentuado |
+| `--header-h` | `62px` | `62px` | Alto real de la barra en escritorio (52 px a ≤760 px) |
 
 Regla de color: el rojo de marca (`#E52421`) es el único acento. `--accent` se
 usa en rellenos, iconos de 28 px y la palabra «dato» del hero (texto grande).
 Para texto pequeño se usa `--accent-text`, que cumple AA. No se introducen
 terracotas, naranjas ni rojos alternativos.
 
-### 6.2 Escala de aire
+`--header-h` es la altura real de la barra, no una aproximación: 8 px de padding
+del `header` + 8/8 px del `.header-inner` + 28 px de logo en móvil = 52 px; en
+escritorio 10 + 10/10 + 32 = 62 px. La navegación usa `line-height: 1` para que
+su alto no altere la cuenta. Si cambia el logo o el padding, se corrige el token.
+
+### 14.2 Escala de aire
 
 El sitio usa una sola escala vertical. Los valores medidos a 1366 px son la
 referencia; los `clamp()` solo reducen en móvil y crecen hasta un tope.
 
-| Tramo | Regla | 1366 px |
+| Tramo | Regla | Medido |
 |---|---|---|
-| Barra → hero | `clamp(56px, 6vw, 88px)` | 82 px |
+| Alto del hero | `min-height: 100vh` → `100svh` | alto del viewport |
+| Contenido del hero | centrado con `padding-top: calc(--header-h + 32px)` y 48 px abajo | — |
 | Titular → bajada | `24px` | 24 px |
-| Hero → sección | `clamp(72px, 7.5vw, 104px)` | 102 px |
+| Hero → about | `clamp(48px, 5.5vw, 72px)` | 72 px |
 | Bloques del «about» | `gap: clamp(40px, 5vw, 64px)` | 64 px |
-| Método → Decks | `clamp(88px, 9vw, 120px)` | 120 px |
+| About → Decks | `clamp(88px, 9vw, 120px)` | 120 px |
 | Decks → primer grupo | `32px` | 32 px |
 | Grupo → tarjetas | `16px` | 16 px |
 | Destacado → revisión | `clamp(48px, 5.5vw, 72px)` | 72 px |
@@ -1524,33 +1533,57 @@ referencia; los `clamp()` solo reducen en móvil y crecen hasta un tope.
 Ningún hueco se escribe a mano fuera de esta tabla. Si un tramo necesita más
 aire, se sube el token del tramo, no un `margin` suelto.
 
-### 6.3 Barra flotante
+### 14.3 Barra integrada al hero
 
-- `position: sticky; top: 0` con 10 px de separación; el fondo real es
-  `.header-inner`, no el `<header>`.
+La barra vive dentro de la banda del hero. El `<header>` es `sticky`, conserva
+su altura en el flujo y el hero lo cubre con un margen negativo:
+
+```css
+.intro {
+  margin: calc(-1 * var(--header-h)) 0 0;
+  padding-top: calc(var(--header-h) + clamp(104px, 10vw, 144px));
+}
+```
+
+- En el tope de la página el `.header-inner` es **transparente**: el logo y
+  «Decks» flotan sobre la banda, sin caja visible.
+- Al bajar (`scrollY > 8`) el header recibe `.is-scrolled` y se convierte en
+  píldora: fondo `--header` al 72 %, `backdrop-filter: blur(12px)`, sombra
+  suave, `transform: scale(.985)` y logo a `.94`. La transición dura 300 ms con
+  `cubic-bezier(.22, 1, .36, 1)`.
 - Ancho máximo **1080 px**, radio **12 px**, padding `10px 18px`. No ocupa todo
   el ancho y no lleva línea inferior.
-- En reposo usa `--header` sólido. Al bajar (`scrollY > 8`) recibe
-  `.is-scrolled`: fondo al 72 %, `backdrop-filter: blur(12px)` y sombra suave.
 - La navegación es texto sin flecha ni subrayado: «Decks». Hover con
   `--surface-2` y radio 8 px; sin borde.
 - El ancla usa `scroll-padding-top: 84px` para que la barra no corte el destino.
 
-### 6.4 Hero
+### 14.4 Hero
 
 ```html
 <h1>El <span class="accent">dato</span> vence al relato.</h1>
 <p>Racionalítico convierte los datos … qué se deja fuera.</p>
 ```
 
+- La banda es a sangre completa: fondo `--hero`, resplandor radial
+  `--hero-glow` desde arriba y esquinas inferiores redondeadas (28 px en
+  escritorio, 20 px en móvil). Empieza en `y=0` y mide el alto del viewport
+  (`min-height: 100vh`, luego `100svh`), de modo que al entrar solo se ve el
+  hero y el catálogo queda debajo del pliegue.
+- El contenido se centra con `display: grid; align-content: center` y un
+  `padding-top` de `calc(--header-h + 32px)` que deja aire bajo la barra. El
+  centro óptico queda ~30 px por debajo del centro geométrico por la barra;
+  no se compensa con márgenes sueltos.
 - Titular `clamp(2.4rem, 5.6vw, 4.8rem)`, peso 800, línea .96, tracking −.05em,
   centrado y `text-wrap: balance`.
 - Solo «dato» va en `--accent`. El resto en `--text`. No se colorea la frase
   completa ni se usan dos acentos en el mismo titular.
 - Bajada a 56ch, `--muted`, 1.6 de interlineado y 24 px bajo el titular. Es una
   sola idea; no lleva kicker, eyebrow ni botón.
+- Entrada con `riseIn` (solo `transform: translateY(10px) → none`, 650 ms); no
+  se anima `opacity` para no retrasar el LCP. La bajada entra con 80 ms de
+  retardo.
 
-### 6.5 About y método
+### 14.5 About y método
 
 - Dos columnas: texto a la izquierda, SVG de documento/lupa a la derecha
   (máx. 420 px). El SVG no es decoración: muestra documento, barras y check.
@@ -1559,8 +1592,13 @@ aire, se sube el token del tramo, no un `margin` suelto.
   `--accent-text`), título y una línea de detalle.
 - En móvil el método pasa a una columna con 30 px entre pasos.
 - Sin numeritos, sin flechas entre pasos y sin líneas conectoras.
+- **Hover del método:** el círculo crece a `scale(1.1)`, invierte a fondo
+  `--accent` con icono blanco y sombra roja (`rgba(229,36,33,.32)`); el título
+  pasa a `--accent-text`. La transición dura 300 ms. Se aplica en `li:hover` y
+  `li:focus-within` para que también responda al teclado. El método es
+  decorativo: no es un enlace ni abre nada.
 
-### 6.6 Tarjetas de deck
+### 14.6 Tarjetas de deck
 
 - Dos grupos: listos/emitidos arriba (destacado a ancho completo) y en revisión
   abajo en rejilla de **tres columnas** (2 a ≤1000 px, 1 a ≤680 px).
@@ -1573,22 +1611,22 @@ aire, se sube el token del tramo, no un `margin` suelto.
   JSON-LD `ItemList`; la fecha solo aparece si hay emisión publicada o prevista.
 - Hover: `--surface-2` y un zoom de 1.02 en la miniatura. Sin sombra ni borde.
 
-### 6.7 Pie
+### 14.7 Pie
 
 - Fondo `--header`, sin línea superior. Frase de cierre a la izquierda; GitHub,
   tema y fecha/copyright a la derecha.
 - En móvil se apila a la izquierda y conserva el mismo orden.
 
-### 6.8 Reglas del índice
+### 14.8 Reglas del índice
 
 1. Una sección, una idea. El hero no compite con el about ni con los decks.
 2. Sin líneas decorativas: la jerarquía es tamaño, peso, color y espacio.
 3. El rojo es énfasis, no fondo: solo «dato», iconos, nodos y el punto de
-   «Listo».
+   «Listo». La única inversión roja permitida es el hover del método.
 4. Nada de microcopy de relleno ni contadores resumen.
 5. El título del deck no se muestra, pero el SEO y la accesibilidad se cubren
    con `sr-only`, `alt`, `aria-label` y JSON-LD.
 6. El enlace «← INICIO» de los decks apunta a `../../index.html`, para que
    funcione igual en producción y en local.
-7. `prefers-reduced-motion` deja el sitio quieto; el único movimiento es el
-   hover de la miniatura y el cambio de opacidad de la barra.
+7. `prefers-reduced-motion` deja el sitio quieto: sin `riseIn`, sin transición
+   de la barra y sin hover animado.
