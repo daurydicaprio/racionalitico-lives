@@ -14,9 +14,9 @@
     "series": "Racionalítico Lives",
     "number": "003",
     "status": "review",
-    "version": "0.9.2",
+    "version": "0.9.3",
     "created": "2026-12-02",
-    "updated": "2026-12-06",
+    "updated": "2026-12-07",
     "emission": {
       "planned": null,
       "published": null,
@@ -55,6 +55,23 @@
         "note": "Copy ampliado de la lámina 04 «¿Qué es la verdad?»: el dato no habla por sí solo y toda cifra lleva una interpretación previa. Se aplica el margen vertical seguro e igualitario del shell canónico.",
         "slides": [
           4
+        ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-07",
+        "version": "0.9.3",
+        "note": "Correcciones de consistencia: PISA OCDE 2025 (463), tabla regional solo con paros, horas vs días en la capa de pérdida, convocatorias de seccionales ADP, precisión de estudiantes y conteo de fuentes.",
+        "slides": [
+          "12",
+          "23",
+          "25",
+          "27",
+          "28",
+          "30",
+          "31",
+          "36",
+          "40"
         ]
       }
     ],
@@ -378,32 +395,6 @@
       "geography": "Uruguay",
       "confidence": "C",
       "notes": "Paro de 24 horas convocado por la CSEU (Fenapes, ATES y Afutu) contra cambios curriculares y por libertad sindical."
-    },
-    {
-      "id": "ELDIARIO-2024",
-      "org": "El Salvador.com",
-      "title": "Maestros protestan contra cese de escalafón de educación",
-      "url": "https://www.elsalvador.com/h-noticias/h-nacional/derecho-a-la-educacion-ministerio-de-basica-centros-salud-sistemas-ministro-hacienda-ley-escalafon/1173034/2024",
-      "period": "octubre 2024",
-      "cut": "6 de octubre de 2024",
-      "accessed": "2 de diciembre de 2026",
-      "unit": "—",
-      "geography": "El Salvador",
-      "confidence": "C",
-      "notes": "Protesta de maestros frente a la Catedral Metropolitana por la exclusión del escalafón en el presupuesto 2025. No fue un paro nacional de clases."
-    },
-    {
-      "id": "APSE-2024",
-      "org": "APSE Sindicato / Costa Rica",
-      "title": "Junta Paritaria abordó temas laborales, de presupuesto y de infraestructura",
-      "url": "https://apse.cr/2024/09/junta-paritaria-abordo-temas-laborales-de-presupuesto-y-de-infraestructura",
-      "period": "septiembre 2024",
-      "cut": "3 de septiembre de 2024",
-      "accessed": "2 de diciembre de 2026",
-      "unit": "—",
-      "geography": "Costa Rica",
-      "confidence": "C",
-      "notes": "Mesa de negociación (Junta Paritaria) sobre presupuesto, infraestructura y condiciones laborales. Sin paro nacional de clases registrado en la fuente."
     },
     {
       "id": "MIT-FALSEDAD-2018",
@@ -854,7 +845,7 @@
       "notes": "En once años, matemática subió 11.3 puntos: de 327.7 a 339. Lectura está 11.7 puntos por debajo de 2015. Ciencias subió 29.4, pero desde una base muy baja. A este ritmo, cerrar la brecha con la OCDE tomaría décadas, no un período de gobierno.",
       "copy": {
         "title": "Once años para **11 puntos**.",
-        "sub": "PISA: matemática pasó de 327.7 (2015) a 339 (2025); la OCDE promedia 472. Lectura sigue por debajo de 2015.",
+        "sub": "PISA: matemática pasó de 327.7 (2015) a 339 (2025); la OCDE promedia 463. Lectura sigue por debajo de 2015.",
         "unit": " pts",
         "labels": [
           "2015",
@@ -1401,7 +1392,7 @@
     },
     {
       "key": "-",
-      "title": "La ADP tiene secuestrados a 2 millones de niños",
+      "title": "La ADP tiene secuestrados a 2 millones de estudiantes",
       "type": "panel",
       "act": "El secuestro del aula",
       "objective": "Dimensionar el costo humano del paro: no es un conflicto gremial abstracto, son 2 millones de estudiantes.",
@@ -1415,7 +1406,7 @@
         "EDUCA-PAROS-2026"
       ],
       "footnote": "Matrícula pública 2025–26 y docentes: MINERD (143,913). Centros públicos 2024–25: Anuario MINERD. Días afectados: EDUCA 2025–26.",
-      "notes": "Esta lámina nombra el costo humano. No son 2 millones de expedientes: son 2,062,061 niños y adolescentes. 7,807 centros públicos. 143,913 docentes. Y uno de cada tres días del calendario tuvo algún centro sin docencia. La ADP no secuestra personas: secuestra el calendario.",
+      "notes": "Esta lámina nombra el costo humano. No son 2 millones de expedientes: son 2,062,061 estudiantes. 7,807 centros públicos. 143,913 docentes. Y uno de cada tres días del calendario tuvo algún centro sin docencia. La ADP no secuestra personas: secuestra el calendario.",
       "copy": {
         "lines": [
           {
@@ -1427,7 +1418,7 @@
             "tone": "paper"
           },
           {
-            "text": "2 millones de niños.",
+            "text": "2 millones de estudiantes.",
             "tone": "ink"
           }
         ],
@@ -1493,12 +1484,12 @@
     },
     {
       "key": "+",
-      "title": "Uno de cada tres días sin clases",
+      "title": "Uno de cada tres días, algún centro sin clases",
       "type": "donut",
       "act": "El secuestro del aula",
       "objective": "Traducir los días afectados a una proporción comprensible del calendario escolar.",
       "duration": 40,
-      "data": "61 días afectados de 191 (31.9%); 130 días con docencia (68.1%).",
+      "data": "61 días con algún centro afectado de 191 (31.9%); 130 días sin afectación registrada (68.1%).",
       "visual": "Dona de dos segmentos con los días afectados en acento.",
       "animation": "La dona se dibuja y aparecen las etiquetas.",
       "source": [
@@ -1508,8 +1499,8 @@
       "footnote": "Fuente: EDUCA (61 días) y calendario 2025–26 de 191 días (Diario Libre). La ADP cuestiona el cálculo.",
       "notes": "No es un paro nacional continuo. Es una suma de paros locales y asambleas que, al final, cubren uno de cada tres días del calendario. Esa es la diferencia entre un conflicto gremial y una pérdida sistémica: la pérdida se reparte, pero no se recupera.",
       "copy": {
-        "title": "Uno de cada tres días **sin clases**.",
-        "sub": "61 días de 191. No es un paro continuo: es una suma de paros locales que no se repone.",
+        "title": "Uno de cada tres días, **algún centro sin clases**.",
+        "sub": "61 días de 191 con algún centro sin docencia. No es un paro continuo: es una suma de paros locales que no se repone.",
         "items": [
           {
             "value": 31.9,
@@ -1523,7 +1514,7 @@
             "value": 68.1,
             "total": 100,
             "display": "68.1%",
-            "label": "días con docencia",
+            "label": "días sin afectación",
             "note": "130 de 191"
           }
         ]
@@ -1580,20 +1571,18 @@
       "act": "El secuestro del aula",
       "objective": "Comparar episodios recientes de paros docentes en la región y mostrar que el fenómeno no es exclusivo de RD.",
       "duration": 65,
-      "data": "RD 55 llamados/61 días; México 12 días; Chile paro indefinido; Colombia 1 día; Uruguay 24 horas; El Salvador protesta; Costa Rica negociación.",
-      "visual": "Tabla de cinco columnas con siete países; RD resaltada.",
+      "data": "RD 55 llamados/61 días; México 12 días; Chile paro indefinido; Colombia 1 día; Uruguay 24 horas.",
+      "visual": "Tabla de cinco columnas con cinco países; RD resaltada.",
       "animation": "Entrada estándar de la tabla.",
       "source": [
         "EDUCA-PAROS-2026",
         "NVI-OAXACA-2025",
         "COLEGIO-PROFESORES-2023",
         "FECODE-2025",
-        "CSEU-2023",
-        "ELDIARIO-2024",
-        "APSE-2024"
+        "CSEU-2023"
       ],
       "footnote": "Episodios documentados, no una base homogénea. Cada país mide y convoca distinto. Cortes: 2023–2026.",
-      "notes": "La comparación no es para consuelo: es para mostrar que el paro docente es un patrón regional. México llegó a 12 días en Oaxaca; Chile convocó un paro indefinido; Colombia y Uruguay hicieron paros de uno y 24 horas; El Salvador protestó sin paro nacional; Costa Rica negoció en mesa. RD se distingue por la frecuencia y por la falta de reposición.",
+      "notes": "La comparación no es para consuelo: es para mostrar que el paro docente es un patrón regional. México llegó a 12 días en Oaxaca; Chile convocó un paro indefinido; Colombia y Uruguay hicieron paros de uno y 24 horas. RD se distingue por la frecuencia y por la falta de reposición.",
       "copy": {
         "title": "El paro no es **solo dominicano**.",
         "sub": "Episodios recientes de conflicto docente en América Latina.",
@@ -1642,20 +1631,6 @@
             "Paro 24 horas",
             "Currículo, libertad sindical",
             "Movilización"
-          ],
-          [
-            "El Salvador",
-            "6 oct 2024",
-            "Protesta",
-            "Escalafón salarial",
-            "Mesa con Hacienda"
-          ],
-          [
-            "Costa Rica",
-            "Sep 2024",
-            "Negociación",
-            "Presupuesto, infraestructura",
-            "Junta Paritaria"
           ]
         ]
       }
@@ -1694,7 +1669,7 @@
           },
           {
             "label": "Pérdida",
-            "note": "1,384 horas · 31.9% del calendario",
+            "note": "1,384 horas · 31.9% de los días",
             "tone": "base"
           }
         ]
@@ -1727,16 +1702,16 @@
       "title": "¿Quién decide las clases?",
       "type": "panel",
       "act": "¿Quién tiene la culpa?",
-      "objective": "Responder la pregunta central de responsabilidad: el estudiante no decide, el docente acata, la ADP convoca.",
+      "objective": "Responder la pregunta central de responsabilidad: el estudiante no decide, el docente acata, la ADP y sus seccionales convocan.",
       "duration": 40,
-      "data": "0% decide el estudiante; 100% convoca la ADP; 2.06M pagan el costo.",
+      "data": "0% decide el estudiante; 55 llamados de seccionales ADP; 2.06M pagan el costo.",
       "visual": "Panel de acento con tres líneas y tres métricas.",
       "animation": "Entrada estándar.",
       "source": [
         "EDUCA-PAROS-2026",
         "MINERD-MATRICULA-2025"
       ],
-      "footnote": "El estudiante no convoca. El docente acata. La ADP decide el calendario.",
+      "footnote": "El estudiante no convoca. El docente acata. La ADP y sus seccionales deciden el calendario.",
       "notes": "La pregunta es tramposa si se plantea como estudiante contra profesor. El estudiante no tiene poder de convocatoria; el docente acata una decisión gremial; la ADP y sus seccionales convocan. La responsabilidad es de quien controla el calendario.",
       "copy": {
         "lines": [
@@ -1759,8 +1734,8 @@
             "label": "decide el estudiante"
           },
           {
-            "value": "100%",
-            "label": "convoca la ADP"
+            "value": "55",
+            "label": "llamados de seccionales ADP"
           },
           {
             "value": "2.06M",
@@ -1785,8 +1760,8 @@
         "LEY-99-25",
         "MINERD-PAROS-2026"
       ],
-      "footnote": "Poder y responsabilidad por actor. La ADP es la única con capacidad de convocar y suspender docencia a escala nacional.",
-      "notes": "Esta tabla evita la culpa difusa. El estudiante no decide. El docente tiene poder en el aula, no sobre el calendario nacional. La ADP convoca y suspende. El MINERD fija el calendario y ejecuta el presupuesto. Las familias exigen. La responsabilidad principal es de quien puede suspender y no reponer.",
+      "footnote": "Poder y responsabilidad por actor. La ADP y sus seccionales convocan los paros; ningún otro actor suspende el aula a esta escala.",
+      "notes": "Esta tabla evita la culpa difusa. El estudiante no decide. El docente tiene poder en el aula, no sobre el calendario nacional. La ADP y sus seccionales convocan y suspenden. El MINERD fija el calendario y ejecuta el presupuesto. Las familias exigen. La responsabilidad principal es de quien puede suspender y no reponer.",
       "copy": {
         "title": "La culpa no es **del niño**.",
         "sub": "Poder real y responsabilidad por actor. La responsabilidad es de quien controla el calendario.",
@@ -2031,7 +2006,7 @@
       "act": "Decisión y cierre",
       "objective": "Convertir la tesis en una prescripción concreta y verificable.",
       "duration": 45,
-      "data": "Negociar en sábado; servicio mínimo con aula abierta; calendario público de reposición.",
+      "data": "Negociar fuera del aula; protestar con aula abierta; reponer con calendario público.",
       "visual": "Tira de tres KPI con el servicio mínimo en acento.",
       "animation": "Entrada escalonada.",
       "source": [
@@ -2039,26 +2014,26 @@
         "MINERD-PAROS-2026"
       ],
       "footnote": "Propuesta Racionalítico: protesta fuera del horario lectivo, servicio mínimo y reposición obligatoria.",
-      "notes": "La salida no es prohibir la protesta: es sacarla del horario del niño. Tres reglas: negociar en sábado; garantizar servicio mínimo con aula abierta; reponer cada hora perdida con un calendario público. Si la demanda es justa, el método no puede costarle el año al estudiante.",
+      "notes": "La salida no es prohibir la protesta: es sacarla del horario del niño. Tres reglas: negociar fuera del horario lectivo; garantizar servicio mínimo con aula abierta; reponer cada hora perdida con un calendario público. Si la demanda es justa, el método no puede costarle el año al estudiante.",
       "copy": {
         "title": "**Tres reglas** para salir del conflicto.",
         "sub": "Protestar sí; suspender el aula, no. Si la demanda es justa, el método no puede costarle el año al niño.",
         "items": [
           {
             "label": "Negociar",
-            "value": "SÁBADO",
-            "sub": "fuera del horario lectivo"
+            "value": "FUERA DEL AULA",
+            "sub": "sin suspender clases"
           },
           {
             "label": "Protestar",
-            "value": "SERVICIO",
-            "sub": "aula abierta y mínima",
+            "value": "AULA ABIERTA",
+            "sub": "servicio mínimo",
             "accent": true
           },
           {
             "label": "Reponer",
-            "value": "CALENDARIO",
-            "sub": "público y obligatorio"
+            "value": "REPOSICIÓN",
+            "sub": "calendario público y obligatorio"
           }
         ]
       }
@@ -2130,7 +2105,7 @@
       "act": "Decisión y cierre",
       "objective": "Listar las fuentes primarias, sus cortes y la promesa de trazabilidad.",
       "duration": 25,
-      "data": "26 fichas: Ley 99-25, DIGEPRES, MINERD, OCDE/PISA, BCRD, EDUCA, Fenapmaes y prensa regional.",
+      "data": "25 fichas: Ley 99-25, DIGEPRES, MINERD, OCDE/PISA, BCRD, EDUCA, Fenapmaes y prensa regional.",
       "visual": "Tres columnas generadas desde sources.",
       "animation": "Entrada estándar.",
       "footnote": "URL exactas y notas metodológicas en FUENTES.md · Acceso: 2 de diciembre de 2026.",
@@ -2139,7 +2114,7 @@
         "title": "Fuentes oficiales",
         "cols": 4,
         "compact": true,
-        "sub": "26 fichas verificables. Cada cifra tiene institución, corte y unidad."
+        "sub": "25 fichas verificables. Cada cifra tiene institución, corte y unidad."
       }
     }
   ]

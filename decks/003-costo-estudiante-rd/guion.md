@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 003** · **En revisión** · **v0.9.2** · 40 láminas
-- **Período:** 2025–2026 · **Actualizado:** 2026-12-06
+- **Deck 003** · **En revisión** · **v0.9.3** · 40 láminas
+- **Período:** 2025–2026 · **Actualizado:** 2026-12-07
 - **Emisión por definir**
 - **Slug:** `costo-estudiante-rd`
 - **Láminas:** 40
 - **Tema por defecto:** dark
 - **Duración estimada:** 28 min (1670 s)
-- **Fuentes:** 27
+- **Fuentes:** 25
 
 ## Mapa de teclas
 
@@ -38,9 +38,9 @@
 | 20 | `l` | El salario subió; PISA no | line | El costo y el aula | 50 |
 | 21 | `(` | El sueldo se va 73.6% en la canasta | donut | El costo y el aula | 45 |
 | 22 | `)` | Cuatro cifras del bolsillo docente | metrics | El costo y el aula | 40 |
-| 23 | `-` | La ADP tiene secuestrados a 2 millones de niños | panel | El secuestro del aula | 40 |
+| 23 | `-` | La ADP tiene secuestrados a 2 millones de estudiantes | panel | El secuestro del aula | 40 |
 | 24 | `_` | El monitor de EDUCA | metrics | El secuestro del aula | 50 |
-| 25 | `+` | Uno de cada tres días sin clases | donut | El secuestro del aula | 40 |
+| 25 | `+` | Uno de cada tres días, algún centro sin clases | donut | El secuestro del aula | 40 |
 | 26 | `[` | El paro costó RD$4,471 millones | metrics | El secuestro del aula | 50 |
 | 27 | `{` | El paro no es solo dominicano | table | El secuestro del aula | 65 |
 | 28 | `}` | Anatomía de un paro | stack | El secuestro del aula | 45 |
@@ -203,7 +203,7 @@
 - **Tecla:** `z` · **Tipo:** `line` · **Duración:** 50 s
 - **Objetivo:** Mostrar la evolución de PISA desde 2015 y la lentitud del avance en matemática.
 - **Titular:** Once años para 11 puntos.
-- **Contexto:** PISA: matemática pasó de 327.7 (2015) a 339 (2025); la OCDE promedia 472. Lectura sigue por debajo de 2015.
+- **Contexto:** PISA: matemática pasó de 327.7 (2015) a 339 (2025); la OCDE promedia 463. Lectura sigue por debajo de 2015.
 - **Datos:** Matemática: 327.7 (2015), 325.1 (2018), 339.1 (2022), 339 (2025). Lectura: 357.7, 341.6, 351.3, 346. Ciencias: 331.6, 335.6, 360.4, 361.
 - **Visual:** Tres líneas PISA con etiquetas finales; matemática en acento.
 - **Animación:** Las tres líneas se dibujan en secuencia.
@@ -354,18 +354,18 @@
 
 ## Acto · El secuestro del aula
 
-### 23 · La ADP tiene secuestrados a 2 millones de niños
+### 23 · La ADP tiene secuestrados a 2 millones de estudiantes
 
 - **Tecla:** `-` · **Tipo:** `panel` · **Duración:** 40 s
 - **Objetivo:** Dimensionar el costo humano del paro: no es un conflicto gremial abstracto, son 2 millones de estudiantes.
-- **Líneas:** La ADP tiene / secuestrados a / 2 millones de niños.
+- **Líneas:** La ADP tiene / secuestrados a / 2 millones de estudiantes.
 - **Métricas:** 2,062,061 (estudiantes públicos) · 7,807 (centros públicos) · 31.9% (días afectados 2025–26)
 - **Datos:** 2,062,061 estudiantes públicos; 7,807 centros; 143,913 docentes; 31.9% días afectados.
 - **Visual:** Panel de acento a sangre con tres líneas y tres métricas.
 - **Animación:** Entrada escalonada de las líneas y las métricas.
 - **Fuente:** `MINERD-MATRICULA-2025`, `MINERD-ANUARIO-2025`, `EDUCA-PAROS-2026`
 - **Footnote:** Matrícula pública 2025–26 y docentes: MINERD (143,913). Centros públicos 2024–25: Anuario MINERD. Días afectados: EDUCA 2025–26.
-- **Notas:** Esta lámina nombra el costo humano. No son 2 millones de expedientes: son 2,062,061 niños y adolescentes. 7,807 centros públicos. 143,913 docentes. Y uno de cada tres días del calendario tuvo algún centro sin docencia. La ADP no secuestra personas: secuestra el calendario.
+- **Notas:** Esta lámina nombra el costo humano. No son 2 millones de expedientes: son 2,062,061 estudiantes. 7,807 centros públicos. 143,913 docentes. Y uno de cada tres días del calendario tuvo algún centro sin docencia. La ADP no secuestra personas: secuestra el calendario.
 
 ### 24 · El monitor de EDUCA
 
@@ -381,14 +381,14 @@
 - **Footnote:** Fuente: EDUCA, Monitor Económico de Suspensión de Clases, jun 2026. Calendario 2025–26: 191 días y 1,528 horas (Diario Libre). La ADP disputa la metodología.
 - **Notas:** El monitor de EDUCA registra 55 llamados, 61 días afectados, 1,384 horas acumuladas y 7,921 centros. El calendario tiene 191 días: 61 es 31.9%. La ADP disputa la metodología y dice que no convocó huelga nacional en tres años. Ambas cosas pueden ser ciertas: los paros son locales y se suman.
 
-### 25 · Uno de cada tres días sin clases
+### 25 · Uno de cada tres días, algún centro sin clases
 
 - **Tecla:** `+` · **Tipo:** `donut` · **Duración:** 40 s
 - **Objetivo:** Traducir los días afectados a una proporción comprensible del calendario escolar.
-- **Titular:** Uno de cada tres días sin clases.
-- **Contexto:** 61 días de 191. No es un paro continuo: es una suma de paros locales que no se repone.
-- **Donas:** días afectados 31.9% · días con docencia 68.1%
-- **Datos:** 61 días afectados de 191 (31.9%); 130 días con docencia (68.1%).
+- **Titular:** Uno de cada tres días, algún centro sin clases.
+- **Contexto:** 61 días de 191 con algún centro sin docencia. No es un paro continuo: es una suma de paros locales que no se repone.
+- **Donas:** días afectados 31.9% · días sin afectación 68.1%
+- **Datos:** 61 días con algún centro afectado de 191 (31.9%); 130 días sin afectación registrada (68.1%).
 - **Visual:** Dona de dos segmentos con los días afectados en acento.
 - **Animación:** La dona se dibuja y aparecen las etiquetas.
 - **Fuente:** `EDUCA-PAROS-2026`, `DL-PAROS-2025`
@@ -416,13 +416,13 @@
 - **Titular:** El paro no es solo dominicano.
 - **Contexto:** Episodios recientes de conflicto docente en América Latina.
 - **Columnas:** País · Episodio · Tipo · Demanda · Desenlace
-- **Filas:** 7
-- **Datos:** RD 55 llamados/61 días; México 12 días; Chile paro indefinido; Colombia 1 día; Uruguay 24 horas; El Salvador protesta; Costa Rica negociación.
-- **Visual:** Tabla de cinco columnas con siete países; RD resaltada.
+- **Filas:** 5
+- **Datos:** RD 55 llamados/61 días; México 12 días; Chile paro indefinido; Colombia 1 día; Uruguay 24 horas.
+- **Visual:** Tabla de cinco columnas con cinco países; RD resaltada.
 - **Animación:** Entrada estándar de la tabla.
-- **Fuente:** `EDUCA-PAROS-2026`, `NVI-OAXACA-2025`, `COLEGIO-PROFESORES-2023`, `FECODE-2025`, `CSEU-2023`, `ELDIARIO-2024`, `APSE-2024`
+- **Fuente:** `EDUCA-PAROS-2026`, `NVI-OAXACA-2025`, `COLEGIO-PROFESORES-2023`, `FECODE-2025`, `CSEU-2023`
 - **Footnote:** Episodios documentados, no una base homogénea. Cada país mide y convoca distinto. Cortes: 2023–2026.
-- **Notas:** La comparación no es para consuelo: es para mostrar que el paro docente es un patrón regional. México llegó a 12 días en Oaxaca; Chile convocó un paro indefinido; Colombia y Uruguay hicieron paros de uno y 24 horas; El Salvador protestó sin paro nacional; Costa Rica negoció en mesa. RD se distingue por la frecuencia y por la falta de reposición.
+- **Notas:** La comparación no es para consuelo: es para mostrar que el paro docente es un patrón regional. México llegó a 12 días en Oaxaca; Chile convocó un paro indefinido; Colombia y Uruguay hicieron paros de uno y 24 horas. RD se distingue por la frecuencia y por la falta de reposición.
 
 ### 28 · Anatomía de un paro
 
@@ -453,14 +453,14 @@
 ### 30 · ¿Quién decide las clases?
 
 - **Tecla:** `"` · **Tipo:** `panel` · **Duración:** 40 s
-- **Objetivo:** Responder la pregunta central de responsabilidad: el estudiante no decide, el docente acata, la ADP convoca.
+- **Objetivo:** Responder la pregunta central de responsabilidad: el estudiante no decide, el docente acata, la ADP y sus seccionales convocan.
 - **Líneas:** ¿Quién decide las clases? / No el estudiante. / 2.06M pagan.
-- **Métricas:** 0% (decide el estudiante) · 100% (convoca la ADP) · 2.06M (pagan el costo)
-- **Datos:** 0% decide el estudiante; 100% convoca la ADP; 2.06M pagan el costo.
+- **Métricas:** 0% (decide el estudiante) · 55 (llamados de seccionales ADP) · 2.06M (pagan el costo)
+- **Datos:** 0% decide el estudiante; 55 llamados de seccionales ADP; 2.06M pagan el costo.
 - **Visual:** Panel de acento con tres líneas y tres métricas.
 - **Animación:** Entrada estándar.
 - **Fuente:** `EDUCA-PAROS-2026`, `MINERD-MATRICULA-2025`
-- **Footnote:** El estudiante no convoca. El docente acata. La ADP decide el calendario.
+- **Footnote:** El estudiante no convoca. El docente acata. La ADP y sus seccionales deciden el calendario.
 - **Notas:** La pregunta es tramposa si se plantea como estudiante contra profesor. El estudiante no tiene poder de convocatoria; el docente acata una decisión gremial; la ADP y sus seccionales convocan. La responsabilidad es de quien controla el calendario.
 
 ### 31 · La culpa no es del niño
@@ -475,8 +475,8 @@
 - **Visual:** Tabla de cuatro columnas con la ADP resaltada.
 - **Animación:** Entrada estándar.
 - **Fuente:** `EDUCA-PAROS-2026`, `MINERD-MATRICULA-2025`, `LEY-99-25`, `MINERD-PAROS-2026`
-- **Footnote:** Poder y responsabilidad por actor. La ADP es la única con capacidad de convocar y suspender docencia a escala nacional.
-- **Notas:** Esta tabla evita la culpa difusa. El estudiante no decide. El docente tiene poder en el aula, no sobre el calendario nacional. La ADP convoca y suspende. El MINERD fija el calendario y ejecuta el presupuesto. Las familias exigen. La responsabilidad principal es de quien puede suspender y no reponer.
+- **Footnote:** Poder y responsabilidad por actor. La ADP y sus seccionales convocan los paros; ningún otro actor suspende el aula a esta escala.
+- **Notas:** Esta tabla evita la culpa difusa. El estudiante no decide. El docente tiene poder en el aula, no sobre el calendario nacional. La ADP y sus seccionales convocan y suspenden. El MINERD fija el calendario y ejecuta el presupuesto. Las familias exigen. La responsabilidad principal es de quien puede suspender y no reponer.
 
 ### 32 · La brecha no se cerró. Quedan 124 puntos
 
@@ -540,13 +540,13 @@
 - **Objetivo:** Convertir la tesis en una prescripción concreta y verificable.
 - **Titular:** Tres reglas para salir del conflicto.
 - **Contexto:** Protestar sí; suspender el aula, no. Si la demanda es justa, el método no puede costarle el año al niño.
-- **Datos:** Negociar: SÁBADO · Protestar: SERVICIO · Reponer: CALENDARIO
-- **Datos:** Negociar en sábado; servicio mínimo con aula abierta; calendario público de reposición.
+- **Datos:** Negociar: FUERA DEL AULA · Protestar: AULA ABIERTA · Reponer: REPOSICIÓN
+- **Datos:** Negociar fuera del aula; protestar con aula abierta; reponer con calendario público.
 - **Visual:** Tira de tres KPI con el servicio mínimo en acento.
 - **Animación:** Entrada escalonada.
 - **Fuente:** `EDUCA-PAROS-2026`, `MINERD-PAROS-2026`
 - **Footnote:** Propuesta Racionalítico: protesta fuera del horario lectivo, servicio mínimo y reposición obligatoria.
-- **Notas:** La salida no es prohibir la protesta: es sacarla del horario del niño. Tres reglas: negociar en sábado; garantizar servicio mínimo con aula abierta; reponer cada hora perdida con un calendario público. Si la demanda es justa, el método no puede costarle el año al estudiante.
+- **Notas:** La salida no es prohibir la protesta: es sacarla del horario del niño. Tres reglas: negociar fuera del horario lectivo; garantizar servicio mínimo con aula abierta; reponer cada hora perdida con un calendario público. Si la demanda es justa, el método no puede costarle el año al estudiante.
 
 ### 37 · Si la demanda es justa, que no la pague el niño
 
@@ -590,8 +590,8 @@
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 25 s
 - **Objetivo:** Listar las fuentes primarias, sus cortes y la promesa de trazabilidad.
 - **Titular:** Fuentes oficiales
-- **Contexto:** 26 fichas verificables. Cada cifra tiene institución, corte y unidad.
-- **Datos:** 26 fichas: Ley 99-25, DIGEPRES, MINERD, OCDE/PISA, BCRD, EDUCA, Fenapmaes y prensa regional.
+- **Contexto:** 25 fichas verificables. Cada cifra tiene institución, corte y unidad.
+- **Datos:** 25 fichas: Ley 99-25, DIGEPRES, MINERD, OCDE/PISA, BCRD, EDUCA, Fenapmaes y prensa regional.
 - **Visual:** Tres columnas generadas desde sources.
 - **Animación:** Entrada estándar.
 - **Fuente:** —

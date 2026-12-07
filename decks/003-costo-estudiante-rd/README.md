@@ -1,7 +1,7 @@
 # Racionalítico — El costo real del estudiante público
 
-> Deck 003 · En revisión · v0.9.2 · 40 láminas · 2025–2026
-> Emisión por definir · Actualizado 2026-12-06
+> Deck 003 · En revisión · v0.9.3 · 40 láminas · 2025–2026
+> Emisión por definir · Actualizado 2026-12-07
 
 La promesa del 4%, el gasto real, los aprendizajes, el salario docente y el costo de las clases perdidas en la educación pública dominicana.
 
@@ -19,10 +19,10 @@ La promesa del 4%, el gasto real, los aprendizajes, el salario docente y el cost
 |---|---|
 | Número | 003 |
 | Estado | En revisión |
-| Versión | 0.9.2 |
+| Versión | 0.9.3 |
 | Período | 2025–2026 |
 | Emisión | Emisión por definir |
-| Actualizado | 2026-12-06 |
+| Actualizado | 2026-12-07 |
 | Próxima revisión | — |
 
 ## Estructura

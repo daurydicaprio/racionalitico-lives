@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 003** · **En revisión** · **v0.9.2** · 40 láminas
-- **Período:** 2025–2026 · **Actualizado:** 2026-12-06
+- **Deck 003** · **En revisión** · **v0.9.3** · 40 láminas
+- **Período:** 2025–2026 · **Actualizado:** 2026-12-07
 - **Emisión por definir**
 
 ## Cobertura
@@ -47,8 +47,6 @@
 | `COLEGIO-PROFESORES-2023` | Colegio de Profesoras y Profesores de Chile | Paro nacional indefinido desde el 29 de agosto de 2023 | agosto 2023 | 29 de agosto de 2023 | 2 de diciembre de 2026 | B | 27 |
 | `FECODE-2025` | El Colombiano | Así transcurrieron las marchas de Fecode durante el paro de este 30 de octubre | octubre 2025 | 30 de octubre de 2025 | 2 de diciembre de 2026 | C | 27 |
 | `CSEU-2023` | la diaria | Sindicatos de la educación se movilizan en rechazo a cambios curriculares | noviembre 2023 | 22 de noviembre de 2023 | 2 de diciembre de 2026 | C | 27 |
-| `ELDIARIO-2024` | El Salvador.com | Maestros protestan contra cese de escalafón de educación | octubre 2024 | 6 de octubre de 2024 | 2 de diciembre de 2026 | C | 27 |
-| `APSE-2024` | APSE Sindicato / Costa Rica | Junta Paritaria abordó temas laborales, de presupuesto y de infraestructura | septiembre 2024 | 3 de septiembre de 2024 | 2 de diciembre de 2026 | C | 27 |
 | `MIT-FALSEDAD-2018` | MIT / Science | Study: On Twitter, false news travels faster than true stories | 2018 | 8 de marzo de 2018 | 2 de diciembre de 2026 | A | 07 |
 | `UNESCO-DESINFORMACION-2023` | UNESCO / Ipsos | Survey on the impact of online disinformation and hate speech | 2023 | noviembre 2023 | 2 de diciembre de 2026 | A | 07 |
 | `NIETZSCHE-FRAGMENTOS` | Friedrich Nietzsche | Fragmentos póstumos (1886–1888) | 1886–1888 | 1888 | 6 dic 2026 | A | 04 |
@@ -192,7 +190,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 23 · La ADP tiene secuestrados a 2 millones de niños; 26 · El paro costó RD$4,471 millones; 30 · ¿Quién decide las clases?; 31 · La culpa no es del niño; 33 · El paro golpea a 1.4 millones
+- **Láminas:** 01 · Portada; 23 · La ADP tiene secuestrados a 2 millones de estudiantes; 26 · El paro costó RD$4,471 millones; 30 · ¿Quién decide las clases?; 31 · La culpa no es del niño; 33 · El paro golpea a 1.4 millones
 - **Notas:** Matrícula pública: 2,062,061 estudiantes. Docentes en servicio: 143,913.
 
 ### MINERD-ANUARIO-2025 · MINERD — Oficina de Planificación
@@ -206,7 +204,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 23 · La ADP tiene secuestrados a 2 millones de niños
+- **Láminas:** 23 · La ADP tiene secuestrados a 2 millones de estudiantes
 - **Notas:** Centros públicos: 7,807. Matrícula pública 2024–25: 2,006,101. Matrícula total: 2,612,882.
 
 ### ACENTO-SALARIOS-2024 · Acento / MINERD / BCRD
@@ -262,7 +260,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 23 · La ADP tiene secuestrados a 2 millones de niños; 24 · El monitor de EDUCA; 25 · Uno de cada tres días sin clases; 26 · El paro costó RD$4,471 millones; 27 · El paro no es solo dominicano; 28 · Anatomía de un paro; 30 · ¿Quién decide las clases?; 31 · La culpa no es del niño; 35 · La ADP debe desaparecer; 36 · Tres reglas para salir del conflicto
+- **Láminas:** 23 · La ADP tiene secuestrados a 2 millones de estudiantes; 24 · El monitor de EDUCA; 25 · Uno de cada tres días, algún centro sin clases; 26 · El paro costó RD$4,471 millones; 27 · El paro no es solo dominicano; 28 · Anatomía de un paro; 30 · ¿Quién decide las clases?; 31 · La culpa no es del niño; 35 · La ADP debe desaparecer; 36 · Tres reglas para salir del conflicto
 - **Notas:** 1,384 horas perdidas; 61 días afectados; 55 llamados; 7,921 centros; 31.9% de días. Costo: RD$883M por día y RD$4,471M acumulado. La ADP disputa la metodología.
 
 ### DL-PAROS-2025 · Diario Libre
@@ -276,7 +274,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 24 · El monitor de EDUCA; 25 · Uno de cada tres días sin clases; 28 · Anatomía de un paro; 33 · El paro golpea a 1.4 millones; 34 · La educación es un derecho fundamental
+- **Láminas:** 24 · El monitor de EDUCA; 25 · Uno de cada tres días, algún centro sin clases; 28 · Anatomía de un paro; 33 · El paro golpea a 1.4 millones; 34 · La educación es un derecho fundamental
 - **Notas:** Hasta noviembre de 2025 se perdió 36.6% de las horas de clases por huelgas y asambleas. Paros en Duarte, Monseñor Nouel, Azua, Santo Domingo, San Juan, Tenares, San Pedro de Macorís y Barahona. Calendario 2025–26: 191 días y 1,528 horas.
 
 ### FENAPMAES-2025 · Fenapmaes / Diario Libre
@@ -362,34 +360,6 @@
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 27 · El paro no es solo dominicano
 - **Notas:** Paro de 24 horas convocado por la CSEU (Fenapes, ATES y Afutu) contra cambios curriculares y por libertad sindical.
-
-### ELDIARIO-2024 · El Salvador.com
-
-- **Qué mide:** Maestros protestan contra cese de escalafón de educación
-- **URL:** https://www.elsalvador.com/h-noticias/h-nacional/derecho-a-la-educacion-ministerio-de-basica-centros-salud-sistemas-ministro-hacienda-ley-escalafon/1173034/2024
-- **Período:** octubre 2024
-- **Corte:** 6 de octubre de 2024
-- **Acceso:** 2 de diciembre de 2026
-- **Unidad:** —
-- **Geografía:** El Salvador
-- **Fórmula / tabla:** —
-- **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 27 · El paro no es solo dominicano
-- **Notas:** Protesta de maestros frente a la Catedral Metropolitana por la exclusión del escalafón en el presupuesto 2025. No fue un paro nacional de clases.
-
-### APSE-2024 · APSE Sindicato / Costa Rica
-
-- **Qué mide:** Junta Paritaria abordó temas laborales, de presupuesto y de infraestructura
-- **URL:** https://apse.cr/2024/09/junta-paritaria-abordo-temas-laborales-de-presupuesto-y-de-infraestructura
-- **Período:** septiembre 2024
-- **Corte:** 3 de septiembre de 2024
-- **Acceso:** 2 de diciembre de 2026
-- **Unidad:** —
-- **Geografía:** Costa Rica
-- **Fórmula / tabla:** —
-- **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 27 · El paro no es solo dominicano
-- **Notas:** Mesa de negociación (Junta Paritaria) sobre presupuesto, infraestructura y condiciones laborales. Sin paro nacional de clases registrado en la fuente.
 
 ### MIT-FALSEDAD-2018 · MIT / Science
 
