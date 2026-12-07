@@ -864,3 +864,27 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   (`published`/`ready` arriba), añade la sección explicativa, elimina el
   borde y la flecha, y suma el ancla con margen para el header fijo.
 - **Archivos:** `scripts/build-site.mjs`; `SKILL.md`; esta bitácora.
+
+## 2026-12-07 — Ritmo del índice y sistema de diseño del sitio
+
+- **Cambio:** el hero se ajusta a una escala vertical única: 82 px de la barra
+  al titular, 24 px del titular a la bajada, 102 px del hero a la sección y
+  120 px del método a los decks (medidos a 1366 px). El método pasa a círculos
+  centrados. El hero usa el rojo de marca `#E52421` solo en «dato». La barra
+  se vuelve flotante (1080 px, radio 12, sin línea) y transparente con blur al
+  bajar; «Decks» pierde flecha y subrayado. Se elimina el contador «1 listo ·
+  6 en revisión». El «← INICIO» de los decks apunta a `../../index.html` para
+  funcionar en local.
+- **Motivo:** los huecos entre el hero, el about y el método eran
+  desproporcionados (120/146/154/150 px) y hacían que cada bloque pareciera
+  una página distinta. El contador resumía lo que ya dicen los grupos. El
+  enlace a `../../` abría el directorio en local.
+- **Regla:** el sitio tiene su propia escala de aire documentada en
+  `references/design-system.md` §6; no se añaden márgenes sueltos. El rojo de
+  marca se usa como énfasis, no como fondo. La barra es flotante y translúcida
+  al hacer scroll.
+- **Consecuencia:** `build-site.mjs` gana `.is-scrolled`, la escala nueva y el
+  hero con `<span class="accent">dato</span>`; el shell canónico cambia el
+  enlace de inicio y los decks se reconstruyen con `npm run deck:all`.
+- **Archivos:** `scripts/build-site.mjs`; `references/design-system.md`;
+  `SKILL.md`; `docs/publicacion.md`; decks 000–007.

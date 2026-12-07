@@ -1478,3 +1478,117 @@ Tokens:
 
 Reglas: una idea por lámina; no añadir tablas, KPIs ni barras; la nota al pie
 solo contiene fuente y cifras de control.
+
+## 6. Sitio índice (catálogo)
+
+El índice de `public/index.html` lo genera `build-site.mjs`; no se edita a mano.
+Comparte la marca con los decks, pero tiene su propia escala: es una página de
+lectura, no una lámina proyectada.
+
+### 6.1 Tokens del sitio
+
+| Token | Dark | Light | Uso |
+|---|---|---|---|
+| `--bg` | `#101012` | `#F5F3ED` | Fondo de la página |
+| `--header` | `#08080A` | `#E8E5DC` | Barra flotante y pie |
+| `--surface` | `#17171A` | `#FBFAF6` | Tarjetas, círculos del método |
+| `--surface-2` | `#1E1E22` | `#EEECE5` | Hover y relleno secundario |
+| `--text` | `#F2F1EC` | `#131315` | Texto principal |
+| `--muted` | `#8C8C95` | `#68686F` | Bajadas y metadatos |
+| `--line` / `--line-strong` | `#26262B` / `#3B3B42` | `#E0DDD4` / `#C9C5BA` | Bordes mínimos |
+| `--accent` | `#E52421` | `#E52421` | Rojo de marca: «dato», barras, nodos |
+| `--accent-text` | `#F04A47` | `#D61F1C` | Iconos y texto pequeño acentuado |
+
+Regla de color: el rojo de marca (`#E52421`) es el único acento. `--accent` se
+usa en rellenos, iconos de 28 px y la palabra «dato» del hero (texto grande).
+Para texto pequeño se usa `--accent-text`, que cumple AA. No se introducen
+terracotas, naranjas ni rojos alternativos.
+
+### 6.2 Escala de aire
+
+El sitio usa una sola escala vertical. Los valores medidos a 1366 px son la
+referencia; los `clamp()` solo reducen en móvil y crecen hasta un tope.
+
+| Tramo | Regla | 1366 px |
+|---|---|---|
+| Barra → hero | `clamp(56px, 6vw, 88px)` | 82 px |
+| Titular → bajada | `24px` | 24 px |
+| Hero → sección | `clamp(72px, 7.5vw, 104px)` | 102 px |
+| Bloques del «about» | `gap: clamp(40px, 5vw, 64px)` | 64 px |
+| Método → Decks | `clamp(88px, 9vw, 120px)` | 120 px |
+| Decks → primer grupo | `32px` | 32 px |
+| Grupo → tarjetas | `16px` | 16 px |
+| Destacado → revisión | `clamp(48px, 5.5vw, 72px)` | 72 px |
+| Rejilla | `gap: clamp(20px, 2.2vw, 30px)` | 30 px |
+
+Ningún hueco se escribe a mano fuera de esta tabla. Si un tramo necesita más
+aire, se sube el token del tramo, no un `margin` suelto.
+
+### 6.3 Barra flotante
+
+- `position: sticky; top: 0` con 10 px de separación; el fondo real es
+  `.header-inner`, no el `<header>`.
+- Ancho máximo **1080 px**, radio **12 px**, padding `10px 18px`. No ocupa todo
+  el ancho y no lleva línea inferior.
+- En reposo usa `--header` sólido. Al bajar (`scrollY > 8`) recibe
+  `.is-scrolled`: fondo al 72 %, `backdrop-filter: blur(12px)` y sombra suave.
+- La navegación es texto sin flecha ni subrayado: «Decks». Hover con
+  `--surface-2` y radio 8 px; sin borde.
+- El ancla usa `scroll-padding-top: 84px` para que la barra no corte el destino.
+
+### 6.4 Hero
+
+```html
+<h1>El <span class="accent">dato</span> vence al relato.</h1>
+<p>Racionalítico convierte los datos … qué se deja fuera.</p>
+```
+
+- Titular `clamp(2.4rem, 5.6vw, 4.8rem)`, peso 800, línea .96, tracking −.05em,
+  centrado y `text-wrap: balance`.
+- Solo «dato» va en `--accent`. El resto en `--text`. No se colorea la frase
+  completa ni se usan dos acentos en el mismo titular.
+- Bajada a 56ch, `--muted`, 1.6 de interlineado y 24 px bajo el titular. Es una
+  sola idea; no lleva kicker, eyebrow ni botón.
+
+### 6.5 About y método
+
+- Dos columnas: texto a la izquierda, SVG de documento/lupa a la derecha
+  (máx. 420 px). El SVG no es decoración: muestra documento, barras y check.
+- El método va debajo, a ancho completo y centrado: tres columnas con un
+  círculo de 66 px (`--surface`, borde `--line`, icono de 28 px en
+  `--accent-text`), título y una línea de detalle.
+- En móvil el método pasa a una columna con 30 px entre pasos.
+- Sin numeritos, sin flechas entre pasos y sin líneas conectoras.
+
+### 6.6 Tarjetas de deck
+
+- Dos grupos: listos/emitidos arriba (destacado a ancho completo) y en revisión
+  abajo en rejilla de **tres columnas** (2 a ≤1000 px, 1 a ≤680 px).
+- La tarjeta no lleva borde ni flecha. Fondo `--surface`, radio 14 px y 8 px de
+  margen interior para que el color se vea aunque la miniatura sea negra.
+- Sobre la miniatura solo van el número y el estado, en una franja con degradado
+  oscuro. Nada de títulos visibles ni contadores agregados («1 listo · 6 en
+  revisión» no existe).
+- El título se conserva oculto (`<h3 class="sr-only">`), en el `alt` y en el
+  JSON-LD `ItemList`; la fecha solo aparece si hay emisión publicada o prevista.
+- Hover: `--surface-2` y un zoom de 1.02 en la miniatura. Sin sombra ni borde.
+
+### 6.7 Pie
+
+- Fondo `--header`, sin línea superior. Frase de cierre a la izquierda; GitHub,
+  tema y fecha/copyright a la derecha.
+- En móvil se apila a la izquierda y conserva el mismo orden.
+
+### 6.8 Reglas del índice
+
+1. Una sección, una idea. El hero no compite con el about ni con los decks.
+2. Sin líneas decorativas: la jerarquía es tamaño, peso, color y espacio.
+3. El rojo es énfasis, no fondo: solo «dato», iconos, nodos y el punto de
+   «Listo».
+4. Nada de microcopy de relleno ni contadores resumen.
+5. El título del deck no se muestra, pero el SEO y la accesibilidad se cubren
+   con `sr-only`, `alt`, `aria-label` y JSON-LD.
+6. El enlace «← INICIO» de los decks apunta a `../../index.html`, para que
+   funcione igual en producción y en local.
+7. `prefers-reduced-motion` deja el sitio quieto; el único movimiento es el
+   hover de la miniatura y el cambio de opacidad de la barra.

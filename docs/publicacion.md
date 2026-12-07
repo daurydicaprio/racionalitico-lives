@@ -61,7 +61,9 @@ Si más adelante cambia el dominio:
 
 Cada tarjeta abre el deck en una pestaña nueva (`target="_blank" rel="noopener"`),
 de modo que el índice queda disponible para abrir otra presentación. El chrome
-de cada deck muestra «← INICIO», que vuelve a `../../` (la raíz del sitio). El
+de cada deck muestra «← INICIO», que vuelve a `../../index.html` (la raíz del
+sitio). Así funciona también en local, donde abrir `../../` mostraría el
+directorio. El
 enlace se edita en el shell canónico `decks/001-sector-electrico` y los decks
 generados lo heredan al reconstruirse con `npm run deck:all`.
 

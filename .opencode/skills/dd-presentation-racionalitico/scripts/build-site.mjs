@@ -153,14 +153,6 @@ function main() {
     : readyDecks.length > 1
       ? 'Listos para emitir'
       : 'Listo para emitir';
-  const summary = [
-    readyDecks.length
-      ? `${readyDecks.length} ${readyDecks.length === 1 ? 'listo' : 'listos'}`
-      : null,
-    reviewDecks.length ? `${reviewDecks.length} en revisión` : null,
-  ]
-    .filter(Boolean)
-    .join(' · ');
 
   const siteUrl = 'https://racionalitico.daurydicaprio.com';
   const itemList = {
@@ -211,8 +203,9 @@ function main() {
     --muted: #8C8C95;
     --line: #26262B;
     --line-strong: #3B3B42;
-    --accent: #C05A51;
-    --focus: #D5827A;
+    --accent: #E52421;
+    --accent-text: #F04A47;
+    --focus: #F04A47;
     --radius: 14px;
     --max: 1240px;
   }
@@ -226,8 +219,9 @@ function main() {
     --muted: #68686F;
     --line: #E0DDD4;
     --line-strong: #C9C5BA;
-    --accent: #A2423A;
-    --focus: #A2423A;
+    --accent: #E52421;
+    --accent-text: #D61F1C;
+    --focus: #D61F1C;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; scroll-padding-top: 84px; }
@@ -258,16 +252,26 @@ function main() {
     position: sticky;
     top: 0;
     z-index: 20;
-    background: var(--header);
+    padding: 10px 20px 0;
+    background: transparent;
   }
   .header-inner {
-    max-width: var(--max);
+    max-width: 1080px;
     margin: 0 auto;
-    padding: 14px 24px;
+    padding: 10px 18px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
+    border-radius: 12px;
+    background: var(--header);
+    transition: background-color .25s ease, box-shadow .25s ease;
+  }
+  .site-header.is-scrolled .header-inner {
+    background: color-mix(in srgb, var(--header) 72%, transparent);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .18);
   }
   .brand { display: inline-flex; align-items: center; text-decoration: none; }
   .brand img { height: 32px; width: auto; }
@@ -278,18 +282,16 @@ function main() {
   .nav a {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    padding: 6px 0;
-    border-bottom: 1px solid transparent;
+    padding: 7px 12px;
+    border-radius: 8px;
     color: var(--muted);
     text-decoration: none;
     font-size: .84rem;
     font-weight: 600;
     letter-spacing: .01em;
-    transition: border-color .2s ease, color .2s ease;
+    transition: color .2s ease, background-color .2s ease;
   }
-  .nav a:hover { color: var(--text); border-bottom-color: var(--line-strong); }
-  .nav a span { font-size: .9em; }
+  .nav a:hover { color: var(--text); background: var(--surface-2); }
   .theme-toggle {
     width: 32px;
     height: 32px;
@@ -310,7 +312,7 @@ function main() {
   .intro {
     max-width: 860px;
     margin: 0 auto;
-    padding: clamp(64px, 9vw, 120px) 24px clamp(44px, 6vw, 72px);
+    padding: clamp(56px, 6vw, 88px) 24px clamp(72px, 7.5vw, 104px);
     text-align: center;
   }
   .intro h1 {
@@ -322,8 +324,9 @@ function main() {
     letter-spacing: -.05em;
     text-wrap: balance;
   }
+  .intro h1 .accent { color: var(--accent); }
   .intro p {
-    margin: 22px auto 0;
+    margin: 24px auto 0;
     max-width: 56ch;
     color: var(--muted);
     font-size: clamp(1rem, 1.25vw, 1.12rem);
@@ -334,10 +337,10 @@ function main() {
   .about {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 0 24px clamp(72px, 9vw, 120px);
+    padding: 0 24px clamp(88px, 9vw, 120px);
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
-    gap: clamp(32px, 6vw, 80px);
+    gap: clamp(40px, 5vw, 64px);
     align-items: center;
   }
   .about-copy h2 {
@@ -365,61 +368,64 @@ function main() {
   .about-graphic svg { display: block; width: 100%; height: auto; }
   .method {
     grid-column: 1 / -1;
-    margin: clamp(8px, 2vw, 20px) 0 0;
+    width: 100%;
+    max-width: 980px;
+    margin: 0 auto;
     padding: 0;
     list-style: none;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(20px, 3vw, 40px);
+    gap: clamp(24px, 4vw, 56px);
+    text-align: center;
   }
   .method li {
     display: flex;
-    align-items: flex-start;
-    gap: 14px;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
   }
-  .method svg {
-    width: 30px;
-    height: 30px;
-    flex: none;
-    color: var(--accent);
+  .method-icon {
+    width: 66px;
+    height: 66px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--accent-text);
+  }
+  .method-icon svg {
+    width: 28px;
+    height: 28px;
   }
   .method h3 {
     margin: 0;
-    font-size: .98rem;
+    font-size: 1rem;
     font-weight: 700;
     letter-spacing: -.01em;
   }
   .method p {
-    margin: 4px 0 0;
+    margin: 6px auto 0;
+    max-width: 26ch;
     color: var(--muted);
-    font-size: .88rem;
-    line-height: 1.45;
+    font-size: .9rem;
+    line-height: 1.5;
     text-wrap: pretty;
   }
 
   .decks {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 0 24px 96px;
+    padding: 0 24px clamp(96px, 9vw, 128px);
   }
   .decks-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 28px;
+    margin-bottom: 32px;
   }
   .decks-head h2 {
     margin: 0;
     font-size: clamp(1.6rem, 2.6vw, 2.2rem);
     font-weight: 750;
     letter-spacing: -.04em;
-  }
-  .decks-head p {
-    margin: 0;
-    color: var(--muted);
-    font-size: .82rem;
-    font-variant-numeric: tabular-nums;
   }
   .group-head { margin: 0 0 16px; }
   .group-head h3 {
@@ -429,11 +435,11 @@ function main() {
     font-weight: 600;
     letter-spacing: .01em;
   }
-  .deck-feature { margin-bottom: clamp(36px, 5vw, 52px); }
+  .deck-feature { margin-bottom: clamp(48px, 5.5vw, 72px); }
   .deck-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(16px, 1.8vw, 24px);
+    gap: clamp(20px, 2.2vw, 30px);
   }
   .deck-card {
     background: var(--surface);
@@ -583,16 +589,16 @@ function main() {
     .about-graphic { justify-self: start; max-width: 360px; }
   }
   @media (max-width: 760px) {
-    .header-inner { padding: 12px 20px; }
+    .site-header { padding: 8px 12px 0; }
+    .header-inner { padding: 8px 16px; }
     .brand img { height: 28px; }
-    .intro { padding: 48px 20px 32px; }
-    .about { padding: 0 20px 72px; }
+    .intro { padding: 48px 20px 40px; }
+    .about { padding: 0 20px 88px; }
     .about-graphic { max-width: 320px; }
-    .method { grid-template-columns: 1fr; gap: 18px; }
-    .decks { padding: 0 20px 72px; }
-    .decks-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .method { grid-template-columns: 1fr; gap: 30px; }
+    .decks { padding: 0 20px 88px; }
     .deck-card--feature .deck-thumb { height: 240px; }
-    .footer-inner { padding: 32px 20px 40px; flex-direction: column; align-items: flex-start; }
+    .footer-inner { padding: 40px 20px 48px; flex-direction: column; align-items: flex-start; }
     .footer-right { align-items: flex-start; }
   }
   @media (max-width: 680px) {
@@ -601,7 +607,6 @@ function main() {
   @media (max-width: 560px) {
     .deck-card--feature .deck-thumb { height: 210px; }
     .deck-tags { padding: 10px 12px; }
-    .deck-date { padding: 12px 14px; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -622,13 +627,13 @@ function main() {
       <img class="logo-light" src="assets/brand/logo-black.png" alt="Racionalítico" />
     </a>
     <nav class="nav" aria-label="Navegación principal">
-      <a href="#decks">Decks <span aria-hidden="true">↓</span></a>
+      <a href="#decks">Decks</a>
     </nav>
   </div>
 </header>
 <main>
   <section class="intro">
-    <h1>El dato vence al relato.</h1>
+    <h1>El <span class="accent">dato</span> vence al relato.</h1>
     <p>Racionalítico convierte los datos de República Dominicana en argumentos verificables: qué se mide, con qué se compara y qué se deja fuera.</p>
   </section>
 
@@ -653,31 +658,37 @@ function main() {
     </div>
     <ol class="method" aria-label="Cómo se lee un dato">
       <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 16.5 16.5 4a2.1 2.1 0 0 1 3 3L7 19.5a2.1 2.1 0 0 1-3-3Z" />
-          <path d="M8 13l2 2M11 10l2 2M14 7l2 2" />
-        </svg>
+        <span class="method-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16.5 16.5 4a2.1 2.1 0 0 1 3 3L7 19.5a2.1 2.1 0 0 1-3-3Z" />
+            <path d="M8 13l2 2M11 10l2 2M14 7l2 2" />
+          </svg>
+        </span>
         <div>
           <h3>Se mide</h3>
           <p>Qué entra y qué queda fuera.</p>
         </div>
       </li>
       <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 4v16M5 8h14M5 8l-3 6h6L5 8ZM19 8l-3 6h6l-3-6Z" />
-          <path d="M8 21h8" />
-        </svg>
+        <span class="method-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v16M5 8h14M5 8l-3 6h6L5 8ZM19 8l-3 6h6l-3-6Z" />
+            <path d="M8 21h8" />
+          </svg>
+        </span>
         <div>
           <h3>Se compara</h3>
           <p>Contra qué se contrasta.</p>
         </div>
       </li>
       <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M6 3h8l4 4v14H6z" />
-          <path d="M14 3v5h5" />
-          <path d="M9 14l2 2 4-5" />
-        </svg>
+        <span class="method-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h8l4 4v14H6z" />
+            <path d="M14 3v5h5" />
+            <path d="M9 14l2 2 4-5" />
+          </svg>
+        </span>
         <div>
           <h3>Se verifica</h3>
           <p>En la fuente original.</p>
@@ -689,7 +700,6 @@ function main() {
   <section class="decks" id="decks" aria-labelledby="decks-title">
     <div class="decks-head">
       <h2 id="decks-title">Decks</h2>
-      <p>${esc(summary)}</p>
     </div>
     ${
       readyCards
@@ -729,6 +739,17 @@ ${reviewCards}
     </div>
   </div>
 </footer>
+<script>
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  function onScroll() {
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+  }
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+})();
+</script>
 <script>
 (function () {
   var root = document.documentElement;

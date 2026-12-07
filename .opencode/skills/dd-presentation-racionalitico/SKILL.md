@@ -343,7 +343,7 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     miniaturas se versionan en `assets/thumbs/`; no se generan en CI. La URL
     canónica es `https://racionalitico.daurydicaprio.com/`. Cada tarjeta abre
     el deck en pestaña nueva (`target="_blank" rel="noopener"`) y el chrome del
-    deck incluye «← INICIO» hacia `../../`; el enlace vive en el shell canónico
+    deck incluye «← INICIO» hacia `../../index.html`; el enlace vive en el shell canónico
     (001), así que los decks generados lo heredan. El tema del índice no se
     propaga al deck: cada presentación abre en oscuro por la regla 33. El
     índice es un catálogo minimalista: antes de los decks va una sección fija
@@ -357,9 +357,14 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     `alt` y en el JSON-LD `ItemList` para SEO y accesibilidad. El 000 no se
     publica ni entra al índice: es material interno de sistema. La fecha de
     cada tarjeta sale de `meta.emission` (no de `meta.updated`) y solo se
-    muestra si hay emisión publicada o prevista. La cabecera es fija, sin
-    línea inferior y de un gris más oscuro que el body; el ancla usa
-    `scroll-padding-top: 84px` para que el header no corte el contenido.
+    muestra si hay emisión publicada o prevista. La cabecera es una barra
+    flotante de 1080 px, con radio 12, sin línea y de un gris más oscuro que el
+    body; al bajar se vuelve translúcida con blur. La navegación dice solo
+    «Decks», sin flecha ni subrayado, y el ancla usa `scroll-padding-top: 84px`
+    para que la barra no corte el contenido. El hero pone solo «dato» en el
+    rojo de marca (`#E52421`); el método va centrado en círculos. El ritmo
+    vertical y los componentes del índice se documentan en
+    `references/design-system.md` §6.
 35. **El cierre también es constante.** Después del contenido van siempre tres
     láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
     última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada
