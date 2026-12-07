@@ -71,7 +71,7 @@ function card(deck, { feature = false, hasThumb = false } = {}) {
   const thumbRel = `assets/thumbs/${deck.folder}.webp`;
   const thumb = hasThumb
     ? `<img src="${attr(thumbRel)}" alt="${attr(`Portada del deck ${title}`)}" width="1200" height="675"${
-        feature ? ' fetchpriority="high"' : ' loading="lazy"'
+        feature ? ' fetchpriority="high"' : ''
       } />`
     : `<span class="deck-fallback" aria-hidden="true">${esc(deck.number)}</span>`;
   const dateLabel = emissionDate(meta);
@@ -148,17 +148,12 @@ function main() {
   const reviewCards = reviewDecks
     .map((deck) => card(deck, { hasThumb: hasThumb.get(deck.folder) }))
     .join('\n');
-  const readyLabel = readyDecks.some((deck) => statusKey(deck.meta) === 'published')
-    ? 'Emitidos'
-    : readyDecks.length > 1
-      ? 'Listos para emitir'
-      : 'Listo para emitir';
 
   const siteUrl = 'https://racionalitico.daurydicaprio.com';
   const itemList = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Decks de Racionalítico',
+    name: 'Presentaciones de Racionalítico',
     itemListElement: orderedDecks.map((deck, index) => ({
       '@type': 'ListItem',
       position: index + 1,
@@ -180,8 +175,8 @@ function main() {
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Racionalítico — Decks</title>
-<meta name="description" content="Datos, contexto y fuentes para entender República Dominicana. Decks sobre energía, economía, educación, corrupción y poder." />
+<title>Racionalítico — Presentaciones</title>
+<meta name="description" content="Datos, contexto y fuentes para entender República Dominicana. Presentaciones sobre energía, economía, educación, corrupción y poder." />
 <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#F5F3ED" media="(prefers-color-scheme: light)" />
 <link rel="icon" href="assets/brand/isotipo-black-and-red.png" />
@@ -207,10 +202,11 @@ function main() {
     --line-strong: #3B3B42;
     --accent: #E52421;
     --accent-text: #F04A47;
+    --nav-red: #A81612;
     --focus: #F04A47;
     --radius: 14px;
     --max: 1240px;
-    --header-h: 62px;
+    --header-h: 74px;
   }
   html[data-theme="light"] {
     color-scheme: light;
@@ -257,11 +253,12 @@ function main() {
     position: sticky;
     top: 0;
     z-index: 20;
-    padding: 10px 20px 0;
+    padding: 20px 20px 0;
     background: transparent;
   }
   .header-inner {
     max-width: 1080px;
+    width: 100%;
     margin: 0 auto;
     padding: 10px 18px;
     display: flex;
@@ -270,15 +267,17 @@ function main() {
     gap: 24px;
     border-radius: 12px;
     background: transparent;
-    transform-origin: top center;
-    transition: background-color .3s ease, box-shadow .3s ease, transform .3s cubic-bezier(.22, 1, .36, 1);
+    transition:
+      width .4s cubic-bezier(.22, 1, .36, 1),
+      max-width .4s cubic-bezier(.22, 1, .36, 1),
+      background-color .3s ease;
   }
   .site-header.is-scrolled .header-inner {
-    background: color-mix(in srgb, var(--header) 72%, transparent);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
-    transform: scale(.985);
+    width: 80%;
+    max-width: 850px;
+    background: color-mix(in srgb, var(--nav-red) 75%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
   }
   .brand { display: inline-flex; align-items: center; text-decoration: none; }
   .brand img {
@@ -290,11 +289,13 @@ function main() {
   .brand .logo-light { display: none; }
   html[data-theme="light"] .brand .logo-dark { display: none; }
   html[data-theme="light"] .brand .logo-light { display: block; }
+  .site-header.is-scrolled .brand .logo-dark { display: block; }
+  .site-header.is-scrolled .brand .logo-light { display: none; }
   .nav { display: flex; align-items: center; gap: 6px; }
   .nav a {
     display: inline-flex;
     align-items: center;
-    padding: 7px 12px;
+    padding: 10px 18px;
     border-radius: 8px;
     color: var(--muted);
     text-decoration: none;
@@ -304,7 +305,16 @@ function main() {
     letter-spacing: .01em;
     transition: color .2s ease, background-color .2s ease;
   }
-  .nav a:hover { color: var(--text); background: var(--surface-2); }
+  .nav a:hover {
+    color: var(--accent-text);
+    background: color-mix(in srgb, var(--accent) 12%, transparent);
+  }
+  .site-header.is-scrolled .nav a { color: rgba(255, 255, 255, .92); }
+  .site-header.is-scrolled .nav a:hover {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, .16);
+  }
+  .site-header.is-scrolled .nav a:focus-visible { outline-color: #FFFFFF; }
   .theme-toggle {
     width: 32px;
     height: 32px;
@@ -393,11 +403,104 @@ function main() {
     justify-self: end;
   }
   .about-graphic svg { display: block; width: 100%; height: auto; }
-  .method {
-    grid-column: 1 / -1;
-    width: 100%;
-    max-width: 980px;
+
+  .concepts {
+    max-width: var(--max);
     margin: 0 auto;
+    padding: 0 24px clamp(96px, 9vw, 128px);
+  }
+  .concepts-head {
+    max-width: 720px;
+    margin-bottom: clamp(40px, 5vw, 64px);
+  }
+  .concepts-head h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+  }
+  .concepts-head p {
+    margin: 16px 0 0;
+    max-width: 56ch;
+    color: var(--muted);
+    font-size: 1.02rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .concept-grid {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 56px) clamp(32px, 5vw, 72px);
+  }
+  .concept-grid li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .concept-num {
+    color: var(--accent-text);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    font-variant-numeric: tabular-nums;
+  }
+  .concept-grid h3 {
+    margin: 0;
+    font-size: 1.12rem;
+    font-weight: 700;
+    letter-spacing: -.02em;
+  }
+  .concept-grid p {
+    margin: 0;
+    color: var(--muted);
+    font-size: .95rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  .concept-chain {
+    margin: clamp(48px, 6vw, 80px) 0;
+    padding: clamp(28px, 3.5vw, 44px);
+    background: var(--surface);
+    border-radius: var(--radius);
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  .concept-more h3 {
+    margin: 0 0 24px;
+    color: var(--muted);
+    font-size: .9rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+  }
+  .concept-list {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 40px);
+  }
+  .concept-list dt {
+    font-size: .98rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .concept-list dd {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .method {
+    width: 100%;
+    max-width: 900px;
+    margin: clamp(56px, 6vw, 80px) auto 0;
     padding: 0;
     list-style: none;
     display: grid;
@@ -412,41 +515,34 @@ function main() {
     gap: 16px;
   }
   .method-icon {
-    width: 66px;
-    height: 66px;
+    width: 72px;
+    height: 72px;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: var(--surface);
-    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--text) 6%, transparent);
     color: var(--accent-text);
     transition:
       transform .3s cubic-bezier(.22, 1, .36, 1),
       background-color .25s ease,
-      border-color .25s ease,
-      color .25s ease,
-      box-shadow .25s ease;
+      color .25s ease;
   }
   .method li:hover .method-icon,
   .method li:focus-within .method-icon {
     transform: scale(1.1);
     background: var(--accent);
-    border-color: var(--accent);
     color: #FFFFFF;
-    box-shadow: 0 12px 28px rgba(229, 36, 33, .32);
   }
   .method-icon svg {
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
   }
   .method h3 {
     margin: 0;
     font-size: 1rem;
     font-weight: 700;
     letter-spacing: -.01em;
-    transition: color .25s ease;
   }
-  .method li:hover h3 { color: var(--accent-text); }
   .method p {
     margin: 6px auto 0;
     max-width: 26ch;
@@ -462,21 +558,13 @@ function main() {
     padding: 0 24px clamp(96px, 9vw, 128px);
   }
   .decks-head {
-    margin-bottom: 32px;
+    margin-bottom: 40px;
   }
   .decks-head h2 {
     margin: 0;
     font-size: clamp(1.6rem, 2.6vw, 2.2rem);
     font-weight: 750;
     letter-spacing: -.04em;
-  }
-  .group-head { margin: 0 0 16px; }
-  .group-head h3 {
-    margin: 0;
-    color: var(--muted);
-    font-size: .9rem;
-    font-weight: 600;
-    letter-spacing: .01em;
   }
   .deck-feature { margin-bottom: clamp(48px, 5.5vw, 72px); }
   .deck-grid {
@@ -630,16 +718,25 @@ function main() {
     .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .about { grid-template-columns: 1fr; }
     .about-graphic { justify-self: start; max-width: 360px; }
+    .concept-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
-    :root { --header-h: 52px; }
-    .site-header { padding: 8px 12px 0; }
-    .header-inner { padding: 8px 16px; }
+    :root { --header-h: 64px; }
+    .site-header { padding: 16px 12px 0; }
+    .header-inner { padding: 8px 16px; gap: 16px; }
+    .nav a { padding: 9px 14px; }
     .brand img { height: 28px; }
     .intro { padding: calc(var(--header-h) + 24px) 20px 32px; border-radius: 0 0 20px 20px; }
     .about { padding: 40px 20px 88px; }
-    .about-graphic { max-width: 320px; }
-    .method { grid-template-columns: 1fr; gap: 30px; }
+    .about-graphic { justify-self: center; max-width: 300px; }
+    .concepts { padding: 0 20px 88px; }
+    .concepts-head { margin-bottom: 32px; }
+    .concept-grid { grid-template-columns: 1fr; gap: 32px; }
+    .concept-chain { margin: 40px 0; padding: 24px; font-size: 1.12rem; }
+    .concept-list { grid-template-columns: 1fr; gap: 24px; }
+    .method { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; }
+    .method-icon { width: 60px; height: 60px; }
+    .method-icon svg { width: 26px; height: 26px; }
     .decks { padding: 0 20px 88px; }
     .deck-card--feature .deck-thumb { height: 240px; }
     .footer-inner { padding: 40px 20px 48px; flex-direction: column; align-items: flex-start; }
@@ -651,6 +748,9 @@ function main() {
   @media (max-width: 560px) {
     .deck-card--feature .deck-thumb { height: 210px; }
     .deck-tags { padding: 10px 12px; }
+  }
+  @media (max-width: 340px) {
+    .site-header.is-scrolled .header-inner { width: 88%; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -671,7 +771,7 @@ function main() {
       <img class="logo-light" src="assets/brand/logo-black.png" alt="Racionalítico" />
     </a>
     <nav class="nav" aria-label="Navegación principal">
-      <a href="#decks">Decks</a>
+      <a href="#decks">Ver datos</a>
     </nav>
   </div>
 </header>
@@ -679,6 +779,45 @@ function main() {
   <section class="intro">
     <h1>El <span class="accent">dato</span> vence al relato.</h1>
     <p>Racionalítico convierte los datos de República Dominicana en argumentos verificables: qué se mide, con qué se compara y qué se deja fuera.</p>
+    <ol class="method" aria-label="Cómo se lee un dato">
+      <li>
+        <span class="method-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 16.5 16.5 4a2.1 2.1 0 0 1 3 3L7 19.5a2.1 2.1 0 0 1-3-3Z" />
+            <path d="M8 13l2 2M11 10l2 2M14 7l2 2" />
+          </svg>
+        </span>
+        <div>
+          <h3>Medir</h3>
+          <p>Qué entra y qué queda fuera.</p>
+        </div>
+      </li>
+      <li>
+        <span class="method-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v16M5 8h14M5 8l-3 6h6L5 8ZM19 8l-3 6h6l-3-6Z" />
+            <path d="M8 21h8" />
+          </svg>
+        </span>
+        <div>
+          <h3>Comparar</h3>
+          <p>Contra qué se contrasta.</p>
+        </div>
+      </li>
+      <li>
+        <span class="method-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 3h8l4 4v14H6z" />
+            <path d="M14 3v5h5" />
+            <path d="M9 14l2 2 4-5" />
+          </svg>
+        </span>
+        <div>
+          <h3>Verificar</h3>
+          <p>En la fuente original.</p>
+        </div>
+      </li>
+    </ol>
   </section>
 
   <section class="about" aria-labelledby="about-title">
@@ -700,63 +839,81 @@ function main() {
         <path d="M359 247l31 31" stroke="var(--text)" stroke-width="6" stroke-linecap="round" />
       </svg>
     </div>
-    <ol class="method" aria-label="Cómo se lee un dato">
+  </section>
+
+  <section class="concepts" aria-labelledby="concepts-title">
+    <div class="concepts-head">
+      <h2 id="concepts-title">Pensamiento crítico</h2>
+      <p>Cuatro ideas explican cómo procesamos la información, por qué fallamos y cómo defendernos.</p>
+    </div>
+    <ol class="concept-grid">
       <li>
-        <span class="method-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M4 16.5 16.5 4a2.1 2.1 0 0 1 3 3L7 19.5a2.1 2.1 0 0 1-3-3Z" />
-            <path d="M8 13l2 2M11 10l2 2M14 7l2 2" />
-          </svg>
-        </span>
-        <div>
-          <h3>Se mide</h3>
-          <p>Qué entra y qué queda fuera.</p>
-        </div>
+        <span class="concept-num">01</span>
+        <h3>Epistemología</h3>
+        <p>Estudia cómo sabemos lo que sabemos. Distingue el conocimiento válido de la creencia y explica cómo se justifica la verdad.</p>
       </li>
       <li>
-        <span class="method-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 4v16M5 8h14M5 8l-3 6h6L5 8ZM19 8l-3 6h6l-3-6Z" />
-            <path d="M8 21h8" />
-          </svg>
-        </span>
-        <div>
-          <h3>Se compara</h3>
-          <p>Contra qué se contrasta.</p>
-        </div>
+        <span class="concept-num">02</span>
+        <h3>Sesgos cognitivos</h3>
+        <p>Atajos mentales sistemáticos que distorsionan el juicio y hacen interpretar la realidad de forma irracional.</p>
       </li>
       <li>
-        <span class="method-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 3h8l4 4v14H6z" />
-            <path d="M14 3v5h5" />
-            <path d="M9 14l2 2 4-5" />
-          </svg>
-        </span>
-        <div>
-          <h3>Se verifica</h3>
-          <p>En la fuente original.</p>
-        </div>
+        <span class="concept-num">03</span>
+        <h3>Posverdad</h3>
+        <p>Contexto cultural y político donde los hechos objetivos pesan menos en la opinión pública que las emociones y las creencias personales.</p>
+      </li>
+      <li>
+        <span class="concept-num">04</span>
+        <h3>Educación mediática</h3>
+        <p>Capacidad práctica para acceder, analizar, evaluar y crear mensajes en distintos formatos, entendiendo quién los produce y con qué intención.</p>
       </li>
     </ol>
+    <p class="concept-chain">La epistemología fija las reglas. Los sesgos son la falla. La posverdad es el entorno. La educación mediática es la defensa.</p>
+    <div class="concept-more">
+      <h3>Otros conceptos clave</h3>
+      <dl class="concept-list">
+        <div>
+          <dt>Cámaras de eco y burbujas de filtro</dt>
+          <dd>Entornos digitales donde solo se ven opiniones que refuerzan las propias y el disenso desaparece.</dd>
+        </div>
+        <div>
+          <dt>Infodemia</dt>
+          <dd>Sobrecarga de información verdadera y falsa durante un problema agudo, que paraliza el juicio y dificulta hallar fuentes fiables.</dd>
+        </div>
+        <div>
+          <dt>Falacias lógicas</dt>
+          <dd>Errores en la estructura de un argumento que parecen válidos a simple vista.</dd>
+        </div>
+        <div>
+          <dt>Navaja de Hanlon</dt>
+          <dd>Regla heurística que evita atribuir a la maldad lo que se explica por el descuido o la incompetencia.</dd>
+        </div>
+        <div>
+          <dt>Efecto Dunning-Kruger</dt>
+          <dd>Sesgo donde quien sabe poco sobrestima su capacidad y quien sabe mucho tiende a dudar más.</dd>
+        </div>
+        <div>
+          <dt>Inoculación psicológica</dt>
+          <dd>Exponer a versiones debilitadas de una manipulación para desarrollar defensas antes de enfrentar la desinformación real.</dd>
+        </div>
+      </dl>
+    </div>
   </section>
 
   <section class="decks" id="decks" aria-labelledby="decks-title">
     <div class="decks-head">
-      <h2 id="decks-title">Decks</h2>
+      <h2 id="decks-title">Ver presentaciones</h2>
     </div>
     ${
       readyCards
-        ? `<div class="group-head"><h3>${esc(readyLabel)}</h3></div>
-    <div class="deck-feature">
+        ? `<div class="deck-feature">
 ${readyCards}
     </div>`
         : ''
     }
     ${
       reviewCards
-        ? `<div class="group-head"><h3>En revisión</h3></div>
-    <div class="deck-grid">
+        ? `<div class="deck-grid">
 ${reviewCards}
     </div>`
         : ''

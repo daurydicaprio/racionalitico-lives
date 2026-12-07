@@ -24,24 +24,38 @@ assets/thumbs/*.webp            # solo si vas a reutilizar las tarjetas
 1. **Colores.** En el `<style>` del HTML, bloque `:root` y
    `html[data-theme="light"]`:
    - `--accent` y `--accent-text`: el rojo de marca del proyecto destino.
+   - `--nav-red`: el tono oscuro de la barra con scroll (se usa al 75 %).
    - `--hero` y `--hero-glow`: la banda del hero y su resplandor.
    - `--bg`, `--surface`, `--text`, `--muted`, `--line`: la paleta base.
+   - `--header-h`: el alto real de la barra (74 px escritorio, 64 px móvil).
+     Si cambias logo o padding, vuelve a medirlo.
 2. **Logo.** Sustituye `assets/brand/logo-white.png` y `logo-black.png` por los
    del proyecto destino, o cambia los `src` del `.brand`.
 3. **Copy del hero.** `El <span class="accent">dato</span> vence al relato.` y
    la bajada. La palabra acentuada va en `--accent`; el resto, en `--text`.
-4. **Sección «Del relato al dato».** Los tres pasos del método y el SVG.
-   Si el proyecto no tiene método, elimina el `<ol class="method">` completo;
-   no dejes círculos vacíos.
-5. **Tarjetas.** Cada tarjeta enlaza a una URL propia. Cambia el `href`, el
-   número, el estado, el `alt` de la miniatura y el `<h3 class="sr-only">`.
-6. **Pie.** El enlace a GitHub y la frase de cierre. La fecha se escribe a mano
+   Debajo viven los tres círculos del método (Medir, Comparar, Verificar), sin
+   borde y con fondo `color-mix(text 6%)`; el hover solo invierte el círculo.
+4. **Sección «Del relato al dato».** El bloque de texto y el SVG. El método ya
+   no va aquí: si el proyecto no tiene método, elimina el `<ol class="method">`
+   del hero completo; no dejes círculos vacíos.
+5. **Sección «Pensamiento crítico».** Cuatro conceptos en 2×2 (epistemología,
+   sesgos cognitivos, posverdad, educación mediática), una frase de síntesis en
+   fondo `--surface` y seis términos relacionados en tres columnas. Si el
+   proyecto no necesita la sección, elimínala entera; no dejes el encabezado
+   solo. No añadas ejemplos: el esquema es definición + función.
+6. **Navegación.** El enlace dice «Ver datos», apunta a `#decks` y en hover sin
+   scroll se tiñe de rojo. Si el destino usa otra etiqueta, mantén el padding
+   `10px 18px` para que el recuadro no se vea encerrado.
+7. **Tarjetas.** Cada tarjeta enlaza a una URL propia. Cambia el `href`, el
+   número, el estado, el `alt` de la miniatura y el `<h3 class="sr-only">`. No
+   repongas encabezados de grupo ni contadores.
+8. **Pie.** El enlace a GitHub y la frase de cierre. La fecha se escribe a mano
    en el HTML copiado.
-7. **Metadatos.** `<title>`, `meta description`, `canonical`, Open Graph y el
+9. **Metadatos.** `<title>`, `meta description`, `canonical`, Open Graph y el
    JSON-LD `ItemList` con las URLs y los títulos reales.
-8. **Clave del tema.** `localStorage.getItem('racionalitico-theme')` y
-   `setItem`. Cámbiala a `<proyecto>-theme` para no mezclar preferencias si los
-   dos sitios comparten dominio.
+10. **Clave del tema.** `localStorage.getItem('racionalitico-theme')` y
+    `setItem`. Cámbiala a `<proyecto>-theme` para no mezclar preferencias si los
+    dos sitios comparten dominio.
 
 ### Qué no copiar
 
@@ -68,12 +82,15 @@ assets/thumbs/
 
 1. `siteUrl` en `build-site.mjs` (hoy `https://racionalitico.daurydicaprio.com`).
 2. El enlace de GitHub del pie.
-3. Los tokens `--accent`, `--accent-text`, `--hero`, `--hero-glow`, `--bg` y
-   `--header` del bloque `<style>`.
-4. Los textos fijos del hero, el «about» y el pie.
+3. Los tokens `--accent`, `--accent-text`, `--nav-red`, `--hero`, `--hero-glow`,
+   `--bg`, `--header` y `--header-h` del bloque `<style>`.
+4. Los textos fijos del hero, el método, el «about», la sección de conceptos y
+   el pie.
 5. Las rutas de los decks: `build-site.mjs` espera `decks/`, `deck.json` y
    `assets/thumbs/`. Si el destino usa otra estructura, ajusta el lector de
-   decks antes de generar.
+   decks antes de generar. Las miniaturas se cargan sin `loading="lazy"` porque
+   el catálogo completo pesa ~92 KB; si el destino crece, vuelve a activar la
+   carga diferida solo cuando el peso lo justifique.
 6. La clave de tema en el `<script>` y el JSON-LD.
 
 ### Verificación
@@ -87,10 +104,16 @@ Abre `public/index.html` y comprueba:
 
 - [ ] La banda del hero empieza en `y=0`, ocupa el alto del viewport y la
       barra está integrada arriba.
-- [ ] Al entrar solo se ve el hero; el catálogo empieza debajo del pliegue.
-- [ ] Al hacer scroll la barra se vuelve píldora translúcida con blur.
-- [ ] El círculo del método crece e invierte a rojo con el mouse y con teclado.
+- [ ] Al entrar solo se ve el hero, con el método dentro; el catálogo empieza
+      debajo del pliegue.
+- [ ] Al hacer scroll la barra se reduce a ~80 %, toma el rojo oscuro al 75 %
+      con blur y **sin resplandor**; el texto pasa a blanco.
+- [ ] Sin scroll, «Ver datos» se tiñe de rojo al pasar el mouse.
+- [ ] El círculo del método crece e invierte a rojo con el mouse y con teclado;
+      el título no cambia de color.
 - [ ] «dato» es lo único en rojo del titular.
+- [ ] La sección «Pensamiento crítico» muestra 4 conceptos, la síntesis y 6
+      términos relacionados, sin ejemplos.
 - [ ] A 1366×768, 1920×1080 y 390 px no hay overflow ni texto bajo 12 px.
 - [ ] Claro y oscuro conservan contraste.
 - [ ] `prefers-reduced-motion` deja todo quieto.

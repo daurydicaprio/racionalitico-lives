@@ -346,10 +346,14 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     deck incluye «← INICIO» hacia `../../index.html`; el enlace vive en el shell canónico
     (001), así que los decks generados lo heredan. El tema del índice no se
     propaga al deck: cada presentación abre en oscuro por la regla 33. El
-    índice es un catálogo minimalista: antes de los decks va una sección fija
-    («Del relato al dato.») con un gráfico vectorial y el método de tres pasos
-    —Se mide, Se compara, Se verifica—; luego los decks listos como tarjeta
-    destacada a ancho completo y los demás en rejilla de tres columnas. La
+    índice es un catálogo minimalista. El hero ocupa el viewport y contiene el
+    titular, la bajada y el método en tres círculos —Medir, Comparar,
+    Verificar—; después va «Del relato al dato.» con su gráfico vectorial y,
+    a continuación, la sección «Pensamiento crítico»: cuatro conceptos
+    (epistemología, sesgos cognitivos, posverdad y educación mediática), una
+    frase de síntesis y seis conceptos relacionados, sin ejemplos. Los decks
+    van después, sin encabezados de grupo: la primera tarjeta es destacada a
+    ancho completo y el resto en rejilla de tres columnas. La
     tarjeta no lleva borde ni flecha: su fondo es distinto al del body, con
     8 px de margen interior para que el color se vea. Sobre la miniatura van
     solo el número y el estado. El título del deck no se muestra porque la
@@ -358,14 +362,16 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     publica ni entra al índice: es material interno de sistema. La fecha de
     cada tarjeta sale de `meta.emission` (no de `meta.updated`) y solo se
     muestra si hay emisión publicada o prevista. La cabecera es una barra
-    flotante de 1080 px, con radio 12, sin línea y de un gris más oscuro que el
-    body; al bajar se vuelve translúcida con blur. La navegación dice solo
-    «Decks», sin flecha ni subrayado, y el ancla usa `scroll-padding-top: 84px`
-    para que la barra no corte el contenido. El hero ocupa el alto del
-    viewport (banda a sangre completa, contenido centrado) y pone solo «dato»
-    en el rojo de marca (`#E52421`); el método va centrado en círculos. El
-    ritmo vertical y los componentes del índice se documentan en
-    `references/design-system.md` §14.
+    flotante de 1080 px, con radio 12, sin línea y transparente en el tope;
+    deja 20 px arriba en escritorio y 16 px en móvil. Al bajar se reduce a
+    80 % (tope 850 px), toma `--nav-red` al 75 % con blur de 16 px, sin
+    resplandor, y la navegación pasa a blanco. La navegación dice «Ver datos»
+    —con padding 10×18 px— y en hover sin scroll se tiñe de rojo; el ancla usa
+    `scroll-padding-top: 84px` para que la barra no corte el contenido. El
+    método vive dentro del hero: círculos sin borde, fondo
+    `color-mix(text 6%)`, hover que solo invierte el círculo a rojo (el título
+    no cambia). El ritmo vertical y los componentes del índice se documentan
+    en `references/design-system.md` §14.
 35. **El cierre también es constante.** Después del contenido van siempre tres
     láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
     última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada

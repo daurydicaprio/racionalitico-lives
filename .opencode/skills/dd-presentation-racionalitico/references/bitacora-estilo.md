@@ -934,3 +934,36 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   regenera `public/index.html`. Los decks no se reconstruyen.
 - **Archivos:** `scripts/build-site.mjs`; `references/design-system.md` §14.2
   y §14.4; esta bitácora.
+
+## 2026-12-07 — Barra roja translúcida, método en el hero y conceptos
+
+- **Cambio:** la barra con scroll deja de ser gris y pasa a `--nav-red`
+  (`#A81612`) al 75 %, con blur de 16 px y **sin sombra**; se reduce a 80 % del
+  ancho (tope 850 px, 88 % a ≤340 px). En el tope sube a 74 px de alto real
+  (64 px en móvil) y el enlace pasa a llamarse «Ver datos», con padding
+  `10px 18px` (`9px 14px` en móvil). El hover sin scroll es rojo
+  (`--accent-text` + fondo al 12 %). El método sale del «about» y entra al
+  hero: círculos de 72 px (60 px móvil) sin borde, fondo
+  `color-mix(text 6%)`, copia «Medir / Comparar / Verificar», hover que solo
+  invierte el círculo a rojo —el título no cambia—. Después de «Del relato al
+  dato» se añade la sección «Pensamiento crítico»: cuatro conceptos en 2×2,
+  bloque de síntesis y seis conceptos relacionados en tres columnas. Se
+  eliminan los encabezados de grupo («Listo para emitir», «En revisión») y el
+  título del catálogo pasa a «Ver presentaciones». Las miniaturas se cargan sin
+  `loading="lazy"`.
+- **Motivo:** el rojo sólido de la barra resultaba demasiado protagonista; el
+  usuario pidió translucidez y quitar el resplandor para que el color fuera
+  discreto. El método pertenece al hero porque explica la promesa del titular
+  justo donde se lee. Los conceptos dan profundidad editorial al catálogo sin
+  convertirlo en un blog: definiciones, no ejemplos.
+- **Regla:** el rojo de marca no se usa como superficie opaca en el índice. La
+  única superficie roja es la barra con scroll, siempre translúcida y sin
+  sombra. Los círculos del método no llevan borde: se funden con la banda del
+  hero. El hover del método no colorea el título. Los conceptos no llevan
+  ejemplos ni tarjetas individuales; el número ordena y el bloque de síntesis
+  es la única frase grande.
+- **Consecuencia:** `build-site.mjs` gana `--nav-red`, el ancho animado de la
+  barra, «Ver datos», el método dentro de `.intro` y `.concepts`; `--header-h`
+  cambia a 74/64 px. Se regenera `public/index.html`; los decks no cambian.
+- **Archivos:** `scripts/build-site.mjs`; `references/design-system.md` §14;
+  `SKILL.md` regla 34; `docs/replicar-indice.md`; esta bitácora.

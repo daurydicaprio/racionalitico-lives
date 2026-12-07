@@ -1492,25 +1492,28 @@ lectura, no una lámina proyectada.
 | `--bg` | `#101012` | `#F5F3ED` | Fondo de la página |
 | `--hero` | `#151518` | `#EFEBE1` | Banda del hero, un paso sobre el fondo |
 | `--hero-glow` | `rgba(229,36,33,.16)` | `rgba(229,36,33,.10)` | Resplandor radial rojo del hero |
-| `--header` | `#08080A` | `#E8E5DC` | Barra flotante y pie |
-| `--surface` | `#17171A` | `#FBFAF6` | Tarjetas, círculos del método |
+| `--header` | `#08080A` | `#E8E5DC` | Pie de página |
+| `--nav-red` | `#A81612` | `#A81612` | Barra con scroll, al 75 % |
+| `--surface` | `#17171A` | `#FBFAF6` | Tarjetas, bloque de síntesis |
 | `--surface-2` | `#1E1E22` | `#EEECE5` | Hover y relleno secundario |
 | `--text` | `#F2F1EC` | `#131315` | Texto principal |
 | `--muted` | `#8C8C95` | `#68686F` | Bajadas y metadatos |
 | `--line` / `--line-strong` | `#26262B` / `#3B3B42` | `#E0DDD4` / `#C9C5BA` | Bordes mínimos |
-| `--accent` | `#E52421` | `#E52421` | Rojo de marca: «dato», barras, nodos |
+| `--accent` | `#E52421` | `#E52421` | Rojo de marca: «dato», círculos en hover |
 | `--accent-text` | `#F04A47` | `#D61F1C` | Iconos y texto pequeño acentuado |
-| `--header-h` | `62px` | `62px` | Alto real de la barra en escritorio (52 px a ≤760 px) |
+| `--header-h` | `74px` | `74px` | Alto real de la barra en escritorio (64 px a ≤760 px) |
 
 Regla de color: el rojo de marca (`#E52421`) es el único acento. `--accent` se
-usa en rellenos, iconos de 28 px y la palabra «dato» del hero (texto grande).
-Para texto pequeño se usa `--accent-text`, que cumple AA. No se introducen
-terracotas, naranjas ni rojos alternativos.
+usa en rellenos y la palabra «dato» del hero (texto grande). Para texto pequeño
+se usa `--accent-text`, que cumple AA. `--nav-red` es un rojo oscuro reservado
+para el fondo translúcido de la barra con scroll; no se usa en texto ni en
+superficies opacas. No se introducen terracotas, naranjas ni rojos alternativos.
 
-`--header-h` es la altura real de la barra, no una aproximación: 8 px de padding
-del `header` + 8/8 px del `.header-inner` + 28 px de logo en móvil = 52 px; en
-escritorio 10 + 10/10 + 32 = 62 px. La navegación usa `line-height: 1` para que
-su alto no altere la cuenta. Si cambia el logo o el padding, se corrige el token.
+`--header-h` es la altura real de la barra, no una aproximación: 20 px de
+padding del `header` + 10/10 px del `.header-inner` + 32 px de logo en
+escritorio = 74 px; en móvil 16 + 8/8 + 28 = 64 px. La navegación usa
+`line-height: 1` para que su alto no altere la cuenta. Si cambia el logo o el
+padding, se corrige el token.
 
 ### 14.2 Escala de aire
 
@@ -1520,15 +1523,17 @@ referencia; los `clamp()` solo reducen en móvil y crecen hasta un tope.
 | Tramo | Regla | Medido |
 |---|---|---|
 | Alto del hero | `min-height: 100vh` → `100svh` | alto del viewport |
-| Contenido del hero | centrado con `padding-top: calc(--header-h + 32px)` y 48 px abajo | — |
+| Contenido del hero | `padding-top: calc(--header-h + 32px)`, 48 px abajo | — |
 | Titular → bajada | `24px` | 24 px |
+| Bajada → método | `clamp(56px, 6vw, 80px)` | 80 px |
 | Hero → about | `clamp(48px, 5.5vw, 72px)` | 72 px |
 | Bloques del «about» | `gap: clamp(40px, 5vw, 64px)` | 64 px |
-| About → Decks | `clamp(88px, 9vw, 120px)` | 120 px |
-| Decks → primer grupo | `32px` | 32 px |
-| Grupo → tarjetas | `16px` | 16 px |
-| Destacado → revisión | `clamp(48px, 5.5vw, 72px)` | 72 px |
-| Rejilla | `gap: clamp(20px, 2.2vw, 30px)` | 30 px |
+| About → conceptos | `clamp(88px, 9vw, 120px)` | 120 px |
+| Encabezado de conceptos → rejilla | `clamp(40px, 5vw, 64px)` | 64 px |
+| Conceptos → síntesis | `clamp(48px, 6vw, 80px)` | 80 px |
+| Conceptos → decks | `clamp(96px, 9vw, 128px)` | 128 px |
+| Rejilla de conceptos | `gap: clamp(32px, 4vw, 56px) clamp(32px, 5vw, 72px)` | 56 / 72 px |
+| Rejilla de decks | `gap: clamp(20px, 2.2vw, 30px)` | 30 px |
 
 Ningún hueco se escribe a mano fuera de esta tabla. Si un tramo necesita más
 aire, se sube el token del tramo, no un `margin` suelto.
@@ -1541,20 +1546,28 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
 ```css
 .intro {
   margin: calc(-1 * var(--header-h)) 0 0;
-  padding-top: calc(var(--header-h) + clamp(104px, 10vw, 144px));
+  padding-top: calc(var(--header-h) + 32px);
 }
 ```
 
 - En el tope de la página el `.header-inner` es **transparente**: el logo y
-  «Decks» flotan sobre la banda, sin caja visible.
+  «Ver datos» flotan sobre la banda, sin caja visible. El `<header>` deja 20 px
+  arriba en escritorio y 16 px en móvil para que no quede pegado al borde.
 - Al bajar (`scrollY > 8`) el header recibe `.is-scrolled` y se convierte en
-  píldora: fondo `--header` al 72 %, `backdrop-filter: blur(12px)`, sombra
-  suave, `transform: scale(.985)` y logo a `.94`. La transición dura 300 ms con
-  `cubic-bezier(.22, 1, .36, 1)`.
-- Ancho máximo **1080 px**, radio **12 px**, padding `10px 18px`. No ocupa todo
-  el ancho y no lleva línea inferior.
-- La navegación es texto sin flecha ni subrayado: «Decks». Hover con
-  `--surface-2` y radio 8 px; sin borde.
+  píldora: ancho **80 %** con tope de **850 px** (88 % a ≤340 px), fondo
+  `color-mix(--nav-red 75%, transparent)`, `backdrop-filter: blur(16px)`, logo
+  a `.94` y navegación en blanco. **Sin sombra**: el rojo translúcido ya separa
+  la barra del contenido. La transición dura 400 ms para el ancho y 300 ms para
+  el fondo, con `cubic-bezier(.22, 1, .36, 1)`.
+- Ancho máximo en reposo **1080 px**, radio **12 px**, padding `10px 18px` en
+  escritorio y `8px 16px` en móvil. No ocupa todo el ancho y no lleva línea
+  inferior.
+- La navegación es un solo enlace de texto, «Ver datos», con padding
+  `10px 18px` (`9px 14px` en móvil) para que el recuadro no se vea encerrado.
+  Sin flecha ni subrayado.
+- **Hover sin scroll:** texto `--accent-text` y fondo
+  `color-mix(--accent 12%, transparent)`. Con scroll, texto blanco y fondo
+  `rgba(255, 255, 255, .16)`; el rojo de marca no se usa sobre `--nav-red`.
 - El ancla usa `scroll-padding-top: 84px` para que la barra no corte el destino.
 
 ### 14.4 Hero
@@ -1562,17 +1575,18 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
 ```html
 <h1>El <span class="accent">dato</span> vence al relato.</h1>
 <p>Racionalítico convierte los datos … qué se deja fuera.</p>
+<ol class="method" aria-label="Cómo se lee un dato">…</ol>
 ```
 
 - La banda es a sangre completa: fondo `--hero`, resplandor radial
   `--hero-glow` desde arriba y esquinas inferiores redondeadas (28 px en
   escritorio, 20 px en móvil). Empieza en `y=0` y mide el alto del viewport
-  (`min-height: 100vh`, luego `100svh`), de modo que al entrar solo se ve el
-  hero y el catálogo queda debajo del pliegue.
+  (`min-height: 100svh`), de modo que al entrar solo se ve el hero y el
+  catálogo queda debajo del pliegue.
 - El contenido se centra con `display: grid; align-content: center` y un
-  `padding-top` de `calc(--header-h + 32px)` que deja aire bajo la barra. El
-  centro óptico queda ~30 px por debajo del centro geométrico por la barra;
-  no se compensa con márgenes sueltos.
+  `padding` de `calc(--header-h + 32px) 24px 48px`. El centro óptico queda unos
+  píxeles por debajo del geométrico por la barra; no se compensa con márgenes
+  sueltos.
 - Titular `clamp(2.4rem, 5.6vw, 4.8rem)`, peso 800, línea .96, tracking −.05em,
   centrado y `text-wrap: balance`.
 - Solo «dato» va en `--accent`. El resto en `--text`. No se colorea la frase
@@ -1583,46 +1597,84 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
   se anima `opacity` para no retrasar el LCP. La bajada entra con 80 ms de
   retardo.
 
-### 14.5 About y método
+### 14.5 Método dentro del hero
 
-- Dos columnas: texto a la izquierda, SVG de documento/lupa a la derecha
-  (máx. 420 px). El SVG no es decoración: muestra documento, barras y check.
-- El método va debajo, a ancho completo y centrado: tres columnas con un
-  círculo de 66 px (`--surface`, borde `--line`, icono de 28 px en
-  `--accent-text`), título y una línea de detalle.
-- En móvil el método pasa a una columna con 30 px entre pasos.
+El método dejó de ser una sección aparte: vive en el hero, debajo de la
+bajada, como la explicación visual de «qué se mide, con qué se compara y qué se
+deja fuera». Es decorativo (un `<ol>`, no enlaces).
+
+- Tres columnas centradas, `gap: clamp(24px, 4vw, 56px)`, ancho máximo 900 px
+  y `margin-top: clamp(56px, 6vw, 80px)` para despegarlo del titular.
+- Cada paso: círculo de **72 px** (60 px en móvil) **sin borde**, fondo
+  `color-mix(in srgb, var(--text) 6%, transparent)` e icono de 30 px en
+  `--accent-text`. Así el círculo se funde con la banda del hero.
+- Copia corta: **Medir**, **Comparar**, **Verificar**, con una línea de detalle
+  («Qué entra y qué queda fuera», «Contra qué se contrasta», «En la fuente
+  original»).
+- **Hover:** solo cambia el círculo. Crece a `scale(1.1)`, invierte a
+  `--accent` con icono blanco. El título **no cambia de color**, para que el
+  movimiento se lea en un solo elemento. Se aplica en `li:hover` y
+  `li:focus-within`; transición de 300 ms.
 - Sin numeritos, sin flechas entre pasos y sin líneas conectoras.
-- **Hover del método:** el círculo crece a `scale(1.1)`, invierte a fondo
-  `--accent` con icono blanco y sombra roja (`rgba(229,36,33,.32)`); el título
-  pasa a `--accent-text`. La transición dura 300 ms. Se aplica en `li:hover` y
-  `li:focus-within` para que también responda al teclado. El método es
-  decorativo: no es un enlace ni abre nada.
+- En móvil pasa a una columna con 48 px sobre el primer paso y 24 px entre
+  pasos.
 
-### 14.6 Tarjetas de deck
+### 14.6 Conceptos de pensamiento crítico
 
-- Dos grupos: listos/emitidos arriba (destacado a ancho completo) y en revisión
-  abajo en rejilla de **tres columnas** (2 a ≤1000 px, 1 a ≤680 px).
+Después de «Del relato al dato» entra una sección de lectura, no de catálogo.
+Explica el ecosistema que sostiene el método con cuatro conceptos, una síntesis
+y seis términos relacionados. Sin ejemplos: solo definición y función.
+
+- Encabezado: `h2` «Pensamiento crítico» y una bajada de una línea
+  («Cuatro ideas explican cómo procesamos la información, por qué fallamos y
+  cómo defendernos»). Sin kicker ni etiqueta.
+- Cuatro conceptos en rejilla **2×2** (1 columna a ≤760 px): **Epistemología**,
+  **Sesgos cognitivos**, **Posverdad** y **Educación mediática**. Cada uno lleva
+  un número (`01`–`04`) en `--accent-text` de .78 rem, título de 1.12 rem y
+  definición de .95 rem en `--muted`. El número ordena, no decora.
+- Bloque de síntesis a ancho completo, fondo `--surface`, radio 14 px y
+  padding `clamp(28px, 3.5vw, 44px)`: «La epistemología fija las reglas. Los
+  sesgos son la falla. La posverdad es el entorno. La educación mediática es la
+  defensa.» Es la única frase grande de la sección.
+- «Otros conceptos clave» en una lista de definiciones (`<dl>`) a **tres
+  columnas** (2 a ≤1000 px, 1 a ≤760 px): cámaras de eco y burbujas de filtro,
+  infodemia, falacias lógicas, navaja de Hanlon, efecto Dunning-Kruger e
+  inoculación psicológica. Término en `dt` de .98 rem; definición en `dd` de
+  .9 rem.
+- La sección no compite con las tarjetas: no lleva fondo propio ni tarjetas
+  individuales; la jerarquía es tamaño, peso y espacio.
+
+### 14.7 Tarjetas de deck
+
+- Sin encabezados de grupo: todas las tarjetas viven en una sola rejilla de
+  **tres columnas** (2 a ≤1000 px, 1 a ≤680 px). La primera es destacada y va a
+  ancho completo. El estado sigue visible en cada miniatura; no se resume
+  arriba.
 - La tarjeta no lleva borde ni flecha. Fondo `--surface`, radio 14 px y 8 px de
   margen interior para que el color se vea aunque la miniatura sea negra.
 - Sobre la miniatura solo van el número y el estado, en una franja con degradado
-  oscuro. Nada de títulos visibles ni contadores agregados («1 listo · 6 en
-  revisión» no existe).
+  oscuro. Nada de títulos visibles ni contadores agregados.
 - El título se conserva oculto (`<h3 class="sr-only">`), en el `alt` y en el
   JSON-LD `ItemList`; la fecha solo aparece si hay emisión publicada o prevista.
+- Las miniaturas se cargan sin `loading="lazy"` (92 KB en total): el catálogo
+  completo entra en la primera visita y no hay saltos al bajar. La destacada
+  usa `fetchpriority="high"`.
 - Hover: `--surface-2` y un zoom de 1.02 en la miniatura. Sin sombra ni borde.
 
-### 14.7 Pie
+### 14.8 Pie
 
 - Fondo `--header`, sin línea superior. Frase de cierre a la izquierda; GitHub,
   tema y fecha/copyright a la derecha.
 - En móvil se apila a la izquierda y conserva el mismo orden.
 
-### 14.8 Reglas del índice
+### 14.9 Reglas del índice
 
-1. Una sección, una idea. El hero no compite con el about ni con los decks.
+1. Una sección, una idea. El hero no compite con el about, los conceptos ni los
+   decks.
 2. Sin líneas decorativas: la jerarquía es tamaño, peso, color y espacio.
-3. El rojo es énfasis, no fondo: solo «dato», iconos, nodos y el punto de
-   «Listo». La única inversión roja permitida es el hover del método.
+3. El rojo es énfasis, no superficie: solo «dato», iconos, números de concepto,
+   círculos en hover y el punto de estado. La barra con scroll es la única
+   superficie roja, y va translúcida y sin resplandor.
 4. Nada de microcopy de relleno ni contadores resumen.
 5. El título del deck no se muestra, pero el SEO y la accesibilidad se cubren
    con `sr-only`, `alt`, `aria-label` y JSON-LD.
