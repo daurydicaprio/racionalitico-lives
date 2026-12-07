@@ -183,12 +183,12 @@ function panel(slide) {
 /* ------------------------------------------------------------------ */
 
 // Lámina constante de todas las presentaciones. No es un adorno: recuerda
-// que toda cifra tiene un marco y que el objetivo es decidir con evidencia,
-// no ganar la discusión. El copy canónico se valida en check-deck.mjs.
+// que el contexto cambia la lectura de una cifra y que el objetivo es decidir
+// con evidencia, no ganar la discusión. El copy canónico se valida en check-deck.mjs.
 function truth(slide) {
   const c = slide.copy;
   const title = c.title || slide.title;
-  const quote = c.quote || 'No hay hechos sin mirada.';
+  const quote = c.quote || 'Ningún dato habla solo.';
   const body = c.body || '';
   const close = c.close || '';
   const foot = c.footnote || slide.footnote;
@@ -199,8 +199,8 @@ function truth(slide) {
         <div class="truth-mark anim" aria-hidden="true">“</div>
         <div class="truth-main">
           <h2 class="truth-title anim d1">${rich(title)}</h2>
-          <p class="truth-quote anim d1">${rich(quote)}</p>
-${body ? `          <p class="truth-body anim d2">${rich(body)}</p>\n` : ''}${close ? `          <p class="truth-close anim d3">${rich(close)}</p>\n` : ''}        </div>
+${body ? `          <p class="truth-body anim d2">${rich(body)}</p>\n` : ''}          <p class="truth-quote anim d2">${rich(quote)}</p>
+${close ? `          <p class="truth-close anim d3">${rich(close)}</p>\n` : ''}        </div>
 ${foot ? `        <p class="truth-foot anim d4">${rich(foot)}</p>\n` : ''}      </div>
 `,
   };

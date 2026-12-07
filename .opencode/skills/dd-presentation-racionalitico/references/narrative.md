@@ -10,8 +10,9 @@ portada cambia de tema y período; 02–07 se copian verbatim:
    logo a la derecha. Sin footline.
 3. **Frase del método** (03): `Un relato se repite. Un dato se verifica. El dato
    vence al relato.` Sin footline.
-4. **¿Qué es la verdad?** (04, `¿`): panel de acento a sangre; `No hay hechos
-   sin mirada.` + Nietzsche + `Verifica, compara y decide.` Copy constante.
+4. **¿Qué es la verdad?** (04, `¿`): panel de acento a sangre; titular
+   `¿Qué es la verdad?`, explicación breve, `Ningún dato habla solo.` +
+   `Verifica, compara y decide.` Copy constante.
 5. **Toy' Jalto** (05, `¬`): “Yo toy' jalto.” + cuatro líneas + lockup.
 6. **La mentira colectiva** (06, `§`): tres pasos + pie Racionalítico × Toy'
    Jalto.

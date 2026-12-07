@@ -192,15 +192,15 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
    (`manipulación`, `datos sesgados`, `mentiras viles`, `ignorancia colectiva`)
    y la posverdad no lleva footnote visible: sus fuentes (MIT 2018, UNESCO
    2023) se declaran en `sources` y se citan dentro de la lámina.
-   **La verdad es constante y no se reescribe:** `No hay hechos sin mirada.` /
-   `Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien
-   decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso,
-   incluso un dato estadístico ya lleva dentro una interpretación previa. No hay
-   hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra
-   tiene un marco.` / `Verifica, compara y decide.` y pie `Friedrich Nietzsche,
-   fragmentos póstumos (1886–1888).` Su objetivo es
+   **La verdad es constante y no se reescribe:** titular `¿Qué es la verdad?`,
+   explicación `Una cifra cambia de sentido según qué se mide, con qué se
+   compara y qué se deja fuera. El contexto importa.`, línea de cierre
+   `Ningún dato habla solo.` / remate `Verifica, compara y decide.` y pie
+   `Friedrich Nietzsche, fragmentos póstumos (1886–1888).` Su objetivo es
    recordar que no se tiene la verdad absoluta: invita a investigar, analizar y
-   decidir, no a ganar la discusión.
+   decidir, no a ganar la discusión. La jerarquía es titular → explicación →
+   línea de cierre → remate; el cuerpo va en tinta plena y la línea de cierre
+   usa el acento (`#FFF6EE` en oscuro, `#F04A47` en claro).
 10. **Estilos aprobados que se repiten:** 08 ejemplo cotidiano kW vs kWh
     (tres columnas, sin tarjetas); 12 vaso del abastecimiento (tres SVG
     proporcionales); 15 barras comparativas 2019/2020; 13 y 18 timeline de
@@ -388,7 +388,7 @@ las crea y `check-deck.mjs` las exige. El deck abre siempre en **tema oscuro**:
 | 01 | `cover` | Portada | Tema + período. Única pieza variable de la apertura. |
 | 02 | `thesis` | Tesis | Texto a la izquierda, logo a la derecha. Sin footline. |
 | 03 | `statement` / `panel` | Método | Cierra la apertura. Primera línea atenuada, última en rojo. Sin footline. |
-| 04 | `truth` | ¿Qué es la verdad? | `¿`: panel de acento a sangre, línea grande, explicación y cita a Nietzsche al pie. Copy constante. |
+| 04 | `truth` | ¿Qué es la verdad? | `¿`: panel de acento a sangre, titular grande, explicación, `Ningún dato habla solo.` y cita a Nietzsche al pie. Copy constante. |
 | 05 | `toy` (`manifesto`) | Toy' Jalto | `¬`: “Yo toy' jalto.” + cuatro líneas + lockup. |
 | 06 | `toy` (`lie`) | La mentira colectiva | `§`: tres pasos + pie Racionalítico × Toy' Jalto. |
 | 07 | `toy` (`posttruth`) | La posverdad no miente | `j`: titular en dos líneas + sesgo de confirmación + tres cifras + cierre. Sin footnote visible. |

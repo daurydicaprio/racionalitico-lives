@@ -87,8 +87,8 @@ copy no se adapta al tema.
     <div class="truth-mark anim" aria-hidden="true">“</div>
     <div class="truth-main">
       <h2 class="truth-title anim d1">¿Qué es la verdad?</h2>
-      <p class="truth-quote anim d1">No hay hechos sin mirada.</p>
-      <p class="truth-body anim d2">Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.</p>
+      <p class="truth-body anim d2">Una cifra cambia de sentido según qué se mide, con qué se compara y qué se deja fuera. El contexto importa.</p>
+      <p class="truth-quote anim d2">Ningún dato habla solo.</p>
       <p class="truth-close anim d3">Verifica, compara y decide.</p>
     </div>
     <p class="truth-foot anim d4">Friedrich Nietzsche, fragmentos póstumos (1886–1888).</p>

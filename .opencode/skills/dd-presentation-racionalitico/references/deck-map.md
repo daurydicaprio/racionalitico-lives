@@ -275,13 +275,11 @@ Reglas:
   numeritos. Las noir **se invierten con el tema**: negro/blanco en oscuro,
   blanco/negro en claro. No son un fondo negro fijo.
 - **04 · ¿Qué es la verdad? (`¿`)**: `.slide--truth`; comilla tipográfica como
-  marca de agua, titular en versalitas, línea grande `No hay hechos sin mirada.`,
-  explicación `Lo que diría Nietzsche: para él, el “dato” no habla por sí solo.
-  Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo.
-  Por eso, incluso un dato estadístico ya lleva dentro una interpretación
-  previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es
-  que toda cifra tiene un marco.`, remate `Verifica, compara y decide.` y pie
-  `Friedrich Nietzsche, fragmentos póstumos (1886–1888).`
+  marca de agua, titular grande `¿Qué es la verdad?`, explicación `Una cifra
+  cambia de sentido según qué se mide, con qué se compara y qué se deja fuera.
+  El contexto importa.`, línea de cierre `Ningún dato habla solo.` (en color de
+  acento), remate `Verifica, compara y decide.` y pie `Friedrich Nietzsche,
+  fragmentos póstumos (1886–1888).` El cuerpo va en tinta plena.
 - **05 · Toy' Jalto (`¬`)**: hero `Yo toy' / jalto.` + cuatro líneas
   (manipulación, datos sesgados, mentiras viles, ignorancia colectiva). Lockup
   vertical a la derecha: badge de puños cruzados + wordmark Toy' Jalto.

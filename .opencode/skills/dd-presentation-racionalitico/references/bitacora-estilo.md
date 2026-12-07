@@ -712,3 +712,32 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `decks/001-sector-electrico/guion.md`; `deck.json` (0.9.14);
   `FUENTES.md`; `references/deck-map.md`; `references/design-system.md`;
   `references/legibilidad.md`; `SKILL.md`.
+
+## 2026-12-07 — La verdad gana jerarquía y acento propio
+
+- **Decks:** todos (001 canónico y 000, 002–007 generados).
+- **Cambio:** la lámina 04 se reordena a **titular → explicación → línea de
+  cierre → remate**. El titular pasa de versalitas pequeñas a gran tamaño
+  (`¿Qué es la verdad?`). La frase `Ningún dato habla solo.` baja al final como
+  conclusión y usa un acento propio. El cuerpo se acorta y sale Nietzsche del
+  cuerpo; el pie conserva la cita. La comilla baja a
+  `top: clamp(24px, 5vh, 52px)` y comparte el color de acento.
+- **Motivo:** con el titular pequeño y todo en rojo y negro, la frase media se
+  perdía y la lámina no tenía una conclusión clara. Separar el remate y dar a la
+  frase un color de acento la vuelve legible sin romper el panel a sangre.
+- **Copy canónico:** `¿Qué es la verdad?` · `Una cifra cambia de sentido según
+  qué se mide, con qué se compara y qué se deja fuera. El contexto importa.` ·
+  `Ningún dato habla solo.` · `Verifica, compara y decide.` · pie `Friedrich
+  Nietzsche, fragmentos póstumos (1886–1888).`
+- **Regla:** en oscuro, rojo `#E52421` con tinta negra y acento crema `#FFF6EE`
+  para `Ningún dato habla solo.` y la comilla; en claro, negro `#111111` con
+  tinta blanca y acento coral `#F04A47`. El cuerpo va a tinta plena, sin
+  opacidad. La jerarquía la hacen tamaño y color, no transparencia.
+- **Consecuencia:** `renderers.mjs` emite el orden nuevo; `check-deck.mjs` exige
+  el copy nuevo en `quote`, `body` y `close`; los `deck.json` 000 y 002–007 se
+  actualizan. El 001 se edita a mano y su `guion.md` se ajusta.
+- **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`,
+  `guion.md`; `scripts/lib/renderers.mjs`, `scripts/check-deck.mjs`;
+  `deck.json` (000, 002–007); `SKILL.md`; `references/deck-map.md`,
+  `narrative.md`, `slide-snippets.md`, `design-system.md`, `guion.md`,
+  `deck-spec.md`.

@@ -2120,13 +2120,15 @@
        decoración: no compite con la línea grande. */
     .slide--truth {
       --truth-ink: #111111;
-      --truth-soft: rgba(17, 17, 17, 0.76);
+      --truth-soft: #111111;
+      --truth-emphasis: #FFF6EE;
       background: var(--accent);
       color: var(--truth-ink);
     }
     html[data-theme="light"] .slide--truth {
       --truth-ink: #F9F9F9;
-      --truth-soft: rgba(249, 249, 249, 0.76);
+      --truth-soft: #F9F9F9;
+      --truth-emphasis: #F04A47;
       background: #111111;
     }
     .truth {
@@ -2141,14 +2143,14 @@
     }
     .truth-mark {
       position: absolute;
-      top: clamp(-16px, -1.2vw, 0px);
+      top: clamp(24px, 5vh, 52px);
       left: 0;
       font-family: Georgia, "Times New Roman", serif;
       font-size: clamp(9rem, 22vw, 20rem);
       line-height: 0.7;
       font-weight: 700;
-      color: var(--truth-ink);
-      opacity: 0.14;
+      color: var(--truth-emphasis);
+      opacity: 0.11;
       pointer-events: none;
       user-select: none;
     }
@@ -2158,33 +2160,34 @@
       max-width: 1080px;
     }
     .truth-title {
-      margin: 0 0 clamp(14px, 2.2vh, 24px);
-      font-size: clamp(0.95rem, 1.3vw, 1.15rem);
-      font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-    }
-    .truth-quote {
-      max-width: 18ch;
       margin: 0;
-      font-size: clamp(2.7rem, 6.4vw, 6.4rem);
+      font-size: clamp(3rem, 8vw, 7.2rem);
       font-weight: 900;
       line-height: 0.96;
       letter-spacing: -0.055em;
       text-wrap: balance;
     }
     .truth-body {
-      max-width: 62ch;
-      margin: clamp(20px, 3.2vh, 32px) 0 0;
-      font-size: clamp(1rem, 1.5vw, 1.32rem);
+      max-width: 60ch;
+      margin: clamp(32px, 5vh, 48px) 0 0;
+      font-size: clamp(1rem, 1.4vw, 1.24rem);
       font-weight: 600;
       line-height: 1.45;
       color: var(--truth-soft);
     }
+    .truth-quote {
+      max-width: 30ch;
+      margin: clamp(26px, 3.6vh, 36px) 0 0;
+      font-size: clamp(1.55rem, 2.7vw, 2.5rem);
+      font-weight: 850;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--truth-emphasis);
+      text-wrap: balance;
+    }
     .truth-close {
-      margin: clamp(18px, 2.8vh, 28px) 0 0;
-      font-size: clamp(1.05rem, 1.7vw, 1.5rem);
+      margin: clamp(10px, 1.6vh, 16px) 0 0;
+      font-size: clamp(1.1rem, 1.85vw, 1.6rem);
       font-weight: 900;
       line-height: 1.2;
       letter-spacing: -0.02em;
@@ -3928,8 +3931,8 @@
         <div class="truth-mark anim" aria-hidden="true">“</div>
         <div class="truth-main">
           <h2 class="truth-title anim d1">¿Qué es la verdad?</h2>
-          <p class="truth-quote anim d1">No hay hechos sin mirada.</p>
-          <p class="truth-body anim d2">Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.</p>
+          <p class="truth-body anim d2">Una cifra cambia de sentido según qué se mide, con qué se compara y qué se deja fuera. El contexto importa.</p>
+          <p class="truth-quote anim d2">Ningún dato habla solo.</p>
           <p class="truth-close anim d3">Verifica, compara y decide.</p>
         </div>
         <p class="truth-foot anim d4">Friedrich Nietzsche, fragmentos póstumos (1886–1888).</p>

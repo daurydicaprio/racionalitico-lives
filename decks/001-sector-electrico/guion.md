@@ -63,16 +63,17 @@ que actualizar el guion.
 
 | # | Tecla | Título | Qué comunica | Copy aprobado |
 |---|---|---|---|---|
-| 04 | `¿` | ¿Qué es la verdad? | Recuerda que toda cifra tiene un marco: no se tiene la verdad absoluta; se investiga, se compara y se decide. | `No hay hechos sin mirada.` · `Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.` · `Verifica, compara y decide.` · Pie: `Friedrich Nietzsche, fragmentos póstumos (1886–1888).` |
+| 04 | `¿` | ¿Qué es la verdad? | Recuerda que el contexto cambia la lectura de una cifra: no se tiene la verdad absoluta; se investiga, se compara y se decide. | `Una cifra cambia de sentido según qué se mide, con qué se compara y qué se deja fuera. El contexto importa.` · `Ningún dato habla solo.` · `Verifica, compara y decide.` · Pie: `Friedrich Nietzsche, fragmentos póstumos (1886–1888).` |
 | 05 | `¬` | Toy' Jalto | Nombra el hartazgo sin insulto: el punto de partida es la manipulación, los datos sesgados, las mentiras viles y la ignorancia colectiva. | `Yo toy'` / `jalto.` · De la manipulación. · De los datos sesgados. · De las mentiras viles. · De la ignorancia colectiva. |
 | 06 | `§` | La mentira colectiva | La mentira repetida se vuelve ignorancia común. Algunos buscan tu indignación con fines partidarios o con argumentos incompletos. La salida es educación mediática, verificación y decisión. | `La mentira colectiva se vuelve ignorancia común.` · `Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos y sesgados.` · `Educación mediática`: Leer el dato, no el titular. Preguntar quién lo publica y qué gana con que se repita. · `Verificación`: Fuente, fecha, unidad y método. Si falta uno, no se comparte. · `Decisión`: Reclamar con razón. No reclamar por inercia. No apoyar a quien vive de tu enojo. · Cierre: `No repitamos lo que escuchamos. Molestarse no resuelve nada, y menos con datos incompletos y algún interés detrás.` |
 | 07 | `j` | La posverdad no miente | Explica el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees. | 6× más rápida la noticia falsa (MIT/Science, 2018); 70% más probable que se comparta; 85% preocupado por la desinformación (UNESCO/Ipsos, 2023). | `.slide--noir`; titular en dos líneas, tres cifras y cierre; pie Racionalítico × Toy' Jalto. |
 
 - **04 · layout:** panel de acento a sangre completa (`.slide--truth`), rojo
   con tinta negra en oscuro y negro con tinta blanca en claro. Comilla
-  tipográfica como marca de agua, titular en versalitas, línea grande
-  `No hay hechos sin mirada.`, explicación, remate `Verifica, compara y decide.`
-  y pie con la cita. Sin kicker ni footline de marca.
+  tipográfica como marca de agua, titular grande `¿Qué es la verdad?`,
+  explicación, línea de cierre `Ningún dato habla solo.` en acento y remate
+  `Verifica, compara y decide.` Pie con la cita. Sin kicker ni footline de
+  marca.
 - **05 · layout:** dos columnas `max-content` centradas (`noir-main--close`);
   hero `Yo toy' / jalto.` y lockup vertical Toy' Jalto más juntos, hacia el
   centro óptico. Sin kicker, sin footline, sin numeritos.
@@ -96,7 +97,7 @@ que actualizar el guion.
 | 01 | `1` | Portada | Abre el tema, el periodo y la promesa de trazabilidad. | Sector eléctrico RD, 2019–2026. | Hero grande; “Todas las fuentes en la descripción.” |
 | 02 | `2` | Tesis | Instala la frase que gobierna todo el deck: el dato vence al relato. | — | Texto a la izquierda, logo a la derecha. No invertir. |
 | 03 | `~` | Método | Explica cómo se va a argumentar: relato repetido vs dato verificado. | — | Declaración `.slide--stmt`; mismo tratamiento que la 02. |
-| 04 | `¿` | ¿Qué es la verdad? | Recuerda que toda cifra tiene un marco: no se tiene la verdad absoluta; se investiga, se compara y se decide. | — | `.slide--truth`; panel de acento a sangre completa, comilla de marca y cita a Nietzsche al pie. |
+| 04 | `¿` | ¿Qué es la verdad? | Recuerda que el contexto cambia la lectura de una cifra: no se tiene la verdad absoluta; se investiga, se compara y se decide. | — | `.slide--truth`; panel de acento a sangre completa, titular grande, `Ningún dato habla solo.` en acento y cita a Nietzsche al pie. |
 | 05 | `¬` | Toy' Jalto | Manifiesto del hartazgo: manipulación, datos sesgados, mentiras viles, ignorancia colectiva. | — | `.slide--noir`; sin rojo; se invierte con el tema. |
 | 06 | `§` | La mentira colectiva | La mentira repetida se vuelve ignorancia común; la salida es educación mediática, verificación y decisión. | — | `.slide--noir`; tres pasos sin numeritos; pie Racionalítico × Toy' Jalto. |
 | 07 | `j` | La posverdad no miente | Explica el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees. | 6× más rápida la noticia falsa (MIT/Science, 2018); 70% más probable que se comparta; 85% preocupado por la desinformación (UNESCO/Ipsos, 2023). | `.slide--noir`; titular en dos líneas, tres cifras y cierre; pie Racionalítico × Toy' Jalto. |

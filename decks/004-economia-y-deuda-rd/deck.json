@@ -283,18 +283,18 @@
       "title": "¿Qué es la verdad?",
       "type": "truth",
       "act": "Apertura",
-      "objective": "Recordar que toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir con evidencia.",
+      "objective": "Recordar que el contexto cambia la lectura de una cifra y que el objetivo es investigar, comparar y decidir con evidencia.",
       "duration": 45,
       "data": "—",
-      "visual": "Panel de acento a sangre con comilla de marca y cita al pie.",
-      "animation": "Entrada escalonada del titular, la línea grande, la explicación y el remate.",
+      "visual": "Panel de acento a sangre con comilla de marca; titular, explicación, línea de cierre y remate.",
+      "animation": "Entrada escalonada del titular, la explicación, la línea de cierre y el remate.",
       "source": [
         "NIETZSCHE-FRAGMENTOS"
       ],
       "copy": {
         "title": "¿Qué es la verdad?",
-        "quote": "No hay hechos sin mirada.",
-        "body": "Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.",
+        "quote": "Ningún dato habla solo.",
+        "body": "Una cifra cambia de sentido según qué se mide, con qué se compara y qué se deja fuera. El contexto importa.",
         "close": "Verifica, compara y decide.",
         "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
       },

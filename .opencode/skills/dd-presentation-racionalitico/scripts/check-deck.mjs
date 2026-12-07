@@ -483,8 +483,8 @@ if (existsSync(specFile)) {
       // La verdad es constante: mismo titular, misma línea, mismo remate.
       const truthSlide = spec.slides[3];
       const TRUTH = {
-        quote: 'No hay hechos sin mirada.',
-        body: 'Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.',
+        quote: 'Ningún dato habla solo.',
+        body: 'Una cifra cambia de sentido según qué se mide, con qué se compara y qué se deja fuera. El contexto importa.',
         close: 'Verifica, compara y decide.',
       };
       if (truthSlide && truthSlide.type === 'truth') {

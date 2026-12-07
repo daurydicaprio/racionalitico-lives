@@ -87,11 +87,11 @@
 ### 04 · ¿Qué es la verdad?
 
 - **Tecla:** `¿` · **Tipo:** `truth` · **Duración:** 45 s
-- **Objetivo:** Recordar que toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir con evidencia.
+- **Objetivo:** Recordar que el contexto cambia la lectura de una cifra y que el objetivo es investigar, comparar y decidir con evidencia.
 - **Titular:** ¿Qué es la verdad?
 - **Datos:** —
-- **Visual:** Panel de acento a sangre con comilla de marca y cita al pie.
-- **Animación:** Entrada escalonada del titular, la línea grande, la explicación y el remate.
+- **Visual:** Panel de acento a sangre con comilla de marca; titular, explicación, línea de cierre y remate.
+- **Animación:** Entrada escalonada del titular, la explicación, la línea de cierre y el remate.
 - **Fuente:** `NIETZSCHE-FRAGMENTOS`
 - **Footnote:** Friedrich Nietzsche, fragmentos póstumos (1886–1888).
 

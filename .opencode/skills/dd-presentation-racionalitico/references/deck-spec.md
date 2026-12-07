@@ -150,7 +150,7 @@ decks, salvo la portada:
 | 01 | `1` | `cover` | Tema y período del deck. |
 | 02 | `2` | `thesis` | “El dato vence al relato.” Texto izquierda, logo derecha. |
 | 03 | `~` | `statement` | “Un relato se repite. Un dato se verifica. El dato vence al relato.” |
-| 04 | `¿` | `truth` | “¿Qué es la verdad?” + línea grande + Nietzsche + remate. |
+| 04 | `¿` | `truth` | “¿Qué es la verdad?” + explicación + “Ningún dato habla solo.” + remate. |
 | 05 | `¬` | `toy` (`manifesto`) | Toy' Jalto + cuatro líneas + lockup. |
 | 06 | `§` | `toy` (`lie`) | La mentira colectiva + tres pasos. |
 | 07 | `j` | `toy` (`posttruth`) | La posverdad + tres cifras. |
@@ -254,15 +254,16 @@ comilla tipográfica de marca de agua y cita al pie.
   "type": "truth",
   "copy": {
     "title": "¿Qué es la verdad?",
-    "quote": "No hay hechos sin mirada.",
-    "body": "Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.",
+    "quote": "Ningún dato habla solo.",
+    "body": "Una cifra cambia de sentido según qué se mide, con qué se compara y qué se deja fuera. El contexto importa.",
     "close": "Verifica, compara y decide.",
     "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
   }
 }
 ```
 
-- `quote` es la línea grande; `body` la explicación; `close` el remate.
+- `body` es la explicación; `quote` la línea de cierre en acento; `close` el
+  remate. Puede usarse `title` para el titular.
 - El copy es canónico: no se adapta al tema ni se acorta. `check-deck.mjs`
   valida `quote`, `body`, `close` y la cita a Nietzsche.
 - Va en la posición 04, después de Método y antes de Toy' Jalto.

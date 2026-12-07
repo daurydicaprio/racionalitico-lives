@@ -522,9 +522,9 @@ las barras de la lámina siguen alineadas a la izquierda.
 ### 5.20b Panel de la verdad (`.slide--truth`, lámina 04)
 
 Lámina constante de todas las presentaciones. No es un adorno: recuerda que
-toda cifra tiene un marco y que el objetivo es investigar, comparar y decidir,
-no ganar la discusión. Mismo mecanismo de fondo a sangre que `.slide--panel`,
-pero con composición propia:
+el contexto cambia la lectura de una cifra y que el objetivo es investigar,
+comparar y decidir, no ganar la discusión. Mismo mecanismo de fondo a sangre
+que `.slide--panel`, pero con composición propia:
 
 ```html
 <section class="slide slide--truth" data-key="¿" data-title="¿Qué es la verdad?">
@@ -532,8 +532,8 @@ pero con composición propia:
     <div class="truth-mark anim" aria-hidden="true">“</div>
     <div class="truth-main">
       <h2 class="truth-title anim d1">¿Qué es la verdad?</h2>
-      <p class="truth-quote anim d1">No hay hechos sin mirada.</p>
-      <p class="truth-body anim d2">Lo que diría Nietzsche: para él, el “dato” no habla por sí solo. Alguien decidió qué medir, cómo medirlo, qué dejar fuera y cómo presentarlo. Por eso, incluso un dato estadístico ya lleva dentro una interpretación previa. No hay hechos, solo interpretaciones; no es que todo valga igual: es que toda cifra tiene un marco.</p>
+      <p class="truth-body anim d2">Una cifra cambia de sentido según qué se mide, con qué se compara y qué se deja fuera. El contexto importa.</p>
+      <p class="truth-quote anim d2">Ningún dato habla solo.</p>
       <p class="truth-close anim d3">Verifica, compara y decide.</p>
     </div>
     <p class="truth-foot anim d4">Friedrich Nietzsche, fragmentos póstumos (1886–1888).</p>
@@ -543,16 +543,20 @@ pero con composición propia:
 
 - En oscuro: fondo rojo (`--accent`) con tinta `#111`. En claro: fondo `#111`
   con tinta `#F9F9F9`. Las variables `--truth-ink` y `--truth-soft` cambian con
-  el tema.
-- La comilla `.truth-mark` es marca de agua (opacidad .14), no decoración: no
-  compite con la línea grande. Arranca dentro del área segura, debajo del
-  topbar, para no chocar con el logo.
+  el tema; el cuerpo usa tinta plena, no opacidad reducida.
+- El acento `--truth-emphasis` (`#FFF6EE` en oscuro, `#F04A47` en claro) se usa
+  solo en `Ningún dato habla solo.` y en la comilla, para que la frase de cierre
+  tenga peso propio sin competir con el titular.
+- La comilla `.truth-mark` es marca de agua (opacidad .11), no decoración: no
+  compite con el titular. Arranca dentro del área segura, debajo del topbar,
+  para no chocar con el logo.
 - `.truth` centra `.truth-main` verticalmente y no lleva `padding-bottom`
   asimétrico: el bloque respira igual arriba y abajo. `.truth-foot` se ancla al
   pie del área segura y no desplaza el contenido.
-- `.truth-title` va en versalitas pequeñas; `.truth-quote` es la línea grande
-  (`clamp(2.7rem, 6.4vw, 6.4rem)`, `text-wrap: balance`); `.truth-body` explica
-  y `.truth-close` remata; `.truth-foot` cita al pie.
+- `.truth-title` es el titular grande (`clamp(3rem, 8vw, 7.2rem)`,
+  `text-wrap: balance`); `.truth-body` explica; `.truth-quote` es la línea de
+  cierre en acento (`clamp(1.55rem, 2.7vw, 2.5rem)`); `.truth-close` remata y
+  `.truth-foot` cita al pie.
 - `goTo()` activa `body.on-accent` también para `.slide--truth`, así el chrome
   y el logo cambian a la tinta correcta. En claro, el logo del topbar usa la
   variante blanca (`brand-mark--dark`).
@@ -618,7 +622,8 @@ y período; 02–07 se copian verbatim:
 3. **03 · Método** — `Un relato se repite. Un dato se verifica. El dato vence
    al relato.` Tratamiento `.slide--stmt`. Sin footline.
 4. **04 · ¿Qué es la verdad?** — `¿`: panel de acento a sangre (`.slide--truth`)
-   con línea grande, explicación y cita a Nietzsche al pie.
+   con titular grande, explicación, `Ningún dato habla solo.` en acento y cita a
+   Nietzsche al pie.
 5. **05 · Toy' Jalto** — `¬`: “Yo toy' jalto.” + cuatro líneas + lockup.
 6. **06 · Mentira colectiva** — `§`: tres pasos + pie Racionalítico × Toy'
    Jalto.
