@@ -51,7 +51,6 @@ racionalitico-lives/
 ├── .opencode/skills/      # skills del proyecto
 ├── AGENTS.md              # reglas para agentes
 ├── public/                # sitio generado para Cloudflare Pages (ignorado)
-├── wrangler.jsonc         # configuración de Cloudflare Pages
 └── package.json           # comandos del pipeline
 ```
 

@@ -42,14 +42,8 @@ la integración Git del proyecto. GitHub Pages ya no publica el sitio: el workfl
 | Variable de entorno | `NODE_VERSION=20` |
 
 No hay dependencias externas que instalar: el build solo usa Node.js 20 o
-superior. `wrangler.jsonc` deja declarado el directorio de salida para que
-`npx wrangler pages deploy` funcione sin argumentos. Si el proyecto de Pages
-tiene otro nombre, ajusta `name` en `wrangler.jsonc` para que coincida.
-
-```bash
-npm run site:build
-npx wrangler pages deploy
-```
+superior. Todo se configura en el panel de Cloudflare Pages; no hace falta
+Wrangler ni ningún archivo de configuración local.
 
 ### Dominio
 

@@ -721,18 +721,19 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `https://racionalitico.daurydicaprio.com/`. Se retira
   `.github/workflows/pages.yml`; GitHub queda solo para CI y releases.
 - **Motivo:** un único destino de publicación, con dominio propio y build
-  declarado. GitHub Pages seguía publicando una copia paralela y las URLs
-  canónicas apuntaban al destino viejo.
+  configurado en el panel. GitHub Pages seguía publicando una copia paralela y
+  las URLs canónicas apuntaban al destino viejo.
 - **Regla:** `public/` se ignora en git y `repo:check` lo vigila. El índice
   conserva su estructura interna; por eso «← INICIO» sigue siendo `../../`.
-  `wrangler.jsonc` declara `pages_build_output_dir: "public"` para despliegues
-  manuales con `npx wrangler pages deploy`.
+  El build se configura en el panel de Cloudflare Pages (`npm run site:build`,
+  salida `public/`); no se usa Wrangler ni un archivo de configuración en el
+  repo.
 - **Consecuencia:** `build-site.mjs` escribe en `public/`; `.gitignore`,
   `repo-check.mjs`, `package.json`, README, plan, docs y releases apuntan al
   dominio nuevo.
 - **Archivos:** `scripts/build-site.mjs`, `scripts/repo-check.mjs`;
   `.gitignore`, `package.json`, `README.md`, `AGENTS.md`, `plan.md`,
-  `docs/estructura.md`, `docs/publicacion.md`, `wrangler.jsonc`,
+  `docs/estructura.md`, `docs/publicacion.md`,
   `.github/workflows/release.yml`.
 
 ## 2026-12-07 — El índice abre en pestaña nueva y el deck vuelve a casa

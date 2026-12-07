@@ -8,7 +8,6 @@ racionalitico-lives/
 ├── AGENTS.md
 ├── plan.md
 ├── package.json
-├── wrangler.jsonc          # Cloudflare Pages: salida en public/
 ├── public/                 # sitio generado (ignorado por git)
 ├── docs/
 ├── assets/
