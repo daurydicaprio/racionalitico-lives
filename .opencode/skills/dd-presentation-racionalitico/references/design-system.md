@@ -1497,7 +1497,7 @@ lectura, no una lámina proyectada.
 | `--surface` | `#17171A` | `#FBFAF6` | Tarjetas, bloque de síntesis |
 | `--surface-2` | `#1E1E22` | `#EEECE5` | Hover y relleno secundario |
 | `--text` | `#F2F1EC` | `#131315` | Texto principal |
-| `--muted` | `#8C8C95` | `#68686F` | Bajadas y metadatos |
+| `--muted` | `#9A9AA4` | `#68686F` | Bajadas y metadatos |
 | `--line` / `--line-strong` | `#26262B` / `#3B3B42` | `#E0DDD4` / `#C9C5BA` | Bordes mínimos |
 | `--accent` | `#E52421` | `#E52421` | Rojo de marca: «dato», círculos en hover |
 | `--accent-text` | `#F04A47` | `#D61F1C` | Iconos y texto pequeño acentuado |
@@ -1554,7 +1554,8 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
   «Ver datos» flotan sobre la banda, sin caja visible. El `<header>` deja 20 px
   arriba en escritorio y 16 px en móvil para que no quede pegado al borde.
 - Al bajar (`scrollY > 8`) el header recibe `.is-scrolled` y se convierte en
-  píldora: ancho **80 %** con tope de **850 px** (88 % a ≤340 px), fondo
+  píldora: ancho **80 %** con tope de **850 px** (84 % a ≤360 px, 94 % a
+  ≤340 px), fondo
   `color-mix(--nav-red 75%, transparent)`, `backdrop-filter: blur(16px)`, logo
   a `.94` y navegación en blanco. **Sin sombra**: el rojo translúcido ya separa
   la barra del contenido. La transición dura 400 ms para el ancho y 300 ms para
@@ -1562,12 +1563,19 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
 - Ancho máximo en reposo **1080 px**, radio **12 px**, padding `10px 18px` en
   escritorio y `8px 16px` en móvil. No ocupa todo el ancho y no lleva línea
   inferior.
-- La navegación es un solo enlace de texto, «Ver datos», con padding
-  `10px 18px` (`9px 14px` en móvil) para que el recuadro no se vea encerrado.
-  Sin flecha ni subrayado.
-- **Hover sin scroll:** texto `--accent-text` y fondo
-  `color-mix(--accent 12%, transparent)`. Con scroll, texto blanco y fondo
-  `rgba(255, 255, 255, .16)`; el rojo de marca no se usa sobre `--nav-red`.
+- La navegación es un botón de acción, «Ver datos», con borde sutil
+  (`--line-strong`), radio 8 px, padding `9px 16px` y flecha descendente de
+  14 px. El texto va en `--text`, no en `--muted`, para que se lea como acción.
+  En móvil el padding baja a `8px 10px` y la flecha a 13 px; a ≤400 px el
+  `gap` del header se reduce a 8 px para que el botón nunca parta el texto.
+- **Hover sin scroll:** texto `--accent-text`, borde rojizo y fondo
+  `color-mix(--accent 12%, transparent)`; la flecha baja 2 px. Con scroll,
+  texto blanco, borde blanco al 34 % y fondo blanco al 6 %; el hover sube al
+  16 %. El foco de teclado usa el outline global de 2 px en `--focus` (blanco
+  sobre la barra roja).
+- El wordmark usa los PNG canónicos `logo-white.png` y `logo-black.png`. La
+  «I» antes de «CO» vive en el asset: no se simula con CSS ni se sustituye por
+  texto. Si se cambia el wordmark, se corrige el PNG y se reconstruye.
 - El ancla usa `scroll-padding-top: 84px` para que la barra no corte el destino.
 
 ### 14.4 Hero

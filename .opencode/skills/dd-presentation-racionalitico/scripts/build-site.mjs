@@ -197,7 +197,7 @@ function main() {
     --surface: #17171A;
     --surface-2: #1E1E22;
     --text: #F2F1EC;
-    --muted: #8C8C95;
+    --muted: #9A9AA4;
     --line: #26262B;
     --line-strong: #3B3B42;
     --accent: #E52421;
@@ -295,23 +295,39 @@ function main() {
   .nav a {
     display: inline-flex;
     align-items: center;
-    padding: 10px 18px;
+    gap: 8px;
+    padding: 9px 16px;
+    border: 1px solid var(--line-strong);
     border-radius: 8px;
-    color: var(--muted);
+    color: var(--text);
     text-decoration: none;
     line-height: 1;
     font-size: .84rem;
     font-weight: 600;
     letter-spacing: .01em;
-    transition: color .2s ease, background-color .2s ease;
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+  }
+  .nav a svg {
+    width: 14px;
+    height: 14px;
+    transition: transform .2s ease;
   }
   .nav a:hover {
     color: var(--accent-text);
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--line-strong));
     background: color-mix(in srgb, var(--accent) 12%, transparent);
   }
-  .site-header.is-scrolled .nav a { color: rgba(255, 255, 255, .92); }
+  .nav a:hover svg { transform: translateY(2px); }
+  .site-header.is-scrolled .nav a {
+    color: #FFFFFF;
+    border-color: rgba(255, 255, 255, .34);
+    background: rgba(255, 255, 255, .06);
+  }
   .site-header.is-scrolled .nav a:hover {
     color: #FFFFFF;
+    border-color: rgba(255, 255, 255, .55);
     background: rgba(255, 255, 255, .16);
   }
   .site-header.is-scrolled .nav a:focus-visible { outline-color: #FFFFFF; }
@@ -724,7 +740,8 @@ function main() {
     :root { --header-h: 64px; }
     .site-header { padding: 16px 12px 0; }
     .header-inner { padding: 8px 16px; gap: 16px; }
-    .nav a { padding: 9px 14px; }
+    .nav a { padding: 8px 12px; gap: 6px; }
+    .nav a svg { width: 13px; height: 13px; }
     .brand img { height: 28px; }
     .intro { padding: calc(var(--header-h) + 24px) 20px 32px; border-radius: 0 0 20px 20px; }
     .about { padding: 40px 20px 88px; }
@@ -749,8 +766,15 @@ function main() {
     .deck-card--feature .deck-thumb { height: 210px; }
     .deck-tags { padding: 10px 12px; }
   }
+  @media (max-width: 400px) {
+    .header-inner { gap: 8px; }
+    .nav a { padding: 8px 10px; }
+  }
+  @media (max-width: 360px) {
+    .site-header.is-scrolled .header-inner { width: 84%; }
+  }
   @media (max-width: 340px) {
-    .site-header.is-scrolled .header-inner { width: 88%; }
+    .site-header.is-scrolled .header-inner { width: 94%; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -771,7 +795,12 @@ function main() {
       <img class="logo-light" src="assets/brand/logo-black.png" alt="Racionalítico" />
     </a>
     <nav class="nav" aria-label="Navegación principal">
-      <a href="#decks">Ver datos</a>
+      <a href="#decks">
+        <span>Ver datos</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" />
+        </svg>
+      </a>
     </nav>
   </div>
 </header>

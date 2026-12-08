@@ -939,7 +939,7 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 
 - **Cambio:** la barra con scroll deja de ser gris y pasa a `--nav-red`
   (`#A81612`) al 75 %, con blur de 16 px y **sin sombra**; se reduce a 80 % del
-  ancho (tope 850 px, 88 % a ≤340 px). En el tope sube a 74 px de alto real
+  ancho (tope 850 px, 84 % a ≤360 px y 94 % a ≤340 px). En el tope sube a 74 px de alto real
   (64 px en móvil) y el enlace pasa a llamarse «Ver datos», con padding
   `10px 18px` (`9px 14px` en móvil). El hover sin scroll es rojo
   (`--accent-text` + fondo al 12 %). El método sale del «about» y entra al
@@ -967,3 +967,27 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   cambia a 74/64 px. Se regenera `public/index.html`; los decks no cambian.
 - **Archivos:** `scripts/build-site.mjs`; `references/design-system.md` §14;
   `SKILL.md` regla 34; `docs/replicar-indice.md`; esta bitácora.
+
+## 2026-12-07 — CTA, wordmark y contraste del hero
+
+- **Cambio:** «Ver datos» deja de ser texto plano y pasa a botón con borde
+  `--line-strong`, radio 8 px, padding `9px 16px` y flecha descendente de
+  14 px. Hover rojo (`--accent-text`, borde rojizo y fondo al 12 %) y foco de
+  teclado visible; con scroll, borde y texto blancos. Se corrige el wordmark
+  canónico: se inserta la «I» que faltaba antes de «CO» en `logo-white.png`,
+  `logo-black.png` y `logo.png`. `--muted` sube de `#8C8C95` a `#9A9AA4`
+  (contraste 6.8:1 sobre `#101012`).
+- **Motivo:** el enlace se leía como texto de navegación, no como acción; el
+  wordmark decía «RACIONALITCO» y la «I» no existía en el PNG. Los textos
+  secundarios del hero quedaban justos de contraste en oscuro.
+- **Regla:** el CTA es un botón con borde y flecha, no un enlace de texto. El
+  wordmark se corrige en el asset, no con CSS. `--muted` debe quedar por
+  encima de 6:1 sobre `--bg` y `--hero` en oscuro. En móvil el botón no parte
+  el texto: `white-space: nowrap`, `flex-shrink: 0` y, a ≤400 px, `gap: 8px` y
+  padding `8px 10px`.
+- **Consecuencia:** `build-site.mjs` cambia `.nav a`, el HTML del nav y el
+  token `--muted`; los PNG de marca se reescriben. El alto de la barra sigue
+  en 74 px escritorio y 64 px móvil porque el padding se ajustó al borde.
+- **Archivos:** `scripts/build-site.mjs`; `assets/brand/logo-white.png`,
+  `logo-black.png`, `logo.png`; `references/design-system.md` §14.1 y §14.3;
+  esta bitácora.

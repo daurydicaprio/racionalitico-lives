@@ -43,9 +43,10 @@ assets/thumbs/*.webp            # solo si vas a reutilizar las tarjetas
    fondo `--surface` y seis términos relacionados en tres columnas. Si el
    proyecto no necesita la sección, elimínala entera; no dejes el encabezado
    solo. No añadas ejemplos: el esquema es definición + función.
-6. **Navegación.** El enlace dice «Ver datos», apunta a `#decks` y en hover sin
-   scroll se tiñe de rojo. Si el destino usa otra etiqueta, mantén el padding
-   `10px 18px` para que el recuadro no se vea encerrado.
+6. **Navegación.** El enlace dice «Ver datos», apunta a `#decks` y es un botón
+   con borde sutil, padding `9px 16px` y flecha descendente; en hover sin
+   scroll se tiñe de rojo y el foco de teclado es visible. Si el destino usa
+   otra etiqueta, mantén el borde y el padding para que se lea como acción.
 7. **Tarjetas.** Cada tarjeta enlaza a una URL propia. Cambia el `href`, el
    número, el estado, el `alt` de la miniatura y el `<h3 class="sr-only">`. No
    repongas encabezados de grupo ni contadores.
@@ -108,7 +109,8 @@ Abre `public/index.html` y comprueba:
       debajo del pliegue.
 - [ ] Al hacer scroll la barra se reduce a ~80 %, toma el rojo oscuro al 75 %
       con blur y **sin resplandor**; el texto pasa a blanco.
-- [ ] Sin scroll, «Ver datos» se tiñe de rojo al pasar el mouse.
+- [ ] Sin scroll, «Ver datos» se tiñe de rojo al pasar el mouse y muestra foco
+      de teclado; a 320 px el texto no se parte.
 - [ ] El círculo del método crece e invierte a rojo con el mouse y con teclado;
       el título no cambia de color.
 - [ ] «dato» es lo único en rojo del titular.
