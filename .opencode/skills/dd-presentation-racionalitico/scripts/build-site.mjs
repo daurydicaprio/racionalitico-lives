@@ -61,43 +61,6 @@ function statusKey(meta) {
   return /^[a-z-]+$/.test(status) ? status : 'draft';
 }
 
-// Icons: Lucide (ISC) and Tabler (MIT), via Iconify.
-const CONCEPT_ICONS = {
-  epistemology: `
-    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
-    <path d="m9 9.5l2 2l4-4" />`,
-  biases: `
-    <path d="M12 18V5m3 8a4.17 4.17 0 0 1-3-4a4.17 4.17 0 0 1-3 4m8.707-6.706A3 3 0 1 0 12 5a3 3 0 1 0-5.707 1.294" />
-    <path d="M17.996 5.125a4 4 0 0 1 2.526 5.77" />
-    <path d="M18 18a4 4 0 0 0 2-7.465" />
-    <path d="M19.967 17.482a4 4 0 1 1-7.967.517a4 4 0 1 1-7.967-.517" />
-    <path d="M6 18a4 4 0 0 1-2-7.465" />
-    <path d="M6.004 5.125a4 4 0 0 0-2.526 5.77" />`,
-  postTruth: `
-    <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zm-10-2h.01M12 7v4" />`,
-  mediaLiteracy: `
-    <path d="M15 18h-5m8-4h-8m-6 8h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0v-9a2 2 0 0 1 2-2h2" />
-    <rect width="8" height="4" x="10" y="6" rx="1" />`,
-  echoChambers: `
-    <path d="m2 9l3-3l3 3" />
-    <path d="M13 18H7a2 2 0 0 1-2-2V6m17 9l-3 3l-3-3" />
-    <path d="M11 6h6a2 2 0 0 1 2 2v10" />`,
-  infodemic: `
-    <path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1c2.5 0 2.5-2 5-2c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1c2.5 0 2.5-2 5-2c2.6 0 2.4 2 5 2c2.5 0 2.5-2 5-2c1.3 0 1.9.5 2.5 1" />`,
-  fallacies: `
-    <path d="m18.84 12.25l1.72-1.71h-.02a5.004 5.004 0 0 0-.12-7.07a5.006 5.006 0 0 0-6.95 0l-1.72 1.71m-6.58 6.57l-1.71 1.71a5.004 5.004 0 0 0 .12 7.07a5.006 5.006 0 0 0 6.95 0l1.71-1.71M8 2v3M2 8h3m11 11v3m3-6h3" />`,
-  hanlon: `
-    <path d="M7 3h10v4H7zm5 4v4m0 0a2 2 0 0 1 2 2v6a2 2 0 1 1-4 0v-6a2 2 0 0 1 2-2" />`,
-  dunningKruger: `
-    <path d="m12 14l4-4M3.34 19a10 10 0 1 1 17.32 0" />`,
-  inoculation: `
-    <path d="m18 2l4 4m-5 1l3-3m-1 5L8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5m-6 6l4 4m-8 4l-3 3M14 4l6 6" />`,
-};
-
-function conceptIcon(name, className) {
-  return `<span class="${className}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${CONCEPT_ICONS[name]}</svg></span>`;
-}
-
 function card(deck, { feature = false, hasThumb = false } = {}) {
   const meta = deck.meta || {};
   const title = deckTitle(deck);
@@ -451,11 +414,14 @@ function main() {
   .concepts {
     max-width: var(--max);
     margin: 0 auto;
-    padding: 0 24px clamp(96px, 9vw, 128px);
+    padding: 0 24px clamp(88px, 8vw, 112px);
   }
   .concepts-head {
-    max-width: 720px;
-    margin-bottom: clamp(40px, 5vw, 64px);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px clamp(32px, 6vw, 96px);
+    align-items: end;
+    margin-bottom: clamp(28px, 3.5vw, 40px);
   }
   .concepts-head h2 {
     margin: 0;
@@ -464,11 +430,11 @@ function main() {
     letter-spacing: -.04em;
   }
   .concepts-head p {
-    margin: 16px 0 0;
-    max-width: 56ch;
+    margin: 0;
+    max-width: 44ch;
     color: var(--muted);
-    font-size: 1.02rem;
-    line-height: 1.6;
+    font-size: 1rem;
+    line-height: 1.55;
     text-wrap: pretty;
   }
   .concept-grid {
@@ -476,113 +442,88 @@ function main() {
     padding: 0;
     list-style: none;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(32px, 4vw, 56px) clamp(32px, 5vw, 72px);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(12px, 1.4vw, 18px);
   }
   .concept-grid li {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-  }
-  .concept-top {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .concept-icon {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--accent) 12%, transparent);
-    color: var(--accent-text);
-    transition:
-      transform .3s cubic-bezier(.22, 1, .36, 1),
-      background-color .25s ease,
-      color .25s ease;
-  }
-  .concept-icon svg { width: 24px; height: 24px; }
-  .concept-grid li:hover .concept-icon {
-    transform: translateY(-2px) scale(1.04);
-    background: var(--accent);
-    color: #FFFFFF;
-  }
-  .concept-num {
-    color: var(--accent-text);
-    font-size: .78rem;
-    font-weight: 700;
-    letter-spacing: .08em;
-    font-variant-numeric: tabular-nums;
-  }
-  .concept-grid h3 {
-    margin: 0;
-    font-size: 1.12rem;
-    font-weight: 700;
-    letter-spacing: -.02em;
-  }
-  .concept-grid p {
-    margin: 0;
-    color: var(--muted);
-    font-size: .95rem;
-    line-height: 1.55;
-    text-wrap: pretty;
-  }
-  .concept-chain {
-    margin: clamp(48px, 6vw, 80px) 0;
-    padding: clamp(28px, 3.5vw, 44px);
+    min-height: 232px;
+    padding: 24px 24px 22px;
     background: var(--surface);
     border-radius: var(--radius);
-    font-size: clamp(1.15rem, 2vw, 1.55rem);
-    font-weight: 650;
-    line-height: 1.35;
+    transition:
+      background-color .25s ease,
+      transform .3s cubic-bezier(.22, 1, .36, 1);
+  }
+  .concept-grid li:hover {
+    background: var(--surface-2);
+    transform: translateY(-3px);
+  }
+  .concept-num {
+    color: color-mix(in srgb, var(--text) 24%, transparent);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: 1.9rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.06em;
+    font-variant-numeric: tabular-nums;
+    transition: color .25s ease;
+  }
+  .concept-grid li:hover .concept-num { color: var(--accent-text); }
+  html[data-theme="light"] .concept-grid li:hover .concept-role { color: var(--nav-red); }
+  .concept-grid h3 {
+    margin: 26px 0 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
     letter-spacing: -.02em;
     text-wrap: balance;
   }
-  .concept-more h3 {
-    margin: 0 0 24px;
+  .concept-grid p {
+    margin: 8px 0 0;
     color: var(--muted);
-    font-size: .9rem;
-    font-weight: 600;
+    font-size: .92rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  .concept-role {
+    margin-top: auto;
+    padding-top: 18px;
+    color: var(--accent-text);
+    font-size: .82rem;
+    font-weight: 650;
     letter-spacing: .01em;
+  }
+  .concept-more {
+    margin-top: clamp(32px, 4vw, 48px);
+    padding: clamp(24px, 3vw, 34px);
+    background: var(--surface);
+    border-radius: var(--radius);
+  }
+  .concept-more h3 {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: .95rem;
+    font-weight: 650;
+    letter-spacing: -.01em;
   }
   .concept-list {
     margin: 0;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(24px, 3vw, 40px);
+    gap: 22px clamp(24px, 3vw, 40px);
   }
   .concept-list dt {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: .98rem;
+    font-size: .94rem;
     font-weight: 700;
     letter-spacing: -.01em;
   }
-  .related-icon {
-    flex: 0 0 auto;
-    width: 28px;
-    height: 28px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--accent) 10%, transparent);
-    color: var(--accent-text);
-    transition:
-      background-color .25s ease,
-      color .25s ease;
-  }
-  .related-icon svg { width: 15px; height: 15px; }
-  .concept-list div:hover .related-icon {
-    background: var(--accent);
-    color: #FFFFFF;
-  }
   .concept-list dd {
-    margin: 6px 0 0 38px;
+    margin: 5px 0 0;
     color: var(--muted);
-    font-size: .9rem;
-    line-height: 1.5;
+    font-size: .86rem;
+    line-height: 1.45;
     text-wrap: pretty;
   }
 
@@ -807,6 +748,7 @@ function main() {
     .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .about { grid-template-columns: 1fr; }
     .about-graphic { justify-self: start; max-width: 360px; }
+    .concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .concept-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
@@ -819,10 +761,38 @@ function main() {
     .about { padding: 40px 20px 88px; }
     .about-graphic { justify-self: center; max-width: 300px; }
     .concepts { padding: 0 20px 88px; }
-    .concepts-head { margin-bottom: 32px; }
-    .concept-grid { grid-template-columns: 1fr; gap: 32px; }
-    .concept-chain { margin: 40px 0; padding: 24px; font-size: 1.12rem; }
-    .concept-list { grid-template-columns: 1fr; gap: 24px; }
+    .concepts-head {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .concept-grid { grid-template-columns: 1fr; gap: 10px; }
+    .concept-grid li {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 40px minmax(0, 1fr);
+      grid-template-areas:
+        "num title"
+        "num copy"
+        "num role";
+      column-gap: 14px;
+      padding: 18px 20px;
+    }
+    .concept-grid li:hover { transform: none; }
+    .concept-num { grid-area: num; font-size: 1.45rem; }
+    .concept-grid h3 { grid-area: title; margin: 0; font-size: 1.02rem; }
+    .concept-grid p { grid-area: copy; margin: 4px 0 0; font-size: .9rem; }
+    .concept-role {
+      grid-area: role;
+      margin-top: 8px;
+      padding-top: 0;
+      font-size: .8rem;
+    }
+    .concept-more { padding: 22px 20px; }
+    .concept-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 20px;
+    }
     .method { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; }
     .method-icon { width: 60px; height: 60px; }
     .method-icon svg { width: 26px; height: 26px; }
@@ -841,6 +811,9 @@ function main() {
   @media (max-width: 400px) {
     .header-inner { gap: 8px; }
     .nav a { padding: 9px 12px; }
+  }
+  @media (max-width: 380px) {
+    .concept-list { grid-template-columns: 1fr; gap: 16px; }
   }
   @media (max-width: 360px) {
     .site-header.is-scrolled .header-inner { width: 84%; }
@@ -940,69 +913,60 @@ function main() {
   <section class="concepts" aria-labelledby="concepts-title">
     <div class="concepts-head">
       <h2 id="concepts-title">Pensamiento crítico</h2>
-      <p>Cuatro ideas explican cómo procesamos la información, por qué fallamos y cómo defendernos.</p>
+      <p>Cuatro piezas explican cómo procesamos la información y cómo nos defendemos.</p>
     </div>
     <ol class="concept-grid">
       <li>
-        <div class="concept-top">
-          ${conceptIcon('epistemology', 'concept-icon')}
-          <span class="concept-num">01</span>
-        </div>
+        <span class="concept-num">01</span>
         <h3>Epistemología</h3>
-        <p>Estudia cómo sabemos lo que sabemos. Distingue el conocimiento válido de la creencia y explica cómo se justifica la verdad.</p>
+        <p>Cómo distinguimos lo que sabemos de lo que creemos.</p>
+        <span class="concept-role">Fija las reglas.</span>
       </li>
       <li>
-        <div class="concept-top">
-          ${conceptIcon('biases', 'concept-icon')}
-          <span class="concept-num">02</span>
-        </div>
+        <span class="concept-num">02</span>
         <h3>Sesgos cognitivos</h3>
-        <p>Atajos mentales sistemáticos que distorsionan el juicio y hacen interpretar la realidad de forma irracional.</p>
+        <p>Atajos mentales que tuercen el juicio sin que lo notes.</p>
+        <span class="concept-role">Son la falla.</span>
       </li>
       <li>
-        <div class="concept-top">
-          ${conceptIcon('postTruth', 'concept-icon')}
-          <span class="concept-num">03</span>
-        </div>
+        <span class="concept-num">03</span>
         <h3>Posverdad</h3>
-        <p>Contexto cultural y político donde los hechos objetivos pesan menos en la opinión pública que las emociones y las creencias personales.</p>
+        <p>Cuando la emoción pesa más que el hecho comprobado.</p>
+        <span class="concept-role">Es el entorno.</span>
       </li>
       <li>
-        <div class="concept-top">
-          ${conceptIcon('mediaLiteracy', 'concept-icon')}
-          <span class="concept-num">04</span>
-        </div>
+        <span class="concept-num">04</span>
         <h3>Educación mediática</h3>
-        <p>Capacidad práctica para acceder, analizar, evaluar y crear mensajes en distintos formatos, entendiendo quién los produce y con qué intención.</p>
+        <p>Leer, cuestionar y producir mensajes con criterio.</p>
+        <span class="concept-role">Es la defensa.</span>
       </li>
     </ol>
-    <p class="concept-chain">La epistemología fija las reglas. Los sesgos son la falla. La posverdad es el entorno. La educación mediática es la defensa.</p>
     <div class="concept-more">
-      <h3>Otros conceptos clave</h3>
+      <h3>Glosario</h3>
       <dl class="concept-list">
         <div>
-          <dt>${conceptIcon('echoChambers', 'related-icon')}<span>Cámaras de eco y burbujas de filtro</span></dt>
-          <dd>Entornos digitales donde solo se ven opiniones que refuerzan las propias y el disenso desaparece.</dd>
+          <dt>Cámaras de eco</dt>
+          <dd>Solo se oye lo que confirma lo que ya se cree.</dd>
         </div>
         <div>
-          <dt>${conceptIcon('infodemic', 'related-icon')}<span>Infodemia</span></dt>
-          <dd>Sobrecarga de información verdadera y falsa durante un problema agudo, que paraliza el juicio y dificulta hallar fuentes fiables.</dd>
+          <dt>Infodemia</dt>
+          <dd>Exceso de información que paraliza el juicio.</dd>
         </div>
         <div>
-          <dt>${conceptIcon('fallacies', 'related-icon')}<span>Falacias lógicas</span></dt>
-          <dd>Errores en la estructura de un argumento que parecen válidos a simple vista.</dd>
+          <dt>Falacias lógicas</dt>
+          <dd>Argumentos que parecen válidos y no lo son.</dd>
         </div>
         <div>
-          <dt>${conceptIcon('hanlon', 'related-icon')}<span>Navaja de Hanlon</span></dt>
-          <dd>Regla heurística que evita atribuir a la maldad lo que se explica por el descuido o la incompetencia.</dd>
+          <dt>Navaja de Hanlon</dt>
+          <dd>No atribuyas a maldad lo que explica el descuido.</dd>
         </div>
         <div>
-          <dt>${conceptIcon('dunningKruger', 'related-icon')}<span>Efecto Dunning-Kruger</span></dt>
-          <dd>Sesgo donde quien sabe poco sobrestima su capacidad y quien sabe mucho tiende a dudar más.</dd>
+          <dt>Dunning-Kruger</dt>
+          <dd>Quien sabe poco se cree experto; quien sabe mucho duda.</dd>
         </div>
         <div>
-          <dt>${conceptIcon('inoculation', 'related-icon')}<span>Inoculación psicológica</span></dt>
-          <dd>Exponer a versiones debilitadas de una manipulación para desarrollar defensas antes de enfrentar la desinformación real.</dd>
+          <dt>Inoculación</dt>
+          <dd>Defensas entrenadas con dosis débiles de manipulación.</dd>
         </div>
       </dl>
     </div>

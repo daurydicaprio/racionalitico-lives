@@ -1629,33 +1629,32 @@ deja fuera». Es decorativo (un `<ol>`, no enlaces).
 ### 14.6 Conceptos de pensamiento crítico
 
 Después de «Del relato al dato» entra una sección de lectura, no de catálogo.
-Explica el ecosistema que sostiene el método con cuatro conceptos, una síntesis
-y seis términos relacionados. Sin ejemplos: solo definición y función.
+Explica el ecosistema que sostiene el método con cuatro piezas y un glosario.
+Sin ejemplos: solo definición y función.
 
-- Encabezado: `h2` «Pensamiento crítico» y una bajada de una línea
-  («Cuatro ideas explican cómo procesamos la información, por qué fallamos y
-  cómo defendernos»). Sin kicker ni etiqueta.
-- Cuatro conceptos en rejilla **2×2** (1 columna a ≤760 px): **Epistemología**,
-  **Sesgos cognitivos**, **Posverdad** y **Educación mediática**. Cada uno abre
-  con un icono lineal de 24 px dentro de un círculo de 48 px
-  (`color-mix(--accent 12%, transparent)`, icono en `--accent-text`) y el
-  número (`01`–`04`) al lado, en `--accent-text` de .78 rem. Título de
-  1.12 rem y definición de .95 rem en `--muted`. El número ordena, no decora.
-  Hover: el círculo se llena de `--accent`, el icono pasa a blanco y sube 2 px;
-  el título no cambia. Los iconos son decorativos (`aria-hidden`) y vienen de
-  Lucide/Tabler vía Iconify.
-- Bloque de síntesis a ancho completo, fondo `--surface`, radio 14 px y
-  padding `clamp(28px, 3.5vw, 44px)`: «La epistemología fija las reglas. Los
-  sesgos son la falla. La posverdad es el entorno. La educación mediática es la
-  defensa.» Es la única frase grande de la sección.
-- «Otros conceptos clave» en una lista de definiciones (`<dl>`) a **tres
-  columnas** (2 a ≤1000 px, 1 a ≤760 px): cámaras de eco y burbujas de filtro,
-  infodemia, falacias lógicas, navaja de Hanlon, efecto Dunning-Kruger e
-  inoculación psicológica. Término en `dt` de .98 rem; definición en `dd` de
-  .9 rem. Cada término lleva un icono de 15 px en un círculo de 28 px; la
-  definición se alinea con el texto (38 px de sangría).
-- La sección no compite con las tarjetas: no lleva fondo propio ni tarjetas
-  individuales; la jerarquía es tamaño, peso y espacio.
+- Encabezado en dos columnas (1 a ≤760 px): `h2` «Pensamiento crítico» a la
+  izquierda y una bajada de una línea a la derecha («Cuatro piezas explican
+  cómo procesamos la información y cómo nos defendemos»). Alineadas al pie.
+- Cuatro tarjetas en una fila (2×2 a ≤1000 px, 1 columna a ≤760 px):
+  **Epistemología**, **Sesgos cognitivos**, **Posverdad** y **Educación
+  mediática**. Fondo `--surface`, radio 14 px, padding 24 px y altura mínima
+  232 px. Cada tarjeta lleva el número (`01`–`04`) en mono de 1.9 rem y
+  `color-mix(text 24%)`, título de 1.1 rem, definición breve de .92 rem en
+  `--muted` y, al pie, su papel en `--accent-text` de .82 rem: «Fija las
+  reglas», «Son la falla», «Es el entorno», «Es la defensa». Ese pie carga la
+  síntesis: la cadena se lee en las cuatro tarjetas. Hover: fondo
+  `--surface-2`, la tarjeta sube 3 px y el número pasa a `--accent-text`; en
+  claro, el pie pasa a `--nav-red` para conservar contraste sobre
+  `--surface-2`.
+- A ≤760 px la tarjeta se vuelve una fila: número en una columna de 40 px y
+  texto a la derecha; sin altura mínima ni desplazamiento en hover.
+- Glosario en un panel `--surface` con radio 14 px y padding
+  `clamp(24px, 3vw, 34px)`. Encabezado `h3` «Glosario» en `--muted` y seis
+  términos en tres columnas (2 a ≤1000 px, 1 a ≤380 px): cámaras de eco,
+  infodemia, falacias lógicas, navaja de Hanlon, Dunning-Kruger e inoculación.
+  Término en `dt` de .94 rem y definición breve en `dd` de .86 rem.
+- Sin iconos: la jerarquía es número, título, definición y papel. La sección
+  no compite con las tarjetas de deck.
 
 ### 14.7 Tarjetas de deck
 

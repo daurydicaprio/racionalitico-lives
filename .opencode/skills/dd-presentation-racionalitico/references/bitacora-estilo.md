@@ -1014,3 +1014,27 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   borde, así que la barra conserva sus 74/64 px.
 - **Archivos:** `scripts/build-site.mjs`; `references/design-system.md` §14.3
   y §14.6; `SKILL.md` regla 34; `docs/replicar-indice.md`; esta bitácora.
+
+## 2026-12-07 — Pensamiento crítico en tarjetas y glosario
+
+- **Cambio:** la sección deja la rejilla 2×2 con iconos, la frase de síntesis
+  y la lista de seis definiciones. Pasa a cuatro tarjetas en una fila (2×2 a
+  ≤1000 px, fila horizontal a ≤760 px) con número grande en mono, título,
+  definición de una o dos líneas y su papel al pie: «Fija las reglas», «Son la
+  falla», «Es el entorno», «Es la defensa». Debajo, un panel «Glosario» con
+  seis términos en tres columnas. Se eliminan los iconos y la frase de
+  síntesis; el papel de cada tarjeta cuenta la cadena.
+- **Motivo:** la versión anterior era texto plano con iconos pequeños: no
+  tenía estructura visual ni jerarquía, y el copy largo la volvía lenta. Las
+  tarjetas dan ritmo, el número ancla la lectura y el papel convierte la
+  síntesis en contenido escaneable.
+- **Regla:** el número ordena; el papel explica la función. No se añaden
+  iconos a esta sección: si hace falta un símbolo, se resuelve con tipografía.
+  El copy de cada concepto no pasa de dos líneas a 1366 px. El glosario es
+  secundario: panel propio, encabezado en `--muted` y definiciones de una
+  línea.
+- **Consecuencia:** la sección baja de 1218 px a 716 px a 1366×900 y de 1798 px
+  a 1144 px a 390×844. Se retiran `CONCEPT_ICONS`, `conceptIcon()`,
+  `.concept-top`, `.concept-icon`, `.related-icon` y `.concept-chain`.
+- **Archivos:** `scripts/build-site.mjs`; `references/design-system.md` §14.6;
+  `SKILL.md` regla 34; `docs/replicar-indice.md`; esta bitácora.

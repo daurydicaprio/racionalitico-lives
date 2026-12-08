@@ -38,13 +38,12 @@ assets/thumbs/*.webp            # solo si vas a reutilizar las tarjetas
 4. **Sección «Del relato al dato».** El bloque de texto y el SVG. El método ya
    no va aquí: si el proyecto no tiene método, elimina el `<ol class="method">`
    del hero completo; no dejes círculos vacíos.
-5. **Sección «Pensamiento crítico».** Cuatro conceptos en 2×2 (epistemología,
-   sesgos cognitivos, posverdad, educación mediática) con un icono lineal por
-   concepto, una frase de síntesis en fondo `--surface` y seis términos
-   relacionados en tres columnas, también con iconos. Si el proyecto no
+5. **Sección «Pensamiento crítico».** Cuatro conceptos en tarjetas
+   (epistemología, sesgos cognitivos, posverdad, educación mediática), cada
+   uno con un número, una definición breve y su papel: reglas, falla, entorno,
+   defensa. Debajo, un glosario en panel con seis términos. Si el proyecto no
    necesita la sección, elimínala entera; no dejes el encabezado solo. No
-   añadas ejemplos: el esquema es definición + función. Los iconos son
-   decorativos y se toman de Lucide/Tabler vía Iconify.
+   añadas ejemplos ni iconos: el esquema es número, definición y función.
 6. **Navegación.** El enlace dice «Ver datos», apunta a `#decks` y es un botón
    de fondo translúcido, sin borde, con padding `10px 18px`; en hover sin
    scroll se llena de rojo y el foco de teclado es visible. Si el destino usa
@@ -116,8 +115,9 @@ Abre `public/index.html` y comprueba:
 - [ ] El círculo del método crece e invierte a rojo con el mouse y con teclado;
       el título no cambia de color.
 - [ ] «dato» es lo único en rojo del titular.
-- [ ] La sección «Pensamiento crítico» muestra 4 conceptos, la síntesis y 6
-      términos relacionados, sin ejemplos.
+- [ ] La sección «Pensamiento crítico» muestra 4 tarjetas con número,
+      definición y papel, más un glosario de 6 términos, sin iconos ni
+      ejemplos.
 - [ ] A 1366×768, 1920×1080 y 390 px no hay overflow ni texto bajo 12 px.
 - [ ] Claro y oscuro conservan contraste.
 - [ ] `prefers-reduced-motion` deja todo quieto.

@@ -349,10 +349,10 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     índice es un catálogo minimalista. El hero ocupa el viewport y contiene el
     titular, la bajada y el método en tres círculos —Medir, Comparar,
     Verificar—; después va «Del relato al dato.» con su gráfico vectorial y,
-    a continuación, la sección «Pensamiento crítico»: cuatro conceptos
-    (epistemología, sesgos cognitivos, posverdad y educación mediática) con
-    iconos lineales, una frase de síntesis y seis conceptos relacionados,
-    también con iconos, sin ejemplos. Los decks
+    a continuación, la sección «Pensamiento crítico»: cuatro conceptos en
+    tarjetas (epistemología, sesgos cognitivos, posverdad y educación
+    mediática) con su papel —reglas, falla, entorno, defensa— y un glosario de
+    seis términos, sin iconos ni ejemplos. Los decks
     van después, sin encabezados de grupo: la primera tarjeta es destacada a
     ancho completo y el resto en rejilla de tres columnas. La
     tarjeta no lleva borde ni flecha: su fondo es distinto al del body, con
