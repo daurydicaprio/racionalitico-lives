@@ -275,9 +275,9 @@ function main() {
   .site-header.is-scrolled .header-inner {
     width: 80%;
     max-width: 850px;
-    background: color-mix(in srgb, var(--nav-red) 75%, transparent);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    background: color-mix(in srgb, var(--bg) 58%, transparent);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
   }
   .brand { display: inline-flex; align-items: center; text-decoration: none; }
   .brand img {
@@ -289,8 +289,6 @@ function main() {
   .brand .logo-light { display: none; }
   html[data-theme="light"] .brand .logo-dark { display: none; }
   html[data-theme="light"] .brand .logo-light { display: block; }
-  .site-header.is-scrolled .brand .logo-dark { display: block; }
-  .site-header.is-scrolled .brand .logo-light { display: none; }
   .nav { display: flex; align-items: center; gap: 6px; }
   .nav a {
     display: inline-flex;
@@ -313,15 +311,6 @@ function main() {
     background: var(--accent);
   }
   .nav a:hover:focus-visible { outline-color: #FFFFFF; }
-  .site-header.is-scrolled .nav a {
-    color: #FFFFFF;
-    background: rgba(255, 255, 255, .14);
-  }
-  .site-header.is-scrolled .nav a:hover {
-    color: #FFFFFF;
-    background: rgba(255, 255, 255, .24);
-  }
-  .site-header.is-scrolled .nav a:focus-visible { outline-color: #FFFFFF; }
   .theme-toggle {
     width: 32px;
     height: 32px;
@@ -417,10 +406,7 @@ function main() {
     padding: 0 24px clamp(88px, 8vw, 112px);
   }
   .concepts-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 24px clamp(32px, 6vw, 96px);
-    align-items: end;
+    text-align: center;
     margin-bottom: clamp(28px, 3.5vw, 40px);
   }
   .concepts-head h2 {
@@ -428,14 +414,6 @@ function main() {
     font-size: clamp(1.6rem, 2.6vw, 2.2rem);
     font-weight: 750;
     letter-spacing: -.04em;
-  }
-  .concepts-head p {
-    margin: 0;
-    max-width: 44ch;
-    color: var(--muted);
-    font-size: 1rem;
-    line-height: 1.55;
-    text-wrap: pretty;
   }
   .concept-grid {
     margin: 0;
@@ -500,13 +478,6 @@ function main() {
     padding: clamp(24px, 3vw, 34px);
     background: var(--surface);
     border-radius: var(--radius);
-  }
-  .concept-more h3 {
-    margin: 0 0 20px;
-    color: var(--muted);
-    font-size: .95rem;
-    font-weight: 650;
-    letter-spacing: -.01em;
   }
   .concept-list {
     margin: 0;
@@ -761,11 +732,6 @@ function main() {
     .about { padding: 40px 20px 88px; }
     .about-graphic { justify-self: center; max-width: 300px; }
     .concepts { padding: 0 20px 88px; }
-    .concepts-head {
-      grid-template-columns: 1fr;
-      gap: 12px;
-      margin-bottom: 28px;
-    }
     .concept-grid { grid-template-columns: 1fr; gap: 10px; }
     .concept-grid li {
       min-height: 0;
@@ -913,7 +879,6 @@ function main() {
   <section class="concepts" aria-labelledby="concepts-title">
     <div class="concepts-head">
       <h2 id="concepts-title">Pensamiento crítico</h2>
-      <p>Cuatro piezas explican cómo procesamos la información y cómo nos defendemos.</p>
     </div>
     <ol class="concept-grid">
       <li>
@@ -942,7 +907,6 @@ function main() {
       </li>
     </ol>
     <div class="concept-more">
-      <h3>Glosario</h3>
       <dl class="concept-list">
         <div>
           <dt>Cámaras de eco</dt>

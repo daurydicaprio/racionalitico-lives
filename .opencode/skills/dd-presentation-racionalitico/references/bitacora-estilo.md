@@ -1038,3 +1038,27 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `.concept-top`, `.concept-icon`, `.related-icon` y `.concept-chain`.
 - **Archivos:** `scripts/build-site.mjs`; `references/design-system.md` §14.6;
   `SKILL.md` regla 34; `docs/replicar-indice.md`; esta bitácora.
+
+## 2026-12-08 — Índice sobrio: barra translúcida y conceptos sin ruido
+
+- **Cambio:** la sección «Pensamiento crítico» pierde la bajada «Cuatro piezas
+  explican cómo procesamos la información y cómo nos defendemos» y el
+  encabezado «Glosario» del panel inferior; el título pasa a estar centrado.
+  La barra con scroll deja el rojo y usa
+  `color-mix(in srgb, var(--bg) 58%, transparent)` con
+  `blur(18px) saturate(140%)`; logo y navegación conservan los colores del
+  tema. Se regeneran las miniaturas 002–007: las antiguas mostraban una línea
+  roja y una barra de progreso que la portada actual ya no dibuja.
+- **Motivo:** la bajada repetía lo que las tarjetas ya dicen y el rótulo
+  «Glosario» ponía una etiqueta donde basta el contenido. El rojo de la barra
+  quemaba al hacer scroll y competía con el acento. La miniatura del 007
+  arrastraba chrome viejo y no coincidía con su portada.
+- **Regla:** el índice no explica lo obvio: si un texto solo anuncia lo que
+  viene, se elimina. La barra con scroll es translúcida, no roja; el rojo
+  queda para el acento y el hover. Las miniaturas se regeneran cuando cambia
+  la portada o el chrome de la primera lámina, porque capturan el HTML real.
+- **Consecuencia:** la sección mide 669 px a 1366×900 y 1044 px a 390×844.
+  `--nav-red` queda solo para el pie de tarjeta en hover claro.
+- **Archivos:** `scripts/build-site.mjs`; `assets/thumbs/002…007.webp`;
+  `references/design-system.md` §14.1, §14.3 y §14.6; `SKILL.md` regla 34;
+  `docs/replicar-indice.md`; esta bitácora.

@@ -1493,7 +1493,7 @@ lectura, no una lámina proyectada.
 | `--hero` | `#151518` | `#EFEBE1` | Banda del hero, un paso sobre el fondo |
 | `--hero-glow` | `rgba(229,36,33,.16)` | `rgba(229,36,33,.10)` | Resplandor radial rojo del hero |
 | `--header` | `#08080A` | `#E8E5DC` | Pie de página |
-| `--nav-red` | `#A81612` | `#A81612` | Barra con scroll, al 75 % |
+| `--nav-red` | `#A81612` | `#A81612` | Pie de tarjeta de concepto en hover claro |
 | `--surface` | `#17171A` | `#FBFAF6` | Tarjetas, bloque de síntesis |
 | `--surface-2` | `#1E1E22` | `#EEECE5` | Hover y relleno secundario |
 | `--text` | `#F2F1EC` | `#131315` | Texto principal |
@@ -1506,8 +1506,10 @@ lectura, no una lámina proyectada.
 Regla de color: el rojo de marca (`#E52421`) es el único acento. `--accent` se
 usa en rellenos y la palabra «dato» del hero (texto grande). Para texto pequeño
 se usa `--accent-text`, que cumple AA. `--nav-red` es un rojo oscuro reservado
-para el fondo translúcido de la barra con scroll; no se usa en texto ni en
-superficies opacas. No se introducen terracotas, naranjas ni rojos alternativos.
+al pie de las tarjetas de concepto en hover sobre tema claro, donde
+`--accent-text` no alcanza contraste; no se usa en la barra, en texto corrido
+ni en superficies opacas. No se introducen terracotas, naranjas ni rojos
+alternativos.
 
 `--header-h` es la altura real de la barra, no una aproximación: 20 px de
 padding del `header` + 10/10 px del `.header-inner` + 32 px de logo en
@@ -1555,11 +1557,15 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
   arriba en escritorio y 16 px en móvil para que no quede pegado al borde.
 - Al bajar (`scrollY > 8`) el header recibe `.is-scrolled` y se convierte en
   píldora: ancho **80 %** con tope de **850 px** (84 % a ≤360 px, 94 % a
-  ≤340 px), fondo
-  `color-mix(--nav-red 75%, transparent)`, `backdrop-filter: blur(16px)`, logo
-  a `.94` y navegación en blanco. **Sin sombra**: el rojo translúcido ya separa
-  la barra del contenido. La transición dura 400 ms para el ancho y 300 ms para
+  ≤340 px), fondo `color-mix(in srgb, var(--bg) 58%, transparent)` y
+  `backdrop-filter: blur(18px) saturate(140%)`; el logo baja a `.94`. **Sin
+  sombra y sin rojo**: la barra es casi transparente y deja leer el contenido
+  que pasa por debajo. La transición dura 400 ms para el ancho y 300 ms para
   el fondo, con `cubic-bezier(.22, 1, .36, 1)`.
+- Logo y navegación conservan los colores del tema en ambos estados. Con
+  scroll no se fuerza blanco: en oscuro se ve `logo-white.png` y en claro
+  `logo-black.png`; «Ver datos» mantiene su fondo translúcido de `--text` al
+  8 %.
 - Ancho máximo en reposo **1080 px**, radio **12 px**, padding `10px 18px` en
   escritorio y `8px 16px` en móvil. No ocupa todo el ancho y no lleva línea
   inferior.
@@ -1568,10 +1574,10 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
   `10px 18px`. El texto va en `--text`, no en `--muted`. En móvil el padding
   baja a `9px 14px` (`9px 12px` a ≤400 px); a ≤400 px el `gap` del header se
   reduce a 8 px para que el botón nunca parta el texto.
-- **Hover sin scroll:** fondo `--accent` y texto blanco. Con scroll, fondo
-  blanco al 14 % y texto blanco; el hover sube al 24 %. El foco de teclado usa
-  el outline global de 2 px en `--focus`, blanco sobre la barra roja y sobre
-  el hover rojo.
+- **Hover:** el botón parte de `color-mix(in srgb, var(--text) 8%,
+  transparent)` y al pasar el mouse se llena de `--accent` con texto blanco,
+  con o sin scroll. El foco de teclado usa el outline global de 2 px en
+  `--focus`.
 - El wordmark usa los PNG canónicos `logo-white.png` y `logo-black.png`. La
   «I» antes de «CO» vive en el asset: no se simula con CSS ni se sustituye por
   texto. Si se cambia el wordmark, se corrige el PNG y se reconstruye.
@@ -1629,12 +1635,11 @@ deja fuera». Es decorativo (un `<ol>`, no enlaces).
 ### 14.6 Conceptos de pensamiento crítico
 
 Después de «Del relato al dato» entra una sección de lectura, no de catálogo.
-Explica el ecosistema que sostiene el método con cuatro piezas y un glosario.
-Sin ejemplos: solo definición y función.
+Explica el ecosistema que sostiene el método con cuatro piezas y un panel de
+términos. Sin ejemplos y sin copy introductorio: solo definición y función.
 
-- Encabezado en dos columnas (1 a ≤760 px): `h2` «Pensamiento crítico» a la
-  izquierda y una bajada de una línea a la derecha («Cuatro piezas explican
-  cómo procesamos la información y cómo nos defendemos»). Alineadas al pie.
+- Encabezado centrado: `h2` «Pensamiento crítico», sin bajada ni eyebrow. El
+  título es lo único que abre la sección.
 - Cuatro tarjetas en una fila (2×2 a ≤1000 px, 1 columna a ≤760 px):
   **Epistemología**, **Sesgos cognitivos**, **Posverdad** y **Educación
   mediática**. Fondo `--surface`, radio 14 px, padding 24 px y altura mínima
@@ -1648,9 +1653,9 @@ Sin ejemplos: solo definición y función.
   `--surface-2`.
 - A ≤760 px la tarjeta se vuelve una fila: número en una columna de 40 px y
   texto a la derecha; sin altura mínima ni desplazamiento en hover.
-- Glosario en un panel `--surface` con radio 14 px y padding
-  `clamp(24px, 3vw, 34px)`. Encabezado `h3` «Glosario» en `--muted` y seis
-  términos en tres columnas (2 a ≤1000 px, 1 a ≤380 px): cámaras de eco,
+- Panel de términos en `--surface` con radio 14 px y padding
+  `clamp(24px, 3vw, 34px)`. Sin encabezado: el panel arranca directo en los
+  seis términos en tres columnas (2 a ≤1000 px, 1 a ≤380 px): cámaras de eco,
   infodemia, falacias lógicas, navaja de Hanlon, Dunning-Kruger e inoculación.
   Término en `dt` de .94 rem y definición breve en `dd` de .86 rem.
 - Sin iconos: la jerarquía es número, título, definición y papel. La sección

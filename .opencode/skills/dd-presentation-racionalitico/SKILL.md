@@ -349,10 +349,10 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     índice es un catálogo minimalista. El hero ocupa el viewport y contiene el
     titular, la bajada y el método en tres círculos —Medir, Comparar,
     Verificar—; después va «Del relato al dato.» con su gráfico vectorial y,
-    a continuación, la sección «Pensamiento crítico»: cuatro conceptos en
-    tarjetas (epistemología, sesgos cognitivos, posverdad y educación
-    mediática) con su papel —reglas, falla, entorno, defensa— y un glosario de
-    seis términos, sin iconos ni ejemplos. Los decks
+    a continuación, la sección «Pensamiento crítico»: título centrado y
+    cuatro conceptos en tarjetas (epistemología, sesgos cognitivos, posverdad y
+    educación mediática) con su papel —reglas, falla, entorno, defensa— y un
+    panel sin encabezado con seis términos, sin iconos ni ejemplos. Los decks
     van después, sin encabezados de grupo: la primera tarjeta es destacada a
     ancho completo y el resto en rejilla de tres columnas. La
     tarjeta no lleva borde ni flecha: su fondo es distinto al del body, con
@@ -365,10 +365,12 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     muestra si hay emisión publicada o prevista. La cabecera es una barra
     flotante de 1080 px, con radio 12, sin línea y transparente en el tope;
     deja 20 px arriba en escritorio y 16 px en móvil. Al bajar se reduce a
-    80 % (tope 850 px), toma `--nav-red` al 75 % con blur de 16 px, sin
-    resplandor, y la navegación pasa a blanco. La navegación es un botón
-    «Ver datos» sin borde, con fondo translúcido y padding 10×18 px; en hover
-    sin scroll se llena de rojo, y el foco de teclado es visible. El ancla usa
+    80 % (tope 850 px) y se vuelve casi transparente:
+    `color-mix(in srgb, var(--bg) 58%, transparent)` con
+    `blur(18px) saturate(140%)`, sin sombra y sin rojo; logo y navegación
+    conservan los colores del tema. La navegación es un botón «Ver datos» sin
+    borde, con fondo translúcido y padding 10×18 px; en hover se llena de rojo
+    y el foco de teclado es visible. El ancla usa
     `scroll-padding-top: 84px` para que la barra no corte el contenido. El
     método vive dentro del hero: círculos sin borde, fondo
     `color-mix(text 6%)`, hover que solo invierte el círculo a rojo (el título

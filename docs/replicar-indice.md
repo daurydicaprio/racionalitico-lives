@@ -24,7 +24,8 @@ assets/thumbs/*.webp            # solo si vas a reutilizar las tarjetas
 1. **Colores.** En el `<style>` del HTML, bloque `:root` y
    `html[data-theme="light"]`:
    - `--accent` y `--accent-text`: el rojo de marca del proyecto destino.
-   - `--nav-red`: el tono oscuro de la barra con scroll (se usa al 75 %).
+   - `--nav-red`: rojo oscuro para el pie de las tarjetas de concepto en hover
+     claro; no tiñe la barra.
    - `--hero` y `--hero-glow`: la banda del hero y su resplandor.
    - `--bg`, `--surface`, `--text`, `--muted`, `--line`: la paleta base.
    - `--header-h`: el alto real de la barra (74 px escritorio, 64 px móvil).
@@ -38,12 +39,13 @@ assets/thumbs/*.webp            # solo si vas a reutilizar las tarjetas
 4. **Sección «Del relato al dato».** El bloque de texto y el SVG. El método ya
    no va aquí: si el proyecto no tiene método, elimina el `<ol class="method">`
    del hero completo; no dejes círculos vacíos.
-5. **Sección «Pensamiento crítico».** Cuatro conceptos en tarjetas
-   (epistemología, sesgos cognitivos, posverdad, educación mediática), cada
-   uno con un número, una definición breve y su papel: reglas, falla, entorno,
-   defensa. Debajo, un glosario en panel con seis términos. Si el proyecto no
-   necesita la sección, elimínala entera; no dejes el encabezado solo. No
-   añadas ejemplos ni iconos: el esquema es número, definición y función.
+5. **Sección «Pensamiento crítico».** Título centrado y cuatro conceptos en
+   tarjetas (epistemología, sesgos cognitivos, posverdad, educación mediática),
+   cada uno con un número, una definición breve y su papel: reglas, falla,
+   entorno, defensa. Debajo, un panel sin encabezado con seis términos. Si el
+   proyecto no necesita la sección, elimínala entera; no dejes el encabezado
+   solo. No añadas copy introductorio, ejemplos ni iconos: el esquema es
+   número, definición y función.
 6. **Navegación.** El enlace dice «Ver datos», apunta a `#decks` y es un botón
    de fondo translúcido, sin borde, con padding `10px 18px`; en hover sin
    scroll se llena de rojo y el foco de teclado es visible. Si el destino usa
@@ -108,16 +110,17 @@ Abre `public/index.html` y comprueba:
       barra está integrada arriba.
 - [ ] Al entrar solo se ve el hero, con el método dentro; el catálogo empieza
       debajo del pliegue.
-- [ ] Al hacer scroll la barra se reduce a ~80 %, toma el rojo oscuro al 75 %
-      con blur y **sin resplandor**; el texto pasa a blanco.
+- [ ] Al hacer scroll la barra se reduce a ~80 % y se vuelve casi
+      transparente con blur, **sin rojo y sin resplandor**; logo y navegación
+      conservan los colores del tema.
 - [ ] Sin scroll, «Ver datos» se llena de rojo al pasar el mouse y muestra foco
       de teclado; a 320 px el texto no se parte.
 - [ ] El círculo del método crece e invierte a rojo con el mouse y con teclado;
       el título no cambia de color.
 - [ ] «dato» es lo único en rojo del titular.
-- [ ] La sección «Pensamiento crítico» muestra 4 tarjetas con número,
-      definición y papel, más un glosario de 6 términos, sin iconos ni
-      ejemplos.
+- [ ] La sección «Pensamiento crítico» muestra el título centrado y 4 tarjetas
+      con número, definición y papel, más un panel sin encabezado con 6
+      términos, sin copy introductorio, iconos ni ejemplos.
 - [ ] A 1366×768, 1920×1080 y 390 px no hay overflow ni texto bajo 12 px.
 - [ ] Claro y oscuro conservan contraste.
 - [ ] `prefers-reduced-motion` deja todo quieto.
