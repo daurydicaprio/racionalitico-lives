@@ -991,3 +991,26 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `scripts/build-site.mjs`; `assets/brand/logo-white.png`,
   `logo-black.png`, `logo.png`; `references/design-system.md` §14.1 y §14.3;
   esta bitácora.
+
+## 2026-12-07 — Iconos en Pensamiento crítico y CTA sin borde
+
+- **Cambio:** el botón «Ver datos» pierde la flecha y el borde; pasa a fondo
+  translúcido `color-mix(text 8%)`, padding `10px 18px` y hover con relleno
+  `--accent` y texto blanco. La sección «Pensamiento crítico» gana un icono
+  lineal por concepto: 24 px en un círculo de 48 px para los cuatro
+  principales y 15 px en un círculo de 28 px para los seis relacionados. Los
+  iconos salen de Lucide/Tabler vía Iconify, con trazo 1.6 y `currentColor`.
+  Hover: el círculo se llena de rojo y el icono pasa a blanco; el título no
+  cambia.
+- **Motivo:** el CTA con borde y flecha se sentía más “formulario” que acción
+  del hero. La sección de conceptos era correcta pero plana: los iconos le dan
+  un punto de entrada visual sin añadir texto ni tarjetas.
+- **Regla:** el CTA del hero es un botón de fondo, no de borde, y no lleva
+  icono. Los iconos de concepto son decorativos (`aria-hidden`) y no sustituyen
+  el título. El hover solo mueve/colorea el icono. Los iconos mantienen el
+  mismo trazo y tamaño óptico que el método.
+- **Consecuencia:** `build-site.mjs` gana `CONCEPT_ICONS`, `conceptIcon()` y
+  los estilos `.concept-icon` / `.related-icon`; el nav vuelve a 10×18 px sin
+  borde, así que la barra conserva sus 74/64 px.
+- **Archivos:** `scripts/build-site.mjs`; `references/design-system.md` §14.3
+  y §14.6; `SKILL.md` regla 34; `docs/replicar-indice.md`; esta bitácora.

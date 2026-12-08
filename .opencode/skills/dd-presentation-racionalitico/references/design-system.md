@@ -1563,16 +1563,15 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
 - Ancho máximo en reposo **1080 px**, radio **12 px**, padding `10px 18px` en
   escritorio y `8px 16px` en móvil. No ocupa todo el ancho y no lleva línea
   inferior.
-- La navegación es un botón de acción, «Ver datos», con borde sutil
-  (`--line-strong`), radio 8 px, padding `9px 16px` y flecha descendente de
-  14 px. El texto va en `--text`, no en `--muted`, para que se lea como acción.
-  En móvil el padding baja a `8px 10px` y la flecha a 13 px; a ≤400 px el
-  `gap` del header se reduce a 8 px para que el botón nunca parta el texto.
-- **Hover sin scroll:** texto `--accent-text`, borde rojizo y fondo
-  `color-mix(--accent 12%, transparent)`; la flecha baja 2 px. Con scroll,
-  texto blanco, borde blanco al 34 % y fondo blanco al 6 %; el hover sube al
-  16 %. El foco de teclado usa el outline global de 2 px en `--focus` (blanco
-  sobre la barra roja).
+- La navegación es un botón de acción, «Ver datos», sin borde: fondo
+  `color-mix(in srgb, var(--text) 8%, transparent)`, radio 8 px y padding
+  `10px 18px`. El texto va en `--text`, no en `--muted`. En móvil el padding
+  baja a `9px 14px` (`9px 12px` a ≤400 px); a ≤400 px el `gap` del header se
+  reduce a 8 px para que el botón nunca parta el texto.
+- **Hover sin scroll:** fondo `--accent` y texto blanco. Con scroll, fondo
+  blanco al 14 % y texto blanco; el hover sube al 24 %. El foco de teclado usa
+  el outline global de 2 px en `--focus`, blanco sobre la barra roja y sobre
+  el hover rojo.
 - El wordmark usa los PNG canónicos `logo-white.png` y `logo-black.png`. La
   «I» antes de «CO» vive en el asset: no se simula con CSS ni se sustituye por
   texto. Si se cambia el wordmark, se corrige el PNG y se reconstruye.
@@ -1637,9 +1636,14 @@ y seis términos relacionados. Sin ejemplos: solo definición y función.
   («Cuatro ideas explican cómo procesamos la información, por qué fallamos y
   cómo defendernos»). Sin kicker ni etiqueta.
 - Cuatro conceptos en rejilla **2×2** (1 columna a ≤760 px): **Epistemología**,
-  **Sesgos cognitivos**, **Posverdad** y **Educación mediática**. Cada uno lleva
-  un número (`01`–`04`) en `--accent-text` de .78 rem, título de 1.12 rem y
-  definición de .95 rem en `--muted`. El número ordena, no decora.
+  **Sesgos cognitivos**, **Posverdad** y **Educación mediática**. Cada uno abre
+  con un icono lineal de 24 px dentro de un círculo de 48 px
+  (`color-mix(--accent 12%, transparent)`, icono en `--accent-text`) y el
+  número (`01`–`04`) al lado, en `--accent-text` de .78 rem. Título de
+  1.12 rem y definición de .95 rem en `--muted`. El número ordena, no decora.
+  Hover: el círculo se llena de `--accent`, el icono pasa a blanco y sube 2 px;
+  el título no cambia. Los iconos son decorativos (`aria-hidden`) y vienen de
+  Lucide/Tabler vía Iconify.
 - Bloque de síntesis a ancho completo, fondo `--surface`, radio 14 px y
   padding `clamp(28px, 3.5vw, 44px)`: «La epistemología fija las reglas. Los
   sesgos son la falla. La posverdad es el entorno. La educación mediática es la
@@ -1648,7 +1652,8 @@ y seis términos relacionados. Sin ejemplos: solo definición y función.
   columnas** (2 a ≤1000 px, 1 a ≤760 px): cámaras de eco y burbujas de filtro,
   infodemia, falacias lógicas, navaja de Hanlon, efecto Dunning-Kruger e
   inoculación psicológica. Término en `dt` de .98 rem; definición en `dd` de
-  .9 rem.
+  .9 rem. Cada término lleva un icono de 15 px en un círculo de 28 px; la
+  definición se alinea con el texto (38 px de sangría).
 - La sección no compite con las tarjetas: no lleva fondo propio ni tarjetas
   individuales; la jerarquía es tamaño, peso y espacio.
 

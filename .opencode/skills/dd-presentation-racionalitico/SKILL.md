@@ -350,8 +350,9 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     titular, la bajada y el método en tres círculos —Medir, Comparar,
     Verificar—; después va «Del relato al dato.» con su gráfico vectorial y,
     a continuación, la sección «Pensamiento crítico»: cuatro conceptos
-    (epistemología, sesgos cognitivos, posverdad y educación mediática), una
-    frase de síntesis y seis conceptos relacionados, sin ejemplos. Los decks
+    (epistemología, sesgos cognitivos, posverdad y educación mediática) con
+    iconos lineales, una frase de síntesis y seis conceptos relacionados,
+    también con iconos, sin ejemplos. Los decks
     van después, sin encabezados de grupo: la primera tarjeta es destacada a
     ancho completo y el resto en rejilla de tres columnas. La
     tarjeta no lleva borde ni flecha: su fondo es distinto al del body, con
@@ -366,10 +367,10 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     deja 20 px arriba en escritorio y 16 px en móvil. Al bajar se reduce a
     80 % (tope 850 px), toma `--nav-red` al 75 % con blur de 16 px, sin
     resplandor, y la navegación pasa a blanco. La navegación es un botón
-    «Ver datos» con borde sutil, padding 9×16 px y flecha descendente; en
-    hover sin scroll se tiñe de rojo, y el foco de teclado es visible. El
-    ancla usa `scroll-padding-top: 84px` para que la barra no corte el
-    contenido. El método vive dentro del hero: círculos sin borde, fondo
+    «Ver datos» sin borde, con fondo translúcido y padding 10×18 px; en hover
+    sin scroll se llena de rojo, y el foco de teclado es visible. El ancla usa
+    `scroll-padding-top: 84px` para que la barra no corte el contenido. El
+    método vive dentro del hero: círculos sin borde, fondo
     `color-mix(text 6%)`, hover que solo invierte el círculo a rojo (el título
     no cambia). El ritmo vertical y los componentes del índice se documentan
     en `references/design-system.md` §14.
