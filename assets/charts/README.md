@@ -12,6 +12,8 @@ sistema.
 | `donut.svg` | Dona 97/3 | `donut` (preferido) |
 | `timeline.svg` | 4 hitos | `timeline` (preferido) |
 | `waterfall.svg` | Base + 2 deltas + total | `waterfall` (preferido) |
+| `figures.svg` | Dos siluetas a escala | `figures` (preferido) |
+| `growth.svg` | Cono con áreas honestas | `growth` (preferido) |
 | `kpi-strip.svg` | 3 cifras | `metrics` (preferido) |
 
 ## Reglas

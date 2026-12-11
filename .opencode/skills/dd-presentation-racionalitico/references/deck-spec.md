@@ -517,6 +517,10 @@ desactive con `accent: false` / `ring: false`.
 }
 ```
 
+Con `"mode": "axis"` el timeline usa un eje continuo: `from` y `to` fijan los
+extremos, `ticks` rotula la escala y cada `event.at` es su posición numérica
+(año o valor). La posición del hito es la fecha, no un reparto igual.
+
 ### 3.10 `line`
 
 Serie de línea. Acepta tres formatos de datos:
@@ -537,6 +541,10 @@ Serie de línea. Acepta tres formatos de datos:
 - `dashed: true` en una serie; `showValues: true` para rotular todos sus puntos.
 - `min`/`max` opcionales; `zeroLine: true` fuerza incluir el cero.
 - `threshold`: número u `{ "value": 30, "label": "meta" }` → línea roja punteada.
+- `thresholds`: `[{ "value": 50, "label": "50 %" }]` → varios umbrales; el
+  rótulo va sobre el extremo izquierdo.
+- `edgeLabels: true` rotula solo el primer y el último punto en tamaño titular;
+  `startCaption` / `endCaption` añaden una línea bajo cada extremo.
 - `bands`: `[{ "from": 2, "to": 5, "label": "sequía", "opacity": 0.08 }]`.
 - `events`: `[{ "index": 4, "label": "FEB 2022", "date": "reapertura" }]` →
   línea vertical y rótulo bajo el eje.
@@ -782,7 +790,8 @@ Dos modos:
   `empty: true` completa hasta `group.max` con puntos en contorno.
   `group.loop: true` deja los puntos llenos de ese grupo en glaseado.
 - **Waffle** (`"mode": "waffle"`): 100 celdas; cada `segment.value` es el número
-  de celdas. Ideal para “de cada 100”.
+  de celdas. Ideal para “de cada 100”. `glyph: "window"` dibuja una ventana en
+  cada celda y engrandece el waffle a 18–26 px.
 
 ```json
 {
@@ -883,6 +892,98 @@ neutraliza. Sirve para “qué compone esto”, de arriba hacia abajo.
       { "label": "Pérdidas y subsidio", "note": "12%", "tone": "base" }
     ],
     "note": "La capa roja es la que paga el Estado."
+  }
+}
+```
+
+### 3.24 `figures`
+
+Dos o tres siluetas dibujadas a la misma escala; la altura es el dato. `shape`:
+`tower`, `arch` o `block`. `year` va bajo la línea de base; `facts` añade hasta
+dos líneas de apoyo. `aside` es una ficha lateral con 2–3 filas numeradas
+(`label` + `detail`). El bloque gráfico se mantiene en 470–520 px y la ficha a
+20–32 px para que se lean juntos.
+
+```json
+{
+  "type": "figures",
+  "copy": {
+    "title": "Dos torres, dos escalas.",
+    "unit": "pisos",
+    "items": [
+      { "label": "Empire State", "value": 100, "display": "100", "year": "1931", "shape": "tower" },
+      { "label": "Salesforce Tower", "value": 61, "display": "61", "year": "2018", "shape": "arch", "accent": true }
+    ],
+    "aside": {
+      "title": "El flujo no aguanta.",
+      "rows": [{ "label": "Pagan tarde", "detail": "90 días de espera" }]
+    }
+  }
+}
+```
+
+### 3.25 `steps`
+
+Escalera de proceso. 4–6 pasos; la altura es ordinal, no magnitud, y el pie debe
+declararlo. El último paso va en acento salvo `accentLast: false`. Cada paso
+acepta `num`, `label`, `value` (cifra grande) y `detail`.
+
+```json
+{
+  "type": "steps",
+  "copy": {
+    "title": "De la compra a la tarifa.",
+    "steps": [
+      { "label": "Compra", "value": "15.82¢", "detail": "por kWh comprado" },
+      { "label": "Pérdidas", "value": "39.2%", "detail": "de lo comprado no se factura" }
+    ]
+  }
+}
+```
+
+### 3.26 `growth`
+
+Cono de crecimiento entre dos valores. El lado de cada cuadrado crece con
+`√(valor)` para que el área sea honesta. `from`/`to` aceptan `value`, `display` y
+`caption`; `periodLabel` rotula el tramo. Si el cuadrado final supera el alto, se
+reduce el inicial y se conserva la razón. El pie declara la razón salvo
+`scale: false`.
+
+```json
+{
+  "type": "growth",
+  "copy": {
+    "title": "El gasto diario se multiplicó por cien.",
+    "from": { "value": 500, "display": "RD$500", "caption": "por día" },
+    "to": { "value": 50000, "display": "RD$50,000", "caption": "por día" },
+    "periodLabel": "4 MESES"
+  }
+}
+```
+
+### 3.27 `plan`
+
+Proyección por etapas. 3–6 etapas con `year`, `label` y `detail`; la altura es
+una secuencia, no una magnitud. `allocation` añade una barra de reparto con 2–4
+segmentos (`label`, `value`, `display`, `tone`). El total se escribe en la
+etiqueta o en `note`.
+
+```json
+{
+  "type": "plan",
+  "copy": {
+    "title": "Treinta meses para tener caja positiva.",
+    "stages": [
+      { "year": "2026", "label": "Piloto", "detail": "Validación con clientes" },
+      { "year": "2027", "label": "Ventas", "detail": "Primer equipo comercial" }
+    ],
+    "allocation": {
+      "label": "Uso de los RD$5M",
+      "segments": [
+        { "label": "Producto", "value": 55, "tone": "accent" },
+        { "label": "Ventas", "value": 30, "tone": "muted" }
+      ]
+    }
   }
 }
 ```

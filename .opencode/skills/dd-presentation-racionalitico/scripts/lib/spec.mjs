@@ -34,6 +34,10 @@ export const SLIDE_TYPES = [
   'stack',
   'donut',
   'circles',
+  'figures',
+  'steps',
+  'growth',
+  'plan',
   'toy',
   'closing',
   'sources',
@@ -303,6 +307,10 @@ export function copySummary(slide) {
     case 'stack':
     case 'donut':
     case 'circles':
+    case 'figures':
+    case 'steps':
+    case 'growth':
+    case 'plan':
       return [c.title, c.sub].filter(Boolean).join(' · ');
     case 'closing':
       return [c.sub, specFooterFallback(c)].filter(Boolean).join(' · ');

@@ -177,9 +177,9 @@
 - **Objetivo:** Agrupar los renderers por función narrativa, no por capricho visual.
 - **Titular:** Los tipos de lámina
 - **Columnas:** Familia · Para qué sirve
-- **Filas:** 4
-- **Datos:** Cuatro familias: apertura, dato, gráfico y cierre.
-- **Visual:** Tabla de dos columnas y cuatro filas.
+- **Filas:** 5
+- **Datos:** Cinco familias: apertura, dato, gráfico, proceso y cierre.
+- **Visual:** Tabla de dos columnas y cinco filas.
 - **Animación:** Tabla entra completa.
 - **Fuente:** `RACIONALITICO-REPO`
 - **Footnote:** El catálogo completo y sus campos viven en deck-spec.md.

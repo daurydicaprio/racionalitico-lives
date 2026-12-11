@@ -160,6 +160,9 @@ casos.
 
 - 4+ puntos. `pulse: true` es el único bucle.
 - Máximo 3 series; tonos `text`, `muted`, `accent`, `faint`.
+- Para dos o tres umbrales: `thresholds: [{ "value": 50, "label": "50 %" }]`.
+- Para rotular solo los extremos: `edgeLabels: true` + `startCaption` y
+  `endCaption`. El resto de los valores se calla.
 
 ### 4.4 Dona — `donut`
 
@@ -220,6 +223,9 @@ casos.
 ```
 
 - Máximo 6 hitos; el último lleva anillo salvo `ring: false`.
+- Para ubicar fechas en un eje continuo: `mode: "axis"` con `from`, `to`,
+  `ticks` y `events[].at`. La posición del hito es su fecha; el eje puede
+  rotular cada año y el hito no tiene que caer sobre la marca.
 
 ### 4.7 KPI — `metrics`
 
@@ -269,6 +275,133 @@ casos.
 
 - La última línea va en rojo (`accentLast` por defecto).
 - Es la forma canónica del Método (03) y de la prescripción de cierre.
+
+### 4.10 Siluetas a escala — `figures`
+
+**Pregunta:** ¿cuánto ocupa cada cosa en la misma escala física?
+
+```json
+{
+  "type": "figures",
+  "copy": {
+    "title": "Dos torres, dos escalas.",
+    "unit": "pisos",
+    "items": [
+      { "label": "A", "value": 100, "display": "100", "year": "1931", "shape": "tower",
+        "facts": ["Costo RD$472M", "Listo en ~1 año"] },
+      { "label": "B", "value": 61, "display": "61", "year": "2018", "shape": "arch",
+        "accent": true, "facts": ["Costo RD$1.4B", "Listo en ~6 años"] }
+    ],
+    "aside": {
+      "title": "El flujo no aguanta.",
+      "rows": [{ "label": "Pagan tarde", "detail": "90 días de espera" }]
+    }
+  }
+}
+```
+
+- Dos o tres siluetas; todas comparten escala y línea de base.
+- `shape`: `tower`, `arch` o `block`; la altura es el dato.
+- `aside` es opcional: 2–3 filas numeradas para probar la tesis.
+- El bloque gráfico usa 470–520 px y la ficha lateral queda a 20–32 px.
+- La animación es una subida (`scaleY`) desde la base; nunca un trazo
+  incompleto.
+
+### 4.11 Cono de crecimiento — `growth`
+
+**Pregunta:** ¿cuánto creció una cifra y cuánto pesa el salto?
+
+```json
+{
+  "type": "growth",
+  "copy": {
+    "title": "El gasto diario se multiplicó por cien.",
+    "from": { "value": 500, "display": "RD$500", "caption": "por día" },
+    "to": { "value": 50000, "display": "RD$50,000", "caption": "por día" },
+    "periodLabel": "4 MESES"
+  }
+}
+```
+
+- Un solo salto por lámina; el área del cuadrado representa el valor.
+- El lado crece con `√(v2/v1)`; si el cuadrado final supera el alto, se reduce
+  el inicial y se conserva la razón.
+- El pie declara la razón (`Áreas a escala · ×100`) salvo `scale: false`.
+
+### 4.12 Escalera de proceso — `steps`
+
+**Pregunta:** ¿qué pasos ordenan un proceso?
+
+```json
+{
+  "type": "steps",
+  "copy": {
+    "title": "Cinco preguntas antes de creer una cifra.",
+    "steps": [
+      { "label": "Fuente", "detail": "¿Quién lo dice y con qué método?" },
+      { "label": "Unidad", "detail": "¿Pesos, dólares o millones?" }
+    ]
+  }
+}
+```
+
+- 4–6 pasos; el último en acento salvo `accentLast: false`.
+- La altura es ordinal: el pie lo declara (“alturas = secuencia, no magnitud”).
+- `value` es opcional: una cifra grande dentro del paso, con `detail` debajo.
+
+### 4.13 Proyección por etapas — `plan`
+
+**Pregunta:** ¿cómo se llega a la meta por etapas y a qué costo?
+
+```json
+{
+  "type": "plan",
+  "copy": {
+    "title": "Treinta meses para tener caja positiva.",
+    "stages": [
+      { "year": "2026", "label": "Piloto", "detail": "Validación con clientes" },
+      { "year": "2027", "label": "Ventas", "detail": "Primer equipo comercial" }
+    ],
+    "allocation": {
+      "label": "Uso de los RD$5M",
+      "segments": [
+        { "label": "Producto", "value": 55, "tone": "accent" },
+        { "label": "Ventas", "value": 30, "tone": "muted" },
+        { "label": "Operaciones", "value": 15, "tone": "faint" }
+      ]
+    }
+  }
+}
+```
+
+- 3–6 etapas; la altura es secuencia, no magnitud.
+- `allocation` reparte el monto o el uso en 2–4 segmentos; declara el total en
+  la etiqueta.
+
+### 4.14 Waffle con glifo — `dots`
+
+**Pregunta:** ¿de cada 100, cuántos caen en cada grupo?
+
+```json
+{
+  "type": "dots",
+  "copy": {
+    "title": "Casi la mitad no ha empezado.",
+    "mode": "waffle",
+    "glyph": "window",
+    "segments": [
+      { "label": "implementando", "value": 21, "tone": "text" },
+      { "label": "no ha comenzado", "value": 49, "tone": "accent" },
+      { "label": "en proceso", "value": 30, "tone": "faint" }
+    ]
+  }
+}
+```
+
+- 100 celdas exactas; `glyph: "window"` dibuja una ventana y da textura de
+  ledger.
+- Las celdas del waffle crecen a 18–26 px; no se confunden con los puntos de
+  unidad.
 
 ---
 
@@ -385,6 +518,8 @@ patrón se repite, se convierte en renderer.
 | `donut.svg` | Dona 97/3 |
 | `timeline.svg` | 4 hitos |
 | `waterfall.svg` | Base + 2 deltas + total |
+| `figures.svg` | Dos siluetas a escala |
+| `growth.svg` | Cono con áreas honestas |
 | `kpi-strip.svg` | 3 cifras |
 
 Cada plantilla usa `var(--…)` con fallback para que se vea incluso fuera del

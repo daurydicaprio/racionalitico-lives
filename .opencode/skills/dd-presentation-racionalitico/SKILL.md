@@ -140,7 +140,7 @@ deudas conocidas; si el deck cambia, actualiza las referencias y el guion.
 | `references/titles.md` | Reglas de voz y títulos llanos. | Antes de escribir o corregir un titular. |
 | `assets/shared/map-la-espanola.svg` | Mapa base reutilizable de La Española (640×360), sin flechas. | Lámina de contexto geográfico. |
 | `assets/shared/map-la-espanola-choques.svg` | Capa opcional de choques externos (4 flechas + etiquetas) sobre el mapa base. | Solo cuando las flechas explican el argumento (001, lámina 12). |
-| `assets/charts/` | Plantillas SVG de barras, línea, dona, timeline y cascada con tokens y clases de animación. | Para una figura `raw` que no justifica un renderer nuevo. |
+| `assets/charts/` | Plantillas SVG de barras, línea, dona, timeline, cascada, siluetas y cono con tokens y clases de animación. | Para una figura `raw` que no justifica un renderer nuevo. |
 | `assets/icons/` | 30 iconos de línea 24×24 con manifiesto, sprite y preview. | Para acompañar etiquetas, datos y tarjetas sin ilustraciones. |
 | `assets/thumbs/` | Miniaturas WebP de la primera lámina de cada deck. | Alimentan las tarjetas del índice. Se versionan. |
 | `package.json` (raíz) | Atajos `npm run decks/deck:*/repo:check/title:audit/icons:build/thumbs:build/site:build`. | Para ejecutar el pipeline. |
@@ -721,6 +721,9 @@ costas); ver `plan.md`, Fase 9.
   final de cada gráfico, bucle sutil, `A` y reduced motion.
 - Servir en vivo con `Cache-Control: no-store`; para iPad usar LAN/Tailscale,
   no `file://`.
+- **Swipe:** un dedo, ≤ 900 ms, ≥ 48 px horizontales y dominancia 1.4 sobre el
+  vertical. Avanza o retrocede una lámina, no revela el chrome y se ignora con
+  el modal abierto. Un tap sí revela el chrome.
 - Checker del canónico: `npm run deck:check -- 001`.
 
 ## 10. Checklist de verificación
@@ -731,6 +734,8 @@ costas); ver `plan.md`, Fase 9.
 - [ ] `npm run legibility:audit -- 00X --strict` en 0 (incluye SVG).
 - [ ] `npm run deck:qa -- 00X` sin overflow a 1366×768 y 1920×1080, light y dark.
 - [ ] Las láminas se alcanzan con flechas **y** con su tecla, sin usar `T/B/F/M/A`.
+- [ ] El swipe cambia una lámina por gesto en táctil, sin revelar el chrome, y
+      un tap sí lo revela.
 - [ ] Contador correcto en la primera y la última (`01 / NN`, `NN / NN`).
 - [ ] Esqueleto obligatorio: portada, tesis, método, Toy' Jalto (`¬` y `§`),
       posverdad (`j`), prescripción, cierre con el wordmark `RACIONALÍTICO`, y
@@ -777,7 +782,8 @@ costas); ver `plan.md`, Fase 9.
 
 Detalle y fixes en `references/audit.md`.
 
-- En táctil la UI es inalcanzable (solo se revela con `mousemove`); no hay swipe.
+- En táctil la UI se revela con un tap y el swipe cambia de lámina; los botones
+  siguen ocultos mientras el chrome está oculto.
 - Inter / JetBrains Mono no se cargan (solo fallback del sistema).
 - Sin hash/deep-link, `localStorage`, print/PDF ni notas del orador.
 - Conciliar alcance de `~RD$160–170B` vs `RD$98.1B` / `RD$118–121B`

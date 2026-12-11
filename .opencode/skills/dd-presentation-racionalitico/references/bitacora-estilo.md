@@ -1063,6 +1063,71 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `references/design-system.md` §14.1, §14.3 y §14.6; `SKILL.md` regla 34;
   `docs/replicar-indice.md`; esta bitácora.
 
+## 2026-12-08 — Siete patrones nuevos en la bóveda de gráficos
+
+- **Cambio:** se formalizan siete patrones que se validaron en preview:
+  siluetas a escala (`figures`), escalera de proceso (`steps`), cono de
+  crecimiento (`growth`), proyección por etapas (`plan`), waffle con glifo de
+  ventana (`dots` + `glyph: "window"`), línea con varios umbrales y extremos
+  rotulados (`line` + `thresholds`/`edgeLabels`) y timeline con eje
+  proporcional (`timeline` + `mode: "axis"`). Todos viven en renderers reales,
+  no en `raw`.
+- **Motivo:** eran composiciones que se repetían y se resolvían copiando SVG.
+  Al convertirlas en tipos, el build resuelve escala, animación, legibilidad y
+  QA, y el deck.json vuelve a ser la fuente de verdad.
+- **Regla:** `growth` mantiene el área honesta: el lado crece con √(valor) y,
+  si el cuadrado final excede el alto, se reduce el inicial para conservar la
+  razón. `figures` comparte escala y línea de base; la ficha lateral queda a
+  20–32 px del bloque gráfico. `steps` y `plan` usan altura ordinal y el pie lo
+  declara. El waffle con glifo crece a 18–26 px. Un solo acento rojo; sin
+  degradados, sombras ni kickers.
+- **Consecuencia:** el CSS nuevo vive en el deck canónico 001 (el shell de los
+  decks generados); los decks publicados no cambian hasta reconstruirse. La
+  animación de las siluetas es una subida (`scaleY`) desde la base: el trazo
+  con `stroke-dasharray` se rompía bajo escala no uniforme con
+  `non-scaling-stroke`.
+- **Archivos:** `scripts/lib/renderers.mjs`; `scripts/lib/spec.mjs`;
+  `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `references/chart-library.md`; `references/visual-library.md`;
+  `references/deck-spec.md`; `assets/charts/figures.svg`;
+  `assets/charts/growth.svg`; `assets/charts/README.md`; esta bitácora.
+
+## 2026-12-08 — Las primeras dos adopciones en el deck 001
+
+- **Cambio:** «Origen del Precio kWh» (`g`) pasa de cuatro tarjetas iguales a
+  una escalera de proceso; «Focalizar Subsidios» (`.`) pasa de una rejilla
+  manual de 100 puntos a un waffle de 100 con glifo de ventana. El renderer
+  `steps` acepta `value` para la cifra grande dentro del paso.
+- **Motivo:** la cadena compra → pérdidas → costo real → tarifa se leía como
+  cuatro categorías paralelas; la escalera muestra el orden. En el FMI, el
+  waffle hace explícito el «de cada 100 pesos» y coloca el 20% que llega al
+  quintil más pobre en las dos filas inferiores, no en las superiores.
+- **Regla:** en `steps` el pie declara «alturas = secuencia, no magnitud». En
+  el waffle, el orden de llenado puede ser semántico (abajo = quintil pobre) y
+  la leyenda repite el dato. No se toca el copy, las fuentes ni las teclas.
+- **Consecuencia:** el deck conserva 46 láminas y sus rangos de teclas; solo
+  cambia el bloque visual. Se retira el CSS muerto de `.fmi-dots` y se añade
+  la animación de entrada del waffle.
+- **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `scripts/lib/renderers.mjs`; `references/chart-library.md`;
+  `references/visual-library.md`; `references/deck-spec.md`; esta bitácora.
+
+## 2026-12-11 — Swipe táctil heredado del shell
+
+- **Decks:** 001-sector-electrico y todos los generados desde su shell.
+- **Cambio:** el shell canónico incorpora `touchstart` en `revealUI()` y un
+  swipe horizontal que llama a `goTo()`. Un dedo, ≤ 900 ms, ≥ 48 px
+  horizontales y dominancia 1.4 sobre el vertical; se ignora con el modal
+  abierto. Un toque corto revela el chrome; un swipe no.
+- **Motivo:** en tablet y móvil no hay `mousemove` fiable y el chrome oculto
+  dejaba la navegación solo en el teclado. El gesto resuelve el live desde un
+  iPad sin añadir botones visibles ni ensuciar la lámina.
+- **Regla:** el gesto vive en el shell, no en las láminas; un deck nuevo lo
+  hereda al reconstruirse. Documentado en `SKILL.md` §9–§10,
+  `references/design-system.md` §9 y `references/audit.md` P0-3.
+- **Consecuencia:** los decks generados antes de este cambio deben
+  reconstruirse para recibir el gesto. El canónico ya lo tiene.
+
 ## 2026-12-11 — Punta Cana entra a la factura y a la tabla regional
 
 - **Decks:** 001-sector-electrico (lámina 27 nueva; tabla regional en la 28).

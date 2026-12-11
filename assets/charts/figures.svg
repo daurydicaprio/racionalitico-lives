@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 430" width="100%" height="auto" role="img" aria-label="Dos siluetas a escala; reemplaza etiquetas, años y valores">
+  <!-- Plantilla: `figures`. Dos siluetas dibujadas a la misma escala; el valor manda la altura. -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <!-- Silueta 1 · torre -->
+    <g transform="translate(110,332) scale(1.08,2.62)">
+      <g class="rc-figure-rise" style="--d: .25s;">
+        <path d="M-50,0 L-50,-34 L-38,-34 L-38,-56 L-24,-56 L-24,-78 L-12,-78 L-12,-88 L-6,-88 L-6,-100 L6,-100 L6,-88 L12,-88 L12,-78 L24,-78 L24,-56 L38,-56 L38,-34 L50,-34 L50,0 Z"
+          fill="none" stroke="var(--text-sec, #EAEAEA)" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      </g>
+    </g>
+    <text x="110" y="322" text-anchor="middle" fill="var(--muted, #82828B)" font-size="13.5" font-weight="650" class="mono">1931</text>
+
+    <text class="anim-pop" style="--d: .7s;" x="182" y="114" fill="var(--text, #F9F9F9)" font-size="40" font-weight="900" letter-spacing="-.03em">100</text>
+    <text x="183" y="134" fill="var(--muted, #82828B)" font-size="14.5" font-weight="600">unidad</text>
+    <path class="rc-figure-trace" style="--d: .8s;" pathLength="1" d="M178,122 L140,122" fill="none" stroke="var(--muted, #82828B)" stroke-width="1.2" stroke-linecap="round"/>
+    <circle class="anim-pop" style="--d: 1s;" cx="140" cy="122" r="3" fill="var(--text-sec, #EAEAEA)"/>
+
+    <text x="56" y="366" fill="var(--text, #F9F9F9)" font-size="17" font-weight="800">Categoría A</text>
+    <text x="56" y="387" fill="var(--muted, #82828B)" font-size="14.5" font-weight="500">Dato de apoyo</text>
+
+    <!-- Silueta 2 · arco -->
+    <g transform="translate(336,332) scale(1.32,1.6)">
+      <g class="rc-figure-rise" style="--d: .38s;">
+        <path d="M-50,0 L-50,-54 C-50,-84 -28,-100 0,-100 C28,-100 50,-84 50,-54 L50,0 Z"
+          fill="none" stroke="var(--accent, #E52421)" stroke-width="2.2" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      </g>
+    </g>
+    <text x="336" y="322" text-anchor="middle" fill="var(--muted, #82828B)" font-size="13.5" font-weight="650" class="mono">2018</text>
+
+    <text class="anim-pop" style="--d: .82s;" x="420" y="216" fill="var(--accent-text, #F04A47)" font-size="40" font-weight="900" letter-spacing="-.03em">61</text>
+    <text x="421" y="236" fill="var(--muted, #82828B)" font-size="14.5" font-weight="600">unidad</text>
+    <path class="rc-figure-trace" style="--d: .92s;" pathLength="1" d="M416,224 L372,224" fill="none" stroke="var(--muted, #82828B)" stroke-width="1.2" stroke-linecap="round"/>
+    <circle class="anim-pop" style="--d: 1.12s;" cx="372" cy="224" r="3" fill="var(--accent, #E52421)"/>
+
+    <text x="270" y="366" fill="var(--text, #F9F9F9)" font-size="17" font-weight="800">Categoría B</text>
+    <text x="270" y="387" fill="var(--muted, #82828B)" font-size="14.5" font-weight="500">Dato de apoyo</text>
+  </g>
+  <!-- Regla: misma escala para todas las siluetas; el valor se convierte en altura. -->
+</svg>

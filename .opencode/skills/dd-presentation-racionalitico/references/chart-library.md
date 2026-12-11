@@ -21,14 +21,20 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
 |---|---|---|---|
 | ¿Quién es mayor y en qué orden? | Barras horizontales / ranking | `hbars` | Series de tiempo. |
 | ¿Cómo cambió cada categoría entre dos momentos? | Barras agrupadas | `bars` | Más de 3 series. |
+| ¿Cuánto ocupa cada cosa en la misma escala física? | Siluetas a escala | `figures` | Valores que no se comparan por tamaño. |
+| ¿Cuánto creció una cifra y cuánto pesa el salto? | Cono de crecimiento | `growth` | Cambios menores o áreas que no se leen. |
+| ¿Qué pasos ordenan un proceso? | Escalera de proceso | `steps` | Cuando la altura debe significar magnitud. |
+| ¿Cómo se llega a la meta por etapas y a qué costo? | Proyección por etapas | `plan` | Cuando la altura debe significar magnitud. |
 | ¿Cuánto pesa cada parte de un total? | Barra de participación 100% | `sharebar` | Muchas categorías diminutas. |
 | ¿Cómo se compone un total y cómo cambia? | Columnas apiladas | `stackbar` | Comparar partes entre columnas lejanas. |
 | ¿Qué contribuyó al cambio? | Cascada | `waterfall` | Datos sin suma verificable. |
 | ¿Cuántas unidades de algo hay? | Puntos / waffle | `dots` | Cifras mayores a ~200 unidades. |
+| ¿De cada 100, cuántos caen en cada grupo? | Waffle de 100 con glifo | `dots` (`mode: "waffle"`, `glyph: "window"`) | Cuando la suma no es 100. |
 | ¿Cuánto es esto al lado de aquello? | Círculos de área | `circles` | Diferencias menores al 30%. |
 | ¿Cuál es la tendencia? | Línea | `line` | Menos de 4 puntos. |
 | ¿Cuándo cambió el régimen? | Escalera | `step` | Tendencias continuas. |
 | ¿Cuándo ocurrió cada hito? | Timeline de puntos | `timeline` | Más de 6 hitos. |
+| ¿Dónde cae una fecha entre dos extremos? | Timeline con eje proporcional | `timeline` (`mode: "axis"`) | Hitos que necesitan detalle largo. |
 | ¿Dónde cae un valor dentro de una banda? | Rangos / lollipop | `ranges` | Una sola cifra sin banda. |
 | ¿Dónde se concentra la intensidad? | Mapa de calor | `heatmap` | Menos de 3 columnas. |
 | ¿Qué capas componen el fenómeno? | Pila de capas | `stack` | Datos que deben sumar visualmente. |
@@ -50,7 +56,12 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
 6. Si la idea es **conteo**, puntos.
 7. Si la idea es **densidad**, mapa de calor.
 8. Si la idea es **jerarquía conceptual**, pila de capas.
-9. Si el gráfico no aclara, no va: usa `statement` o `metrics`.
+9. Si la idea es **tamaño comparable**, siluetas a escala (`figures`).
+10. Si la idea es **un salto de magnitud**, cono de crecimiento (`growth`); el
+    área se mantiene honesta.
+11. Si la idea es **una secuencia de pasos o etapas**, escalera (`steps`) o
+    proyección (`plan`), y se declara que la altura es ordinal.
+12. Si el gráfico no aclara, no va: usa `statement` o `metrics`.
 
 ---
 
@@ -71,6 +82,8 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
 | Waffle | `dots` | `mode: "waffle"`, `segments` | Exactamente 100 celdas; “de cada 100”. |
 | Círculos de área | `circles` | `items[].value`, `maxSize`, `loop` | Dos o tres círculos; siempre decir “área proporcional”; `loop` opcional en el dato señalado. |
 | Obras vs. un monto | `circles` (`layout: "works"`) | `reference`, `hero`, `items[].cost`, `items[].times` | Referencia grande + lista de dos columnas; misma escala, piso de 20 px. |
+| Siluetas a escala | `figures` | `items[].value`, `shape` (`tower`/`arch`/`block`), `year`, `facts`, `aside.rows` | Dos o tres siluetas con la misma escala; el valor manda la altura; `aside` prueba la tesis con 2–3 filas. |
+| Cono de crecimiento | `growth` | `from`/`to` (`value`, `display`, `caption`), `periodLabel`, `scale` | Un solo salto; el lado crece con √(valor) para conservar el área; el pie declara la razón. |
 
 ### 2.2 Evolución y tiempo
 
@@ -79,11 +92,14 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
 | Línea simple | `line` | `series` objeto o array, `pulse` | 4+ puntos; resalta el último; `pulse` añade el anillo del corte. |
 | Línea multi-serie | `line` | `series[]`, `tone`, `dashed`, `endLabels` | Máximo 3 series; etiquetas al final. |
 | Línea con umbral | `line` | `threshold` | Línea punteada roja; rótulo a la derecha. |
+| Línea con umbrales | `line` | `thresholds[].value`, `label` | Dos o tres umbrales; el rótulo va sobre el extremo izquierdo. |
+| Línea con extremos rotulados | `line` | `edgeLabels`, `startCaption`, `endCaption` | Solo los extremos en tamaño titular; el resto de los puntos se calla. |
 | Línea con bandas | `line` | `bands` | Bandas de acento al 8% para períodos. |
 | Línea con eventos | `line` | `events[].index` | Línea vertical + rótulo bajo el eje. |
 | Línea con anotaciones | `line` | `callouts` | Una o dos llamadas; no más. |
 | Escalera | `step` | Igual que `line` | Cambios discretos de tarifa, régimen o meta. |
 | Timeline | `timeline` | `events[].date`, `label`, `detail` | 3–6 hitos; último con anillo. |
+| Timeline con eje | `timeline` (`mode: "axis"`) | `from`, `to`, `ticks`, `events[].at` | Eje continuo: la posición del hito es su fecha; 2–4 hitos; `at` es el año o valor numérico. |
 
 ### 2.3 Rango, distribución y densidad
 
@@ -105,6 +121,8 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
 | Tabla | `table` | `columns`, `rows` | Solo cuando el detalle exacto es la idea. |
 | Barril vs refinado | `table` | `columns` con `align`, `rows` anuales, `highlight` | 5 columnas × 10 años; año, choque, crudo, producto y prima; fila de corte en acento. El precio del barril es referencia: el producto refinado es el que se importa. |
 | Tabla mensual de precio y subsidio | `monthly` | `groups[].columns`, `months[]`, `total`, `checks`, `validation` | 12 meses × 3 bloques (oficial, sin subsidio, subsidio) + cuenta fiscal. Una fila por mes; mes pico en acento; proyección en cursiva. Declara la aritmética en `checks` y exige variación en `validation.vary`. |
+| Escalera de proceso | `steps` | `steps[].num`, `label`, `value`, `detail`, `accent` | 4–6 pasos; la altura es ordinal (decláralo en el pie); `value` es la cifra grande; el último paso en acento. |
+| Proyección por etapas | `plan` | `stages[].year`, `label`, `detail`, `allocation.segments` | 3–6 etapas; la altura es secuencia, no magnitud; la barra de asignación reparte el monto o el uso. |
 
 ---
 
@@ -176,6 +194,16 @@ arquetipo, verifica estas reglas.
 - **Área proporcional.** En círculos, el diámetro se recalcula cuando cambia el
   valor: `d2 = d1 × √(v2/v1)`. Si el texto dice `~RD$170B`, el círculo no puede
   conservar el tamaño de `~RD$165B`.
+- **Cono con área honesta.** En `growth`, el lado del cuadrado crece con
+  `√(v2/v1)` para que el área represente el valor. Si el cuadrado final supera
+  el alto disponible, se reduce el inicial y se conserva la razón; nunca se
+  estira solo un lado.
+- **Siluetas a la misma escala.** En `figures`, todas las siluetas comparten
+  escala y línea de base. La altura es el dato; el ancho es la forma. No se
+  dibuja una silueta grande porque “importa más”.
+- **Altura ordinal declarada.** En `steps` y `plan` la altura ordena la
+  secuencia, no mide magnitud. El pie lo dice: “alturas = secuencia, no
+  magnitud”. Si la lámina necesita magnitud, usa `hbars` o `bars`.
 - **Puntos uno a uno.** Cada punto = una unidad. Para `<20%` se pintan como
   máximo **19/100**; para `≤20%`, 20/100. El redondeo visual nunca contradice
   el signo de la desigualdad.
@@ -244,6 +272,9 @@ arquetipo; el renderer lo produce con los tokens de la marca.
 - [ ] El eje o la escala es explícito; no hay ejes truncados sin aviso.
 - [ ] Las unidades y el período están visibles.
 - [ ] La distancia o el área es proporcional al dato (timeline, círculos, puntos).
+- [ ] En `growth`, el área es honesta y el pie declara la razón.
+- [ ] En `figures`, todas las siluetas comparten escala y línea de base.
+- [ ] En `steps` y `plan`, el pie aclara que la altura es una secuencia, no una magnitud.
 - [ ] El título usa el mismo denominador y la misma base que la tasa.
 - [ ] Las partes suman el total declarado o el footnote explica el redondeo.
 - [ ] Proyección con leyenda sólido/punteado, no solo asterisco.

@@ -897,6 +897,7 @@ function dots(slide) {
 
   if (c.mode === 'waffle') {
     const segments = Array.isArray(c.segments) ? c.segments : [];
+    const glyph = c.glyph === 'window' ? ' rc-dot--window' : '';
     const cells = [];
     for (const [i, seg] of segments.entries()) {
       const count = Math.round(n(seg.value));
@@ -905,16 +906,16 @@ function dots(slide) {
     while (cells.length < 100) cells.push({ tone: 'faint', label: '' });
     const grid = cells.slice(0, 100).map((cell, i) => {
       const delay = (0.01 * i).toFixed(2);
-      return `            <span class="rc-dot rc-dot--${cell.tone}" style="--d: ${delay}s;" title="${attr(cell.label)}"></span>`;
+      return `            <span class="rc-dot rc-dot--${cell.tone}${glyph}" style="--d: ${delay}s;" title="${attr(cell.label)}"></span>`;
     }).join('\n');
     const legend = segments.map((seg, i) => {
       const tone = toneClass(seg.tone, i);
-      return `          <div class="rc-legend-item"><span class="rc-legend-swatch rc-legend-swatch--${tone}"></span>${rich(seg.label)} · ${esc(seg.display ?? `${formatNum(n(seg.value))}%`)}</div>`;
+      return `          <div class="rc-legend-item"><span class="rc-legend-swatch rc-legend-swatch--${tone}${glyph ? ' rc-legend-swatch--window' : ''}"></span>${rich(seg.label)} · ${esc(seg.display ?? `${formatNum(n(seg.value))}%`)}</div>`;
     }).join('\n');
     return {
       body: `      <div class="stage stage--data">
 ${titleBlock(c)}        <div class="rc-chart rc-chart--center anim d1">
-${c.chartTitle ? `          <div class="rc-chart-head"><div class="rc-chart-title">${rich(c.chartTitle)}</div></div>\n` : ''}          <div class="rc-dots-grid" style="grid-template-columns: repeat(10, auto); justify-content: center;">
+${c.chartTitle ? `          <div class="rc-chart-head"><div class="rc-chart-title">${rich(c.chartTitle)}</div></div>\n` : ''}          <div class="rc-dots-grid rc-dots-grid--waffle" style="grid-template-columns: repeat(10, auto); justify-content: center;">
 ${grid}
           </div>
           <div class="rc-legend" style="justify-content: center; margin-top: 18px;">
@@ -1106,8 +1107,63 @@ ${c.note ? `        <p class="sub anim d2" style="margin-top: 16px; font-size: .
 /* Timeline de puntos                                                  */
 /* ------------------------------------------------------------------ */
 
+function timelineAxis(slide) {
+  const c = slide.copy;
+  const events = Array.isArray(c.events) ? c.events : [];
+  const from = n(c.from);
+  const to = n(c.to) || from + 1;
+  const W = 900;
+  const left = 60;
+  const right = 840;
+  const axisY = 220;
+  const stemTop = 132;
+  const x = (value) => left + ((n(value) - from) / ((to - from) || 1)) * (right - left);
+  const ticks = Array.isArray(c.ticks) && c.ticks.length
+    ? c.ticks
+    : Array.from({ length: 10 }, (_, i) => from + ((to - from) * i) / 9);
+
+  const tickHtml = ticks.map((tick) => {
+    const value = tick && typeof tick === 'object' ? tick.value : tick;
+    const label = tick && typeof tick === 'object' ? tick.label : tick;
+    const tx = x(value).toFixed(1);
+    return `            <line x1="${tx}" y1="${axisY}" x2="${tx}" y2="${axisY + 9}" stroke="var(--muted)" stroke-width="1.2"/>
+            <text x="${tx}" y="${axisY + 30}" text-anchor="middle" fill="var(--muted)" font-size="12" font-weight="650" class="mono">${esc(String(label))}</text>`;
+  }).join('\n');
+
+  const eventHtml = events.map((event, i) => {
+    const at = event.at != null ? event.at : event.year != null ? event.year : from;
+    const ex = x(at).toFixed(1);
+    const accent = event.accent != null ? event.accent : i === events.length - 1;
+    const color = accent ? 'var(--accent)' : 'var(--text)';
+    const caption = accent ? 'var(--accent-text)' : 'var(--muted)';
+    return `            <line class="rc-axis-stem" style="--d: ${(0.3 + i * 0.2).toFixed(2)}s;" pathLength="1"
+                  x1="${ex}" y1="${axisY}" x2="${ex}" y2="${stemTop}"
+                  stroke="${accent ? 'var(--accent)' : 'var(--text-sec)'}" stroke-width="${accent ? 2 : 1.6}"/>
+            <circle class="anim-pop" style="--d: ${(0.45 + i * 0.2).toFixed(2)}s;" cx="${ex}" cy="${axisY}" r="${accent ? 6 : 5}"
+                    fill="${accent ? 'var(--accent)' : 'var(--bg)'}" stroke="${accent ? 'var(--accent)' : 'var(--text-sec)'}" stroke-width="2"/>
+            <text class="rc-axis-label" style="--d: ${(0.55 + i * 0.2).toFixed(2)}s;" x="${ex}" y="${stemTop - 34}" text-anchor="middle"
+                  fill="${color}" font-size="15" font-weight="800">${esc(event.date || '')}</text>
+            <text class="rc-axis-label" style="--d: ${(0.6 + i * 0.2).toFixed(2)}s;" x="${ex}" y="${stemTop - 12}" text-anchor="middle"
+                  fill="${caption}" font-size="13" font-weight="600">${esc(event.label || '')}</text>`;
+  }).join('\n');
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="chart-wrap anim d1">
+          <svg viewBox="0 0 ${W} 300" width="100%" height="auto" role="img" aria-label="${attr(c.title || slide.title)}">
+            <line x1="${left}" y1="${axisY}" x2="${right}" y2="${axisY}" stroke="var(--border)" stroke-width="1.4"/>
+${tickHtml}
+${eventHtml}
+          </svg>
+        </div>
+${footnote(slide)}      </div>
+`,
+  };
+}
+
 function timeline(slide) {
   const c = slide.copy;
+  if (c.mode === 'axis') return timelineAxis(slide);
   const events = Array.isArray(c.events) ? c.events : [];
   const n = events.length;
   const startX = 76;
@@ -1206,6 +1262,12 @@ function chartGeometry(c) {
 
   const all = series.flatMap((s) => s.values);
   if (c.threshold != null) all.push(n(typeof c.threshold === 'object' ? c.threshold.value : c.threshold));
+  if (Array.isArray(c.thresholds)) {
+    for (const t of c.thresholds) {
+      const value = t && typeof t === 'object' ? t.value : t;
+      if (value != null) all.push(n(value));
+    }
+  }
   if (c.baseline != null) all.push(n(c.baseline));
   if (c.bands) all.push(0);
 
@@ -1276,6 +1338,18 @@ function lineAnnotations(c, g) {
     }
   }
 
+  if (Array.isArray(c.thresholds)) {
+    for (const raw of c.thresholds) {
+      const t = raw && typeof raw === 'object' ? raw : { value: raw };
+      if (t.value == null) continue;
+      const ty = g.y(n(t.value));
+      parts.push(`            <line x1="${g.left}" y1="${ty.toFixed(1)}" x2="${g.W - g.right}" y2="${ty.toFixed(1)}" stroke="var(--muted)" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="4 6"/>`);
+      if (t.label) {
+        parts.push(`            <text x="${(g.left - 10).toFixed(1)}" y="${(ty + 3.5).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10.5" font-weight="700" class="mono" stroke="var(--bg)" stroke-width="3" paint-order="stroke">${esc(t.label)}</text>`);
+      }
+    }
+  }
+
   if (Array.isArray(c.events)) {
     for (const event of c.events) {
       const ex = g.x(Math.max(0, Math.min(g.maxLen - 1, n(event.index))));
@@ -1343,11 +1417,45 @@ function line(slide) {
     return `${ring}            <circle${isHi ? ' class="anim-pop" style="--d: .8s;"' : ''} cx="${g.x(i).toFixed(1)}" cy="${g.y(v).toFixed(1)}" r="${r}" fill="${color}"/>`;
   }).join('\n')).join('\n');
 
+  const edgeItems = c.edgeLabels
+    ? g.series.map((series, si) => {
+      if (!series.values.length) return null;
+      const last = series.values.length - 1;
+      const accent = si === (multi ? highlightSeries : 0);
+      return {
+        si,
+        start: { x: g.x(0), y: g.y(series.values[0]), value: series.values[0] },
+        end: { x: g.x(last), y: g.y(series.values[last]), value: series.values[last] },
+        accent,
+      };
+    }).filter(Boolean)
+    : [];
+
+  const edgeLabels = edgeItems.map(({ si, start, end, accent }) => {
+    const unit = c.unit ? (c.unit === '%' ? '%' : ` ${c.unit}`) : '';
+    const tone = accent ? 'var(--accent)' : 'var(--text)';
+    const startBelow = start.y < g.top + 70;
+    const startY = startBelow ? start.y + 38 : start.y - 22;
+    const endBelow = end.y - 18 < g.top + 24;
+    const endY = endBelow ? end.y + 46 : end.y - 18;
+    const startCaptionY = startBelow ? startY + 18 : startY + 18;
+    const endCaptionY = endBelow ? endY + 18 : endY + 18;
+    return `            <circle class="anim-pop" style="--d: 1s;" cx="${end.x.toFixed(1)}" cy="${end.y.toFixed(1)}" r="6" fill="${accent ? 'var(--accent)' : 'var(--text)'}" stroke="var(--bg)" stroke-width="2"/>
+            <text class="rc-edge-label" style="--d: 1.1s;" x="${start.x.toFixed(1)}" y="${startY.toFixed(1)}" text-anchor="start"
+                  fill="var(--text-sec)" font-size="30" font-weight="900" letter-spacing="-.03em" stroke="var(--bg)" stroke-width="5" paint-order="stroke">${esc(formatNum(start.value))}${esc(unit)}</text>
+${c.startCaption ? `            <text class="rc-edge-label" style="--d: 1.2s;" x="${start.x.toFixed(1)}" y="${startCaptionY.toFixed(1)}" text-anchor="start"
+                  fill="var(--muted)" font-size="12" font-weight="600">${esc(c.startCaption)}</text>\n` : ''}            <text class="rc-edge-label" style="--d: 1.15s;" x="${end.x.toFixed(1)}" y="${endY.toFixed(1)}" text-anchor="end"
+                  fill="${tone}" font-size="34" font-weight="900" letter-spacing="-.03em" stroke="var(--bg)" stroke-width="5" paint-order="stroke">${esc(formatNum(end.value))}${esc(unit)}</text>
+${c.endCaption ? `            <text class="rc-edge-label" style="--d: 1.25s;" x="${end.x.toFixed(1)}" y="${endCaptionY.toFixed(1)}" text-anchor="end"
+                  fill="var(--muted)" font-size="12" font-weight="600">${esc(c.endCaption)}</text>\n` : ''}`;
+  }).join('\n');
+
   const valueLabels = g.series.map((series, si) => {
     const showAll = series.showValues === true || (!multi && series.showValues !== false);
     return series.values.map((v, i) => {
       const isLast = i === series.values.length - 1;
       if (calloutKeys.has(`${si}:${i}`)) return '';
+      if (c.edgeLabels && (i === 0 || isLast)) return '';
       if (c.endLabels && isLast) return '';
       if (!showAll && !(multi && isLast)) return '';
       const isHi = (highlight >= 0 && i === highlight) || (multi && isLast && si === highlightSeries);
@@ -1357,7 +1465,7 @@ function line(slide) {
 
   // Rótulos finales: se separan solos cuando dos series terminan cerca.
   // `endLabelDy` queda como ajuste fino opcional en píxeles del viewBox.
-  const endLabelItems = c.endLabels
+  const endLabelItems = c.endLabels && !c.edgeLabels
     ? g.series.map((series, si) => {
       const i = series.values.length - 1;
       if (calloutKeys.has(`${si}:${i}`)) return null;
@@ -1418,6 +1526,7 @@ ${titleBlock(c)}        <div class="chart-wrap anim d1" style="max-width: 1060px
 ${axisGrid(g, c.unit)}${lineAnnotations(c, g)}
 ${lines}
 ${dots}
+${edgeLabels}
 ${valueLabels}
 ${endLabels}
 ${xAxis(g, c)}
@@ -1653,6 +1762,247 @@ ${c.scale === false ? '' : `        <p class="circle-scale anim d2">${rich(c.sca
 }
 
 /* ------------------------------------------------------------------ */
+/* Figuras a escala (silueta)                                          */
+/* ------------------------------------------------------------------ */
+
+const FIGURE_SHAPES = {
+  tower: {
+    width: 108,
+    path: 'M-50,0 L-50,-34 L-38,-34 L-38,-56 L-24,-56 L-24,-78 L-12,-78 L-12,-88 L-6,-88 L-6,-100 L6,-100 L6,-88 L12,-88 L12,-78 L24,-78 L24,-56 L38,-56 L38,-34 L50,-34 L50,0 Z',
+  },
+  arch: {
+    width: 132,
+    path: 'M-50,0 L-50,-54 C-50,-84 -28,-100 0,-100 C28,-100 50,-84 50,-54 L50,0 Z',
+  },
+  block: {
+    width: 100,
+    path: 'M-50,0 L-50,-100 L50,-100 L50,0 Z',
+  },
+};
+const FIGURE_ORDER = ['tower', 'arch', 'block'];
+
+function figures(slide) {
+  const c = slide.copy;
+  const items = Array.isArray(c.items) ? c.items : [];
+  const values = items.map((item) => n(item.value));
+  const max = Math.max(1, ...values, c.max != null ? n(c.max) : 0);
+  const baseY = 332;
+  const maxH = 262;
+  const colW = 226;
+  const startX = 110;
+  const width = items.length <= 1 ? 330 : 110 + (items.length - 1) * colW + 160;
+  const renderedWidth = Math.round(width * 0.92);
+
+  const drawing = items.map((item, i) => {
+    const shape = FIGURE_SHAPES[item.shape] || FIGURE_SHAPES[FIGURE_ORDER[i % FIGURE_ORDER.length]];
+    const h = Math.max(12, (values[i] / max) * maxH);
+    const cx = startX + i * colW;
+    const half = shape.width / 2;
+    const accent = item.accent === true;
+    const stroke = accent ? 'var(--accent)' : 'var(--text-sec)';
+    const numX = cx + half + 18;
+    const numY = baseY - h + 44;
+    const leader = `M${(numX - 4).toFixed(1)},${(numY + 8).toFixed(1)} L${(cx + half * 0.55).toFixed(1)},${(baseY - h + 52).toFixed(1)}`;
+    const facts = Array.isArray(item.facts) ? item.facts.slice(0, 2) : [];
+    return `            <g transform="translate(${cx},${baseY}) scale(${(shape.width / 100).toFixed(3)},${(h / 100).toFixed(3)})">
+              <g class="rc-figure-rise" style="--d: ${(0.25 + i * 0.13).toFixed(2)}s;">
+                <path d="${shape.path}" fill="none" stroke="${stroke}" stroke-width="2.2"
+                      stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+              </g>
+            </g>
+${item.year ? `            <text x="${cx}" y="${baseY - 10}" text-anchor="middle" fill="var(--muted)" font-size="13.5" font-weight="650" class="mono">${esc(item.year)}</text>\n` : ''}            <text class="anim-pop" style="--d: ${(0.7 + i * 0.12).toFixed(2)}s;" x="${numX}" y="${numY}"
+                  fill="${accent ? 'var(--accent)' : 'var(--text)'}" font-size="40" font-weight="900" letter-spacing="-.03em">${esc(item.display ?? formatNum(values[i]))}</text>
+            <text class="rc-figure-label" style="--d: ${(0.85 + i * 0.12).toFixed(2)}s;" x="${numX + 1}" y="${numY + 20}"
+                  fill="var(--muted)" font-size="14.5" font-weight="600">${esc(item.unit || c.unit || '')}</text>
+            <path class="rc-figure-trace" style="--d: ${(0.8 + i * 0.12).toFixed(2)}s;" pathLength="1"
+                  d="${leader}" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-linecap="round"/>
+            <circle class="anim-pop" style="--d: ${(1 + i * 0.12).toFixed(2)}s;" cx="${(cx + half * 0.55).toFixed(1)}" cy="${(baseY - h + 52).toFixed(1)}" r="3"
+                    fill="${accent ? 'var(--accent)' : 'var(--text-sec)'}"/>
+            <text x="${cx - half}" y="${baseY + 34}" fill="var(--text)" font-size="17" font-weight="800">${esc(item.label || '')}</text>
+${facts.map((fact, k) => `            <text x="${cx - half}" y="${baseY + 55 + k * 19}" fill="var(--muted)" font-size="14.5" font-weight="500">${esc(fact)}</text>`).join('\n')}`;
+  }).join('\n');
+
+  const aside = c.aside && typeof c.aside === 'object'
+    ? `          <aside class="rc-figures__aside anim d2">
+            <h3>${rich(c.aside.title || '')}</h3>
+            <div class="rc-proof-rows">
+${(Array.isArray(c.aside.rows) ? c.aside.rows : []).map((row, i) => `              <div class="rc-proof-row">
+                <span class="rc-proof-num">${String(i + 1).padStart(2, '0')}</span>
+                <div>
+                  <p class="rc-proof-claim">${rich(row.label || '')}</p>
+                  ${row.detail ? `<p class="rc-proof-detail">${rich(row.detail)}</p>` : ''}
+                </div>
+              </div>`).join('\n')}
+            </div>
+          </aside>`
+    : '';
+
+  const aria = items.map((item) => `${item.label || ''}: ${item.display ?? formatNum(n(item.value))} ${item.unit || c.unit || ''}`).join('; ');
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="rc-figures anim d1">
+          <div class="rc-figures__graphic" style="--w: ${renderedWidth}px; max-width: ${renderedWidth}px;">
+            <svg viewBox="0 0 ${width} 430" width="100%" height="auto" role="img" aria-label="${attr(aria)}">
+              <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+${drawing}
+              </g>
+            </svg>
+          </div>
+${aside}
+        </div>
+${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Escalera de proceso                                                 */
+/* ------------------------------------------------------------------ */
+
+function steps(slide) {
+  const c = slide.copy;
+  const items = Array.isArray(c.steps) ? c.steps : [];
+  const count = Math.max(1, items.length);
+  const minHeight = 48;
+
+  const html = items.map((step, i) => {
+    const height = count === 1 ? 100 : minHeight + ((100 - minHeight) * i) / (count - 1);
+    const accent = step.accent != null ? step.accent : i === count - 1 && c.accentLast !== false;
+    return `          <article class="rc-step${accent ? ' rc-step--accent' : ''}" style="height: ${height.toFixed(1)}%; --d: ${(0.2 + i * 0.08).toFixed(2)}s;">
+            <span class="rc-step-num">${esc(step.num ?? String(i + 1).padStart(2, '0'))}</span>
+            <b>${rich(step.label || '')}</b>
+            ${(step.value || step.detail) ? `<span class="rc-step-detail">${step.value ? `<span class="rc-step-big">${esc(step.value)}</span>` : ''}${step.detail ? rich(step.detail) : ''}</span>` : ''}
+          </article>`;
+  }).join('\n');
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="rc-steps anim d1" aria-label="${attr(c.title || slide.title)}">
+${html}
+        </div>
+${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Cono de crecimiento                                                 */
+/* ------------------------------------------------------------------ */
+
+function growth(slide) {
+  const c = slide.copy;
+  const from = c.from && typeof c.from === 'object' ? c.from : {};
+  const to = c.to && typeof c.to === 'object' ? c.to : {};
+  const v1 = n(from.value);
+  const v2 = n(to.value);
+  const ratio = v1 > 0 && v2 > 0 ? v2 / v1 : 1;
+  const sideMax = 300;
+  const sideMin = 20;
+  let s1 = 30;
+  let s2 = s1 * Math.sqrt(ratio);
+  if (s2 > sideMax) {
+    s1 *= sideMax / s2;
+    s2 = sideMax;
+  } else if (s2 < sideMin) {
+    s1 *= sideMin / s2;
+    s2 = sideMin;
+  }
+  const bottom = 370;
+  const leftX = 100;
+  const rightX = 800;
+  const bigInside = s2 >= 130;
+  const endX = rightX + s2 / 2;
+  const endY = bigInside ? bottom - s2 + 50 : bottom - s2 - 26;
+  const periodY = bottom - ((s1 + s2) / 2) * 0.55;
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="chart-wrap anim d1">
+          <svg viewBox="0 0 1200 400" width="100%" height="auto" role="img" aria-label="${attr(`${c.title || slide.title}: ${from.display ?? formatNum(v1)} a ${to.display ?? formatNum(v2)}`)}">
+            <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+              <polygon class="rc-growth-cone" points="${(leftX + s1).toFixed(1)},${(bottom - s1).toFixed(1)} ${rightX},${(bottom - s2).toFixed(1)} ${rightX},${bottom} ${(leftX + s1).toFixed(1)},${bottom}"
+                       fill="color-mix(in srgb, var(--accent) 6%, transparent)"/>
+
+              <rect class="rc-growth-square" style="--d: .25s;" x="${leftX}" y="${(bottom - s1).toFixed(1)}" width="${s1.toFixed(1)}" height="${s1.toFixed(1)}"
+                    fill="none" stroke="var(--text-sec)" stroke-width="2"/>
+
+              <rect class="rc-growth-square" style="--d: .45s;" x="${rightX}" y="${(bottom - s2).toFixed(1)}" width="${s2.toFixed(1)}" height="${s2.toFixed(1)}"
+                    fill="color-mix(in srgb, var(--accent) 7%, transparent)" stroke="var(--accent)" stroke-width="2.4"/>
+
+              <text class="rc-growth-label mono" style="--d: .9s;" x="${((leftX + s1 + rightX) / 2).toFixed(1)}" y="${periodY.toFixed(1)}" text-anchor="middle"
+                    fill="var(--muted)" font-size="16" font-weight="700" letter-spacing=".14em">${esc(c.periodLabel || '')}</text>
+
+              <text class="rc-growth-label" style="--d: .6s;" x="${leftX}" y="${(bottom - s1 - 26).toFixed(1)}"
+                    fill="var(--text)" font-size="30" font-weight="900" letter-spacing="-.03em">${esc(from.display ?? formatNum(v1))}</text>
+              <text class="rc-growth-label" style="--d: .68s;" x="${leftX + 1}" y="${(bottom - s1 - 8).toFixed(1)}"
+                    fill="var(--muted)" font-size="17" font-weight="600">${esc(from.caption || '')}</text>
+
+              <text class="rc-growth-label" style="--d: .8s;" x="${endX.toFixed(1)}" y="${endY.toFixed(1)}" text-anchor="middle"
+                    fill="var(--text)" font-size="44" font-weight="900" letter-spacing="-.035em">${esc(to.display ?? formatNum(v2))}</text>
+              <text class="rc-growth-label" style="--d: .86s;" x="${endX.toFixed(1)}" y="${(endY + 22).toFixed(1)}" text-anchor="middle"
+                    fill="var(--muted)" font-size="17" font-weight="600">${esc(to.caption || '')}</text>
+            </g>
+          </svg>
+        </div>
+${c.scale === false ? '' : `        <p class="rc-chart-foot anim d2">${rich(c.scale || `Áreas a escala · ×${formatNum(ratio)}`)}</p>\n`}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Proyección por etapas                                               */
+/* ------------------------------------------------------------------ */
+
+function plan(slide) {
+  const c = slide.copy;
+  const stages = Array.isArray(c.stages) ? c.stages : [];
+  const count = Math.max(1, stages.length);
+
+  const bars = stages.map((stage, i) => {
+    const height = 46 + (46 * i) / Math.max(1, count - 1);
+    const accent = stage.accent != null ? stage.accent : i === count - 1;
+    return `          <div class="rc-plan__col">
+            <span class="rc-plan__year">${esc(stage.year || '')}</span>
+            <div class="rc-plan__bar${accent ? ' rc-plan__bar--accent' : ''}" style="height: ${height.toFixed(1)}%; --d: ${(0.2 + i * 0.08).toFixed(2)}s;">
+              <p class="rc-plan__metric">${rich(stage.label || '')}</p>
+              ${stage.detail ? `<p class="rc-plan__detail">${rich(stage.detail)}</p>` : ''}
+            </div>
+          </div>`;
+  }).join('\n');
+
+  const alloc = c.allocation && typeof c.allocation === 'object' ? c.allocation : null;
+  const segments = alloc && Array.isArray(alloc.segments) ? alloc.segments : [];
+  const total = segments.reduce((sum, seg) => sum + n(seg.value), 0) || 1;
+  const tones = ['accent', 'muted', 'faint'];
+  const allocHtml = segments.length
+    ? `        <div class="rc-plan__alloc anim d2">
+          <div class="rc-plan__alloc-head">
+            <h3>${rich(alloc.label || '')}</h3>
+            ${alloc.note ? `<span>${rich(alloc.note)}</span>` : ''}
+          </div>
+          <div class="rc-plan__alloc-bar">
+${segments.map((seg, i) => `            <div class="rc-plan__seg rc-plan__seg--${seg.tone || tones[i % tones.length]}" style="flex: ${((n(seg.value) / total) * 100).toFixed(2)};">
+              ${rich(seg.display ?? `${seg.label || ''} ${formatNum(n(seg.value))}%`)}
+            </div>`).join('\n')}
+          </div>
+        </div>
+`
+    : '';
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="rc-plan">
+          <div class="rc-plan__bars anim d1" aria-label="${attr(c.title || slide.title)}">
+${bars}
+          </div>
+${allocHtml}        </div>
+${c.note ? `        <p class="sub anim d2" style="margin-top: var(--space-2); font-size: .84rem;">${rich(c.note)}</p>\n` : ''}${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* Cierre de marca                                                     */
 /* ------------------------------------------------------------------ */
 
@@ -1858,6 +2208,10 @@ const RENDERERS = {
   stack,
   donut,
   circles,
+  figures,
+  steps,
+  growth,
+  plan,
   toy,
   closing,
   sources,

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="100%" height="auto" role="img" aria-label="Cono de crecimiento con áreas a escala; reemplaza etiquetas y valores">
+  <!-- Plantilla: `growth`. El lado de cada cuadrado crece con la raíz del valor: el área es honesta. -->
+  <g font-family="Inter, system-ui, sans-serif">
+    <!-- Cono que une las esquinas superiores -->
+    <polygon class="rc-growth-cone" points="130,340 800,70 800,370 130,370"
+      fill="color-mix(in srgb, var(--accent, #E52421) 6%, transparent)"/>
+
+    <!-- Cuadrado inicial -->
+    <rect class="rc-growth-square" style="--d: .25s;" x="100" y="340" width="30" height="30"
+      fill="none" stroke="var(--text-sec, #EAEAEA)" stroke-width="2"/>
+
+    <!-- Cuadrado final -->
+    <rect class="rc-growth-square" style="--d: .45s;" x="800" y="70" width="300" height="300"
+      fill="color-mix(in srgb, var(--accent, #E52421) 7%, transparent)" stroke="var(--accent, #E52421)" stroke-width="2.4"/>
+
+    <text class="rc-growth-label mono" style="--d: .9s;" x="465" y="240" text-anchor="middle"
+      fill="var(--muted, #82828B)" font-size="16" font-weight="700" letter-spacing=".14em">PERÍODO</text>
+
+    <text class="rc-growth-label" style="--d: .6s;" x="100" y="314" fill="var(--text, #F9F9F9)" font-size="30" font-weight="900" letter-spacing="-.03em">RD$500</text>
+    <text class="rc-growth-label" style="--d: .68s;" x="101" y="332" fill="var(--muted, #82828B)" font-size="17" font-weight="600">por día</text>
+
+    <text class="rc-growth-label" style="--d: .8s;" x="950" y="120" text-anchor="middle" fill="var(--text, #F9F9F9)" font-size="44" font-weight="900" letter-spacing="-.035em">RD$50,000</text>
+    <text class="rc-growth-label" style="--d: .86s;" x="950" y="142" text-anchor="middle" fill="var(--muted, #82828B)" font-size="17" font-weight="600">por día</text>
+  </g>
+  <!-- Regla: si el cuadrado final supera el alto, se escala el inicial para conservar la razón. -->
+</svg>

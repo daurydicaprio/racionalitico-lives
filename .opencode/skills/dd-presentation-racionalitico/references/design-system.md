@@ -1393,6 +1393,10 @@ Reglas:
 - `goTo(idx)` quita `.active` al actual, la pone al nuevo, actualiza progreso y
   contador (`padStart(2,'0')`) y reinicia los recorridos de línea y círculos.
 - `revealUI()` muestra el chrome y lo oculta a los 2 s si el modal está cerrado.
+  Se dispara con `mousemove` y con un tap (`touchstart`).
+- El swipe vive en el shell: un dedo, ≤ 900 ms, ≥ 48 px horizontales y
+  dominancia 1.4 sobre el vertical. Avanza o retrocede una lámina, no revela el
+  chrome y se ignora con el modal abierto. Un deck nuevo lo hereda del canónico.
 - El tema alterna `data-theme` en `<html>`; no persiste.
 - `A` alterna `body.motion-paused`; además detiene/reanuda `startLineTrace` y
   `startCircleTour`, y el hint del pie cambia a “Reanudar”.
@@ -1401,8 +1405,8 @@ Reglas:
   luego los controles.
 - `goTo(0)` al cargar.
 
-Deudas: sin hash, sin `localStorage`, sin swipe, sin Home/End, sin print/PDF,
-sin notas del orador, sin reloj/contador de tiempo.
+Deudas: sin hash, sin `localStorage`, sin Home/End, sin print/PDF, sin notas del
+orador, sin reloj/contador de tiempo.
 
 ## 10. Accesibilidad y proyección
 

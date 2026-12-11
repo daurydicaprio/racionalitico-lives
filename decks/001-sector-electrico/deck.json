@@ -241,6 +241,16 @@
       },
       {
         "type": "revision",
+        "date": "2026-12-08",
+        "version": "0.9.15",
+        "note": "Láminas 25 y 42 adoptan los patrones nuevos: escalera de proceso para la cadena compra–pérdidas–costo–tarifa y waffle de 100 con glifo de ventana para focalizar el subsidio. Sin cambios de cifras, copy, fuentes ni teclas.",
+        "slides": [
+          "25",
+          "42"
+        ]
+      },
+      {
+        "type": "revision",
         "date": "2026-12-10",
         "version": "0.9.16",
         "note": "Nueva lámina 27 «¿Y si yo viviera en Punta Cana?» con la factura CEPM de 355 kWh y sus tres ventajas operativas; tabla regional pasa a 28 con fila RD - Punta Cana y remate ampliado. Fuentes nuevas: tarifa CEPM RBT-1, pérdidas 3.23%, SAIDI 6 h y tope de 520 h; pérdidas EDE 44.4% y Edeeste 60.7%. Deck de 47 láminas con tecla ;.",

@@ -1,8 +1,8 @@
 # Auditoría del deck — Sector Eléctrico RD (2019–2026)
 
 Estado: **46 láminas** en el HTML canónico (dic 2026), un archivo, sin dependencias. La
-base técnica es sólida; los problemas abiertos se concentran en **navegación
-táctil**, **fallback sin JavaScript** y **pulido de mantenibilidad**. La
+base técnica es sólida; los problemas abiertos se concentran en **fallback sin
+JavaScript** y **pulido de mantenibilidad**. La navegación táctil, la
 legibilidad y la integridad de las cifras quedaron cerradas en la pasada de
 diciembre.
 
@@ -39,7 +39,7 @@ Severidad:
 | Gráficos | Resuelto | Timelines proporcionales con corte explícito; proyección con leyenda sólido/punteado; composición 79/21 en vez de una línea de WTI irrelevante. La cascada de 39 usa la serie corregida (RD$53.2B). |
 | Animación de iconos | Resuelto | La figura final de la 39 `&` entra con opacidad y desplazamiento, sin `scale()`; así no se separan cabeza y cuerpo. |
 | Líneas decorativas | Resuelto | `.red-rule` eliminada de 01 y 41; kicker `REFLEXIÓN` eliminado. |
-| Navegación táctil | Abierto | P0-3. |
+| Navegación táctil | Resuelto | P0-3: tap revela el chrome y swipe navega. |
 | Fallback sin JS | Abierto | P1-11. |
 
 ## Estado de resolución (snapshot 45 láminas)
@@ -48,7 +48,7 @@ Severidad:
 |---|---|---|
 | P0-1 | Resuelto | `--muted` a `#82828B` dark / `#55555B` light; 4.96:1. |
 | P0-2 | Resuelto | `--accent-text` para texto pequeño; AA en dark y light. |
-| P0-3 | Abierto | Sin navegación táctil; el deck asume teclado. |
+| P0-3 | Resuelto | Tap revela el chrome; swipe horizontal navega una lámina por gesto. |
 | P0-4 | Resuelto | `.svg-line-dashed` para series secundarias. |
 | P0-5 | Mitigado | Mayoría en viewBox 800; excepciones documentadas (120 vasos, 640 mapa, 300 mini gráfico, 860 cascada, 900 serie larga, 150 donuts). `legibility:audit --include-svg` mide el tamaño efectivo y está en 0; el checker mantiene el aviso estático `spread 6.47`. |
 | P0-6 | Resuelto | Se eliminaron `Inter` y `JetBrains Mono` no cargados; el stack del sistema es explícito y el checker ya no advierte. |
@@ -150,19 +150,16 @@ Severidad:
 
 ## P0 — Antes del live
 
-### P0-3 · En táctil no se puede navegar
-- **Dónde:** `revealUI()` solo escucha `mousemove`; `.chrome` está en
-  `pointer-events: none` cuando está oculto; no hay swipe ni botones visibles.
-- **Evidencia:** en tablet/móvil no hay `mousemove` fiable; los dots y botones
-  viven dentro del chrome oculto. Solo funciona el teclado.
-- **Impacto:** el deck es inutilizable si se presenta desde una tablet o si el
-  live se controla desde otro dispositivo.
-- **Fix:**
-  1. Añadir `pointerdown`/`touchstart` a `revealUI()`.
-  2. Swipe horizontal en `.deck` (umbral ~40 px) para anterior/siguiente.
-  3. Botones `‹` / `›` visibles en táctil (`@media (hover: none)`).
-  4. `@media (hover: none) { body { cursor: default; } }`.
-  5. Mantener los dots tocables cuando el chrome está visible.
+### P0-3 · Navegación táctil — resuelto
+- **Dónde:** shell canónico, junto a `revealUI()` y `goTo()`.
+- **Solución:** `revealUI()` también escucha `touchstart`, así un tap muestra el
+  chrome y los dots. Un swipe horizontal navega: un dedo, ≤ 900 ms, ≥ 48 px,
+  dominancia 1.4 sobre el vertical y bloqueo del scroll a partir de 16 px
+  horizontales. Se ignora con el modal abierto; un toque corto no navega.
+- **Herencia:** un deck generado copia el shell del canónico, así que recibe el
+  gesto sin tocar sus láminas. Se verificó con un build de prueba de la 002.
+- **QA:** en viewport táctil, una lámina por gesto, sin dobles saltos y sin
+  revelar el chrome; un tap sí lo revela.
 
 ### P0-5 · El texto de los SVG escala distinto en cada lámina
 - **Dónde:** `viewBox` de 120 a 900 con `width="100%"` y `max-width` variable.
@@ -275,7 +272,7 @@ Severidad:
 | P2-1 | Sin deep-link (`#/7`) | Sincronizar `location.hash` con `goTo` y leerlo al cargar. |
 | P2-2 | El tema no persiste | `localStorage.setItem('theme', …)` y aplicarlo antes del primer paint. |
 | P2-3 | Sin `Home` / `End` | Añadir atajos a primera/última lámina. |
-| P2-4 | Sin swipe | Ver P0-3. |
+| P2-4 | Resuelto: swipe | Ver P0-3; el gesto vive en el shell canónico. |
 | P2-5 | Sin print/PDF | `@media print` con una lámina por página, fondo claro, sin chrome. |
 | P2-6 | Sin notas del orador ni temporizador | Panel oculto (`N`) con notas por `data-title` y reloj; útil en live. |
 | P2-7 | Resuelto: `prefers-reduced-motion` | Deja el estado final sin desplazamiento y elimina los bucles. |

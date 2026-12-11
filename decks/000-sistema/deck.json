@@ -535,8 +535,8 @@
       "act": "El sistema",
       "objective": "Agrupar los renderers por función narrativa, no por capricho visual.",
       "duration": 45,
-      "data": "Cuatro familias: apertura, dato, gráfico y cierre.",
-      "visual": "Tabla de dos columnas y cuatro filas.",
+      "data": "Cinco familias: apertura, dato, gráfico, proceso y cierre.",
+      "visual": "Tabla de dos columnas y cinco filas.",
       "animation": "Tabla entra completa.",
       "source": [
         "RACIONALITICO-REPO"
@@ -559,7 +559,11 @@
           ],
           [
             "Gráfico",
-            "Barras, línea, cascada, dona y mapa."
+            "Barras, línea, cascada, dona, siluetas, cono y mapa."
+          ],
+          [
+            "Proceso",
+            "Escalera de pasos, proyección por etapas y reparto."
           ],
           [
             "Cierre",
