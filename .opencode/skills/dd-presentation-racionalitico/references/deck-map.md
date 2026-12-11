@@ -59,7 +59,7 @@ Guion narrativo: `guion.md` (qué comunica cada lámina).
 | 24 | `d` | 4 Épocas | cols-4 + epoch-box + SVG línea 4 puntos |
 | 25 | `g` | Origen del Precio kWh | título y bajada en una línea + cols-4 + epoch-box + formula-strip |
 | 26 | `:` | Tu Factura 355 kWh | stage--ed + invoice + barra 52.9/47.1 + total animado + encabezado centrado |
-| 27 | `;` | ¿Y si yo viviera en Punta Cana? | stage--ed + pcy-grid (factura CEPM con total en rojo + 3 tarjetas operativas) + remate + footnote |
+| 27 | `;` | ¿Y si yo viviera en Punta Cana, R.D.? | stage--ed + pcy-grid (mi factura de hoy frente a la de CEPM con total en rojo + 3 tarjetas operativas) + remate + footnote |
 | 28 | `5` | La luz en la región | stage--ed + data-table--compare (fila Punta Cana primero) + ed-insight + footnote con perfil 355 kWh, umbral 700 kWh y tarifa CEPM |
 | 29 | `6` | Pérdidas y apagones | stage--ed + hbars CSS de pérdidas + 3 tarjetas |
 | 30 | `_` | ¿Y si la cobranza hubiera mejorado antes de 2020? | stage--ed + blame-grid (barras de pérdida + abastecimiento + choques en una línea) + ed-insight |
@@ -418,12 +418,14 @@ Reglas:
 - Footnote: DIGEPRES vía Diario Libre; promedio = 98,132.8 ÷ 296 días.
 
 ### 3.28 Factura privada, comparación regional y pérdidas (27–29)
-- **27 Punta Cana:** `stage--ed` + `.pcy-grid`: a la izquierda, la factura de
-  CEPM (`355 × RD$22.90 = RD$8,129.50 / US$135.15`) con dos deltas
-  (`+RD$5,179.47` vs. hoy, `+RD$2,556.73` vs. el costo sin subsidio); a la
+- **27 Punta Cana:** `stage--ed` + `.pcy-grid`: a la izquierda, mi factura de
+  355 kWh de la 26 (`RD$2,950.03`) frente a la de CEPM
+  (`355 × RD$22.90 = RD$8,129.50 / US$135.15`) con dos deltas
+  (`+RD$5,179.47`, `2.76×`, y `+RD$2,556.73` vs. el costo sin subsidio); a la
   derecha, tres tarjetas: `3.23%` de pérdidas, `6 h` de SAIDI (`99.93%` con
-  luz) y `RD$0` de respaldo. Remate: pagas `2.76×` más, pero compras calidad.
-  Sin bucle. Metodología en `FUENTES.md` §22.
+  luz) y `RD$0` de respaldo. La tarjeta de pérdidas explica la causa: todos
+  pagan la luz y no hay subsidio. Remate: `3.23%` de pérdida y pagas `2.76×`
+  más, pero compras calidad. Sin bucle. Metodología en `FUENTES.md` §22.
 - **28 La luz en la región:** `stage--ed` + `.data-table--compare` de ocho
   columnas: país, tarifa efectiva US$/kWh, energía de 355 kWh (RD$ primero, US$
   después), vs. RD contra la factura total, salario medio, PIB pc 2026, PIB país

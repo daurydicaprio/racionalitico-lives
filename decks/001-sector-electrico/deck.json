@@ -14,7 +14,7 @@
     "series": "Racionalítico Lives",
     "number": "001",
     "status": "ready",
-    "version": "0.9.17",
+    "version": "0.9.18",
     "created": "2026-11-29",
     "updated": "2026-12-11",
     "emission": {
@@ -267,6 +267,15 @@
         "slides": [
           27,
           28
+        ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-11",
+        "version": "0.9.18",
+        "note": "Corrección de copy en la lámina 27: el título añade «, R.D.», la tarjeta abre con mi factura de 355 kWh de la 26 (RD$2,950.03) frente a la de CEPM y las pérdidas de 3.23% se explican porque todos pagan la luz y no hay subsidio. Sin cifras nuevas.",
+        "slides": [
+          27
         ]
       }
     ],

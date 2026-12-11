@@ -1154,3 +1154,25 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
   `decks/001-sector-electrico/FUENTES.md`; `guion.md`; `deck.json`;
   `references/deck-map.md`; `references/design-system.md` §5.45; esta bitácora.
+
+## 2026-12-11 — La 27 parte de mi factura, no de la tarifa
+
+- **Decks:** 001-sector-electrico (lámina 27).
+- **Cambio:** el título pasa a «¿Y si yo viviera en Punta Cana, R.D.?» y la
+  tarjeta izquierda abre con «Mi factura de 355 kWh» (la de la lámina 26,
+  RD$2,950.03) antes del total de CEPM (RD$8,129.50). La tarjeta de pérdidas
+  explica la causa: todo el mundo paga la luz y no hay subsidio, por eso solo
+  se pierde 3.23%. El remate repite la cadena.
+- **Motivo:** la lámina comparaba dos tarifas, pero no partía de la factura
+  que el público ya vio en la 26; sin ese anclaje el 2.76× se lee como un dato
+  abstracto y el 3.23% como una virtud sin causa.
+- **Regla:** una lámina contrafactual abre con el dato real que el público ya
+  tiene (misma cifra y mismo nombre) y luego muestra el escenario. Si el
+  contraste explica una diferencia operativa, la causa va en la misma tarjeta
+  que la cifra, no en el footnote.
+- **Consecuencia:** sin cifras nuevas; `.pcy-row` admite una fila más sin
+  cambiar la receta. Se actualizan título interno, guion, mapa y versión
+  (0.9.18).
+- **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `guion.md`; `deck.json`; `references/deck-map.md`; `references/design-system.md`
+  §5.45; esta bitácora.

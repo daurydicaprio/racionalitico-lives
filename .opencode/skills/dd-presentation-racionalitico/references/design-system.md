@@ -1110,11 +1110,14 @@ La batería se llena con `.battery-fill`; el bombillo no gira ni cambia de color
 
 Dos columnas: a la izquierda, la factura privada; a la derecha, tres tarjetas
 operativas. La factura usa `.pcy-label`, `.pcy-row`, `.pcy-total` y
-`.pcy-delta`: el total va en acento y cada diferencia se parte en dos líneas
-(cifra y qué significa). Las tarjetas `.pcy-why` llevan métrica grande
-(`3.23%`, `6 h`, `RD$0`), título y una explicación de dos o tres líneas. El
-remate `.pcy-conclusion` cierra con el intercambio: pagas más, pero compras
-calidad. No añadir una cuarta tarjeta ni un bucle: la comparación es estática.
+`.pcy-delta`: la primera fila repite la factura real de la lámina anterior
+(`Hoy, con la EDE`), la segunda declara la tarifa privada y el total va en
+acento. Cada diferencia se parte en dos líneas (cifra y qué significa). Las
+tarjetas `.pcy-why` llevan métrica grande (`3.23%`, `6 h`, `RD$0`), título y
+una explicación de dos o tres líneas; si la cifra necesita una causa, la causa
+va en esa misma tarjeta. El remate `.pcy-conclusion` cierra con el intercambio:
+pagas más, pero compras calidad. No añadir una cuarta tarjeta ni un bucle: la
+comparación es estática.
 
 Cuando la tabla regional suma una fila (16 países), en pantallas de hasta
 920 px de alto se compacta con `.slide--region`: padding de 3 px, fuente de
