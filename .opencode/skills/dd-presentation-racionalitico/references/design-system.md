@@ -1106,6 +1106,23 @@ corte actual con `--accent-text` y fondo tenue. Una sola columna por tabla.
 rayos laten en cascada (`--r`), el rayo de la batería pulsa y la carcasa respira.
 La batería se llena con `.battery-fill`; el bombillo no gira ni cambia de color.
 
+### 5.45 Factura privada y tres razones (`.pcy-grid`, lámina 27)
+
+Dos columnas: a la izquierda, la factura privada; a la derecha, tres tarjetas
+operativas. La factura usa `.pcy-label`, `.pcy-row`, `.pcy-total` y
+`.pcy-delta`: el total va en acento y cada diferencia se parte en dos líneas
+(cifra y qué significa). Las tarjetas `.pcy-why` llevan métrica grande
+(`3.23%`, `6 h`, `RD$0`), título y una explicación de dos o tres líneas. El
+remate `.pcy-conclusion` cierra con el intercambio: pagas más, pero compras
+calidad. No añadir una cuarta tarjeta ni un bucle: la comparación es estática.
+
+Cuando la tabla regional suma una fila (16 países), en pantallas de hasta
+920 px de alto se compacta con `.slide--region`: padding de 3 px, fuente de
+0.8rem y la nota `row-note` en línea. No bajar de 12 px; si no cabe, se acorta
+el footnote y la metodología se remite a `FUENTES.md`. A 1920×1080 la tabla
+conserva 0.9rem y padding de 6 px, suficiente para que el titular no invada el
+topbar.
+
 ## 6. Recetas de gráficos
 
 ### 6.1 Regla de oro de escala

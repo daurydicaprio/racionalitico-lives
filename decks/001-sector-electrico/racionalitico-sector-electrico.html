@@ -353,6 +353,14 @@
     }
     .data-table tr.row-hi td { background: rgba(229, 36, 33, 0.08); }
     .data-table tr.row-hi td:first-child { color: var(--accent-text); }
+    .data-table tr.row-hi--lead td { background: rgba(229, 36, 33, 0.16); }
+    .data-table--compare .row-note {
+      display: block;
+      font-size: max(0.75rem, 0.86em);
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
 
     /* Tabla de comparación regional: misma factura, distinto país. */
     .data-table--compare { margin-top: 16px; }
@@ -373,6 +381,11 @@
       font-weight: 600;
       opacity: 0.6;
     }
+    /* La tabla regional tiene 16 filas: a 1920×1080 también necesita aire
+       para que el titular no invada el topbar. */
+    .slide--region .data-table--compare th { padding: 6px 12px; }
+    .slide--region .data-table--compare td { padding: 6px 12px; }
+    .slide--region .data-table--compare .row-note { display: inline; margin-left: 6px; }
 
     /* Contexto metodológico: tres matices, cifra grande y una línea. */
     .context-grid {
@@ -1965,6 +1978,20 @@
       align-items: start;
     }
 
+    /* La tabla regional suma 16 filas: compactar antes que el resto del deck
+       para que titular, resumen y footnote quepan desde 768 hasta 920 px. */
+    @media (max-height: 920px) {
+      .slide--region .ed-title { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
+      .slide--region .ed-head { margin-bottom: 8px; }
+      .slide--region .ed-context { max-width: none; margin-top: 7px; font-size: 0.86rem; }
+      .slide--region .data-table--compare { margin-top: 8px; }
+      .slide--region .data-table--compare th { padding: 3px 8px; }
+      .slide--region .data-table--compare td { padding: 3px 8px; font-size: 0.8rem; line-height: 1.18; }
+      .slide--region .data-table--compare .row-note { display: inline; margin-left: 6px; font-size: 0.75rem; }
+      .slide--region .ed-insight { margin-top: 7px; padding: 7px 12px; font-size: 0.86rem; line-height: 1.3; }
+      .slide--region .ed-foot { margin-top: 6px; font-size: 0.68rem; line-height: 1.3; }
+    }
+
     /* Pantallas bajas (1366×768): las tablas densas deben dejar aire al pie */
     @media (max-height: 820px) {
       .data-table { margin-top: 12px; }
@@ -2427,6 +2454,132 @@
       color: var(--muted);
       line-height: 1.5;
     }
+    /* Punta Cana: factura privada frente al sistema estatal */
+    .pcy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(18px, 2.6vw, 34px);
+      align-items: stretch;
+      width: 100%;
+      margin-top: clamp(12px, 2vh, 20px);
+    }
+    .pcy-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: clamp(16px, 1.8vw, 24px);
+      text-align: left;
+    }
+    .pcy-grid > .pcy-card:first-child {
+      display: flex;
+      flex-direction: column;
+    }
+    .pcy-label {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(0.78rem, 0.9vw, 0.85rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .pcy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      margin-top: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(0.82rem, 1vw, 0.92rem);
+      font-weight: 700;
+    }
+    .pcy-row span:last-child {
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.94em;
+    }
+    .pcy-total {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 14px;
+    }
+    .pcy-total b {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-text);
+    }
+    .pcy-total span {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      font-weight: 800;
+      color: var(--accent-text);
+      opacity: 0.85;
+    }
+    .pcy-deltas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .pcy-delta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pcy-delta b {
+      font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .pcy-delta span {
+      font-size: clamp(0.78rem, 0.95vw, 0.88rem);
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .pcy-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pcy-why {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 1.8vw, 22px);
+      flex: 1;
+    }
+    .pcy-metric {
+      flex: 0 0 auto;
+      min-width: 4.6em;
+      font-size: clamp(1.45rem, 2.4vw, 2.05rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-text);
+    }
+    .pcy-why b {
+      display: block;
+      font-size: clamp(0.88rem, 1.05vw, 1rem);
+      font-weight: 800;
+    }
+    .pcy-why span {
+      display: block;
+      margin-top: 3px;
+      font-size: clamp(0.78rem, 0.92vw, 0.86rem);
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .pcy-conclusion {
+      margin-top: clamp(12px, 1.8vh, 18px);
+      font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+      line-height: 1.4;
+      color: var(--text-sec);
+    }
+    .pcy-conclusion b { color: var(--text); font-weight: 900; }
     /* Tramos tarifarios y ejemplos de factura */
     .tier-cols {
       display: grid;
@@ -3887,7 +4040,7 @@
     </div>
     <div class="slide-meta">
       <a class="ui-btn ui-btn--home" href="../../index.html" title="Volver al índice de presentaciones" aria-label="Volver al índice de presentaciones">← INICIO</a>
-      <span id="slideCounter">01 / 46</span>
+      <span id="slideCounter">01 / 47</span>
       <button class="ui-btn" id="themeBtn">TEMA (T)</button>
       <button class="ui-btn" id="helpBtn">ATAJOS (M)</button>
     </div>
@@ -4961,13 +5114,54 @@
       </div>
     </section>
 
-    <!-- 27 · La luz en la región -->
-<section class="slide" data-key="5" data-title="La luz en la región">
+    <!-- 27 · Punta Cana: la misma factura en el sistema privado -->
+<section class="slide" data-key=";" data-title="¿Y si yo viviera en Punta Cana?">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
             <div>
-              <h2 class="ed-title anim">La luz en RD cuesta <span class="accent">menos que en 10 países</span> de la región</h2>
+              <h2 class="ed-title anim">¿Y si yo viviera en <span class="accent">Punta Cana</span>?</h2>
+              <p class="ed-context ed-context--plain anim d1">Mismo consumo de 355 kWh, pero bajo el sistema privado de CEPM: sin subsidio, casi sin pérdidas y casi sin apagones.</p>
+            </div>
+          </div>
+          <div class="pcy-grid anim d1">
+            <article class="pcy-card">
+              <div class="pcy-label">Tu factura en Punta Cana</div>
+              <div class="pcy-row"><span>355 kWh × RD$22.90/kWh</span><span>Tarifa única RBT-1, sin escalones ni FETE</span></div>
+              <div class="pcy-total"><b>RD$8,129.50</b><span>US$135.15</span></div>
+              <div class="pcy-deltas">
+                <div class="pcy-delta"><b>+RD$5,179.47</b><span>más que hoy: 2.76× tu factura actual de RD$2,950.03</span></div>
+                <div class="pcy-delta"><b>+RD$2,556.73</b><span>más que el costo real sin subsidio de las EDE: RD$5,572.77</span></div>
+              </div>
+            </article>
+            <div class="pcy-stack">
+              <article class="pcy-card pcy-why">
+                <div class="pcy-metric">3.23%</div>
+                <div><b>Pérdidas mínimas</b><span>Sin robo ni fraude: solo 3.23% se pierde en las redes. Las EDE no cobran 44.4% de lo que compran; Edeeste, 60.7%.</span></div>
+              </article>
+              <article class="pcy-card pcy-why">
+                <div class="pcy-metric">6 h</div>
+                <div><b>Luz 24/7</b><span>de apagones al año: 99.93% del tiempo con luz. Con el costo real, CEPM financia redes y generación continua; el tope del resto es 520 h.</span></div>
+              </article>
+              <article class="pcy-card pcy-why">
+                <div class="pcy-metric">RD$0</div>
+                <div><b>Sin gasto en respaldo</b><span>No necesitas inversor, baterías ni planta eléctrica.</span></div>
+              </article>
+            </div>
+          </div>
+          <p class="pcy-conclusion anim d2">No hay subsidio: pagas <b>2.76× más</b> en la factura directa, pero tienes <b>luz 99.93% del año</b>.</p>
+          <p class="ed-foot ed-foot--plain anim d2">Fuentes: pliego tarifario CEPM (RBT-1, RD$22.90/kWh; SIE-147-2026-TF); MEM, ene–sep 2026 (pérdidas EDE 44.4%; Edeeste 60.7% a ago); CEPM, calidad dic-2025 (6 h SAIDI; tope 520 h, Res. 066-2016). RD$ a 60.15/US$; 8,129.50 ÷ 60.15 = 135.15.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 28 · La luz en la región -->
+<section class="slide slide--region" data-key="5" data-title="La luz en la región">
+      <div class="stage stage--ed">
+        <div class="ed">
+          <div class="ed-head">
+            <div>
+              <h2 class="ed-title anim">La luz de las EDE cuesta <span class="accent">menos que en 10 países</span> de la región</h2>
               <p class="ed-context ed-context--plain anim d1">Comparación de una factura residencial de 355 kWh: tarifa efectiva, salario mensual y peso en el bolsillo.</p>
             </div>
           </div>
@@ -4985,6 +5179,16 @@
               </tr>
             </thead>
             <tbody>
+              <tr class="row-hi row-hi--lead">
+                <td>RD - Punta Cana<span class="row-note">(mi factura)</span></td>
+                <td>0.381</td>
+                <td class="money"><span class="rd">RD$8,130</span><span class="usd">US$135.15</span></td>
+                <td class="ratio ratio--hi">2.76×</td>
+                <td class="money">US$485</td>
+                <td class="money">US$13,245</td>
+                <td class="money">US$145.4B</td>
+                <td class="ratio ratio--hi">27.9%</td>
+              </tr>
               <tr>
                 <td>Guatemala</td>
                 <td>0.301</td>
@@ -5137,8 +5341,8 @@
               </tr>
             </tbody>
           </table>
-          <div class="ed-insight ed-insight--plain anim d2" style="margin-top: 12px;"><div>En Guatemala los mismos 355 kWh cuestan <span class="big">US$106.85</span> (<span class="big">2.18×</span>) y pesan <span class="big">21.3%</span> del salario. En RD pesan <span class="big">10.1%</span> con subsidio; sin subsidio costarían <span class="big">RD$5,573</span> (US$92.65), similar a Uruguay o El Salvador.</div></div>
-          <p class="ed-foot ed-foot--plain anim d2">RD usa su factura total real con cargo fijo (RD$2,950.03 = US$49.04; 13.8¢/kWh, tramo subsidiado &lt;700 kWh). 355 kWh: hogar de clase media o media-baja; el promedio consume menos (0–200 y 201–300 kWh). La tarifa promedia energía, cargos fijos e impuestos; no mide apagones ni respaldo. Tarifa del resto: Global Petrol Prices (Q3 2026), promedio residencial 2023–2026. Energía en RD$ a 60.15/US$. Salario: OIT/ILOSTAT, 2025 (Uruguay y Chile 2024). PIB pc y PIB país 2026: FMI, WEO oct-2026. Peso: 355 kWh ÷ salario. Venezuela excluida: sin salario comparable. Cálculos propios.</p>
+          <div class="ed-insight ed-insight--plain anim d2" style="margin-top: 12px;"><div>En Guatemala los mismos 355 kWh cuestan <span class="big">US$106.85</span> (<span class="big">2.18×</span>) y pesan <span class="big">21.3%</span> del salario; en RD, <span class="big">10.1%</span> con subsidio. Sin subsidio costarían <span class="big">RD$5,573</span> (US$92.65), como Uruguay o El Salvador. Si viviera en Punta Cana (CEPM), esos mismos 355 kWh costarían <span class="big">RD$8,130</span> (US$135.15): <span class="big">2.76×</span> mi factura y <span class="big">27.9%</span> de un salario promedio.</div></div>
+          <p class="ed-foot ed-foot--plain anim d2">RD usa su factura total real con cargo fijo (RD$2,950.03 = US$49.04; 13.8¢/kWh, tramo &lt;700 kWh). Punta Cana usa la tarifa única RBT-1 de CEPM (RD$22.90/kWh, sin cargo fijo ni subsidio): RD$8,129.50 = 355 × 22.90; US$135.15 = 8,129.50 ÷ 60.15. Fuentes: Global Petrol Prices (Q3 2026), CEPM, OIT/ILOSTAT 2025 y FMI WEO oct-2026; RD$60.15/US$. Metodología en FUENTES.md §18 y §22.</p>
         </div>
       </div>
     </section>
@@ -6129,13 +6333,13 @@
 
   <div class="modal" id="modal">
     <div class="modal-box">
-      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">Atajos del deck (46 láminas)</h3>
+      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">Atajos del deck (47 láminas)</h3>
       <div class="s-row"><span>Navegar</span><span><kbd>→</kbd> / <kbd>←</kbd></span></div>
       <div class="s-row"><span>Láminas 1 – 10</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>~</kbd> <kbd>¿</kbd> <kbd>¬</kbd> <kbd>§</kbd> <kbd>j</kbd> <kbd>z</kbd> <kbd>ñ</kbd> <kbd>+</kbd></span></div>
       <div class="s-row"><span>Láminas 11 – 19</span><span><kbd>3</kbd> <kbd>4</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>9</kbd> <kbd>w</kbd> <kbd>e</kbd> <kbd>&gt;</kbd> <kbd>?</kbd></span></div>
-      <div class="s-row"><span>Láminas 20 – 28</span><span><kbd>u</kbd> <kbd>o</kbd> <kbd>k</kbd> <kbd>`</kbd> <kbd>d</kbd> <kbd>g</kbd> <kbd>:</kbd> <kbd>5</kbd> <kbd>6</kbd></span></div>
-      <div class="s-row"><span>Láminas 29 – 37</span><span><kbd>_</kbd> <kbd>&quot;</kbd> <kbd>{</kbd> <kbd>*</kbd> <kbd>[</kbd> <kbd>l</kbd> <kbd>$</kbd> <kbd>n</kbd> <kbd>|</kbd></span></div>
-      <div class="s-row"><span>Láminas 38 – 46</span><span><kbd>)</kbd> <kbd>&amp;</kbd> <kbd>(</kbd> <kbd>/</kbd> <kbd>.</kbd> <kbd>&#x27;</kbd> <kbd>&lt;</kbd> <kbd>-</kbd> <kbd>=</kbd></span></div>
+      <div class="s-row"><span>Láminas 20 – 28</span><span><kbd>u</kbd> <kbd>o</kbd> <kbd>k</kbd> <kbd>`</kbd> <kbd>d</kbd> <kbd>g</kbd> <kbd>:</kbd> <kbd>;</kbd> <kbd>5</kbd></span></div>
+      <div class="s-row"><span>Láminas 29 – 37</span><span><kbd>6</kbd> <kbd>_</kbd> <kbd>&quot;</kbd> <kbd>{</kbd> <kbd>*</kbd> <kbd>[</kbd> <kbd>l</kbd> <kbd>$</kbd> <kbd>n</kbd></span></div>
+      <div class="s-row"><span>Láminas 38 – 47</span><span><kbd>|</kbd> <kbd>)</kbd> <kbd>&amp;</kbd> <kbd>(</kbd> <kbd>/</kbd> <kbd>.</kbd> <kbd>&#x27;</kbd> <kbd>&lt;</kbd> <kbd>-</kbd> <kbd>=</kbd></span></div>
       <div class="s-row"><span>Tema / Animación / Negro / Full</span><span><kbd>T</kbd> / <kbd>A</kbd> / <kbd>B</kbd> / <kbd>F</kbd></span></div>
       <div class="s-row"><span><kbd>A</kbd> pausa solo los bucles; la entrada sigue</span><span>WCAG 2.2.2</span></div>
     </div>

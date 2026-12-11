@@ -1062,3 +1062,30 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `scripts/build-site.mjs`; `assets/thumbs/002…007.webp`;
   `references/design-system.md` §14.1, §14.3 y §14.6; `SKILL.md` regla 34;
   `docs/replicar-indice.md`; esta bitácora.
+
+## 2026-12-11 — Punta Cana entra a la factura y a la tabla regional
+
+- **Decks:** 001-sector-electrico (lámina 27 nueva; tabla regional en la 28).
+- **Cambio:** se añade «¿Y si yo viviera en Punta Cana?» con la factura CEPM
+  (355 kWh × RD$22.90 = RD$8,129.50 / US$135.15) y tres tarjetas: 3.23% de
+  pérdidas, 6 h de SAIDI al año y RD$0 de respaldo. La tabla regional abre con
+  «RD - Punta Cana (mi factura)» y el resumen compara el 2.76× y el 27.9% del
+  salario.
+- **Motivo:** el deck explicaba el costo estatal pero no el contraste con la
+  concesión privada; sin esa fila el lector no puede separar tarifa de
+  servicio ni entender qué compra quien paga la tarifa completa.
+- **Regla:** toda cifra privada se contrasta con la estatal en la misma
+  lámina. La fila de Punta Cana lleva `row-hi--lead`; el resto de la tabla no
+  se reordena. US$135.14 se corrige a **US$135.15** porque 8,129.50 ÷ 60.15 =
+  135.1538; la nota al pie declara el redondeo. En pantallas de hasta 920 px de
+  alto (1366×768, 1440×900, 1536×864) la tabla se compacta con `.slide--region`
+  (12.8 px, padding de 3 px), nunca por debajo de 12 px; a 1920×1080 conserva
+  0.9rem y padding de 6 px. El footnote se acorta y la metodología queda en
+  `FUENTES.md` §18 y §22.
+- **Consecuencia:** el deck pasa a 47 láminas; la 27 usa la tecla `;` y la
+  tabla regional se mueve a la 28 con la tecla `5`. Se actualizan contador,
+  modal, rangos, guion, mapa y fuentes. La 27 conserva el patrón `.pcy-grid`:
+  factura a la izquierda y tres razones a la derecha; sin bucle.
+- **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `decks/001-sector-electrico/FUENTES.md`; `guion.md`; `deck.json`;
+  `references/deck-map.md`; `references/design-system.md` §5.45; esta bitácora.

@@ -313,6 +313,7 @@ movimiento no ayuda a entender el dato, se quita.
 | Cascada | `.svg-bar` escalonado | `loop-glow` en el total |
 | Mapa de choques | puntos `.anim-pop` | `loop-dash` en las flechas |
 | Vaso | agua sube | `glass-surface` |
+| Factura privada + 3 tarjetas (`.pcy-grid`) | `.anim` .05→.28 s | — |
 
 ### 5.4 Reglas
 

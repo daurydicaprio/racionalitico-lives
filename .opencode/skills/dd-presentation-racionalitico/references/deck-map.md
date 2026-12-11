@@ -1,7 +1,7 @@
 # Mapa del deck — Sector Eléctrico RD (2019–2026)
 
 Referencia canónica: `../../../decks/001-sector-electrico/racionalitico-sector-electrico.html`
-(**46 láminas**). 6 actos, teclado + dark/light + SVG inline.
+(**47 láminas**). 6 actos, teclado + dark/light + SVG inline.
 Guion narrativo: `guion.md` (qué comunica cada lámina).
 
 > Esta tabla es la fuente de verdad para orden, teclas y `data-title`. Si el
@@ -14,16 +14,17 @@ Guion narrativo: `guion.md` (qué comunica cada lámina).
 > 03 no llevan footline ni microcopy; 05–07 no llevan rojo, kicker ni footline;
 > la 04 es un panel de acento a sangre completa con la cita a Nietzsche al pie.
 
-> **Nota de vigencia (dic 2026):** el deck quedó en **46 láminas**. La primera
+> **Nota de vigencia (dic 2026):** el deck quedó en **47 láminas** (46 + la 27
+> de Punta Cana). La primera
 > reducción (69 → 47) fusionó láminas repetidas; la segunda (47 → 45) retiró la
 > crisis de combustibles de septiembre (cifras no verificadas) y fusionó los dos
 > contrafactuales de precio en una cascada. Luego se documentó el barrio (**20**)
 > y se añadió la posverdad (**07**). Las ampliaciones posteriores llevaron el
 > deck a **55**. En la revisión final se retiraron nueve láminas que repetían un
 > dato o una idea y se conservaron las de gráfico más fuerte: **18** Punta
-> Catalina absorbe el sobrecosto auditado, **32** Refinar absorbe la dona 79/21,
-> **39** Analogía absorbe la rejilla de reclamos, **27** La luz en la región
-> absorbe el contexto metodológico y **31** Curva Dólar absorbe la comparación
+> Catalina absorbe el sobrecosto auditado, **33** Refinar absorbe la dona 79/21,
+> **40** Analogía absorbe la rejilla de reclamos, **28** La luz en la región
+> absorbe el contexto metodológico y **32** Curva Dólar absorbe la comparación
 > 2020–2026. El segmento **Toy' Jalto + posverdad** va en **05 `¬`**,
 > **06 `§`** y **07 `j`**; usa `.slide--noir` y **se invierte con el tema**:
 > negro/blanco en oscuro, blanco/negro en claro.
@@ -58,29 +59,30 @@ Guion narrativo: `guion.md` (qué comunica cada lámina).
 | 24 | `d` | 4 Épocas | cols-4 + epoch-box + SVG línea 4 puntos |
 | 25 | `g` | Origen del Precio kWh | título y bajada en una línea + cols-4 + epoch-box + formula-strip |
 | 26 | `:` | Tu Factura 355 kWh | stage--ed + invoice + barra 52.9/47.1 + total animado + encabezado centrado |
-| 27 | `5` | La luz en la región | stage--ed + data-table--compare + ed-insight + footnote con perfil 355 kWh y umbral 700 kWh |
-| 28 | `6` | Pérdidas y apagones | stage--ed + hbars CSS de pérdidas + 3 tarjetas |
-| 29 | `_` | ¿Y si la cobranza hubiera mejorado antes de 2020? | stage--ed + blame-grid (barras de pérdida + abastecimiento + choques en una línea) + ed-insight |
-| 30 | `"` | Consumo y pago mes a mes | chart-wrap · SVG barras + línea + statement |
-| 31 | `{` | Curva Dólar | chart-wrap · SVG línea indexada (2019=100) + statement + footnote 2020–2026 |
-| 32 | `*` | Refinar todo el combustible | stage--ed + dona 79/21 + 3 tarjetas (incluye 5–7 años) + ed-insight |
-| 33 | `[` | Pérdidas 2026 vs 2020 | stage--data + chart-wrap · SVG cascada 860×330 + statement + footnote |
-| 34 | `l` | Petróleo vs Gasolina | data-table + statement + SVG 300×210 |
-| 35 | `$` | Gasolina ene–dic 2026 | stage--ed + chart-wrap · SVG 900×300 |
-| 36 | `n` | Tres presiones | stage + tres círculos SVG + statement + footnote |
-| 37 | `\|` | Subsidio diario | stage--ed + ledger + barra 1.9% PIB + ed-insight |
-| 38 | `)` | Subsidios vs PIB | stage--ed + hbars CSS + ed-insight |
-| 39 | `&` | Analogía Restaurante | split + rejilla de 100 iconos + lectura 100/3/1 + footnote |
-| 40 | `(` | Reflexión Subsidios | cols-3 + epoch-box + statement |
-| 41 | `/` | Metro vs 1 Año | stage + 2 círculos a escala (área) + footnote |
-| 42 | `.` | Focalizar Subsidios | stage--ed + tres propuestas a la izquierda + rejilla de 100 puntos a la derecha + remate de una línea |
-| 43 | `'` | Las 3 EDE | stage--ed + kpi-strip + ed-table + ed-grid-2 |
-| 44 | `<` | Piensa, verifica, decide | slide--stmt |
-| 45 | `-` | Racionalítico | stage + brand closing (wordmark completo) |
-| 46 | `=` | Fuentes | split + split-line--plain |
+| 27 | `;` | ¿Y si yo viviera en Punta Cana? | stage--ed + pcy-grid (factura CEPM con total en rojo + 3 tarjetas operativas) + remate + footnote |
+| 28 | `5` | La luz en la región | stage--ed + data-table--compare (fila Punta Cana primero) + ed-insight + footnote con perfil 355 kWh, umbral 700 kWh y tarifa CEPM |
+| 29 | `6` | Pérdidas y apagones | stage--ed + hbars CSS de pérdidas + 3 tarjetas |
+| 30 | `_` | ¿Y si la cobranza hubiera mejorado antes de 2020? | stage--ed + blame-grid (barras de pérdida + abastecimiento + choques en una línea) + ed-insight |
+| 31 | `"` | Consumo y pago mes a mes | chart-wrap · SVG barras + línea + statement |
+| 32 | `{` | Curva Dólar | chart-wrap · SVG línea indexada (2019=100) + statement + footnote 2020–2026 |
+| 33 | `*` | Refinar todo el combustible | stage--ed + dona 79/21 + 3 tarjetas (incluye 5–7 años) + ed-insight |
+| 34 | `[` | Pérdidas 2026 vs 2020 | stage--data + chart-wrap · SVG cascada 860×330 + statement + footnote |
+| 35 | `l` | Petróleo vs Gasolina | data-table + statement + SVG 300×210 |
+| 36 | `$` | Gasolina ene–dic 2026 | stage--ed + chart-wrap · SVG 900×300 |
+| 37 | `n` | Tres presiones | stage + tres círculos SVG + statement + footnote |
+| 38 | `\|` | Subsidio diario | stage--ed + ledger + barra 1.9% PIB + ed-insight |
+| 39 | `)` | Subsidios vs PIB | stage--ed + hbars CSS + ed-insight |
+| 40 | `&` | Analogía Restaurante | split + rejilla de 100 iconos + lectura 100/3/1 + footnote |
+| 41 | `(` | Reflexión Subsidios | cols-3 + epoch-box + statement |
+| 42 | `/` | Metro vs 1 Año | stage + 2 círculos a escala (área) + footnote |
+| 43 | `.` | Focalizar Subsidios | stage--ed + tres propuestas a la izquierda + rejilla de 100 puntos a la derecha + remate de una línea |
+| 44 | `'` | Las 3 EDE | stage--ed + kpi-strip + ed-table + ed-grid-2 |
+| 45 | `<` | Piensa, verifica, decide | slide--stmt |
+| 46 | `-` | Racionalítico | stage + brand closing (wordmark completo) |
+| 47 | `=` | Fuentes | split + split-line--plain |
 
-> **Alineación:** las láminas de datos 11, 15, 18, 21, 22, 23, 26, 27, 33,
-> 34 y 46 usan `.stage--data`, `.stage--center` o `.stage--ed` con eje izquierdo
+> **Alineación:** las láminas de datos 11, 15, 18, 21, 22, 23, 26, 27, 28, 34,
+> 35 y 47 usan `.stage--data`, `.stage--center` o `.stage--ed` con eje izquierdo
 > o centrado según el caso. Las tablas y los datos densos van a la izquierda; los
 > gráficos protagonistas centran título, bajada y leyenda.
 
@@ -93,9 +95,9 @@ Rangos del modal (deben coincidir con el DOM):
 |---|---|
 | 01–10 | `1 2 ~ ¿ ¬ § j z ñ +` |
 | 11–19 | `3 4 7 8 9 w e > ?` |
-| 20–28 | <code>u o k &#96; d g : 5 6</code> |
-| 29–37 | <code>_ &quot; { * [ l $ n &#124;</code> |
-| 38–46 | <code>) &amp; ( / . &#x27; &lt; - =</code> |
+| 20–28 | <code>u o k &#96; d g : ; 5</code> |
+| 29–37 | <code>6 _ &quot; { * [ l $ n</code> |
+| 38–47 | <code>&#124; ) &amp; ( / . &#x27; &lt; - =</code> |
 
 ---
 
@@ -176,7 +178,7 @@ Reglas:
 - Leyenda de 3 claves: 2019, 2026, renovable no hidro.
 - Insight: tres de cada cuatro kWh siguen saliendo de gas, carbón o fuel oil.
 
-### 3.8 Las 3 EDE (43)
+### 3.8 Las 3 EDE (44)
 - KPI strip: EdeEste 56.7% energía; promedio 39.2% energía; promedio 44.0% caja.
 - `.ed-table` energía vs caja por EDE (Edenorte, Edesur, EdeEste, promedio).
 - Insight: EdeEste pierde 2.1 veces más que Edenorte; el promedio mezcla
@@ -185,7 +187,7 @@ Reglas:
   lámina de Ley Fiscal se retiró y su idea quedó en el footnote de esta sección
   y en `guion.md` §6.
 
-### 3.9 Cascada de pérdidas (33)
+### 3.9 Cascada de pérdidas (34)
 - `<svg viewBox="0 0 860 330">`; cuatro barras verticales: 2020 real RD$32.1B
   (`--muted`), +RD$2.4B volumen (`--text-sec`), +RD$18.7B precio (`--accent`),
   2026 hoy RD$53.2B (`--text`).
@@ -219,7 +221,7 @@ Reglas:
 - Sin `.tier-cols`: los tres ejemplos de tramo se retiraron porque repetían la
   factura y rompían la lectura de una sola idea.
 
-### 3.12 Consumo y pago mes a mes (30)
+### 3.12 Consumo y pago mes a mes (31)
 - 11 barras (ene–nov 2026), 38 px, baseline y=205, `viewBox` 800×250.
 - Barras = kWh; línea roja = RD$ pagados, eje derecho 0–5,000.
 - Número dentro de cada barra, un poco sobre la base, mono 10.5/800 en
@@ -232,9 +234,9 @@ Reglas:
 - Remate: `Sep: 479 kWh y RD$4,566.99. El pago sigue al consumo.`
 - Footnote: facturas propias; junio con solape; NOAA CPC 12 nov 2026.
 
-### 3.13 Reclamos (retirada, absorbida por 39)
+### 3.13 Reclamos (retirada, absorbida por 40)
 - La lámina de donas se retiró en la reducción de 55 → 46. La proporción vive
-  ahora en **39** Analogía Restaurante (rejilla de 100) y las cifras completas
+  ahora en **40** Analogía Restaurante (rejilla de 100) y las cifras completas
   en su footnote: 90,589 reclamos, 63,140 decisiones y 38% a favor.
 - No reintroducir una lámina de donas junto a la rejilla: repiten el mismo dato.
 
@@ -324,19 +326,19 @@ Reglas:
 
 ### 3.18 Amortiguar Precios (retirada)
 - La lámina se retiró en la reducción de 55 → 46. Su lectura cualitativa vive
-  ahora en **37** Subsidio diario y **40** Reflexión Subsidios.
-- El detalle del subsidio eléctrico sigue en **37**; no reintroducir la cifra
-  grande de 160–170B como lámina propia: ya está en **38** Subsidios vs PIB.
+  ahora en **38** Subsidio diario y **41** Reflexión Subsidios.
+- El detalle del subsidio eléctrico sigue en **38**; no reintroducir la cifra
+  grande de 160–170B como lámina propia: ya está en **39** Subsidios vs PIB.
 
 ### 3.19 Equivalencia Obras (retirada)
 - La lámina se retiró en la reducción de 55 → 46. La comparación física que se
-  conserva es **41** Metro vs 1 Año (dos círculos a escala) y la equivalencia
+  conserva es **42** Metro vs 1 Año (dos círculos a escala) y la equivalencia
   de Punta Catalina en **18**.
 - La tabla de obras ajustadas queda en `FUENTES.md` §20 como respaldo de
   cálculo; no reintroducir las tres barras ~50× / ~16× / ~4.8× sin quitar otra
   lámina.
 
-### 3.20 Analogía Restaurante (39)
+### 3.20 Analogía Restaurante (40)
 - Rejilla de 100 iconos de persona (10×10); 97 en `--muted` al 40 %, 3 en
   `--accent`, 1 de los 3 en `--accent` sólido.
 - Lectura a la derecha: `100 clientes al día`, `3 ponen una queja`,
@@ -350,7 +352,7 @@ Reglas:
   **sin escalar**: escalar el icono separa la cabeza del cuerpo y se lee como
   error de dibujo.
 
-### 3.21 Focalizar con rejilla de 100 puntos (42)
+### 3.21 Focalizar con rejilla de 100 puntos (43)
 - Dos columnas de igual ancho y centradas en vertical: a la izquierda, tres
   propuestas numeradas (focalizar por ingreso, ajustar la tarifa gradualmente,
   reducir pérdidas); a la derecha, la rejilla de 100 puntos (10×10) con 20 en
@@ -368,7 +370,7 @@ Reglas:
 ### 3.22 Ley Fiscal 2026 (retirada)
 - La lámina se retiró del deck en la revisión de diciembre de 2026. La idea
   (el subsidio no cabe en el espacio fiscal que la regla intentaba proteger)
-  vive ahora en el footnote de Las 3 EDE (43) y en `guion.md` §6.
+  vive ahora en el footnote de Las 3 EDE (44) y en `guion.md` §6.
 - No reintroducirla sin quitar otra lámina y sin actualizar contador, modal y
   rangos de teclas.
 
@@ -388,7 +390,7 @@ Reglas:
 - Footnote: 2019 último año en paz; 2020 lo heredado; la diferencia es de
   precio, no de volumen.
 
-### 3.25 Curva del dólar indexada (31)
+### 3.25 Curva del dólar indexada (32)
 - Gráfico de línea con dos series indexadas a 2019 = 100: dólar (117) y kWh
   comprado (123).
 - Eje 80–140; etiquetas finales `Dólar 117` y `kWh 123`; leyenda de 2 claves.
@@ -396,7 +398,7 @@ Reglas:
   del dólar y RD$1.76 del precio internacional.`
 - El índice permite comparar dos escalas distintas sin ejes duales.
 
-### 3.26 Tres presiones (36)
+### 3.26 Tres presiones (37)
 - Titular: «El subsidio tiene tres causas, no una».
 - `stage` con un SVG de tres círculos: **01 Pérdidas** (39.2 % MEM · 42.0 %
   caja), **02 Tarifa** (4 años congelada desde jul 2022) y **03 Externo** (gas,
@@ -404,10 +406,10 @@ Reglas:
 - Remate: `Ninguna se resuelve sola: las pérdidas toman años, descongelar la
   tarifa cuesta votos y el precio externo no se controla.`
 - Footnote: MEM ago 2026; SIE Resolución 068-2022-TF; EIA/BCRD.
-- La proyección no va aquí: vive en 37 Subsidio diario. No reintroducir el grid
+- La proyección no va aquí: vive en 38 Subsidio diario. No reintroducir el grid
   2×2 con una cuarta caja.
 
-### 3.27 Subsidio diario con barra de 1.9 % (37)
+### 3.27 Subsidio diario con barra de 1.9 % (38)
 - Ledger de tres celdas: acumulado RD$98,132.8M; proyección RD$118–121B;
   promedio RD$331.5M/día.
 - Insight: no es un gasto puntual; con combustibles ronda RD$160–170B = 1.9 %
@@ -415,27 +417,36 @@ Reglas:
 - Barra fina de 1.9 % del PIB al pie, con etiqueta; escala fija al PIB nominal.
 - Footnote: DIGEPRES vía Diario Libre; promedio = 98,132.8 ÷ 296 días.
 
-### 3.28 Comparación regional y pérdidas (27–28)
-- **27 La luz en la región:** `stage--ed` + `.data-table--compare` de ocho
+### 3.28 Factura privada, comparación regional y pérdidas (27–29)
+- **27 Punta Cana:** `stage--ed` + `.pcy-grid`: a la izquierda, la factura de
+  CEPM (`355 × RD$22.90 = RD$8,129.50 / US$135.15`) con dos deltas
+  (`+RD$5,179.47` vs. hoy, `+RD$2,556.73` vs. el costo sin subsidio); a la
+  derecha, tres tarjetas: `3.23%` de pérdidas, `6 h` de SAIDI (`99.93%` con
+  luz) y `RD$0` de respaldo. Remate: pagas `2.76×` más, pero compras calidad.
+  Sin bucle. Metodología en `FUENTES.md` §22.
+- **28 La luz en la región:** `stage--ed` + `.data-table--compare` de ocho
   columnas: país, tarifa efectiva US$/kWh, energía de 355 kWh (RD$ primero, US$
   después), vs. RD contra la factura total, salario medio, PIB pc 2026, PIB país
-  2026 y peso en el salario. Quince países; extremos: Guatemala
+  2026 y peso en el salario. Quince países más la fila de Punta Cana
+  (`0.381/8,130/135.15/2.76×/US$485/13,245/145.4B/27.9%`) en
+  `.row-hi--lead`; extremos: Guatemala
   0.301/6,427/106.85/2.18×/US$501/6,980/132.3B/21.3%;
   Paraguay 0.056/1,196/19.88/0.41×/US$429/9,907/64.0B/4.6%;
   RD 0.138/2,950/49.04/1.00×/US$485/13,245/145.4B/10.1%.
   RD va en `.row-hi`. Remate: Guatemala 2.18× y 21.3% del salario; RD 10.1% con
-  subsidio. Venezuela excluida por falta de salario comparable. El perfil de
-  355 kWh, el umbral de 700 kWh y la advertencia «tarifa ≠ servicio» viven en
-  el footnote de esta lámina.
-- **28 Pérdidas y apagones:** `stage--ed` + dos columnas: `.hbars--compact` de
+  subsidio; Punta Cana 2.76× y 27.9%. Venezuela excluida por falta de salario
+  comparable. El perfil de 355 kWh, el umbral de 700 kWh y la advertencia
+  «tarifa ≠ servicio» viven en el footnote de esta lámina.
+- **29 Pérdidas y apagones:** `stage--ed` + dos columnas: `.hbars--compact` de
   pérdidas (RD 37.6%, LAC 13.6%, México 10.7%, El Salvador 9.3%, Costa Rica
   9.1%, Uruguay 8.5%, Colombia 7.8%) y tres tarjetas (`800,000` usuarios
   ilegales; `175–245 h` sin luz; `10.6 h` Uruguay). Footnote con SAIDI.
-- La 27 usa tabla porque compara una factura concreta; la 28 usa barras porque
-  compara una sola variable entre países.
-- Fuente: `FUENTES.md` §18.
+- La 28 usa tabla porque compara una factura concreta; la 29 usa barras porque
+  compara una sola variable entre países. La 27 es el caso individual que
+  introduce la fila privada de la tabla.
+- Fuente: `FUENTES.md` §18 y §22.
 
-### 3.29 Contrafactual de cobranza (29)
+### 3.29 Contrafactual de cobranza (30)
 - `stage--ed` + `.blame-grid`: a la izquierda, tres barras de pérdida total
   (`29.6%`, `36.8%`, `42.0%`) con el gobierno de cada año (`PLD`, `PLD
   saliente`, `PRM`); a la derecha, el abastecimiento (`87.2% → 96.5% →
@@ -448,7 +459,7 @@ Reglas:
 - No usar “~10 puntos” de pérdida: la serie del deck da +7.2 pp entre 2019 y
   2020. Fuente: `FUENTES.md` §20.
 
-### 3.30 Refinería e inversión (32)
+### 3.30 Refinería e inversión (33)
 - `stage--ed` + barra 79/21 (importado / Refidomsa) + tres tarjetas:
   `US$3.6–6.0B` de capex, `+2.1%/año` de demanda y `US$54–87M/año` de inversión
   de seguimiento.
@@ -463,28 +474,28 @@ Reglas:
 
 | Dato | Valor | Láminas | Fuente |
 |---|---|---|---|
-| Abastecimiento 2019 → 2026 | 87.2% → 97.8% | 10, 11, 12, 15, 29 | MEM |
-| Pérdidas MEM 2019 → 2026 | 27.0% → 39.2% | 10, 11, 15, 28, 29, 36 | MEM |
-| Pérdida total 2020 → 2026 | 36.8% → 42.0% | 10, 15, 22, 28, 29, 36 | MEM |
+| Abastecimiento 2019 → 2026 | 87.2% → 97.8% | 10, 11, 12, 15, 30 | MEM |
+| Pérdidas MEM 2019 → 2026 | 27.0% → 39.2% | 10, 11, 15, 29, 30, 37 | MEM |
+| Pérdida total 2020 → 2026 | 36.8% → 42.0% | 10, 15, 22, 29, 30, 37 | MEM |
 | Demanda no cubierta 2019 | 12.8% | 11, 12, 15 | MEM |
-| Compra 2019 → 2026 | 12.89¢ → 15.82¢ | 11, 25, 31 | MEM |
-| Pérdidas 2020 vs 2026 | RD$32.1B → RD$53.2B | 33 | MEM/BCRD |
-| Dólar 2019 → 2026 | 51.25 → 60.15 | 25, 31, 34, 36 | BCRD |
-| Tarifa congelada | desde jul 2022 | 25, 26, 36 | SIE 068-2022-TF |
+| Compra 2019 → 2026 | 12.89¢ → 15.82¢ | 11, 25, 32 | MEM |
+| Pérdidas 2020 vs 2026 | RD$32.1B → RD$53.2B | 34 | MEM/BCRD |
+| Dólar 2019 → 2026 | 51.25 → 60.15 | 25, 32, 35, 37 | BCRD |
+| Tarifa congelada | desde jul 2022 | 25, 26, 37 | SIE 068-2022-TF |
 | Punta Catalina | 752 MW · US$3,276M desembolsado | 18 | MEM/CDEEE/Cámara de Cuentas |
 | Punta Catalina, tiempo | 6a 7m 14d | 18 | El Dinero |
 | COVID | 3a 3m 5d (30 ene 2020 → 5 may 2023) | 13, 19 | OMS |
 | Matriz térmica 2026 | 75.7% | 21 | CNE/OC |
-| Factura 355 kWh | RD$2,950.03 | 26, 27 | SIE/EDES |
-| Serie mensual 2026 | 304–479 kWh | 30 | facturas propias |
-| Subsidio eléctrico 2026 | ~RD$121,000M | 37, 38, 40, 41 | DIGEPRES |
-| Subsidio total con combustibles | ~RD$160–170B · 1.9% PIB | 37, 38, 40, 41 | DIGEPRES/MICM |
-| Metro L2C | RD$32.3B | 18, 41 | OPRET/prensa |
-| Metro L1+L2A | ~RD$126B hoy | 41 | OPRET/prensa |
-| Reclamos 2025 | 90,589 · 38% a favor | 39 | SIE/PROTECOM |
+| Factura 355 kWh | RD$2,950.03 | 26, 27, 28 | SIE/EDES |
+| Serie mensual 2026 | 304–479 kWh | 31 | facturas propias |
+| Subsidio eléctrico 2026 | ~RD$121,000M | 38, 39, 41, 42 | DIGEPRES |
+| Subsidio total con combustibles | ~RD$160–170B · 1.9% PIB | 38, 39, 41, 42 | DIGEPRES/MICM |
+| Metro L2C | RD$32.3B | 18, 42 | OPRET/prensa |
+| Metro L1+L2A | ~RD$126B hoy | 42 | OPRET/prensa |
+| Reclamos 2025 | 90,589 · 38% a favor | 40 | SIE/PROTECOM |
 
 Para el detalle de cada cifra, ver `decks/001-sector-electrico/FUENTES.md` §3, §9, §10,
-§13 y §14.
+§13, §18 y §22.
 
 ---
 
@@ -500,22 +511,22 @@ Para el detalle de cada cifra, ver `decks/001-sector-electrico/FUENTES.md` §3, 
 | 18 | timeline | `viewBox 800×165`; hitos de Punta Catalina |
 | 21 | barras verticales | `viewBox 800×205`; cinco fuentes, dos barras por fuente |
 | 24 | línea | `viewBox 800×118`; 4 puntos de precio; último en acento |
-| 30 | barras + línea | `viewBox 800×250`; kWh y RD$ |
-| 31 | línea indexada | `viewBox 800×250`; dos series, 2019=100 |
-| 32 | dona 79/21 | `viewBox 150×150`; importado vs Refidomsa |
-| 33 | cascada | `viewBox 860×330`; cuatro barras |
-| 34 | tabla + mini gráfico | factura petrolera; SVG 300×210 |
-| 35 | línea | `viewBox 900×300`; gasolina local vs EE.UU. |
-| 36 | círculos | `viewBox 900×380`; tres presiones |
-| 39 | rejilla | `viewBox 340×340`; 100 iconos SVG; sin bucle |
+| 31 | barras + línea | `viewBox 800×250`; kWh y RD$ |
+| 32 | línea indexada | `viewBox 800×250`; dos series, 2019=100 |
+| 33 | dona 79/21 | `viewBox 150×150`; importado vs Refidomsa |
+| 34 | cascada | `viewBox 860×330`; cuatro barras |
+| 35 | tabla + mini gráfico | factura petrolera; SVG 300×210 |
+| 36 | línea | `viewBox 900×300`; gasolina local vs EE.UU. |
+| 37 | círculos | `viewBox 900×380`; tres presiones |
+| 40 | rejilla | `viewBox 340×340`; 100 iconos SVG; sin bucle |
 
-Los gráficos hechos con CSS —barras de 28 y 29, factura de 26, fórmula de 25,
-ledger de 37, hbars de 38, círculos de 41 y rejillas de 39 y 42— no llevan
+Los gráficos hechos con CSS —barras de 29 y 30, factura de 26 y 27, fórmula de
+25, ledger de 38, hbars de 39, círculos de 42 y rejillas de 40 y 43— no llevan
 `viewBox`. Regla de escala: un solo `viewBox` de 800 para gráficos de ancho
 completo; texto 11–14 px; no mezclar 640 con 800 salvo el mapa. Los vasos de 12
-usan 120×180 a 160 px (1.33×) y no llevan texto interno. La cascada de 33 usa
-860 para dar aire a cuatro barras y sus etiquetas; los gráficos 300 y 900 de 34
-y 35 son excepciones justificadas. Las rejillas de puntos (39 y 42) usan
+usan 120×180 a 160 px (1.33×) y no llevan texto interno. La cascada de 34 usa
+860 para dar aire a cuatro barras y sus etiquetas; los gráficos 300 y 900 de 35
+y 36 son excepciones justificadas. Las rejillas de puntos (40 y 43) usan
 HTML/CSS, no SVG.
 
 Fuera del canónico: `map` usa `viewBox 1000×420` para el mundo (Natural Earth
@@ -541,9 +552,9 @@ Fuera del canónico: `map` usa `viewBox 1000×420` para el mundo (Natural Earth
   nunca con el HTML en reposo.
 - **Vaso 12:** el agua sube (1.25 s) y la superficie respira (4.8 s). No es
   decoración: muestra el nivel de abastecimiento.
-- **Rejillas de puntos (39, 42):** entrada escalonada con `.anim-pop` o `--d`
+- **Rejillas de puntos (40, 43):** entrada escalonada con `.anim-pop` o `--d`
   incremental; sin bucle. El último punto no late: la lectura es el conjunto.
-- **Círculos (41):** entran con `.anim-pop`; el área es el dato, no un adorno.
+- **Círculos (42):** entran con `.anim-pop`; el área es el dato, no un adorno.
 - **Unidades (08):** paneles `d1`/`d2`, agua 1 s, chorro y gotas en bucle,
   contador `0.00 → 1.00 kWh` en 1.1 s. El HTML arranca en `1.00 kWh`; el JS
   reinicia y anima al activar. Si la captura corre sin JS, el número final ya
@@ -566,7 +577,7 @@ Fuera del canónico: `map` usa `viewBox 1000×420` para el mundo (Natural Earth
 - Los dots se generan desde el DOM; no se mantienen a mano.
 - Todas las `.ed-context`, `.ed-foot` y `.ed-insight` usan la variante
   `--plain`. No reintroducir la regla roja lateral al añadir láminas.
-- El cierre de marca (45) usa el wordmark completo `logo-white` / `logo-black`
+- El cierre de marca (46) usa el wordmark completo `logo-white` / `logo-black`
   (RACIONALÍTICO con la corbata en la O), sin isotipo ni texto duplicado. El pie
   de la 06 sigue usando isotipo + texto.
 - Las láminas noir se invierten con el tema: no fijar `background: #0A0A0A` ni

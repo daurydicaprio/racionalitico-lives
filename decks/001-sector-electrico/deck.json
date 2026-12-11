@@ -14,9 +14,9 @@
     "series": "Racionalítico Lives",
     "number": "001",
     "status": "ready",
-    "version": "0.9.14",
+    "version": "0.9.17",
     "created": "2026-11-29",
-    "updated": "2026-12-07",
+    "updated": "2026-12-11",
     "emission": {
       "planned": "2026-12-07",
       "published": null,
@@ -238,9 +238,29 @@
         "version": "0.9.14",
         "note": "Marcado como listo para emisión; emisión prevista para 2026-12-07.",
         "slides": []
+      },
+      {
+        "type": "revision",
+        "date": "2026-12-10",
+        "version": "0.9.16",
+        "note": "Nueva lámina 27 «¿Y si yo viviera en Punta Cana?» con la factura CEPM de 355 kWh y sus tres ventajas operativas; tabla regional pasa a 28 con fila RD - Punta Cana y remate ampliado. Fuentes nuevas: tarifa CEPM RBT-1, pérdidas 3.23%, SAIDI 6 h y tope de 520 h; pérdidas EDE 44.4% y Edeeste 60.7%. Deck de 47 láminas con tecla ;.",
+        "slides": [
+          27,
+          28
+        ]
+      },
+      {
+        "type": "revision",
+        "date": "2026-12-11",
+        "version": "0.9.17",
+        "note": "QA de las láminas 27–28: copy de Punta Cana ajustado a «casi sin pérdidas» (3.23% es pérdida técnica, no cero), tabla regional compacta hasta 920 px de alto con .slide--region sin bajar de 12.8 px, y footnote reducido a fuentes con la metodología en FUENTES.md §18 y §22.",
+        "slides": [
+          27,
+          28
+        ]
       }
     ],
-    "slideCount": 46,
+    "slideCount": 47,
     "summary": "Anatomía del sector eléctrico dominicano: generación, compra, pérdidas, subsidio y decisiones (2019–2026).",
     "period": "2019–2026",
     "description": "Del apagón de 2020 al costo del kWh: generación, compra, pérdidas, subsidio y decisiones en el sector eléctrico dominicano."
@@ -264,17 +284,17 @@
     {
       "name": "Anatomía del precio",
       "from": 24,
-      "to": 35
+      "to": 36
     },
     {
       "name": "Quién paga",
-      "from": 36,
-      "to": 39
+      "from": 37,
+      "to": 40
     },
     {
       "name": "Decisión y cierre",
-      "from": 40,
-      "to": 46
+      "from": 41,
+      "to": 47
     }
   ],
   "sources": [],

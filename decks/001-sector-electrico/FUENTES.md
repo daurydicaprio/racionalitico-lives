@@ -648,12 +648,13 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 ## 18. Comparación regional — tarifa, salario, PIB y peso en el ingreso
 
-**Usos en el deck:** láminas 26 (`:`) y 27 (`5`).
+**Usos en el deck:** láminas 26 (`:`), 27 (`;`) y 28 (`5`).
 
 **Tarifa residencial, salario y PIB (2026)**
 
 | País | Tarifa US$/kWh | Salario medio US$/mes | Año salario | PIB pc 2026 US$ | PIB país 2026 US$B | Energía 355 kWh RD$ | Energía 355 kWh US$ | Vs. RD | Peso en salario |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **RD - Punta Cana (mi factura)** | **0.381** | **485** | 2025 | **13,245** | **145.4** | **8,130** | **135.15** | **2.76×** | **27.9%** |
 | Guatemala | 0.301 | 501 | 2025 | 6,980 | 132.3 | 6,427 | 106.85 | 2.18× | 21.3% |
 | Uruguay | 0.255 | 1,192 | 2024 | 27,339 | 95.2 | 5,445 | 90.53 | 1.85× | 7.6% |
 | El Salvador | 0.255 | 507 | 2025 | 6,124 | 39.4 | 5,445 | 90.53 | 1.85× | 17.9% |
@@ -677,12 +678,14 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 - **Energía de 355 kWh:** `355 × tarifa`. Para RD se usa la **factura total real con cargo fijo**: `RD$2,950.03 ÷ 60.15 = US$49.04` (tarifa efectiva `49.04 ÷ 355 = 0.1381 US$/kWh = 13.8¢/kWh`), no la energía sola (`RD$2,822.20 = US$46.92`, `13.2¢/kWh`). La factura incluye `RD$127.83` de cargo fijo y el tramo subsidiado `<700 kWh`.
 - **Energía en RD$:** `energía US$ × 60.15` (tipo de cambio de la factura, RD$/US$). Para RD se usa el monto real de la factura total: `RD$2,950.03`. El monto en RD$ se muestra primero y el US$ después, en tamaño menor y más opaco.
 - **Vs. RD:** `energía de 355 kWh en US$ del país ÷ 49.04`. Es una razón contra la **factura total** dominicana, no contra la energía activa; por eso RD queda en 1.00×. Diez países quedan por encima de RD (Guatemala, Uruguay, El Salvador, Honduras, Chile, Colombia, Perú, Panamá, Costa Rica y Brasil); cuatro por debajo (México, Ecuador, Argentina y Paraguay).
+- **Punta Cana (CEPM):** contrafactual con la tarifa única residencial `RBT-1 = RD$22.90/kWh`, sin cargo fijo, sin escalones y sin subsidio FETE. `355 × 22.90 = RD$8,129.50`; `8,129.50 ÷ 60.15 = US$135.15` (tarifa efectiva `0.3807 US$/kWh`, se muestra `0.381`). Vs. RD: `135.15 ÷ 49.04 = 2.76×`. Peso: `135.15 ÷ 485 = 27.9%`. La fila usa el mismo salario y los mismos PIB que la fila de RD porque describe el mismo país bajo otra distribuidora, no otro país.
+- **Punta Cana ≠ promedio nacional:** la fila es un escenario (“mi factura si viviera allá”), no la tarifa representativa de RD. La fila `Rep. Dominicana` conserva la factura real de las EDE con subsidio; por eso ambas filas conviven y no se promedian.
 - **Peso en salario:** `energía de 355 kWh ÷ salario medio`. Para RD se usa la factura total (`49.04 ÷ 485.14 = 10.1%`); si se usara solo la energía, el peso sería `9.7%`. En los demás países no se suma cargo fijo porque no se dispone de él; el peso es una estimación mínima.
 - **Sin subsidio (RD):** `RD$5,572.77 ÷ 60.15 = US$92.65`, equivalente a `RD$15.70/kWh` (`0.261 US$/kWh`). Es el costo sin el aporte del Estado que muestra la lámina 25; queda en el rango de Uruguay (`0.255`) y El Salvador (`0.255`). Cálculo: `RD$5,572.77 = 355 × RD$15.70`.
 - **Venezuela:** excluida. No hay salario medio comparable en ILOSTAT y la tarifa nominal casi cero no representa el costo real de un sistema colapsado.
 - **Bolivia y Nicaragua:** excluidas de la tabla por falta de salario medio reciente en US$ (Bolivia sin serie USD; Nicaragua, último dato 2014).
 
-**Contexto metodológico (lámina 27 `5`)**
+**Contexto metodológico (lámina 28 `5`)**
 
 - **Perfil de consumo:** `355 kWh/mes` es un hogar de clase media o media-baja con equipamiento básico. El hogar dominicano promedio consume menos y cae en los tramos `0–200` y `201–300 kWh`; su factura y peso en el ingreso suelen ser menores que el caso mostrado.
 - **Umbral de subsidio:** en RD el subsidio es escalonado hasta `700 kWh`. Por encima de ese límite se pierde y la factura pasa a tarifa plena (`~RD$13.04+/kWh`), el tramo más caro de la región. Otros países usan subsidios focalizados por consumo muy bajo (`<100–150 kWh` en Centroamérica), por estrato socioeconómico (Colombia, Perú) o subsidios directos a la generación (Paraguay, Ecuador, Argentina, México).
@@ -691,6 +694,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 **Fuentes**
 
 - Global Petrol Prices, *Electricity prices* (Q3 2026): <https://www.globalpetrolprices.com/electricity_prices/>
+- CEPM, *Tarifa Eléctrica* (actualizada oct 2026): <https://cepm.com.do/tarifa-electrica>
 - OIT, ILOSTAT, *Average monthly earnings of employees* (`EAR_EMTA_SEX_CUR_NB`), consulta 2026-12-05: <https://ilostat.ilo.org/data/>
 - FMI, *World Economic Outlook* octubre 2026, `NGDPDPC`: <https://www.imf.org/external/datamapper/NGDPDPC@WEO>
 - FMI, *World Economic Outlook* octubre 2026, `NGDPD`: <https://www.imf.org/external/datamapper/NGDPD@WEO>
@@ -698,7 +702,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 - MEM, *Informe de desempeño del sector eléctrico* 2024–2025.
 - CUED, declaraciones sobre usuarios ilegales (2024), vía prensa dominicana.
 
-**Nota:** las tarifas y los salarios son promedios nacionales; dentro de cada país hay dispersión. El salario medio de asalariados no captura la economía informal, por lo que el peso en el ingreso es una aproximación. La comparación sirve para orden de magnitud, no para fijar una tarifa.
+**Nota:** las tarifas y los salarios son promedios nacionales; dentro de cada país hay dispersión. El salario medio de asalariados no captura la economía informal, por lo que el peso en el ingreso es una aproximación. La comparación sirve para orden de magnitud, no para fijar una tarifa. La fila de Punta Cana es la única excepción: no es un promedio nacional, es la tarifa publicada de un concesionario privado aplicada al mismo perfil de consumo.
 
 **Pérdidas totales de electricidad, 2024**
 
@@ -875,3 +879,66 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 - Cálculos propios de sobrecosto, crecimiento, participación y pérdida total.
 
 **Nota editorial:** el puente describe un balance, no una absolución ni una condena. La 18 reconoce la planta y separa el sobrecosto; la 22 fija el punto de partida y muestra que la capacidad y las renovables crecieron, pero la economía de la distribución y el subsidio empeoraron; la 29 reparte la herencia entre ambos gobiernos y los choques externos.
+
+---
+
+## 22. CEPM y Punta Cana — tarifa privada, pérdidas y calidad
+
+**Usos en el deck:** láminas 27 (`;`), 28 (`5`) y 44 (`'`), como contraste.
+
+**Ficha de la tarifa**
+
+- **Afirmación:** la tarifa residencial única de CEPM para baja tensión es RD$22.90/kWh.
+- **Valor:** RD$22.90/kWh (RBT-1).
+- **Unidad:** pesos dominicanos por kilovatio-hora.
+- **Período:** tarifa vigente, actualización de octubre 2026.
+- **Corte:** consulta 2026-12-10.
+- **Fuente:** [A] CEPM, *Tarifa Eléctrica*, «Tarifa baja tensión regular (RBT-1): RD$22.90 kWh», actualizada octubre 2026. Resolución SIE-147-2026-TF (sep 2026), citada por el pliego.
+- **URL:** <https://cepm.com.do/tarifa-electrica>
+- **Cálculo:** `355 kWh × RD$22.90 = RD$8,129.50`; `8,129.50 ÷ 60.15 = US$135.15`; tarifa efectiva `22.90 ÷ 60.15 = 0.3807 US$/kWh` (se muestra `0.381`).
+- **Contraste:** EXEN, *Tarifas eléctricas de República Dominicana por distribuidora* (consulta 2026-12-10), reproduce RD$22.90 para CEPM y la Resolución SIE-147-2026-TF.
+- **Confianza:** Alta — tarifa publicada por el concesionario y replicada por el regulador.
+- **Nota:** RBT-1 no lleva cargo fijo ni escalones; tampoco recibe el subsidio FETE de las EDE. El usuario pidió RD$8,129.50 y US$135.14; la división exacta a 60.15 da **US$135.15**, que es la cifra que usa el deck. La diferencia de un centavo es redondeo, no una corrección de tarifa.
+
+**Ficha de pérdidas**
+
+- **Afirmación:** CEPM registra un índice de pérdidas en distribución de 3.23%, muy por debajo de las EDE estatales.
+- **Valor:** 3.23%.
+- **Período:** cierre de febrero de 2025.
+- **Fuente:** [A] CEPM, *CEPM reafirma su liderazgo en suministro eléctrico confiable ante ministro de Energía y Minas* (2025).
+- **URL:** <https://cepm.com.do/cepm-reafirma-su-liderazgo-en-suministro-electrico-confiable-ante-ministro-de-energia-y-minas>
+- **Confianza:** Alta — dato publicado por la empresa; no es una medición independiente.
+- **Nota:** es pérdida de distribución (energía comprada no vendida en su red), no la pérdida total del SENI. No se compara directamente con el 37.6% nacional de 2024 ni con el 39.2% MEM de 2026; se usa como orden de magnitud del modelo privado.
+
+**Ficha de calidad del servicio**
+
+- **Afirmación:** los clientes de CEPM acumulan 6 horas de interrupción al año (SAIDI), frente a las 520 horas que permite la regulación para el resto del país.
+- **Valor:** 6 h/año; 520 h/año de tope regulatorio.
+- **Período:** acumulado a diciembre 2025; tope de la Resolución 066-2016 de la SIE.
+- **Fuente:** [A] CEPM, *Indicadores Calidad de Servicio*.
+- **URL:** <https://cepm.com.do/indicadores-calidad-de-servicio>
+- **Cálculo:** disponibilidad `1 − 6 ÷ 8,760 = 99.93%`.
+- **Confianza:** Alta — indicador declarado por el concesionario y marco regulatorio identificado.
+- **Nota:** el SAIDI mide duración media de interrupción por cliente; no mide frecuencia (SAIFI) ni calidad de voltaje. El contraste con las 520 h es contra el máximo regulatorio, no contra el promedio real de las EDE (175–245 h en 2024–2025, §18).
+
+**Ficha de pérdidas de las EDE estatales**
+
+- **Afirmación:** entre enero y septiembre de 2026 las EDE perdieron el equivalente al 44.4% de la energía adquirida; Edeeste llegó a 60.7% hasta agosto.
+- **Valor:** 44.4% (EDE, ene–sep 2026); 60.7% (Edeeste, ene–ago 2026).
+- **Unidad:** porcentaje de la energía adquirida.
+- **Corte:** septiembre 2026 (EDE); agosto 2026 (Edeeste).
+- **Fuente:** [A] MEM, *Informe de Desempeño del Sector Eléctrico*, ene–sep 2026, citado por Diario Libre / CREES (10 dic 2026); [D] elDinero, *Distribuidoras de electricidad recibieron 582,099 reclamos hasta agosto 2026*, para el desglose por EDE.
+- **URL:** <https://diariolibre.com/economia/finanzas/2026/12/09/las-ede-con-un-menor-margen-de-venta-y-elevadas-perdidas/3744865>
+- **URL:** <https://eldinero.com.do/389219/distribuidoras-de-electricidad-recibieron-582099-reclamos-hasta-agosto-2026>
+- **Cálculo:** `44.4%` es pérdida total (energía no facturada + facturada no cobrada); por cada 100 kWh comprados se recuperan ingresos de 55.6 kWh.
+- **Confianza:** Alta — cifra del informe de desempeño del MEM; el desglose por EDE se apoya en la misma familia de reportes.
+- **Nota:** no confundir con la lámina 44, que usa **energía** de julio 2026 (Edeeste 56.7%) y caja 60.3%. El 60.7% de Edeeste es **pérdida total** a agosto; por eso la lámina 27 dice «no cobran 44.4% de lo que compran» y no mezcla las dos métricas.
+
+**Fuentes**
+
+- CEPM, *Tarifa Eléctrica*: <https://cepm.com.do/tarifa-electrica>
+- CEPM, *Indicadores Calidad de Servicio*: <https://cepm.com.do/indicadores-calidad-de-servicio>
+- CEPM, *CEPM reafirma su liderazgo en suministro eléctrico confiable ante ministro de Energía y Minas*: <https://cepm.com.do/cepm-reafirma-su-liderazgo-en-suministro-electrico-confiable-ante-ministro-de-energia-y-minas>
+- MEM, *Informe de Desempeño del Sector Eléctrico*, ene–sep 2026, vía Diario Libre / CREES (10 dic 2026): <https://diariolibre.com/economia/finanzas/2026/12/09/las-ede-con-un-menor-margen-de-venta-y-elevadas-perdidas/3744865>
+- elDinero, *Distribuidoras de electricidad recibieron 582,099 reclamos hasta agosto 2026*: <https://eldinero.com.do/389219/distribuidoras-de-electricidad-recibieron-582099-reclamos-hasta-agosto-2026>
+- SIE, Resolución 066-2016 (tope de SAIDI) y Resolución SIE-147-2026-TF (tarifa CEPM).
