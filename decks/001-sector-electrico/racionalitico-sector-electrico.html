@@ -64,6 +64,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: pan-y;
       background-color: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -6474,6 +6476,7 @@
     }
 
     document.addEventListener('mousemove', revealUI);
+    document.addEventListener('touchstart', revealUI, { passive: true });
 
     themeBtn.addEventListener('click', () => {
       const h = document.documentElement;
@@ -6534,6 +6537,38 @@
         blackout.classList.remove('active');
       }
     });
+
+    /* Swipe táctil: un dedo, horizontal y corto. No interfiere con taps ni modal. */
+    let touchX = 0;
+    let touchY = 0;
+    let touchAt = 0;
+    let touchReady = false;
+    document.addEventListener('touchstart', (e) => {
+      touchReady = e.touches.length === 1 && !modal.classList.contains('active');
+      if (!touchReady) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+      touchAt = Date.now();
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (!touchReady || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - touchX;
+      const dy = t.clientY - touchY;
+      if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy)) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('touchcancel', () => { touchReady = false; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (!touchReady) return;
+      touchReady = false;
+      const t = e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - touchX;
+      const dy = t.clientY - touchY;
+      const dt = Date.now() - touchAt;
+      if (dt > 900 || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      goTo(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
 
     // Estado inicial limpio: si alguna lámina quedó con `active` en el HTML,
     // se apaga antes de abrir la portada. Evita que el cierre se superponga.
