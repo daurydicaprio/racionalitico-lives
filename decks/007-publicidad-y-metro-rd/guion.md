@@ -430,7 +430,7 @@
 - **Visual:** Statement a sangre; última línea en rojo.
 - **Animación:** Entrada de las tres líneas.
 - **Fuente:** —
-- **Footnote:** Racionalítico · Publicidad y Metro 2016–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.
+- **Footnote:** Racionalítico · Publicidad y Metro 2016–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.
 - **Notas:** No cambiar el orden ni la última línea.
 
 ### 30 · Racionalítico
@@ -452,7 +452,7 @@
 - **Visual:** Tres columnas compactas generadas desde sources.
 - **Animación:** Entrada estándar.
 - **Fuente:** —
-- **Footnote:** Cortes, fórmulas y confianza en FUENTES.md.
+- **Footnote:** Cortes, fórmulas y confianza en el archivo de fuentes.
 
 ## Reglas de presentación
 

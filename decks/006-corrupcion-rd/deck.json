@@ -6,7 +6,7 @@
   "subtitle": "RD$26,000M en bienes decomisados o inmovilizados al 1 de diciembre de 2026; RD$6,500M recuperados según el Gobierno. Qué se investigó, qué se decomisó y qué volvió al Estado.",
   "lang": "es",
   "theme": "dark",
-  "footer": "Todas las fuentes en la descripción.",
+  "footer": "Todas las fuentes en el archivo de fuentes.",
   "meta": {
     "author": "Racionalítico",
     "series": "Racionalítico Lives",
@@ -1815,7 +1815,7 @@
       "visual": "Statement a sangre; última línea en rojo.",
       "animation": "Entrada de las tres líneas.",
       "source": [],
-      "footnote": "Racionalítico · Corrupción RD 2020–3 dic 2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
+      "footnote": "Racionalítico · Corrupción RD 2020–3 dic 2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.",
       "notes": "No cambiar el orden ni la última línea.",
       "copy": {
         "lines": [
@@ -1853,7 +1853,7 @@
       "visual": "Tres columnas compactas generadas desde sources.",
       "animation": "Entrada estándar.",
       "source": [],
-      "footnote": "Cortes y confianza en FUENTES.md.",
+      "footnote": "Cortes y confianza en el archivo de fuentes.",
       "notes": "",
       "copy": {
         "title": "Fuentes y método",

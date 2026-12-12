@@ -4219,6 +4219,145 @@
       .diner.diner-claim, .diner.diner-right { opacity: 1 !important; }
     }
 
+    /* ============================================================
+       MODO LECTURA MÓVIL
+       Por debajo de 860 px el deck deja de ser una lámina fija y
+       se convierte en una lectura vertical: cada lámina ocupa al
+       menos una pantalla y el documento hace scroll. El swipe
+       horizontal sigue avanzando; el scroll lee lo que no cabe.
+       La composición de escritorio no cambia.
+       ============================================================ */
+    @media (max-width: 860px) {
+      html, body {
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        touch-action: pan-y;
+        cursor: auto;
+        user-select: text;
+      }
+      .topbar {
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 10px 14px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+      }
+      .topbar.chrome {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .brand-lockup { gap: 8px; font-size: 0.68rem; letter-spacing: 0.1em; }
+      .brand-lockup span { display: none; }
+      .brand-mark { height: 18px; }
+      .slide-meta { gap: 8px; }
+      .slide-meta .ui-btn { display: none; }
+      .slide-meta .ui-btn--home {
+        display: inline-flex;
+        padding: 6px 10px;
+        font-size: 0.7rem;
+      }
+      #slideCounter { font-size: 0.7rem; }
+      .bottombar { display: none; }
+
+      .deck { height: auto; }
+      .slide {
+        position: relative;
+        inset: auto;
+        min-height: 100svh;
+        height: auto;
+        padding: 72px 20px 40px;
+        align-items: center;
+        justify-content: center;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        overflow: visible;
+      }
+      .slide .stage { max-width: 100%; }
+      .slide .anim { opacity: 1; transform: none; }
+      .slide:not(.active) .anim { opacity: 1; transform: none; }
+      .slide--stmt { padding: 72px 20px 40px; }
+      .slide--panel .stmt--panel { padding: 28px 20px 40px; }
+      .stmt, .truth, .opp, .noir-shell, .stmt--panel {
+        height: auto;
+        min-height: 0;
+      }
+      .stmt { padding-bottom: 0; }
+      .stmt-foot, .stage--data .footnote {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin-top: 22px;
+      }
+      .truth-foot {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin-top: 26px;
+      }
+      .noir-main,
+      .noir-main--close {
+        grid-template-columns: 1fr;
+        justify-content: stretch;
+        padding-bottom: 0;
+      }
+      .noir-shell { min-height: 0; }
+      .noir-title { max-width: none; }
+
+      .hero { font-size: clamp(2.4rem, 12vw, 4.4rem); }
+      .sub { font-size: max(0.92rem, 1rem); }
+      .footnote { font-size: 0.78rem; line-height: 1.45; }
+      .title, .ed-title { font-size: clamp(1.7rem, 8vw, 2.6rem); }
+      .split, .cols-3, .cols-4, .grid-2x2, .ed-head, .ed-grid-2,
+      .thesis-grid, .context-grid, .map-layout, .works-layout,
+      .kpi-strip, .flow, .tl-items {
+        grid-template-columns: 1fr !important;
+      }
+      .slide--region .data-table--compare th,
+      .slide--region .data-table--compare td { padding: 5px 6px; }
+      .data-table { width: 100%; }
+      .data-table th, .data-table td { font-size: 0.78rem; }
+      .table-scroll {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: auto;
+      }
+      .table-scroll .data-table { min-width: 540px; }
+      .stmt-lines, .stmt-lines span {
+        white-space: normal;
+        overflow-wrap: break-word;
+        hyphens: auto;
+      }
+      .chart-wrap svg, .stage svg { max-width: 100%; }
+      .chart-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: auto;
+      }
+      /* El SVG conserva el tamaño de escritorio: las etiquetas de datos
+         mantienen su tamaño efectivo y el gráfico se recorre en horizontal,
+         igual que una tabla ancha. */
+      .chart-wrap > svg { width: 980px; max-width: none; height: auto; }
+      .rc-chart { overflow-x: auto; }
+    }
+
+    @media (max-width: 420px) {
+      .slide { padding: 68px 16px 36px; }
+      .slide--stmt, .slide--panel .stmt--panel { padding: 68px 16px 36px; }
+      .slide-meta { gap: 6px; }
+      .slide-meta .ui-btn--home { padding: 6px 8px; }
+      .footnote { font-size: 0.75rem; }
+    }
+
   </style>
 </head>
 <body class="show-ui">
@@ -4241,7 +4380,7 @@
   <main class="deck">
 
     <!-- 01 · Portada -->
-<section class="slide" data-key="1" data-title="Portada">
+<section class="slide" id="slide-1" data-key="1" data-title="Portada">
       <div class="stage">
         <h1 class="hero anim">SECTOR<br />ELÉCTRICO <span class="accent">RD</span></h1>
         <p class="sub anim d1">2019 — 2026</p>
@@ -4249,7 +4388,7 @@
     </section>
 
     <!-- 02 · Tesis -->
-<section class="slide" data-key="2" data-title="Tesis">
+<section class="slide" id="slide-2" data-key="2" data-title="Tesis">
       <div class="stage stage--ed">
         <div class="thesis-grid">
           <div class="thesis-copy">
@@ -4266,7 +4405,7 @@
     </section>
 
     <!-- 03 · Método -->
-<section class="slide slide--stmt" data-key="~" data-title="Método">
+<section class="slide slide--stmt" id="slide-3" data-key="~" data-title="Método">
       <div class="stmt">
         <div class="stmt-lines anim" style="font-size: clamp(2.6rem, 6vw, 5.8rem);">
           <span class="dim">Un relato se repite.</span>
@@ -4277,7 +4416,7 @@
     </section>
 
     <!-- 04 · ¿Qué es la verdad? -->
-<section class="slide slide--truth" data-key="¿" data-title="¿Qué es la verdad?">
+<section class="slide slide--truth" id="slide-4" data-key="¿" data-title="¿Qué es la verdad?">
       <div class="truth">
         <div class="truth-mark anim" aria-hidden="true">“</div>
         <div class="truth-main">
@@ -4291,7 +4430,7 @@
     </section>
 
     <!-- 05 · Toy' Jalto — Manifiesto -->
-<section class="slide slide--noir" data-key="¬" data-title="Toy' Jalto">
+<section class="slide slide--noir" id="slide-5" data-key="¬" data-title="Toy' Jalto">
       <div class="noir-shell">
         <div class="noir-main noir-main--close">
           <div>
@@ -4345,7 +4484,7 @@
     </section>
 
     <!-- 06 · Toy' Jalto — La mentira colectiva -->
-<section class="slide slide--noir" data-key="§" data-title="La mentira colectiva">
+<section class="slide slide--noir" id="slide-6" data-key="§" data-title="La mentira colectiva">
       <div class="noir-shell">
         <div class="noir-main noir-main--stack">
           <div>
@@ -4417,7 +4556,7 @@
     </section>
 
     <!-- 07 · Posverdad -->
-<section class="slide slide--noir" data-key="j" data-title="La posverdad no miente, te enseña lo que ya crees verdad">
+<section class="slide slide--noir" id="slide-7" data-key="j" data-title="La posverdad no miente, te enseña lo que ya crees verdad">
       <div class="noir-shell">
         <div class="noir-main noir-main--stack">
           <div>
@@ -4489,7 +4628,7 @@
     </section>
 
     <!-- 08 · Unidades -->
-<section class="slide" data-key="z" data-title="Unidades">
+<section class="slide" id="slide-8" data-key="z" data-title="Unidades">
       <div class="stage">
         <h2 class="title anim" style="max-width: none;">kW mide potencia. <span class="accent">kWh mide energía</span></h2>
         <div class="split unit-split">
@@ -4541,7 +4680,7 @@
     </section>
 
     <!-- 09 · Ejemplo kW y kWh -->
-<section class="slide" data-key="ñ" data-title="Ejemplo kW y kWh">
+<section class="slide" id="slide-9" data-key="ñ" data-title="Ejemplo kW y kWh">
       <div class="stage">
         <h2 class="title anim" style="max-width: none;">Tres formas de gastar <span class="accent">energía</span></h2>
         <p class="sub anim d1" style="font-size: clamp(1rem, 1.35vw, 1.15rem); margin-top: 10px; max-width: 72ch;">1 kWh = 1,000 W × 1 h. Un LED lo gasta en 100 horas; una plancha de vapor, en unos 40 minutos. El aire, en un mes, gasta unos 150 kWh.</p>
@@ -4573,7 +4712,7 @@
     </section>
 
     <!-- 10 · Siglas y Métricas -->
-<section class="slide" data-key="+" data-title="Siglas y Métricas">
+<section class="slide" id="slide-10" data-key="+" data-title="Siglas y Métricas">
       <div class="stage">
         <h2 class="title anim" style="max-width: none;">Cuatro siglas. <span class="accent">Todo lo demás se lee solo</span></h2>
         <div class="grid-2x2 anim d1" style="margin-top: 30px; gap: 30px 56px;">
@@ -4623,7 +4762,7 @@
     </section>
 
     <!-- 11 · Serie Anual MEM -->
-<section class="slide" data-key="3" data-title="Serie Anual MEM">
+<section class="slide" id="slide-11" data-key="3" data-title="Serie Anual MEM">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none; text-align: center;">Operación y costos (2019–2026)</h2>
         <p class="sub anim d1" style="margin-left: auto; margin-right: auto; text-align: center; max-width: 72ch;">Abastecimiento, pérdidas, compra y tipo de cambio, año por año.</p>
@@ -4655,7 +4794,7 @@
     </section>
 
     <!-- 12 · El vaso del abastecimiento -->
-<section class="slide" data-key="4" data-title="El vaso del abastecimiento">
+<section class="slide" id="slide-12" data-key="4" data-title="El vaso del abastecimiento">
       <div class="stage">
         <h2 class="title anim" style="max-width: none;">El vaso mide <span class="accent">la luz que llega</span></h2>
         <p class="sub anim d1" style="font-size: clamp(1rem, 1.35vw, 1.15rem); margin-top: 10px; max-width: 72ch;">Abastecimiento es el % de la demanda que se cubre. El vaso lleno es la luz que llega; lo que falta es demanda sin cubrir.</p>
@@ -4746,7 +4885,7 @@
     </section>
 
     <!-- 13 · Línea Tiempo 2020 -->
-<section class="slide" data-key="7" data-title="Línea Tiempo 2020">
+<section class="slide" id="slide-13" data-key="7" data-title="Línea Tiempo 2020">
       <div class="stage">
         <h2 class="title anim">Todo cambió <span class="accent">antes de agosto de 2020</span></h2>
         <div class="chart-wrap anim d1">
@@ -4779,7 +4918,7 @@
     </section>
 
     <!-- 14 · Dilema 2020 -->
-<section class="slide" data-key="8" data-title="Dilema 2020">
+<section class="slide" id="slide-14" data-key="8" data-title="Dilema 2020">
       <div class="stage" style="max-width: 1200px;">
         <h2 class="title anim" style="max-width: none; font-size: clamp(2rem, 3.6vw, 3rem);">En 2020, <span class="accent">menos luz al día</span> o más deuda</h2>
         <p class="sub anim d1" style="margin-top: 6px; max-width: 92ch;">El gobierno anterior decidió enviar luz a todo el mundo, pagara o no pagara. La pandemia lo volvió política de Estado.</p>
@@ -4805,7 +4944,7 @@
     </section>
 
     <!-- 15 · 2019 vs 2020 -->
-<section class="slide" data-key="9" data-title="2019 vs 2020">
+<section class="slide" id="slide-15" data-key="9" data-title="2019 vs 2020">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none; text-align: center;">2019 tenía menos luz y <span class="accent">más apagones</span></h2>
         <div class="chart-wrap anim d1">
@@ -4854,7 +4993,7 @@
     </section>
 
     <!-- 16 · Crecimiento y compras -->
-<section class="slide" data-key="w" data-title="Crecimiento y compras">
+<section class="slide" id="slide-16" data-key="w" data-title="Crecimiento y compras">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -4892,7 +5031,7 @@
     </section>
 
     <!-- 17 · Isla y Choques -->
-<section class="slide" data-key="e" data-title="Isla y Choques">
+<section class="slide" id="slide-17" data-key="e" data-title="Isla y Choques">
       <div class="stage" style="max-width: 1400px;">
         <h2 class="title anim">No es justificar. Es ser <span class="accent">racionales</span></h2>
         <div class="split anim d1" style="align-items: center; grid-template-columns: 1.25fr 0.75fr; gap: 44px;">
@@ -4940,7 +5079,7 @@
     </section>
 
     <!-- 18 · Punta Catalina: 752 MW y costo -->
-<section class="slide" data-key=">" data-title="Punta Catalina, 752 MW y costo">
+<section class="slide" id="slide-18" data-key=">" data-title="Punta Catalina, 752 MW y costo">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none; font-size: clamp(1.9rem, 3.4vw, 3rem); text-align: center;">Punta Catalina tardó <span class="accent">6 años, 7 meses y 14 días</span></h2>
         <div class="chart-wrap anim d1">
@@ -4993,7 +5132,7 @@
     </section>
 
     <!-- 19 · La emergencia duró 3 años y 3 meses -->
-<section class="slide slide--stmt slide--panel" data-key="?" data-title="La emergencia duró 3 años y 3 meses">
+<section class="slide slide--stmt slide--panel" id="slide-19" data-key="?" data-title="La emergencia duró 3 años y 3 meses">
       <div class="stmt stmt--panel">
         <div class="stmt-lines anim" style="max-width: none; font-size: clamp(2.2rem, 5vw, 4.4rem); white-space: nowrap;">
           <span class="paper">La emergencia duró <span class="ink" style="display: inline;">3 años y 3 meses.</span></span>
@@ -5021,7 +5160,7 @@
     </section>
 
     <!-- 20 · El barrio no explica todo el déficit -->
-<section class="slide" data-key="u" data-title="El barrio no explica todo el déficit">
+<section class="slide" id="slide-20" data-key="u" data-title="El barrio no explica todo el déficit">
   <div class="stage stage--ed">
     <div class="ed">
       <div class="ed-head">
@@ -5046,7 +5185,7 @@
 </section>
 
     <!-- 21 · Matriz 2019 vs 2026 -->
-<section class="slide" data-key="o" data-title="Matriz 2019 vs 2026">
+<section class="slide" id="slide-21" data-key="o" data-title="Matriz 2019 vs 2026">
       <div class="stage">
           <div class="ed-head">
             <h2 class="ed-title anim">La matriz sigue <span class="accent">75.7% térmica</span></h2>
@@ -5083,7 +5222,7 @@
     </section>
 
     <!-- 22 · Balance 2020–2026 -->
-<section class="slide" data-key="k" data-title="Más capacidad, más renovables y más subsidio">
+<section class="slide" id="slide-22" data-key="k" data-title="Más capacidad, más renovables y más subsidio">
       <div class="stage stage--data">
         <h2 class="title anim title--wide">Más capacidad, más renovables y <span class="accent">más subsidio</span></h2>
         <p class="sub anim d1" style="max-width: none; margin-top: 10px;">Seis años después, el balance no es de una sola dirección.</p>
@@ -5121,7 +5260,7 @@
     </section>
 
     <!-- 23 · Odebrecht -->
-<section class="slide" data-key="`" data-title="Odebrecht">
+<section class="slide" id="slide-23" data-key="`" data-title="Odebrecht">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none; margin-bottom: 12px; line-height: 1.12;">Hubo sobornos de Odebrecht, <span class="accent">no condenas firmes</span></h2>
         <p class="sub anim d1" style="font-size: clamp(1.1rem, 1.45vw, 1.32rem); max-width: none; line-height: 1.45; opacity: 0.9;">RD fue el único país donde el caso terminó <span class="accent">sin condenados firmes</span>.</p>
@@ -5172,7 +5311,7 @@
     </section>
 
     <!-- 24 · 4 Épocas -->
-<section class="slide" data-key="d" data-title="4 Épocas">
+<section class="slide" id="slide-24" data-key="d" data-title="4 Épocas">
       <div class="stage">
         <h2 class="title anim" style="max-width: none; font-size: clamp(1.6rem, 2.6vw, 2.25rem);">Cuatro épocas y <span class="accent">+22.7% desde 2019</span></h2>
         <p class="sub anim d1" style="margin-top: 8px; max-width: 78ch;">Costo de compra en el MEM, en centavos por kWh. No es la tarifa del usuario: es la energía antes de perderla y subsidiarla.</p>
@@ -5223,7 +5362,7 @@
     </section>
 
     <!-- 25 · Origen del Precio kWh -->
-<section class="slide" data-key="g" data-title="Origen del Precio kWh">
+<section class="slide" id="slide-25" data-key="g" data-title="Origen del Precio kWh">
       <div class="stage stage--center">
         <h2 class="title anim title--wide">¿De dónde sale el <span class="accent">precio del kWh</span>?</h2>
         <p class="sub anim d1" style="max-width: 58ch; margin-top: 10px;">Compra, pérdidas, costo real y tarifa: cuatro pasos.</p>
@@ -5255,7 +5394,7 @@
     </section>
 
     <!-- 26 · Tu Factura 355 kWh -->
-<section class="slide" data-key=":" data-title="Tu Factura 355 kWh">
+<section class="slide" id="slide-26" data-key=":" data-title="Tu Factura 355 kWh">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head" style="text-align: center;">
@@ -5293,7 +5432,7 @@
     </section>
 
     <!-- 27 · Punta Cana: la misma factura en el sistema privado -->
-<section class="slide" data-key=";" data-title="¿Y si yo viviera en Punta Cana, R.D.?">
+<section class="slide" id="slide-27" data-key=";" data-title="¿Y si yo viviera en Punta Cana, R.D.?">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -5335,7 +5474,7 @@
     </section>
 
     <!-- 28 · La luz en la región -->
-<section class="slide slide--region" data-key="5" data-title="La luz en la región">
+<section class="slide slide--region" id="slide-28" data-key="5" data-title="La luz en la región">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -5527,7 +5666,7 @@
     </section>
 
     <!-- 28 · Pérdidas y apagones -->
-<section class="slide" data-key="6" data-title="Pérdidas y apagones">
+<section class="slide" id="slide-29" data-key="6" data-title="Pérdidas y apagones">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -5595,7 +5734,7 @@
     </section>
 
     <!-- 29 · ¿Y si la cobranza hubiera mejorado antes de 2020? -->
-<section class="slide" data-key="_" data-title="¿Y si la cobranza hubiera mejorado antes de 2020?">
+<section class="slide" id="slide-30" data-key="_" data-title="¿Y si la cobranza hubiera mejorado antes de 2020?">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -5643,7 +5782,7 @@
     </section>
 
     <!-- 30 · Consumo y pago mes a mes -->
-<section class="slide" data-key="&quot;" data-title="Consumo y pago mes a mes">
+<section class="slide" id="slide-31" data-key="&quot;" data-title="Consumo y pago mes a mes">
       <div class="stage">
         <h2 class="title anim">Consumo y factura <span class="accent">suben juntos</span></h2>
         <p class="sub anim d1" style="margin-top: 6px;">Barras: kWh consumidos · Línea: RD$ pagados · ene–nov 2026</p>
@@ -5762,7 +5901,7 @@
     </section>
 
     <!-- 31 · Curva Dólar -->
-<section class="slide" data-key="{" data-title="Curva Dólar">
+<section class="slide" id="slide-32" data-key="{" data-title="Curva Dólar">
       <div class="stage">
         <h2 class="title anim">El dólar subió <span class="accent">17%</span>. El kWh en dólares, <span class="accent">23%</span></h2>
         <div class="chart-wrap anim d1"><svg viewBox="0 0 800 250" width="100%" height="auto" role="img" aria-label="Índice 2019 = 100: dólar y kWh comprado, 2019 a 2026"><line x1="58" y1="200.0" x2="748" y2="200.0" stroke="var(--border)" stroke-dasharray="3 5" opacity="1"/><text x="48" y="204.0" text-anchor="end" fill="var(--muted)" font-size="10" class="mono">80</text><line x1="58" y1="146.7" x2="748" y2="146.7" stroke="var(--border)" stroke-dasharray="3 5" opacity="0.55"/><text x="48" y="150.7" text-anchor="end" fill="var(--muted)" font-size="10" class="mono">100</text><line x1="58" y1="93.3" x2="748" y2="93.3" stroke="var(--border)" stroke-dasharray="3 5" opacity="1"/><text x="48" y="97.3" text-anchor="end" fill="var(--muted)" font-size="10" class="mono">120</text><line x1="58" y1="40.0" x2="748" y2="40.0" stroke="var(--border)" stroke-dasharray="3 5" opacity="1"/><text x="48" y="44.0" text-anchor="end" fill="var(--muted)" font-size="10" class="mono">140</text><polyline class="svg-line" fill="none" stroke="var(--muted)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="70,146.7 164,119.5 258,115.7 352,126.7 446,121.1 540,103.5 634,90.7 728,100.3"/><polyline class="svg-line" style="--d: .2s;" fill="none" stroke="var(--accent)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" points="70,146.7 164,186.9 258,153.9 352,65.9 446,53.3 540,101.1 634,105.1 728,86.1"/><circle cx="70" cy="146.7" r="3.6" fill="var(--muted)"/><circle cx="70" cy="146.7" r="4" fill="var(--accent-text)"/><text x="70" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2019</text><circle cx="164" cy="119.5" r="3.6" fill="var(--muted)"/><circle cx="164" cy="186.9" r="4" fill="var(--accent-text)"/><text x="164" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2020</text><circle cx="258" cy="115.7" r="3.6" fill="var(--muted)"/><circle cx="258" cy="153.9" r="4" fill="var(--accent-text)"/><text x="258" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2021</text><circle cx="352" cy="126.7" r="3.6" fill="var(--muted)"/><circle cx="352" cy="65.9" r="4" fill="var(--accent-text)"/><text x="352" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2022</text><circle cx="446" cy="121.1" r="3.6" fill="var(--muted)"/><circle cx="446" cy="53.3" r="4" fill="var(--accent-text)"/><text x="446" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2023</text><circle cx="540" cy="103.5" r="3.6" fill="var(--muted)"/><circle cx="540" cy="101.1" r="4" fill="var(--accent-text)"/><text x="540" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2024</text><circle cx="634" cy="90.7" r="3.6" fill="var(--muted)"/><circle cx="634" cy="105.1" r="4" fill="var(--accent-text)"/><text x="634" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2025</text><circle cx="728" cy="100.3" r="3.6" fill="var(--muted)"/><circle cx="728" cy="86.1" r="4" fill="var(--accent)"/><text x="728" y="226" text-anchor="middle" fill="var(--muted)" font-size="11" class="mono">2026</text><text x="748" y="118.3" text-anchor="end" fill="var(--muted)" font-size="11" font-weight="800" class="mono">Dólar 117</text><text x="748" y="74.1" text-anchor="end" fill="var(--accent)" font-size="11" font-weight="900" class="mono">kWh 123</text><text x="446" y="43.3" text-anchor="middle" fill="var(--muted)" font-size="10" class="mono">pico 2023: 135</text></svg><div class="anim d2" style="display: flex; justify-content: center; gap: 26px; margin-top: 4px; font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace; font-size: .75rem; color: var(--muted);"><span><span style="display:inline-block;width:16px;height:3px;background:var(--muted);vertical-align:middle;margin-right:6px;"></span>Dólar RD$/US$</span><span><span style="display:inline-block;width:16px;height:3px;background:var(--accent);vertical-align:middle;margin-right:6px;"></span>kWh comprado</span></div></div><p class="statement anim d2" style="font-size: clamp(1.2rem, 1.9vw, 1.6rem); margin-top: 12px; max-width: 68ch;">El kWh comprado pasó de <span class="accent">RD$6.61</span> a <span class="accent">RD$9.52</span> (+44%): <span class="accent">RD$1.15</span> vienen del dólar y <span class="accent">RD$1.76</span> del precio internacional. Ninguno de los dos lo fija el Gobierno.</p>
@@ -5771,7 +5910,7 @@
     </section>
 
     <!-- 32 · Refinar todo el combustible -->
-<section class="slide" data-key="*" data-title="Refinar todo el combustible">
+<section class="slide" id="slide-33" data-key="*" data-title="Refinar todo el combustible">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -5822,7 +5961,7 @@
     </section>
 
     <!-- 33 · Pérdidas 2026 vs 2020 -->
-<section class="slide" data-key="[" data-title="Pérdidas 2026 vs 2020">
+<section class="slide" id="slide-34" data-key="[" data-title="Pérdidas 2026 vs 2020">
       <div class="stage stage--data">
         <h2 class="title anim">Ocho meses de pérdidas ya cuestan más que <span class="accent">todo 2020</span></h2>
         <div class="chart-wrap anim d1">
@@ -5874,7 +6013,7 @@
     </section>
 
     <!-- 34 · Petróleo vs Gasolina -->
-<section class="slide" data-key="l" data-title="Petróleo vs Gasolina">
+<section class="slide" id="slide-35" data-key="l" data-title="Petróleo vs Gasolina">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none; font-size: clamp(1.5rem, 2.4vw, 2.2rem);">La factura petrolera subió 78%, <span class="accent">no solo por el crudo</span></h2>
         <p class="statement anim d1" style="font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 82ch;">El crudo no lo explica todo: también pesan el margen, el dólar y el volumen.</p>
@@ -5929,7 +6068,7 @@
     </section>
 
     <!-- 35 · Gasolina ene–dic 2026 -->
-<section class="slide" data-key="$" data-title="Gasolina ene–dic 2026">
+<section class="slide" id="slide-36" data-key="$" data-title="Gasolina ene–dic 2026">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head" style="text-align: center;">
@@ -6015,7 +6154,7 @@
     </section>
 
     <!-- 36 · Tres presiones -->
-<section class="slide" data-key="n" data-title="Tres presiones">
+<section class="slide" id="slide-37" data-key="n" data-title="Tres presiones">
       <div class="stage">
         <h2 class="title anim">El subsidio tiene <span class="accent">tres causas</span>, no una</h2>
         <div class="anim d1" style="width: 100%; max-width: 980px; margin-top: 6px;">
@@ -6054,7 +6193,7 @@
     </section>
 
     <!-- 37 · Subsidio diario -->
-<section class="slide" data-key="|" data-title="Subsidio diario">
+<section class="slide" id="slide-38" data-key="|" data-title="Subsidio diario">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -6096,7 +6235,7 @@
     </section>
 
     <!-- 38 · Subsidios vs PIB -->
-<section class="slide" data-key=")" data-title="Subsidios vs PIB">
+<section class="slide" id="slide-39" data-key=")" data-title="Subsidios vs PIB">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -6144,7 +6283,7 @@
     </section>
 
     <!-- 39 · Analogía Restaurante -->
-<section class="slide" data-key="&" data-title="Analogía Restaurante">
+<section class="slide" id="slide-40" data-key="&" data-title="Analogía Restaurante">
       <div class="stage">
         <h2 class="title anim" style="max-width: none; font-size: clamp(1.6rem, 2.6vw, 2.25rem);">100 clientes. <span class="accent">3 se quejan. 1 tiene razón</span></h2>
         <p class="statement anim d1" style="font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 80ch;">La misma proporción de los 3.03 millones de clientes del sistema, llevada a un restaurante.</p>
@@ -6294,7 +6433,7 @@
     </section>
 
     <!-- 40 · Reflexión Subsidios -->
-<section class="slide" data-key="(" data-title="Reflexión Subsidios">
+<section class="slide" id="slide-41" data-key="(" data-title="Reflexión Subsidios">
       <div class="stage">
         <h2 class="title anim d1" style="max-width: none; margin-top: 0;">¿Qué estamos pagando con los subsidios?</h2>
         <p class="statement anim d1" style="font-size: clamp(1.2rem, 1.9vw, 1.55rem); max-width: 70ch;">No es la luz. Es la diferencia entre lo que cuesta y lo que se cobra.</p>
@@ -6321,7 +6460,7 @@
     </section>
 
     <!-- 41 · Metro vs 1 Año -->
-<section class="slide" data-key="/" data-title="Metro vs 1 Año">
+<section class="slide" id="slide-42" data-key="/" data-title="Metro vs 1 Año">
       <div class="stage">
         <h2 class="title anim">8 años de Metro vs. <span class="accent">1 año</span> de subsidios</h2>
         <p class="sub anim d1">Área proporcional al costo. El Metro va ajustado a pesos de hoy.</p>
@@ -6340,7 +6479,7 @@
     </section>
 
     <!-- 42 · Focalizar Subsidios -->
-<section class="slide" data-key="." data-title="Focalizar Subsidios">
+<section class="slide" id="slide-43" data-key="." data-title="Focalizar Subsidios">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -6483,7 +6622,7 @@
     </section>
 
     <!-- 43 · Las 3 EDE -->
-<section class="slide" data-key="'" data-title="Las 3 EDE">
+<section class="slide" id="slide-44" data-key="'" data-title="Las 3 EDE">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -6527,7 +6666,7 @@
     </section>
 
     <!-- 44 · Piensa, verifica, decide -->
-<section class="slide slide--stmt" data-key="<" data-title="Piensa, verifica, decide">
+<section class="slide slide--stmt" id="slide-45" data-key="<" data-title="Piensa, verifica, decide">
       <div class="stmt">
         <div class="stmt-lines anim">
           <span>Piensa.</span>
@@ -6539,7 +6678,7 @@
     </section>
 
     <!-- 45 · Racionalítico -->
-<section class="slide" data-key="-" data-title="Racionalítico">
+<section class="slide" id="slide-46" data-key="-" data-title="Racionalítico">
       <div class="stage">
                 <div id="brandLogoSlot" class="brand-closing anim">
           <img class="brand-closing__word brand-closing__word--dark" src="data:image/png;base64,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" alt="Racionalítico" />
@@ -6550,7 +6689,7 @@
     </section>
 
     <!-- 46 · Fuentes -->
-<section class="slide" data-key="=" data-title="Fuentes">
+<section class="slide" id="slide-47" data-key="=" data-title="Fuentes">
       <div class="stage stage--data">
         <h2 class="title anim">Fuentes oficiales</h2>
         <div class="split anim d1" style="text-align: left; max-width: 980px; margin-top: 18px;">
@@ -6595,7 +6734,7 @@
             </div>
           </div>
         </div>
-        <p class="sub anim d2" style="margin-top: 24px; font-size: 0.98rem; letter-spacing: .02em;">Todas las fuentes en la <span class="accent" style="font-weight: 800;">descripción</span>.</p>
+        <p class="sub anim d2" style="margin-top: 24px; font-size: 0.98rem; letter-spacing: .02em;">Todas las fuentes en el <a href="../../fuentes/001-sector-electrico/" style="color: var(--accent); font-weight: 800; text-decoration: underline; text-underline-offset: 4px;">archivo de fuentes</a>.</p>
       </div>
     </section>
 
@@ -6609,7 +6748,7 @@
       <span><kbd>A</kbd> <span id="motionHint">Animación</span></span>
       <span><kbd>B</kbd> Negro</span>
       <span><kbd>F</kbd> Full</span>
-      <span><kbd>M</kbd> Mapa</span>
+      <span><kbd>M</kbd> Atajos</span>
     </div>
   </footer>
 
@@ -6644,6 +6783,8 @@
     let hideTimer = null;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobileReader = window.matchMedia('(max-width: 860px)');
+    let scrollLockUntil = 0;
 
     // SMIL (la figura que recorre la línea de gasolina) no arranca solo:
     // se dispara cuando la lámina se activa, para que el recorrido se vea.
@@ -6936,8 +7077,7 @@
     });
     const dots = Array.from(document.querySelectorAll('.dot'));
 
-    function goTo(idx) {
-      if (idx < 0 || idx >= slides.length) return;
+    function applySlide(idx) {
       slides[current].classList.remove('active');
       dots[current].classList.remove('active');
       current = idx;
@@ -6951,7 +7091,49 @@
       runCountUps(slides[current]);
       startLineTrace(slides[current]);
       startCircleTour(slides[current]);
+      try {
+        history.replaceState(null, '', `#slide-${current + 1}`);
+      } catch (err) { /* file:// o navegador sin historial */ }
     }
+
+    function goTo(idx, { scroll = true } = {}) {
+      if (idx < 0 || idx >= slides.length) return;
+      applySlide(idx);
+      if (scroll && mobileReader.matches) {
+        // En lectura móvil la lámina vive en el flujo del documento:
+        // avanzar es desplazarse, no cambiar una capa absoluta.
+        scrollLockUntil = Date.now() + 700;
+        slides[current].scrollIntoView({
+          behavior: reduceMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      }
+    }
+
+    // Lectura móvil: al hacer scroll manual, la lámina que cruza el topbar
+    // pasa a ser la activa. Así el contador, el tema de fondo y los bucles
+    // siguen a lo que el lector tiene delante.
+    let scrollTick = false;
+    window.addEventListener('scroll', () => {
+      if (!mobileReader.matches || scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        scrollTick = false;
+        if (Date.now() < scrollLockUntil) return;
+        let best = current;
+        let bestDistance = Infinity;
+        slides.forEach((slide, index) => {
+          const rect = slide.getBoundingClientRect();
+          if (rect.bottom <= 72 || rect.top >= window.innerHeight) return;
+          const distance = Math.abs(rect.top - 72);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = index;
+          }
+        });
+        if (best !== current) applySlide(best);
+      });
+    }, { passive: true });
 
     function revealUI() {
       document.body.classList.add('show-ui');
@@ -7033,6 +7215,12 @@
     let touchReady = false;
     document.addEventListener('touchstart', (e) => {
       touchReady = e.touches.length === 1 && !modal.classList.contains('active');
+      // Las tablas y los gráficos anchos se recorren en horizontal: si el
+      // gesto empieza ahí, no se interpreta como cambio de lámina.
+      if (touchReady && mobileReader.matches && e.target.closest &&
+          e.target.closest('.table-scroll, .chart-wrap')) {
+        touchReady = false;
+      }
       if (!touchReady) return;
       touchX = e.touches[0].clientX;
       touchY = e.touches[0].clientY;
@@ -7058,10 +7246,27 @@
       goTo(current + (dx < 0 ? 1 : -1));
     }, { passive: true });
 
+    // En lectura móvil, las tablas anchas se desplazan dentro de su propio
+    // contenedor: ninguna tabla obliga al documento a crecer a lo ancho.
+    function wrapWideTables() {
+      if (!mobileReader.matches) return;
+      document.querySelectorAll('table.data-table').forEach((table) => {
+        if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'table-scroll';
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+    }
+    wrapWideTables();
+    if (mobileReader.addEventListener) mobileReader.addEventListener('change', wrapWideTables);
+
     // Estado inicial limpio: si alguna lámina quedó con `active` en el HTML,
-    // se apaga antes de abrir la portada. Evita que el cierre se superponga.
+    // se apaga antes de abrir. Un hash `#slide-N` abre esa lámina; el resto,
+    // la portada. Así el archivo de fuentes puede enlazar una cifra concreta.
     slides.forEach((s) => s.classList.remove('active'));
-    goTo(0);
+    const hashSlide = /^#slide-(\d+)$/.exec(window.location.hash);
+    goTo(hashSlide ? Math.min(slides.length - 1, Math.max(0, Number(hashSlide[1]) - 1)) : 0);
   </script>
 </body>
 </html>

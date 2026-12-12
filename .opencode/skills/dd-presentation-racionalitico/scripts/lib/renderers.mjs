@@ -2056,13 +2056,18 @@ function sources(slide, ctx) {
 ${col(items)}
           </div>`).join('\n');
 
+  const archiveFolder = `${ctx.spec.meta?.number || '000'}-${ctx.spec.slug}`;
+  const archiveLink = (ctx.spec.sources || []).length
+    ? ` · <a href="${attr(`../../fuentes/${archiveFolder}/`)}">Ver el archivo de fuentes</a>`
+    : '';
+
   return {
     body: `      <div class="stage stage--data">
         <h2 class="title anim">${rich(c.title || 'Fuentes oficiales')}</h2>
 ${c.sub ? `        <p class="sub anim d1" style="max-width: 92ch;">${rich(c.sub)}</p>\n` : ''}        <div class="split anim d1" style="text-align: left; max-width: 1180px; margin-top: ${marginTop}px; align-items: start; grid-template-columns: repeat(${cols}, minmax(0, 1fr)); gap: ${gapX}px;">
 ${grid}
         </div>
-${slide.footnote ? `        <p class="footnote anim d2">${rich(slide.footnote)}</p>\n` : `        <p class="footnote anim d2">${rich(c.footnote || ctx.spec.footer)}</p>\n`}      </div>
+${slide.footnote ? `        <p class="footnote anim d2">${rich(slide.footnote)}${archiveLink}</p>\n` : `        <p class="footnote anim d2">${rich(c.footnote || ctx.spec.footer)}${archiveLink}</p>\n`}      </div>
 `,
   };
 }
@@ -2230,7 +2235,7 @@ export function renderSlide(slide, ctx) {
   for (const cls of result.sectionClasses || []) classes.push(cls);
   const unique = [...new Set(classes)];
   return `    <!-- ${String(slide.index).padStart(2, '0')} · ${slide.title} -->
-    <section class="${attr(unique.join(' '))}" data-key="${attr(slide.key)}" data-title="${attr(slide.title)}">
+    <section class="${attr(unique.join(' '))}" id="slide-${attr(slide.index)}" data-key="${attr(slide.key)}" data-title="${attr(slide.title)}">
 ${result.body}    </section>`;
 }
 

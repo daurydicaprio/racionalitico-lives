@@ -443,7 +443,7 @@
 - **Visual:** Statement a sangre; última línea en rojo.
 - **Animación:** Entrada de las tres líneas.
 - **Fuente:** —
-- **Footnote:** Racionalítico · Acción policial RD 2000–20 nov 2026. Cada cifra de este deck se puede rastrear en FUENTES.md.
+- **Footnote:** Racionalítico · Acción policial RD 2000–20 nov 2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.
 - **Notas:** No cambiar el orden ni la última línea.
 
 ## Acto · Auditoría, debate y cierre
@@ -469,7 +469,7 @@
 - **Visual:** Dos columnas generadas desde sources.
 - **Animación:** Entrada estándar.
 - **Fuente:** —
-- **Footnote:** Todas las fuentes en la descripción.
+- **Footnote:** Todas las fuentes en el archivo de fuentes.
 
 ## Reglas de presentación
 

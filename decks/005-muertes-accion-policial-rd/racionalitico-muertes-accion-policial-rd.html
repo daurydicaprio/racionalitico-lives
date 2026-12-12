@@ -4221,6 +4221,145 @@
       .diner.diner-claim, .diner.diner-right { opacity: 1 !important; }
     }
 
+    /* ============================================================
+       MODO LECTURA MÓVIL
+       Por debajo de 860 px el deck deja de ser una lámina fija y
+       se convierte en una lectura vertical: cada lámina ocupa al
+       menos una pantalla y el documento hace scroll. El swipe
+       horizontal sigue avanzando; el scroll lee lo que no cabe.
+       La composición de escritorio no cambia.
+       ============================================================ */
+    @media (max-width: 860px) {
+      html, body {
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior-y: contain;
+        touch-action: pan-y;
+        cursor: auto;
+        user-select: text;
+      }
+      .topbar {
+        top: 0;
+        left: 0;
+        right: 0;
+        padding: 10px 14px;
+        background: color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+      }
+      .topbar.chrome {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .brand-lockup { gap: 8px; font-size: 0.68rem; letter-spacing: 0.1em; }
+      .brand-lockup span { display: none; }
+      .brand-mark { height: 18px; }
+      .slide-meta { gap: 8px; }
+      .slide-meta .ui-btn { display: none; }
+      .slide-meta .ui-btn--home {
+        display: inline-flex;
+        padding: 6px 10px;
+        font-size: 0.7rem;
+      }
+      #slideCounter { font-size: 0.7rem; }
+      .bottombar { display: none; }
+
+      .deck { height: auto; }
+      .slide {
+        position: relative;
+        inset: auto;
+        min-height: 100svh;
+        height: auto;
+        padding: 72px 20px 40px;
+        align-items: center;
+        justify-content: center;
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+        overflow: visible;
+      }
+      .slide .stage { max-width: 100%; }
+      .slide .anim { opacity: 1; transform: none; }
+      .slide:not(.active) .anim { opacity: 1; transform: none; }
+      .slide--stmt { padding: 72px 20px 40px; }
+      .slide--panel .stmt--panel { padding: 28px 20px 40px; }
+      .stmt, .truth, .opp, .noir-shell, .stmt--panel {
+        height: auto;
+        min-height: 0;
+      }
+      .stmt { padding-bottom: 0; }
+      .stmt-foot, .stage--data .footnote {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin-top: 22px;
+      }
+      .truth-foot {
+        position: relative;
+        left: auto;
+        right: auto;
+        bottom: auto;
+        margin-top: 26px;
+      }
+      .noir-main,
+      .noir-main--close {
+        grid-template-columns: 1fr;
+        justify-content: stretch;
+        padding-bottom: 0;
+      }
+      .noir-shell { min-height: 0; }
+      .noir-title { max-width: none; }
+
+      .hero { font-size: clamp(2.4rem, 12vw, 4.4rem); }
+      .sub { font-size: max(0.92rem, 1rem); }
+      .footnote { font-size: 0.78rem; line-height: 1.45; }
+      .title, .ed-title { font-size: clamp(1.7rem, 8vw, 2.6rem); }
+      .split, .cols-3, .cols-4, .grid-2x2, .ed-head, .ed-grid-2,
+      .thesis-grid, .context-grid, .map-layout, .works-layout,
+      .kpi-strip, .flow, .tl-items {
+        grid-template-columns: 1fr !important;
+      }
+      .slide--region .data-table--compare th,
+      .slide--region .data-table--compare td { padding: 5px 6px; }
+      .data-table { width: 100%; }
+      .data-table th, .data-table td { font-size: 0.78rem; }
+      .table-scroll {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: auto;
+      }
+      .table-scroll .data-table { min-width: 540px; }
+      .stmt-lines, .stmt-lines span {
+        white-space: normal;
+        overflow-wrap: break-word;
+        hyphens: auto;
+      }
+      .chart-wrap svg, .stage svg { max-width: 100%; }
+      .chart-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        touch-action: auto;
+      }
+      /* El SVG conserva el tamaño de escritorio: las etiquetas de datos
+         mantienen su tamaño efectivo y el gráfico se recorre en horizontal,
+         igual que una tabla ancha. */
+      .chart-wrap > svg { width: 980px; max-width: none; height: auto; }
+      .rc-chart { overflow-x: auto; }
+    }
+
+    @media (max-width: 420px) {
+      .slide { padding: 68px 16px 36px; }
+      .slide--stmt, .slide--panel .stmt--panel { padding: 68px 16px 36px; }
+      .slide-meta { gap: 6px; }
+      .slide-meta .ui-btn--home { padding: 6px 8px; }
+      .footnote { font-size: 0.75rem; }
+    }
+
   </style>
 </head>
 <body class="show-ui">
@@ -4243,7 +4382,7 @@
   <main class="deck">
 
     <!-- 01 · Portada -->
-    <section class="slide" data-key="1" data-title="Portada">
+    <section class="slide" id="slide-1" data-key="1" data-title="Portada">
       <div class="stage">
         <h1 class="hero anim">MUERTES POR<br /><span class="accent">ACCIÓN POLICIAL RD</span></h1>
         <p class="sub anim d1">2000 — 20 NOV 2026</p>
@@ -4252,7 +4391,7 @@
     </section>
 
     <!-- 02 · Tesis -->
-    <section class="slide" data-key="2" data-title="Tesis">
+    <section class="slide" id="slide-2" data-key="2" data-title="Tesis">
       <div class="stage stage--ed">
         <div class="thesis-grid">
           <div class="thesis-copy">
@@ -4269,7 +4408,7 @@
     </section>
 
     <!-- 03 · Método -->
-    <section class="slide slide--stmt" data-key="~" data-title="Método">
+    <section class="slide slide--stmt" id="slide-3" data-key="~" data-title="Método">
       <div class="stmt">
         <div class="stmt-lines anim" style="font-size: clamp(2.6rem, 6vw, 5.8rem);">
           <span class="dim">Un relato se repite.</span>
@@ -4280,7 +4419,7 @@
     </section>
 
     <!-- 04 · ¿Qué es la verdad? -->
-    <section class="slide slide--truth" data-key="¿" data-title="¿Qué es la verdad?">
+    <section class="slide slide--truth" id="slide-4" data-key="¿" data-title="¿Qué es la verdad?">
       <div class="truth">
         <div class="truth-mark anim" aria-hidden="true">“</div>
         <div class="truth-main">
@@ -4294,7 +4433,7 @@
     </section>
 
     <!-- 05 · Toy' Jalto -->
-    <section class="slide slide--noir" data-key="¬" data-title="Toy' Jalto">
+    <section class="slide slide--noir" id="slide-5" data-key="¬" data-title="Toy' Jalto">
       <div class="noir-shell">
         <div class="noir-main noir-main--close">
           <div>
@@ -4315,7 +4454,7 @@
     </section>
 
     <!-- 06 · La mentira colectiva -->
-    <section class="slide slide--noir" data-key="§" data-title="La mentira colectiva">
+    <section class="slide slide--noir" id="slide-6" data-key="§" data-title="La mentira colectiva">
       <div class="noir-shell">
         <div class="noir-main noir-main--stack">
           <div>
@@ -4356,7 +4495,7 @@
     </section>
 
     <!-- 07 · La posverdad no miente, te enseña lo que ya crees verdad -->
-    <section class="slide slide--noir" data-key="j" data-title="La posverdad no miente, te enseña lo que ya crees verdad">
+    <section class="slide slide--noir" id="slide-7" data-key="j" data-title="La posverdad no miente, te enseña lo que ya crees verdad">
       <div class="noir-shell">
         <div class="noir-main noir-main--stack">
           <div>
@@ -4397,7 +4536,7 @@
     </section>
 
     <!-- 08 · Cinco formas de contar -->
-    <section class="slide" data-key="z" data-title="Cinco formas de contar">
+    <section class="slide" id="slide-8" data-key="z" data-title="Cinco formas de contar">
       <div class="stage stage--data">
         <h2 class="title anim">Una sola serie, <span class="accent">cinco formas de contarla</span>.</h2>
         <p class="sub anim d1">La fuente y la etiqueta cambian por tramo; comparar sin decirlo mezcla universos.</p>
@@ -4441,7 +4580,7 @@
     </section>
 
     <!-- 09 · Radiografía 2026 -->
-    <section class="slide" data-key="3" data-title="Radiografía 2026">
+    <section class="slide" id="slide-9" data-key="3" data-title="Radiografía 2026">
       <div class="stage stage--data">
         <h2 class="title anim">284 muertes <span class="accent">antes de diciembre</span>.</h2>
         <p class="sub anim d1">Cifra oficial al 20 de noviembre; 2025 cerró con 187.</p>
@@ -4472,7 +4611,7 @@
     </section>
 
     <!-- 10 · Serie mensual 2026 -->
-    <section class="slide" data-key="4" data-title="Serie mensual 2026">
+    <section class="slide" id="slide-10" data-key="4" data-title="Serie mensual 2026">
       <div class="stage stage--data">
         <h2 class="title anim">El año se rompe <span class="accent">en septiembre</span>.</h2>
         <p class="sub anim d1">Muertes por mes en 2026; septiembre, octubre y noviembre concentran el 45%.</p>
@@ -4526,7 +4665,7 @@
     </section>
 
     <!-- 11 · Geografía de noviembre -->
-    <section class="slide" data-key="5" data-title="Geografía de noviembre">
+    <section class="slide" id="slide-11" data-key="5" data-title="Geografía de noviembre">
       <div class="stage stage--data">
         <h2 class="title anim">Tres zonas concentran <span class="accent">21 de 26 casos</span>.</h2>
         <p class="sub anim d1">Provincia de los 26 casos documentados; 21 con provincia y 5 sin ella.</p>
@@ -4557,7 +4696,7 @@
     </section>
 
     <!-- 12 · El robo pesa más que el homicidio -->
-    <section class="slide" data-key="6" data-title="El robo pesa más que el homicidio">
+    <section class="slide" id="slide-12" data-key="6" data-title="El robo pesa más que el homicidio">
       <div class="stage stage--data">
         <h2 class="title anim">El robo pesa más <span class="accent">que el homicidio</span>.</h2>
         <p class="sub anim d1">Motivo en 26 casos; en 14 la propiedad fue la única causa. Categorías no excluyentes.</p>
@@ -4588,7 +4727,7 @@
     </section>
 
     <!-- 13 · Brecha de transparencia -->
-    <section class="slide" data-key="7" data-title="Brecha de transparencia">
+    <section class="slide" id="slide-13" data-key="7" data-title="Brecha de transparencia">
       <div class="stage stage--data">
         <h2 class="title anim">31 muertes. <span class="accent">5 sin detalle público.</span></h2>
         <p class="sub anim d1">31 oficiales y 26 documentados; la brecha es de información, no de hechos.</p>
@@ -4614,7 +4753,7 @@
     </section>
 
     <!-- 14 · Delincuencia 2016–2026 -->
-    <section class="slide" data-key="0" data-title="Delincuencia 2016–2026">
+    <section class="slide" id="slide-14" data-key="0" data-title="Delincuencia 2016–2026">
       <div class="stage stage--data">
         <h2 class="title anim">Los homicidios bajaron, <span class="accent">con un quiebre</span>.</h2>
         <p class="sub anim d1">Homicidios y tasa por 100,000. La serie comparable empieza en 2018.</p>
@@ -4641,7 +4780,7 @@
     </section>
 
     <!-- 15 · La caída comparable -->
-    <section class="slide" data-key="c" data-title="La caída comparable">
+    <section class="slide" id="slide-15" data-key="c" data-title="La caída comparable">
       <div class="stage stage--data">
         <h2 class="title anim">La caída es real, <span class="accent">pero no lineal</span>.</h2>
         <p class="sub anim d1">Tasa de homicidios intencionales por 100,000 habitantes, 2018–2026.</p>
@@ -4688,7 +4827,7 @@
     </section>
 
     <!-- 16 · Comparación regional -->
-    <section class="slide" data-key="e" data-title="Comparación regional">
+    <section class="slide" id="slide-16" data-key="e" data-title="Comparación regional">
       <div class="stage stage--data">
         <h2 class="title anim">RD, <span class="accent">por debajo de la mediana</span>.</h2>
         <p class="sub anim d1">Tasa de homicidios por 100,000 habitantes, 2025.</p>
@@ -4770,7 +4909,7 @@
     </section>
 
     <!-- 17 · Intervención legal -->
-    <section class="slide" data-key="h" data-title="Intervención legal">
+    <section class="slide" id="slide-17" data-key="h" data-title="Intervención legal">
       <div class="stage stage--data">
         <h2 class="title anim">Bajan los homicidios, <span class="accent">suben las muertes por fuerza estatal</span>.</h2>
         <p class="sub anim d1">«Intervención legal» = uso de la fuerza del Estado: 126 en S1 2025 y 144 en S1 2026.</p>
@@ -4806,7 +4945,7 @@
     </section>
 
     <!-- 18 · Homicidios y acción policial -->
-    <section class="slide slide--stmt slide--panel" data-key="8" data-title="Homicidios y acción policial">
+    <section class="slide slide--stmt slide--panel" id="slide-18" data-key="8" data-title="Homicidios y acción policial">
       <div class="stmt stmt--panel">
         <div class="stmt-lines anim">
           <span class="paper">La tasa de homicidios bajó.</span>
@@ -4822,7 +4961,7 @@
     </section>
 
     <!-- 19 · 6,340 muertes en 27 años -->
-    <section class="slide" data-key="9" data-title="6,340 muertes en 27 años">
+    <section class="slide" id="slide-19" data-key="9" data-title="6,340 muertes en 27 años">
       <div class="stage stage--data">
         <h2 class="title anim">6,340 muertes <span class="accent">en 27 años</span>.</h2>
         <p class="sub anim d1">Muertes anuales: 455 en 2008, 77 en 2021 y 284 al 20 de noviembre.</p>
@@ -4892,7 +5031,7 @@
     </section>
 
     <!-- 20 · Serie completa 2000–2026 -->
-    <section class="slide" data-key="w" data-title="Serie completa 2000–2026">
+    <section class="slide" id="slide-20" data-key="w" data-title="Serie completa 2000–2026">
       <div class="stage stage--data">
         <h2 class="title anim">27 años, <span class="accent">año por año</span>.</h2>
         <p class="sub anim d1">2000–2013 a la izquierda; 2014–2026 a la derecha; 2026 parcial.</p>
@@ -4922,7 +5061,7 @@
     </section>
 
     <!-- 21 · El peso de cada gobierno -->
-    <section class="slide" data-key="g" data-title="El peso de cada gobierno">
+    <section class="slide" id="slide-21" data-key="g" data-title="El peso de cada gobierno">
       <div class="stage stage--data">
         <h2 class="title anim">El peso de <span class="accent">cada gobierno</span>.</h2>
         <p class="sub anim d1">Bloques de cuatro años por toma de posesión; Fernández I lidera con 1,437.</p>
@@ -4961,7 +5100,7 @@
     </section>
 
     <!-- 22 · 44 de cada 100 muertes ocurrieron con Leonel Fernández -->
-    <section class="slide" data-key="l" data-title="44 de cada 100 muertes ocurrieron con Leonel Fernández">
+    <section class="slide" id="slide-22" data-key="l" data-title="44 de cada 100 muertes ocurrieron con Leonel Fernández">
       <div class="stage stage--data">
         <h2 class="title anim"><span class="accent">44 de cada 100 muertes</span> ocurrieron con Leonel Fernández.</h2>
         <p class="sub anim d1">Reparto de las 6,340 muertes entre los cuatro presidentes.</p>
@@ -4998,7 +5137,7 @@
     </section>
 
     <!-- 23 · Promedios por gestión -->
-    <section class="slide" data-key="r" data-title="Promedios por gestión">
+    <section class="slide" id="slide-23" data-key="r" data-title="Promedios por gestión">
       <div class="stage stage--data">
         <h2 class="title anim">El promedio reciente <span class="accent">igualó al de Medina</span>.</h2>
         <p class="sub anim d1">Muertes por año completo; excluye transiciones. 2021–2025 son cinco años.</p>
@@ -5024,7 +5163,7 @@
     </section>
 
     <!-- 24 · Los siete tramos suman 6,340 muertes -->
-    <section class="slide" data-key="y" data-title="Los siete tramos suman 6,340 muertes">
+    <section class="slide" id="slide-24" data-key="y" data-title="Los siete tramos suman 6,340 muertes">
       <div class="stage stage--data">
         <h2 class="title anim">Los siete tramos suman <span class="accent">6,340 muertes</span>.</h2>
         <p class="sub anim d1">Siete tramos, de 2000 a 2026; el total cierra en 6,340.</p>
@@ -5075,7 +5214,7 @@
     </section>
 
     <!-- 25 · Fechas que cambian la lectura -->
-    <section class="slide" data-key="u" data-title="Fechas que cambian la lectura">
+    <section class="slide" id="slide-25" data-key="u" data-title="Fechas que cambian la lectura">
       <div class="stage stage--data">
         <h2 class="title anim">Cinco fechas <span class="accent">cambian la lectura</span>.</h2>
         <div class="chart-wrap anim d1">
@@ -5109,7 +5248,7 @@
     </section>
 
     <!-- 26 · ¿La fuerza letal reduce la delincuencia? -->
-    <section class="slide" data-key="q" data-title="¿La fuerza letal reduce la delincuencia?">
+    <section class="slide" id="slide-26" data-key="q" data-title="¿La fuerza letal reduce la delincuencia?">
       <div class="stage stage--data">
         <h2 class="title anim">¿La fuerza letal <span class="accent">reduce la delincuencia</span>?</h2>
         <p class="sub anim d1">Sin disuasión ni confianza: focalizar reduce la delincuencia; la fuerza letal, no.</p>
@@ -5135,7 +5274,7 @@
     </section>
 
     <!-- 27 · Límites del dato -->
-    <section class="slide stmt--loose slide--stmt" data-key="i" data-title="Límites del dato">
+    <section class="slide stmt--loose slide--stmt" id="slide-27" data-key="i" data-title="Límites del dato">
       <div class="stmt">
         <div class="stmt-lines anim">
           <span>El número no dice</span>
@@ -5147,7 +5286,7 @@
     </section>
 
     <!-- 28 · Pena de muerte y ejecuciones sin juicio -->
-    <section class="slide" data-key="d" data-title="Pena de muerte y ejecuciones sin juicio">
+    <section class="slide" id="slide-28" data-key="d" data-title="Pena de muerte y ejecuciones sin juicio">
       <div class="stage stage--data">
         <h2 class="title anim">No hay pena de muerte. <span class="accent">Tampoco ejecuciones sin juicio.</span></h2>
         <div class="choice-grid anim d1">
@@ -5172,7 +5311,7 @@
     </section>
 
     <!-- 29 · Prescripción -->
-    <section class="slide slide--stmt" data-key="s" data-title="Prescripción">
+    <section class="slide slide--stmt" id="slide-29" data-key="s" data-title="Prescripción">
       <div class="stmt">
         <div class="stmt-lines anim">
           <span>Cifras desagregadas.</span>
@@ -5184,19 +5323,19 @@
     </section>
 
     <!-- 30 · Piensa, verifica, decide -->
-    <section class="slide slide--stmt" data-key="&lt;" data-title="Piensa, verifica, decide">
+    <section class="slide slide--stmt" id="slide-30" data-key="&lt;" data-title="Piensa, verifica, decide">
       <div class="stmt">
         <div class="stmt-lines anim">
           <span>Piensa.</span>
           <span>Verifica.</span>
           <span class="red">Decide.</span>
         </div>
-        <p class="stmt-foot anim d2">Racionalítico · Acción policial RD 2000–20 nov 2026. Cada cifra de este deck se puede rastrear en FUENTES.md.</p>
+        <p class="stmt-foot anim d2">Racionalítico · Acción policial RD 2000–20 nov 2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.</p>
       </div>
     </section>
 
     <!-- 31 · Racionalítico -->
-    <section class="slide" data-key="-" data-title="Racionalítico">
+    <section class="slide" id="slide-31" data-key="-" data-title="Racionalítico">
       <div class="stage">
         <div id="brandLogoSlot" class="brand-closing anim">
           <img class="brand-closing__word brand-closing__word--dark" src="data:image/png;base64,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" alt="Racionalítico" />
@@ -5207,7 +5346,7 @@
     </section>
 
     <!-- 32 · Fuentes -->
-    <section class="slide" data-key="=" data-title="Fuentes">
+    <section class="slide" id="slide-32" data-key="=" data-title="Fuentes">
       <div class="stage stage--data">
         <h2 class="title anim">Fuentes y método</h2>
         <div class="split anim d1" style="text-align: left; max-width: 1180px; margin-top: 16px; align-items: start; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px;">
@@ -5284,7 +5423,7 @@
             </div>
           </div>
         </div>
-        <p class="footnote anim d2">Todas las fuentes en la descripción.</p>
+        <p class="footnote anim d2">Todas las fuentes en el archivo de fuentes. · <a href="../../fuentes/005-muertes-accion-policial-rd/">Ver el archivo de fuentes</a></p>
       </div>
     </section>
 
@@ -5334,6 +5473,8 @@
     let hideTimer = null;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobileReader = window.matchMedia('(max-width: 860px)');
+    let scrollLockUntil = 0;
 
     // SMIL (la figura que recorre la línea de gasolina) no arranca solo:
     // se dispara cuando la lámina se activa, para que el recorrido se vea.
@@ -5626,8 +5767,7 @@
     });
     const dots = Array.from(document.querySelectorAll('.dot'));
 
-    function goTo(idx) {
-      if (idx < 0 || idx >= slides.length) return;
+    function applySlide(idx) {
       slides[current].classList.remove('active');
       dots[current].classList.remove('active');
       current = idx;
@@ -5641,7 +5781,49 @@
       runCountUps(slides[current]);
       startLineTrace(slides[current]);
       startCircleTour(slides[current]);
+      try {
+        history.replaceState(null, '', `#slide-${current + 1}`);
+      } catch (err) { /* file:// o navegador sin historial */ }
     }
+
+    function goTo(idx, { scroll = true } = {}) {
+      if (idx < 0 || idx >= slides.length) return;
+      applySlide(idx);
+      if (scroll && mobileReader.matches) {
+        // En lectura móvil la lámina vive en el flujo del documento:
+        // avanzar es desplazarse, no cambiar una capa absoluta.
+        scrollLockUntil = Date.now() + 700;
+        slides[current].scrollIntoView({
+          behavior: reduceMotion ? 'auto' : 'smooth',
+          block: 'start',
+        });
+      }
+    }
+
+    // Lectura móvil: al hacer scroll manual, la lámina que cruza el topbar
+    // pasa a ser la activa. Así el contador, el tema de fondo y los bucles
+    // siguen a lo que el lector tiene delante.
+    let scrollTick = false;
+    window.addEventListener('scroll', () => {
+      if (!mobileReader.matches || scrollTick) return;
+      scrollTick = true;
+      requestAnimationFrame(() => {
+        scrollTick = false;
+        if (Date.now() < scrollLockUntil) return;
+        let best = current;
+        let bestDistance = Infinity;
+        slides.forEach((slide, index) => {
+          const rect = slide.getBoundingClientRect();
+          if (rect.bottom <= 72 || rect.top >= window.innerHeight) return;
+          const distance = Math.abs(rect.top - 72);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = index;
+          }
+        });
+        if (best !== current) applySlide(best);
+      });
+    }, { passive: true });
 
     function revealUI() {
       document.body.classList.add('show-ui');
@@ -5723,6 +5905,12 @@
     let touchReady = false;
     document.addEventListener('touchstart', (e) => {
       touchReady = e.touches.length === 1 && !modal.classList.contains('active');
+      // Las tablas y los gráficos anchos se recorren en horizontal: si el
+      // gesto empieza ahí, no se interpreta como cambio de lámina.
+      if (touchReady && mobileReader.matches && e.target.closest &&
+          e.target.closest('.table-scroll, .chart-wrap')) {
+        touchReady = false;
+      }
       if (!touchReady) return;
       touchX = e.touches[0].clientX;
       touchY = e.touches[0].clientY;
@@ -5748,10 +5936,27 @@
       goTo(current + (dx < 0 ? 1 : -1));
     }, { passive: true });
 
+    // En lectura móvil, las tablas anchas se desplazan dentro de su propio
+    // contenedor: ninguna tabla obliga al documento a crecer a lo ancho.
+    function wrapWideTables() {
+      if (!mobileReader.matches) return;
+      document.querySelectorAll('table.data-table').forEach((table) => {
+        if (table.parentElement && table.parentElement.classList.contains('table-scroll')) return;
+        const wrap = document.createElement('div');
+        wrap.className = 'table-scroll';
+        table.parentNode.insertBefore(wrap, table);
+        wrap.appendChild(table);
+      });
+    }
+    wrapWideTables();
+    if (mobileReader.addEventListener) mobileReader.addEventListener('change', wrapWideTables);
+
     // Estado inicial limpio: si alguna lámina quedó con `active` en el HTML,
-    // se apaga antes de abrir la portada. Evita que el cierre se superponga.
+    // se apaga antes de abrir. Un hash `#slide-N` abre esa lámina; el resto,
+    // la portada. Así el archivo de fuentes puede enlazar una cifra concreta.
     slides.forEach((s) => s.classList.remove('active'));
-    goTo(0);
+    const hashSlide = /^#slide-(\d+)$/.exec(window.location.hash);
+    goTo(hashSlide ? Math.min(slides.length - 1, Math.max(0, Number(hashSlide[1]) - 1)) : 0);
   </script>
 </body>
 </html>

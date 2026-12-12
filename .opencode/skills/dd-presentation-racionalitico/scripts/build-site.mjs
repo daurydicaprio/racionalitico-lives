@@ -10,9 +10,10 @@
  * el directorio de salida; no genera miniaturas durante el build.
  */
 
-import { copyFileSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { listDecks } from './lib/decks.mjs';
+import { buildSources } from './lib/sources.mjs';
 import { attr, esc, projectRoot, rel } from './lib/util.mjs';
 
 const STATUS = {
@@ -61,7 +62,7 @@ function statusKey(meta) {
   return /^[a-z-]+$/.test(status) ? status : 'draft';
 }
 
-function card(deck, { feature = false, hasThumb = false } = {}) {
+function card(deck, { feature = false, hasThumb = false, archive = null } = {}) {
   const meta = deck.meta || {};
   const title = deckTitle(deck);
   const href = `decks/${deck.folder}/${basename(deck.htmlFile)}`;
@@ -76,6 +77,11 @@ function card(deck, { feature = false, hasThumb = false } = {}) {
     : `<span class="deck-fallback" aria-hidden="true">${esc(deck.number)}</span>`;
   const dateLabel = emissionDate(meta);
   const ariaLabel = `${title}. ${statusLabel}${dateLabel ? `. ${dateLabel}` : ''}. Se abre en una pestaña nueva.`;
+  const sources = archive
+    ? `<div class="deck-links">
+      <a class="deck-sources" href="fuentes/${attr(deck.folder)}/">Fuentes · ${esc(archive.count)}</a>
+    </div>`
+    : '';
 
   return `<article class="${classes}">
   <a class="deck-link" href="${attr(href)}" target="_blank" rel="noopener" aria-label="${attr(ariaLabel)}">
@@ -91,6 +97,7 @@ function card(deck, { feature = false, hasThumb = false } = {}) {
     ${dateLabel ? `<p class="deck-date">${esc(dateLabel)}</p>` : ''}
     <h3 class="sr-only">${esc(title)}</h3>
   </a>
+  ${sources}
 </article>`;
 }
 
@@ -103,6 +110,19 @@ function main() {
   const siteThumbsDir = join(opts.out, 'assets', 'thumbs');
 
   mkdirSync(opts.out, { recursive: true });
+  // Limpieza de salidas viejas: `public/` no se versiona y el sitio solo debe
+  // contener lo que este build genera.
+  for (const stale of ['debug.html']) {
+    rmSync(join(opts.out, stale), { force: true });
+  }
+  rmSync(join(opts.out, 'fuentes'), { recursive: true, force: true });
+  const publicDecksDir = join(opts.out, 'decks');
+  if (existsSync(publicDecksDir)) {
+    const current = new Set(visibleDecks.map((deck) => deck.folder));
+    for (const name of readdirSync(publicDecksDir)) {
+      if (!current.has(name)) rmSync(join(publicDecksDir, name), { recursive: true, force: true });
+    }
+  }
   mkdirSync(join(opts.out, 'assets', 'brand'), { recursive: true });
   mkdirSync(siteThumbsDir, { recursive: true });
 
@@ -142,11 +162,23 @@ function main() {
   const reviewDecks = orderedDecks.filter(
     (deck) => !['published', 'ready'].includes(statusKey(deck.meta))
   );
+  const archive = buildSources({ decks: visibleDecks, outDir: opts.out });
   const readyCards = readyDecks
-    .map((deck) => card(deck, { feature: true, hasThumb: hasThumb.get(deck.folder) }))
+    .map((deck) =>
+      card(deck, {
+        feature: true,
+        hasThumb: hasThumb.get(deck.folder),
+        archive: archive.get(deck.folder),
+      })
+    )
     .join('\n');
   const reviewCards = reviewDecks
-    .map((deck) => card(deck, { hasThumb: hasThumb.get(deck.folder) }))
+    .map((deck) =>
+      card(deck, {
+        hasThumb: hasThumb.get(deck.folder),
+        archive: archive.get(deck.folder),
+      })
+    )
     .join('\n');
 
   const siteUrl = 'https://racionalitico.daurydicaprio.com';
@@ -657,6 +689,22 @@ function main() {
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
   }
+  .deck-links {
+    display: flex;
+    justify-content: flex-end;
+    padding: 2px 8px 6px;
+  }
+  .deck-sources {
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 600;
+    text-decoration: none;
+    text-underline-offset: 3px;
+  }
+  .deck-sources:hover {
+    color: var(--accent-text);
+    text-decoration: underline;
+  }
 
   .deck-card--feature .deck-thumb {
     aspect-ratio: auto;
@@ -807,6 +855,7 @@ function main() {
     </a>
     <nav class="nav" aria-label="Navegación principal">
       <a href="#decks">Ver datos</a>
+      <a href="fuentes/">Fuentes</a>
     </nav>
   </div>
 </header>
@@ -961,6 +1010,7 @@ ${reviewCards}
     <p class="footer-statement">Datos, contexto y fuentes para entender República Dominicana.</p>
     <div class="footer-right">
       <div class="footer-links">
+        <a href="fuentes/">Fuentes</a>
         <a href="https://github.com/daurydicaprio/racionalitico-lives">GitHub</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">

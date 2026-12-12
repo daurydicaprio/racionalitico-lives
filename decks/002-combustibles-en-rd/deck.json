@@ -6,7 +6,7 @@
   "subtitle": "Del crudo al galón: qué cuesta, cuánto se subsidia y quién lo paga.",
   "lang": "es",
   "theme": "dark",
-  "footer": "Fuentes oficiales y cálculos en la última lámina.",
+  "footer": "Fuentes oficiales y cálculos en el archivo de fuentes.",
   "meta": {
     "author": "Racionalítico",
     "period": "2019–2026",
@@ -2170,7 +2170,7 @@
       "visual": "Statement a sangre; última línea en rojo.",
       "animation": "Entrada de las tres líneas.",
       "source": [],
-      "footnote": "Racionalítico · Combustibles RD 2019–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
+      "footnote": "Racionalítico · Combustibles RD 2019–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.",
       "notes": "No cambiar el orden ni la última línea.",
       "copy": {
         "lines": [
@@ -2208,7 +2208,7 @@
       "visual": "Dos columnas de fuentes generadas desde deck.json → sources.",
       "animation": "Entrada estándar.",
       "source": [],
-      "footnote": "Todas las fuentes y cálculos están en FUENTES.md.",
+      "footnote": "Todas las fuentes y cálculos están en el archivo de fuentes.",
       "notes": "",
       "copy": {
         "title": "Fuentes oficiales",

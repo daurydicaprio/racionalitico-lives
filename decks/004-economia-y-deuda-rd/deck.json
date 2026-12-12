@@ -6,7 +6,7 @@
   "subtitle": "¿Quién se endeudó más? Datos consolidados, contexto macroeconómico y veredicto objetivo al cierre de oct.–nov. 2026.",
   "lang": "es",
   "theme": "dark",
-  "footer": "Todas las fuentes en la descripción.",
+  "footer": "Todas las fuentes en el archivo de fuentes.",
   "meta": {
     "author": "Racionalítico",
     "period": "2000–2026",
@@ -1144,7 +1144,7 @@
       "visual": "Statement a sangre; última línea en rojo.",
       "animation": "Entrada de las tres líneas.",
       "source": [],
-      "footnote": "Racionalítico · Economía y Deuda RD 2000–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
+      "footnote": "Racionalítico · Economía y Deuda RD 2000–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.",
       "notes": "No cambiar el orden ni la última línea.",
       "copy": {
         "lines": [

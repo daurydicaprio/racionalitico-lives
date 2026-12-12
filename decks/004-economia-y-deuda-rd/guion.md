@@ -358,7 +358,7 @@
 - **Visual:** Statement a sangre; última línea en rojo.
 - **Animación:** Entrada de las tres líneas.
 - **Fuente:** —
-- **Footnote:** Racionalítico · Economía y Deuda RD 2000–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.
+- **Footnote:** Racionalítico · Economía y Deuda RD 2000–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.
 - **Notas:** No cambiar el orden ni la última línea.
 
 ## Acto · Veredicto y cierre

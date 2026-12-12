@@ -6,7 +6,7 @@
   "subtitle": "Del 4% prometido a la huelga que secuestra el aula: gasto, aprendizaje y responsabilidad.",
   "lang": "es",
   "theme": "dark",
-  "footer": "Cifras oficiales. Cortes por lámina. Fuentes en la última lámina.",
+  "footer": "Cifras oficiales. Cortes por lámina. Fuentes en el archivo de fuentes.",
   "meta": {
     "author": "Racionalítico",
     "period": "2025–2026",
@@ -2071,7 +2071,7 @@
       "visual": "Statement a sangre; última línea en rojo.",
       "animation": "Entrada de las tres líneas.",
       "source": [],
-      "footnote": "Racionalítico · El costo real del estudiante público 2025–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
+      "footnote": "Racionalítico · El costo real del estudiante público 2025–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.",
       "notes": "No cambiar el orden ni la última línea.",
       "copy": {
         "lines": [
@@ -2108,7 +2108,7 @@
       "data": "25 fichas: Ley 99-25, DIGEPRES, MINERD, OCDE/PISA, BCRD, EDUCA, Fenapmaes y prensa regional.",
       "visual": "Tres columnas generadas desde sources.",
       "animation": "Entrada estándar.",
-      "footnote": "URL exactas y notas metodológicas en FUENTES.md · Acceso: 2 de diciembre de 2026.",
+      "footnote": "URL exactas y notas metodológicas en el archivo de fuentes · Acceso: 2 de diciembre de 2026.",
       "notes": "Cada cifra del deck tiene institución, corte y unidad. Las URL exactas y las notas metodológicas están en FUENTES.md. Si un dato no se puede rastrear, no se usa.",
       "copy": {
         "title": "Fuentes oficiales",

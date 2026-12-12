@@ -6,7 +6,7 @@
   "subtitle": "6,340 muertes acumuladas entre 2000 y el 20 de noviembre de 2026; 284 solo en 2026. Serie auditada, contexto de la delincuencia 2016–2026, evidencia sobre disuasión y fuentes rastreables.",
   "lang": "es",
   "theme": "dark",
-  "footer": "Todas las fuentes en la descripción.",
+  "footer": "Todas las fuentes en el archivo de fuentes.",
   "meta": {
     "author": "Racionalítico",
     "period": "2000–20 nov 2026",
@@ -1940,7 +1940,7 @@
       "visual": "Statement a sangre; última línea en rojo.",
       "animation": "Entrada de las tres líneas.",
       "source": [],
-      "footnote": "Racionalítico · Acción policial RD 2000–20 nov 2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
+      "footnote": "Racionalítico · Acción policial RD 2000–20 nov 2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.",
       "notes": "No cambiar el orden ni la última línea.",
       "copy": {
         "lines": [
@@ -1978,7 +1978,7 @@
       "visual": "Dos columnas generadas desde sources.",
       "animation": "Entrada estándar.",
       "source": [],
-      "footnote": "Todas las fuentes en la descripción.",
+      "footnote": "Todas las fuentes en el archivo de fuentes.",
       "notes": "",
       "copy": {
         "title": "Fuentes y método"

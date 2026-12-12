@@ -570,7 +570,7 @@
 - **Visual:** Statement a sangre; última línea en rojo.
 - **Animación:** Entrada de las tres líneas.
 - **Fuente:** —
-- **Footnote:** Racionalítico · El costo real del estudiante público 2025–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.
+- **Footnote:** Racionalítico · El costo real del estudiante público 2025–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.
 - **Notas:** No cambiar el orden ni la última línea.
 
 ## Acto · Decisión y cierre
@@ -595,7 +595,7 @@
 - **Visual:** Tres columnas generadas desde sources.
 - **Animación:** Entrada estándar.
 - **Fuente:** —
-- **Footnote:** URL exactas y notas metodológicas en FUENTES.md · Acceso: 2 de diciembre de 2026.
+- **Footnote:** URL exactas y notas metodológicas en el archivo de fuentes · Acceso: 2 de diciembre de 2026.
 - **Notas:** Cada cifra del deck tiene institución, corte y unidad. Las URL exactas y las notas metodológicas están en FUENTES.md. Si un dato no se puede rastrear, no se usa.
 
 ## Reglas de presentación

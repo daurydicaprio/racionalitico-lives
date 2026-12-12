@@ -1,6 +1,6 @@
 # Fuentes — Sector Eléctrico RD (2019–2026)
 
-Documento de respaldo del deck `racionalitico-electrico.html`.
+Documento de respaldo del deck `racionalitico-sector-electrico.html`.
 Cada dato publicado en las láminas debe poder rastrearse hasta aquí.
 
 **Criterios**
