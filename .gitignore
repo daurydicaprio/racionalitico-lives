@@ -13,6 +13,9 @@ decks/*/data/raw/
 # Sitio generado para Cloudflare Pages
 public/
 
+# Estado local de Wrangler
+.wrangler/
+
 # Sistema y editores
 .DS_Store
 Thumbs.db
