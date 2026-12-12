@@ -1244,3 +1244,33 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `scripts/lib/shell.mjs`; `scripts/lib/renderers.mjs`;
   `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
   `docs/replicar-indice.md`; `docs/publicacion.md`; esta bitácora.
+
+## 2026-12-12 — La fuente también se mantiene al día
+
+- **Decks:** todos los que declaren `sources[]` o tengan `FUENTES.md`.
+- **Cambio:** nace `npm run sources:audit [deck] [--urls] [--strict]`.
+  Sin red revisa estructura, láminas fuera de rango, campos faltantes, fechas de
+  acceso viejas, fuentes sin uso y `nextReview` vencido. Con `--urls` comprueba
+  cada URL única y separa enlace muerto (error) de portal que bloquea clientes
+  automáticos, tiempo de espera o redirección (aviso). Los chips de lámina se
+  derivan de `slide.source`; `slides[]` solo fuerza o añade láminas. Una fuente
+  impresa sin URL declara `format: "print"`. `deck:issue` fija `nextReview` a 90
+  días.
+- **Motivo:** el archivo no se mantiene solo con láminas correctas. Un enlace
+  muerto o una fecha de acceso de hace un año rompe la credibilidad igual que
+  una cifra sin corte. El mantenimiento tenía que ser un comando, no una
+  intención.
+- **Regla:** ninguna edición de fuentes termina sin `sources:audit`; antes de
+  emitir se ejecuta con `--urls`. Una URL muerta se sustituye por la fuente
+  primaria, se anota la diferencia si la cifra cambió y se actualiza `accessed`.
+  Se enlaza la ficha estable del documento, no un catálogo heredado.
+- **Consecuencia:** el archivo público muestra «Formato: Impreso» cuando
+  corresponde y cada chip refleja la lámina real; el JSON regenerado ya no
+  puede quedar desfasado de `slide.source`. La revisión trimestral queda
+  agendada por `nextReview` y `decks:due`.
+- **Archivos:** `scripts/sources-audit.mjs`; `scripts/deck-issue.mjs`;
+  `scripts/lib/sources.mjs`; `references/deck.schema.json`;
+  `references/fuentes-template.md`; `SKILL.md`;
+  `investigacion-fuentes/SKILL.md`; `AGENTS.md`;
+  `docs/ciclo-de-vida.md`; `docs/replicar-indice.md`;
+  `docs/publicacion.md`; esta bitácora.

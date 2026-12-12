@@ -122,6 +122,8 @@ GitHub; Cloudflare Pages solo publica el sitio navegable.
 - [ ] `npm run deck:all` sin errores.
 - [ ] `npm run title:audit` sin hallazgos.
 - [ ] `npm run legibility:audit -- --all --include-svg` en 0.
+- [ ] `npm run sources:audit -- --strict` sin errores ni avisos; con `--urls`,
+      sin enlaces muertos.
 - [ ] `npm run deck:qa -- <deck> --no-shots` sin overflow en ambos viewports.
 - [ ] `npm run thumbs:build -- <deck> --force` si cambió la portada.
 - [ ] `npm run site:build` genera el índice en `public/` y copia las miniaturas.
