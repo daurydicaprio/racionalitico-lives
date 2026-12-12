@@ -66,6 +66,8 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: pan-y;
       background-color: var(--bg);
       color: var(--text);
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -353,6 +355,14 @@
     }
     .data-table tr.row-hi td { background: rgba(229, 36, 33, 0.08); }
     .data-table tr.row-hi td:first-child { color: var(--accent-text); }
+    .data-table tr.row-hi--lead td { background: rgba(229, 36, 33, 0.16); }
+    .data-table--compare .row-note {
+      display: block;
+      font-size: max(0.75rem, 0.86em);
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0;
+    }
 
     /* Tabla de comparación regional: misma factura, distinto país. */
     .data-table--compare { margin-top: 16px; }
@@ -373,6 +383,11 @@
       font-weight: 600;
       opacity: 0.6;
     }
+    /* La tabla regional tiene 16 filas: a 1920×1080 también necesita aire
+       para que el titular no invada el topbar. */
+    .slide--region .data-table--compare th { padding: 6px 12px; }
+    .slide--region .data-table--compare td { padding: 6px 12px; }
+    .slide--region .data-table--compare .row-note { display: inline; margin-left: 6px; }
 
     /* Contexto metodológico: tres matices, cifra grande y una línea. */
     .context-grid {
@@ -1965,6 +1980,20 @@
       align-items: start;
     }
 
+    /* La tabla regional suma 16 filas: compactar antes que el resto del deck
+       para que titular, resumen y footnote quepan desde 768 hasta 920 px. */
+    @media (max-height: 920px) {
+      .slide--region .ed-title { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
+      .slide--region .ed-head { margin-bottom: 8px; }
+      .slide--region .ed-context { max-width: none; margin-top: 7px; font-size: 0.86rem; }
+      .slide--region .data-table--compare { margin-top: 8px; }
+      .slide--region .data-table--compare th { padding: 3px 8px; }
+      .slide--region .data-table--compare td { padding: 3px 8px; font-size: 0.8rem; line-height: 1.18; }
+      .slide--region .data-table--compare .row-note { display: inline; margin-left: 6px; font-size: 0.75rem; }
+      .slide--region .ed-insight { margin-top: 7px; padding: 7px 12px; font-size: 0.86rem; line-height: 1.3; }
+      .slide--region .ed-foot { margin-top: 6px; font-size: 0.68rem; line-height: 1.3; }
+    }
+
     /* Pantallas bajas (1366×768): las tablas densas deben dejar aire al pie */
     @media (max-height: 820px) {
       .data-table { margin-top: 12px; }
@@ -2427,6 +2456,132 @@
       color: var(--muted);
       line-height: 1.5;
     }
+    /* Punta Cana: factura privada frente al sistema estatal */
+    .pcy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: clamp(18px, 2.6vw, 34px);
+      align-items: stretch;
+      width: 100%;
+      margin-top: clamp(12px, 2vh, 20px);
+    }
+    .pcy-card {
+      background: var(--surface);
+      border-radius: 14px;
+      padding: clamp(16px, 1.8vw, 24px);
+      text-align: left;
+    }
+    .pcy-grid > .pcy-card:first-child {
+      display: flex;
+      flex-direction: column;
+    }
+    .pcy-label {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(0.78rem, 0.9vw, 0.85rem);
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .pcy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 14px;
+      margin-top: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(0.82rem, 1vw, 0.92rem);
+      font-weight: 700;
+    }
+    .pcy-row span:last-child {
+      text-align: right;
+      color: var(--muted);
+      font-size: 0.94em;
+    }
+    .pcy-total {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 14px;
+    }
+    .pcy-total b {
+      font-size: clamp(2rem, 3.6vw, 3rem);
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-text);
+    }
+    .pcy-total span {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+      font-weight: 800;
+      color: var(--accent-text);
+      opacity: 0.85;
+    }
+    .pcy-deltas {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .pcy-delta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .pcy-delta b {
+      font-size: clamp(1.02rem, 1.5vw, 1.22rem);
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .pcy-delta span {
+      font-size: clamp(0.78rem, 0.95vw, 0.88rem);
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .pcy-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pcy-why {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 1.8vw, 22px);
+      flex: 1;
+    }
+    .pcy-metric {
+      flex: 0 0 auto;
+      min-width: 4.6em;
+      font-size: clamp(1.45rem, 2.4vw, 2.05rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: var(--accent-text);
+    }
+    .pcy-why b {
+      display: block;
+      font-size: clamp(0.88rem, 1.05vw, 1rem);
+      font-weight: 800;
+    }
+    .pcy-why span {
+      display: block;
+      margin-top: 3px;
+      font-size: clamp(0.78rem, 0.92vw, 0.86rem);
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .pcy-conclusion {
+      margin-top: clamp(12px, 1.8vh, 18px);
+      font-size: clamp(0.95rem, 1.15vw, 1.08rem);
+      line-height: 1.4;
+      color: var(--text-sec);
+    }
+    .pcy-conclusion b { color: var(--text); font-weight: 900; }
     /* Tramos tarifarios y ejemplos de factura */
     .tier-cols {
       display: grid;
@@ -3089,6 +3244,7 @@
     }
     .rc-legend-swatch--accent { background: var(--accent); }
     .rc-legend-swatch--muted { background: var(--muted); }
+    .rc-legend-swatch--faint { background: var(--border); }
     .rc-legend-swatch--ghost {
       background: transparent; border: 1.5px dashed var(--muted);
     }
@@ -3217,7 +3373,13 @@
     .rc-dot--faint { background: var(--border); }
     .rc-dot--ghost { background: transparent; border: 1.5px solid var(--muted); }
     .rc-dots-grid--waffle { gap: clamp(6px, .8vh, 10px); }
-    .rc-dots-grid--waffle .rc-dot { width: clamp(18px, 2vw, 26px); }
+    .rc-dots-grid--waffle .rc-dot {
+      width: clamp(18px, 2vw, 26px);
+      opacity: 0; transform: scale(.35);
+      transition: opacity .4s ease var(--d, 0s),
+                  transform .4s cubic-bezier(.34, 1.56, .64, 1) var(--d, 0s);
+    }
+    .slide.active .rc-dots-grid--waffle .rc-dot { opacity: 1; transform: scale(1); }
     .rc-dots-foot { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
 
     /* --- Rangos / lollipop / gantt --- */
@@ -3412,6 +3574,13 @@
     .rc-step-detail { margin-top: 6px; font-size: .78rem; line-height: 1.42; color: var(--muted); }
     .rc-step--accent b { color: #FFFFFF; }
     .rc-step--accent .rc-step-detail { color: rgba(255, 255, 255, .82); }
+    .rc-step-big {
+      display: block; margin-bottom: 5px;
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(1.45rem, 2.2vw, 1.9rem); font-weight: 900;
+      letter-spacing: -.04em; line-height: 1; color: var(--text);
+    }
+    .rc-step--accent .rc-step-big { color: #FFFFFF; }
 
     /* --- Cono de crecimiento --- */
     .rc-chart-foot { margin-top: var(--space-2); font-size: .78rem; font-weight: 600; color: var(--muted); }
@@ -3513,7 +3682,8 @@
       .slide .rc-growth-label,
       .slide .rc-edge-label,
       .slide .rc-axis-stem,
-      .slide .rc-axis-label {
+      .slide .rc-axis-label,
+      .slide .rc-dots-grid--waffle .rc-dot {
         transition: none !important;
         clip-path: none !important;
         stroke-dashoffset: 0 !important;
@@ -3905,28 +4075,6 @@
       justify-content: center;
       gap: 12px;
     }
-    .fmi-dots {
-      display: grid;
-      grid-template-columns: repeat(10, 16px);
-      gap: 6px;
-      justify-content: center;
-    }
-    .fmi-dots i {
-      width: 16px;
-      height: 16px;
-      border-radius: 50%;
-      background: var(--border);
-      display: block;
-    }
-    .fmi-dots i.on { background: var(--accent); }
-    .fmi-dots i.on { opacity: 0; transform: scale(0.35); }
-    .slide.active .fmi-dots i.on {
-      animation: fmiDot 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-      animation-delay: calc(var(--i, 0) * 0.035s + 0.25s);
-    }
-    @keyframes fmiDot {
-      to { opacity: 1; transform: scale(1); }
-    }
     .fmi-big {
       font-size: clamp(2.4rem, 4vw, 3.6rem);
       font-weight: 900;
@@ -4071,7 +4219,6 @@
       .diner-claim, .diner-right { animation: none !important; }
       .diner { opacity: 0.38 !important; transform: none !important; transition: none !important; }
       .diner.diner-claim, .diner.diner-right { opacity: 1 !important; }
-      .fmi-dots i.on { opacity: 1 !important; transform: none !important; animation: none !important; }
     }
 
   </style>
@@ -4862,6 +5009,7 @@
     }
 
     document.addEventListener('mousemove', revealUI);
+    document.addEventListener('touchstart', revealUI, { passive: true });
 
     themeBtn.addEventListener('click', () => {
       const h = document.documentElement;
@@ -4922,6 +5070,38 @@
         blackout.classList.remove('active');
       }
     });
+
+    /* Swipe táctil: un dedo, horizontal y corto. No interfiere con taps ni modal. */
+    let touchX = 0;
+    let touchY = 0;
+    let touchAt = 0;
+    let touchReady = false;
+    document.addEventListener('touchstart', (e) => {
+      touchReady = e.touches.length === 1 && !modal.classList.contains('active');
+      if (!touchReady) return;
+      touchX = e.touches[0].clientX;
+      touchY = e.touches[0].clientY;
+      touchAt = Date.now();
+    }, { passive: true });
+    document.addEventListener('touchmove', (e) => {
+      if (!touchReady || e.touches.length !== 1) return;
+      const t = e.touches[0];
+      const dx = t.clientX - touchX;
+      const dy = t.clientY - touchY;
+      if (Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy)) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('touchcancel', () => { touchReady = false; }, { passive: true });
+    document.addEventListener('touchend', (e) => {
+      if (!touchReady) return;
+      touchReady = false;
+      const t = e.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - touchX;
+      const dy = t.clientY - touchY;
+      const dt = Date.now() - touchAt;
+      if (dt > 900 || Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+      goTo(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
 
     // Estado inicial limpio: si alguna lámina quedó con `active` en el HTML,
     // se apaga antes de abrir la portada. Evita que el cierre se superponga.
