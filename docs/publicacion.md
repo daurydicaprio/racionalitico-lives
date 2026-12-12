@@ -15,8 +15,16 @@ public/
 ├── index.html
 ├── assets/brand/
 ├── assets/thumbs/
-└── decks/00X-.../racionalitico-....html
+├── decks/00X-.../racionalitico-....html
+└── fuentes/
+    ├── index.html              # archivo público de fuentes
+    ├── <carpeta>/index.html    # detalle por deck
+    └── <carpeta>.json          # datos de fuentes
 ```
+
+El archivo de fuentes es opcional por proyecto: solo se genera para decks con
+`deck.json → sources[]` o `FUENTES.md`. Si ningún deck trae fuentes, `site:build`
+no crea `public/fuentes/` y los cierres no muestran enlace.
 
 URL canónica:
 
@@ -117,6 +125,9 @@ GitHub; Cloudflare Pages solo publica el sitio navegable.
 - [ ] `npm run deck:qa -- <deck> --no-shots` sin overflow en ambos viewports.
 - [ ] `npm run thumbs:build -- <deck> --force` si cambió la portada.
 - [ ] `npm run site:build` genera el índice en `public/` y copia las miniaturas.
+- [ ] Cada deck con fuentes abre `/fuentes/<carpeta>/` y el JSON descarga.
+- [ ] Los chips «Lámina N» abren el deck en la lámina correcta.
+- [ ] El deck se lee a 500×844 sin scroll horizontal de página.
 - [ ] Los decks abren desde Cloudflare Pages en pestaña nueva.
 - [ ] «← INICIO» vuelve al índice desde cualquier lámina.
 - [ ] No hay PDFs, `.qa/` ni `public/` en git.

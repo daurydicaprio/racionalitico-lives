@@ -153,9 +153,12 @@ Reglas:
 | `.chart-wrap` | bloque | `width: 100%`, `max-width: 1000px`, `margin: 28px auto 0` |
 | `.chart-legend` | grid 3 columnas | `max-width: 1000px`; `.legend-key` + `.legend-desc` |
 
-Responsive: a `max-width: 860px` todos los grids colapsan a 1 columna, el
-`.split-line` pasa a borde superior y se oculta `.hint-inline`. No hay ajuste
-por altura; el deck asume 16:9 de escritorio/proyector.
+Responsive: a `max-width: 860px` el deck deja de ser una lámina fija y pasa
+a **modo lectura**: scroll vertical, una lámina por pantalla como mínimo,
+topbar fijo y dots/atajos ocultos. Los grids colapsan a 1 columna, el
+`.split-line` pasa a borde superior y las tablas y gráficos anchos se recorren
+en horizontal dentro de su propio contenedor. Ver §15. En escritorio no hay
+ajuste por altura; el deck asume 16:9 de proyector.
 
 ## 5. Componentes
 
@@ -1174,7 +1177,7 @@ costo, la barra más larga debe ser la obra más cara. No mezclar ambas.
 ### 6.7 Biblioteca de gráficos generados (`.rc-*`)
 
 Los renderers nuevos usan un bloque CSS propio, `/* RC CHART LIBRARY */`, al
-final de `racionalitico-electrico.html`. Todos consumen tokens de tema
+final de `racionalitico-sector-electrico.html`. Todos consumen tokens de tema
 (`--text`, `--muted`, `--accent`, `--surface`, `--border`, `--bg`) y ninguno fija
 color de marca. Clases principales:
 
@@ -1723,3 +1726,66 @@ términos. Sin ejemplos y sin copy introductorio: solo definición y función.
    funcione igual en producción y en local.
 7. `prefers-reduced-motion` deja el sitio quieto: sin `riseIn`, sin transición
    de la barra y sin hover animado.
+
+## 15. Lectura móvil del deck
+
+Por debajo de `860px` el deck no se encoge: cambia de modo. La composición de
+escritorio queda intacta; el modo lectura vive en un bloque `@media
+(max-width: 860px)` al final del CSS del shell canónico.
+
+### 15.1 Reglas
+
+1. **Flujo vertical.** `html, body` pasan a `height: auto; overflow-y: auto`.
+   `.deck` pierde el alto fijo y cada `.slide` es `position: relative` con
+   `min-height: 100svh`, `height: auto` y `padding: 72px 20px 40px`. La lámina
+   crece si el contenido no cabe; nunca se recorta.
+2. **Una lámina por pantalla como mínimo.** `scrollIntoView` al avanzar con
+   swipe, teclado o hash. El scroll manual actualiza la lámina activa: la que
+   cruza el topbar manda en contador, tema de fondo y animaciones.
+3. **Topbar fijo, chrome mínimo.** El topbar queda visible con fondo
+   translúcido y blur; `#slideCounter` y el botón «Inicio» permanecen. Se
+   ocultan dots, hint-inline y botones que no existen en táctil. El logo baja a
+   18 px y la etiqueta de marca se oculta.
+4. **Swipe sin competir con el scroll.** Un dedo horizontal sigue cambiando de
+   lámina, salvo que el gesto empiece dentro de una tabla o un gráfico ancho:
+   ahí manda el desplazamiento horizontal del contenedor.
+5. **Tablas anchas.** En móvil, `wrapWideTables()` envuelve cada
+   `table.data-table` en `.table-scroll` (`overflow-x: auto`, `touch-action:
+   auto`). La tabla conserva su `min-width` y se recorre; el documento no crece
+   a lo ancho.
+6. **Gráficos anchos.** `.chart-wrap` hace scroll horizontal y su SVG directo
+   mantiene `width: 980px` (`max-width: none`). Así las etiquetas de datos
+   conservan el tamaño efectivo de escritorio; no se encogen hasta ser ruido.
+7. **Tipografía.** Títulos con `clamp`, cuerpo `max(0.92rem, 1rem)`, pies a
+   `0.78rem` (12.5 px a 500 px de ancho) y `0.75rem` a ≤420 px. Nunca por
+   debajo del piso de 12 px.
+8. **Pies absolutos.** `.stmt-foot`, `.truth-foot` y `.stage--data .footnote`
+   dejan de ser absolutos: pasan al flujo con `margin-top`. Sin esto se
+   superponen al remate en las láminas de declaración.
+9. **Animación.** El estado final se fuerza visible (`opacity: 1; transform:
+   none`) y `prefers-reduced-motion` sigue mandando. En lectura no hay entrada
+   por lámina que espere al observador.
+
+### 15.2 Punto de quiebre
+
+- `≤860px`: modo lectura.
+- `≤420px`: menos padding lateral (16 px), pies a 0.75rem y botón «Inicio» más
+  compacto.
+- El escritorio (>860px) no cambia: mismas láminas absolutas, dots y atajos.
+
+### 15.3 Validación
+
+```bash
+# Overflow y capturas con Chromium (mínimo 500 px de ancho en headless)
+chromium --headless=new --window-size=500,844 \
+  --screenshot=/tmp/deck.png "file://…/deck.html#slide-18"
+```
+
+- [ ] `document.documentElement.scrollWidth` ≤ ancho del viewport.
+- [ ] Portada, tesis, método, verdad, noir, tabla, gráfico, regional y cierre
+      revisadas a 500×844.
+- [ ] Hash `#slide-N` abre la lámina correcta y actualiza el contador.
+- [ ] Swipe avanza y retrocede; no dispara al hacer pan en tabla o gráfico.
+- [ ] Claro y oscuro sin solapamientos.
+- [ ] 390×844 y 360×800 validados por emulación o dispositivo; Chromium
+      headless no baja de 500 px.

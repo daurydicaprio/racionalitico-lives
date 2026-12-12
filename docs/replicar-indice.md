@@ -1,9 +1,19 @@
-# Replicar el índice en otro proyecto
+# Replicar la base de Racionalítico
 
-Esta guía sirve para llevar la base del índice de Racionalítico a otro
-proyecto sin arrastrar los decks ni la historia de este repositorio.
+Esta guía sirve para llevar la base de Racionalítico a otro proyecto sin
+arrastrar los decks ni la historia de este repositorio.
 
-Hay dos caminos. Elige uno antes de copiar nada.
+La base tiene cuatro piezas. Elige cuáles activa el destino antes de copiar
+nada:
+
+| Pieza | Qué aporta | ¿Obligatoria? |
+|---|---|---|
+| Índice | Catálogo, hero, método, conceptos y tarjetas | Sí |
+| Generador de decks | `deck.json` → HTML único, guion y validaciones | Si habrá varios decks |
+| Archivo de fuentes | `/fuentes/` público, JSON y anclas por lámina | Opcional |
+| Lectura móvil | El deck se lee en teléfono, sin encoger la letra | Incluida en el shell |
+
+Hay dos caminos según lo que copies. Elige uno antes de empezar.
 
 ## Camino A — Solo la página (recomendado si el destino es pequeño)
 
@@ -77,14 +87,24 @@ Copia la tubería para que el índice se regenere desde `decks/`.
 ```text
 package.json                                  # scripts site:build, deck:all, …
 .opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs
+.opencode/skills/dd-presentation-racionalitico/scripts/build-deck.mjs
+.opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs
 .opencode/skills/dd-presentation-racionalitico/scripts/lib/     # dependencias
+.opencode/skills/dd-presentation-racionalitico/references/      # sistema visual
+decks/<número>-<slug>/deck.json               # uno por deck
 assets/brand/
 assets/thumbs/
 ```
 
+El shell canónico (CSS y JS de las láminas) se lee de
+`decks/001-sector-electrico/racionalitico-sector-electrico.html`. Si el destino
+no conserva ese nombre, ajusta `canonicalPath()` en `lib/util.mjs`. No copies
+`public/`: se regenera.
+
 ### Qué cambiar
 
-1. `siteUrl` en `build-site.mjs` (hoy `https://racionalitico.daurydicaprio.com`).
+1. `siteUrl` en `build-site.mjs` y `SITE_URL` en `lib/sources.mjs` (hoy
+   `https://racionalitico.daurydicaprio.com`).
 2. El enlace de GitHub del pie.
 3. Los tokens `--accent`, `--accent-text`, `--nav-red`, `--hero`, `--hero-glow`,
    `--bg`, `--header` y `--header-h` del bloque `<style>`.
@@ -125,6 +145,110 @@ Abre `public/index.html` y comprueba:
 - [ ] Claro y oscuro conservan contraste.
 - [ ] `prefers-reduced-motion` deja todo quieto.
 - [ ] Cada tarjeta abre su deck y «← INICIO» vuelve a `../../index.html`.
+- [ ] Si el destino activa fuentes, cada tarjeta con fuentes muestra
+      «Fuentes · N» y el enlace abre `/fuentes/<carpeta>/`.
+
+## Módulo opcional — Archivo público de fuentes
+
+El archivo es independiente del deck. Si el proyecto destino no lo activa, no
+se genera nada y ningún cierre muestra enlace.
+
+### Cómo se activa
+
+Un deck tiene fuentes cuando cumple una de estas dos condiciones:
+
+1. **Deck generado:** `deck.json` incluye un arreglo `sources[]`. Cada fuente
+   declara al menos `id`; los campos disponibles son `org`, `title`, `url`,
+   `period`, `cut`, `accessed`, `unit`, `geography`, `formula`, `confidence`
+   (`A`–`D`), `notes` y `slides[]`.
+2. **Deck canónico:** existe `FUENTES.md` junto al HTML. El generador lo
+   parsea, convierte encabezados `##`, tablas, listas, enlaces y las líneas
+   `**Usos en el deck:**` en chips de lámina.
+
+`buildSources()` en `lib/sources.mjs` produce:
+
+```text
+public/fuentes/index.html                 # índice de decks con fuentes
+public/fuentes/<carpeta>/index.html       # detalle del deck
+public/fuentes/<carpeta>.json             # datos para futuras integraciones
+```
+
+Además, `build-site.mjs` añade:
+
+- enlace «Fuentes» en la barra y el pie del índice;
+- «Fuentes · N» en la tarjeta del deck;
+- «Ver el archivo de fuentes» en la lámina de cierre de los decks generados;
+- enlace al archivo en el cierre del deck canónico.
+
+### Cómo se enlaza una fuente con una lámina
+
+Cada lámina tiene `id="slide-N"`. El deck lee `#slide-N` al abrir y actualiza
+el hash al navegar. Una fuente puede enlazar a
+`../../decks/<carpeta>/<archivo>.html#slide-14` y abrir exactamente esa
+lámina.
+
+### Qué cambiar en el destino
+
+1. El dominio si el sitio no es `racionalitico.daurydicaprio.com`; aparece en
+   `siteUrl` (`build-site.mjs`), `SITE_URL` (`lib/sources.mjs`) y el JSON-LD.
+2. Los textos fijos del archivo («De dónde sale cada cifra», «Archivo
+   público», pie).
+3. La paleta y los logos del módulo, que viven en `PAGE_CSS` dentro de
+   `lib/sources.mjs`.
+4. Si el destino no usa `FUENTES.md`, deja solo `sources[]` y elimina el parser
+   Markdown; el resto del módulo sigue igual.
+
+### Verificación del archivo
+
+- [ ] `/fuentes/` lista solo los decks visibles y cada fila abre su detalle.
+- [ ] El detalle muestra organización, título, período, corte, acceso, unidad,
+      geografía, confianza, fórmula y notas cuando existan.
+- [ ] Las tablas de `FUENTES.md` se renderizan y hacen scroll sin romper el
+      ancho de la página.
+- [ ] Los enlaces externos abren el documento original y los `<https://…>` se
+      convierten en enlaces.
+- [ ] Cada sección del 001 tiene ancla y el índice lateral navega a ella.
+- [ ] Los chips «Lámina N» abren el deck en esa lámina.
+- [ ] El JSON del deck existe y declara `source` y su arreglo de fuentes o
+      secciones.
+- [ ] Un deck sin `sources[]` ni `FUENTES.md` no genera página ni muestra
+      enlace.
+
+## Módulo incluido — Lectura móvil
+
+El modo lectura vive en el shell canónico y se hereda a todos los decks
+generados. No hay que copiar nada aparte.
+
+### Comportamiento
+
+- Punto de quiebre: `max-width: 860px`.
+- Scroll vertical; cada lámina mide al menos `100svh` y crece si hace falta.
+- Topbar fijo con «Inicio» y contador; dots, hint-inline y atajos ocultos.
+- Swipe horizontal para avanzar; el scroll manual actualiza la lámina activa.
+- Tablas anchas y gráficos anchos hacen scroll horizontal dentro de su
+  contenedor; el documento nunca crece a lo ancho.
+- Pies absolutos pasan al flujo; el piso de 12 px se mantiene.
+- `prefers-reduced-motion` deja todo quieto.
+
+### Qué cambiar en el destino
+
+- Si el proyecto no usa el shell canónico, copia el bloque
+  `@media (max-width: 860px)` completo y las funciones `goTo`, `applySlide`,
+  `wrapWideTables` y el lector de scroll del JS.
+- Ajusta el `860px` solo si la tipografía o el logo del destino lo exigen;
+  entonces vuelve a validar todas las láminas.
+- Si el destino no tiene tablas ni gráficos anchos, el bloque sigue siendo
+  inofensivo: no encuentra nada que envolver.
+
+### Verificación móvil
+
+- [ ] Portada, tesis, método, verdad, noir, tabla, gráfico, regional y cierre a
+      500×844, claro y oscuro.
+- [ ] `document.documentElement.scrollWidth` no supera el viewport.
+- [ ] Una tabla ancha se recorre sin mover la lámina.
+- [ ] Un gráfico ancho conserva etiquetas legibles y se recorre.
+- [ ] Swipe avanza y retrocede; el hash `#slide-N` abre la lámina correcta.
+- [ ] 390×844 y 360×800 por emulación o dispositivo real.
 
 ## Despliegue
 

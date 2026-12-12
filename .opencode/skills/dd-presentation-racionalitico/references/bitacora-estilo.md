@@ -1176,3 +1176,45 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
   `guion.md`; `deck.json`; `references/deck-map.md`; `references/design-system.md`
   §5.45; esta bitácora.
+
+## 2026-12-12 — El archivo de fuentes sale del deck
+
+- **Decks:** todos los que declaren `sources[]` o tengan `FUENTES.md`.
+- **Cambio:** `site:build` genera `/fuentes/`, `/fuentes/<carpeta>/` y un JSON
+  por deck. El 001 se renderiza desde `FUENTES.md`; 002–007 desde
+  `deck.json → sources[]`. El índice, la tarjeta del deck y la lámina de
+  cierre enlazan al archivo; las footnotes dejan de decir «descripción» o
+  `FUENTES.md`.
+- **Motivo:** una cifra debe poder verificarse desde la web sin abrir el deck
+  ni depender de la descripción del video. El archivo también es la base para
+  enlazar una fuente con una lámina (`#slide-N`).
+- **Regla:** las fuentes son un módulo opcional. Si el proyecto no trae
+  `sources[]` ni `FUENTES.md`, no se genera `/fuentes/` y ningún cierre muestra
+  enlace. El archivo no inventa campos: muestra solo lo declarado.
+- **Consecuencia:** cada lámina lleva `id="slide-N"`; el deck lee el hash al
+  abrir y lo actualiza al navegar. Los enlaces `<https://…>` de `FUENTES.md`
+  se convierten en enlaces reales.
+- **Archivos:** `scripts/lib/sources.mjs`; `scripts/build-site.mjs`;
+  `scripts/lib/renderers.mjs`; `decks/001-sector-electrico/FUENTES.md`;
+  `decks/*/deck.json`; `docs/replicar-indice.md`; `docs/publicacion.md`; esta
+  bitácora.
+
+## 2026-12-12 — Lectura móvil sin encoger la letra
+
+- **Decks:** todos los generados desde el shell del 001.
+- **Cambio:** por debajo de `860px` el deck pasa a scroll vertical: cada lámina
+  mide al menos `100svh`, el topbar queda fijo, dots y atajos se ocultan y el
+  swipe avanza entre láminas. Tablas y gráficos anchos se recorren en
+  horizontal dentro de su contenedor; los pies absolutos pasan al flujo.
+- **Motivo:** el deck se comparte por enlace y se abre en teléfono. Encoger la
+  composición de escritorio dejaba etiquetas de 6–8 px y textos superpuestos.
+- **Regla:** el piso de 12 px no se relaja en móvil. Si el ancho obliga a
+  elegir entre encoger la letra o desplazar el contenido, se desplaza. La
+  composición de escritorio no cambia.
+- **Consecuencia:** los gráficos conservan 980 px de ancho efectivo en móvil;
+  las tablas se envuelven en `.table-scroll`; el swipe ignora los gestos que
+  empiezan en una tabla o un gráfico. Validado a 500×844 (Chromium headless no
+  baja de 500 px); 390×844 y 360×800 quedan para emulación o dispositivo.
+- **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `references/legibilidad.md`; `references/design-system.md` §15;
+  `docs/replicar-indice.md`; esta bitácora.

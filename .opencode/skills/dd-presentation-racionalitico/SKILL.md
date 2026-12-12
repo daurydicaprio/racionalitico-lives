@@ -290,7 +290,9 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     excepciones son las fuentes al pie y el chrome de navegación. Si no cabe,
     se acorta la etiqueta, se elimina una columna o se cambia el gráfico; nunca
     se reduce la letra. Mide con `npm run legibility:audit -- <deck>` y lee
-    `references/legibilidad.md`.
+    `references/legibilidad.md`. En lectura móvil el piso se mantiene: tablas y
+    gráficos anchos se recorren en horizontal, no se encogen (`design-system.md`
+    §15).
 25. **La skill evoluciona con cada corrección.** Ninguna edición termina en el
     HTML: si el cambio enseña una regla nueva (un tamaño, una etiqueta que
     sobra, un patrón de tabla, un gráfico que no funciona), actualiza

@@ -17,6 +17,7 @@ racionalitico-lives/
 │   ├── shared/
 │   └── thumbs/
 ├── decks/
+│   ├── 000-sistema/
 │   ├── 001-sector-electrico/
 │   ├── 002-combustibles-en-rd/
 │   ├── 003-costo-estudiante-rd/

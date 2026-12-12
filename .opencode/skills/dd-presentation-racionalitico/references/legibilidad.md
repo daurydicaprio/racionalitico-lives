@@ -77,7 +77,28 @@ está calibrado. Si el texto no se lee sin acercarse, no es texto: es ruido.
   `npm run legibility:audit -- 002 --include-svg`. `--strict` hace lo mismo y
   además falla el comando si hay cualquier hallazgo: úsalo en CI.
 
-## Fusiones y láminas absorbidas
+## Lectura móvil
+
+El deck conserva la composición de escritorio y, por debajo de `860px`, pasa a
+lectura vertical. El piso de 12 px no se relaja en móvil: si el ancho obliga a
+elegir entre encoger la letra o desplazar el contenido, se desplaza.
+
+- Una lámina por pantalla como mínimo; el documento hace scroll vertical.
+- Tablas anchas: `.table-scroll` con `overflow-x: auto` y `touch-action: auto`.
+  La tabla conserva su ancho de lectura y se recorre; el body no crece.
+- Gráficos anchos: `.chart-wrap` hace scroll horizontal y el SVG directo mide
+  980 px de ancho efectivo. No se deja que el `viewBox` encoja las etiquetas
+  hasta 6–8 px.
+- El swipe de lámina se desactiva cuando el gesto empieza en una tabla o un
+  gráfico: ese gesto pertenece al contenedor.
+- Pies absolutos (`.stmt-foot`, `.truth-foot`, `.stage--data .footnote`) pasan
+  al flujo para no superponerse al remate.
+- Validación mínima: 500×844 en Chromium headless (no baja de 500 px), sin
+  `scrollWidth` mayor que el viewport; 390×844 y 360×800 por emulación o
+  dispositivo real. Revisar portada, tesis, método, verdad, noir, tabla,
+  gráfico, regional y cierre en claro y oscuro.
+
+
 
 - Cuando dos láminas se fusionan, el dato secundario pasa al footnote, a una
   tarjeta o a una línea de contexto; **no** se resuelve con una etiqueta más
@@ -117,28 +138,34 @@ animaciones y excluye las fuentes al pie y el chrome.
 
 ## Baseline actual
 
-A 6 de diciembre de 2026, los decks tienen **0 textos funcionales por
+A 12 de diciembre de 2026, los ocho decks tienen **0 textos funcionales por
 debajo de 12 px** a 1366×768, excluyendo fuentes al pie y SVG:
 
 | Deck | Hallazgos <12 px |
 |---|---|
+| 000-sistema | 0 |
 | 001-sector-electrico | 0 |
 | 002-combustibles-en-rd | 0 |
 | 003-costo-estudiante-rd | 0 |
 | 004-economia-y-deuda-rd | 0 |
 | 005-muertes-accion-policial-rd | 0 |
+| 006-corrupcion-rd | 0 |
+| 007-publicidad-y-metro-rd | 0 |
 
 Con `--include-svg` la medición es efectiva: multiplica el `font-size` del
-`viewBox` por la escala con que se dibuja. A 6 de diciembre de 2026 los decks
+`viewBox` por la escala con que se dibuja. A 12 de diciembre de 2026 los decks
 están en 0 también dentro de los gráficos:
 
 | Deck | Hallazgos SVG <12 px |
 |---|---:|
+| 000-sistema | 0 |
 | 001-sector-electrico | 0 |
 | 002-combustibles-en-rd | 0 |
 | 003-costo-estudiante-rd | 0 |
 | 004-economia-y-deuda-rd | 0 |
 | 005-muertes-accion-policial-rd | 0 |
+| 006-corrupcion-rd | 0 |
+| 007-publicidad-y-metro-rd | 0 |
 
 Cuando aparezca un hallazgo nuevo, se corrige en el deck y se actualiza esta
 tabla. No se acepta un deck con texto funcional por debajo del piso. En las
@@ -146,7 +173,7 @@ láminas `raw` el texto vive en `slide.html`: se sube el atributo `font-size`
 del SVG, no se toca el HTML generado. En el mapa, las etiquetas se dimensionan
 por CSS en el shell canónico; su escala efectiva es menor que la del `viewBox`.
 
-Los cinco decks abren en **tema oscuro por defecto**. El audit se ejecuta en
+Los decks abren en **tema oscuro por defecto**. El audit se ejecuta en
 ambos temas porque el piso no depende del tema: una etiqueta de 11 px no se
 vuelve legible por cambiar el fondo. La única excepción siguen siendo las
 fuentes al pie y el chrome.
