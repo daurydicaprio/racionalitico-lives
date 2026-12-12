@@ -122,6 +122,86 @@
 - [ ] **Migrar 002–007 a la base del 001.** Misma estructura, mismos patrones,
   mismos criterios de QA.
 
+## Fase 11 — Publicar lo que ya existe (en curso)
+
+Objetivo: que el sitio publicado sirva los decks con el shell, el swipe y los
+gráficos actuales, no una versión vieja commiteada.
+
+- [ ] Reconstruir 000 y 002–007 desde el 001 canónico (`npm run deck:all`) y
+  versionar los HTML generados. `site:build` solo copia lo que ya existe en
+  git; sin este paso Cloudflare publica decks sin swipe.
+- [ ] Verificar swipe y avance en 002–007 con un gesto sintético.
+- [ ] Confirmar que 000 sigue fuera del índice público.
+- [ ] Commit único de reconstrucción, sin cambios de copy ni de cifras.
+
+## Fase 12 — Archivo público de fuentes (en curso)
+
+Objetivo: que cada cifra se pueda verificar desde la web, sin abrir el deck y
+sin depender de la descripción del video.
+
+- [ ] Generar `/fuentes/` (índice de fuentes por deck) y
+  `/fuentes/<deck>/` (detalle) desde `site:build`.
+- [ ] El 001 se renderiza desde `FUENTES.md`; 002–007 desde `deck.json →
+  sources[]`. Mismo diseño, misma estructura de campos.
+- [ ] Cada fuente muestra organización, título, período, corte, acceso,
+  unidad, geografía, confianza, fórmula y notas cuando existan.
+- [ ] Enlace «Fuentes» en el índice, en el cierre de cada deck y en las
+  footnotes que remiten a la fuente.
+- [ ] Descarga del JSON de fuentes por deck.
+- [ ] Anclas estables por lámina (`slide-12`) y lectura del hash para enlazar
+  una fuente con su lámina. Es la base para reaccionar a minutos de video.
+- [ ] Revisar privacidad del 001: la serie mensual de facturas del autor se
+  publica solo si se decide publicar; si no, se resume sin datos personales.
+
+## Fase 13 — Lectura móvil (en curso)
+
+Objetivo: que un deck se pueda leer en un teléfono sin encoger la tipografía
+ni romper la composición de escritorio.
+
+- [ ] Definir el patrón móvil en el shell canónico del 001: una lámina por
+  pantalla, scroll vertical, sin dots ni atajos que no existan en táctil,
+  piso de 12 px y márgenes simétricos.
+- [ ] Mantener intacta la composición de escritorio; el modo lectura solo
+  cambia por debajo del punto de quiebre.
+- [ ] Swipe horizontal para avanzar entre láminas y scroll para leer las que
+  no caben; sin gestos que compitan.
+- [ ] Validar a 390×844 y 360×800, claro y oscuro, sin overflow.
+- [ ] Documentar el patrón en `references/legibilidad.md` y
+  `references/design-system.md` para replicarlo en otros proyectos.
+
+## Fase 14 — Base replicable (en curso)
+
+Racionalítico es la base canónica. Otros proyectos se derivan de este repo y
+deciden qué módulos activan.
+
+- [ ] Separar el sistema visual (shell, tipografía, color, gráficos) del
+  contenido y de las fuentes.
+- [ ] Dejar las fuentes como módulo opcional por proyecto: si el deck no trae
+  `FUENTES.md` ni `sources[]`, no se genera `/fuentes/` y el cierre no muestra
+  enlace.
+- [ ] Ampliar `docs/replicar-indice.md` a una guía de replicación completa:
+  qué copiar, qué cambiar, qué se puede omitir y cómo validar.
+- [ ] Documentar el patrón móvil como pieza reutilizable, sin fuentes.
+- [ ] Entregar después, si se pide, solo el patrón móvil a vibloner. En esta
+  fase vibloner no se toca.
+
+## Fase 15 — Pulido y metadatos
+
+- [ ] Corregir «M Mapa» por «M Atajos» en el 001 (la tecla M abre atajos).
+- [ ] Resolver la fecha de emisión vencida: emitir, reprogramar o dejar el
+  estado en `ready` sin fecha pasada.
+- [ ] Actualizar el nombre viejo `racionalitico-electrico.html` en
+  `FUENTES.md` y `references/design-system.md`.
+- [ ] Limpiar `public/` en `site:build`: borrar `debug.html` y archivos
+  huérfanos antes de copiar.
+- [ ] Revisar metadatos sociales del índice: `canonical`, Open Graph y
+  Twitter Card.
+- [ ] Decidir si los decks en `review` se publican visibles o se ocultan
+  hasta `ready`.
+- [ ] Corregir el `data-title` desalineado de la lámina 07 del 007.
+- [ ] Revisar la advertencia de escalas SVG del 001 (`spread 6.38`); no
+  bloquea la emisión.
+
 ## Criterios de cierre
 
 - [x] `npm run repo:check` pasa.
