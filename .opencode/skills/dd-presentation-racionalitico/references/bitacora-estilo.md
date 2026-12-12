@@ -1218,3 +1218,29 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
   `references/legibilidad.md`; `references/design-system.md` §15;
   `docs/replicar-indice.md`; esta bitácora.
+
+## 2026-12-12 — El archivo de fuentes se lee como documento
+
+- **Decks:** todos los que declaren `sources[]` o tengan `FUENTES.md`.
+- **Cambio:** el archivo público pasa a una composición documental de 1320 px:
+  cabecera compacta, contenido principal e índice lateral sticky que resalta la
+  sección activa. Los chips «Lámina N» se conservan bajo una etiqueta «En el
+  deck»; las tablas se envuelven en un contenedor con scroll; las fuentes de
+  `deck.json` se leen como bibliografía anotada. En móvil el índice se colapsa
+  en un `<details>`.
+- **Motivo:** el archivo era funcional pero ilegible: columna estrecha, títulos
+  partidos, texto pegado y un hero que parecía una landing. El lector llega a
+  verificar una cifra, no a recorrer una campaña.
+- **Regla:** el índice de fuentes no es una tarjeta: es una página de
+  referencia. Se ordena con tipografía, espacio y jerarquía, no con adornos.
+  Ningún enlace interno a una página termina en un directorio; todos terminan
+  en `index.html` para que `file://` funcione.
+- **Consecuencia:** el home pierde el botón global «Fuentes»; cada tarjeta
+  conserva «Fuentes · N» y una fecha (`Emitido`, `Emisión prevista` o
+  `Actualizado`). El deck gana «VER FUENTES» junto a «ATAJOS». El pie de la
+  tarjeta ya no se recorta porque dejó de usar `height: 100%` con `overflow:
+  hidden`.
+- **Archivos:** `scripts/lib/sources.mjs`; `scripts/build-site.mjs`;
+  `scripts/lib/shell.mjs`; `scripts/lib/renderers.mjs`;
+  `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `docs/replicar-indice.md`; `docs/publicacion.md`; esta bitácora.

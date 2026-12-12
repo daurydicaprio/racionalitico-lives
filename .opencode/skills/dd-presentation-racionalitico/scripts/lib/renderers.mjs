@@ -2059,7 +2059,7 @@ ${col(items)}
   const archiveFolder = `${ctx.spec.meta?.number || '000'}-${ctx.spec.slug}`;
   const archiveStatus = ctx.spec.meta?.status || 'draft';
   const archiveLink = (ctx.spec.sources || []).length && archiveStatus !== 'draft'
-    ? ` · <a href="${attr(`../../fuentes/${archiveFolder}/`)}">Ver el archivo de fuentes</a>`
+    ? ` · <a href="${attr(`../../fuentes/${archiveFolder}/index.html`)}">Ver el archivo de fuentes</a>`
     : '';
 
   return {

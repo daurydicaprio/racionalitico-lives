@@ -40,6 +40,9 @@ function emissionDate(meta) {
   if (emission.planned) {
     return `Emisión prevista ${formatDate(emission.planned) || 'por confirmar'}`;
   }
+  if (meta && meta.updated) {
+    return `Actualizado ${formatDate(meta.updated) || 'fecha por confirmar'}`;
+  }
   return null;
 }
 
@@ -78,10 +81,17 @@ function card(deck, { feature = false, hasThumb = false, archive = null } = {}) 
   const dateLabel = emissionDate(meta);
   const ariaLabel = `${title}. ${statusLabel}${dateLabel ? `. ${dateLabel}` : ''}. Se abre en una pestaña nueva.`;
   const sources = archive
-    ? `<div class="deck-links">
-      <a class="deck-sources" href="fuentes/${attr(deck.folder)}/">Fuentes · ${esc(archive.count)}</a>
-    </div>`
+    ? `<a class="deck-sources" href="fuentes/${attr(deck.folder)}/index.html" aria-label="Ver ${esc(
+        archive.count
+      )} fuentes del deck ${attr(title)}">Fuentes · ${esc(archive.count)}</a>`
     : '';
+  const foot =
+    dateLabel || sources
+      ? `<div class="deck-foot">
+    ${dateLabel ? `<p class="deck-date">${esc(dateLabel)}</p>` : ''}
+    ${sources}
+  </div>`
+      : '';
 
   return `<article class="${classes}">
   <a class="deck-link" href="${attr(href)}" target="_blank" rel="noopener" aria-label="${attr(ariaLabel)}">
@@ -94,10 +104,9 @@ function card(deck, { feature = false, hasThumb = false, archive = null } = {}) 
   )}</span>
       </div>
     </div>
-    ${dateLabel ? `<p class="deck-date">${esc(dateLabel)}</p>` : ''}
     <h3 class="sr-only">${esc(title)}</h3>
   </a>
-  ${sources}
+  ${foot}
 </article>`;
 }
 
@@ -627,16 +636,17 @@ function main() {
     gap: clamp(20px, 2.2vw, 30px);
   }
   .deck-card {
+    display: flex;
+    flex-direction: column;
     background: var(--surface);
     border-radius: var(--radius);
     padding: 8px;
-    overflow: hidden;
     transition: background-color .2s ease;
   }
   .deck-card:hover { background: var(--surface-2); }
   .deck-link {
     display: block;
-    height: 100%;
+    flex: 1;
     text-decoration: none;
   }
   .deck-thumb {
@@ -702,25 +712,29 @@ function main() {
   .deck-status--published { color: #FFFFFF; }
   .deck-status--ready i,
   .deck-status--published i { background: var(--accent); opacity: 1; }
+  .deck-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+    padding: 10px 10px 4px;
+  }
   .deck-date {
     margin: 0;
-    padding: 10px 10px 4px;
     color: var(--muted);
     font-size: .8rem;
     line-height: 1.4;
     font-variant-numeric: tabular-nums;
   }
-  .deck-links {
-    display: flex;
-    justify-content: flex-end;
-    padding: 2px 8px 6px;
-  }
   .deck-sources {
+    margin-left: auto;
     color: var(--muted);
-    font-size: .78rem;
+    font-size: .8rem;
     font-weight: 600;
     text-decoration: none;
     text-underline-offset: 3px;
+    white-space: nowrap;
   }
   .deck-sources:hover {
     color: var(--accent-text);
@@ -731,8 +745,11 @@ function main() {
     aspect-ratio: auto;
     height: clamp(300px, 34vw, 440px);
   }
-  .deck-card--feature .deck-date {
+  .deck-card--feature .deck-foot {
     padding: 12px 12px 6px;
+  }
+  .deck-card--feature .deck-date,
+  .deck-card--feature .deck-sources {
     font-size: .84rem;
   }
 
@@ -870,13 +887,12 @@ function main() {
 <body>
 <header class="site-header">
   <div class="header-inner">
-    <a class="brand" href="./" aria-label="Racionalítico — inicio">
+    <a class="brand" href="./index.html" aria-label="Racionalítico — inicio">
       <img class="logo-dark" src="assets/brand/logo-white.png" alt="Racionalítico" />
       <img class="logo-light" src="assets/brand/logo-black.png" alt="Racionalítico" />
     </a>
     <nav class="nav" aria-label="Navegación principal">
       <a href="#decks">Ver datos</a>
-      <a href="fuentes/">Fuentes</a>
     </nav>
   </div>
 </header>
@@ -1031,7 +1047,6 @@ ${reviewCards}
     <p class="footer-statement">Datos, contexto y fuentes para entender República Dominicana.</p>
     <div class="footer-right">
       <div class="footer-links">
-        <a href="fuentes/">Fuentes</a>
         <a href="https://github.com/daurydicaprio/racionalitico-lives">GitHub</a>
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">

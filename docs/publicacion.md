@@ -125,7 +125,8 @@ GitHub; Cloudflare Pages solo publica el sitio navegable.
 - [ ] `npm run deck:qa -- <deck> --no-shots` sin overflow en ambos viewports.
 - [ ] `npm run thumbs:build -- <deck> --force` si cambió la portada.
 - [ ] `npm run site:build` genera el índice en `public/` y copia las miniaturas.
-- [ ] Cada deck con fuentes abre `/fuentes/<carpeta>/` y el JSON descarga.
+- [ ] Cada deck con fuentes abre `/fuentes/<carpeta>/index.html` y el JSON descarga.
+- [ ] Los enlaces internos a páginas terminan en `index.html` y funcionan con `file://`.
 - [ ] Los chips «Lámina N» abren el deck en la lámina correcta.
 - [ ] El deck se lee a 500×844 sin scroll horizontal de página.
 - [ ] Los decks abren desde Cloudflare Pages en pestaña nueva.

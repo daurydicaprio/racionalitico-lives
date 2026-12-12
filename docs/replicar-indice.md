@@ -146,7 +146,8 @@ Abre `public/index.html` y comprueba:
 - [ ] `prefers-reduced-motion` deja todo quieto.
 - [ ] Cada tarjeta abre su deck y «← INICIO» vuelve a `../../index.html`.
 - [ ] Si el destino activa fuentes, cada tarjeta con fuentes muestra
-      «Fuentes · N» y el enlace abre `/fuentes/<carpeta>/`.
+      «Fuentes · N» en el pie y el enlace abre
+      `/fuentes/<carpeta>/index.html`.
 
 ## Módulo opcional — Archivo público de fuentes
 
@@ -175,10 +176,30 @@ public/fuentes/<carpeta>.json             # datos para futuras integraciones
 
 Además, `build-site.mjs` añade:
 
-- enlace «Fuentes» en la barra y el pie del índice;
-- «Fuentes · N» en la tarjeta del deck;
+- «Fuentes · N» en el pie de cada tarjeta del índice; no hay botón global de
+  fuentes en la barra ni en el pie del home;
+- «VER FUENTES» en el topbar de cada deck, al lado de «ATAJOS»;
 - «Ver el archivo de fuentes» en la lámina de cierre de los decks generados;
 - enlace al archivo en el cierre del deck canónico.
+
+Todos los enlaces internos terminan en `index.html` (`fuentes/<carpeta>/index.html`,
+`../../index.html`). Así funcionan también al abrir el sitio con `file://`, donde
+un directorio sin archivo no se resuelve.
+
+### Diseño del archivo
+
+- Ancho máximo de 1320 px: cabecera documental, columna de contenido y un
+  índice lateral de 264 px.
+- El índice lateral es sticky y resalta la sección activa al hacer scroll
+  (`aria-current="location"`). En móvil se convierte en un `<details>`
+  colapsado para no empujar el contenido.
+- Cada sección de `FUENTES.md` muestra su número, título, organismo y los chips
+  «Lámina N» antes del cuerpo. Las tablas se envuelven en un contenedor con
+  scroll horizontal.
+- Los decks con `sources[]` se leen como bibliografía anotada: número, órgano,
+  título, enlace, campos, fórmula, notas y chips.
+- El home conserva «Fuentes · N» por tarjeta; la fecha del pie usa la emisión
+  publicada, la emisión prevista o, si no hay ninguna, `Actualizado <fecha>`.
 
 ### Cómo se enlaza una fuente con una lámina
 
@@ -191,8 +212,8 @@ lámina.
 
 1. El dominio si el sitio no es `racionalitico.daurydicaprio.com`; aparece en
    `siteUrl` (`build-site.mjs`), `SITE_URL` (`lib/sources.mjs`) y el JSON-LD.
-2. Los textos fijos del archivo («De dónde sale cada cifra», «Archivo
-   público», pie).
+2. Los textos fijos del archivo («El respaldo documental de cada
+   presentación», «Archivo de fuentes», pie).
 3. La paleta y los logos del módulo, que viven en `PAGE_CSS` dentro de
    `lib/sources.mjs`.
 4. Si el destino no usa `FUENTES.md`, deja solo `sources[]` y elimina el parser
@@ -200,19 +221,25 @@ lámina.
 
 ### Verificación del archivo
 
-- [ ] `/fuentes/` lista solo los decks visibles y cada fila abre su detalle.
+- [ ] `/fuentes/index.html` lista solo los decks visibles y cada fila abre
+      `/<carpeta>/index.html`.
 - [ ] El detalle muestra organización, título, período, corte, acceso, unidad,
       geografía, confianza, fórmula y notas cuando existan.
 - [ ] Las tablas de `FUENTES.md` se renderizan y hacen scroll sin romper el
       ancho de la página.
 - [ ] Los enlaces externos abren el documento original y los `<https://…>` se
       convierten en enlaces.
-- [ ] Cada sección del 001 tiene ancla y el índice lateral navega a ella.
+- [ ] Cada sección del 001 tiene ancla, el índice lateral resalta la sección
+      activa y en móvil se abre como un bloque colapsado.
 - [ ] Los chips «Lámina N» abren el deck en esa lámina.
 - [ ] El JSON del deck existe y declara `source` y su arreglo de fuentes o
       secciones.
 - [ ] Un deck sin `sources[]` ni `FUENTES.md` no genera página ni muestra
       enlace.
+- [ ] Todos los enlaces internos terminan en `index.html` y funcionan con
+      `file://`.
+- [ ] El home no muestra un botón global de fuentes; cada tarjeta conserva el
+      suyo y la fecha.
 
 ## Módulo incluido — Lectura móvil
 

@@ -53,6 +53,19 @@ function setCounter(prefix, count) {
   );
 }
 
+function setSourcesButton(prefix, spec) {
+  const anchor = /\n\s*<a class="ui-btn ui-btn--sources"[\s\S]*?<\/a>/;
+  const hasSources = Array.isArray(spec.sources) && spec.sources.length > 0;
+  const status = (spec.meta && spec.meta.status) || 'draft';
+  if (!hasSources || status === 'draft') return prefix.replace(anchor, '');
+  const number = (spec.meta && spec.meta.number) || '000';
+  const folder = `${number}-${spec.slug}`;
+  return prefix.replace(
+    anchor,
+    `\n      <a class="ui-btn ui-btn--sources" href="../../fuentes/${folder}/index.html" title="Abrir el archivo de fuentes"><span class="ui-btn__long">VER </span>FUENTES</a>`
+  );
+}
+
 function setFooterHint(prefix) {
   // El canónico dice "M Mapa", pero M abre el modal de atajos.
   return prefix.replace(
@@ -109,6 +122,7 @@ export function composeDeck(shell, spec, slidesHtml) {
   let prefix = setMeta(shell.prefix, spec);
   prefix = setHtmlTag(prefix, spec);
   prefix = setCounter(prefix, spec.slides.length);
+  prefix = setSourcesButton(prefix, spec);
 
   let suffix = setFooterHint(shell.suffix);
   suffix = setModal(suffix, spec);
