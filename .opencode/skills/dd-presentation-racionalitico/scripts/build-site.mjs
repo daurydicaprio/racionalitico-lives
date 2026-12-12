@@ -202,13 +202,34 @@ function main() {
       .sort()
       .pop() || new Date().toISOString().slice(0, 10);
 
+  const firstThumb = orderedDecks.find((deck) => hasThumb.get(deck.folder));
+  const ogImage = firstThumb
+    ? `${siteUrl}/assets/thumbs/${firstThumb.folder}.webp`
+    : `${siteUrl}/assets/brand/logo-white.png`;
+  const pageDescription =
+    'Datos, contexto y fuentes para entender República Dominicana. Presentaciones sobre energía, economía, educación, corrupción y poder.';
+
   const html = `<!doctype html>
 <html lang="es" data-theme="dark">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Racionalítico — Presentaciones</title>
-<meta name="description" content="Datos, contexto y fuentes para entender República Dominicana. Presentaciones sobre energía, economía, educación, corrupción y poder." />
+<meta name="description" content="${attr(pageDescription)}" />
+<link rel="canonical" href="${siteUrl}/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Racionalítico" />
+<meta property="og:locale" content="es_DO" />
+<meta property="og:title" content="Racionalítico — Presentaciones" />
+<meta property="og:description" content="${attr(pageDescription)}" />
+<meta property="og:url" content="${siteUrl}/" />
+<meta property="og:image" content="${ogImage}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="675" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Racionalítico — Presentaciones" />
+<meta name="twitter:description" content="${attr(pageDescription)}" />
+<meta name="twitter:image" content="${ogImage}" />
 <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#F5F3ED" media="(prefers-color-scheme: light)" />
 <link rel="icon" href="assets/brand/isotipo-black-and-red.png" />

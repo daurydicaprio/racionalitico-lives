@@ -60,7 +60,7 @@
 - **Geografía:** Global (Twitter)
 - **Fórmula / tabla:** 126,000 historias; 3 millones de usuarios; 2006–2017.
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 07 · La posverdad refuerza lo que ya crees
+- **Láminas:** 07 · La posverdad no miente, te enseña lo que ya crees verdad
 - **Notas:** Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas.
 
 ### UNESCO-DESINFORMACION-2023 · UNESCO / Ipsos
@@ -74,7 +74,7 @@
 - **Geografía:** 16 países
 - **Fórmula / tabla:** Encuesta Ipsos para UNESCO; más de 8,000 personas.
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 07 · La posverdad refuerza lo que ya crees
+- **Láminas:** 07 · La posverdad no miente, te enseña lo que ya crees verdad
 - **Notas:** 85% de las personas está preocupada por la desinformación en línea.
 
 ### RACIONALITICO-REPO · Racionalítico

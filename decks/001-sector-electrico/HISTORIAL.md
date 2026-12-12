@@ -5,8 +5,8 @@
 
 - **Deck:** 001
 - **Estado:** Listo para emitir
-- **Versión:** 0.9.18
-- **Emisión:** Emisión planeada 2026-12-07
+- **Versión:** 0.9.19
+- **Emisión:** Emisión por definir
 
 | Fecha | Tipo | Versión | Detalle | Láminas |
 |---|---|---|---|---|
@@ -31,6 +31,7 @@
 | 2026-12-10 | revision | 0.9.16 | Nueva lámina 27 «¿Y si yo viviera en Punta Cana?» con la factura CEPM de 355 kWh y sus tres ventajas operativas; tabla regional pasa a 28 con fila RD - Punta Cana y remate ampliado. Fuentes nuevas: tarifa CEPM RBT-1, pérdidas 3.23%, SAIDI 6 h y tope de 520 h; pérdidas EDE 44.4% y Edeeste 60.7%. Deck de 47 láminas con tecla ;. | 27, 28 |
 | 2026-12-11 | revision | 0.9.17 | QA de las láminas 27–28: copy de Punta Cana ajustado a «casi sin pérdidas» (3.23% es pérdida técnica, no cero), tabla regional compacta hasta 920 px de alto con .slide--region sin bajar de 12.8 px, y footnote reducido a fuentes con la metodología en FUENTES.md §18 y §22. | 27, 28 |
 | 2026-12-11 | correction | 0.9.18 | Corrección de copy en la lámina 27: el título añade «, R.D.», la tarjeta abre con mi factura de 355 kWh de la 26 (RD$2,950.03) frente a la de CEPM y las pérdidas de 3.23% se explican porque todos pagan la luz y no hay subsidio. Sin cifras nuevas. | 27 |
+| 2026-12-12 | note | 0.9.19 | Se retira la fecha de emisión planificada (7 dic 2026) porque quedó vencida; el deck sigue en estado listo, sin fecha pasada. No cambia contenido ni láminas. | — |
 
 ## Convención de versiones
 

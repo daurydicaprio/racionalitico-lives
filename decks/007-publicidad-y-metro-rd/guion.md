@@ -22,7 +22,7 @@
 | 04 | `¿` | ¿Qué es la verdad? | truth | Apertura y método | 45 |
 | 05 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
 | 06 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
-| 07 | `j` | La posverdad refuerza lo que ya crees | toy | Apertura y método | 35 |
+| 07 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 35 |
 | 08 | `v` | La misma vara | statement | La misma vara | 30 |
 | 09 | `k` | Cinco términos que no son lo mismo | table | La misma vara | 60 |
 | 10 | `n` | Un peso de 2016 no es un peso de 2026 | statement | La misma vara | 30 |
@@ -118,7 +118,7 @@
 - **Fuente:** —
 - **Notas:** La mentira repetida se vuelve ignorancia común. Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos. La salida tiene tres pasos: educación mediática, verificación y decisión.
 
-### 07 · La posverdad refuerza lo que ya crees
+### 07 · La posverdad no miente, te enseña lo que ya crees verdad
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 35 s
 - **Objetivo:** Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.

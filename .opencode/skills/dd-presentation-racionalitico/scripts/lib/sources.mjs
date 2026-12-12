@@ -405,8 +405,11 @@ const PAGE_CSS = `
   }
 `;
 
-function page({ title, description, body, depth = 0, current = 'fuentes' }) {
+const SITE_URL = 'https://racionalitico.daurydicaprio.com';
+
+function page({ title, description, body, depth = 0, current = 'fuentes', canonical = null }) {
   const root = depth === 0 ? './' : '../'.repeat(depth);
+  const url = canonical || `${SITE_URL}/fuentes/`;
   return `<!doctype html>
 <html lang="es" data-theme="dark">
 <head>
@@ -414,6 +417,16 @@ function page({ title, description, body, depth = 0, current = 'fuentes' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>${esc(title)}</title>
 <meta name="description" content="${attr(description)}" />
+<link rel="canonical" href="${attr(url)}" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Racionalítico" />
+<meta property="og:locale" content="es_DO" />
+<meta property="og:title" content="${attr(title)}" />
+<meta property="og:description" content="${attr(description)}" />
+<meta property="og:url" content="${attr(url)}" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="${attr(title)}" />
+<meta name="twitter:description" content="${attr(description)}" />
 <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#F5F3ED" media="(prefers-color-scheme: light)" />
 <link rel="icon" href="${root}assets/brand/isotipo-black-and-red.png" />
@@ -553,6 +566,7 @@ function detailPage(deck, archive) {
   return page({
     title: `Fuentes — ${title}`,
     description: `Fuentes y cálculos del deck ${title}. Cada cifra con su período, corte y enlace original.`,
+    canonical: `${SITE_URL}/fuentes/${deck.folder}/`,
     depth: 2,
     body: `<main>
   <div class="hero">
@@ -601,6 +615,7 @@ function indexPage(decks) {
   return page({
     title: 'Fuentes — Racionalítico',
     description: 'Archivo público de fuentes y cálculos de las presentaciones de Racionalítico.',
+    canonical: `${SITE_URL}/fuentes/`,
     depth: 1,
     body: `<main>
   <div class="hero">

@@ -22,7 +22,7 @@
 | 04 | `¿` | ¿Qué es la verdad? | truth | Apertura y método | 40 |
 | 05 | `¬` | Toy' Jalto | toy | Apertura y método | 25 |
 | 06 | `§` | La mentira colectiva | toy | Apertura y método | 45 |
-| 07 | `j` | La posverdad refuerza lo que ya crees | toy | Apertura y método | 35 |
+| 07 | `j` | La posverdad no miente, te enseña lo que ya crees verdad | toy | Apertura y método | 35 |
 | 08 | `z` | Qué es este sistema | statement | El sistema | 30 |
 | 09 | `ñ` | Las reglas que no se negocian | table | El sistema | 55 |
 | 10 | `+` | La apertura no se toca | table | El sistema | 50 |
@@ -107,7 +107,7 @@
 - **Fuente:** —
 - **Notas:** La mentira repetida se vuelve ignorancia común. La salida tiene tres pasos: educación mediática, verificación y decisión.
 
-### 07 · La posverdad refuerza lo que ya crees
+### 07 · La posverdad no miente, te enseña lo que ya crees verdad
 
 - **Tecla:** `j` · **Tipo:** `toy` · **Duración:** 35 s
 - **Objetivo:** Explicar el sesgo de confirmación: la posverdad no inventa todo, refuerza lo que ya crees.

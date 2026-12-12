@@ -14,11 +14,11 @@
     "series": "Racionalítico Lives",
     "number": "001",
     "status": "ready",
-    "version": "0.9.18",
+    "version": "0.9.19",
     "created": "2026-11-29",
-    "updated": "2026-12-11",
+    "updated": "2026-12-12",
     "emission": {
-      "planned": "2026-12-07",
+      "planned": null,
       "published": null,
       "platform": null,
       "url": null
@@ -277,6 +277,13 @@
         "slides": [
           27
         ]
+      },
+      {
+        "type": "note",
+        "date": "2026-12-12",
+        "version": "0.9.19",
+        "note": "Se retira la fecha de emisión planificada (7 dic 2026) porque quedó vencida; el deck sigue en estado listo, sin fecha pasada. No cambia contenido ni láminas.",
+        "slides": []
       }
     ],
     "slideCount": 47,
