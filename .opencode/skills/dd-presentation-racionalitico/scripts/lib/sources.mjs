@@ -173,7 +173,7 @@ function parseFuentes(text) {
       continue;
     }
     if (/^#\s+/.test(line)) continue;
-    const uses = /^\*\*Usos en el deck:\*\*\s*(.+)$/.exec(line);
+    const uses = /^\*\*Usos? en el deck:\*\*\s*(.+)$/.exec(line);
     if (uses && current) {
       // Solo los números de lámina: el texto entre paréntesis explica el uso y
       // puede traer cifras (p. ej. «355 kWh») que no son láminas.
@@ -537,7 +537,14 @@ const PAGE_CSS = `
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
     font-size: .82rem; word-break: break-word;
   }
-  .record-slides { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+  .record-slides {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 14px;
+  }
+  .record-slides-label {
+    margin-right: 3px; color: var(--muted);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .75rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  }
 
   .archive-list { margin: 8px 0 0; padding: 0; list-style: none; }
   .archive-row {
@@ -795,6 +802,7 @@ function sourceCard(source, index, deck, htmlName) {
     ['Acceso', source.accessed],
     ['Unidad', source.unit],
     ['Geografía', source.geography],
+    ['Formato', source.format === 'print' ? 'Impreso' : source.format],
   ].filter(([, value]) => value);
   const slides = Array.isArray(source.slides) ? source.slides.filter((n) => Number.isFinite(Number(n))) : [];
   return `<li class="record" id="src-${attr(slugify(source.id))}" data-toc>
@@ -823,7 +831,7 @@ function sourceCard(source, index, deck, htmlName) {
       ${source.notes ? `<p class="record-note">${esc(source.notes)}</p>` : ''}
       ${
         slides.length
-          ? `<div class="record-slides">${slides
+          ? `<div class="record-slides"><span class="record-slides-label">En el deck</span>${slides
               .map(
                 (n) =>
                   `<a class="chip" href="../../decks/${attr(deck.folder)}/${attr(htmlName)}#slide-${Number(
@@ -1006,6 +1014,24 @@ function indexPage(decks) {
 /* Construcción                                                        */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Láminas que respaldan una fuente. El `slides[]` explícito manda, pero en los
+ * decks generados los chips se derivan de `slide.source`: si una lámina cambia
+ * de fuente o se reordena, el archivo público se actualiza solo al reconstruir.
+ */
+function slidesForSource(deck, source) {
+  const explicit = Array.isArray(source.slides) ? source.slides : [];
+  const derived = [];
+  const slides = Array.isArray(deck.spec && deck.spec.slides) ? deck.spec.slides : [];
+  slides.forEach((slide, index) => {
+    const refs = Array.isArray(slide.source) ? slide.source : slide.source ? [slide.source] : [];
+    if (refs.includes(source.id)) derived.push(index + 1);
+  });
+  return [...new Set([...explicit, ...derived].map(Number))]
+    .filter((n) => Number.isFinite(n) && n > 0)
+    .sort((a, b) => a - b);
+}
+
 export function buildSources({ decks, outDir }) {
   const entries = [];
 
@@ -1015,7 +1041,13 @@ export function buildSources({ decks, outDir }) {
     let archive = null;
 
     if (specSources.length) {
-      archive = { kind: 'structured', sources: specSources };
+      archive = {
+        kind: 'structured',
+        sources: specSources.map((source) => ({
+          ...source,
+          slides: slidesForSource(deck, source),
+        })),
+      };
     } else if (existsSync(fuentesFile)) {
       const parsed = parseFuentes(readFileSync(fuentesFile, 'utf8'));
       if (parsed.sections.length) archive = { kind: 'markdown', ...parsed };

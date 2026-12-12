@@ -353,7 +353,8 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 **Fuente**
 
-- BCRD, balanza de pagos y comercio exterior, series 2019–2026.
+- BCRD, balanza de pagos y comercio exterior, series 2019–2026:
+  <https://www.bancentral.gov.do/a/d/2532-sector-externo>
 
 **Cálculo derivado**
 
@@ -450,8 +451,9 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
   <https://mopc.gob.do/noticias/presidente-abinader-inaugura-el-t%C3%BAnel-de-la-plaza-de-la-bandera-que-cambia-la-salida-hacia-el-sur-y-redefine-la-movilidad-del-gran-santo-domingo>
 - Acento, *Abinader inaugura la Línea 2C del Metro hacia Los Alcarrizos* (24 feb 2026); construcción inició el 8 feb 2022:
   <https://acento.com.do/actualidad/abinader-inaugura-la-linea-2c-del-metro-hacia-los-alcarrizos-cinco-estaciones-14-comunidades-conectadas-y-un-ahorro-de-hasta-dos-horas-diarias-9628761.html>
-- Carreteras Pan-Americanas, *Avanzan obras de la av. República de Colombia*: duración estimada 24 meses:
-  <https://carreteras-pa.com/noticias/r-dominicana-avanzan-obras-de-la-av-republica-de-colombia-con-inversion-de-mas-de-usd-201>
+- Presidencia, *Gobierno presenta proyecto “Solución Vial y Ambiental: Avenida República de Colombia y su Entorno”* (23 jul 2025): duración estimada 24 meses:
+  <https://presidencia.gob.do/noticias/gobierno-presenta-proyecto-solucion-vial-y-ambiental-avenida-republica-de-colombia-y-su>
+- La inversión aparece como US$201M en la presentación de 2025 y como “más de RD$10,000 millones” en Diario Libre (2026); la tabla usa la cifra en pesos por ser la más reciente y la de mayor precisión local.
 
 **Cálculos derivados**
 
@@ -766,7 +768,8 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 **Fuentes**
 
 - Refidomsa, Samuel Pereyra, declaraciones del 26 nov 2026 (consumo, refinación, capex y tiempos).
-- MICM, precios y volúmenes de combustibles 2026.
+- MICM, precios y volúmenes de combustibles 2026:
+  <https://micm.gob.do/gobierno-congela-precios-de-principales-combustibles-2/>
 - Benchmarks EPC 2026 para refinerías de 90,000–150,000 bpd.
 - Serie histórica de demanda de combustibles: MICM / BCRD, 2015–2024.
 

@@ -167,6 +167,19 @@ pdftotext -layout /tmp/opencode/fuentes/informe.pdf - | less
   apariciones en el deck.
 - Anota siempre la fecha de acceso.
 - Guarda una copia local del PDF si la URL es inestable.
+- Enlaza la ficha estable del informe (por ejemplo,
+  `nationalacademies.org/publications/24928`), no un catálogo heredado que pueda
+  desaparecer.
+- Ejecuta `npm run sources:audit -- <deck>` después de tocar fuentes y
+  `--urls` antes de emitir o una vez al trimestre. El auditor separa enlace
+  muerto (404/410), portal que bloquea clientes automáticos (403/429), tiempo de
+  espera y redirección a otro dominio.
+- Si una URL muere: busca la fuente primaria que respalde la misma cifra,
+  anota la diferencia si el valor cambió y actualiza `accessed`. Nunca dejes el
+  enlace roto ni inventes una URL.
+- Si la fuente es impresa y no tiene URL, declara `format: "print"` en el spec.
+- `deck:issue` fija `nextReview` a 90 días de la emisión; `decks:due` y el
+  auditor devuelven el deck a revisión al vencer.
 
 ## 10. Checklist
 
@@ -176,8 +189,11 @@ pdftotext -layout /tmp/opencode/fuentes/informe.pdf - | less
 - [ ] El corte está escrito.
 - [ ] Hay contraste o cálculo reproducible.
 - [ ] La confianza está clasificada.
-- [ ] La ficha está en `FUENTES.md`.
+- [ ] La ficha está en `FUENTES.md` o en `deck.json → sources`.
 - [ ] Si el dato cambió, se actualizaron todas las láminas.
+- [ ] La URL responde (o está marcada `format: "print"`) y es la ficha estable
+      del documento, no un catálogo heredado.
+- [ ] `npm run sources:audit -- <deck>` no reporta errores.
 
 ## 11. Errores frecuentes en este proyecto
 
@@ -195,11 +211,14 @@ pdftotext -layout /tmp/opencode/fuentes/informe.pdf - | less
 
 ## 12. Integración con el deck
 
-- Cada cifra publicada debe existir en `decks/001-sector-electrico/FUENTES.md`.
+- Cada cifra publicada debe existir en `decks/001-sector-electrico/FUENTES.md` o
+  en `deck.json → sources` de un deck generado.
 - El guion (`decks/001-sector-electrico/guion.md`) dice en qué lámina vive cada cifra.
 - La lámina final dice: “Todas las fuentes en la descripción.”
-- Si una cifra cambia: primero `FUENTES.md`, luego la lámina, luego el guion y
+- Si una cifra cambia: primero la fuente, luego la lámina, luego el guion y
   todas sus repeticiones (tabla, gráfico, footnote, láminas relacionadas).
+- En decks generados, la lámina declara `source`; el archivo público deriva sus
+  chips de ahí, sin mantener `slides[]` a mano.
 - No edites el deck desde esta skill; entrega la ficha y el cambio propuesto.
 
 ### 12.1 Flujo con un deck nuevo

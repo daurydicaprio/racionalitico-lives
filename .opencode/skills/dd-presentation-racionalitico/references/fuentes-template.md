@@ -139,21 +139,47 @@ Formato:
 - Cada lámina con cifras lleva footnote.
 - La lámina final dice: “Todas las fuentes en la descripción.”
 - El guion indica la ficha (`F01`) de cada cifra.
-- Si una cifra cambia: primero `FUENTES.md`, luego la lámina, luego el guion y
+- Si una cifra cambia: primero la fuente, luego la lámina, luego el guion y
   todas sus repeticiones.
+- En decks generados, el archivo público deriva los chips de `slide.source`; no
+  hay que mantener `slides[]` a mano salvo para forzar una lámina.
+
+## 6b. Mantenimiento de la fuente y su URL
+
+```bash
+npm run sources:audit -- <deck>          # estructura y frescura, sin red
+npm run sources:audit -- <deck> --urls   # comprueba cada URL única
+```
+
+El auditor revisa IDs duplicados, fuentes citadas que no existen, láminas fuera
+de rango, campos faltantes, accesos mayores a `--max-age` (365 días), fuentes sin
+uso y `nextReview` vencido. Con `--urls` distingue enlace muerto (404/410),
+portal que bloquea clientes automáticos (403/429), tiempo de espera y
+redirección a otro dominio.
+
+Reglas:
+
+- Una URL muerta se sustituye por la fuente primaria; si la cifra cambió, se
+  anota la diferencia y se actualiza `accessed`.
+- Se enlaza la ficha estable del informe, no un catálogo heredado.
+- Una fuente impresa sin URL declara `format: "print"` y no cuenta como
+  faltante.
+- `deck:issue` fija `nextReview` a 90 días (`--next-review` para cambiarlo).
 
 ## 7. Checklist de fuentes
 
 - [ ] Cada cifra visible tiene ficha.
 - [ ] Cada ficha tiene métrica, unidad, período y geografía.
 - [ ] Cada ficha tiene corte y acceso.
-- [ ] Cada ficha tiene URL o archivo local.
+- [ ] Cada ficha tiene URL o archivo local; si es impresa, `format: "print"`.
+- [ ] La URL es la ficha estable del documento y responde.
 - [ ] Las fórmulas son reproducibles.
 - [ ] Las proyecciones están marcadas.
 - [ ] Los conflictos están documentados.
-- [ ] Las láminas citadas existen.
+- [ ] Las láminas citadas existen y coinciden con `slide.source`.
 - [ ] No hay cifras “de memoria”.
 - [ ] La tesis no depende de fuentes C/D.
+- [ ] `sources:audit` no reporta errores.
 
 ## 8. Errores frecuentes
 

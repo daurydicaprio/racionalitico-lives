@@ -39,6 +39,10 @@ npm run deck:qa -- 006 --shots 1,4,last
 # 4b. Piso de legibilidad: 0 textos funcionales <12 px
 npm run legibility:audit -- 006
 
+# 4c. Fuentes: estructura, frescura y URL
+npm run sources:audit -- 006
+npm run sources:audit -- 006 --urls
+
 # 5. Emitir y registrar correcciones
 npm run deck:issue -- 006 --date 2026-12-17 --platform YouTube --url ...
 npm run deck:revise -- 006 --note "Ajuste de cifra" --slides 14
@@ -519,6 +523,24 @@ responder:
 Sin fuente identificable no hay dato. No se completan vacíos con memoria ni con
 IA. Las proyecciones se marcan y se explican.
 
+La fuente se mantiene viva, no solo citada:
+
+- **Al cambiar una cifra:** actualiza el valor, el corte, el acceso y todas sus
+  apariciones; después reconstruye (`npm run deck:build -- <deck>`).
+- **Chips de lámina:** en decks generados se derivan de `slide.source`; no hay
+  que mantener `slides[]` a mano salvo para forzar una lámina. El JSON público
+  los recalcula en `site:build`.
+- **Auditoría:** `npm run sources:audit -- <deck>` revisa estructura, fechas y
+  láminas sin red. Antes de emitir o una vez al trimestre, añade `--urls` para
+  detectar enlaces muertos, bloqueos y redirecciones.
+- **URL muerta:** sustitúyela por la fuente primaria, anota la diferencia si la
+  cifra cambió y actualiza `accessed`. Nunca dejes el enlace roto ni inventes
+  una URL.
+- **URL canónica:** enlaza informes a su ficha estable, no a un catálogo
+  heredado. Si la fuente es impresa, declara `format: "print"`.
+- **Frescura:** `deck:issue` fija `nextReview` a 90 días (`--next-review` para
+  cambiarlo); `decks:due` y el auditor devuelven el deck a revisión cuando vence.
+
 ### 5.4 Diseño
 
 Es el **sistema visual y de movimiento**: tokens, tipografía, layout,
@@ -544,7 +566,10 @@ actúa según la respuesta:
 1. **¿La skill `investigacion-fuentes` necesita algo?** Si apareció un dato, un
    corte, una unidad, una fórmula o una fuente nueva, actualiza `FUENTES.md` y
    las fichas/guiones de esa skill. Si el dato vino de una verificación,
-   registra fecha de acceso y confianza.
+   registra fecha de acceso y confianza. Si cambió o murió una URL, sustitúyela
+   por la fuente primaria y ejecuta `npm run sources:audit -- <deck>`; antes de
+   emitir, añade `--urls`. Si el deck pasa a `published`, confirma que
+   `nextReview` quedó fijado.
 2. **¿La skill `dd-presentation-racionalitico` necesita algo?** Si cambió el
    orden, una tecla, un `data-title`, un contador o el modal, actualiza
    `deck-map.md` y `guion.md`. Si cambió una receta visual, actualiza

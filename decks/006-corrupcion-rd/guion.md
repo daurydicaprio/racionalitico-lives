@@ -10,7 +10,7 @@
 - **Láminas:** 35
 - **Tema por defecto:** dark
 - **Duración estimada:** 29 min (1735 s)
-- **Fuentes:** 23
+- **Fuentes:** 22
 
 ## Mapa de teclas
 
@@ -229,7 +229,7 @@
 - **Datos:** Antipulpo 4,796M; Coral 4,500M+; Medusa 6,000M+; Operación 13 500M+; Calamar 41,186M/19,000M+; INTRANT 1,317M; SENASA 15,921M+.
 - **Visual:** Tabla de siete filas y cuatro columnas.
 - **Animación:** Tabla entra completa.
-- **Fuente:** `PC-9`, `ANTIPULPO-MONTO`, `PGR-CORAL`, `MEDUSA-IMPUTADOS`, `OPERACION-13-SC`, `CALAMAR-DL`, `PGR-CALAMAR`, `INTRANT-PC9`, `SENASA`
+- **Fuente:** `PC-9`, `ANTIPULPO-MONTO`, `PGR-CORAL`, `MEDUSA-IMPUTADOS`, `OPERACION-13-SC`, `CALAMAR-DL`, `PGR-CALAMAR`, `SENASA`
 - **Footnote:** Montos imputados o atribuidos por el MP; no son decomisos ni recuperaciones. Cortes 2022–2026.
 - **Notas:** La columna de hechos es la que separa corrupción heredada de la propia.
 
@@ -243,7 +243,7 @@
 - **Datos:** Antipulpo, Coral, Medusa y Calamar: 2012–2020. Operación 13: 2021. INTRANT: 2022–2023. SENASA: 2020–2025.
 - **Visual:** Gantt de siete casos; gris para hechos heredados, rojo para hechos bajo Abinader.
 - **Animación:** Entrada escalonada de las barras.
-- **Fuente:** `PC-9`, `ANTIPULPO-SENTENCIA`, `CORAL-SENTENCIA`, `MEDUSA-PROCESO`, `PGR-CALAMAR`, `INTRANT-PC9`, `SENASA`
+- **Fuente:** `PC-9`, `ANTIPULPO-SENTENCIA`, `CORAL-SENTENCIA`, `MEDUSA-PROCESO`, `PGR-CALAMAR`, `SENASA`
 - **Footnote:** Períodos según acusaciones; el corte es la fecha de los hechos, no la de la investigación.
 - **Notas:** No decir que un caso investigado bajo Abinader es corrupción de Abinader. La fecha de los hechos manda.
 
@@ -339,7 +339,7 @@
 - **Datos:** 1,317M de contrato; hechos 2022–2023; 16 imputados; apertura a juicio el 5 jun 2026.
 - **Visual:** Tira de cuatro KPI.
 - **Animación:** KPI escalonados.
-- **Fuente:** `INTRANT-PC9`
+- **Fuente:** `PC-9`
 - **Footnote:** Contrato INTRANT-CCC-LPN-2023-0001; 16 imputados enviados a juicio el 5 jun 2026.
 - **Notas:** Caso de la gestión actual: los hechos ocurrieron entre agosto de 2022 y noviembre de 2023.
 
@@ -438,7 +438,7 @@
 - **Datos:** Antipulpo apelación; Coral apelación; Medusa juicio; Operación 13 firme; Calamar juicio; INTRANT juicio; SENASA investigación.
 - **Visual:** Tabla de siete filas y cuatro columnas.
 - **Animación:** Tabla entra completa.
-- **Fuente:** `PC-9`, `ANTIPULPO-APELACION`, `CORAL-SENTENCIA`, `OPERACION-13-SC`, `MEDUSA-PROCESO`, `PGR-CALAMAR`, `INTRANT-PC9`, `SENASA`
+- **Fuente:** `PC-9`, `ANTIPULPO-APELACION`, `CORAL-SENTENCIA`, `OPERACION-13-SC`, `MEDUSA-PROCESO`, `PGR-CALAMAR`, `SENASA`
 - **Footnote:** Cortes al 3 dic 2026. La apelación de Antipulpo está pautada para enero de 2027.
 - **Notas:** La firmeza es la única que convierte una condena en cosa juzgada. No usar 'condenado' y 'firme' como sinónimos.
 

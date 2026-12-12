@@ -230,7 +230,7 @@
 ### NASEM-2018 · National Academies of Sciences, Engineering, and Medicine
 
 - **Qué mide:** Proactive Policing: Effects on Crime and Communities
-- **URL:** https://nap.nationalacademies.org/catalog/24928/proactive-policing-effects-on-crime-and-communities
+- **URL:** https://www.nationalacademies.org/publications/24928
 - **Período:** 2018
 - **Corte:** 2018
 - **Acceso:** 3 dic 2026

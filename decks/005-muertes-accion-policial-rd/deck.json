@@ -279,7 +279,7 @@
       "id": "NASEM-2018",
       "org": "National Academies of Sciences, Engineering, and Medicine",
       "title": "Proactive Policing: Effects on Crime and Communities",
-      "url": "https://nap.nationalacademies.org/catalog/24928/proactive-policing-effects-on-crime-and-communities",
+      "url": "https://www.nationalacademies.org/publications/24928",
       "period": "2018",
       "cut": "2018",
       "accessed": "3 dic 2026",
@@ -329,7 +329,8 @@
       "geography": "—",
       "formula": "—",
       "confidence": "A",
-      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa."
+      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa.",
+      "format": "print"
     }
   ],
   "slides": [

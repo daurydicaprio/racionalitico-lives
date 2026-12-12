@@ -28,7 +28,7 @@
 | `PGR-DIC-2026` | Procuraduría General / Diario Libre | Ministerio Público reporta RD$26,000 millones en bienes decomisados e inmovilizados | 2020–1 dic 2026 | 1 dic 2026 | 4 dic 2026 | B | 01, 10, 11, 12, 24, 26, 28, 32 |
 | `PRESIDENCIA-2025` | Presidencia de la República | Presidente Abinader continúa ofensiva total contra la corrupción: RD$6,500 millones recuperados y RD$130,000 millones bajo investigación | 2020–14 jul 2025 | 14 jul 2025 | 4 dic 2026 | A | 01, 12, 27, 28, 32 |
 | `NDIGITAL-2025` | N Digital | Van más de 7 mil millones recursos recuperados en condenas y negociaciones casos de corrupción | 2021–4 sep 2025 | 4 sep 2025 | 4 dic 2026 | C | 18, 21, 24, 32 |
-| `PC-9` | Participación Ciudadana | Noveno Informe del Observatorio de los Casos de Corrupción Administrativa | 2025–2026 | 12 jul 2026 | 4 dic 2026 | B | 14, 15, 16, 17, 21, 23, 24, 29, 31 |
+| `PC-9` | Participación Ciudadana | Noveno Informe del Observatorio de los Casos de Corrupción Administrativa | 2025–2026 | 12 jul 2026 | 4 dic 2026 | B | 14, 15, 16, 17, 21, 22, 23, 24, 29, 31 |
 | `ANTIPULPO-SENTENCIA` | Acento | Caso Antipulpo: estos fueron los condenados y absueltos en el caso de corrupción | 2012–2020 | 14 ago 2025 | 4 dic 2026 | C | 15, 16, 24 |
 | `ANTIPULPO-MONTO` | Acento | Las defensas piden aplazamiento del juicio preliminar del caso Antipulpo | 2012–2020 | 7 feb 2022 | 4 dic 2026 | C | 14, 16 |
 | `ANTIPULPO-APELACION` | Hoy | Corte reabre Antipulpo con 9 recursos de apelación | 2026 | nov 2026 | 4 dic 2026 | C | 16, 29 |
@@ -40,7 +40,6 @@
 | `OPERACION-13-SC` | El Día | Operación 13: Suprema ratifica condenas por fraude en la Lotería Nacional | 2021–2026 | feb 2026 | 4 dic 2026 | C | 14, 20, 29 |
 | `CALAMAR-DL` | Diario Libre | Caso Calamar: Ministerio Público acusa a imputados de distraer más de RD$41 mil millones | 2020–2024 | 15 may 2024 | 4 dic 2026 | C | 14, 21 |
 | `PGR-CALAMAR` | Procuraduría General de la República | Ministerio Público obtiene apertura a juicio contra 35 de 40 acusados en el expediente de la Operación Calamar | 2020–2026 | 30 may 2026 | 4 dic 2026 | A | 14, 15, 21, 29 |
-| `INTRANT-PC9` | Participación Ciudadana | Noveno Informe: envío a juicio de fondo del caso INTRANT | 2022–2026 | 12 jul 2026 | 4 dic 2026 | B | 14, 15, 22, 29 |
 | `SENASA` | Ensegundos | Operación Cobra: desfalco de RD$15,921 millones por modus operandi premeditado dejó a SENASA en quiebra técnica | 2020–2025 | 9 dic 2025 | 4 dic 2026 | C | 14, 15, 23, 29, 30 |
 | `SENASA-CCRD` | Acento | Investigación de la CCRD detecta en Senasa indicios penales y administrativos por RD$20,500 millones | 2020–2025 | 2026 | 4 dic 2026 | B | 30 |
 | `INCABIDE` | Diario Libre | Desde Calamar a Quirino y Figueroa Agosto, bienes incautados | 2024 | 21 nov 2024 | 4 dic 2026 | C | 25, 26 |
@@ -104,8 +103,8 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Seguimiento judicial de Calamar, Coral e INTRANT; cifras de acusaciones y resoluciones.
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · Siete expedientes, siete etapas; 15 · Tres casos ocurrieron bajo Abinader; 16 · Antipulpo condenó a ocho y absolvió a trece; 17 · Coral condenó a 29 de 36 imputados; 21 · Calamar pasó de 41,186 a 19,000 millones; 23 · SENASA no es corrupción heredada; 24 · Lo devuelto no cubre lo imputado; 29 · Solo un caso tiene sentencia firme; 31 · La prescripción no espera
-- **Notas:** PDF de 32 páginas. Calamar: 41,000M atribuidos, 40 imputados, 35 a juicio, 85 inmuebles y 46 vehículos. Coral: 160 inmuebles, 115 vehículos, RD$39.7M y US$283,515 decomisados, RD$5,000M de indemnización. INTRANT: 16 imputados, contrato de RD$1,317,350,997.00, juicio el 5 jun 2026.
+- **Láminas:** 14 · Siete expedientes, siete etapas; 15 · Tres casos ocurrieron bajo Abinader; 16 · Antipulpo condenó a ocho y absolvió a trece; 17 · Coral condenó a 29 de 36 imputados; 21 · Calamar pasó de 41,186 a 19,000 millones; 22 · INTRANT va a juicio por 1,317 millones; 23 · SENASA no es corrupción heredada; 24 · Lo devuelto no cubre lo imputado; 29 · Solo un caso tiene sentencia firme; 31 · La prescripción no espera
+- **Notas:** PDF de 32 páginas. Calamar: 41,000M atribuidos, 40 imputados, 35 a juicio, 85 inmuebles y 46 vehículos. Coral: 160 inmuebles, 115 vehículos, RD$39.7M y US$283,515 decomisados, RD$5,000M de indemnización. INTRANT: 16 imputados (9 personas y 7 empresas enviadas a juicio), contrato de RD$1,317,350,997.00, primera audiencia 11 ago 2026 (Operación Camaleón, Sexto Juzgado de la Instrucción, 5 jun 2026).
 
 ### ANTIPULPO-SENTENCIA · Acento
 
@@ -260,20 +259,6 @@
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 14 · Siete expedientes, siete etapas; 15 · Tres casos ocurrieron bajo Abinader; 21 · Calamar pasó de 41,186 a 19,000 millones; 29 · Solo un caso tiene sentencia firme
 - **Notas:** Resolución del Cuarto Juzgado de la Instrucción del Distrito Nacional. Juicio de fondo iniciado el 19 ago 2026.
-
-### INTRANT-PC9 · Participación Ciudadana
-
-- **Qué mide:** Noveno Informe: envío a juicio de fondo del caso INTRANT
-- **URL:** https://publicaciones.pciudadana.org/documentos/9-informe-del-observatorio-de-los-casos-de-corrupcion-administrativa
-- **Período:** 2022–2026
-- **Corte:** 12 jul 2026
-- **Acceso:** 4 dic 2026
-- **Unidad:** personas y RD$
-- **Geografía:** República Dominicana
-- **Fórmula / tabla:** Contrato de RD$1,317,350,997.00; 9 personas y 7 empresas enviadas a juicio; primera audiencia 11 ago 2026.
-- **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · Siete expedientes, siete etapas; 15 · Tres casos ocurrieron bajo Abinader; 22 · INTRANT va a juicio por 1,317 millones; 29 · Solo un caso tiene sentencia firme
-- **Notas:** Resolución del Sexto Juzgado de la Instrucción del Distrito Nacional del 5 jun 2026. Caso conocido como Operación Camaleón.
 
 ### SENASA · Ensegundos
 

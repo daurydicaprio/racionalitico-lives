@@ -161,7 +161,7 @@ Un deck tiene fuentes cuando cumple una de estas dos condiciones:
 1. **Deck generado:** `deck.json` incluye un arreglo `sources[]`. Cada fuente
    declara al menos `id`; los campos disponibles son `org`, `title`, `url`,
    `period`, `cut`, `accessed`, `unit`, `geography`, `formula`, `confidence`
-   (`A`–`D`), `notes` y `slides[]`.
+   (`A`–`D`), `format` (`print` si no hay URL), `notes` y `slides[]`.
 2. **Deck canónico:** existe `FUENTES.md` junto al HTML. El generador lo
    parsea, convierte encabezados `##`, tablas, listas, enlaces y las líneas
    `**Usos en el deck:**` en chips de lámina.
@@ -208,6 +208,37 @@ el hash al navegar. Una fuente puede enlazar a
 `../../decks/<carpeta>/<archivo>.html#slide-14` y abrir exactamente esa
 lámina.
 
+En decks generados, los chips se derivan de `slide.source`: si una lámina cita
+`MICM-PRECIOS-2026`, esa fuente muestra «Lámina N» aunque su `slides[]` esté
+vacío. El arreglo `slides[]` solo fuerza o añade láminas que no vienen de
+`slide.source`. Así, al reordenar o reasignar una fuente, el archivo público se
+corrige solo en el siguiente build.
+
+### Mantenimiento
+
+El módulo incluye un auditor sin dependencias:
+
+```bash
+npm run sources:audit -- <deck>            # estructura y frescura, sin red
+npm run sources:audit -- <deck> --urls     # además comprueba cada URL
+npm run sources:audit -- --strict          # avisos cuentan como error
+```
+
+Sin `--urls` revisa IDs duplicados, fuentes citadas que no existen, láminas
+fuera de rango, campos faltantes, fechas de acceso mayores a `--max-age` (365
+días por defecto), fuentes sin uso y `nextReview` vencido. Con `--urls`
+comprueba la URL única de cada fuente y clasifica:
+
+- **Error:** 404/410, enlace realmente muerto.
+- **Aviso:** 403/429 (portales que bloquean clientes automáticos), tiempo de
+  espera, error de red o redirección a otro dominio.
+
+Cuando una URL muere, se reemplaza por la fuente primaria, se anota la
+diferencia de cifra si la hay y se actualiza `accessed`. Una fuente impresa sin
+URL declara `format: "print"` y no cuenta como faltante. `deck:issue` fija
+`nextReview` a 90 días de la emisión para que `decks:due` devuelva el deck a
+revisión.
+
 ### Qué cambiar en el destino
 
 1. El dominio si el sitio no es `racionalitico.daurydicaprio.com`; aparece en
@@ -231,7 +262,10 @@ lámina.
       convierten en enlaces.
 - [ ] Cada sección del 001 tiene ancla, el índice lateral resalta la sección
       activa y en móvil se abre como un bloque colapsado.
-- [ ] Los chips «Lámina N» abren el deck en esa lámina.
+- [ ] Los chips «Lámina N» abren el deck en esa lámina y coinciden con
+      `slide.source`; una fuente sin uso no muestra chips.
+- [ ] `npm run sources:audit -- <deck>` termina sin errores y, antes de emitir,
+      `--urls` no deja enlaces muertos.
 - [ ] El JSON del deck existe y declara `source` y su arreglo de fuentes o
       secciones.
 - [ ] Un deck sin `sources[]` ni `FUENTES.md` no genera página ni muestra

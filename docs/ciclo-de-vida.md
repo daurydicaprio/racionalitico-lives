@@ -39,11 +39,39 @@
 1. **Crear:** `npm run deck:new -- <slug> "Título" --period "..." --emission ...`
 2. **Construir:** `npm run deck:build -- <número>`.
 3. **Revisar:** `npm run deck:check -- <número>`, `npm run title:audit -- <número>`,
-   `npm run legibility:audit -- <número> --include-svg` y
-   `npm run deck:qa -- <número>`.
+   `npm run legibility:audit -- <número> --include-svg`,
+   `npm run sources:audit -- <número>` y `npm run deck:qa -- <número>`.
 4. **Emitir:** `npm run deck:issue -- <número> --date 2026-12-10 --platform YouTube --url ...`.
 5. **Corregir:** `npm run deck:revise -- <número> --note "Qué cambió" --slides 14`.
 6. **Revisar de nuevo:** `npm run decks:due`.
+
+## Mantenimiento de fuentes y URL
+
+La fuente se mantiene igual que la lámina: si cambia una cifra, cambian la ficha,
+la fecha de corte, la fecha de acceso y sus apariciones. El archivo público se
+regenera en `site:build`, así que no se edita a mano.
+
+- **Cada edición:** `npm run sources:audit -- <deck>` (sin red). Revisa IDs,
+  láminas fuera de rango, campos faltantes, fechas de acceso viejas, fuentes sin
+  uso y `nextReview` vencido.
+- **Antes de emitir o una vez al trimestre:** `npm run sources:audit -- <deck>
+  --urls`. Comprueba cada URL única; distingue enlace muerto (404/410, error),
+  portal que bloquea clientes automáticos (403/429, aviso), tiempo de espera y
+  redirección a otro dominio.
+- **URL muerta:** se sustituye por la fuente primaria que respalde la misma
+  cifra, se anota la diferencia si el valor cambió y se actualiza `accessed`.
+  Nunca se deja un enlace muerto ni se inventa una URL.
+- **URL canónica:** un informe se enlaza a su ficha estable (por ejemplo,
+  `nationalacademies.org/publications/24928`), no a un catálogo heredado que
+  pueda desaparecer.
+- **Fuente impresa:** si no existe URL, declara `format: "print"` en el spec; el
+  auditor no la marca como faltante.
+- **Chips de lámina:** en decks generados se derivan de `slide.source`. Si una
+  lámina cambia de fuente, el chip se actualiza al reconstruir; `slides[]` solo
+  fuerza o añade láminas.
+- **Frescura:** `deck:issue` fija `nextReview` 90 días después de la emisión
+  (se puede cambiar con `--next-review`). `npm run decks:due` y el auditor usan
+  esa fecha para devolver el deck a revisión.
 
 ## Versiones
 

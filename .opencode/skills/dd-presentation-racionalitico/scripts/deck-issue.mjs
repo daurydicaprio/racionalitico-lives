@@ -4,7 +4,10 @@
  *
  * Uso:
  *   node deck-issue.mjs <número|slug> --date 2026-12-10 [--platform YouTube]
- *     [--url https://...] [--version 1.0.0] [--note "..."] [--no-tag]
+ *     [--url https://...] [--version 1.0.0] [--next-review 2027-03-10]
+ *     [--note "..."] [--no-tag]
+ *
+ * `nextReview` se fija 90 días después de la emisión si no se indica.
  */
 
 import { spawnSync } from 'node:child_process';
@@ -23,6 +26,7 @@ function parseArgs(argv) {
     else if (arg === '--platform') opts.platform = argv[++i];
     else if (arg === '--url') opts.url = argv[++i];
     else if (arg === '--version') opts.version = argv[++i];
+    else if (arg === '--next-review') opts.nextReview = argv[++i];
     else if (arg === '--note') opts.note = argv[++i];
     else if (arg === '--no-tag') opts.tag = false;
     else if (arg.startsWith('--')) throw new Error(`Opción desconocida: ${arg}`);
@@ -44,10 +48,20 @@ function emissionVersion(current) {
   return current;
 }
 
+/** Próxima revisión por defecto: 90 días después de la emisión. */
+function addDays(date, days) {
+  const [year, month, day] = date.split('-').map(Number);
+  const next = new Date(Date.UTC(year, month - 1, day + days));
+  return next.toISOString().slice(0, 10);
+}
+
 function main() {
   const { opts, positional } = parseArgs(process.argv.slice(2));
   if (!positional[0]) throw new Error('Uso: deck-issue.mjs <número|slug> --date YYYY-MM-DD');
   if (!validDate(opts.date)) throw new Error('Falta --date con formato YYYY-MM-DD.');
+  if (opts.nextReview && !validDate(opts.nextReview)) {
+    throw new Error('--next-review necesita formato YYYY-MM-DD.');
+  }
 
   const deck = resolveDeck(positional[0]);
   const spec = deck.spec;
@@ -59,6 +73,7 @@ function main() {
   meta.status = 'published';
   meta.version = version;
   meta.updated = date;
+  meta.nextReview = opts.nextReview || addDays(date, 90);
   meta.emission = {
     ...(meta.emission || {}),
     published: date,

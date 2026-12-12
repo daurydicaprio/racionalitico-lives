@@ -147,7 +147,7 @@
       "geography": "República Dominicana",
       "formula": "Seguimiento judicial de Calamar, Coral e INTRANT; cifras de acusaciones y resoluciones.",
       "confidence": "B",
-      "notes": "PDF de 32 páginas. Calamar: 41,000M atribuidos, 40 imputados, 35 a juicio, 85 inmuebles y 46 vehículos. Coral: 160 inmuebles, 115 vehículos, RD$39.7M y US$283,515 decomisados, RD$5,000M de indemnización. INTRANT: 16 imputados, contrato de RD$1,317,350,997.00, juicio el 5 jun 2026."
+      "notes": "PDF de 32 páginas. Calamar: 41,000M atribuidos, 40 imputados, 35 a juicio, 85 inmuebles y 46 vehículos. Coral: 160 inmuebles, 115 vehículos, RD$39.7M y US$283,515 decomisados, RD$5,000M de indemnización. INTRANT: 16 imputados (9 personas y 7 empresas enviadas a juicio), contrato de RD$1,317,350,997.00, primera audiencia 11 ago 2026 (Operación Camaleón, Sexto Juzgado de la Instrucción, 5 jun 2026)."
     },
     {
       "id": "ANTIPULPO-SENTENCIA",
@@ -304,20 +304,6 @@
       "notes": "Resolución del Cuarto Juzgado de la Instrucción del Distrito Nacional. Juicio de fondo iniciado el 19 ago 2026."
     },
     {
-      "id": "INTRANT-PC9",
-      "org": "Participación Ciudadana",
-      "title": "Noveno Informe: envío a juicio de fondo del caso INTRANT",
-      "url": "https://publicaciones.pciudadana.org/documentos/9-informe-del-observatorio-de-los-casos-de-corrupcion-administrativa",
-      "period": "2022–2026",
-      "cut": "12 jul 2026",
-      "accessed": "4 dic 2026",
-      "unit": "personas y RD$",
-      "geography": "República Dominicana",
-      "formula": "Contrato de RD$1,317,350,997.00; 9 personas y 7 empresas enviadas a juicio; primera audiencia 11 ago 2026.",
-      "confidence": "B",
-      "notes": "Resolución del Sexto Juzgado de la Instrucción del Distrito Nacional del 5 jun 2026. Caso conocido como Operación Camaleón."
-    },
-    {
       "id": "SENASA",
       "org": "Ensegundos",
       "title": "Operación Cobra: desfalco de RD$15,921 millones por modus operandi premeditado dejó a SENASA en quiebra técnica",
@@ -413,7 +399,8 @@
       "geography": "—",
       "formula": "—",
       "confidence": "A",
-      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa."
+      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa.",
+      "format": "print"
     }
   ],
   "slides": [
@@ -874,7 +861,6 @@
         "OPERACION-13-SC",
         "CALAMAR-DL",
         "PGR-CALAMAR",
-        "INTRANT-PC9",
         "SENASA"
       ],
       "footnote": "Montos imputados o atribuidos por el MP; no son decomisos ni recuperaciones. Cortes 2022–2026.",
@@ -962,7 +948,6 @@
         "CORAL-SENTENCIA",
         "MEDUSA-PROCESO",
         "PGR-CALAMAR",
-        "INTRANT-PC9",
         "SENASA"
       ],
       "footnote": "Períodos según acusaciones; el corte es la fecha de los hechos, no la de la investigación.",
@@ -1306,7 +1291,7 @@
       "visual": "Tira de cuatro KPI.",
       "animation": "KPI escalonados.",
       "source": [
-        "INTRANT-PC9"
+        "PC-9"
       ],
       "footnote": "Contrato INTRANT-CCC-LPN-2023-0001; 16 imputados enviados a juicio el 5 jun 2026.",
       "notes": "Caso de la gestión actual: los hechos ocurrieron entre agosto de 2022 y noviembre de 2023.",
@@ -1618,7 +1603,6 @@
         "OPERACION-13-SC",
         "MEDUSA-PROCESO",
         "PGR-CALAMAR",
-        "INTRANT-PC9",
         "SENASA"
       ],
       "footnote": "Cortes al 3 dic 2026. La apelación de Antipulpo está pautada para enero de 2027.",

@@ -131,8 +131,17 @@
         "unit": { "type": "string" },
         "geography": { "type": "string" },
         "formula": { "type": "string" },
+        "format": {
+          "type": "string",
+          "description": "Formato de la fuente cuando no hay URL; usa \"print\" para material impreso."
+        },
         "confidence": { "enum": ["A", "B", "C", "D"] },
-        "notes": { "type": "string" }
+        "notes": { "type": "string" },
+        "slides": {
+          "type": "array",
+          "description": "Láminas que respaldan la fuente. En decks generados se deriva de slide.source; este arreglo solo fuerza o añade láminas.",
+          "items": { "type": "integer", "minimum": 1 }
+        }
       }
     },
     "slide": {

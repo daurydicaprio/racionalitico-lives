@@ -33,7 +33,10 @@ docs/                          # reglas de repo, ciclo de vida y títulos
 2. **Una idea por lámina.** Titular, una bajada, 1–3 datos y fuente. Sin
    kickers, eyebrows ni micro-etiquetas decorativas.
 3. **Cada cifra es rastreable.** Debe existir en `FUENTES.md` o en un footnote.
-   Si cambia una cifra, actualiza todas sus apariciones.
+   Si cambia una cifra, actualiza todas sus apariciones, su fecha de corte y su
+   fecha de acceso. Si una URL muere, se sustituye por la fuente primaria y se
+   anota la diferencia; nunca se deja un enlace muerto.
+   `npm run sources:audit` vigila estructura, frescura y URL.
 4. **Títulos llanos.** Consulta `docs/titulos.md`. Sin dos puntos, sin doble
    pregunta, sin jerga y sin adjetivos vacíos. Ejecuta `npm run title:audit`.
 5. **Sin líneas decorativas.** La jerarquía se construye con tamaño, peso,
@@ -73,7 +76,9 @@ planeada, canal y estado.
 
 Al cerrar cualquier edición, pregunta:
 
-1. ¿Cambió una cifra o una fuente? → actualiza `FUENTES.md` y `data/`.
+1. ¿Cambió una cifra o una fuente? → actualiza `FUENTES.md`, `deck.json → sources`,
+   las fechas de corte/acceso y `data/`; ejecuta
+   `npm run sources:audit -- <deck>` (y `--urls` antes de emitir).
 2. ¿Cambió el orden, una tecla o un título? → reconstruye y valida.
 3. ¿Cambió una regla de estilo o apareció texto pequeño? → actualiza
    `legibilidad.md` / `design-system.md` y ejecuta
@@ -96,6 +101,8 @@ npm run deck:build -- 002
 npm run deck:check -- 002
 npm run deck:qa -- 002 --shots 1,4
 npm run legibility:audit -- 002
+npm run sources:audit -- 002
+npm run sources:audit -- 002 --urls
 npm run deck:context -- 001 --slides 14,31
 npm run deck:find -- 001 "subsidio"
 npm run icons:build

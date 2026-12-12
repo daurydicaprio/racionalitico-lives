@@ -32,6 +32,7 @@
     "repo:check": "node .opencode/skills/dd-presentation-racionalitico/scripts/repo-check.mjs",
     "title:audit": "node .opencode/skills/dd-presentation-racionalitico/scripts/title-audit.mjs",
     "legibility:audit": "node .opencode/skills/dd-presentation-racionalitico/scripts/legibility-audit.mjs",
+    "sources:audit": "node .opencode/skills/dd-presentation-racionalitico/scripts/sources-audit.mjs",
     "site:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs",
     "thumbs:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-thumbs.mjs",
     "icons:build": "node .opencode/skills/dd-presentation-racionalitico/scripts/build-icons.mjs"

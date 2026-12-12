@@ -23,7 +23,7 @@ Anatomía del sector eléctrico dominicano: generación, compra, pérdidas, subs
 | Período | 2019–2026 |
 | Emisión | Emisión por definir |
 | Actualizado | 2026-12-12 |
-| Próxima revisión | — |
+| Próxima revisión | 2027-03-12 |
 
 ## Estructura
 
