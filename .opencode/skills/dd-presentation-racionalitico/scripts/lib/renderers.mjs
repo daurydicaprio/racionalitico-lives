@@ -2057,7 +2057,8 @@ ${col(items)}
           </div>`).join('\n');
 
   const archiveFolder = `${ctx.spec.meta?.number || '000'}-${ctx.spec.slug}`;
-  const archiveLink = (ctx.spec.sources || []).length
+  const archiveStatus = ctx.spec.meta?.status || 'draft';
+  const archiveLink = (ctx.spec.sources || []).length && archiveStatus !== 'draft'
     ? ` · <a href="${attr(`../../fuentes/${archiveFolder}/`)}">Ver el archivo de fuentes</a>`
     : '';
 
