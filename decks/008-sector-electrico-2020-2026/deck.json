@@ -1,9 +1,9 @@
 {
   "$schema": "../../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json",
   "slug": "sector-electrico-2020-2026",
-  "title": "Racionalítico — Sector eléctrico RD 2020 vs 2026",
-  "shortTitle": "Sector eléctrico RD 2020 vs 2026",
-  "subtitle": "Comparación del sistema eléctrico dominicano entre 2020 y 2026: qué cambió, qué costó y qué falta.",
+  "title": "Racionalítico — ¿Mejoró la luz? 2020 vs 2026",
+  "shortTitle": "¿Mejoró la luz? 2020 vs 2026",
+  "subtitle": "Comparación del sector eléctrico dominicano entre 2020 y 2026: capacidad, renovables, inversión, pérdidas, subsidio y lo que falta por verificar.",
   "lang": "es",
   "theme": "dark",
   "footer": "Todas las fuentes en la descripción.",
@@ -11,11 +11,11 @@
     "author": "Racionalítico",
     "number": "008",
     "status": "draft",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "created": "2026-12-12",
     "updated": "2026-12-26",
     "period": "2020–2026",
-    "description": "Comparación del sector eléctrico dominicano entre 2020 y 2026: capacidad, renovables, inversión, almacenamiento, pérdidas, subsidio y costo de ser isla.",
+    "description": "Comparación del sector eléctrico dominicano entre 2020 y 2026: capacidad, renovables, inversión, pérdidas, subsidio y lo que falta por verificar.",
     "emission": {
       "planned": null,
       "published": null,
@@ -46,6 +46,13 @@
         "slides": [
           "12"
         ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-26",
+        "version": "0.2.0",
+        "note": "Se construye el balance 2020 vs 2026 con los datos aportados, estimaciones marcadas y láminas de verificación.",
+        "slides": []
       }
     ],
     "series": "Racionalítico Lives"
@@ -59,12 +66,12 @@
     {
       "name": "Balance",
       "from": 8,
-      "to": 11
+      "to": 31
     },
     {
       "name": "Cierre",
-      "from": 12,
-      "to": 14
+      "from": 32,
+      "to": 34
     }
   ],
   "sources": [
@@ -95,7 +102,7 @@
       "geography": "Global (Twitter)",
       "formula": "126,000 historias; 3 millones de usuarios; 2006–2017",
       "confidence": "A",
-      "notes": "Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos."
+      "notes": "Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas."
     },
     {
       "id": "UNESCO-DESINFORMACION-2023",
@@ -109,7 +116,429 @@
       "geography": "16 países",
       "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas",
       "confidence": "A",
-      "notes": "85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda."
+      "notes": "85% preocupado por la desinformación en línea; 68% señala las redes sociales."
+    },
+    {
+      "id": "MATERIAL-008-2026",
+      "org": "Racionalítico · material de sesión",
+      "title": "Dossier inicial del sector eléctrico 2020–2026",
+      "period": "2020–2026",
+      "cut": "12 dic 2026",
+      "accessed": "26 dic 2026",
+      "unit": "varias",
+      "geography": "República Dominicana",
+      "formula": "Síntesis de trabajo recibida en sesión; datos clave en CSV",
+      "confidence": "D",
+      "notes": "Cifras sin verificar. Las láminas marcan estimaciones con ~, > o “sin verificar”.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "SERIE-PERDIDAS-SUBSIDIO-2000-2026",
+      "org": "Racionalítico · material de sesión",
+      "title": "Pérdidas de EDEs y subsidio eléctrico 2000–2026",
+      "period": "2000–2026",
+      "cut": "26 dic 2026",
+      "accessed": "26 dic 2026",
+      "unit": "%; RD$M; US$M",
+      "geography": "República Dominicana",
+      "formula": "Serie anual aportada; estimaciones 2000–2008 marcadas",
+      "confidence": "D",
+      "notes": "Cruzar con CDEEE/MEM, DIGEPRES, Hacienda y BCRD antes de emitir.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "RESUMEN-GOBIERNOS-2000-2026",
+      "org": "Racionalítico · material de sesión",
+      "title": "Resumen comparativo por gobierno 2000–2026",
+      "period": "2000–2026",
+      "cut": "26 dic 2026",
+      "accessed": "26 dic 2026",
+      "unit": "%; RD$M/año; US$M/año",
+      "geography": "República Dominicana",
+      "formula": "Promedios anuales por gestión aportados en sesión",
+      "confidence": "D",
+      "notes": "Incluye años completos por gestión; revisar transiciones y términos reales.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "TRILEMA-2000-2026",
+      "org": "Racionalítico · material de sesión",
+      "title": "Trilema eléctrico: abastecimiento, pérdidas y subsidio/PIB 2000–2026",
+      "period": "2000–2026",
+      "cut": "26 dic 2026",
+      "accessed": "26 dic 2026",
+      "unit": "%; % del PIB",
+      "geography": "República Dominicana",
+      "formula": "Serie anual aportada; 2000–2016 con estimaciones",
+      "confidence": "D",
+      "notes": "Abastecimiento oficial documentado 2017–2026; años previos estimados.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "ESCENARIO-90-2026",
+      "org": "Racionalítico · material de sesión",
+      "title": "Escenario 90 % renovable: supuestos y capex estimado",
+      "period": "2034–2036",
+      "cut": "12 dic 2026",
+      "accessed": "26 dic 2026",
+      "unit": "MW; MWh; US$M",
+      "geography": "República Dominicana",
+      "formula": "21,000 GWh ÷ 1.88 GWh/MW ≈ 11,170 MW; capex por componente",
+      "confidence": "D",
+      "notes": "Ejercicio de orden de magnitud; no es plan oficial. Faltan O&M, financiamiento y terreno.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "MEM-MATRIZ-2020-2026",
+      "org": "MEM",
+      "title": "Capacidad instalada por fuente 2020 y 2026",
+      "period": "2020–2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "%; MW",
+      "geography": "República Dominicana",
+      "formula": "Por buscar fuentes primarias; datos atribuidos a MEM/OC en el material",
+      "confidence": "D",
+      "notes": "Por verificar: definición de “limpia”, corte y si incluye autogeneración.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "OC-GENERACION-2026",
+      "org": "Organismo Coordinador",
+      "title": "Generación por fuente y participación real 2026",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "%; GWh",
+      "geography": "República Dominicana",
+      "formula": "Por buscar fuente primaria; participación en generación, no capacidad",
+      "confidence": "D",
+      "notes": "Por verificar: año móvil y definición de generación renovable.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "CNE-INVERSION-DETALLE",
+      "org": "CNE",
+      "title": "Inversión aprobada, en construcción y en operación 2020–2026",
+      "period": "2016–2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "US$M; US$M/año",
+      "geography": "República Dominicana",
+      "formula": "Promedios anuales y total declarado ante la CNE",
+      "confidence": "D",
+      "notes": "Por verificar: separar declarado, ejecutado, público y privado; posible doble conteo.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "CNE-PEN",
+      "org": "CNE",
+      "title": "Plan Energético Nacional y meta renovable 2030",
+      "period": "2026–2038",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "%; MW; GWh",
+      "geography": "República Dominicana",
+      "formula": "Meta oficial citada: 30–35 % renovable hacia 2030",
+      "confidence": "D",
+      "notes": "Por verificar con el PEN: escenarios, metas y proyección de demanda.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "EGEHID-HIDRO",
+      "org": "EGEHID",
+      "title": "Capacidad hidroeléctrica instalada",
+      "period": "2020–2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "MW",
+      "geography": "República Dominicana",
+      "formula": "~627 MW estables; Sabaneta, Guayubín y Los Limones",
+      "confidence": "D",
+      "notes": "Por verificar con EGEHID: capacidad disponible, generación y estado de proyectos.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "ETED-RED",
+      "org": "ETED",
+      "title": "Plan de expansión de transmisión y subestaciones",
+      "period": "2020–2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "US$M; km",
+      "geography": "República Dominicana",
+      "formula": "Expansión de líneas, subestaciones y medidores",
+      "confidence": "D",
+      "notes": "Por verificar: inversión ejecutada en redes e inercia del sistema aislado.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "SIE-TARIFAS",
+      "org": "SIE",
+      "title": "Pliego tarifario y subsidio por kWh",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "US$/kWh; RD$/kWh",
+      "geography": "República Dominicana",
+      "formula": "Tarifa nacional ~US$0.115/kWh citada del material",
+      "confidence": "D",
+      "notes": "Por verificar: promedio residencial subsidiado, impuestos y subsidio por kWh.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "BCRD-IED",
+      "org": "BCRD",
+      "title": "Inversión extranjera directa del sector energético, 1S2026",
+      "period": "1S2026",
+      "cut": "jun 2026",
+      "accessed": "12 dic 2026",
+      "unit": "US$M",
+      "geography": "República Dominicana",
+      "formula": "US$910.9M citados del material",
+      "confidence": "D",
+      "notes": "Por verificar: si incluye solo energía o también minería; posible doble conteo.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "DGII-IMPUESTO-25",
+      "org": "DGII / MICM / CNE",
+      "title": "Identificación del impuesto del 25 % y su base legal",
+      "period": "por identificar",
+      "cut": "2026",
+      "accessed": "26 dic 2026",
+      "unit": "%",
+      "geography": "República Dominicana",
+      "formula": "No identificado: ITBIS, arancel, renta u otro",
+      "confidence": "D",
+      "notes": "No usar como dato hasta identificar hecho imponible, sujeto y base legal.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "CEPM-PLIEGO",
+      "org": "CEPM / SIE",
+      "title": "Pliego tarifario, clientes y pérdidas de CEPM",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "RD$/kWh; %",
+      "geography": "Zona de concesión CEPM",
+      "formula": "Tarifa citada RD$22.90/kWh ≈ US$0.36–0.38/kWh",
+      "confidence": "D",
+      "notes": "Por verificar tipo de cliente, impuestos, pérdidas y número de clientes.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "EDE-PERDIDAS",
+      "org": "EDE / SIE",
+      "title": "Pérdidas, morosidad y calidad por distribuidora",
+      "period": "2026",
+      "cut": "sep 2026",
+      "accessed": "26 dic 2026",
+      "unit": "%",
+      "geography": "República Dominicana",
+      "formula": "EDEESTE 56.9 % de pérdidas citado del material",
+      "confidence": "D",
+      "notes": "Por verificar con MEM/SIE: pérdidas técnicas y no técnicas por EDE.",
+      "url": "",
+      "format": "print"
+    },
+    {
+      "id": "MEM-DEMANDA-2026",
+      "org": "MEM",
+      "title": "La demanda eléctrica máxima alcanza niveles históricos de 4,077.97 MW",
+      "url": "https://mem.gob.do/la-demanda-electrica-maxima-alcanza-niveles-historicos-de-4077-97-mw/",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "MW",
+      "geography": "República Dominicana",
+      "formula": "Demanda máxima registrada por el MEM",
+      "confidence": "A",
+      "notes": "Dato oficial provisional: 4,077.97 MW. El material usa ~4,300 MW sin verificar definición."
+    },
+    {
+      "id": "CNE-INVERSION-2026",
+      "org": "CNE",
+      "title": "Inversiones en sector energético sobrepasarán los US$1,300 millones",
+      "url": "https://cne.gob.do/noticia/inversiones-en-sector-energetico-sobrepasaran-los-us1300-millones/",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "US$M",
+      "geography": "República Dominicana",
+      "formula": "Nota oficial de la CNE sobre ritmo de inversión",
+      "confidence": "B",
+      "notes": "Contexto del ritmo ~US$900–1,300M/año; no respalda el escenario 90 %."
+    },
+    {
+      "id": "BLOOMBERG-URUGUAY-2026",
+      "org": "Bloomberg Línea",
+      "title": "Así logró este país de América Latina generar toda su electricidad con fuentes 100 % renovables",
+      "url": "https://www.bloomberglinea.com/2026/08/05/asi-logro-este-pais-de-america-latina-generar-toda-su-electricidad-con-fuentes-100-renovables/",
+      "period": "2026",
+      "cut": "5 ago 2026",
+      "accessed": "12 dic 2026",
+      "unit": "%",
+      "geography": "Uruguay",
+      "formula": "Reportaje sobre el caso uruguayo",
+      "confidence": "C",
+      "notes": "Contexto, no tesis. Uruguay conserva respaldo hidroeléctrico e interconexión regional."
+    },
+    {
+      "id": "AMIF-RENOVABLES",
+      "org": "AMIF",
+      "title": "Los 9 países de América Latina con mayor participación de energías renovables en su matriz eléctrica",
+      "url": "https://amif.org.mx/los-9-paises-de-america-latina-con-mayor-participacion-de-energias-renovables-en-su-matriz-electrica/",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "%",
+      "geography": "América Latina",
+      "formula": "Ranking gremial; verificar fuente original y año",
+      "confidence": "C",
+      "notes": "Cifras citadas: Paraguay 100 %, Costa Rica 92 %. Contexto regional."
+    },
+    {
+      "id": "PV-MAGAZINE-IRENA-2026",
+      "org": "pv magazine Latinoamérica",
+      "title": "Los costos de la energía solar y el almacenamiento firme caen a 54 dólares/MWh, dice IRENA",
+      "url": "https://www.pv-magazine-latam.com/2026/05/07/los-costos-de-la-energia-solar-y-el-almacenamiento-firme-caen-a-54-dolares-mwh-dice-irena/",
+      "period": "2026",
+      "cut": "7 may 2026",
+      "accessed": "12 dic 2026",
+      "unit": "US$/MWh",
+      "geography": "Global",
+      "formula": "Reseña de costos IRENA; buscar informe primario",
+      "confidence": "C",
+      "notes": "Solo referencia de costos; no valida el escenario 90 % del material."
+    },
+    {
+      "id": "KINPOWER-BESS-2026",
+      "org": "Kinpower",
+      "title": "Costos de energía solar y almacenamiento en baterías para 2026",
+      "url": "https://www.kinpower.com/es/solar-battery-storage-costs-2026",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "US$/MW; US$/MWh",
+      "geography": "Global",
+      "formula": "Benchmark de capex solar, eólico y BESS",
+      "confidence": "C",
+      "notes": "Consultoría; usar solo como orden de magnitud y verificar cotizaciones reales."
+    },
+    {
+      "id": "CEPM-QUIENES-SOMOS",
+      "org": "CEPM",
+      "title": "Quiénes somos",
+      "url": "https://cepm.com.do/quienes-somos/",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "—",
+      "geography": "Zona de concesión CEPM",
+      "formula": "Modelo de red, prepago y concesión",
+      "confidence": "B",
+      "notes": "Fuente de la empresa; no independiente. Verificar datos operativos con el pliego."
+    },
+    {
+      "id": "CEPM-FAQ",
+      "org": "CEPM",
+      "title": "Preguntas frecuentes",
+      "url": "https://cepm.com.do/faq/",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "—",
+      "geography": "Zona de concesión CEPM",
+      "formula": "Cobertura, tarifas y servicio",
+      "confidence": "B",
+      "notes": "Fuente de la empresa; confirma cobertura de la franja turística."
+    },
+    {
+      "id": "CEPM-BUNSTER-TRANSICION",
+      "org": "CEPM",
+      "title": "Rolando González Bunster: “CEPM garantiza la estabilidad y seguridad necesaria para una transición energética sostenible”",
+      "url": "https://cepm.com.do/rolando-gonzalez-bunster-cepm-garantiza-la-estabilidad-y-seguridad-necesaria-para-una-transicion-energetica-sostenible/",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "%",
+      "geography": "Zona de concesión CEPM",
+      "formula": "Declaraciones sobre solar, baterías y gas natural",
+      "confidence": "C",
+      "notes": "Comunicación corporativa; la cifra ~30 % de demanda solar/baterías requiere verificación."
+    },
+    {
+      "id": "INTERENERGY",
+      "org": "InterEnergy",
+      "title": "InterEnergy — Powering the Caribbean and Latin America",
+      "url": "https://interenergy.com/",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "—",
+      "geography": "Caribe y Latinoamérica",
+      "formula": "Propiedad de CEPM",
+      "confidence": "B",
+      "notes": "Confirma que CEPM pertenece a InterEnergy Group, no a Grupo Puntacana."
+    },
+    {
+      "id": "SUPERATE-BONOLUZ",
+      "org": "Supérate / DDSS",
+      "title": "CEPM y Supérate firman acuerdo para implementar el subsidio Bonoluz a familias vulnerables",
+      "url": "https://www.superate.gob.do/noticias/cepm-y-superate-firman-acuerdo-para-implementar-el-subsidio-bonoluz-a-familias-vulnerables/",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "—",
+      "geography": "Zona de concesión CEPM",
+      "formula": "Programa de subsidio focalizado Bonoluz",
+      "confidence": "A",
+      "notes": "Dato oficial provisional; verificar cobertura y monto del subsidio."
+    },
+    {
+      "id": "EDEESTE-ALTAGRACIA",
+      "org": "EDEESTE",
+      "title": "Edeeste presenta en La Altagracia plan de mejoras para fortalecer el servicio eléctrico en Higüey y zonas cercanas",
+      "url": "https://edeeste.com.do/edeeste-presenta-en-la-altagracia-plan-de-mejoras-para-fortalecer-el-servicio-electrico-en-higuey-y-zonas-cercanas/",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "—",
+      "geography": "La Altagracia",
+      "formula": "Nota oficial sobre servicio en Higüey y zonas cercanas",
+      "confidence": "B",
+      "notes": "Contexto de la frontera CEPM/EDEESTE; no confirma pérdidas de 56.9 %."
+    },
+    {
+      "id": "BLOOMBERG-TARIFAS",
+      "org": "Bloomberg Línea",
+      "title": "Los países de América Latina con las tarifas de electricidad residencial más altas y qué las encarece",
+      "url": "https://www.bloomberglinea.com/economia/los-paises-de-america-latina-con-las-tarifas-de-electricidad-residencial-mas-altas-y-que-las-encarece/",
+      "period": "2026",
+      "cut": "2026",
+      "accessed": "12 dic 2026",
+      "unit": "US$/kWh",
+      "geography": "América Latina",
+      "formula": "Comparación regional de tarifas residenciales",
+      "confidence": "C",
+      "notes": "Contexto, no tesis. Cifras del material: Guatemala 0.294, Bahamas 0.262, Jamaica 0.258."
     }
   ],
   "slides": [
@@ -125,10 +554,10 @@
       "animation": "Entrada escalonada del titular, período y regla.",
       "source": [],
       "footnote": "",
-      "notes": "Abrir con la pregunta: ¿qué cambió en el sector eléctrico dominicano entre 2020 y 2026?",
+      "notes": "Abrir con la pregunta: ¿mejoró la luz entre 2020 y 2026? Ni todo está mal ni todo está resuelto.",
       "copy": {
-        "headline": "SECTOR ELÉCTRICO\n**2020 VS 2026**",
-        "sub": "REPÚBLICA DOMINICANA · COMPARACIÓN"
+        "headline": "¿MEJORÓ\n**LA LUZ?**",
+        "sub": "REPÚBLICA DOMINICANA · 2020 VS 2026"
       }
     },
     {
@@ -303,83 +732,1450 @@
     },
     {
       "key": "3",
-      "title": "Punto de partida",
-      "type": "statement",
+      "title": "El punto de partida",
+      "type": "metrics",
       "act": "Balance",
-      "objective": "Fijar la foto de 2020: capacidad, generación, pérdidas, subsidio y tarifa.",
-      "duration": 60,
+      "objective": "Fijar la foto de 2020: capacidad limpia, renovables variables, pérdidas y subsidio.",
+      "duration": 55,
+      "data": "2020: capacidad limpia 23.5%; renovables variables 555.9 MW; pérdidas EDEs 33.1%; subsidio nominal RD$34,286.7M.",
+      "visual": "Cuatro KPI de 2020.",
+      "animation": "Entrada escalonada de los cuatro KPI.",
+      "source": [
+        "MEM-MATRIZ-2020-2026",
+        "SERIE-PERDIDAS-SUBSIDIO-2000-2026"
+      ],
+      "footnote": "Cifras del material aportado; 2020 y definiciones por verificar con MEM y DIGEPRES.",
+      "notes": "No se parte de cero ni de un sistema sano. Estas cifras son la base de comparación; varias son estimaciones del material.",
       "copy": {
-        "lines": [
-          "El punto",
-          "de partida."
+        "title": "El punto de partida",
+        "sub": "Qué había en 2020 en capacidad limpia, renovables variables, pérdidas y subsidio.",
+        "items": [
+          {
+            "label": "Capacidad limpia",
+            "value": "23.5",
+            "unit": "%",
+            "sub": "2020 · incluye hidro · sin verificar"
+          },
+          {
+            "label": "Renovables variables",
+            "value": "555.9",
+            "unit": "MW",
+            "sub": "Solar, eólica y biomasa · sin verificar"
+          },
+          {
+            "label": "Pérdidas EDEs",
+            "value": "33.1",
+            "unit": "%",
+            "sub": "2020 · serie aportada"
+          },
+          {
+            "label": "Subsidio nominal",
+            "value": "34,286.7",
+            "unit": "RD$M",
+            "sub": "2020 · DIGEPRES/MEM · aportado"
+          }
         ]
-      },
-      "data": "Completar con la foto de 2020 y su fuente primaria.",
-      "visual": "Statement. Si hay serie, cambiar a metrics, table o line.",
-      "animation": "Entrada estándar.",
-      "source": [],
-      "footnote": "Completar la fuente en FUENTES.md.",
-      "notes": "Trabajo: reutilizar o adaptar las láminas 14, 15 y 21 del 001. Ver data/maqueta.md."
+      }
     },
     {
       "key": "4",
-      "title": "Lo que cambió",
-      "type": "statement",
+      "title": "La capacidad limpia creció 15 puntos",
+      "type": "metrics",
       "act": "Balance",
-      "objective": "Mostrar el avance 2020–2026 en renovables, inversión y almacenamiento.",
+      "objective": "Mostrar el salto de capacidad limpia y renovable entre 2020 y 2026 sin confundirlo con generación.",
       "duration": 60,
+      "data": "Capacidad limpia 23.5% (2020) → 38.5% (2026); renovables variables 555.9 → 2,517 MW; solar +806.6%; techos >460 MW.",
+      "visual": "Cuatro KPI de capacidad instalada con el dato 2026 en acento.",
+      "animation": "Entrada escalonada de los cuatro KPI.",
+      "source": [
+        "MEM-MATRIZ-2020-2026",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Capacidad instalada, no generación. Cifras sin verificar con MEM/OC; el detalle sigue en la próxima lámina.",
+      "notes": "El salto es real en capacidad instalada. Insistir en que 38.5% no es participación en generación.",
       "copy": {
-        "lines": [
-          "Lo que",
-          "**cambió.**"
+        "title": "La capacidad limpia creció 15 puntos",
+        "sub": "Capacidad instalada 2020 vs 2026. La generación real se mide aparte y depende del clima.",
+        "items": [
+          {
+            "label": "Capacidad limpia 2020",
+            "value": "23.5",
+            "unit": "%",
+            "sub": "del total instalado · sin verificar"
+          },
+          {
+            "label": "Capacidad limpia 2026",
+            "value": "38.5",
+            "unit": "%",
+            "sub": "del total instalado · sin verificar",
+            "accent": true
+          },
+          {
+            "label": "Renovables variables",
+            "value": "2,517",
+            "unit": "MW",
+            "sub": "2020: 555.9 MW · mediados 2026"
+          },
+          {
+            "label": "Solar",
+            "value": "+806.6",
+            "unit": "%",
+            "sub": "crecimiento de capacidad 2020–2026"
+          }
         ]
-      },
-      "data": "Completar con capacidad renovable, inversión y baterías.",
-      "visual": "Statement o timeline.",
-      "animation": "Entrada estándar.",
-      "source": [],
-      "footnote": "Completar la fuente en FUENTES.md.",
-      "notes": "Trabajo: reutilizar o adaptar las láminas 21, 22 y 34 del 001. No confundir capacidad con generación."
+      }
     },
     {
       "key": "5",
-      "title": "Lo que costó",
-      "type": "statement",
+      "title": "Capacidad instalada no es generación",
+      "type": "table",
       "act": "Balance",
-      "objective": "Traducir el avance a inversión, subsidio y costo de respaldo.",
-      "duration": 60,
+      "objective": "Separar capacidad instalada de generación real por fuente y señalar los límites de cada dato.",
+      "duration": 65,
+      "data": "Solar +806.6% capacidad, >10% consumo total, >54% capacidad renovable; eólica +30.2% y ~5% generación; hidro 627 MW y ~6%; biomasa <2%; techos >460 MW.",
+      "visual": "Tabla de fuentes con capacidad, generación y lectura, fila solar resaltada.",
+      "animation": "Entrada estándar de la tabla.",
+      "source": [
+        "MEM-MATRIZ-2020-2026",
+        "OC-GENERACION-2026",
+        "EGEHID-HIDRO"
+      ],
+      "footnote": "Estimaciones del material recibido; capacidad y generación no son intercambiables. Verificar con MEM/OC.",
+      "notes": "La lámina responde a la trampa de leer 38.5% como generación. El sol es intermitente; la noche exige respaldo.",
       "copy": {
-        "lines": [
-          "Lo que",
-          "**costó.**"
+        "title": "Capacidad instalada no es generación",
+        "sub": "Lo que aporta cada fuente en capacidad y en generación. El sol crece, pero no de noche.",
+        "columns": [
+          "Fuente",
+          "Capacidad 2020–2026",
+          "Generación 2026",
+          "Lectura"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Solar",
+              "+806.6 % capacidad",
+              ">10 % consumo total",
+              ">54 % de la capacidad renovable"
+            ],
+            "highlight": true
+          },
+          [
+            "Eólica",
+            "+30.2 % capacidad",
+            "~5 %",
+            "Apoyo menor"
+          ],
+          [
+            "Hidroeléctrica",
+            "~627 MW estables",
+            "~6 %",
+            "Depende de lluvias"
+          ],
+          [
+            "Biomasa",
+            "Sin crecimiento nuevo",
+            "<2 %",
+            "Principalmente bagazo"
+          ],
+          [
+            "Techos solares",
+            ">460 MW",
+            "—",
+            "Autogeneración distribuida"
+          ]
         ]
-      },
-      "data": "Completar con inversión, subsidio y costo de baterías/gas.",
-      "visual": "Metrics, hbars o table.",
-      "animation": "Entrada estándar.",
-      "source": [],
-      "footnote": "Completar la fuente en FUENTES.md.",
-      "notes": "Trabajo: reutilizar o adaptar las láminas 22 y 39 del 001. Separar inversión pública, privada y subsidio."
+      }
     },
     {
       "key": "6",
-      "title": "Lo que falta",
-      "type": "statement",
+      "title": "El sol de día no cubre el pico de la noche",
+      "type": "metrics",
       "act": "Balance",
-      "objective": "Cerrar con lo pendiente: almacenamiento, red, pérdidas, tarifa y comparación regional.",
+      "objective": "Explicar por qué la capacidad solar no garantiza electricidad firme en el pico nocturno.",
       "duration": 60,
+      "data": "Pico histórico MEM 4,077.97 MW; material ~4,300 MW; pico 7–11 p.m.; primeros 200 MW de baterías a finales de 2026; generación anual ~22,000 GWh.",
+      "visual": "Cuatro KPI sobre demanda, baterías y generación.",
+      "animation": "Entrada escalonada de los cuatro KPI.",
+      "source": [
+        "MEM-DEMANDA-2026",
+        "MEM-MATRIZ-2020-2026",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Pico MEM oficial provisional; 4,300 MW y 22,000 GWh son estimaciones sin verificar.",
+      "notes": "Pico nocturno entre 7 y 11 p.m. Guardar 200 MW de baterías es un inicio, no una solución completa.",
+      "copy": {
+        "title": "El sol de día no cubre el pico de la noche",
+        "sub": "El pico de consumo dominicano se concentra entre las 7 y las 11 de la noche.",
+        "items": [
+          {
+            "label": "Pico histórico MEM",
+            "value": "4,077.97",
+            "unit": "MW",
+            "sub": "oficial provisional · 2026",
+            "accent": true
+          },
+          {
+            "label": "Cifra del material",
+            "value": "~4,300",
+            "unit": "MW",
+            "sub": "sin verificar definición"
+          },
+          {
+            "label": "Baterías a gran escala",
+            "value": "200",
+            "unit": "MW",
+            "sub": "primeros proyectos · finales 2026"
+          },
+          {
+            "label": "Generación anual",
+            "value": "~22,000",
+            "unit": "GWh",
+            "sub": "2026 · enero: 1,797 GWh"
+          }
+        ]
+      }
+    },
+    {
+      "key": "7",
+      "title": "La inversión anual se multiplicó por 4.7",
+      "type": "metrics",
+      "act": "Balance",
+      "objective": "Mostrar el salto de inversión renovable y total sectorial, separando declarado de ejecutado.",
+      "duration": 60,
+      "data": "Ritmo anual US$193M (2016–2020) → US$900.4M (2021–2026); renovables >US$3,000M; total sectorial >US$11,360M; IED 1S2026 US$910.9M.",
+      "visual": "Cuatro KPI de inversión con el ritmo reciente en acento.",
+      "animation": "Entrada escalonada de los cuatro KPI.",
+      "source": [
+        "CNE-INVERSION-2026",
+        "CNE-INVERSION-DETALLE",
+        "BCRD-IED",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Cifras sin verificar: declarado no es ejecutado; separar aprobado, construcción y operación.",
+      "notes": "US$3,000M renovables y US$11,360M total no son comparables. Verificar doble conteo con IED.",
+      "copy": {
+        "title": "La inversión anual se multiplicó por 4.7",
+        "sub": "Promedio anual declarado ante la CNE: US$193M en 2016–2020 vs US$900.4M en 2021–2026.",
+        "items": [
+          {
+            "label": "Ritmo 2016–2020",
+            "value": "193",
+            "unit": "US$M/año",
+            "sub": "promedio anual · sin verificar"
+          },
+          {
+            "label": "Ritmo 2021–2026",
+            "value": "900.4",
+            "unit": "US$M/año",
+            "sub": "promedio anual · ~4.7×",
+            "accent": true
+          },
+          {
+            "label": "Renovables 2020–2026",
+            "value": ">3,000",
+            "unit": "US$M",
+            "sub": "casi toda inversión privada"
+          },
+          {
+            "label": "Total sectorial",
+            "value": ">11,360",
+            "unit": "US$M",
+            "sub": "declarado ante CNE hasta 2026"
+          }
+        ]
+      }
+    },
+    {
+      "key": "8",
+      "title": "Quién puso el dinero",
+      "type": "stack",
+      "act": "Balance",
+      "objective": "Distinguir inversión privada en renovables de la inversión pública en hidro, red y subsidio.",
+      "duration": 55,
+      "data": ">95% de inversión renovable privada; EGEHID ~627 MW; ETED red; subsidio RD$121,501.5M en 2026; IED energética US$910.9M en 1S2026.",
+      "visual": "Cinco capas explicativas, con la capa privada en acento.",
+      "animation": "Entrada estándar de las capas.",
+      "source": [
+        "MEM-MATRIZ-2020-2026",
+        "EGEHID-HIDRO",
+        "ETED-RED",
+        "BCRD-IED",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Ley 57-07 incentivó capital privado; costo fiscal de las exenciones sin cuantificar.",
+      "notes": "No es una composición exacta del total invertido: son capas para ordenar quién hace qué. El Estado no construye parques solares ni eólicos.",
+      "copy": {
+        "title": "Quién puso el dinero",
+        "sub": "Más del 95 % del capital renovable es privado; el Estado concentra hidro, red y subsidio. Capas explicativas.",
+        "layers": [
+          {
+            "label": "Renovables privadas",
+            "note": ">95 % del capital renovable · nacional y extranjero",
+            "tone": "base"
+          },
+          {
+            "label": "Hidroeléctricas públicas",
+            "note": "~627 MW · EGEHID: Sabaneta, Guayubín, Los Limones"
+          },
+          {
+            "label": "Redes y medidores",
+            "note": "ETED · subestaciones, líneas y compras"
+          },
+          {
+            "label": "Subsidio tarifario",
+            "note": "Pago a través de las EDE · RD$121,501.5M en 2026"
+          },
+          {
+            "label": "IED energética 1S2026",
+            "note": "US$910.9M · BCRD, sin verificar"
+          }
+        ]
+      }
+    },
+    {
+      "key": "9",
+      "title": "La región avanza, pero la geografía no es igual",
+      "type": "hbars",
+      "act": "Balance",
+      "objective": "Comparar la participación renovable regional y matizar la comparación con República Dominicana.",
+      "duration": 50,
+      "data": "Paraguay 100%, Uruguay 97%, Costa Rica 92%, República Dominicana ~22% de generación (2026, estimación).",
+      "visual": "Barras horizontales de participación renovable con RD en acento.",
+      "animation": "Entrada secuencial de las barras.",
+      "source": [
+        "AMIF-RENOVABLES",
+        "BLOOMBERG-URUGUAY-2026",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Participación renovable citada; RD ~22 % de generación es estimación sin verificar.",
+      "notes": "No mezclar capacidad con generación. Paraguay y Costa Rica tienen ventajas geográficas que RD no replica.",
+      "copy": {
+        "title": "La región avanza, pero la geografía no es igual",
+        "sub": "Participación renovable citada: Paraguay, Uruguay y Costa Rica frente a República Dominicana.",
+        "max": 100,
+        "header": true,
+        "labelLabel": "País",
+        "valueLabel": "Renovable",
+        "bars": [
+          {
+            "label": "Paraguay",
+            "value": 100,
+            "display": "100 %"
+          },
+          {
+            "label": "Uruguay",
+            "value": 97,
+            "display": "97 %"
+          },
+          {
+            "label": "Costa Rica",
+            "value": 92,
+            "display": "92 %"
+          },
+          {
+            "label": "República Dominicana",
+            "value": 22,
+            "display": "~22 %",
+            "sub": "generación 2026 · estimación",
+            "accent": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "d",
+      "title": "La geografía cambia la respuesta",
+      "type": "table",
+      "act": "Balance",
+      "objective": "Explicar por qué los casos de Paraguay, Costa Rica y Uruguay no se copian automáticamente en RD.",
+      "duration": 60,
+      "data": "Paraguay 100% con represas compartidas; Costa Rica 92% con ríos de montaña y geotermia; Uruguay 97% con viento, sol, biomasa e interconexión; RD ~22% con red aislada.",
+      "visual": "Tabla de cuatro países con ventaja principal y límite para RD.",
+      "animation": "Entrada estándar de la tabla.",
+      "source": [
+        "AMIF-RENOVABLES",
+        "BLOOMBERG-URUGUAY-2026",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Uruguay tardó cerca de una década y conserva respaldo hidroeléctrico e interconexión.",
+      "notes": "La lección de Uruguay es de marco, red y tiempo, no de copiar una meta en siete años. No tiene montañas altas ni volcanes, pero no es isla.",
+      "copy": {
+        "title": "La geografía cambia la respuesta",
+        "sub": "Tres países con alta participación renovable y por qué su modelo no se copia tal cual.",
+        "columns": [
+          "País",
+          "Renovable",
+          "Ventaja principal",
+          "Límite para RD"
+        ],
+        "rows": [
+          [
+            "Paraguay",
+            "100 %",
+            "Grandes ríos y represas compartidas",
+            "Sin ríos continentales ni vecinos"
+          ],
+          [
+            "Costa Rica",
+            "92 %",
+            "Ríos de montaña y geotermia volcánica",
+            "Sin volcanes ni cordilleras altas"
+          ],
+          [
+            "Uruguay",
+            "97 %",
+            "Viento, sol, biomasa e interconexión",
+            "Es isla, sin mercado regional"
+          ],
+          {
+            "cells": [
+              "República Dominicana",
+              "~22 %",
+              "Sol, algo de viento y biomasa",
+              "Ríos cortos y red aislada"
+            ],
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "e",
+      "title": "El costo de ser una isla",
+      "type": "metrics",
+      "act": "Balance",
+      "objective": "Mostrar cómo la falta de interconexión y la importación de combustibles encarecen la electricidad.",
+      "duration": 55,
+      "data": "Sin interconexión eléctrica; tarifa nacional ~US$0.115/kWh subsidiada; CEPM ~US$0.36–0.38/kWh; pico 7–11 p.m.",
+      "visual": "Cuatro KPI sobre aislamiento, tarifa subsidiada, tarifa CEPM y pico nocturno.",
+      "animation": "Entrada escalonada de los cuatro KPI.",
+      "source": [
+        "SIE-TARIFAS",
+        "CEPM-PLIEGO",
+        "BLOOMBERG-TARIFAS",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Tarifas sin verificar tipo de cliente e impuestos; comparar con pliegos oficiales.",
+      "notes": "Sin interconexión no se importa electricidad barata. La reserva rodante y el flete encarecen el kWh. CEPM no es comparable sin aclarar cliente e impuestos.",
+      "copy": {
+        "title": "El costo de ser una isla",
+        "sub": "Sin interconexión eléctrica, la reserva y el combustible importado encarecen cada kWh.",
+        "items": [
+          {
+            "label": "Interconexión eléctrica",
+            "value": "0",
+            "sub": "red aislada; sin importar electricidad"
+          },
+          {
+            "label": "Tarifa nacional",
+            "value": "~0.115",
+            "unit": "US$/kWh",
+            "sub": "promedio residencial subsidiado",
+            "accent": true
+          },
+          {
+            "label": "Tarifa CEPM",
+            "value": "~0.36–0.38",
+            "unit": "US$/kWh",
+            "sub": "≈ RD$22.90/kWh · verificar cliente"
+          },
+          {
+            "label": "Pico nocturno",
+            "value": "7–11",
+            "unit": "p.m.",
+            "sub": "requiere respaldo firme"
+          }
+        ]
+      }
+    },
+    {
+      "key": "x",
+      "title": "La tarifa residencial comparada en la región",
+      "type": "hbars",
+      "act": "Balance",
+      "objective": "Comparar la tarifa residencial citada de República Dominicana con otros países de la región.",
+      "duration": 50,
+      "data": "US$/kWh citados: Guatemala 0.294, Bahamas 0.262, Jamaica 0.258, RD ~0.115 (subsidiada), Ecuador 0.097, Paraguay 0.056.",
+      "visual": "Barras horizontales de tarifa residencial, RD en acento.",
+      "animation": "Entrada secuencial de las barras.",
+      "source": [
+        "BLOOMBERG-TARIFAS",
+        "SIE-TARIFAS",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Tarifas residenciales citadas del material; verificar cliente, impuestos y fuente original.",
+      "notes": "La tarifa dominicana es un promedio subsidiado, no el costo real. CEPM (~US$0.36–0.38) es una concesión turística y no debe mezclarse con el promedio nacional.",
+      "copy": {
+        "title": "La tarifa residencial comparada en la región",
+        "sub": "US$/kWh citados para 2026; la tarifa dominicana es un promedio subsidiado, no el costo real.",
+        "max": 0.4,
+        "header": true,
+        "labelLabel": "País",
+        "valueLabel": "US$/kWh",
+        "bars": [
+          {
+            "label": "Guatemala",
+            "value": 0.294,
+            "display": "0.294"
+          },
+          {
+            "label": "Bahamas",
+            "value": 0.262,
+            "display": "0.262"
+          },
+          {
+            "label": "Jamaica",
+            "value": 0.258,
+            "display": "0.258"
+          },
+          {
+            "label": "República Dominicana",
+            "value": 0.115,
+            "display": "~0.115",
+            "sub": "promedio subsidiado",
+            "accent": true
+          },
+          {
+            "label": "Ecuador",
+            "value": 0.097,
+            "display": "0.097"
+          },
+          {
+            "label": "Paraguay",
+            "value": 0.056,
+            "display": "0.056"
+          }
+        ]
+      }
+    },
+    {
+      "key": "g",
+      "title": "Qué costaría llegar al 90 % renovable",
+      "type": "table",
+      "act": "Balance",
+      "objective": "Cuantificar el orden de magnitud del capex necesario para un escenario 90 % renovable.",
+      "duration": 70,
+      "data": "Solar ~10,000 MW y US$7,500–9,000M; eólica ~1,500 MW y US$1,950–2,250M; baterías ~36,000 MWh y US$9,000–11,500M; red US$2,500–3,500M; total US$20,950–26,250M.",
+      "visual": "Tabla de componentes, capacidad nueva y capex estimado, total en acento.",
+      "animation": "Entrada estándar de la tabla.",
+      "source": [
+        "ESCENARIO-90-2026",
+        "CNE-PEN",
+        "PV-MAGAZINE-IRENA-2026",
+        "KINPOWER-BESS-2026"
+      ],
+      "footnote": "Estimación del material; falta operación, financiamiento, terreno y modelado nocturno.",
+      "notes": "No es un plan oficial. Es un ejercicio de capex con supuestos redondeados. La red no es accesorio: sin transmisión e inercia, 90% de inversores desestabiliza.",
+      "copy": {
+        "title": "Qué costaría llegar al 90 % renovable",
+        "sub": "Estimación de orden de magnitud para 2034–2036; no es un plan oficial ni una proyección validada.",
+        "columns": [
+          "Componente",
+          "Capacidad nueva",
+          "Capex estimado"
+        ],
+        "rows": [
+          [
+            "Solar",
+            "~10,000 MW",
+            "US$7,500–9,000M"
+          ],
+          [
+            "Eólica",
+            "~1,500 MW",
+            "US$1,950–2,250M"
+          ],
+          [
+            "Baterías · 8 horas",
+            "~36,000 MWh",
+            "US$9,000–11,500M"
+          ],
+          [
+            "Red y estabilidad",
+            "—",
+            "US$2,500–3,500M"
+          ],
+          {
+            "cells": [
+              "Total",
+              "—",
+              "**US$20,950–26,250M**"
+            ],
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "h",
+      "title": "El 90 % exige duplicar o triplicar el ritmo",
+      "type": "hbars",
+      "act": "Balance",
+      "objective": "Comparar la inversión anual necesaria para el escenario 90 % con el ritmo actual del sector.",
+      "duration": 55,
+      "data": "Ritmo actual ~US$900–1,300M/año; 10 años US$2,100–2,625M/año; 7 años US$3,000–3,750M/año.",
+      "visual": "Barras horizontales de tres escenarios de inversión anual, el plazo de 7 años en acento.",
+      "animation": "Entrada secuencial de las barras.",
+      "source": [
+        "ESCENARIO-90-2026",
+        "CNE-PEN",
+        "CNE-INVERSION-2026"
+      ],
+      "footnote": "Estimación de orden de magnitud; duplicar el ritmo toma 10 años y triplicarlo, 7.",
+      "notes": "El material concluye que 7–10 años es agresivo y 15–20 años es más prudente. La meta oficial citada es 30–35% a 2030.",
+      "copy": {
+        "title": "El 90 % exige duplicar o triplicar el ritmo",
+        "sub": "Inversión anual necesaria frente al ritmo actual del sector; cifras estimadas.",
+        "max": 4000,
+        "header": true,
+        "labelLabel": "Escenario",
+        "valueLabel": "US$M/año",
+        "bars": [
+          {
+            "label": "Ritmo actual",
+            "value": 1100,
+            "display": "~900–1,300",
+            "sub": "2026 · sin verificar"
+          },
+          {
+            "label": "Meta en 10 años",
+            "value": 2362,
+            "display": "2,100–2,625",
+            "sub": "total ÷ 10"
+          },
+          {
+            "label": "Meta en 7 años",
+            "value": 3375,
+            "display": "3,000–3,750",
+            "sub": "total ÷ 7",
+            "accent": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "i",
+      "title": "La meta oficial es 30–35 % a 2030",
+      "type": "panel",
+      "act": "Balance",
+      "objective": "Contrastar el escenario de trabajo del 90 % con la meta oficial citada y los plazos realistas.",
+      "duration": 50,
+      "data": "Meta oficial citada 30–35% renovable a 2030; escenario 90% en 7–10 años vs 15–20 años más prudente.",
+      "visual": "Panel de acento con dos líneas y tres métricas.",
+      "animation": "Entrada escalonada de líneas y métricas.",
+      "source": [
+        "CNE-PEN",
+        "ESCENARIO-90-2026"
+      ],
+      "footnote": "Meta oficial citada en el material; verificar con el Plan Energético Nacional (CNE).",
+      "notes": "Bajar el volumen: el 90% no es la meta oficial; sirve para dimensionar la discusión, no para prometer un plazo.",
       "copy": {
         "lines": [
-          "Lo que",
-          "**falta.**"
+          {
+            "text": "El 90 % es un ejercicio.",
+            "tone": "paper"
+          },
+          {
+            "text": "La meta oficial es 30–35 % a 2030.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "30–35 %",
+            "label": "meta oficial renovable a 2030"
+          },
+          {
+            "value": "7–10 años",
+            "label": "plazo agresivo para el 90 %"
+          },
+          {
+            "value": "15–20 años",
+            "label": "plazo más prudente"
+          }
         ]
-      },
-      "data": "Completar con los límites verificables.",
-      "visual": "Statement o lista de tres puntos.",
-      "animation": "Entrada estándar.",
-      "source": [],
-      "footnote": "Completar la fuente en FUENTES.md.",
-      "notes": "Trabajo: reutilizar o adaptar las láminas 17, 27, 28, 29 y 44 del 001. Ver data/maqueta.md."
+      }
+    },
+    {
+      "key": "k",
+      "title": "Las pérdidas de las EDEs volvieron a subir",
+      "type": "line",
+      "act": "Balance",
+      "objective": "Mostrar la serie de pérdidas de energía de las EDEs entre 2000 y 2026 y su giro tras 2019.",
+      "duration": 65,
+      "data": "Pérdidas EDEs: 42.5% (2000–05), 27.0% (2019, mínimo), 33.1% (2020), 39.2% (2026).",
+      "visual": "Línea de 27 años con mínimo de 2019 y corte de 2026 resaltados.",
+      "animation": "Trazo de la línea y pulso en el punto final.",
+      "source": [
+        "SERIE-PERDIDAS-SUBSIDIO-2000-2026"
+      ],
+      "footnote": "Serie aportada 2000–2026; 2000–2008 son estimaciones del material. Verificar con MEM/CDEEE.",
+      "notes": "El mínimo histórico fue 2019 (27.0%). Desde 2020 subió a 33.1% y luego a 39.2% en sep 2026. 2024–2026 incluyen el total con pérdidas técnicas.",
+      "copy": {
+        "title": "Las pérdidas de las EDEs volvieron a subir",
+        "sub": "Porcentaje de energía perdida en las distribuidoras estatales; mínimo de 2019 y corte de 2026.",
+        "unit": "%",
+        "min": 20,
+        "max": 45,
+        "labels": [
+          "2000",
+          "2001",
+          "2002",
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "series": [
+          {
+            "label": "Pérdidas EDEs",
+            "values": [
+              42.5,
+              42.5,
+              42.5,
+              42.5,
+              42.5,
+              42.5,
+              40.9,
+              39.4,
+              37.8,
+              36.2,
+              35.2,
+              35.5,
+              33.1,
+              32.9,
+              32.1,
+              31.1,
+              31.5,
+              29.9,
+              28.4,
+              27,
+              33.1,
+              32.6,
+              32.4,
+              36.1,
+              37.6,
+              38.8,
+              39.2
+            ],
+            "tone": "text",
+            "showValues": false
+          }
+        ],
+        "callouts": [
+          {
+            "series": 0,
+            "index": 19,
+            "value": "27.0%",
+            "label": "mínimo 2019",
+            "dx": 10,
+            "dy": -18
+          },
+          {
+            "series": 0,
+            "index": 26,
+            "value": "39.2%",
+            "label": "2026 · septiembre",
+            "dx": 12,
+            "dy": -20
+          }
+        ],
+        "pulse": true
+      }
+    },
+    {
+      "key": "l",
+      "title": "El subsidio creció a más de RD$121 mil millones",
+      "type": "line",
+      "act": "Balance",
+      "objective": "Mostrar la evolución del subsidio eléctrico nominal entre 2011 y 2026 y su salto desde 2020.",
+      "duration": 65,
+      "data": "Subsidio nominal RD$M: 34,286.7 (2020), 55,842.2 (2021), 99,315.3 (2022), 84,836.7 (2023), 92,972.8 (2024), 105,849.1 (2025), 121,501.5 (2026).",
+      "visual": "Línea de subsidio nominal 2011–2026 con pico de 2022 y proyección de 2026.",
+      "animation": "Trazo de la línea y pulso en el punto final.",
+      "source": [
+        "SERIE-PERDIDAS-SUBSIDIO-2000-2026"
+      ],
+      "footnote": "Serie nominal aportada; 2026 es proyección de cierre al 30 nov. Verificar con DIGEPRES.",
+      "notes": "El subsidio nominal casi se cuadruplicó desde 2020. 2022 fue el pico previo por la guerra y el congelamiento tarifario. 2026 proyecta RD$121,501.5M (~US$2,020M).",
+      "copy": {
+        "title": "El subsidio creció a más de RD$121 mil millones",
+        "sub": "Subsidio nominal ejecutado o proyectado, 2011–2026. El pico previo fue 2022.",
+        "unit": "RD$M",
+        "min": 0,
+        "max": 140000,
+        "labels": [
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "series": [
+          {
+            "label": "Subsidio nominal",
+            "values": [
+              33113.6,
+              29209.9,
+              40603.5,
+              40223.6,
+              24574.4,
+              16709.2,
+              17568.1,
+              19076.3,
+              33070.4,
+              34286.7,
+              55842.2,
+              99315.3,
+              84836.7,
+              92972.8,
+              105849.1,
+              121501.5
+            ],
+            "tone": "text",
+            "showValues": false
+          }
+        ],
+        "callouts": [
+          {
+            "series": 0,
+            "index": 11,
+            "value": "99,315.3",
+            "label": "2022",
+            "dx": 10,
+            "dy": -18
+          },
+          {
+            "series": 0,
+            "index": 15,
+            "value": "121,501.5",
+            "label": "2026 · proyección",
+            "dx": 12,
+            "dy": -20
+          }
+        ],
+        "pulse": true
+      }
+    },
+    {
+      "key": "n",
+      "title": "El subsidio promedio anual se multiplicó por 3.4",
+      "type": "metrics",
+      "act": "Balance",
+      "objective": "Comparar el gasto promedio anual en subsidio entre las gestiones de Danilo Medina y Luis Abinader.",
+      "duration": 55,
+      "data": "Promedio anual nominal: Danilo Medina RD$27,404M; Luis Abinader RD$93,386M. Totales: RD$191,826M (2013–2019) y ~RD$594,600M (2020–2026).",
+      "visual": "Cuatro KPI de subsidio promedio y acumulado por gestión.",
+      "animation": "Entrada escalonada de los cuatro KPI.",
+      "source": [
+        "RESUMEN-GOBIERNOS-2000-2026",
+        "SERIE-PERDIDAS-SUBSIDIO-2000-2026"
+      ],
+      "footnote": "Cifras del material aportado; comparar también en términos reales (RD$ de 2026).",
+      "notes": "En términos reales el promedio de Abinader también es mayor (RD$103,147M vs RD$42,899M). El total 2020–2026 incluye el año de transición.",
+      "copy": {
+        "title": "El subsidio promedio anual se multiplicó por 3.4",
+        "sub": "Promedio anual nominal por gestión: Danilo Medina RD$27,404M; Luis Abinader RD$93,386M.",
+        "items": [
+          {
+            "label": "Danilo Medina 2013–2019",
+            "value": "27,404",
+            "unit": "RD$M/año",
+            "sub": "promedio anual nominal"
+          },
+          {
+            "label": "Luis Abinader 2021–2026",
+            "value": "93,386",
+            "unit": "RD$M/año",
+            "sub": "promedio anual · ~3.4×",
+            "accent": true
+          },
+          {
+            "label": "Total 2013–2019",
+            "value": "191,826",
+            "unit": "RD$M",
+            "sub": "nominal acumulado"
+          },
+          {
+            "label": "Total 2020–2026",
+            "value": "~594,600",
+            "unit": "RD$M",
+            "sub": "nominal acumulado · ~US$10,000M"
+          }
+        ]
+      }
+    },
+    {
+      "key": "o",
+      "title": "El trilema en 27 años",
+      "type": "line",
+      "act": "Balance",
+      "objective": "Mostrar la tensión histórica entre abastecimiento y pérdidas de las EDEs entre 2000 y 2026.",
+      "duration": 70,
+      "data": "Abastecimiento ~75% (2000) → 98.8% (2023) → 97% (2026); pérdidas 42.5% (2000–05) → 27.0% (2019) → 39.2% (2026).",
+      "visual": "Dos líneas de 27 años: abastecimiento y pérdidas, con etiquetas finales.",
+      "animation": "Trazo de las dos líneas y pulso final.",
+      "source": [
+        "TRILEMA-2000-2026",
+        "SERIE-PERDIDAS-SUBSIDIO-2000-2026"
+      ],
+      "footnote": "Serie aportada 2000–2026; abastecimiento 2000–2016 son estimaciones. Verificar con CDEEE/MEM.",
+      "notes": "El abastecimiento pasó de ~75% a 97–99%; las pérdidas cayeron hasta 2019 y luego subieron. El subsidio (% PIB) se ve en la lámina siguiente.",
+      "copy": {
+        "title": "El trilema en 27 años",
+        "sub": "Abastecimiento y pérdidas de las EDEs, 2000–2026. El suministro subió; las pérdidas también desde 2019.",
+        "unit": "%",
+        "min": 0,
+        "max": 100,
+        "labels": [
+          "2000",
+          "2001",
+          "2002",
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "series": [
+          {
+            "label": "Abastecimiento",
+            "values": [
+              75,
+              75,
+              75,
+              70,
+              72,
+              75,
+              77,
+              78,
+              78,
+              80,
+              81,
+              82,
+              83,
+              84,
+              84,
+              85,
+              85,
+              85,
+              85.5,
+              86.25,
+              93.5,
+              97.75,
+              98.3,
+              98.8,
+              98,
+              98,
+              97
+            ],
+            "tone": "text",
+            "showValues": false
+          },
+          {
+            "label": "Pérdidas EDEs",
+            "values": [
+              42.5,
+              42.5,
+              42.5,
+              42.5,
+              42.5,
+              42.5,
+              40.9,
+              39.4,
+              37.8,
+              36.2,
+              35.2,
+              35.5,
+              33.1,
+              32.9,
+              32.1,
+              31.1,
+              31.5,
+              29.9,
+              28.4,
+              27,
+              33.1,
+              32.6,
+              32.4,
+              36.1,
+              37.6,
+              38.8,
+              39.2
+            ],
+            "tone": "muted",
+            "showValues": false
+          }
+        ],
+        "endLabels": true,
+        "pulse": true
+      }
+    },
+    {
+      "key": "p",
+      "title": "El subsidio tocó 2.43 % del PIB en 2008",
+      "type": "line",
+      "act": "Balance",
+      "objective": "Mostrar el peso del subsidio eléctrico sobre el PIB entre 2000 y 2026.",
+      "duration": 65,
+      "data": "Subsidio/PIB: ~0.6% (2000), 2.43% (2008, récord), 0.6% (2016, mínimo), ~1.5% (2026, proyección).",
+      "visual": "Línea de 27 años con récord de 2008, mínimo de 2016 y proyección de 2026 resaltados.",
+      "animation": "Trazo de la línea y pulso en el punto final.",
+      "source": [
+        "TRILEMA-2000-2026"
+      ],
+      "footnote": "Serie aportada; 2000–2016 incluyen estimaciones y 2023–2026 usan PIB estimado. Verificar.",
+      "notes": "El récord fue 2008 (2.43% del PIB) con el petróleo en US$134/bbl. El mínimo fue 2016 (0.6%). En 2026 se proyecta ~1.5% del PIB.",
+      "copy": {
+        "title": "El subsidio tocó 2.43 % del PIB en 2008",
+        "sub": "Peso del subsidio eléctrico sobre el PIB, 2000–2026. 2026 es proyección.",
+        "unit": "%",
+        "min": 0,
+        "max": 3,
+        "labels": [
+          "2000",
+          "2001",
+          "2002",
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "series": [
+          {
+            "label": "Subsidio / PIB",
+            "values": [
+              0.6,
+              0.9,
+              1.1,
+              1.7,
+              2.1,
+              1.4,
+              1.5,
+              1.2,
+              2.43,
+              1.5,
+              1.28,
+              1.8,
+              1.6,
+              1.55,
+              1.35,
+              1,
+              0.6,
+              0.8,
+              0.7,
+              0.85,
+              0.8,
+              1.1,
+              1.6,
+              1.25,
+              1.335,
+              1.35,
+              1.5
+            ],
+            "tone": "text",
+            "showValues": false
+          }
+        ],
+        "callouts": [
+          {
+            "series": 0,
+            "index": 8,
+            "value": "2.43%",
+            "label": "récord 2008",
+            "dx": 10,
+            "dy": -18
+          },
+          {
+            "series": 0,
+            "index": 16,
+            "value": "0.6%",
+            "label": "mínimo 2016",
+            "dx": 10,
+            "dy": 24
+          },
+          {
+            "series": 0,
+            "index": 26,
+            "value": "~1.5%",
+            "label": "2026 · proyección",
+            "dx": 12,
+            "dy": -20
+          }
+        ],
+        "pulse": true
+      }
+    },
+    {
+      "key": "q",
+      "title": "Cuatro gestiones, cuatro equilibrios distintos",
+      "type": "table",
+      "act": "Balance",
+      "objective": "Evaluar cada gestión por control y equilibrio ante choques diferentes, no como un concurso de ganadores.",
+      "duration": 75,
+      "data": "Hipólito 2000–04: ~42.5% pérdidas, subsidio ~0.6–2.1% PIB; Leonel 2004–12: 42.5→33.1%, 1.4–2.43%; Danilo 2013–19: 32.9→27.0%, 0.6–1.7%; Abinader 2020–26: 32.6→39.2%, 1.1–1.5%.",
+      "visual": "Tabla de cuatro gestiones con abastecimiento, pérdidas, subsidio/PIB y saldo.",
+      "animation": "Entrada estándar de la tabla.",
+      "source": [
+        "RESUMEN-GOBIERNOS-2000-2026",
+        "TRILEMA-2000-2026"
+      ],
+      "footnote": "Síntesis aportada; 2000–2016 son estimaciones. Verificar con CDEEE/MEM, DIGEPRES y Hacienda.",
+      "notes": "No hay ganador limpio. Danilo controló pérdidas y subsidio con petróleo barato y racionamiento (~85% de abastecimiento). Leonel enfrentó el peor choque petrolero y redujo pérdidas. Abinader sostuvo 97–99% de suministro, pero perdió control de pérdidas y subsidio. Hipólito vivió la crisis bancaria de 2003.",
+      "copy": {
+        "title": "Cuatro gestiones, cuatro equilibrios distintos",
+        "sub": "Control y equilibrio ante choques distintos; no es un concurso de ganadores.",
+        "columns": [
+          "Gestión",
+          "Abastecimiento",
+          "Pérdidas EDEs",
+          "Subsidio / PIB",
+          "Saldo"
+        ],
+        "rows": [
+          [
+            "Hipólito Mejía 2000–2004",
+            "~70–75 %",
+            "~42.5 %",
+            "~0.6–2.1 %",
+            "Crisis y estatización"
+          ],
+          [
+            "Leonel Fernández 2004–2012",
+            "~75–82 %",
+            "42.5 → 33.1 %",
+            "1.4–2.43 %",
+            "Choque petrolero"
+          ],
+          [
+            "Danilo Medina 2013–2019",
+            "~84–86 %",
+            "32.9 → 27.0 %",
+            "0.6–1.7 %",
+            "Control con racionamiento"
+          ],
+          {
+            "cells": [
+              "Luis Abinader 2020–2026",
+              "97–99 %",
+              "32.6 → 39.2 %",
+              "1.1–1.5 %",
+              "Suministro con pérdidas"
+            ],
+            "highlight": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "r",
+      "title": "Dos modelos, dos resultados en la misma isla",
+      "type": "metrics",
+      "act": "Balance",
+      "objective": "Contrastar el modelo de CEPM con las pérdidas reportadas de EDEESTE en La Altagracia.",
+      "duration": 60,
+      "data": "EDEESTE 56.9% de pérdidas; CEPM >75% de clientes en prepago; ~30% de su demanda con solar y baterías; ~58,000 habitaciones en la concesión.",
+      "visual": "Cuatro KPI sobre pérdidas, prepago, renovables y concesión.",
+      "animation": "Entrada escalonada de los cuatro KPI.",
+      "source": [
+        "CEPM-QUIENES-SOMOS",
+        "CEPM-BUNSTER-TRANSICION",
+        "EDEESTE-ALTAGRACIA",
+        "EDE-PERDIDAS",
+        "SUPERATE-BONOLUZ",
+        "CEPM-PLIEGO",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Cifras del material y de CEPM/EDEESTE; 56.9 % y ~30 % requieren verificación con las distribuidoras.",
+      "notes": "CEPM es de InterEnergy (Rolando González-Bunster), no de Rainieri. Su red inteligente y el prepago reducen morosidad. Bonoluz es subsidio focalizado. La concesión es una franja costera turística, no todo el interior de La Altagracia.",
+      "copy": {
+        "title": "Dos modelos, dos resultados en la misma isla",
+        "sub": "CEPM opera con prepago y red inteligente; EDEESTE reporta 56.9 % de pérdidas.",
+        "items": [
+          {
+            "label": "Pérdidas EDEESTE",
+            "value": "56.9",
+            "unit": "%",
+            "sub": "dato citado · verificar con la EDE",
+            "accent": true
+          },
+          {
+            "label": "Clientes CEPM en prepago",
+            "value": ">75",
+            "unit": "%",
+            "sub": "red inteligente y telemedición"
+          },
+          {
+            "label": "Demanda CEPM solar y baterías",
+            "value": "~30",
+            "unit": "%",
+            "sub": "estimación del material"
+          },
+          {
+            "label": "Concesión CEPM",
+            "value": "~58,000",
+            "unit": "habitaciones",
+            "sub": "franja turística · verificar"
+          }
+        ]
+      }
+    },
+    {
+      "key": "s",
+      "title": "Nueva York–Nueva Jersey en La Altagracia",
+      "type": "panel",
+      "act": "Balance",
+      "objective": "Mostrar cómo la frontera tarifaria entre CEPM y EDEESTE revela una decisión económica cotidiana.",
+      "duration": 50,
+      "data": "Trabajan en Punta Cana/Bávaro y viven en Higüey o La Otra Banda; CEPM cubre Verón y la franja turística; EDEESTE cubre el interior.",
+      "visual": "Panel de acento con dos líneas y dos métricas territoriales.",
+      "animation": "Entrada escalonada de líneas y métricas.",
+      "source": [
+        "CEPM-FAQ",
+        "EDEESTE-ALTAGRACIA",
+        "INTERENERGY",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Frontera citada entre Verón y La Otra Banda/Higüey; verificar con CEPM y EDEESTE.",
+      "notes": "Mucha gente trabaja en el polo turístico pero vive donde el alquiler es más barato y la electricidad es la subsidiada de EDEESTE. Eso genera un flujo diario de autobuses y comercio local.",
+      "copy": {
+        "lines": [
+          {
+            "text": "Trabajan en Punta Cana.",
+            "tone": "paper"
+          },
+          {
+            "text": "Viven donde la luz es subsidiada.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "Verón",
+            "label": "CEPM · prepago y red inteligente"
+          },
+          {
+            "value": "Higüey",
+            "label": "EDEESTE · tarifa subsidiada"
+          }
+        ]
+      }
+    },
+    {
+      "key": "u",
+      "title": "El 25 % que falta explicar",
+      "type": "panel",
+      "act": "Balance",
+      "objective": "Registrar el impuesto del 25 % como pendiente de identificación sin presentarlo como dato.",
+      "duration": 40,
+      "data": "Impuesto del 25% mencionado en el material; base legal, hecho imponible y sujeto sin identificar.",
+      "visual": "Panel de acento con dos líneas y dos métricas de estado pendiente.",
+      "animation": "Entrada escalonada de líneas y métricas.",
+      "source": [
+        "DGII-IMPUESTO-25",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Pendiente: no afirmar si es ITBIS, arancel, renta u otro hasta identificar base imponible.",
+      "notes": "El material dice que hay que explicar el impuesto al 25 %, pero no especifica a qué impuesto se refiere. No usar como dato. Investigar con DGII, MICM y CNE.",
+      "copy": {
+        "lines": [
+          {
+            "text": "Hay un 25 % sin identificar.",
+            "tone": "paper"
+          },
+          {
+            "text": "No se usa como dato.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "25 %",
+            "label": "impuesto pendiente de base legal"
+          },
+          {
+            "value": "DGII / MICM / CNE",
+            "label": "fuentes por consultar"
+          }
+        ]
+      }
+    },
+    {
+      "key": "v",
+      "title": "Lo que todavía no se puede afirmar",
+      "type": "table",
+      "act": "Balance",
+      "objective": "Dejar explícitos los límites de verificación y las cifras en conflicto antes de emitir.",
+      "duration": 70,
+      "data": "Conflictos: capacidad vs generación; 22% generación vs 38.5% capacidad; pico 4,300 vs 4,077.97 MW; inversión declarada vs ejecutada; tarifa CEPM; impuesto 25%.",
+      "visual": "Tabla de límites de verificación en tres columnas.",
+      "animation": "Entrada estándar de la tabla.",
+      "source": [
+        "MATERIAL-008-2026",
+        "CNE-PEN",
+        "CEPM-PLIEGO",
+        "DGII-IMPUESTO-25",
+        "MEM-DEMANDA-2026"
+      ],
+      "footnote": "Límites del material recibido el 12 y 26 dic 2026; resolver antes de emitir.",
+      "notes": "Esta lámina es el guardarraíl de honestidad del deck. Si una cifra no se puede confirmar, se deja marcada o se elimina antes de publicar.",
+      "copy": {
+        "title": "Lo que todavía no se puede afirmar",
+        "sub": "Cifras en conflicto o sin fuente primaria; se muestran como pistas, no como conclusiones.",
+        "columns": [
+          "Afirmación",
+          "Riesgo",
+          "Qué verificar"
+        ],
+        "rows": [
+          [
+            "23.5 % → 38.5 % capacidad limpia",
+            "Capacidad no es generación",
+            "MEM/OC: definición y serie"
+          ],
+          [
+            "Renovables ~22 % de generación",
+            "Confundir con 38.5 % capacidad",
+            "OC: generación por fuente"
+          ],
+          [
+            "Pico de 4,300 MW",
+            "MEM reporta 4,077.97 MW",
+            "Fecha y definición del pico"
+          ],
+          [
+            ">US$11,360M inversión sectorial",
+            "Declarado no es ejecutado",
+            "CNE: desglose y doble conteo"
+          ],
+          [
+            "Tarifa CEPM RD$22.90/kWh",
+            "¿Cliente? ¿Impuestos?",
+            "CEPM/SIE: pliego tarifario"
+          ],
+          [
+            "Impuesto del 25 %",
+            "No se sabe qué grava",
+            "DGII/MICM/CNE y Ley 57-07"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "w",
+      "title": "El balance en tres cifras",
+      "type": "panel",
+      "act": "Balance",
+      "objective": "Cerrar el balance con la tensión entre avance de capacidad, pérdidas y subsidio.",
+      "duration": 55,
+      "data": "Capacidad limpia 38.5% (2026, sin verificar); pérdidas EDEs 39.2% (sep 2026); subsidio proyectado RD$121,501.5M (2026).",
+      "visual": "Panel de acento con dos líneas y tres métricas de cierre.",
+      "animation": "Entrada escalonada de líneas y métricas.",
+      "source": [
+        "MEM-MATRIZ-2020-2026",
+        "SERIE-PERDIDAS-SUBSIDIO-2000-2026",
+        "MATERIAL-008-2026"
+      ],
+      "footnote": "Capacidad limpia, pérdidas y subsidio no se compensan solos; el balance es el conjunto.",
+      "notes": "Cierre de contenido: no todo está mal; tampoco todo está resuelto. El avance es real, pero la pregunta correcta es cuánto cuesta convertir capacidad en electricidad firme y barata.",
+      "copy": {
+        "lines": [
+          {
+            "text": "El avance es real.",
+            "tone": "paper"
+          },
+          {
+            "text": "La deuda operativa también.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "38.5 %",
+            "label": "capacidad limpia 2026 · sin verificar"
+          },
+          {
+            "value": "39.2 %",
+            "label": "pérdidas EDEs 2026 · septiembre"
+          },
+          {
+            "value": "RD$121,501.5M",
+            "label": "subsidio proyectado 2026"
+          }
+        ]
+      }
     },
     {
       "key": "0",
@@ -392,7 +2188,7 @@
       "visual": "Statement a sangre; última línea en rojo.",
       "animation": "Entrada de las tres líneas.",
       "source": [],
-      "footnote": "Racionalítico · Sector eléctrico RD 2020 vs 2026.",
+      "footnote": "Racionalítico · ¿Mejoró la luz? 2020 vs 2026.",
       "notes": "No cambiar el orden ni la última línea.",
       "copy": {
         "lines": [
@@ -427,7 +2223,10 @@
       "objective": "Mostrar el respaldo y remitir a FUENTES.md.",
       "duration": 30,
       "copy": {
-        "title": "Fuentes oficiales"
+        "title": "Fuentes y método",
+        "sub": "Material aportado, prensa y fuentes oficiales; las estimaciones están marcadas en cada lámina.",
+        "cols": 4,
+        "compact": true
       },
       "data": "",
       "visual": "Dos columnas de fuentes; se generan desde deck.json → sources.",

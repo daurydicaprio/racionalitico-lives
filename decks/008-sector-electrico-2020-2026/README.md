@@ -1,9 +1,9 @@
-# Racionalítico — Sector eléctrico RD 2020 vs 2026
+# Racionalítico — ¿Mejoró la luz? 2020 vs 2026
 
-> Deck 008 · Borrador · v0.1.2 · 14 láminas · 2020–2026
+> Deck 008 · Borrador · v0.2.0 · 34 láminas · 2020–2026
 > Emisión por definir · Actualizado 2026-12-26
 
-Comparación del sistema eléctrico dominicano entre 2020 y 2026: qué cambió, qué costó y qué falta.
+Comparación del sector eléctrico dominicano entre 2020 y 2026: capacidad, renovables, inversión, pérdidas, subsidio y lo que falta por verificar.
 
 ## Enlaces
 
@@ -19,7 +19,7 @@ Comparación del sistema eléctrico dominicano entre 2020 y 2026: qué cambió, 
 |---|---|
 | Número | 008 |
 | Estado | Borrador |
-| Versión | 0.1.2 |
+| Versión | 0.2.0 |
 | Período | 2020–2026 |
 | Emisión | Emisión por definir |
 | Actualizado | 2026-12-26 |
@@ -30,8 +30,8 @@ Comparación del sistema eléctrico dominicano entre 2020 y 2026: qué cambió, 
 | Acto | Láminas |
 |---|---|
 | Apertura | 1–7 |
-| Balance | 8–11 |
-| Cierre | 12–14 |
+| Balance | 8–31 |
+| Cierre | 32–34 |
 
 ## Comandos
 

@@ -1,0 +1,39 @@
+bloque,indicador,costa_rica,republica_dominicana,periodo,estado,nota
+poblacion,poblacion,~5.19 millones,~11.52-11.61 millones,2025-2026,sin_verificar,"RD 2.2x habitantes; territorio 48,300 vs 51,100 km2"
+poblacion,edad_mediana,~35.7 años,~28.7-29.7 años,2026,sin_verificar,RD bono demográfico más joven
+economia,pib_nominal,US$102.9 mil M,US$127.4-127.9 mil M,2025,sin_verificar,RD ~24% más grande en volumen
+economia,crecimiento_pib_real,4.6% / ~3.3% 2026p,2.1%-2.5% / 4.3%-4.6% 2026p,2025-2026,sin_verificar,
+economia,pib_per_capita_nominal,"~US$19,970","~US$11,059-11,749",2025,sin_verificar,CR casi duplica a RD en dólares nominales
+economia,pib_per_capita_ppa,"~US$28,443-33,815","~US$24,543-27,500",2025,sin_verificar,Brecha menor en PPA
+economia,costo_de_vida_relativo,+53% (comida +75%),Base más económica,2026,sin_verificar,Inflación RD 3.9% vs CR ~0%
+trabajo,salario_promedio_formal,"~US$1,380-1,550","~RD$38,000 (~US$622; 31-55 ~US$705)",2026,sin_verificar,TSS/CCSS
+trabajo,salario_minimo_legal,"~US$825-1,760","RD$16,993-29,988 (US$278-491; ZF US$341)",2026,sin_verificar,CR por título/oficio; RD por tamaño de empresa
+trabajo,informalidad_laboral,36.7%,53.5%-53.8%,2026,sin_verificar,INEC T3 2026; BCRD/OIT
+trabajo,desempleo_abierto,6.5%,5.0%-5.3%,2026,sin_verificar,"RD menor desempleo, mayor informalidad"
+zonas_francas,empresas,669,858,2025,sin_verificar,RD en 98 parques
+zonas_francas,empleos_directos,"198,619","200,237",2025,sin_verificar,
+zonas_francas,salario_promedio_bruto,"~US$2,448/mes",Mínimo legal ~US$341/mes; MedTech operarios ~US$372/mes,2026,sin_verificar,
+comercio,dispositivos_medicos_exportados,"~US$10,900 M","US$2,890 M",2025,sin_verificar,RD #3 exportador a EE.UU. en Latam; 33% de ZF
+comercio,empleos_tech_bpo_zf,"117,032","37,218",2025,sin_verificar,"CR incluye Amazon, Microsoft, Intel I+D; RD call centers"
+comercio,exportaciones_alta_tecnologia,22.9%,7.7%,2025,sin_verificar,Sobre exportaciones manufacturadas
+energia,matriz_renovable,98.6%,~25%,2025,sin_verificar,RD ~75% fósil
+educacion,alfabetizacion_15+,~98%,94.0%-94.4%,2025,sin_verificar,RD analfabetismo 5.6%-6.0%; 13.2% rural
+educacion,ingles_ef_epi,516,500,2025,sin_verificar,RD IT 548
+educacion,pisa_lectura,416,346,2025,sin_verificar,RD +4 pts vs 2018; 23% nivel mínimo
+educacion,pisa_matematica,387,339,2025,sin_verificar,RD +5 pts vs 2018
+educacion,pisa_ciencias,424,361,2025,sin_verificar,RD +25 pts vs 2018; nivel mínimo 15% a 26%
+educacion,gasto_publico_pib,~4.9%-5.4%,3.86% ejecutado,2025,sin_verificar,CR bajó desde 7.07% en 2017; RD asigna 4% a preuniversitaria
+deuda,deuda_gobierno_central_spnf,"US$71,706 M (oct 2026)","US$67,629 M (oct 2026)",2026,sin_verificar,Hacienda CR; DGCP RD
+deuda,deuda_spnf_pib,61.2%,46.6%,2026,sin_verificar,Fitch proy. cierre RD 47.9%
+deuda,deuda_consolidada,"US$84,844 M / ~72.9% PIB","US$84,804 M / ~57.9% PIB",2025-2026,sin_verificar,SECMCA jun 2026; RD sep 2026 SPNF+BCRD
+deuda,deuda_consolidada_por_habitante,"~US$16,348","~US$7,304",2026,sin_verificar,
+deuda,composicion_interna_externa,78% interna / 22% externa,29% interna / 71% externa,2026,sin_verificar,CR GC oct 2026; RD SPNF oct 2026
+deuda,intereses,~40% del presupuesto,21.9% de ingresos fiscales,2026,sin_verificar,CR +8.4% real en 2026
+deuda,calificacion_soberana,BB+ Fitch / BB S&P / Ba2 Moody's,BB Fitch / BB S&P / Ba2 Moody's,2026,sin_verificar,RD subió a BB en Fitch nov 2026
+deuda,embi,158 pb,215 pb,2026,sin_verificar,Latam 220 pb
+transporte_metro,metro_teleferico,Ninguno (tren diésel limitado; tren eléctrico proy. 2031),Metro SD L1/L2/2C; teleféricos SD y Santiago; monorriel Santiago en pruebas,2026,sin_verificar,2C inaugurada feb 2026
+defensa,gasto_militar,0% (FF.AA. abolidas 1948),"~0.8% PIB (~US$1,000-1,100 M/año)",2026,sin_verificar,SIPRI 2025-2026
+educacion,itla_graduados_historicos,No aplica,"7,756 tecnólogos (2009-oct 2026)",2026,sin_verificar,"~1,000-1,240/año; 92% empleabilidad"
+empleo,amazon_cr_nomina,"8,225 (piso feb 2026) a ~15,000 (pico 2024)",No aplica,2026,sin_verificar,Una sola empresa
+educacion,ley_66_97_piso_4_pib,No aplica,4% PIB,1997-2026,sin_verificar,Incumplida 1997-2012 (~2% PIB); 4% desde 2013
+educacion,gasto_educativo_rd_2013_2026,No aplica,3.8%-3.9% PIB (pico 4.52% en 2020),2013-2026,sin_verificar,Intereses superaron gasto educativo en 2025
