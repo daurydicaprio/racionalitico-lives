@@ -1,4 +1,4 @@
-# Datos — Logros de Luis Abinader en el sector eléctrico
+# Datos — Sector eléctrico RD 2020 vs 2026
 
 El deck es autocontenido, pero esta carpeta conserva la evidencia y permite
 reconstruir cualquier número.

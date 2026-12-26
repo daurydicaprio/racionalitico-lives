@@ -6,7 +6,7 @@
 - **Deck:** 002
 - **Estado:** En revisión
 - **Versión:** 0.9.4
-- **Emisión:** Emisión por definir
+- **Emisión:** Emisión planeada 2026-12-28
 
 | Fecha | Tipo | Versión | Detalle | Láminas |
 |---|---|---|---|---|

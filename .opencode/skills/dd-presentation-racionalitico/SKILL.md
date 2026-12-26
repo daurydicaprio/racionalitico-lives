@@ -361,26 +361,34 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     título opcional en `meta.emission.title`): portada local, botón de play que
     inyecta `youtube-nocookie.com` solo al clic, fecha, deck, título, resumen de
     hasta tres líneas y dos enlaces discretos («Abrir presentación» y «Ver en
-    YouTube»), sin insignia ni pulso. Debajo va «Más lives» en orden descendente
-    y, si faltan emisiones, tres marcadores «Próximamente». Siguen las
-    presentaciones: la tarjeta destacada a ancho completo y el resto en rejilla
-    de tres columnas; la tarjeta muestra número, estado, período, láminas,
-    título visible en `<h3>`, resumen, fecha localizada y enlaces «Ver live» /
-    «Fuentes · N». Las tarjetas de deck y el live no usan `[data-reveal]`: se
-    pintan siempre visibles para que ninguna miniatura quede en opacidad 0 tras
-    un salto de scroll. El título no se oculta con `sr-only`; sigue en el `alt`
-    y en el JSON-LD `ItemList`. El 000 no se publica ni entra al índice: es
-    material interno de sistema. Después van «Del relato al dato.» y
-    «Pensamiento crítico» con sus cuatro tarjetas y seis términos. La cabecera
-    y el pie viven en `scripts/lib/site-ui.mjs` y los comparten el índice y el
-    archivo de fuentes: barra flotante de 1080 px, transparente en el tope,
-    píldora translúcida al bajar (80 %, tope 850 px), navegación con **solo
-    Lives** y botón de tema claro/oscuro persistente. El archivo de fuentes
-    declara `--sidebar: 264px` en `.doc-grid` y muestra arriba una línea
-    discreta «Último live» con fecha y título enlazado. La fecha se escribe en
-    es-DO corto (`23 dic 2026`), nunca en ISO. El movimiento se apaga con
-    `prefers-reduced-motion`. El ritmo vertical y los componentes del índice se
-    documentan en `references/design-system.md` §14.
+    YouTube»), sin insignia ni pulso. Debajo va «Más lives»: la próxima emisión
+    planeada (`meta.emission.planned` sin `published`) abre la lista como fila
+    estática «Próximo live · <deck> · <día> <fecha>», siguen los lives
+    publicados adicionales en orden descendente y, si faltan, tres marcadores
+    «Próximamente». Siguen las presentaciones: la tarjeta destacada a ancho
+    completo y el resto en rejilla de tres columnas paginada de seis en seis
+    con `.deck-pagination`. La destacada muestra número, título visible, una
+    bajada, fecha localizada y «Fuentes»; las tarjetas pequeñas muestran solo
+    número, título, fecha y «Fuentes», sin insignias de estado ni metadatos de
+    período o láminas. Al final de la sección queda «Ver todas las fuentes».
+    Las tarjetas de deck y el live no usan `[data-reveal]`: se pintan siempre
+    visibles para que ninguna miniatura quede en opacidad 0 tras un salto de
+    scroll. El título no se oculta con `sr-only`; sigue en el `alt` y en el
+    JSON-LD `ItemList`. El 000 no se publica ni entra al índice: es material
+    interno de sistema. Después van «Del relato al dato.» y «Pensamiento
+    crítico» con sus cuatro tarjetas y seis términos. La cabecera y el pie
+    viven en `scripts/lib/site-ui.mjs` y los comparten el índice y el archivo
+    de fuentes: barra flotante de 1080 px, transparente en el tope, píldora
+    translúcida al bajar (80 %, tope 850 px), navegación con **solo Lives** y
+    botón de tema claro/oscuro persistente. `/fuentes/` es un archivo único de
+    fichas deduplicadas por institución, título y URL, ordenadas por
+    institución, con buscador y filtro `?deck=<carpeta>`; no agrupa por deck ni
+    muestra chips de lámina. El documento temático de 001 conserva
+    `/fuentes/001-sector-electrico/index.html`. La fecha se escribe en es-DO
+    corto (`23 dic 2026`), nunca en ISO. La interfaz del sitio no usa glifos de
+    flecha. El movimiento se apaga con `prefers-reduced-motion`. El ritmo
+    vertical y los componentes del índice se documentan en
+    `references/design-system.md` §14.
 35. **El cierre también es constante.** Después del contenido van siempre tres
     láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
     última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada
@@ -645,8 +653,8 @@ rápida y consistente.
    variante que se alterna con `T`.
 8. **Inclúyelo en el índice:** `npm run thumbs:build -- <deck> --force`,
    `npm run site:build` y verifica que aparezca en `public/index.html` con su
-   miniatura, número, período, láminas y estado. El índice se
-   genera solo desde `decks/`; no se edita a mano.
+   miniatura, número, título, fecha y enlace «Fuentes». El índice se genera
+   solo desde `decks/`; no se edita a mano.
 9. Pasa `npm run deck:check -- 00X`, `npm run title:audit -- --only 00X` y el QA
    visual completo (`npm run deck:qa -- 00X`).
 10. Al emitir: `npm run deck:issue -- 00X --date AAAA-MM-DD --platform ... --url ...`.

@@ -1627,7 +1627,7 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
 <h1>El <span class="accent">dato</span> vence al relato.</h1>
 <p>Racionalítico convierte los datos … qué se deja fuera.</p>
 <ol class="method" aria-label="Cómo se lee un dato">…</ol>
-<a class="hero-cta" href="#decks">Aprender con datos <span aria-hidden="true">↓</span></a>
+<a class="hero-cta" href="#decks">Aprender con datos</a>
 ```
 
 - La banda es a sangre completa: fondo `--hero`, resplandor radial
@@ -1646,10 +1646,13 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
 - Bajada a 56ch, `--muted`, 1.6 de interlineado y 24 px bajo el titular. Es una
   sola idea; no lleva kicker ni eyebrow.
 - Después del método va el botón **Aprender con datos** (`a.hero-cta`), centrado
-  con `justify-self: center`, `min-width: 270px`, padding `17px 32px`, radio
-  completo, fondo `--accent` y texto blanco de 1.04 rem. Enlaza a `#decks` y
-  lleva una flecha `↓` que se desplaza 2 px en hover. Es el único llamado a la
-  acción del hero y no reemplaza la lectura del método.
+  con `justify-self: center`, `min-width: 250px`, padding `17px 32px`, radio
+  rectangular de 6 px, fondo `--accent` y texto blanco de 1.04 rem. Enlaza a
+  `#decks`, baja con `margin-top: clamp(44px, 4vw, 58px)` (38 px en móvil) y no
+  lleva flecha ni icono. Es el único llamado a la acción del hero y no
+  reemplaza la lectura del método. En la interfaz del sitio no se usan glifos
+  de flecha («→», «←», «↗», «↓») en botones, enlaces ni filas; el icono de play
+  de los lives no es una flecha.
 - Entrada con `riseIn` (solo `transform: translateY(10px) → none`, 650 ms); no
   se anima `opacity` para no retrasar el LCP. La bajada entra con 80 ms de
   retardo.
@@ -1712,24 +1715,28 @@ términos. Sin ejemplos y sin copy introductorio: solo definición y función.
   (`.deck-feature`): una tarjeta a ancho completo con miniatura a la izquierda
   y texto a la derecha (`minmax(0, 1.35fr) minmax(300px, .85fr)`). Los decks en
   revisión o borrador viven debajo en una rejilla de **tres columnas** (2 a
-  ≤1000 px, 1 a ≤680 px) con `gap: clamp(18px, 2vw, 26px)`.
+  ≤1000 px, 1 a ≤680 px) con `gap: clamp(18px, 2vw, 26px)`, paginada de seis
+  en seis.
 - La tarjeta tiene fondo `--surface`, borde mínimo `1px solid var(--line)`,
   radio 16 px y `overflow: hidden`. El sistema no usa sombras: el relieve lo
   dan el borde, el cambio a `--surface-2` y un desplazamiento de −4 px en
   hover.
-- Sobre la miniatura va una franja superior con degradado oscuro que contiene
-  el número (`001`) en mono y una píldora de estado translúcida con blur
-  (`Emitido`, `Listo`, `En revisión`, `Borrador`). El estado publicado/ready usa
-  punto rojo; el resto, un punto neutro.
-- Debajo de la miniatura, el cuerpo muestra en orden: metadatos
-  (`período · N láminas`), título visible en `<h3>` (enlazado, `.1.08rem` en
-  tarjeta normal; `clamp(1.6rem, 2.6vw, 2.3rem)` en la destacada), resumen en
-  `--muted` (3 líneas en tarjeta, 4 en la destacada) y pie con la fecha
-  localizada (`Emitido 23 dic 2026`, `Emisión prevista …` o `Actualizado …`)
-  más los enlaces `Ver live` (si hay `meta.emission.published` con URL) y
-  `Fuentes · N`. Los enlaces no se recortan: el pie usa `flex-wrap`.
-- La fecha se escribe en es-DO corto (`23 dic 2026`), nunca en ISO. El estado
-  no se resume en un contador superior: cada tarjeta lleva el suyo.
+- Sobre la miniatura solo va el número (`001`) en mono con sombra de texto; sin
+  franja degradada, sin píldora de estado y sin insignias.
+- Debajo de la miniatura, el cuerpo muestra el título visible en `<h3>`
+  (enlazado, `1.12rem` en tarjeta normal; `clamp(1.6rem, 2.6vw, 2.3rem)` en la
+  destacada) y el pie con la fecha localizada (`Emitido 23 dic 2026`,
+  `Emisión prevista …` o `Actualizado …`) y el enlace `Fuentes` (con el conteo
+  en el `aria-label`). La destacada conserva además su resumen de una bajada;
+  las tarjetas pequeñas no muestran resumen, período, láminas, estado ni «Ver
+  live». Los enlaces no se recortan: el pie usa `flex-wrap`.
+- La fecha se escribe en es-DO corto (`23 dic 2026`), nunca en ISO.
+- **Paginación del catálogo:** las tarjetas de rejilla se reparten en páginas
+  de seis (`data-deck-page`). La barra `.deck-pagination` muestra «Anterior»,
+  números de página y «Siguiente»; al cambiar de página se hace scroll a
+  `#decks` (instantáneo con movimiento reducido). Sin JavaScript la barra se
+  oculta (`html:not(.js)`). Al final de la sección queda el enlace discreto
+  «Ver todas las fuentes»; el encabezado «Presentaciones» no lleva botón.
 - Las miniaturas se cargan sin `loading="lazy"` (92 KB en total) para que el
   catálogo completo esté disponible en la primera visita y en capturas de
   página completa. La destacada usa `fetchpriority="high"`.
@@ -1769,10 +1776,12 @@ enlaces debajo.
   `VideoObject` del JSON-LD.
 - Sobre la portada solo va un botón circular de play translúcido. Hover:
   cambia a `--accent`; sin zoom lento de la portada.
-- Debajo de la pieza principal va **Más lives**, en orden descendente: los
-  lives publicados adicionales y, si faltan, hasta tres filas de marcador
-  («Próximamente / Live por publicar») atenuadas. Las filas reales son enlaces
-  con fecha, título y flecha.
+- Debajo de la pieza principal va **Más lives**, en orden descendente: si un
+  deck tiene `meta.emission.planned` sin `published`, su próxima emisión abre
+  la lista como fila estática «Próximo live · <deck> · <día> <fecha>»; siguen
+  los lives publicados adicionales (enlaces con fecha y título, sin flecha) y,
+  si faltan, se completan hasta tres filas con el marcador atenuado
+  «Próximamente / Live por publicar».
 - Micro-animaciones del sitio: `heroGlow` muy lento en el resplandor del hero,
   `riseIn` en titular/bajada y en la cabecera de fuentes, y entrada con
   `[data-reveal]` + `IntersectionObserver` solo en bloques secundarios (about,
@@ -1799,24 +1808,52 @@ enlaces debajo.
    ni los conceptos.
 2. Sin líneas decorativas: la jerarquía es tamaño, peso, color y espacio.
 3. El rojo es énfasis, no superficie: solo «dato», iconos, números de concepto,
-   círculos en hover, puntos de estado y el botón primario. No se tiñen
-   bloques grandes.
+   círculos en hover y el botón primario. No se tiñen bloques grandes.
 4. Nada de microcopy de relleno ni contadores resumen. Cada sección tiene un
-   solo encabezado y, si aporta, un enlace de acción a la derecha.
+   solo encabezado.
 5. El título del deck es visible en la tarjeta y se conserva en el `alt`, el
-   `aria-label` y el JSON-LD `ItemList`. El estado se lee en la píldora de la
-   miniatura.
+   `aria-label` y el JSON-LD `ItemList`. No se muestran píldoras de estado ni
+   metadatos de período o láminas en las tarjetas.
 6. El enlace «← INICIO» de los decks apunta a `../../index.html`, para que
    funcione igual en producción y en local.
 7. `prefers-reduced-motion` deja el sitio quieto: sin `heroGlow`, sin `riseIn`,
    sin reveal, sin transición de la barra y sin hover animado.
 8. La sección de live no se muestra si no hay ninguna emisión publicada con
-   URL; no se deja un bloque vacío. Si solo hay un live, se muestran tres
-   marcadores «Próximamente» debajo, nunca ceros ni tarjetas vacías con
-   imágenes rotas.
+   URL; no se deja un bloque vacío. Si hay un live publicado, las filas
+   restantes se completan con la próxima emisión planeada y marcadores
+   «Próximamente», nunca ceros ni tarjetas vacías con imágenes rotas.
 9. El índice y el archivo de fuentes comparten tokens, cabecera, pie y scripts
    en `scripts/lib/site-ui.mjs`. Si cambia la marca o la navegación, se cambia
    allí y se reconstruyen ambos.
+10. Sin flechas decorativas en la interfaz del sitio: ni en el CTA, ni en
+    enlaces de sección, ni en filas, ni en el archivo de fuentes.
+
+### 14.11 Archivo de fuentes
+
+- `/fuentes/` es un **archivo único** de fuentes, no un índice de decks ni una
+  vista por láminas. Agrupa las fichas de todos los decks con `sources[]`,
+  deduplicadas por institución, título y URL; cada ficha enlaza en
+  «Presentaciones» a los decks donde se usó, sin mostrar láminas.
+- La cabecera es sobria: título «Fuentes», una bajada corta y una línea de
+  métricas (fuentes, presentaciones, actualizado). Sin kicker, sin panel de
+  metadatos al lado y sin tarjetas de resumen.
+- El buscador filtra por institución, título, URL, período, unidad o notas.
+  Con `?deck=<carpeta>` se muestra solo lo usado en esa presentación y una
+  nota ofrece «Ver todas las fuentes». `buildSources()` devuelve ese mismo
+  enlace para las tarjetas y el pie del deck.
+- Las fichas se ordenan alfabéticamente por institución y título; cada una
+  muestra institución, confianza, título, URL, campos (período, corte, acceso,
+  unidad, geografía, formato), presentaciones, fórmula y notas. Texto cómodo
+  (1 rem, interlineado 1.7) y `overflow-wrap: anywhere` para URLs y notas.
+- El documento temático de `001` (`FUENTES.md`) conserva su ruta
+  `/fuentes/001-sector-electrico/index.html` (enlazada desde el HTML canónico)
+  como documento de 22 secciones por tema, sin chips de láminas: cabecera
+  simple, TOC en una columna, secciones numeradas y tablas con scroll
+  horizontal. El índice incluye un enlace discreto a ese documento.
+- Los antiguos `/fuentes/<carpeta>/index.html` de decks estructurados se
+  generan como redirección mínima a `/fuentes/index.html?deck=<carpeta>` para
+  no romper enlaces existentes; el JSON por deck se conserva en
+  `/fuentes/<carpeta>.json`.
 
 ## 15. Lectura móvil del deck
 

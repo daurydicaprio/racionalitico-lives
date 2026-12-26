@@ -1360,6 +1360,41 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `scripts/build-site.mjs`; `scripts/lib/site-ui.mjs`;
   `scripts/lib/sources.mjs`; `decks/002-combustibles-en-rd/deck.json`,
   `data/README.md`, `data/processed/`, `data/notes/`;
-  `decks/008-logros-abinader-electrico/data/README.md`, `data/processed/`,
+  `decks/008-sector-electrico-2020-2026/data/README.md`, `data/processed/`,
   `data/notes/`; `references/design-system.md` §14; `SKILL.md`;
   `docs/replicar-indice.md`; esta bitácora.
+
+## 2026-12-26 — Índice paginado, tarjetas podadas y archivo único de fuentes
+
+- **Decks:** índice, archivo de fuentes y decks 002, 007 y 008.
+- **Cambio:** el catálogo muestra 008 como comparación «Sector eléctrico RD
+  2020 vs 2026»; 007 pasa a «El costo de la propaganda y el Metro»; 002 anuncia
+  su próximo live para el lunes 28 de diciembre. La rejilla de tarjetas
+  pequeñas pagina de seis en seis con `.deck-pagination` y queda reducida a
+  número, título, fecha y «Fuentes»; solo la destacada conserva resumen. Se
+  quitan las insignias de estado y los metadatos de período y láminas, el botón
+  «Archivo de fuentes» del encabezado de presentaciones y todos los glifos de
+  flecha de la interfaz. El CTA del hero pasa a rectángulo de 6 px, sin flecha,
+  y baja respecto al método. El botón compartido `.btn` también adopta radio
+  de 6 px. `/fuentes/` se convierte en un archivo único: fichas deduplicadas
+  por institución, título y URL, orden alfabético, buscador y filtro por deck
+  (`?deck=<carpeta>`), sin chips de lámina ni agrupación por presentación; los
+  antiguos detalles por deck son redirecciones y 001 conserva su documento
+  temático en `/fuentes/001-sector-electrico/index.html`.
+- **Motivo:** las tarjetas repetían estado, período y láminas que no ayudan a
+  elegir qué ver; el archivo de fuentes mezclaba decks, se duplicaba y obligaba
+  a saltar entre páginas por lámina. El titular 008 debía leerse como
+  comparación y no como logros de gobierno, y el nombre anterior de 007 no
+  describía el tema.
+- **Regla:** `design-system.md` §14.7–14.11; `SKILL.md` regla 34;
+  `docs/replicar-indice.md`; `references/legibilidad.md`; esta bitácora.
+  Ninguna tarjeta lleva insignias de estado; las flechas decorativas no vuelven
+  a la interfaz del sitio. Las fuentes se consultan por institución, no por
+  deck ni por lámina.
+- **Archivos:** `scripts/build-site.mjs`; `scripts/lib/sources.mjs`;
+  `scripts/lib/site-ui.mjs`; `scripts/lib/shell.mjs`;
+  `scripts/lib/renderers.mjs`; `decks/002-combustibles-en-rd/deck.json`;
+  `decks/007-publicidad-y-metro-rd/deck.json`;
+  `decks/008-sector-electrico-2020-2026/`; `assets/thumbs/`;
+  `references/design-system.md` §14; `docs/replicar-indice.md`; `SKILL.md`;
+  esta bitácora.

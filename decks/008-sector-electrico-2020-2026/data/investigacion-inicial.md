@@ -1,4 +1,4 @@
-# Investigación inicial — Logros de Luis Abinader en el sector eléctrico
+# Investigación inicial — Sector eléctrico RD 2020 vs 2026
 
 > **Estado:** material de trabajo recibido el **12 dic 2026**. No es `FUENTES.md`
 > ni contiene datos verificados. Es el dossier de arranque del deck 008.

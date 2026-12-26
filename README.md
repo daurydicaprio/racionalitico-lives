@@ -20,8 +20,8 @@ rastreable y cada deck tiene ciclo de vida, historial y emisión.
 | 004 | [Economía y Deuda RD](decks/004-economia-y-deuda-rd/) | En revisión | 27 | 2000–2026 |
 | 005 | [Muertes por acción policial RD](decks/005-muertes-accion-policial-rd/) | En revisión | 32 | 2000–20 nov 2026 |
 | 006 | [Corrupción RD](decks/006-corrupcion-rd/) | En revisión | 35 | 2020–3 dic 2026 |
-| 007 | [Publicidad estatal y Metro RD](decks/007-publicidad-y-metro-rd/) | En revisión | 31 | 2016–2026 |
-| 008 | [Logros de Luis Abinader en el sector eléctrico](decks/008-logros-abinader-electrico/) | Borrador (maqueta) | 13 | 2020–2026 |
+| 007 | [El costo de la propaganda y el Metro](decks/007-publicidad-y-metro-rd/) | En revisión | 31 | 2016–2026 |
+| 008 | [Sector eléctrico RD 2020 vs 2026](decks/008-sector-electrico-2020-2026/) | Borrador (maqueta) | 14 | 2020–2026 |
 
 Cada deck vive en `decks/<NNN>-<slug>/`. La fuente de verdad de un deck
 generado es `deck.json`; el HTML, `guion.md`, `FUENTES.md`, `README.md` e

@@ -16,7 +16,7 @@ decks/004-economia-y-deuda-rd/
 decks/005-muertes-accion-policial-rd/
 decks/006-corrupcion-rd/
 decks/007-publicidad-y-metro-rd/
-decks/008-logros-abinader-electrico/  # maqueta, aún sin construir
+decks/008-sector-electrico-2020-2026/  # maqueta, aún sin construir
 assets/brand/                  # logos, isotipos, wordmarks
 assets/charts/                 # plantillas SVG de gráficos
 assets/icons/                  # 30 iconos SVG 24×24 (comida, energía, economía)

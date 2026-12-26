@@ -26,7 +26,7 @@ racionalitico-lives/
 │   ├── 005-muertes-accion-policial-rd/
 │   ├── 006-corrupcion-rd/
 │   ├── 007-publicidad-y-metro-rd/
-│   └── 008-logros-abinader-electrico/
+│   └── 008-sector-electrico-2020-2026/
 └── .opencode/skills/
 ```
 

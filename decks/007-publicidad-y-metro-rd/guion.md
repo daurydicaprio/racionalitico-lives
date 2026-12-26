@@ -1,10 +1,10 @@
-# Guion — Racionalítico — Publicidad estatal y Metro RD
+# Guion — Racionalítico — El costo de la propaganda y el Metro
 
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 007** · **En revisión** · **v0.2.2** · 31 láminas
-- **Período:** 2016–2026 · **Actualizado:** 2026-12-06
+- **Deck 007** · **En revisión** · **v0.2.3** · 31 láminas
+- **Período:** 2016–2026 · **Actualizado:** 2026-12-26
 - **Emisión por definir**
 - **Slug:** `publicidad-y-metro-rd`
 - **Láminas:** 31
@@ -54,8 +54,8 @@
 
 - **Tecla:** `1` · **Tipo:** `cover` · **Duración:** 25 s
 - **Objetivo:** Abrir el tema, el período y la advertencia metodológica sin sensacionalismo.
-- **Titular:** PUBLICIDAD<br>Y METRO RD
-- **Contexto:** 2016 — 2026
+- **Titular:** EL COSTO DE LA<br>PROPAGANDA
+- **Contexto:** Y EL METRO DE SANTO DOMINGO · 2016 — 2026
 - **Datos:** RD$36,417.0M en publicidad y propaganda (sep 2020–may 2026); tres líneas de Metro con cifras no conciliadas.
 - **Visual:** Portada tipográfica en dos líneas.
 - **Animación:** Entrada estándar.
@@ -430,7 +430,7 @@
 - **Visual:** Statement a sangre; última línea en rojo.
 - **Animación:** Entrada de las tres líneas.
 - **Fuente:** —
-- **Footnote:** Racionalítico · Publicidad y Metro 2016–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.
+- **Footnote:** Racionalítico · El costo de la propaganda y el Metro 2016–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.
 - **Notas:** No cambiar el orden ni la última línea.
 
 ### 30 · Racionalítico
@@ -452,7 +452,7 @@
 - **Visual:** Tres columnas compactas generadas desde sources.
 - **Animación:** Entrada estándar.
 - **Fuente:** —
-- **Footnote:** Cortes, fórmulas y confianza en el archivo de fuentes.
+- **Footnote:** Racionalítico · El costo de la propaganda y el Metro 2016–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.
 
 ## Reglas de presentación
 

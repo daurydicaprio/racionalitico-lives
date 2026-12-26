@@ -11,7 +11,8 @@ Miniaturas de la **primera lámina** de cada deck. Alimentan las tarjetas de
 | `004-economia-y-deuda-rd.webp` | Economía y Deuda RD |
 | `005-muertes-accion-policial-rd.webp` | Acción policial RD |
 | `006-corrupcion-rd.webp` | Corrupción RD |
-| `007-publicidad-y-metro-rd.webp` | Publicidad y Metro |
+| `007-publicidad-y-metro-rd.webp` | El costo de la propaganda y el Metro |
+| `008-sector-electrico-2020-2026.webp` | Sector eléctrico RD 2020 vs 2026 |
 
 ## Regenerar
 

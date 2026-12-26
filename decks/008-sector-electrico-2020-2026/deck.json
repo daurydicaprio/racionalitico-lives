@@ -1,9 +1,9 @@
 {
   "$schema": "../../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json",
-  "slug": "logros-abinader-electrico",
-  "title": "Logros de Luis Abinader en el sector eléctrico",
-  "shortTitle": "Logros de Luis Abinader en el sector eléctrico",
-  "subtitle": "¿Ha mejorado entre 2020 y 2026? ¿Todo está mal?",
+  "slug": "sector-electrico-2020-2026",
+  "title": "Racionalítico — Sector eléctrico RD 2020 vs 2026",
+  "shortTitle": "Sector eléctrico RD 2020 vs 2026",
+  "subtitle": "Comparación del sistema eléctrico dominicano entre 2020 y 2026: qué cambió, qué costó y qué falta.",
   "lang": "es",
   "theme": "dark",
   "footer": "Todas las fuentes en la descripción.",
@@ -11,11 +11,11 @@
     "author": "Racionalítico",
     "number": "008",
     "status": "draft",
-    "version": "0.1.0",
+    "version": "0.1.2",
     "created": "2026-12-12",
-    "updated": "2026-12-12",
+    "updated": "2026-12-26",
     "period": "2020–2026",
-    "description": "¿Qué cambió en el sector eléctrico dominicano entre 2020 y 2026? Renovables, inversión, almacenamiento, comparación regional y el costo de ser isla.",
+    "description": "Comparación del sector eléctrico dominicano entre 2020 y 2026: capacidad, renovables, inversión, almacenamiento, pérdidas, subsidio y costo de ser isla.",
     "emission": {
       "planned": null,
       "published": null,
@@ -30,6 +30,22 @@
         "version": "0.1.0",
         "note": "Maqueta inicial; datos y fuentes en data/.",
         "slides": []
+      },
+      {
+        "type": "note",
+        "date": "2026-12-26",
+        "version": "0.1.1",
+        "note": "Reencuadre como comparación 2020 vs 2026, con título directo y nueva carpeta.",
+        "slides": []
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-26",
+        "version": "0.1.2",
+        "note": "Se añade la lámina constante de prescripción antes del cierre y las fuentes.",
+        "slides": [
+          "12"
+        ]
       }
     ],
     "series": "Racionalítico Lives"
@@ -48,7 +64,7 @@
     {
       "name": "Cierre",
       "from": 12,
-      "to": 13
+      "to": 14
     }
   ],
   "sources": [
@@ -104,15 +120,15 @@
       "act": "Apertura",
       "objective": "Presentar el tema, el período y el marco del deck.",
       "duration": 40,
-      "data": "Período 2019–2026; precios al 27 nov 2026.",
+      "data": "Comparación 2020–2026.",
       "visual": "Portada tipográfica con regla roja.",
       "animation": "Entrada escalonada del titular, período y regla.",
       "source": [],
       "footnote": "",
-      "notes": "Abrir con la pregunta: ¿ha mejorado el sector eléctrico entre 2020 y 2026? ¿Todo está mal?",
+      "notes": "Abrir con la pregunta: ¿qué cambió en el sector eléctrico dominicano entre 2020 y 2026?",
       "copy": {
-        "headline": "LOGROS DE\n**ABINADER**",
-        "sub": "SECTOR ELÉCTRICO · 2020 — 2026"
+        "headline": "SECTOR ELÉCTRICO\n**2020 VS 2026**",
+        "sub": "REPÚBLICA DOMINICANA · COMPARACIÓN"
       }
     },
     {
@@ -366,6 +382,27 @@
       "notes": "Trabajo: reutilizar o adaptar las láminas 17, 27, 28, 29 y 44 del 001. Ver data/maqueta.md."
     },
     {
+      "key": "0",
+      "title": "Piensa, verifica, decide",
+      "type": "statement",
+      "act": "Cierre",
+      "objective": "Cerrar con la prescripción de marca.",
+      "duration": 25,
+      "data": "",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "Racionalítico · Sector eléctrico RD 2020 vs 2026.",
+      "notes": "No cambiar el orden ni la última línea.",
+      "copy": {
+        "lines": [
+          "Piensa.",
+          "Verifica.",
+          "Decide."
+        ]
+      }
+    },
+    {
       "key": "-",
       "title": "Racionalítico",
       "type": "closing",
@@ -396,7 +433,7 @@
       "visual": "Dos columnas de fuentes; se generan desde deck.json → sources.",
       "animation": "Entrada estándar.",
       "source": [],
-      "footnote": "Todas las fuentes en la descripción.",
+      "footnote": "Todas las fuentes y cálculos están en el archivo de fuentes.",
       "notes": "Se llena sola cuando agregues sources."
     }
   ]

@@ -1,4 +1,4 @@
-# Datos — Racionalítico — Publicidad estatal y Metro RD
+# Datos — Racionalítico — El costo de la propaganda y el Metro
 
 El deck es autocontenido, pero esta carpeta conserva la evidencia y permite
 reconstruir cualquier número. El corte editorial es **4 de diciembre de 2026**.

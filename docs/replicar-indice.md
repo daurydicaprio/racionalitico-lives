@@ -64,18 +64,23 @@ assets/lives/*.webp             # solo si vas a reutilizar la sección de lives
    ya está en la página y el archivo se enlaza desde las tarjetas y el pie. El
    enlace activo usa `aria-current` y una línea inferior roja; al hacer scroll
    la barra se convierte en píldora translúcida con blur.
-7. **Tarjetas.** Cada tarjeta enlaza a una URL propia. Cambia el `href`, el
-   número, el estado, el `alt`, el `<h3>` visible (título y resumen), la fecha
-   del pie y los enlaces «Ver live» y «Fuentes · N». No repongas encabezados
-   de grupo ni contadores resumen.
+7. **Tarjetas.** Cada tarjeta enlaza a una URL propia. La destacada muestra
+   miniatura, número, título visible con su resumen de una bajada, fecha
+   localizada y enlace «Fuentes». Las tarjetas de la rejilla muestran solo
+   número, título, fecha y «Fuentes», paginadas de seis en seis con
+   `.deck-pagination`; al final queda el enlace discreto «Ver todas las
+   fuentes». No repongas insignias de estado, período, láminas, resumen en las
+   tarjetas pequeñas, encabezados de grupo ni contadores resumen.
 8. **Último live.** La sección `#lives` se arma desde las emisiones publicadas
    con URL (`meta.emission.published` + `meta.emission.url`), ordenadas de más
    reciente a más antigua. La pieza principal es sobria: portada local en
    `assets/lives/<videoId>.webp`, botón de play que inyecta el iframe de
    `youtube-nocookie.com` solo al pulsar, fecha, deck, título, resumen y dos
    enlaces subrayados («Abrir presentación» y «Ver en YouTube»), sin insignia,
-   pulso ni botones tipo píldora. Debajo va «Más lives» con el resto en orden
-   descendente y, si faltan, hasta tres marcadores «Próximamente». Si el
+   pulso ni botones tipo píldora. Debajo va «Más lives»: si un deck tiene
+   `meta.emission.planned` sin publicar, su próxima emisión abre la lista como
+   fila estática «Próximo live · <deck> · <día> <fecha>»; luego el resto en
+   orden descendente y, si faltan, hasta tres marcadores «Próximamente». Si el
    destino no tiene videos, elimina la sección, el enlace «Lives» de la barra y
    el bloque `VideoObject` del JSON-LD; no dejes un bloque vacío.
 9. **Pie.** Enlaces Presentaciones, Fuentes y GitHub, frase de cierre, fecha
@@ -169,10 +174,12 @@ Abre `public/index.html` y comprueba:
       «Más lives», en orden descendente, con marcadores si faltan emisiones. El
       botón de play no carga YouTube hasta el clic; sin emisiones la sección no
       aparece.
-- [ ] Las tarjetas muestran número, estado, período, láminas, título visible,
-      resumen, fecha localizada y enlaces al deck, al live y a fuentes. La
-      miniatura se ve siempre, también tras un salto de scroll: las tarjetas no
-      usan reveal.
+- [ ] Las tarjetas muestran número, título visible, fecha localizada y enlace
+      «Fuentes»; solo la destacada conserva un resumen breve. Sin insignias de
+      estado ni metadatos de período o láminas. La rejilla pagina de seis en
+      seis con «Anterior», números y «Siguiente», y al final aparece «Ver todas
+      las fuentes». La miniatura se ve siempre, también tras un salto de
+      scroll: las tarjetas no usan reveal.
 - [ ] La sección «Pensamiento crítico» muestra el título centrado y 4 tarjetas
       con número, definición y papel, más un panel sin encabezado con 6
       términos, sin copy introductorio, iconos ni ejemplos.
@@ -182,8 +189,9 @@ Abre `public/index.html` y comprueba:
 - [ ] `prefers-reduced-motion` deja todo quieto (hero, reveal, pulso, hover).
 - [ ] Cada tarjeta abre su deck y «← INICIO» vuelve a `../../index.html`.
 - [ ] Si el destino activa fuentes, cada tarjeta con fuentes muestra
-      «Fuentes · N» en el pie y el enlace abre
-      `/fuentes/<carpeta>/index.html`.
+      «Fuentes» en el pie y el enlace abre
+      `/fuentes/index.html?deck=<carpeta>` (o el documento temático de 001 en
+      `/fuentes/001-sector-electrico/index.html`).
 
 ## Módulo opcional — Archivo público de fuentes
 
@@ -205,51 +213,49 @@ Un deck tiene fuentes cuando cumple una de estas dos condiciones:
 `buildSources()` en `lib/sources.mjs` produce:
 
 ```text
-public/fuentes/index.html                 # índice de decks con fuentes
-public/fuentes/<carpeta>/index.html       # detalle del deck
+public/fuentes/index.html                 # archivo único de fuentes
+public/fuentes/<carpeta>/index.html       # redirección a ?deck=<carpeta>
 public/fuentes/<carpeta>.json             # datos para futuras integraciones
+public/fuentes/001-sector-electrico/index.html  # documento temático de 001
 ```
 
 Además, `build-site.mjs` añade:
 
-- «Fuentes · N» en el pie de cada tarjeta del índice, además del enlace
-  «Fuentes» en el pie del home;
+- «Fuentes» en el pie de cada tarjeta del índice y enlace discreto «Ver todas
+  las fuentes» al final de la sección de presentaciones;
 - «VER FUENTES» en el topbar de cada deck, al lado de «ATAJOS»;
 - «Ver el archivo de fuentes» en la lámina de cierre de los decks generados;
 - enlace al archivo en el cierre del deck canónico.
 
-Todos los enlaces internos terminan en `index.html` (`fuentes/<carpeta>/index.html`,
-`../../index.html`). Así funcionan también al abrir el sitio con `file://`, donde
-un directorio sin archivo no se resuelve.
+Los decks estructurados enlazan a `../../fuentes/index.html?deck=<carpeta>`; el
+canónico 001 mantiene `/fuentes/001-sector-electrico/index.html`. Todos los
+enlaces internos terminan en `index.html` para funcionar también con `file://`.
 
 ### Diseño del archivo
 
 - Comparte tokens, cabecera, pie, botón de tema y animaciones con el home a
   través de `lib/site-ui.mjs`; su CSS documental vive en `lib/sources.mjs`.
-- Arriba de la cabecera documental aparece una línea discreta «Último live» con
-  fecha y título enlazado a la emisión más reciente publicada. Es el único
-  enlace al live dentro del archivo.
-- Ancho máximo de 1320 px: cabecera documental, columna de contenido y un
-  índice lateral de 264 px (token `--sidebar` declarado en `.doc-grid`, no
-  heredado de otra hoja).
-- El índice lateral es sticky y resalta la sección activa al hacer scroll
-  (`aria-current="location"`). En móvil se convierte en un `<details>`
-  colapsado para no empujar el contenido.
-- Cada sección de `FUENTES.md` muestra su número, título, organismo (también
-  en el índice lateral) y los chips «Lámina N» antes del cuerpo. Las tablas se
-  envuelven en un contenedor con scroll horizontal; en móvil la tabla se
-  ajusta al ancho con texto más compacto.
-- Los decks con `sources[]` se leen como bibliografía anotada: número, órgano,
-  título, enlace, campos, fórmula, notas y chips. Si hay más de una
-  organización, aparece un filtro por organismo en chips que oculta las fichas
-  y sus entradas del índice.
-- El índice de fuentes separa las etiquetas: los decks con `sources[]` cuentan
-  «N fuentes»; el deck canónico con `FUENTES.md` muestra «N secciones ·
-  M enlaces» y su detalle declara ambos totales.
-- El home conserva «Fuentes · N» por tarjeta (con el total de enlaces en el
-  `aria-label` cuando es `FUENTES.md`); la fecha usa la emisión publicada, la
-  emisión prevista o, si no hay ninguna, `Actualizado <fecha>`, siempre en
-  es-DO corto.
+- `/fuentes/` es un archivo único: agrupa las fichas de todos los decks con
+  `sources[]`, deduplicadas por institución, título y URL, ordenadas
+  alfabéticamente por institución. Cada ficha enlaza en «Presentaciones» a los
+  decks donde se usó, sin chips de lámina ni agrupación por deck.
+- La cabecera es sobria: título «Fuentes», una bajada corta y una línea de
+  métricas. Incluye un buscador por institución, título, URL, período, unidad y
+  notas, y acepta `?deck=<carpeta>` para filtrar por presentación con una nota
+  que ofrece «Ver todas las fuentes».
+- Cada ficha muestra institución, confianza, título, URL, campos (período,
+  corte, acceso, unidad, geografía, formato), presentaciones, fórmula y notas,
+  con texto de 1 rem e `overflow-wrap: anywhere`.
+- El documento temático de 001 conserva su ruta
+  `/fuentes/001-sector-electrico/index.html` como cabecera simple, TOC en una
+  columna, secciones numeradas y tablas con scroll horizontal, sin chips de
+  lámina ni barra lateral.
+- Los antiguos `/fuentes/<carpeta>/index.html` de decks estructurados son
+  redirecciones mínimas a `/fuentes/index.html?deck=<carpeta>` para no romper
+  enlaces existentes.
+- El home conserva «Fuentes» por tarjeta (con el conteo en el `aria-label`); la
+  fecha usa la emisión publicada, la emisión prevista o, si no hay ninguna,
+  `Actualizado <fecha>`, siempre en es-DO corto.
 
 ### Cómo se enlaza una fuente con una lámina
 
@@ -258,11 +264,13 @@ el hash al navegar. Una fuente puede enlazar a
 `../../decks/<carpeta>/<archivo>.html#slide-14` y abrir exactamente esa
 lámina.
 
-En decks generados, los chips se derivan de `slide.source`: si una lámina cita
-`MICM-PRECIOS-2026`, esa fuente muestra «Lámina N» aunque su `slides[]` esté
-vacío. El arreglo `slides[]` solo fuerza o añade láminas que no vienen de
-`slide.source`. Así, al reordenar o reasignar una fuente, el archivo público se
-corrige solo en el siguiente build.
+En decks generados, la ficha pública enlaza a las presentaciones que usan la
+fuente, sin chips de lámina. La relación por lámina se deriva de
+`slide.source`: si una lámina cita `MICM-PRECIOS-2026`, esa fuente queda
+asociada al deck aunque su `slides[]` esté vacío. El arreglo `slides[]` solo
+fuerza o añade láminas que no vienen de `slide.source`. Así, al reordenar o
+reasignar una fuente, el archivo público se corrige solo en el siguiente
+build.
 
 ### Mantenimiento
 
@@ -304,22 +312,19 @@ revisión.
 
 ### Verificación del archivo
 
-- [ ] `/fuentes/index.html` lista solo los decks visibles y cada fila abre
-      `/<carpeta>/index.html`.
-- [ ] El detalle muestra organización, título, período, corte, acceso, unidad,
+- [ ] `/fuentes/index.html` agrupa todas las fuentes de forma única, sin
+      duplicados entre decks, y cada ficha enlaza a las presentaciones donde se
+      usó.
+- [ ] El buscador filtra por institución, título, URL y campos; `?deck=<carpeta>`
+      muestra solo las fuentes de esa presentación y permite volver a todas.
+- [ ] Cada ficha muestra institución, título, período, corte, acceso, unidad,
       geografía, confianza, fórmula y notas cuando existan.
-- [ ] Si hay varias organizaciones, el filtro muestra el conteo por organismo,
-      oculta fichas del índice lateral y «Todas» restaura la lista.
-- [ ] La fecha del pie y de las filas está en es-DO corto y el botón de tema
-      funciona también en el archivo.
-- [ ] Las tablas de `FUENTES.md` se renderizan y hacen scroll sin romper el
-      ancho de la página.
-- [ ] Los enlaces externos abren el documento original y los `<https://…>` se
-      convierten en enlaces.
-- [ ] Cada sección del 001 tiene ancla, el índice lateral resalta la sección
-      activa y en móvil se abre como un bloque colapsado.
-- [ ] Los chips «Lámina N» abren el deck en esa lámina y coinciden con
-      `slide.source`; una fuente sin uso no muestra chips.
+- [ ] La fecha del pie está en es-DO corto y el botón de tema funciona también
+      en el archivo.
+- [ ] El documento temático de 001 conserva secciones, anclas y tablas con
+      scroll horizontal, sin chips de lámina ni barra lateral.
+- [ ] Las redirecciones de `<carpeta>/index.html` llevan a
+      `../index.html?deck=<carpeta>`.
 - [ ] `npm run sources:audit -- <deck>` termina sin errores y, antes de emitir,
       `--urls` no deja enlaces muertos.
 - [ ] El JSON del deck existe y declara `source` y su arreglo de fuentes o
@@ -328,8 +333,8 @@ revisión.
       enlace.
 - [ ] Todos los enlaces internos terminan en `index.html` y funcionan con
       `file://`.
-- [ ] El home enlaza al archivo desde la barra y el pie, y cada tarjeta
-      conserva «Fuentes · N» y su fecha.
+- [ ] El home enlaza al archivo desde el pie y al final de las presentaciones,
+      y cada tarjeta conserva «Fuentes» y su fecha.
 
 ## Módulo incluido — Lectura móvil
 

@@ -1,10 +1,10 @@
-# Fuentes — Racionalítico — Publicidad estatal y Metro RD
+# Fuentes — Racionalítico — El costo de la propaganda y el Metro
 
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 007** · **En revisión** · **v0.2.2** · 31 láminas
-- **Período:** 2016–2026 · **Actualizado:** 2026-12-06
+- **Deck 007** · **En revisión** · **v0.2.3** · 31 láminas
+- **Período:** 2016–2026 · **Actualizado:** 2026-12-26
 - **Emisión por definir**
 
 ## Cobertura

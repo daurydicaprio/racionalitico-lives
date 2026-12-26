@@ -197,7 +197,7 @@ export const BASE_CSS = `
     align-items: center;
     gap: .5em;
     padding: 11px 16px;
-    border-radius: 999px;
+    border-radius: 6px;
     text-decoration: none;
     border: 1px solid var(--line-strong);
     color: var(--text);

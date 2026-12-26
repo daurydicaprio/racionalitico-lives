@@ -5,7 +5,7 @@
 
 - **Deck 002** · **En revisión** · **v0.9.4** · 33 láminas
 - **Período:** 2019–2026 · **Actualizado:** 2026-12-26
-- **Emisión por definir**
+- **Emisión planeada 2026-12-28**
 - **Slug:** `combustibles-en-rd`
 - **Láminas:** 33
 - **Tema por defecto:** dark

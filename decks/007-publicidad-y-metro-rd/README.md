@@ -1,7 +1,7 @@
-# Racionalítico — Publicidad estatal y Metro RD
+# Racionalítico — El costo de la propaganda y el Metro
 
-> Deck 007 · En revisión · v0.2.2 · 31 láminas · 2016–2026
-> Emisión por definir · Actualizado 2026-12-06
+> Deck 007 · En revisión · v0.2.3 · 31 láminas · 2016–2026
+> Emisión por definir · Actualizado 2026-12-26
 
 RD$36,417.0M en publicidad y propaganda; RD$69,885.3M en la cuenta amplia ajustada; tres líneas de Metro con cifras que no son liquidaciones auditadas.
 
@@ -19,10 +19,10 @@ RD$36,417.0M en publicidad y propaganda; RD$69,885.3M en la cuenta amplia ajusta
 |---|---|
 | Número | 007 |
 | Estado | En revisión |
-| Versión | 0.2.2 |
+| Versión | 0.2.3 |
 | Período | 2016–2026 |
 | Emisión | Emisión por definir |
-| Actualizado | 2026-12-06 |
+| Actualizado | 2026-12-26 |
 | Próxima revisión | — |
 
 ## Estructura
