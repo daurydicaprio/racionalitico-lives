@@ -174,7 +174,6 @@ export const BASE_CSS = `
     transform-origin: left;
     animation: navLine .35s cubic-bezier(.22, 1, .36, 1) both;
   }
-  .nav-short { display: none; }
   .theme-toggle {
     width: 34px;
     height: 34px;
@@ -300,10 +299,6 @@ export const BASE_CSS = `
     .footer-inner { padding: 36px 20px 44px; flex-direction: column; align-items: flex-start; gap: 24px; }
     .footer-right { align-items: flex-start; }
   }
-  @media (max-width: 560px) {
-    .nav-full { display: none; }
-    .nav-short { display: inline; }
-  }
   @media (max-width: 380px) {
     .site-header { padding: 12px 8px 0; }
     .header-inner { padding: 8px 10px; }
@@ -327,9 +322,7 @@ export const BASE_CSS = `
 
 export function siteHeader({ root = './', current = 'home', homeHref, sourcesHref, livesHref }) {
   const home = homeHref || `${root}index.html`;
-  const sources = sourcesHref || `${root}fuentes/index.html`;
   const lives = livesHref || `${home}#lives`;
-  const decksHref = current === 'home' ? '#decks' : `${home}#decks`;
   const currentAttr = (value) => (current === value ? ' aria-current="page"' : '');
   return `<a class="skip" href="#contenido">Saltar al contenido</a>
 <header class="site-header">
@@ -339,9 +332,7 @@ export function siteHeader({ root = './', current = 'home', homeHref, sourcesHre
       <img class="logo-light" src="${attr(`${root}assets/brand/logo-black.png`)}" alt="Racionalítico" />
     </a>
     <nav class="nav" aria-label="Navegación principal">
-      <a href="${attr(decksHref)}"><span class="nav-full">Presentaciones</span><span class="nav-short">Decks</span></a>
       <a href="${attr(lives)}"${currentAttr('lives')}>Lives</a>
-      <a href="${attr(sources)}"${currentAttr('fuentes')}>Fuentes</a>
       <button class="theme-toggle" type="button" aria-label="Cambiar a tema claro">
         <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>

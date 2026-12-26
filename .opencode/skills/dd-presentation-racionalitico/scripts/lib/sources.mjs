@@ -222,6 +222,23 @@ function splitSectionTitle(title) {
 const PAGE_CSS = `
   html { scroll-padding-top: 108px; }
   main { max-width: var(--max); margin: 0 auto; padding: 40px 24px 120px; }
+  .live-note {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 12px;
+    margin: 0 0 22px; color: var(--muted);
+    font-size: .84rem; line-height: 1.45;
+  }
+  .live-note-label {
+    color: var(--accent-text);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  }
+  .live-note a {
+    color: var(--text); text-decoration: none;
+    border-bottom: 1px solid var(--line-strong);
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .live-note a:hover { color: var(--accent-text); border-color: var(--accent-text); }
+  .live-note-date { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .doc-head {
     display: grid; grid-template-columns: minmax(0, 1fr) auto;
     align-items: end; gap: 40px;
@@ -266,6 +283,7 @@ const PAGE_CSS = `
   }
 
   .doc-grid {
+    --sidebar: 264px;
     display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr);
     gap: clamp(36px, 5vw, 72px); align-items: start;
     padding-top: clamp(36px, 4vw, 56px);
@@ -838,7 +856,32 @@ function detailScript(isStructured) {
 </script>`;
 }
 
-function detailPage(deck, archive) {
+function latestLiveFromDecks(decks) {
+  const list = [];
+  for (const deck of decks) {
+    const emission = deck.meta && deck.meta.emission;
+    if (!emission || !emission.published || !emission.url) continue;
+    list.push({
+      title: emission.title || deckTitle(deck),
+      url: emission.url,
+      published: emission.published,
+    });
+  }
+  list.sort((a, b) => String(b.published).localeCompare(String(a.published)));
+  return list[0] || null;
+}
+
+function liveNote(live) {
+  if (!live) return '';
+  const date = formatDate(live.published) || live.published;
+  return `<p class="live-note">
+    <span class="live-note-label">Último live</span>
+    <span class="live-note-date">${esc(date)}</span>
+    <a href="${attr(live.url)}" target="_blank" rel="noopener">${esc(live.title)} <span aria-hidden="true">↗</span></a>
+  </p>`;
+}
+
+function detailPage(deck, archive, live) {
   const title = deckTitle(deck);
   const number = (deck.meta && deck.meta.number) || deck.number;
   const status = deckStatus(deck);
@@ -884,6 +927,7 @@ function detailPage(deck, archive) {
     latest: updatedIso,
     script: detailScript(!isMarkdown),
     body: `<main id="contenido">
+  ${liveNote(live)}
   <header class="doc-head">
     <div>
       <p class="kicker"><a href="../index.html">Archivo de fuentes</a><span>/</span>${esc(number)}</p>
@@ -920,7 +964,7 @@ function detailPage(deck, archive) {
   });
 }
 
-function indexPage(entries) {
+function indexPage(entries, live) {
   const updatedIso = entries
     .map((entry) => entry.deck.meta && entry.deck.meta.updated)
     .filter(Boolean)
@@ -969,6 +1013,7 @@ function indexPage(entries) {
     depth: 1,
     latest: updated,
     body: `<main id="contenido">
+  ${liveNote(live)}
   <header class="doc-head">
     <div>
       <p class="kicker">Racionalítico</p>
@@ -1014,6 +1059,7 @@ function slidesForSource(deck, source) {
 
 export function buildSources({ decks, outDir }) {
   const entries = [];
+  const live = latestLiveFromDecks(decks);
 
   for (const deck of decks) {
     const specSources = Array.isArray(deck.spec && deck.spec.sources) ? deck.spec.sources : [];
@@ -1036,7 +1082,7 @@ export function buildSources({ decks, outDir }) {
     if (!archive) continue;
 
     const dir = join(outDir, 'fuentes', deck.folder);
-    writeFile(join(dir, 'index.html'), detailPage(deck, archive));
+    writeFile(join(dir, 'index.html'), detailPage(deck, archive, live));
 
     const common = {
       schema: 1,
@@ -1071,7 +1117,7 @@ export function buildSources({ decks, outDir }) {
     entries.push({ deck, archive });
   }
 
-  writeFile(join(outDir, 'fuentes', 'index.html'), indexPage(entries));
+  writeFile(join(outDir, 'fuentes', 'index.html'), indexPage(entries, live));
 
   return new Map(
     entries.map(({ deck, archive }) => [

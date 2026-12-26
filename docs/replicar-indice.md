@@ -47,6 +47,8 @@ assets/lives/*.webp             # solo si vas a reutilizar la sección de lives
    la bajada. La palabra acentuada va en `--accent`; el resto, en `--text`.
    Debajo viven los tres círculos del método (Medir, Comparar, Verificar), sin
    borde y con fondo `color-mix(text 6%)`; el hover solo invierte el círculo.
+   Después va el botón centrado «Aprender con datos» (`a.hero-cta`) que baja al
+   catálogo (`#decks`).
 4. **Sección «Del relato al dato».** El bloque de texto y el SVG. El método ya
    no va aquí: si el proyecto no tiene método, elimina el `<ol class="method">`
    del hero completo; no dejes círculos vacíos.
@@ -57,20 +59,25 @@ assets/lives/*.webp             # solo si vas a reutilizar la sección de lives
    proyecto no necesita la sección, elimínala entera; no dejes el encabezado
    solo. No añadas copy introductorio, ejemplos ni iconos: el esquema es
    número, definición y función.
-6. **Navegación.** La barra lleva enlaces a Presentaciones, Lives y Fuentes,
-   más el botón circular de tema. El enlace activo usa `aria-current` y una
-   línea inferior roja; al hacer scroll la barra se convierte en píldora
-   translúcida con blur. En móvil «Presentaciones» se acorta a «Decks».
+6. **Navegación.** La barra lleva solo el enlace **Lives** y el botón circular
+   de tema. No repongas «Presentaciones» ni «Fuentes» en la barra: el catálogo
+   ya está en la página y el archivo se enlaza desde las tarjetas y el pie. El
+   enlace activo usa `aria-current` y una línea inferior roja; al hacer scroll
+   la barra se convierte en píldora translúcida con blur.
 7. **Tarjetas.** Cada tarjeta enlaza a una URL propia. Cambia el `href`, el
    número, el estado, el `alt`, el `<h3>` visible (título y resumen), la fecha
    del pie y los enlaces «Ver live» y «Fuentes · N». No repongas encabezados
    de grupo ni contadores resumen.
 8. **Último live.** La sección `#lives` se arma desde las emisiones publicadas
-   con URL (`meta.emission.published` + `meta.emission.url`). Usa una portada
-   local en `assets/lives/<videoId>.webp` y un botón de play que inyecta el
-   iframe de `youtube-nocookie.com` solo al pulsar. Si el destino no tiene
-   videos, elimina la sección, el enlace «Lives» de la barra y el bloque
-   `VideoObject` del JSON-LD; no dejes un bloque vacío.
+   con URL (`meta.emission.published` + `meta.emission.url`), ordenadas de más
+   reciente a más antigua. La pieza principal es sobria: portada local en
+   `assets/lives/<videoId>.webp`, botón de play que inyecta el iframe de
+   `youtube-nocookie.com` solo al pulsar, fecha, deck, título, resumen y dos
+   enlaces subrayados («Abrir presentación» y «Ver en YouTube»), sin insignia,
+   pulso ni botones tipo píldora. Debajo va «Más lives» con el resto en orden
+   descendente y, si faltan, hasta tres marcadores «Próximamente». Si el
+   destino no tiene videos, elimina la sección, el enlace «Lives» de la barra y
+   el bloque `VideoObject` del JSON-LD; no dejes un bloque vacío.
 9. **Pie.** Enlaces Presentaciones, Fuentes y GitHub, frase de cierre, fecha
    localizada (`23 dic 2026`, no ISO) y licencia. La fecha se escribe a mano en
    el HTML copiado.
@@ -151,17 +158,21 @@ Abre `public/index.html` y comprueba:
 - [ ] Al hacer scroll la barra se reduce a ~80 % y se vuelve casi
       transparente con blur, **sin rojo y sin resplandor**; logo y navegación
       conservan los colores del tema.
-- [ ] La barra muestra Presentaciones, Lives, Fuentes y el botón de tema; el
-      enlace activo lleva línea roja y el botón cambia claro/oscuro y recuerda
-      la preferencia.
+- [ ] La barra muestra solo Lives y el botón de tema; el enlace activo lleva
+      línea roja y el botón cambia claro/oscuro y recuerda la preferencia.
 - [ ] El círculo del método crece e invierte a rojo con el mouse y con teclado;
       el título no cambia de color.
-- [ ] «dato» es lo único en rojo del titular.
-- [ ] La sección «Último live» muestra portada local, fecha, deck, título y dos
-      acciones; el botón de play no carga YouTube hasta el clic; sin emisiones
-      la sección no aparece.
+- [ ] «dato» es lo único en rojo del titular y el botón «Aprender con datos»
+      queda centrado bajo el método, sin desbordar el viewport.
+- [ ] La sección «Último live» muestra portada local, fecha, deck, título, una
+      bajada de hasta tres líneas y dos enlaces discretos; debajo aparecen
+      «Más lives», en orden descendente, con marcadores si faltan emisiones. El
+      botón de play no carga YouTube hasta el clic; sin emisiones la sección no
+      aparece.
 - [ ] Las tarjetas muestran número, estado, período, láminas, título visible,
-      resumen, fecha localizada y enlaces al deck, al live y a fuentes.
+      resumen, fecha localizada y enlaces al deck, al live y a fuentes. La
+      miniatura se ve siempre, también tras un salto de scroll: las tarjetas no
+      usan reveal.
 - [ ] La sección «Pensamiento crítico» muestra el título centrado y 4 tarjetas
       con número, definición y papel, más un panel sin encabezado con 6
       términos, sin copy introductorio, iconos ni ejemplos.
@@ -202,7 +213,7 @@ public/fuentes/<carpeta>.json             # datos para futuras integraciones
 Además, `build-site.mjs` añade:
 
 - «Fuentes · N» en el pie de cada tarjeta del índice, además del enlace
-  «Fuentes» en la barra y en el pie del home;
+  «Fuentes» en el pie del home;
 - «VER FUENTES» en el topbar de cada deck, al lado de «ATAJOS»;
 - «Ver el archivo de fuentes» en la lámina de cierre de los decks generados;
 - enlace al archivo en el cierre del deck canónico.
@@ -215,8 +226,12 @@ un directorio sin archivo no se resuelve.
 
 - Comparte tokens, cabecera, pie, botón de tema y animaciones con el home a
   través de `lib/site-ui.mjs`; su CSS documental vive en `lib/sources.mjs`.
+- Arriba de la cabecera documental aparece una línea discreta «Último live» con
+  fecha y título enlazado a la emisión más reciente publicada. Es el único
+  enlace al live dentro del archivo.
 - Ancho máximo de 1320 px: cabecera documental, columna de contenido y un
-  índice lateral de 264 px.
+  índice lateral de 264 px (token `--sidebar` declarado en `.doc-grid`, no
+  heredado de otra hoja).
 - El índice lateral es sticky y resalta la sección activa al hacer scroll
   (`aria-current="location"`). En móvil se convierte en un `<details>`
   colapsado para no empujar el contenido.

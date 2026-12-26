@@ -1600,13 +1600,13 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
 - Ancho máximo en reposo **1080 px**, radio **12 px**, padding `10px 18px` en
   escritorio y `8px 14px` en móvil. No ocupa todo el ancho y no lleva línea
   inferior.
-- La navegación es una lista de enlaces, no un botón único:
-  **Presentaciones** (`#decks` en el home), **Lives** (`#lives`) y **Fuentes**
-  (`fuentes/index.html`). Cada enlace tiene padding `9px 12px`, radio 8 px,
-  texto `.84rem` en `--muted` y `line-height: 1`; en hover se aclara a `--text`
-  con fondo `color-mix(text 7%)`. El enlace de la página activa usa
-  `aria-current` y una línea inferior roja de 2 px que entra con `navLine`.
-  A ≤560 px «Presentaciones» se acorta a «Decks».
+- La navegación tiene un solo enlace: **Lives** (`#lives` en el home o
+  `index.html#lives` desde fuentes), más el botón de tema. «Presentaciones» y
+  «Fuentes» no viven en la barra: el catálogo ya está en la página y el archivo
+  de fuentes se alcanza desde la tarjeta y el pie. El enlace tiene padding
+  `9px 12px`, radio 8 px, texto `.84rem` en `--muted` y `line-height: 1`; en
+  hover se aclara a `--text` con fondo `color-mix(text 7%)`. El enlace activo
+  usa `aria-current` y una línea inferior roja de 2 px que entra con `navLine`.
 - El botón de tema es un círculo de **34 px** (32 px en móvil) con borde
   `--line`, icono sol/luna de 15 px en `--muted` y giro leve en hover. Cambia
   `html[data-theme]` y guarda la preferencia en `localStorage`
@@ -1627,6 +1627,7 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
 <h1>El <span class="accent">dato</span> vence al relato.</h1>
 <p>Racionalítico convierte los datos … qué se deja fuera.</p>
 <ol class="method" aria-label="Cómo se lee un dato">…</ol>
+<a class="hero-cta" href="#decks">Aprender con datos <span aria-hidden="true">↓</span></a>
 ```
 
 - La banda es a sangre completa: fondo `--hero`, resplandor radial
@@ -1643,7 +1644,12 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
 - Solo «dato» va en `--accent`. El resto en `--text`. No se colorea la frase
   completa ni se usan dos acentos en el mismo titular.
 - Bajada a 56ch, `--muted`, 1.6 de interlineado y 24 px bajo el titular. Es una
-  sola idea; no lleva kicker, eyebrow ni botón.
+  sola idea; no lleva kicker ni eyebrow.
+- Después del método va el botón **Aprender con datos** (`a.hero-cta`), centrado
+  con `justify-self: center`, `min-width: 270px`, padding `17px 32px`, radio
+  completo, fondo `--accent` y texto blanco de 1.04 rem. Enlaza a `#decks` y
+  lleva una flecha `↓` que se desplaza 2 px en hover. Es el único llamado a la
+  acción del hero y no reemplaza la lectura del método.
 - Entrada con `riseIn` (solo `transform: translateY(10px) → none`, 650 ms); no
   se anima `opacity` para no retrasar el LCP. La bajada entra con 80 ms de
   retardo.
@@ -1668,7 +1674,8 @@ deja fuera». Es decorativo (un `<ol>`, no enlaces).
   `li:focus-within`; transición de 300 ms.
 - Sin numeritos, sin flechas entre pasos y sin líneas conectoras.
 - En móvil pasa a una columna con 48 px sobre el primer paso y 24 px entre
-  pasos.
+  pasos. El botón «Aprender con datos» queda debajo, centrado y sin ocupar
+  todo el ancho.
 
 ### 14.6 Conceptos de pensamiento crítico
 
@@ -1726,6 +1733,11 @@ términos. Sin ejemplos y sin copy introductorio: solo definición y función.
 - Las miniaturas se cargan sin `loading="lazy"` (92 KB en total) para que el
   catálogo completo esté disponible en la primera visita y en capturas de
   página completa. La destacada usa `fetchpriority="high"`.
+- Las tarjetas **no** dependen de `[data-reveal]`: se pintan siempre visibles.
+  Un salto de scroll o una captura instantánea no puede dejar una miniatura en
+  opacidad 0. El reveal se reserva para bloques secundarios (about, conceptos y
+  filas del archivo), nunca para la tarjeta de un deck ni para la pieza del
+  live.
 - Hover: `--surface-2`, borde `--line-strong`, elevación de 4 px y zoom de
   1.035 en la miniatura. El título enlazado pasa a `--accent-text`.
 - Un deck en borrador sin HTML construido no aparece en el índice; el 000 de
@@ -1742,27 +1754,31 @@ enlaces debajo.
   `youtu.be/<id>` o `embed/<id>`). La portada local vive en
   `assets/lives/<videoId>.webp` (versionada, con su procedencia en
   `assets/lives/README.md`); si falta, se usa la miniatura remota de YouTube.
-- La pieza principal es una tarjeta de dos columnas
-  (`minmax(0, 1.35fr) minmax(300px, .85fr)`): a la izquierda el medio 16:9 y a
+- La pieza principal es una tarjeta sobria de dos columnas
+  (`minmax(0, 1.2fr) minmax(300px, .8fr)`): a la izquierda el medio 16:9 y a
   la derecha la fecha (`Emitido …`), el deck, el título del video
-  (`meta.emission.title` o el título del deck), el resumen y dos acciones:
-  **Abrir presentación** (primaria) y **Ver en YouTube**. El encabezado enlaza
-  al canal.
+  (`meta.emission.title` o el título del deck), un resumen de hasta tres
+  líneas y dos enlaces discretos con subrayado fino: **Abrir presentación**
+  (acentuado) y **Ver en YouTube**. El encabezado enlaza al canal. Sin insignia
+  de plataforma, sin pulso y sin botones tipo píldora: el protagonismo es del
+  video y del titular.
 - **Sin carga externa hasta que el usuario pulsa play.** La portada es un
   `<button class="live-play">` con icono de reproducción; al hacer clic se
   inyecta un `<iframe>` de `youtube-nocookie.com` con `autoplay=1&rel=0` y se
   enfoca. El título del video va en `aria-label`, `title` del iframe y
   `VideoObject` del JSON-LD.
-- Sobre la portada: insignia de plataforma (`YouTube`) con punto rojo y pulso
-  suave (`softPulse`), y botón circular de play en el centro. Hover: la
-  portada hace un zoom lento de 1.035 y el botón de play crece y se invierte a
-  `--accent`. El degradado inferior no tapa la portada.
+- Sobre la portada solo va un botón circular de play translúcido. Hover:
+  cambia a `--accent`; sin zoom lento de la portada.
+- Debajo de la pieza principal va **Más lives**, en orden descendente: los
+  lives publicados adicionales y, si faltan, hasta tres filas de marcador
+  («Próximamente / Live por publicar») atenuadas. Las filas reales son enlaces
+  con fecha, título y flecha.
 - Micro-animaciones del sitio: `heroGlow` muy lento en el resplandor del hero,
   `riseIn` en titular/bajada y en la cabecera de fuentes, y entrada con
-  `[data-reveal]` + `IntersectionObserver` para tarjetas, filas del archivo y
-  bloques del about (retardo escalonado por `--reveal-delay`). Todas usan
-  `cubic-bezier(.22, 1, .36, 1)`; nada rebota ni llaman la atención sin
-  scroll.
+  `[data-reveal]` + `IntersectionObserver` solo en bloques secundarios (about,
+  conceptos y filas del archivo). Las tarjetas de deck y el live no usan
+  reveal. Todas usan `cubic-bezier(.22, 1, .36, 1)`; nada rebota ni llama la
+  atención sin scroll.
 - Con `prefers-reduced-motion: reduce` se apagan `heroGlow`, `softPulse`,
   `riseIn`, la entrada por reveal, los desplazamientos en hover y el zoom de
   las miniaturas. El sitio queda quieto y completo.
@@ -1793,9 +1809,11 @@ enlaces debajo.
 6. El enlace «← INICIO» de los decks apunta a `../../index.html`, para que
    funcione igual en producción y en local.
 7. `prefers-reduced-motion` deja el sitio quieto: sin `heroGlow`, sin `riseIn`,
-   sin reveal, sin pulso, sin transición de la barra y sin hover animado.
+   sin reveal, sin transición de la barra y sin hover animado.
 8. La sección de live no se muestra si no hay ninguna emisión publicada con
-   URL; no se deja un bloque vacío.
+   URL; no se deja un bloque vacío. Si solo hay un live, se muestran tres
+   marcadores «Próximamente» debajo, nunca ceros ni tarjetas vacías con
+   imágenes rotas.
 9. El índice y el archivo de fuentes comparten tokens, cabecera, pie y scripts
    en `scripts/lib/site-ui.mjs`. Si cambia la marca o la navegación, se cambia
    allí y se reconstruyen ambos.

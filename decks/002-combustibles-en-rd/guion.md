@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 002** · **En revisión** · **v0.9.3** · 33 láminas
-- **Período:** 2019–2026 · **Actualizado:** 2026-12-06
+- **Deck 002** · **En revisión** · **v0.9.4** · 33 láminas
+- **Período:** 2019–2026 · **Actualizado:** 2026-12-26
 - **Emisión por definir**
 - **Slug:** `combustibles-en-rd`
 - **Láminas:** 33
@@ -302,13 +302,13 @@
 ### 20 · Gasolina ene–dic 2026
 
 - **Tecla:** `$` · **Tipo:** `raw` · **Duración:** 55 s
-- **Objetivo:** Copiar la lámina canónica 30 y actualizar el subsidio acumulado al 27 nov.
+- **Objetivo:** Mostrar la serie mensual de 2026 con los precios oficiales de diciembre ya fijados y el congelamiento hasta enero de 2027.
 - —
-- **Datos:** Premium: +17.6% al 11-S y +24.8% al 27 nov (RD$290.10 → RD$362.10); regular: +16.5% (RD$272.50 → RD$317.50); EE.UU.: +48.7%; subsidio RD$46,145M al 27 nov.
-- **Visual:** Gráfico de líneas SVG con proyección; copia de la lámina 30 canónica.
+- **Datos:** Premium: +17.6% al 11-S y +24.8% al cierre (RD$290.10 → RD$362.10); regular: +16.5% (RD$272.50 → RD$317.50); EE.UU.: +48.7%; subsidio RD$46,145M al 27 nov. Diciembre: precios oficiales congelados hasta el 7 de enero de 2027.
+- **Visual:** Gráfico de líneas SVG con datos finales a diciembre; copia de la lámina 30 canónica.
 - **Animación:** La del deck canónico (trazado, pulso y viajero).
 - **Fuente:** `MICM-PRECIOS-2026`, `EIA-WTI-2026`
-- **Notas:** Lámina canónica 30. El titular va en premium (17.6% al 11 sep; 24.8% al 27 nov); la regular va aparte en +16.5%. Se actualizó el subsidio de RD$45,598M (20 nov) a RD$46,145M (27 nov). Los tramos planos de enero–febrero reflejan precios oficiales sin cambio, no datos faltantes.
+- **Notas:** Lámina canónica 30. El titular va en premium (24.8% al cierre); la regular va aparte en +16.5%. Se actualizó el subsidio de RD$45,598M (20 nov) a RD$46,145M (27 nov). Los tramos planos de enero–febrero y diciembre reflejan precios oficiales sin cambio, no datos faltantes; diciembre quedó congelado hasta el 7 de enero de 2027.
 
 ### 21 · La gasolina mes a mes. Lo que costó no pagarla
 
@@ -319,12 +319,12 @@
 - **Bloques:** Precio oficial · Precio sin subsidio · Subsidio por galón · Cuenta fiscal · todos los combustibles
 - **Meses:** Ene · Feb · Mar · Abr · May · Jun · Jul · Ago · Sep · Oct · Nov · Dic
 - **Total:** Total 2026 · todos los combustibles
-- **Datos:** Precio oficial RD$/gal, regular/premium: ene 272.50/290.10; feb 272.50/290.10; mar 277.50/305.10; abr 287.50/314.10; may 294.50/331.10; jun 301.50/341.10; jul 305.50/338.10; ago 310.50/341.10; sep 317.50/353.10; oct 317.50/358.10; nov 317.50/362.10; dic 317.50/370.00 (proy.). Precio sin subsidio RD$/gal, regular/premium: 272.50/290.10; 272.50/290.10; 318.40/329.70; 336.40/347.70; 349.50/360.80; 322.80/341.10; 338.50/349.80; 342.90/354.20; 386.82/398.91; 373.15/384.49; 332.95/362.10; 317.50/370.00 (proy.). Subsidio RD$/gal, regular/premium: —/—; —/—; 40.90/24.60; 48.90/33.60; 55.00/29.70; 21.30/—; 33.00/11.70; 32.40/13.10; 69.32/45.81; 55.65/26.39; 15.45/—; —/—. Galones (millones, DGII ene–oct): 185.9; 151.3; 160.2; 188.6; 150.4; 148.3; 191.8; 155.5; 150.2; 182.5; nov 145.9 (proy.); dic 167.2 (proy.); total 2026 1,977.9 (1,664.8 ene–oct observados). Subsidio del mes (todos los combustibles, RD$M): 600; 800; 4,400; 5,200; 5,700; 4,200; 3,800; 4,000; 5,200; 8,400; 3,845; 1,750 (proy.). Acumulado: 46,145 al 27 nov; 47,895 con diciembre proyectado.
+- **Datos:** Precio oficial RD$/gal, regular/premium: ene 272.50/290.10; feb 272.50/290.10; mar 277.50/305.10; abr 287.50/314.10; may 294.50/331.10; jun 301.50/341.10; jul 305.50/338.10; ago 310.50/341.10; sep 317.50/353.10; oct 317.50/358.10; nov 317.50/362.10; dic 317.50/362.10 (congelado hasta 7 ene 2027). Precio sin subsidio RD$/gal, regular/premium: 272.50/290.10; 272.50/290.10; 318.40/329.70; 336.40/347.70; 349.50/360.80; 322.80/341.10; 338.50/349.80; 342.90/354.20; 386.82/398.91; 373.15/384.49; 332.95/362.10; 317.50/362.10. Subsidio RD$/gal, regular/premium: —/—; —/—; 40.90/24.60; 48.90/33.60; 55.00/29.70; 21.30/—; 33.00/11.70; 32.40/13.10; 69.32/45.81; 55.65/26.39; 15.45/—; —/—. Galones (millones, DGII ene–oct): 185.9; 151.3; 160.2; 188.6; 150.4; 148.3; 191.8; 155.5; 150.2; 182.5; nov 145.9 (proy.); dic 167.2 (proy.); total 2026 1,977.9 (1,664.8 ene–oct observados). Subsidio del mes (todos los combustibles, RD$M): 600; 800; 4,400; 5,200; 5,700; 4,200; 3,800; 4,000; 5,200; 8,400; 3,845; 1,750 (proy.). Acumulado: 46,145 al 27 nov; 47,895 con diciembre proyectado.
 - **Visual:** Tabla de 12 meses con tres bloques: precios (oficial y sin subsidio), subsidio por galón y cuenta fiscal (galones DGII, subsidio y acumulado). Fila de total anual y octubre resaltado.
 - **Animación:** La tabla entra completa; octubre se resalta como el mes más caro.
 - **Fuente:** `MICM-PRECIOS-2026`, `MICM-SUBSIDIO-2026`, `EIA-GULF-2026`, `BCRD-TC-2026`, `DGII-HIDROCARBUROS-2026`
-- **Footnote:** * Nov–dic proyectados. Galones: DGII, hidrocarburos gravados (todos los combustibles), ene–oct 2026; nov–dic estimados con la estacionalidad 2025. Precio sin subsidio = oficial + apoyo por galón; sin apoyo, coincide con el oficial. Premium: estimación con la brecha de paridad y el diferencial impositivo; sep–oct anclados a apoyos publicados (RD$45.81 y RD$26.39). MICM no publica desglose mensual por octanaje. La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados de MICM y no es el subsidio de la gasolina por esos galones. Cálculos propios.
-- **Notas:** La columna de galones ya no usa un promedio diario fijo: emplea el volumen mensual de hidrocarburos gravados que publica la DGII (enero 185.9M; febrero 151.3M; julio 191.8M; octubre 182.5M). Noviembre y diciembre se proyectan con la estacionalidad de 2025. El precio sin subsidio se calcula como precio oficial + apoyo por galón; cuando no hubo apoyo, coincide con el precio oficial. Así se ve la brecha que pagó el Estado: en octubre, la regular debía costar 373.15 y se vendió a 317.50; la premium, 384.49 vs 358.10. La premium sigue siendo una estimación porque MICM no publica una serie mensual por octanaje: se usa la brecha de paridad y el diferencial impositivo, con septiembre y octubre anclados a los apoyos publicados (45.81 y 26.39 por galón de premium). La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados publicados por MICM y no se multiplica por el subsidio de la gasolina. Octubre es el mes más caro y va resaltado.
+- **Footnote:** * Nov–dic: galones y subsidio mensual proyectados; precios de diciembre oficiales y congelados hasta el 7 de enero de 2027. Galones: DGII, hidrocarburos gravados (todos los combustibles), ene–oct 2026; nov–dic estimados con la estacionalidad 2025. Precio sin subsidio = oficial + apoyo por galón; sin apoyo, coincide con el oficial. Premium: estimación con la brecha de paridad y el diferencial impositivo; sep–oct anclados a apoyos publicados (RD$45.81 y RD$26.39). MICM no publica desglose mensual por octanaje. La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados de MICM y no es el subsidio de la gasolina por esos galones. Cálculos propios.
+- **Notas:** La columna de galones ya no usa un promedio diario fijo: emplea el volumen mensual de hidrocarburos gravados que publica la DGII (enero 185.9M; febrero 151.3M; julio 191.8M; octubre 182.5M). Noviembre y diciembre se proyectan con la estacionalidad de 2025. El precio sin subsidio se calcula como precio oficial + apoyo por galón; cuando no hubo apoyo, coincide con el precio oficial. Así se ve la brecha que pagó el Estado: en octubre, la regular debía costar 373.15 y se vendió a 317.50; la premium, 384.49 vs 358.10. Diciembre ya usa los precios oficiales finales (regular 317.50; premium 362.10), congelados hasta el 7 de enero de 2027; solo galones y subsidio mensual siguen como proyección. La premium sigue siendo una estimación porque MICM no publica una serie mensual por octanaje: se usa la brecha de paridad y el diferencial impositivo, con septiembre y octubre anclados a los apoyos publicados (45.81 y 26.39 por galón de premium). La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados publicados por MICM y no se multiplica por el subsidio de la gasolina. Octubre es el mes más caro y va resaltado.
 
 ### 22 · El costo importado subió 109%
 

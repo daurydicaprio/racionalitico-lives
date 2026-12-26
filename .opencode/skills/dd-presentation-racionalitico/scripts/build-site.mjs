@@ -146,7 +146,7 @@ function deckCard(deck, { feature = false, hasThumb = false, archive = null, thu
     slideCount ? `<span>${esc(slideCount)} láminas</span>` : '',
   ].filter(Boolean);
 
-  return `<article class="${classes}" data-reveal style="--reveal-delay:${delay}ms">
+  return `<article class="${classes}">
   <a class="deck-thumb${hasThumb ? '' : ' deck-thumb--fallback'}" href="${attr(href)}" target="_blank" rel="noopener" aria-label="${attr(
     `Abrir ${title} en una pestaña nueva`
   )}">
@@ -218,25 +218,21 @@ function buildLives(orderedDecks, livesDir) {
 function liveCard(entry) {
   const date = formatDate(entry.published) || entry.published;
   const playable = Boolean(entry.videoId && entry.embedUrl);
-  return `<article class="live-card" data-reveal style="--reveal-delay:90ms">
+  const media = `${entry.poster ? `<img src="${attr(entry.poster)}" alt="${attr(entry.posterAlt)}" width="1280" height="720" fetchpriority="high" />` : ''}
+      <span class="live-play-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
+      </span>`;
+  return `<article class="live-card">
   <div class="live-media">
     ${
       playable
         ? `<button class="live-play" type="button" data-video-id="${attr(entry.videoId)}" data-embed="${attr(
             entry.embedUrl
           )}" data-video-title="${attr(entry.title)}" aria-label="${attr(`Reproducir video: ${entry.title}`)}">
-      ${entry.poster ? `<img src="${attr(entry.poster)}" alt="${attr(entry.posterAlt)}" width="1280" height="720" fetchpriority="high" />` : ''}
-      <span class="live-badge"><i aria-hidden="true"></i>${esc(entry.platform)}</span>
-      <span class="live-play-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
-      </span>
+      ${media}
     </button>`
         : `<a class="live-play" href="${attr(entry.url)}" target="_blank" rel="noopener" aria-label="${attr(`Abrir video: ${entry.title}`)}">
-      ${entry.poster ? `<img src="${attr(entry.poster)}" alt="${attr(entry.posterAlt)}" width="1280" height="720" />` : ''}
-      <span class="live-badge"><i aria-hidden="true"></i>${esc(entry.platform)}</span>
-      <span class="live-play-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
-      </span>
+      ${media}
     </a>`
     }
   </div>
@@ -246,10 +242,10 @@ function liveCard(entry) {
       <span>Deck ${esc(entry.number)} · ${esc(entry.deckTitle)}</span>
     </p>
     <h3>${esc(entry.title)}</h3>
-    ${entry.summary ? `<p>${esc(entry.summary)}</p>` : ''}
+    ${entry.summary ? `<p class="live-summary">${esc(entry.summary)}</p>` : ''}
     <div class="live-actions">
-      <a class="btn btn--primary" href="${attr(entry.href)}" target="_blank" rel="noopener">Abrir presentación <span aria-hidden="true">↗</span></a>
-      <a class="btn" href="${attr(entry.url)}" target="_blank" rel="noopener">Ver en ${esc(entry.platform)} <span aria-hidden="true">↗</span></a>
+      <a href="${attr(entry.href)}" target="_blank" rel="noopener">Abrir presentación <span aria-hidden="true">↗</span></a>
+      <a href="${attr(entry.url)}" target="_blank" rel="noopener">Ver en ${esc(entry.platform)} <span aria-hidden="true">↗</span></a>
     </div>
   </div>
 </article>`;
@@ -258,18 +254,24 @@ function liveCard(entry) {
 function livesSection(lives) {
   if (!lives.length) return '';
   const [latest, ...others] = lives;
-  const more = others.length
-    ? `<ul class="live-more" aria-label="Otras emisiones">${others
-        .map(
-          (entry) =>
-            `<li><a href="${attr(entry.url)}" target="_blank" rel="noopener"><span>${esc(
-              formatDate(entry.published) || entry.published
-            )}</span>${esc(entry.title)}</a></li>`
+  const slots = [...others];
+  while (slots.length < 3) slots.push(null);
+  const more = `<div class="live-more-wrap">
+    <h3 class="live-more-head">Más lives</h3>
+    <ul class="live-more" aria-label="Otros lives">
+      ${slots
+        .map((entry) =>
+          entry
+            ? `<li><a href="${attr(entry.url)}" target="_blank" rel="noopener"><span class="live-more-date">${esc(
+                formatDate(entry.published) || entry.published
+              )}</span><span class="live-more-name">${esc(entry.title)}</span><span class="live-more-arrow" aria-hidden="true">↗</span></a></li>`
+            : `<li class="live-more-placeholder" aria-hidden="true"><span class="live-more-date">Próximamente</span><span class="live-more-name">Live por publicar</span><span class="live-more-arrow"></span></li>`
         )
-        .join('')}</ul>`
-    : '';
+        .join('\n      ')}
+    </ul>
+  </div>`;
   return `<section class="lives" id="lives" aria-labelledby="lives-title">
-  <div class="section-head" data-reveal>
+  <div class="section-head">
     <h2 id="lives-title">Último live</h2>
     <a class="section-link" href="${YOUTUBE_URL}" target="_blank" rel="noopener">Canal en YouTube <span aria-hidden="true">↗</span></a>
   </div>
@@ -380,6 +382,29 @@ const PAGE_CSS = `
     line-height: 1.5;
     text-wrap: pretty;
   }
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    justify-self: center;
+    gap: 10px;
+    margin-top: clamp(28px, 3.2vw, 40px);
+    min-width: min(270px, 100%);
+    padding: 17px 32px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-size: 1.04rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -.01em;
+    text-decoration: none;
+    animation: riseIn .65s cubic-bezier(.22, 1, .36, 1) .16s both;
+    transition: background-color .2s ease, transform .25s cubic-bezier(.22, 1, .36, 1);
+  }
+  .hero-cta span { display: inline-block; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+  .hero-cta:hover { background: var(--accent-text); transform: translateY(-1px); }
+  .hero-cta:hover span { transform: translateY(2px); }
 
   .section-head {
     display: flex;
@@ -413,16 +438,14 @@ const PAGE_CSS = `
   }
   .live-card {
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 18px;
+    border-radius: 16px;
     overflow: hidden;
-    transition:
-      transform .45s cubic-bezier(.22, 1, .36, 1),
-      border-color .3s ease;
+    transition: border-color .3s ease;
   }
-  .live-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+  .live-card:hover { border-color: var(--line-strong); }
   .live-media {
     position: relative;
     aspect-ratio: 16 / 9;
@@ -450,71 +473,26 @@ const PAGE_CSS = `
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: transform .8s cubic-bezier(.22, 1, .36, 1), filter .4s ease;
-  }
-  .live-play::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(to top, rgba(5, 5, 7, .62), rgba(5, 5, 7, .06) 48%),
-      linear-gradient(to bottom, rgba(5, 5, 7, .42), transparent 32%);
-    transition: opacity .35s ease;
-  }
-  .live-card:hover .live-play img { transform: scale(1.035); }
-  .live-badge {
-    position: absolute;
-    top: 14px;
-    left: 14px;
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 11px;
-    border-radius: 999px;
-    background: rgba(8, 8, 10, .64);
-    border: 1px solid rgba(255, 255, 255, .16);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    color: #F4F3EF;
-    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-    font-size: .75rem;
-    font-weight: 700;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-  }
-  .live-badge i {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent);
-    animation: softPulse 2.4s ease-in-out infinite;
   }
   .live-play-icon {
     position: absolute;
     top: 50%;
     left: 50%;
     z-index: 2;
-    width: 76px;
-    height: 76px;
+    width: 60px;
+    height: 60px;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: rgba(16, 16, 18, .7);
-    border: 1px solid rgba(255, 255, 255, .28);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
+    background: rgba(14, 14, 17, .72);
+    border: 1px solid rgba(255, 255, 255, .34);
     color: #fff;
     transform: translate(-50%, -50%);
-    transition:
-      transform .35s cubic-bezier(.22, 1, .36, 1),
-      background-color .25s ease,
-      border-color .25s ease;
+    transition: background-color .2s ease, border-color .2s ease;
   }
-  .live-play-icon svg { width: 30px; height: 30px; margin-left: 3px; }
+  .live-play-icon svg { width: 24px; height: 24px; margin-left: 2px; }
   .live-play:hover .live-play-icon,
   .live-play:focus-visible .live-play-icon {
-    transform: translate(-50%, -50%) scale(1.08);
     background: var(--accent);
     border-color: var(--accent);
   }
@@ -522,7 +500,7 @@ const PAGE_CSS = `
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 14px;
+    gap: 12px;
     padding: clamp(24px, 3vw, 40px);
     min-width: 0;
   }
@@ -531,7 +509,7 @@ const PAGE_CSS = `
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 6px 12px;
+    gap: 5px 12px;
     color: var(--muted);
     font-size: .8rem;
     font-weight: 600;
@@ -540,43 +518,91 @@ const PAGE_CSS = `
   .live-date { color: var(--accent-text); }
   .live-copy h3 {
     margin: 0;
-    font-size: clamp(1.35rem, 2.2vw, 2rem);
-    font-weight: 760;
-    line-height: 1.12;
+    font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+    font-weight: 750;
+    line-height: 1.14;
     letter-spacing: -.03em;
     text-wrap: balance;
   }
-  .live-copy p {
+  .live-summary {
     margin: 0;
     max-width: 46ch;
     color: var(--muted);
-    font-size: .96rem;
-    line-height: 1.6;
+    font-size: .94rem;
+    line-height: 1.58;
     text-wrap: pretty;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
   }
   .live-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 6px;
+    gap: 8px 20px;
+    margin-top: 4px;
+  }
+  .live-actions a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding-bottom: 2px;
+    color: var(--text);
+    border-bottom: 1px solid var(--line-strong);
+    font-size: .86rem;
+    font-weight: 650;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: color .2s ease, border-color .2s ease;
+  }
+  .live-actions a:first-child {
+    color: var(--accent-text);
+    border-color: color-mix(in srgb, var(--accent-text) 45%, transparent);
+  }
+  .live-actions a:hover { color: var(--accent-text); border-color: var(--accent-text); }
+  .live-more-wrap { margin-top: 22px; }
+  .live-more-head {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
   }
   .live-more {
-    margin: 18px 0 0;
+    margin: 0;
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 8px;
+    gap: 6px;
   }
-  .live-more a {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    color: var(--muted);
+  .live-more a,
+  .live-more-placeholder {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
     font-size: .86rem;
+    line-height: 1.4;
     text-decoration: none;
+    transition: background-color .2s ease;
   }
-  .live-more a:hover { color: var(--text); }
-  .live-more span { color: var(--accent-text); font-weight: 600; }
+  .live-more a:hover { background: var(--surface-2); }
+  .live-more-date {
+    color: var(--accent-text);
+    font-size: .78rem;
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .live-more-arrow { color: var(--muted); }
+  .live-more-placeholder { color: var(--muted); opacity: .62; }
+  .live-more-placeholder .live-more-date { color: var(--muted); }
 
   .decks {
     max-width: var(--max);
@@ -924,11 +950,13 @@ const PAGE_CSS = `
     .method { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; }
     .method-icon { width: 60px; height: 60px; }
     .method-icon svg { width: 26px; height: 26px; }
+    .hero-cta { margin-top: 32px; padding: 14px 22px; font-size: .94rem; }
     .section-head { align-items: flex-start; flex-direction: column; gap: 10px; }
     .lives { padding: 56px 20px 0; }
     .live-copy { padding: 22px 20px 24px; }
-    .live-play-icon { width: 62px; height: 62px; }
-    .live-play-icon svg { width: 24px; height: 24px; }
+    .live-play-icon { width: 54px; height: 54px; }
+    .live-play-icon svg { width: 22px; height: 22px; }
+    .live-more a, .live-more-placeholder { grid-template-columns: 94px minmax(0, 1fr) auto; gap: 8px; padding: 10px 12px; }
     .decks { padding: 56px 20px 88px; }
     .about { padding: 56px 20px 72px; }
     .about-graphic { justify-self: center; max-width: 300px; }
@@ -961,8 +989,7 @@ const PAGE_CSS = `
   }
   @media (prefers-reduced-motion: reduce) {
     .intro::before { animation: none; opacity: .55; }
-    .live-badge i { animation: none; }
-    .live-card:hover { transform: none; }
+    .hero-cta:hover { transform: none; }
     .deck-card:hover { transform: none; }
   }
 `;
@@ -1214,6 +1241,7 @@ ${siteHeader({ root: './', current: 'home', homeHref: './index.html', sourcesHre
         </div>
       </li>
     </ol>
+    <a class="hero-cta" href="#decks">Aprender con datos <span aria-hidden="true">↓</span></a>
   </section>
 ${livesSection(lives)}
   <section class="decks" id="decks" aria-labelledby="decks-title">

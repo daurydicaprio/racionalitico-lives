@@ -1317,3 +1317,49 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `decks/007-publicidad-y-metro-rd/deck.json`;
   `references/design-system.md` §14; `docs/replicar-indice.md`;
   `docs/estructura.md`; `AGENTS.md`; `README.md`; esta bitácora.
+
+## 2026-12-26 — Barra mínima, live sobrio y fuentes legibles
+
+- **Decks:** índice y archivo de fuentes; 002 recibe el cierre oficial de
+  diciembre; 002 y 008 archivan las series 2000–2026 aportadas.
+- **Cambio:** la barra compartida queda solo con **Lives** y el botón de tema;
+  «Presentaciones» y «Fuentes» siguen en las tarjetas y el pie. El hero suma
+  debajo del método el botón centrado «Aprender con datos» hacia `#decks`. La
+  sección «Último live» se poda: sin insignia de plataforma, sin pulso y sin
+  botones tipo píldora; solo portada, botón de play, fecha, deck, título,
+  resumen de tres líneas y dos enlaces con subrayado fino. Debajo aparece
+  «Más lives» en orden descendente, con tres marcadores «Próximamente» mientras
+  haya un solo live publicado. Las tarjetas de deck y la pieza del live dejan
+  de usar `[data-reveal]`: se pintan siempre visibles. El archivo de fuentes
+  declara `--sidebar: 264px` dentro de `.doc-grid` (causa del detalle roto),
+  recupera su columna lateral y muestra arriba una línea discreta «Último
+  live» con fecha y título. La lámina 20 de 002 pasa de proyección (~RD$370) a
+  precio oficial de diciembre (Premium RD$362.10; regular RD$317.50) congelado
+  hasta el 7 de enero de 2027; la lámina 21 separa precios finales de galones y
+  subsidio proyectados. Las series 2000–2026 que aportó el usuario quedan en
+  `002/data` y `008/data` con procedencia y SHA-256, marcadas como material sin
+  verificar y fuera de láminas publicadas.
+- **Motivo:** el exceso de adornos en el live y la barra recargada competían
+  con lo único que importa: el video, el dato y la fuente. Las miniaturas
+  dependían de `IntersectionObserver` y un salto de scroll podía dejarlas en
+  opacidad 0 (caso 007). El detalle de fuentes perdía la columna lateral porque
+  `--sidebar` no estaba definido en su propia hoja. Diciembre ya tiene precio
+  oficial y congelado; seguir mostrándolo como proyección era un dato falso.
+- **Regla:** la barra no recupera enlaces de sección ni de archivo. El live se
+  lee como una ficha sobria; los marcadores de «Más lives» no llevan enlace ni
+  icono. Ninguna tarjeta crítica para el catálogo puede depender de reveal.
+  Toda variable CSS usada en un grid compartido se declara en el mismo archivo.
+  Un precio anunciado y vigente se registra como oficial aunque el mes no haya
+  cerrado; solo volumen y subsidio estimados llevan `*`. Los datos aportados
+  sin fuente primaria enlazada viven en `data/` con confianza D y no se citan
+  en un deck hasta verificar y registrar la fuente.
+- **Consecuencia:** `build-site.mjs` y `lib/sources.mjs` quedan alineados con
+  `lib/site-ui.mjs`; las páginas de fuentes recuperan la lectura en dos
+  columnas. El 002 queda en v0.9.4 con diciembre final; las series 2000–2026
+  quedan listas para revisión, no para emisión.
+- **Archivos:** `scripts/build-site.mjs`; `scripts/lib/site-ui.mjs`;
+  `scripts/lib/sources.mjs`; `decks/002-combustibles-en-rd/deck.json`,
+  `data/README.md`, `data/processed/`, `data/notes/`;
+  `decks/008-logros-abinader-electrico/data/README.md`, `data/processed/`,
+  `data/notes/`; `references/design-system.md` §14; `SKILL.md`;
+  `docs/replicar-indice.md`; esta bitácora.

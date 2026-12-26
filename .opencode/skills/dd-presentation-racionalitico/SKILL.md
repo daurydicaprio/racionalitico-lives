@@ -354,26 +354,33 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     canónico (001), así que los decks generados lo heredan. El tema del índice
     no se propaga al deck: cada presentación abre en oscuro por la regla 33. El
     índice es un catálogo limpio con micro-animaciones ambientales. El hero
-    ocupa el viewport y contiene el titular, la bajada y el método en tres
-    círculos —Medir, Comparar, Verificar—. Debajo va «Último live» cuando hay
-    una emisión publicada con URL (`meta.emission.published` + `url` + título
-    opcional en `meta.emission.title`): portada local, botón de play que
-    inyecta `youtube-nocookie.com` solo al clic y enlaces «Abrir presentación»
-    y «Ver en YouTube». Siguen las presentaciones: la tarjeta destacada a ancho
-    completo y el resto en rejilla de tres columnas; la tarjeta muestra número,
-    estado, período, láminas, título visible en `<h3>`, resumen, fecha
-    localizada y enlaces «Ver live» / «Fuentes · N». El título no se oculta con
-    `sr-only`; sigue en el `alt` y en el JSON-LD `ItemList`. El 000 no se
-    publica ni entra al índice: es material interno de sistema. Después van
-    «Del relato al dato.» y «Pensamiento crítico» con sus cuatro tarjetas y seis
-    términos. La cabecera y el pie viven en `scripts/lib/site-ui.mjs` y los
-    comparten el índice y el archivo de fuentes: barra flotante de 1080 px,
-    transparente en el tope, píldora translúcida al bajar (80 %, tope 850 px),
-    navegación Presentaciones / Lives / Fuentes y botón de tema claro/oscuro
-    persistente. La fecha se escribe en es-DO corto (`23 dic 2026`), nunca en
-    ISO. El movimiento se apaga con `prefers-reduced-motion`. El ritmo vertical
-    y los componentes del índice se documentan en
-    `references/design-system.md` §14.
+    ocupa el viewport y contiene el titular, la bajada, el método en tres
+    círculos —Medir, Comparar, Verificar— y el botón centrado «Aprender con
+    datos» (`a.hero-cta`) que baja a `#decks`. Debajo va «Último live» cuando
+    hay una emisión publicada con URL (`meta.emission.published` + `url` +
+    título opcional en `meta.emission.title`): portada local, botón de play que
+    inyecta `youtube-nocookie.com` solo al clic, fecha, deck, título, resumen de
+    hasta tres líneas y dos enlaces discretos («Abrir presentación» y «Ver en
+    YouTube»), sin insignia ni pulso. Debajo va «Más lives» en orden descendente
+    y, si faltan emisiones, tres marcadores «Próximamente». Siguen las
+    presentaciones: la tarjeta destacada a ancho completo y el resto en rejilla
+    de tres columnas; la tarjeta muestra número, estado, período, láminas,
+    título visible en `<h3>`, resumen, fecha localizada y enlaces «Ver live» /
+    «Fuentes · N». Las tarjetas de deck y el live no usan `[data-reveal]`: se
+    pintan siempre visibles para que ninguna miniatura quede en opacidad 0 tras
+    un salto de scroll. El título no se oculta con `sr-only`; sigue en el `alt`
+    y en el JSON-LD `ItemList`. El 000 no se publica ni entra al índice: es
+    material interno de sistema. Después van «Del relato al dato.» y
+    «Pensamiento crítico» con sus cuatro tarjetas y seis términos. La cabecera
+    y el pie viven en `scripts/lib/site-ui.mjs` y los comparten el índice y el
+    archivo de fuentes: barra flotante de 1080 px, transparente en el tope,
+    píldora translúcida al bajar (80 %, tope 850 px), navegación con **solo
+    Lives** y botón de tema claro/oscuro persistente. El archivo de fuentes
+    declara `--sidebar: 264px` en `.doc-grid` y muestra arriba una línea
+    discreta «Último live» con fecha y título enlazado. La fecha se escribe en
+    es-DO corto (`23 dic 2026`), nunca en ISO. El movimiento se apaga con
+    `prefers-reduced-motion`. El ritmo vertical y los componentes del índice se
+    documentan en `references/design-system.md` §14.
 35. **El cierre también es constante.** Después del contenido van siempre tres
     láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
     última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada
