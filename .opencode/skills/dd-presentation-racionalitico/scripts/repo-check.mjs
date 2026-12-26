@@ -76,7 +76,14 @@ function main() {
     if (!meta.emission || typeof meta.emission !== 'object') errors.push(`${label}: falta meta.emission.`);
     if (!Array.isArray(meta.history)) errors.push(`${label}: falta meta.history.`);
 
-    if (!existsSync(deck.htmlFile)) errors.push(`${label}: falta ${deck.htmlFile}.`);
+    const built = existsSync(deck.htmlFile);
+    if (!built) {
+      if (meta.status === 'draft') {
+        warnings.push(`${label}: maqueta sin construir (falta ${deck.htmlFile}).`);
+      } else {
+        errors.push(`${label}: falta ${deck.htmlFile}.`);
+      }
+    }
     if (!existsSync(join(deck.dir, 'README.md'))) warnings.push(`${label}: falta README.md.`);
     if (!existsSync(join(deck.dir, 'HISTORIAL.md'))) warnings.push(`${label}: falta HISTORIAL.md.`);
     if (!existsSync(join(deck.dir, 'data', 'README.md'))) warnings.push(`${label}: falta data/README.md.`);
@@ -86,8 +93,8 @@ function main() {
       if (!meta.slideCount) warnings.push(`${label}: el deck canónico debería declarar meta.slideCount.`);
     } else {
       if (!Array.isArray(spec.slides) || spec.slides.length === 0) errors.push(`${label}: deck generado sin slides.`);
-      if (!existsSync(join(deck.dir, 'guion.md'))) warnings.push(`${label}: falta guion.md.`);
-      if (!existsSync(join(deck.dir, 'FUENTES.md'))) warnings.push(`${label}: falta FUENTES.md.`);
+      if (built && !existsSync(join(deck.dir, 'guion.md'))) warnings.push(`${label}: falta guion.md.`);
+      if (built && !existsSync(join(deck.dir, 'FUENTES.md'))) warnings.push(`${label}: falta FUENTES.md.`);
     }
   }
 

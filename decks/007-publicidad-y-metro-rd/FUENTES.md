@@ -26,8 +26,6 @@
 | ID | Organización | Fuente | Período | Corte | Acceso | Conf. | Láminas |
 |---|---|---|---|---|---|---|---|
 | `ACENTO-2026` | Acento | Gobierno destinó más de RD$58 mil millones a propaganda y ayudas directas entre 2020 y 2026 | sep 2020–may 2026 | may 2026 | 4 dic 2026 | B | 01, 09, 13, 14, 15, 16, 17, 18, 27, 28 |
-| `MIT-FALSEDAD-2018` | MIT / Science | Study: On Twitter, false news travels faster than true stories | 2018 | 8 mar 2018 | 4 dic 2026 | A | 07 |
-| `UNESCO-DESINFORMACION-2023` | UNESCO / Ipsos | Survey on the impact of online disinformation and hate speech | 2023 | nov 2023 | 4 dic 2026 | A | 07 |
 | `PRESIDENCIA-L2C-2026` | Presidencia de la República | Presidente Abinader pone en marcha Línea 2C del Metro de Santo Domingo | 2026 | 24 feb 2026 | 4 dic 2026 | A | 01, 19, 20 |
 | `DIGEPRES-NOTA` | DIGEPRES / Presidencia | Digepres emite nota aclaratoria sobre gasto devengado en contrataciones de servicios | 2016–2024 | 2 may 2024 | 4 dic 2026 | A | 09, 12 |
 | `DIGEPRES-INFORMES` | DIGEPRES | Informes de ejecución presupuestaria 2016–2024 | 2016–2024 | 31 dic 2024 | 4 dic 2026 | B | 11, 28 |
@@ -40,6 +38,8 @@
 | `DL-L2C-29850-2025` | Diario Libre | Línea 2C del Metro de SD se ilumina durante prueba dinámica | 2025 | 21 sep 2025 | 4 dic 2026 | B | 25 |
 | `LISTIN-HACIENDA-2026` | Listín Diario / Ministerio de Hacienda | Obras de transporte llevaron mayor volumen financiero en la inversión pública | 2026 | 1 sep 2026 | 4 dic 2026 | B | 19, 25, 26 |
 | `HACIENDA-2025` | Ministerio de Hacienda | Informe anual de ejecución de proyectos de inversión pública 2025 | 2025 | 31 dic 2025 | 4 dic 2026 | A | 25, 26, 28 |
+| `MIT-FALSEDAD-2018` | MIT / Science | Study: On Twitter, false news travels faster than true stories | 2018 | 8 mar 2018 | 4 dic 2026 | A | 07 |
+| `UNESCO-DESINFORMACION-2023` | UNESCO / Ipsos | Survey on the impact of online disinformation and hate speech | 2023 | nov 2023 | 4 dic 2026 | A | 07 |
 | `NIETZSCHE-FRAGMENTOS` | Friedrich Nietzsche | Fragmentos póstumos (1886–1888) | 1886–1888 | 1888 | 6 dic 2026 | A | 04 |
 
 ## Fichas
@@ -57,34 +57,6 @@
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 01 · Portada; 09 · Cinco términos que no son lo mismo; 13 · Publicidad y propaganda, no impresión; 14 · El gasto específico llegó a su pico en 2024; 15 · Tres cifras resumen el período; 16 · El pico no es el promedio; 17 · Las ayudas no son publicidad; 18 · Sumar ayuda con publicidad infla el gasto; 27 · Un gasto recurrente no se suma a una inversión; 28 · Tres cosas que faltan en el debate
 - **Notas:** Serie de publicidad y propaganda (2.2.2.1) y ayudas y donaciones ocasionales. 2020 y 2026 son parciales. El total combinado no es una sola categoría de gasto.
-
-### MIT-FALSEDAD-2018 · MIT / Science
-
-- **Qué mide:** Study: On Twitter, false news travels faster than true stories
-- **URL:** https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308
-- **Período:** 2018
-- **Corte:** 8 mar 2018
-- **Acceso:** 4 dic 2026
-- **Unidad:** veces; %
-- **Geografía:** Global (Twitter)
-- **Fórmula / tabla:** 126,000 historias; 3 millones de usuarios; 2006–2017.
-- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 07 · La posverdad no miente, te enseña lo que ya crees verdad
-- **Notas:** Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos.
-
-### UNESCO-DESINFORMACION-2023 · UNESCO / Ipsos
-
-- **Qué mide:** Survey on the impact of online disinformation and hate speech
-- **URL:** https://www.unesco.org/en/internet-trust/working-papers
-- **Período:** 2023
-- **Corte:** nov 2023
-- **Acceso:** 4 dic 2026
-- **Unidad:** %
-- **Geografía:** 16 países
-- **Fórmula / tabla:** Encuesta Ipsos para UNESCO; más de 8,000 personas.
-- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 07 · La posverdad no miente, te enseña lo que ya crees verdad
-- **Notas:** 85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda.
 
 ### PRESIDENCIA-L2C-2026 · Presidencia de la República
 
@@ -253,6 +225,34 @@
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 25 · La Línea 2C no tiene una cifra única; 26 · Un registro no es una liquidación; 28 · Tres cosas que faltan en el debate
 - **Notas:** Registro oficial de inversión pública. El costo presupuestario no equivale al costo total del proyecto ni a una liquidación.
+
+### MIT-FALSEDAD-2018 · MIT / Science
+
+- **Qué mide:** Study: On Twitter, false news travels faster than true stories
+- **URL:** https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308
+- **Período:** 2018
+- **Corte:** 8 mar 2018
+- **Acceso:** 4 dic 2026
+- **Unidad:** veces; %
+- **Geografía:** Global (Twitter)
+- **Fórmula / tabla:** 126,000 historias; 3 millones de usuarios; 2006–2017.
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 07 · La posverdad no miente, te enseña lo que ya crees verdad
+- **Notas:** Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos.
+
+### UNESCO-DESINFORMACION-2023 · UNESCO / Ipsos
+
+- **Qué mide:** Survey on the impact of online disinformation and hate speech
+- **URL:** https://www.unesco.org/en/internet-trust/working-papers
+- **Período:** 2023
+- **Corte:** nov 2023
+- **Acceso:** 4 dic 2026
+- **Unidad:** %
+- **Geografía:** 16 países
+- **Fórmula / tabla:** Encuesta Ipsos para UNESCO; más de 8,000 personas.
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 07 · La posverdad no miente, te enseña lo que ya crees verdad
+- **Notas:** 85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda.
 
 ### NIETZSCHE-FRAGMENTOS · Friedrich Nietzsche
 

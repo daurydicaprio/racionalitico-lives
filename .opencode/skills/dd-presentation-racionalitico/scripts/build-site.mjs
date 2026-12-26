@@ -8,12 +8,36 @@
  * Las miniaturas viven en `assets/thumbs/<deck>.webp` y se generan aparte con
  * `npm run thumbs:build`. Cloudflare Pages solo publica lo que ya existe en
  * el directorio de salida; no genera miniaturas durante el build.
+ *
+ * Las portadas de lives viven en `assets/lives/<videoId>.webp`. El índice lee
+ * la emisión publicada de cada `deck.json` (`meta.emission`) y arma la sección
+ * «Lives» con el video más reciente.
  */
 
-import { copyFileSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { listDecks } from './lib/decks.mjs';
 import { buildSources } from './lib/sources.mjs';
+import {
+  GITHUB_URL,
+  SITE_URL,
+  YOUTUBE_URL,
+  BASE_CSS,
+  formatDate,
+  siteFooter,
+  siteHeader,
+  siteScripts,
+  themeHeadScript,
+} from './lib/site-ui.mjs';
 import { attr, esc, projectRoot, rel } from './lib/util.mjs';
 
 const STATUS = {
@@ -23,28 +47,6 @@ const STATUS = {
   published: 'Emitido',
   archived: 'Archivado',
 };
-
-const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-
-function formatDate(iso) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
-  if (!match) return null;
-  return `${Number(match[3])} ${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
-}
-
-function emissionDate(meta) {
-  const emission = (meta && meta.emission) || {};
-  if (emission.published) {
-    return `Emitido ${formatDate(emission.published) || 'fecha por confirmar'}`;
-  }
-  if (emission.planned) {
-    return `Emisión prevista ${formatDate(emission.planned) || 'por confirmar'}`;
-  }
-  if (meta && meta.updated) {
-    return `Actualizado ${formatDate(meta.updated) || 'fecha por confirmar'}`;
-  }
-  return null;
-}
 
 function parseArgs(argv) {
   const opts = { out: join(projectRoot, 'public') };
@@ -65,335 +67,218 @@ function statusKey(meta) {
   return /^[a-z-]+$/.test(status) ? status : 'draft';
 }
 
-function card(deck, { feature = false, hasThumb = false, archive = null } = {}) {
+function emissionDate(meta) {
+  const emission = (meta && meta.emission) || {};
+  if (emission.published) {
+    return `Emitido ${formatDate(emission.published) || 'fecha por confirmar'}`;
+  }
+  if (emission.planned) {
+    return `Emisión prevista ${formatDate(emission.planned) || 'por confirmar'}`;
+  }
+  if (meta && meta.updated) {
+    return `Actualizado ${formatDate(meta.updated) || 'fecha por confirmar'}`;
+  }
+  return null;
+}
+
+function hashFile(file) {
+  return createHash('sha256').update(readFileSync(file)).digest('hex').slice(0, 8);
+}
+
+function videoIdFromUrl(url) {
+  const raw = String(url || '').trim();
+  if (!raw) return null;
+  const patterns = [
+    /youtube\.com\/live\/([A-Za-z0-9_-]{6,})/i,
+    /youtube\.com\/watch\?[^#]*\bv=([A-Za-z0-9_-]{6,})/i,
+    /youtu\.be\/([A-Za-z0-9_-]{6,})/i,
+    /youtube\.com\/embed\/([A-Za-z0-9_-]{6,})/i,
+  ];
+  for (const pattern of patterns) {
+    const match = pattern.exec(raw);
+    if (match) return match[1];
+  }
+  return null;
+}
+
+function deckSummary(deck) {
   const meta = deck.meta || {};
+  return meta.summary || meta.description || (deck.spec && deck.spec.subtitle) || '';
+}
+
+function sourceLink(archive, title) {
+  if (!archive) return null;
+  const label = `Fuentes · ${archive.count}`;
+  const detail =
+    archive.kind === 'markdown'
+      ? `${archive.count} secciones y ${archive.links || 0} enlaces`
+      : `${archive.count} fuentes`;
+  return {
+    label,
+    href: archive.href,
+    ariaLabel: `Ver ${detail} del deck ${title}`,
+  };
+}
+
+function deckCard(deck, { feature = false, hasThumb = false, archive = null, thumbHash = '', delay = 0 } = {}) {
+  const meta = deck.meta || {};
+  const spec = deck.spec || {};
   const title = deckTitle(deck);
   const href = `decks/${deck.folder}/${basename(deck.htmlFile)}`;
   const status = statusKey(meta);
   const statusLabel = STATUS[status] || status;
+  const period = meta.period || '';
+  const slideCount = (Array.isArray(spec.slides) && spec.slides.length) || meta.slideCount || 0;
+  const summary = deckSummary(deck);
   const classes = ['deck-card', feature ? 'deck-card--feature' : ''].filter(Boolean).join(' ');
-  const thumbRel = `assets/thumbs/${deck.folder}.webp`;
+  const thumbRel = `assets/thumbs/${deck.folder}.webp${thumbHash ? `?v=${thumbHash}` : ''}`;
   const thumb = hasThumb
     ? `<img src="${attr(thumbRel)}" alt="${attr(`Portada del deck ${title}`)}" width="1200" height="675"${
         feature ? ' fetchpriority="high"' : ''
       } />`
     : `<span class="deck-fallback" aria-hidden="true">${esc(deck.number)}</span>`;
   const dateLabel = emissionDate(meta);
-  const ariaLabel = `${title}. ${statusLabel}${dateLabel ? `. ${dateLabel}` : ''}. Se abre en una pestaña nueva.`;
-  const sources = archive
-    ? `<a class="deck-sources" href="fuentes/${attr(deck.folder)}/index.html" aria-label="Ver ${esc(
-        archive.count
-      )} fuentes del deck ${attr(title)}">Fuentes · ${esc(archive.count)}</a>`
-    : '';
-  const foot =
-    dateLabel || sources
-      ? `<div class="deck-foot">
-    ${dateLabel ? `<p class="deck-date">${esc(dateLabel)}</p>` : ''}
-    ${sources}
-  </div>`
-      : '';
+  const emission = meta.emission || {};
+  const liveUrl = emission.published && emission.url ? emission.url : null;
+  const sources = sourceLink(archive, title);
+  const metaParts = [
+    period ? `<span>${esc(period)}</span>` : '',
+    slideCount ? `<span>${esc(slideCount)} láminas</span>` : '',
+  ].filter(Boolean);
 
-  return `<article class="${classes}">
-  <a class="deck-link" href="${attr(href)}" target="_blank" rel="noopener" aria-label="${attr(ariaLabel)}">
-    <div class="deck-thumb${hasThumb ? '' : ' deck-thumb--fallback'}">
-      ${thumb}
-      <div class="deck-tags">
-        <span class="deck-num">${esc(deck.number)}</span>
-        <span class="deck-status deck-status--${attr(status)}"><i aria-hidden="true"></i>${esc(
-    statusLabel
-  )}</span>
+  return `<article class="${classes}" data-reveal style="--reveal-delay:${delay}ms">
+  <a class="deck-thumb${hasThumb ? '' : ' deck-thumb--fallback'}" href="${attr(href)}" target="_blank" rel="noopener" aria-label="${attr(
+    `Abrir ${title} en una pestaña nueva`
+  )}">
+    ${thumb}
+    <span class="deck-tags">
+      <span class="deck-num">${esc(deck.number)}</span>
+      <span class="deck-status deck-status--${attr(status)}"><i aria-hidden="true"></i>${esc(statusLabel)}</span>
+    </span>
+  </a>
+  <div class="deck-body">
+    ${metaParts.length ? `<p class="deck-meta">${metaParts.join('')}</p>` : ''}
+    <h3><a href="${attr(href)}" target="_blank" rel="noopener">${esc(title)}</a></h3>
+    ${summary ? `<p class="deck-desc">${esc(summary)}</p>` : ''}
+    <div class="deck-foot">
+      ${dateLabel ? `<p class="deck-date">${esc(dateLabel)}</p>` : '<span></span>'}
+      <div class="deck-links">
+        ${
+          liveUrl
+            ? `<a class="deck-live" href="${attr(liveUrl)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>Ver live</a>`
+            : ''
+        }
+        ${
+          sources
+            ? `<a class="deck-sources" href="${attr(sources.href)}" aria-label="${attr(sources.ariaLabel)}">${esc(
+                sources.label
+              )}</a>`
+            : ''
+        }
       </div>
     </div>
-    <h3 class="sr-only">${esc(title)}</h3>
-  </a>
-  ${foot}
+  </div>
 </article>`;
 }
 
-function main() {
-  const opts = parseArgs(process.argv.slice(2));
-  const decks = listDecks();
-  // El 000 es el deck de sistema: material interno, no se publica ni entra al índice.
-  const visibleDecks = decks.filter((deck) => deck.number !== '000');
-  const thumbsDir = join(projectRoot, 'assets', 'thumbs');
-  const siteThumbsDir = join(opts.out, 'assets', 'thumbs');
+function buildLives(orderedDecks, livesDir) {
+  return orderedDecks
+    .filter((deck) => deck.meta && deck.meta.emission && deck.meta.emission.published && deck.meta.emission.url)
+    .map((deck) => {
+      const emission = deck.meta.emission;
+      const videoId = videoIdFromUrl(emission.url);
+      const localPoster = videoId ? join(livesDir, `${videoId}.webp`) : null;
+      const hasLocalPoster = Boolean(localPoster && existsSync(localPoster));
+      const title = emission.title || deckTitle(deck);
+      return {
+        deck,
+        title,
+        url: emission.url,
+        published: emission.published,
+        platform: emission.platform || 'YouTube',
+        summary: deckSummary(deck),
+        videoId,
+        embedUrl: videoId
+          ? `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&modestbranding=1`
+          : null,
+        poster: hasLocalPoster
+          ? `assets/lives/${videoId}.webp?v=${hashFile(localPoster)}`
+          : videoId
+            ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`
+            : '',
+        posterAlt: `Portada del live «${title}»`,
+        href: `decks/${deck.folder}/${basename(deck.htmlFile)}`,
+        number: (deck.meta && deck.meta.number) || deck.number,
+        deckTitle: deckTitle(deck),
+      };
+    })
+    .sort((a, b) => String(b.published).localeCompare(String(a.published)));
+}
 
-  mkdirSync(opts.out, { recursive: true });
-  // Limpieza de salidas viejas: `public/` no se versiona y el sitio solo debe
-  // contener lo que este build genera.
-  for (const stale of ['debug.html']) {
-    rmSync(join(opts.out, stale), { force: true });
-  }
-  rmSync(join(opts.out, 'fuentes'), { recursive: true, force: true });
-  const publicDecksDir = join(opts.out, 'decks');
-  if (existsSync(publicDecksDir)) {
-    const current = new Set(visibleDecks.map((deck) => deck.folder));
-    for (const name of readdirSync(publicDecksDir)) {
-      if (!current.has(name)) rmSync(join(publicDecksDir, name), { recursive: true, force: true });
+function liveCard(entry) {
+  const date = formatDate(entry.published) || entry.published;
+  const playable = Boolean(entry.videoId && entry.embedUrl);
+  return `<article class="live-card" data-reveal style="--reveal-delay:90ms">
+  <div class="live-media">
+    ${
+      playable
+        ? `<button class="live-play" type="button" data-video-id="${attr(entry.videoId)}" data-embed="${attr(
+            entry.embedUrl
+          )}" data-video-title="${attr(entry.title)}" aria-label="${attr(`Reproducir video: ${entry.title}`)}">
+      ${entry.poster ? `<img src="${attr(entry.poster)}" alt="${attr(entry.posterAlt)}" width="1280" height="720" fetchpriority="high" />` : ''}
+      <span class="live-badge"><i aria-hidden="true"></i>${esc(entry.platform)}</span>
+      <span class="live-play-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
+      </span>
+    </button>`
+        : `<a class="live-play" href="${attr(entry.url)}" target="_blank" rel="noopener" aria-label="${attr(`Abrir video: ${entry.title}`)}">
+      ${entry.poster ? `<img src="${attr(entry.poster)}" alt="${attr(entry.posterAlt)}" width="1280" height="720" />` : ''}
+      <span class="live-badge"><i aria-hidden="true"></i>${esc(entry.platform)}</span>
+      <span class="live-play-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"></path></svg>
+      </span>
+    </a>`
     }
-  }
-  mkdirSync(join(opts.out, 'assets', 'brand'), { recursive: true });
-  mkdirSync(siteThumbsDir, { recursive: true });
+  </div>
+  <div class="live-copy">
+    <p class="live-meta">
+      <span class="live-date">Emitido ${esc(date)}</span>
+      <span>Deck ${esc(entry.number)} · ${esc(entry.deckTitle)}</span>
+    </p>
+    <h3>${esc(entry.title)}</h3>
+    ${entry.summary ? `<p>${esc(entry.summary)}</p>` : ''}
+    <div class="live-actions">
+      <a class="btn btn--primary" href="${attr(entry.href)}" target="_blank" rel="noopener">Abrir presentación <span aria-hidden="true">↗</span></a>
+      <a class="btn" href="${attr(entry.url)}" target="_blank" rel="noopener">Ver en ${esc(entry.platform)} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</article>`;
+}
 
-  for (const file of ['logo-black.png', 'logo-white.png', 'isotipo-black-and-red.png']) {
-    const source = join(projectRoot, 'assets', 'brand', file);
-    if (existsSync(source)) copyFileSync(source, join(opts.out, 'assets', 'brand', file));
-  }
+function livesSection(lives) {
+  if (!lives.length) return '';
+  const [latest, ...others] = lives;
+  const more = others.length
+    ? `<ul class="live-more" aria-label="Otras emisiones">${others
+        .map(
+          (entry) =>
+            `<li><a href="${attr(entry.url)}" target="_blank" rel="noopener"><span>${esc(
+              formatDate(entry.published) || entry.published
+            )}</span>${esc(entry.title)}</a></li>`
+        )
+        .join('')}</ul>`
+    : '';
+  return `<section class="lives" id="lives" aria-labelledby="lives-title">
+  <div class="section-head" data-reveal>
+    <h2 id="lives-title">Último live</h2>
+    <a class="section-link" href="${YOUTUBE_URL}" target="_blank" rel="noopener">Canal en YouTube <span aria-hidden="true">↗</span></a>
+  </div>
+  ${liveCard(latest)}
+  ${more}
+</section>`;
+}
 
-  for (const deck of visibleDecks) {
-    if (!existsSync(deck.htmlFile)) continue;
-    const destDir = join(opts.out, 'decks', deck.folder);
-    mkdirSync(destDir, { recursive: true });
-    copyFileSync(deck.htmlFile, join(destDir, basename(deck.htmlFile)));
-  }
-
-  const hasThumb = new Map(
-    visibleDecks.map((deck) => [deck.folder, existsSync(join(thumbsDir, `${deck.folder}.webp`))])
-  );
-
-  for (const deck of visibleDecks) {
-    if (!hasThumb.get(deck.folder)) continue;
-    copyFileSync(
-      join(thumbsDir, `${deck.folder}.webp`),
-      join(siteThumbsDir, `${deck.folder}.webp`)
-    );
-  }
-
-  const rank = { published: 0, ready: 1, review: 2, draft: 3, archived: 4 };
-  const orderedDecks = [...visibleDecks].sort((a, b) => {
-    const left = rank[statusKey(a.meta)] ?? 9;
-    const right = rank[statusKey(b.meta)] ?? 9;
-    return left - right || a.number.localeCompare(b.number);
-  });
-  const readyDecks = orderedDecks.filter((deck) =>
-    ['published', 'ready'].includes(statusKey(deck.meta))
-  );
-  const reviewDecks = orderedDecks.filter(
-    (deck) => !['published', 'ready'].includes(statusKey(deck.meta))
-  );
-  const archive = buildSources({ decks: visibleDecks, outDir: opts.out });
-  const readyCards = readyDecks
-    .map((deck) =>
-      card(deck, {
-        feature: true,
-        hasThumb: hasThumb.get(deck.folder),
-        archive: archive.get(deck.folder),
-      })
-    )
-    .join('\n');
-  const reviewCards = reviewDecks
-    .map((deck) =>
-      card(deck, {
-        hasThumb: hasThumb.get(deck.folder),
-        archive: archive.get(deck.folder),
-      })
-    )
-    .join('\n');
-
-  const siteUrl = 'https://racionalitico.daurydicaprio.com';
-  const itemList = {
-    '@context': 'https://schema.org',
-    '@type': 'ItemList',
-    name: 'Presentaciones de Racionalítico',
-    itemListElement: orderedDecks.map((deck, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      name: deckTitle(deck),
-      url: `${siteUrl}/decks/${deck.folder}/${basename(deck.htmlFile)}`,
-    })),
-  };
-  const jsonLd = JSON.stringify(itemList).replace(/</g, '\\u003c');
-
-  const latest =
-    visibleDecks
-      .map((deck) => deck.meta && deck.meta.updated)
-      .filter(Boolean)
-      .sort()
-      .pop() || new Date().toISOString().slice(0, 10);
-
-  const firstThumb = orderedDecks.find((deck) => hasThumb.get(deck.folder));
-  const ogImage = firstThumb
-    ? `${siteUrl}/assets/thumbs/${firstThumb.folder}.webp`
-    : `${siteUrl}/assets/brand/logo-white.png`;
-  const pageDescription =
-    'Datos, contexto y fuentes para entender República Dominicana. Presentaciones sobre energía, economía, educación, corrupción y poder.';
-
-  const html = `<!doctype html>
-<html lang="es" data-theme="dark">
-<head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Racionalítico — Presentaciones</title>
-<meta name="description" content="${attr(pageDescription)}" />
-<link rel="canonical" href="${siteUrl}/" />
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Racionalítico" />
-<meta property="og:locale" content="es_DO" />
-<meta property="og:title" content="Racionalítico — Presentaciones" />
-<meta property="og:description" content="${attr(pageDescription)}" />
-<meta property="og:url" content="${siteUrl}/" />
-<meta property="og:image" content="${ogImage}" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="675" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Racionalítico — Presentaciones" />
-<meta name="twitter:description" content="${attr(pageDescription)}" />
-<meta name="twitter:image" content="${ogImage}" />
-<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)" />
-<meta name="theme-color" content="#F5F3ED" media="(prefers-color-scheme: light)" />
-<link rel="icon" href="assets/brand/isotipo-black-and-red.png" />
-<script type="application/ld+json">${jsonLd}</script>
-<script>
-  try {
-    var saved = localStorage.getItem('racionalitico-theme');
-    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-  } catch (err) { /* almacenamiento no disponible */ }
-</script>
-<style>
-  :root {
-    color-scheme: dark;
-    --bg: #101012;
-    --hero: #151518;
-    --hero-glow: rgba(229, 36, 33, .16);
-    --header: #08080A;
-    --surface: #17171A;
-    --surface-2: #1E1E22;
-    --text: #F2F1EC;
-    --muted: #9A9AA4;
-    --line: #26262B;
-    --line-strong: #3B3B42;
-    --accent: #E52421;
-    --accent-text: #F04A47;
-    --nav-red: #A81612;
-    --focus: #F04A47;
-    --radius: 14px;
-    --max: 1240px;
-    --header-h: 74px;
-  }
-  html[data-theme="light"] {
-    color-scheme: light;
-    --bg: #F5F3ED;
-    --hero: #EFEBE1;
-    --hero-glow: rgba(229, 36, 33, .10);
-    --header: #E8E5DC;
-    --surface: #FBFAF6;
-    --surface-2: #EEECE5;
-    --text: #131315;
-    --muted: #68686F;
-    --line: #E0DDD4;
-    --line-strong: #C9C5BA;
-    --accent: #E52421;
-    --accent-text: #D61F1C;
-    --focus: #D61F1C;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  img { display: block; max-width: 100%; }
-  ::selection { background: var(--accent); color: #fff; }
-  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-    border: 0;
-  }
-
-  .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    padding: 20px 20px 0;
-    background: transparent;
-  }
-  .header-inner {
-    max-width: 1080px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 10px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    border-radius: 12px;
-    background: transparent;
-    transition:
-      width .4s cubic-bezier(.22, 1, .36, 1),
-      max-width .4s cubic-bezier(.22, 1, .36, 1),
-      background-color .3s ease;
-  }
-  .site-header.is-scrolled .header-inner {
-    width: 80%;
-    max-width: 850px;
-    background: color-mix(in srgb, var(--bg) 58%, transparent);
-    backdrop-filter: blur(18px) saturate(140%);
-    -webkit-backdrop-filter: blur(18px) saturate(140%);
-  }
-  .brand { display: inline-flex; align-items: center; text-decoration: none; }
-  .brand img {
-    height: 32px;
-    width: auto;
-    transition: transform .3s cubic-bezier(.22, 1, .36, 1);
-  }
-  .site-header.is-scrolled .brand img { transform: scale(.94); }
-  .brand .logo-light { display: none; }
-  html[data-theme="light"] .brand .logo-dark { display: none; }
-  html[data-theme="light"] .brand .logo-light { display: block; }
-  .nav { display: flex; align-items: center; gap: 6px; }
-  .nav a {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 18px;
-    border-radius: 8px;
-    color: var(--text);
-    background: color-mix(in srgb, var(--text) 8%, transparent);
-    text-decoration: none;
-    line-height: 1;
-    font-size: .84rem;
-    font-weight: 600;
-    letter-spacing: .01em;
-    white-space: nowrap;
-    flex-shrink: 0;
-    transition: color .2s ease, background-color .2s ease;
-  }
-  .nav a:hover {
-    color: #FFFFFF;
-    background: var(--accent);
-  }
-  .nav a:hover:focus-visible { outline-color: #FFFFFF; }
-  .theme-toggle {
-    width: 32px;
-    height: 32px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    background: transparent;
-    color: var(--muted);
-    cursor: pointer;
-    transition: border-color .2s ease, color .2s ease;
-  }
-  .theme-toggle:hover { border-color: var(--line-strong); color: var(--text); }
-  .theme-toggle svg { width: 15px; height: 15px; }
-  html[data-theme="dark"] .icon-moon { display: none; }
-  html[data-theme="light"] .icon-sun { display: none; }
-
-  @keyframes riseIn {
-    from { transform: translateY(10px); }
-    to { transform: none; }
-  }
+const PAGE_CSS = `
   .intro {
     position: relative;
     margin: calc(-1 * var(--header-h)) 0 0;
@@ -407,7 +292,23 @@ function main() {
       radial-gradient(80% 130% at 50% -10%, var(--hero-glow), transparent 60%),
       var(--hero);
     border-radius: 0 0 28px 28px;
+    overflow: hidden;
   }
+  .intro::before {
+    content: "";
+    position: absolute;
+    inset: -20% 10% auto;
+    height: 70%;
+    background: radial-gradient(closest-side, var(--hero-glow), transparent 70%);
+    opacity: .65;
+    pointer-events: none;
+    animation: heroGlow 14s ease-in-out infinite alternate;
+  }
+  @keyframes heroGlow {
+    from { transform: translate3d(-4%, 0, 0) scale(.96); opacity: .45; }
+    to { transform: translate3d(4%, 2%, 0) scale(1.06); opacity: .75; }
+  }
+  .intro > * { position: relative; }
   .intro h1 {
     margin: 0 auto;
     max-width: 16ch;
@@ -428,11 +329,469 @@ function main() {
     text-wrap: pretty;
     animation: riseIn .65s cubic-bezier(.22, 1, .36, 1) .08s both;
   }
+  .method {
+    width: 100%;
+    max-width: 900px;
+    margin: clamp(56px, 6vw, 80px) auto 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(24px, 4vw, 56px);
+    text-align: center;
+  }
+  .method li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .method-icon {
+    width: 72px;
+    height: 72px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--text) 6%, transparent);
+    color: var(--accent-text);
+    transition:
+      transform .3s cubic-bezier(.22, 1, .36, 1),
+      background-color .25s ease,
+      color .25s ease;
+  }
+  .method li:hover .method-icon,
+  .method li:focus-within .method-icon {
+    transform: scale(1.1);
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .method-icon svg { width: 30px; height: 30px; }
+  .method h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+  }
+  .method p {
+    margin: 6px auto 0;
+    max-width: 26ch;
+    color: var(--muted);
+    font-size: .9rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: clamp(22px, 2.8vw, 32px);
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+    font-weight: 750;
+    letter-spacing: -.04em;
+  }
+  .section-link {
+    color: var(--muted);
+    font-size: .84rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .2s ease;
+  }
+  .section-link span { display: inline-block; transition: transform .25s cubic-bezier(.22, 1, .36, 1); }
+  .section-link:hover { color: var(--accent-text); }
+  .section-link:hover span { transform: translate(2px, -2px); }
+
+  .lives {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(64px, 7vw, 96px) 24px 0;
+  }
+  .live-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    transition:
+      transform .45s cubic-bezier(.22, 1, .36, 1),
+      border-color .3s ease;
+  }
+  .live-card:hover { transform: translateY(-3px); border-color: var(--line-strong); }
+  .live-media {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    min-width: 0;
+  }
+  .live-media iframe,
+  .live-play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .live-play {
+    display: block;
+    padding: 0;
+    background: #000;
+    color: #fff;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: left;
+  }
+  .live-play img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.22, 1, .36, 1), filter .4s ease;
+  }
+  .live-play::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to top, rgba(5, 5, 7, .62), rgba(5, 5, 7, .06) 48%),
+      linear-gradient(to bottom, rgba(5, 5, 7, .42), transparent 32%);
+    transition: opacity .35s ease;
+  }
+  .live-card:hover .live-play img { transform: scale(1.035); }
+  .live-badge {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    background: rgba(8, 8, 10, .64);
+    border: 1px solid rgba(255, 255, 255, .16);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #F4F3EF;
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .live-badge i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: softPulse 2.4s ease-in-out infinite;
+  }
+  .live-play-icon {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    z-index: 2;
+    width: 76px;
+    height: 76px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(16, 16, 18, .7);
+    border: 1px solid rgba(255, 255, 255, .28);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    transform: translate(-50%, -50%);
+    transition:
+      transform .35s cubic-bezier(.22, 1, .36, 1),
+      background-color .25s ease,
+      border-color .25s ease;
+  }
+  .live-play-icon svg { width: 30px; height: 30px; margin-left: 3px; }
+  .live-play:hover .live-play-icon,
+  .live-play:focus-visible .live-play-icon {
+    transform: translate(-50%, -50%) scale(1.08);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .live-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 14px;
+    padding: clamp(24px, 3vw, 40px);
+    min-width: 0;
+  }
+  .live-meta {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 12px;
+    color: var(--muted);
+    font-size: .8rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .live-date { color: var(--accent-text); }
+  .live-copy h3 {
+    margin: 0;
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    font-weight: 760;
+    line-height: 1.12;
+    letter-spacing: -.03em;
+    text-wrap: balance;
+  }
+  .live-copy p {
+    margin: 0;
+    max-width: 46ch;
+    color: var(--muted);
+    font-size: .96rem;
+    line-height: 1.6;
+    text-wrap: pretty;
+  }
+  .live-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .live-more {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+  .live-more a {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--muted);
+    font-size: .86rem;
+    text-decoration: none;
+  }
+  .live-more a:hover { color: var(--text); }
+  .live-more span { color: var(--accent-text); font-weight: 600; }
+
+  .decks {
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: clamp(64px, 7vw, 96px) 24px clamp(88px, 9vw, 120px);
+  }
+  .deck-feature { margin-bottom: clamp(20px, 2.4vw, 30px); }
+  .deck-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2vw, 26px);
+  }
+  .deck-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    overflow: hidden;
+    transition:
+      transform .4s cubic-bezier(.22, 1, .36, 1),
+      border-color .3s ease,
+      background-color .3s ease;
+  }
+  .deck-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--line-strong);
+    background: var(--surface-2);
+  }
+  .deck-thumb {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--surface-2);
+    text-decoration: none;
+  }
+  .deck-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s cubic-bezier(.22, 1, .36, 1);
+  }
+  .deck-card:hover .deck-thumb img { transform: scale(1.035); }
+  .deck-thumb--fallback { display: grid; place-items: center; }
+  .deck-fallback {
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 800;
+    letter-spacing: -.06em;
+    color: var(--line);
+  }
+  .deck-tags {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #F4F3EF;
+    background: linear-gradient(to bottom, rgba(7, 7, 9, .72), rgba(7, 7, 9, 0));
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
+  }
+  .deck-num {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .76rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+  }
+  .deck-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(8, 8, 10, .52);
+    border: 1px solid rgba(255, 255, 255, .14);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    font-size: .75rem;
+    font-weight: 650;
+    white-space: nowrap;
+  }
+  .deck-status i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: .68;
+  }
+  .deck-status--ready,
+  .deck-status--published { color: #FFFFFF; }
+  .deck-status--ready i,
+  .deck-status--published i { background: var(--accent); opacity: 1; }
+  .deck-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 16px 14px;
+    min-width: 0;
+  }
+  .deck-meta {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 0;
+    color: var(--muted);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .deck-meta span + span::before {
+    content: "·";
+    margin: 0 8px;
+    color: var(--line-strong);
+  }
+  .deck-body h3 {
+    margin: 0;
+    font-size: 1.08rem;
+    font-weight: 720;
+    line-height: 1.22;
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  .deck-body h3 a {
+    text-decoration: none;
+    transition: color .2s ease;
+  }
+  .deck-body h3 a:hover { color: var(--accent-text); }
+  .deck-desc {
+    margin: 0;
+    color: var(--muted);
+    font-size: .88rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .deck-foot {
+    margin-top: auto;
+    padding-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+  }
+  .deck-date {
+    margin: 0;
+    color: var(--muted);
+    font-size: .78rem;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+  }
+  .deck-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-left: auto;
+  }
+  .deck-sources,
+  .deck-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--muted);
+    font-size: .78rem;
+    font-weight: 650;
+    text-decoration: none;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+    transition: color .2s ease;
+  }
+  .deck-sources:hover { color: var(--accent-text); text-decoration: underline; }
+  .deck-live { color: var(--accent-text); }
+  .deck-live svg { width: 11px; height: 11px; }
+  .deck-live:hover { text-decoration: underline; }
+
+  .deck-card--feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(300px, .85fr);
+  }
+  .deck-card--feature .deck-thumb { aspect-ratio: auto; height: 100%; min-height: 320px; }
+  .deck-card--feature .deck-body {
+    justify-content: center;
+    gap: 12px;
+    padding: clamp(24px, 3vw, 40px);
+  }
+  .deck-card--feature .deck-body h3 {
+    font-size: clamp(1.6rem, 2.6vw, 2.3rem);
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+  .deck-card--feature .deck-desc {
+    max-width: 46ch;
+    font-size: .96rem;
+    line-height: 1.6;
+    -webkit-line-clamp: 4;
+  }
+  .deck-card--feature .deck-foot { padding-top: 14px; gap: 10px 16px; }
+  .deck-card--feature .deck-date,
+  .deck-card--feature .deck-sources,
+  .deck-card--feature .deck-live { font-size: .84rem; }
 
   .about {
     max-width: var(--max);
     margin: 0 auto;
-    padding: clamp(48px, 5.5vw, 72px) 24px clamp(88px, 9vw, 120px);
+    padding: clamp(64px, 7vw, 96px) 24px clamp(56px, 6vw, 80px);
     display: grid;
     grid-template-columns: minmax(0, 1.05fr) minmax(280px, .95fr);
     gap: clamp(40px, 5vw, 64px);
@@ -455,11 +814,7 @@ function main() {
     line-height: 1.65;
     text-wrap: pretty;
   }
-  .about-graphic {
-    width: 100%;
-    max-width: 420px;
-    justify-self: end;
-  }
+  .about-graphic { width: 100%; max-width: 420px; justify-self: end; }
   .about-graphic svg { display: block; width: 100%; height: auto; }
 
   .concepts {
@@ -496,10 +851,7 @@ function main() {
       background-color .25s ease,
       transform .3s cubic-bezier(.22, 1, .36, 1);
   }
-  .concept-grid li:hover {
-    background: var(--surface-2);
-    transform: translateY(-3px);
-  }
+  .concept-grid li:hover { background: var(--surface-2); transform: translateY(-3px); }
   .concept-num {
     color: color-mix(in srgb, var(--text) 24%, transparent);
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -547,11 +899,7 @@ function main() {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px clamp(24px, 3vw, 40px);
   }
-  .concept-list dt {
-    font-size: .94rem;
-    font-weight: 700;
-    letter-spacing: -.01em;
-  }
+  .concept-list dt { font-size: .94rem; font-weight: 700; letter-spacing: -.01em; }
   .concept-list dd {
     margin: 5px 0 0;
     color: var(--muted);
@@ -560,248 +908,11 @@ function main() {
     text-wrap: pretty;
   }
 
-  .method {
-    width: 100%;
-    max-width: 900px;
-    margin: clamp(56px, 6vw, 80px) auto 0;
-    padding: 0;
-    list-style: none;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(24px, 4vw, 56px);
-    text-align: center;
-  }
-  .method li {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 16px;
-  }
-  .method-icon {
-    width: 72px;
-    height: 72px;
-    display: grid;
-    place-items: center;
-    border-radius: 50%;
-    background: color-mix(in srgb, var(--text) 6%, transparent);
-    color: var(--accent-text);
-    transition:
-      transform .3s cubic-bezier(.22, 1, .36, 1),
-      background-color .25s ease,
-      color .25s ease;
-  }
-  .method li:hover .method-icon,
-  .method li:focus-within .method-icon {
-    transform: scale(1.1);
-    background: var(--accent);
-    color: #FFFFFF;
-  }
-  .method-icon svg {
-    width: 30px;
-    height: 30px;
-  }
-  .method h3 {
-    margin: 0;
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: -.01em;
-  }
-  .method p {
-    margin: 6px auto 0;
-    max-width: 26ch;
-    color: var(--muted);
-    font-size: .9rem;
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-
-  .decks {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 24px clamp(96px, 9vw, 128px);
-  }
-  .decks-head {
-    margin-bottom: 40px;
-  }
-  .decks-head h2 {
-    margin: 0;
-    font-size: clamp(1.6rem, 2.6vw, 2.2rem);
-    font-weight: 750;
-    letter-spacing: -.04em;
-  }
-  .deck-feature { margin-bottom: clamp(48px, 5.5vw, 72px); }
-  .deck-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: clamp(20px, 2.2vw, 30px);
-  }
-  .deck-card {
-    display: flex;
-    flex-direction: column;
-    background: var(--surface);
-    border-radius: var(--radius);
-    padding: 8px;
-    transition: background-color .2s ease;
-  }
-  .deck-card:hover { background: var(--surface-2); }
-  .deck-link {
-    display: block;
-    flex: 1;
-    text-decoration: none;
-  }
-  .deck-thumb {
-    position: relative;
-    aspect-ratio: 16 / 9;
-    border-radius: calc(var(--radius) - 5px);
-    overflow: hidden;
-    background: var(--surface-2);
-  }
-  .deck-thumb img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .6s cubic-bezier(.22, 1, .36, 1);
-  }
-  .deck-card:hover .deck-thumb img { transform: scale(1.02); }
-  .deck-thumb--fallback {
-    display: grid;
-    place-items: center;
-  }
-  .deck-fallback {
-    font-size: clamp(3rem, 8vw, 6rem);
-    font-weight: 800;
-    letter-spacing: -.06em;
-    color: var(--line);
-  }
-  .deck-tags {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    padding: 12px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    color: #F4F3EF;
-    background: linear-gradient(to bottom, rgba(7, 7, 9, .72), rgba(7, 7, 9, 0));
-    text-shadow: 0 1px 8px rgba(0, 0, 0, .5);
-  }
-  .deck-num {
-    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
-    font-size: .76rem;
-    font-weight: 600;
-    letter-spacing: .12em;
-  }
-  .deck-status {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    font-size: .76rem;
-    font-weight: 600;
-    white-space: nowrap;
-  }
-  .deck-status i {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: currentColor;
-    opacity: .55;
-  }
-  .deck-status--ready,
-  .deck-status--published { color: #FFFFFF; }
-  .deck-status--ready i,
-  .deck-status--published i { background: var(--accent); opacity: 1; }
-  .deck-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 6px 12px;
-    padding: 10px 10px 4px;
-  }
-  .deck-date {
-    margin: 0;
-    color: var(--muted);
-    font-size: .8rem;
-    line-height: 1.4;
-    font-variant-numeric: tabular-nums;
-  }
-  .deck-sources {
-    margin-left: auto;
-    color: var(--muted);
-    font-size: .8rem;
-    font-weight: 600;
-    text-decoration: none;
-    text-underline-offset: 3px;
-    white-space: nowrap;
-  }
-  .deck-sources:hover {
-    color: var(--accent-text);
-    text-decoration: underline;
-  }
-
-  .deck-card--feature .deck-thumb {
-    aspect-ratio: auto;
-    height: clamp(300px, 34vw, 440px);
-  }
-  .deck-card--feature .deck-foot {
-    padding: 12px 12px 6px;
-  }
-  .deck-card--feature .deck-date,
-  .deck-card--feature .deck-sources {
-    font-size: .84rem;
-  }
-
-  .site-footer {
-    margin-top: 12px;
-    background: var(--header);
-  }
-  .footer-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 40px 24px 48px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 32px;
-  }
-  .footer-statement {
-    margin: 0;
-    max-width: 38ch;
-    color: var(--text);
-    font-size: .95rem;
-    line-height: 1.5;
-    text-wrap: pretty;
-  }
-  .footer-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 14px;
-  }
-  .footer-links {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .site-footer a {
-    color: var(--muted);
-    font-size: .82rem;
-    text-decoration: underline;
-    text-decoration-color: var(--line-strong);
-    text-underline-offset: 4px;
-  }
-  .site-footer a:hover { color: var(--text); text-decoration-color: currentColor; }
-  .footer-meta {
-    margin: 0;
-    color: var(--muted);
-    font-size: .78rem;
-    line-height: 1.4;
-    font-variant-numeric: tabular-nums;
-  }
-
   @media (max-width: 1000px) {
+    .live-card { grid-template-columns: 1fr; }
+    .live-media { aspect-ratio: 16 / 9; }
+    .deck-card--feature { grid-template-columns: 1fr; }
+    .deck-card--feature .deck-thumb { aspect-ratio: 16 / 9; height: auto; min-height: 0; }
     .deck-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .about { grid-template-columns: 1fr; }
     .about-graphic { justify-self: start; max-width: 360px; }
@@ -809,13 +920,17 @@ function main() {
     .concept-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 760px) {
-    :root { --header-h: 64px; }
-    .site-header { padding: 16px 12px 0; }
-    .header-inner { padding: 8px 16px; gap: 16px; }
-    .nav a { padding: 9px 14px; }
-    .brand img { height: 28px; }
     .intro { padding: calc(var(--header-h) + 24px) 20px 32px; border-radius: 0 0 20px 20px; }
-    .about { padding: 40px 20px 88px; }
+    .method { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; }
+    .method-icon { width: 60px; height: 60px; }
+    .method-icon svg { width: 26px; height: 26px; }
+    .section-head { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .lives { padding: 56px 20px 0; }
+    .live-copy { padding: 22px 20px 24px; }
+    .live-play-icon { width: 62px; height: 62px; }
+    .live-play-icon svg { width: 24px; height: 24px; }
+    .decks { padding: 56px 20px 88px; }
+    .about { padding: 56px 20px 72px; }
     .about-graphic { justify-self: center; max-width: 300px; }
     .concepts { padding: 0 20px 88px; }
     .concept-grid { grid-template-columns: 1fr; gap: 10px; }
@@ -834,69 +949,229 @@ function main() {
     .concept-num { grid-area: num; font-size: 1.45rem; }
     .concept-grid h3 { grid-area: title; margin: 0; font-size: 1.02rem; }
     .concept-grid p { grid-area: copy; margin: 4px 0 0; font-size: .9rem; }
-    .concept-role {
-      grid-area: role;
-      margin-top: 8px;
-      padding-top: 0;
-      font-size: .8rem;
-    }
+    .concept-role { grid-area: role; margin-top: 8px; padding-top: 0; font-size: .8rem; }
     .concept-more { padding: 22px 20px; }
-    .concept-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px 20px;
-    }
-    .method { grid-template-columns: 1fr; gap: 24px; margin-top: 48px; }
-    .method-icon { width: 60px; height: 60px; }
-    .method-icon svg { width: 26px; height: 26px; }
-    .decks { padding: 0 20px 88px; }
-    .deck-card--feature .deck-thumb { height: 240px; }
-    .footer-inner { padding: 40px 20px 48px; flex-direction: column; align-items: flex-start; }
-    .footer-right { align-items: flex-start; }
+    .concept-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
   }
   @media (max-width: 680px) {
     .deck-grid { grid-template-columns: 1fr; }
   }
-  @media (max-width: 560px) {
-    .deck-card--feature .deck-thumb { height: 210px; }
-    .deck-tags { padding: 10px 12px; }
-  }
-  @media (max-width: 400px) {
-    .header-inner { gap: 8px; }
-    .nav a { padding: 9px 12px; }
-  }
   @media (max-width: 380px) {
     .concept-list { grid-template-columns: 1fr; gap: 16px; }
   }
-  @media (max-width: 360px) {
-    .site-header.is-scrolled .header-inner { width: 84%; }
-  }
-  @media (max-width: 340px) {
-    .site-header.is-scrolled .header-inner { width: 94%; }
-  }
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    *, *::before, *::after {
-      animation-duration: .01ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: .01ms !important;
-    }
-    .deck-card:hover .deck-thumb img { transform: none; }
+    .intro::before { animation: none; opacity: .55; }
+    .live-badge i { animation: none; }
+    .live-card:hover { transform: none; }
+    .deck-card:hover { transform: none; }
   }
-</style>
+`;
+
+function liveScript() {
+  return `<script>
+(function () {
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.live-play[data-embed]'));
+  buttons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var media = button.closest('.live-media');
+      if (!media) return;
+      var frame = document.createElement('iframe');
+      frame.src = button.dataset.embed;
+      frame.title = button.dataset.videoTitle || 'Video de YouTube';
+      frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      media.innerHTML = '';
+      media.appendChild(frame);
+      frame.focus();
+    });
+  });
+})();
+</script>`;
+}
+
+function main() {
+  const opts = parseArgs(process.argv.slice(2));
+  const decks = listDecks();
+  // El 000 es el deck de sistema: material interno, no se publica ni entra al índice.
+  // Un deck sin HTML todavía no es navegable; no debe aparecer como tarjeta rota.
+  const visibleDecks = decks.filter(
+    (deck) => deck.number !== '000' && existsSync(deck.htmlFile)
+  );
+  const thumbsDir = join(projectRoot, 'assets', 'thumbs');
+  const livesDir = join(projectRoot, 'assets', 'lives');
+  const siteThumbsDir = join(opts.out, 'assets', 'thumbs');
+  const siteLivesDir = join(opts.out, 'assets', 'lives');
+
+  mkdirSync(opts.out, { recursive: true });
+  // Limpieza de salidas viejas: `public/` no se versiona y el sitio solo debe
+  // contener lo que este build genera.
+  for (const stale of ['debug.html']) {
+    rmSync(join(opts.out, stale), { force: true });
+  }
+  rmSync(join(opts.out, 'fuentes'), { recursive: true, force: true });
+  const publicDecksDir = join(opts.out, 'decks');
+  if (existsSync(publicDecksDir)) {
+    const current = new Set(visibleDecks.map((deck) => deck.folder));
+    for (const name of readdirSync(publicDecksDir)) {
+      if (!current.has(name)) rmSync(join(publicDecksDir, name), { recursive: true, force: true });
+    }
+  }
+  mkdirSync(join(opts.out, 'assets', 'brand'), { recursive: true });
+  mkdirSync(siteThumbsDir, { recursive: true });
+  rmSync(siteLivesDir, { recursive: true, force: true });
+  mkdirSync(siteLivesDir, { recursive: true });
+
+  for (const file of ['logo-black.png', 'logo-white.png', 'isotipo-black-and-red.png']) {
+    const source = join(projectRoot, 'assets', 'brand', file);
+    if (existsSync(source)) copyFileSync(source, join(opts.out, 'assets', 'brand', file));
+  }
+
+  for (const deck of visibleDecks) {
+    if (!existsSync(deck.htmlFile)) continue;
+    const destDir = join(opts.out, 'decks', deck.folder);
+    mkdirSync(destDir, { recursive: true });
+    copyFileSync(deck.htmlFile, join(destDir, basename(deck.htmlFile)));
+  }
+
+  const hasThumb = new Map(
+    visibleDecks.map((deck) => [deck.folder, existsSync(join(thumbsDir, `${deck.folder}.webp`))])
+  );
+  const thumbHashes = new Map(
+    visibleDecks.map((deck) => {
+      const file = join(thumbsDir, `${deck.folder}.webp`);
+      return [deck.folder, existsSync(file) ? hashFile(file) : ''];
+    })
+  );
+
+  for (const deck of visibleDecks) {
+    if (!hasThumb.get(deck.folder)) continue;
+    copyFileSync(
+      join(thumbsDir, `${deck.folder}.webp`),
+      join(siteThumbsDir, `${deck.folder}.webp`)
+    );
+  }
+
+  if (existsSync(livesDir)) {
+    for (const file of readdirSync(livesDir)) {
+      if (!file.endsWith('.webp')) continue;
+      copyFileSync(join(livesDir, file), join(siteLivesDir, file));
+    }
+  }
+
+  const rank = { published: 0, ready: 1, review: 2, draft: 3, archived: 4 };
+  const orderedDecks = [...visibleDecks].sort((a, b) => {
+    const left = rank[statusKey(a.meta)] ?? 9;
+    const right = rank[statusKey(b.meta)] ?? 9;
+    return left - right || a.number.localeCompare(b.number);
+  });
+  const readyDecks = orderedDecks.filter((deck) =>
+    ['published', 'ready'].includes(statusKey(deck.meta))
+  );
+  const reviewDecks = orderedDecks.filter(
+    (deck) => !['published', 'ready'].includes(statusKey(deck.meta))
+  );
+  const archive = buildSources({ decks: visibleDecks, outDir: opts.out });
+  const lives = buildLives(orderedDecks, livesDir);
+  const readyCards = readyDecks
+    .map((deck, index) =>
+      deckCard(deck, {
+        feature: true,
+        hasThumb: hasThumb.get(deck.folder),
+        archive: archive.get(deck.folder),
+        thumbHash: thumbHashes.get(deck.folder),
+        delay: index * 70,
+      })
+    )
+    .join('\n');
+  const reviewCards = reviewDecks
+    .map((deck, index) =>
+      deckCard(deck, {
+        hasThumb: hasThumb.get(deck.folder),
+        archive: archive.get(deck.folder),
+        thumbHash: thumbHashes.get(deck.folder),
+        delay: 80 + (index % 3) * 70,
+      })
+    )
+    .join('\n');
+
+  const itemList = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Presentaciones de Racionalítico',
+    itemListElement: orderedDecks.map((deck, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: deckTitle(deck),
+      url: `${SITE_URL}/decks/${deck.folder}/${basename(deck.htmlFile)}`,
+    })),
+  };
+  const graph = [itemList];
+  for (const entry of lives) {
+    graph.push({
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: entry.title,
+      description: entry.summary,
+      thumbnailUrl: entry.poster ? `${SITE_URL}/${entry.poster.split('?')[0]}` : undefined,
+      uploadDate: entry.published,
+      embedUrl: entry.embedUrl || entry.url,
+      url: entry.url,
+    });
+  }
+  const jsonLd = JSON.stringify(graph.length === 1 ? itemList : { '@context': 'https://schema.org', '@graph': graph }).replace(
+    /</g,
+    '\\u003c'
+  );
+
+  const latest =
+    visibleDecks
+      .map((deck) => {
+        const meta = deck.meta || {};
+        return (meta.emission && meta.emission.published) || meta.updated;
+      })
+      .filter(Boolean)
+      .sort()
+      .pop() || new Date().toISOString().slice(0, 10);
+
+  const firstThumb = orderedDecks.find((deck) => hasThumb.get(deck.folder));
+  const ogImage = firstThumb
+    ? `${SITE_URL}/assets/thumbs/${firstThumb.folder}.webp`
+    : `${SITE_URL}/assets/brand/logo-white.png`;
+  const pageDescription =
+    'Datos, contexto y fuentes para entender República Dominicana. Presentaciones sobre energía, economía, educación, corrupción y poder.';
+
+  const html = `<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Racionalítico — Presentaciones</title>
+<meta name="description" content="${attr(pageDescription)}" />
+<link rel="canonical" href="${SITE_URL}/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Racionalítico" />
+<meta property="og:locale" content="es_DO" />
+<meta property="og:title" content="Racionalítico — Presentaciones" />
+<meta property="og:description" content="${attr(pageDescription)}" />
+<meta property="og:url" content="${SITE_URL}/" />
+<meta property="og:image" content="${ogImage}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="675" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Racionalítico — Presentaciones" />
+<meta name="twitter:description" content="${attr(pageDescription)}" />
+<meta name="twitter:image" content="${ogImage}" />
+<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#F5F3ED" media="(prefers-color-scheme: light)" />
+<link rel="icon" href="assets/brand/isotipo-black-and-red.png" />
+<script type="application/ld+json">${jsonLd}</script>
+${themeHeadScript()}
+<style>${BASE_CSS}${PAGE_CSS}</style>
 </head>
 <body>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="./index.html" aria-label="Racionalítico — inicio">
-      <img class="logo-dark" src="assets/brand/logo-white.png" alt="Racionalítico" />
-      <img class="logo-light" src="assets/brand/logo-black.png" alt="Racionalítico" />
-    </a>
-    <nav class="nav" aria-label="Navegación principal">
-      <a href="#decks">Ver datos</a>
-    </nav>
-  </div>
-</header>
-<main>
+${siteHeader({ root: './', current: 'home', homeHref: './index.html', sourcesHref: 'fuentes/index.html', livesHref: '#lives' })}
+<main id="contenido">
   <section class="intro">
     <h1>El <span class="accent">dato</span> vence al relato.</h1>
     <p>Racionalítico convierte los datos de República Dominicana en argumentos verificables: qué se mide, con qué se compara y qué se deja fuera.</p>
@@ -940,14 +1215,35 @@ function main() {
       </li>
     </ol>
   </section>
+${livesSection(lives)}
+  <section class="decks" id="decks" aria-labelledby="decks-title">
+    <div class="section-head" data-reveal>
+      <h2 id="decks-title">Presentaciones</h2>
+      <a class="section-link" href="fuentes/index.html">Archivo de fuentes <span aria-hidden="true">→</span></a>
+    </div>
+    ${
+      readyCards
+        ? `<div class="deck-feature">
+${readyCards}
+    </div>`
+        : ''
+    }
+    ${
+      reviewCards
+        ? `<div class="deck-grid">
+${reviewCards}
+    </div>`
+        : ''
+    }
+  </section>
 
   <section class="about" aria-labelledby="about-title">
-    <div class="about-copy">
+    <div class="about-copy" data-reveal>
       <h2 id="about-title">Del relato al dato.</h2>
       <p>Toda cifra cambia de sentido según qué se mide, con qué se compara y qué se deja fuera. Cuando una versión se repite más que la evidencia, entra la posverdad.</p>
       <p>Racionalítico vuelve a la fuente y muestra el contexto que el titular omite.</p>
     </div>
-    <div class="about-graphic" aria-hidden="true">
+    <div class="about-graphic" aria-hidden="true" data-reveal style="--reveal-delay:90ms">
       <svg viewBox="0 0 420 320" fill="none">
         <rect x="48" y="28" width="220" height="264" rx="14" fill="var(--surface)" stroke="var(--line-strong)" stroke-width="1.5" />
         <path d="M200 28v60a12 12 0 0 0 12 12h56" stroke="var(--line-strong)" stroke-width="1.5" />
@@ -963,36 +1259,36 @@ function main() {
   </section>
 
   <section class="concepts" aria-labelledby="concepts-title">
-    <div class="concepts-head">
+    <div class="concepts-head" data-reveal>
       <h2 id="concepts-title">Pensamiento crítico</h2>
     </div>
     <ol class="concept-grid">
-      <li>
+      <li data-reveal>
         <span class="concept-num">01</span>
         <h3>Epistemología</h3>
         <p>Cómo distinguimos lo que sabemos de lo que creemos.</p>
         <span class="concept-role">Fija las reglas.</span>
       </li>
-      <li>
+      <li data-reveal style="--reveal-delay:70ms">
         <span class="concept-num">02</span>
         <h3>Sesgos cognitivos</h3>
         <p>Atajos mentales que tuercen el juicio sin que lo notes.</p>
         <span class="concept-role">Son la falla.</span>
       </li>
-      <li>
+      <li data-reveal style="--reveal-delay:140ms">
         <span class="concept-num">03</span>
         <h3>Posverdad</h3>
         <p>Cuando la emoción pesa más que el hecho comprobado.</p>
         <span class="concept-role">Es el entorno.</span>
       </li>
-      <li>
+      <li data-reveal style="--reveal-delay:210ms">
         <span class="concept-num">04</span>
         <h3>Educación mediática</h3>
         <p>Leer, cuestionar y producir mensajes con criterio.</p>
         <span class="concept-role">Es la defensa.</span>
       </li>
     </ol>
-    <div class="concept-more">
+    <div class="concept-more" data-reveal>
       <dl class="concept-list">
         <div>
           <dt>Cámaras de eco</dt>
@@ -1021,86 +1317,19 @@ function main() {
       </dl>
     </div>
   </section>
-
-  <section class="decks" id="decks" aria-labelledby="decks-title">
-    <div class="decks-head">
-      <h2 id="decks-title">Ver presentaciones</h2>
-    </div>
-    ${
-      readyCards
-        ? `<div class="deck-feature">
-${readyCards}
-    </div>`
-        : ''
-    }
-    ${
-      reviewCards
-        ? `<div class="deck-grid">
-${reviewCards}
-    </div>`
-        : ''
-    }
-  </section>
 </main>
-<footer class="site-footer">
-  <div class="footer-inner">
-    <p class="footer-statement">Datos, contexto y fuentes para entender República Dominicana.</p>
-    <div class="footer-right">
-      <div class="footer-links">
-        <a href="https://github.com/daurydicaprio/racionalitico-lives">GitHub</a>
-        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro">
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
-          </svg>
-        </button>
-      </div>
-      <p class="footer-meta">Actualizado ${esc(latest)} · Contenido CC BY-NC-SA 4.0</p>
-    </div>
-  </div>
-</footer>
-<script>
-(function () {
-  var header = document.querySelector('.site-header');
-  if (!header) return;
-  function onScroll() {
-    header.classList.toggle('is-scrolled', window.scrollY > 8);
-  }
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-})();
-</script>
-<script>
-(function () {
-  var root = document.documentElement;
-  var key = 'racionalitico-theme';
-  var button = document.getElementById('themeToggle');
-  if (!button) return;
-  button.setAttribute(
-    'aria-label',
-    root.dataset.theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'
-  );
-  button.addEventListener('click', function () {
-    var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    root.dataset.theme = next;
-    try { localStorage.setItem(key, next); } catch (err) { /* noop */ }
-    button.setAttribute(
-      'aria-label',
-      next === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'
-    );
-  });
-})();
-</script>
+${siteFooter({ homeHref: './index.html', sourcesHref: 'fuentes/index.html', latest })}
+${lives.length ? liveScript() : ''}
+${siteScripts()}
 </body>
 </html>
 `;
 
   writeFileSync(join(opts.out, 'index.html'), html);
   console.log(`\n✔ Sitio generado: ${rel(join(opts.out, 'index.html'))}`);
-  console.log(`  Decks: ${visibleDecks.length} · Miniaturas: ${[...hasThumb.values()].filter(Boolean).length}\n`);
+  console.log(
+    `  Decks: ${visibleDecks.length} · Miniaturas: ${[...hasThumb.values()].filter(Boolean).length} · Lives: ${lives.length}\n`
+  );
 }
 
 try {

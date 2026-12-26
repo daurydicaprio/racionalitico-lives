@@ -1274,3 +1274,46 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `investigacion-fuentes/SKILL.md`; `AGENTS.md`;
   `docs/ciclo-de-vida.md`; `docs/replicar-indice.md`;
   `docs/publicacion.md`; esta bitácora.
+
+## 2026-12-26 — El índice muestra títulos, el live y el archivo comparten chrome
+
+- **Decks:** todos los del índice; 001 se marca publicado v1.0.0 (emitido el
+  2026-12-23 en YouTube).
+- **Cambio:** el home gana la sección «Último live» alimentada por
+  `meta.emission.published` + `meta.emission.url`; portada local en
+  `assets/lives/<videoId>.webp`, botón de play que inyecta el iframe de
+  `youtube-nocookie.com` solo al clic y `VideoObject` en el JSON-LD. Las
+  tarjetas de deck dejan de esconder el título en `sr-only`: muestran número,
+  estado, período, láminas, título, resumen, fecha localizada y enlaces «Ver
+  live» / «Fuentes · N». La cabecera y el pie pasan a un módulo compartido
+  (`lib/site-ui.mjs`) con navegación Presentaciones / Lives / Fuentes y botón
+  de tema. El archivo de fuentes usa el mismo chrome, añade filtro por
+  organismo, distingue «N secciones · M enlaces» del 001 y ajusta sus tablas al
+  ancho móvil. Entran micro-animaciones con `prefers-reduced-motion`: glow
+  lento del hero, `riseIn`, reveal por `IntersectionObserver`, zoom de portada
+  y pulso del punto de estado.
+- **Motivo:** el índice ocultaba lo más importante (qué es cada deck y cuál
+  está emitido), el live no tenía espacio propio y el archivo de fuentes se
+  sentía como otro producto. La fecha en ISO y la falta de enlace a fuentes en
+  el home rompían la lectura rápida en móvil.
+- **Regla:** el título del deck es visible; el copy no se esconde con
+  `sr-only`. Cada emisión publicada con URL aparece en «Último live» y su fecha
+  se formatea en es-DO corto (`23 dic 2026`). La fecha del pie sale de la
+  emisión publicada más reciente o del `updated` más nuevo. Las miniaturas se
+  cargan sin `loading="lazy"` (92 KB en total). Un `details` de índice colapsado
+  en móvil no puede ser la única forma de navegar: el contenido principal
+  conserva encabezados visibles. Las animaciones son ambientales y una sola por
+  elemento; con movimiento reducido todo queda quieto y visible.
+- **Consecuencia:** `build-site.mjs` y `lib/sources.mjs` importan tokens,
+  cabecera, pie y scripts de `lib/site-ui.mjs`; si cambia la marca o la
+  navegación se edita ese módulo y se reconstruye el sitio. Los decks sin HTML
+  (borradores como 008) no aparecen en el índice. El deploy de Cloudflare Pages
+  copia `assets/lives/` versionado, no lo genera en CI.
+- **Archivos:** `scripts/lib/site-ui.mjs`; `scripts/build-site.mjs`;
+  `scripts/lib/sources.mjs`; `scripts/repo-check.mjs`;
+  `assets/lives/H_WTftbIVsA.webp`; `assets/lives/README.md`;
+  `decks/001-sector-electrico/deck.json`; `decks/001-sector-electrico/README.md`;
+  `decks/001-sector-electrico/HISTORIAL.md`;
+  `decks/007-publicidad-y-metro-rd/deck.json`;
+  `references/design-system.md` §14; `docs/replicar-indice.md`;
+  `docs/estructura.md`; `AGENTS.md`; `README.md`; esta bitácora.

@@ -16,11 +16,13 @@ decks/004-economia-y-deuda-rd/
 decks/005-muertes-accion-policial-rd/
 decks/006-corrupcion-rd/
 decks/007-publicidad-y-metro-rd/
+decks/008-logros-abinader-electrico/  # maqueta, aún sin construir
 assets/brand/                  # logos, isotipos, wordmarks
 assets/charts/                 # plantillas SVG de gráficos
 assets/icons/                  # 30 iconos SVG 24×24 (comida, energía, economía)
 assets/shared/                 # mapas y recursos reutilizables
 assets/thumbs/                 # miniaturas WebP del índice (versionadas)
+assets/lives/                  # portadas WebP de lives publicados (versionadas)
 docs/                          # reglas de repo, ciclo de vida y títulos
 .opencode/skills/              # skills del proyecto
 ```
@@ -124,5 +126,7 @@ npm run site:build
 - `.opencode/skills/dd-presentation-racionalitico/references/visual-library.md` — catálogo de estilos, gráficos, animaciones y assets.
 - `assets/charts/` — plantillas SVG reutilizables.
 - `assets/thumbs/` — miniaturas WebP del índice y su README.
+- `assets/lives/` — portadas WebP de emisiones y su README; el nombre es el ID
+  del video de YouTube.
 - `.opencode/skills/dd-presentation-racionalitico/references/bitacora-estilo.md` — decisiones de estilo.
 - `.opencode/skills/investigacion-fuentes/SKILL.md` — fuentes y verificación.

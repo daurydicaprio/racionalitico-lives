@@ -343,45 +343,37 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     "light"`).
 34. **Toda presentación entra al índice con su primera lámina.** El índice de
     Cloudflare Pages se genera desde `decks/` en `public/`: un deck nuevo
-    aparece solo cuando existe su carpeta con `deck.json`. Genera su miniatura
-    con `npm run thumbs:build -- <deck> --force`, ejecuta `npm run site:build`
-    y verifica la tarjeta. No se edita `public/index.html` a mano. Las
-    miniaturas se versionan en `assets/thumbs/`; no se generan en CI. La URL
+    aparece solo cuando existe su carpeta con `deck.json` y su HTML construido.
+    Genera su miniatura con `npm run thumbs:build -- <deck> --force`, ejecuta
+    `npm run site:build` y verifica la tarjeta. No se edita `public/index.html`
+    a mano. Las miniaturas se versionan en `assets/thumbs/` y las portadas de
+    lives en `assets/lives/<videoId>.webp`; no se generan en CI. La URL
     canónica es `https://racionalitico.daurydicaprio.com/`. Cada tarjeta abre
     el deck en pestaña nueva (`target="_blank" rel="noopener"`) y el chrome del
-    deck incluye «← INICIO» hacia `../../index.html`; el enlace vive en el shell canónico
-    (001), así que los decks generados lo heredan. El tema del índice no se
-    propaga al deck: cada presentación abre en oscuro por la regla 33. El
-    índice es un catálogo minimalista. El hero ocupa el viewport y contiene el
-    titular, la bajada y el método en tres círculos —Medir, Comparar,
-    Verificar—; después va «Del relato al dato.» con su gráfico vectorial y,
-    a continuación, la sección «Pensamiento crítico»: título centrado y
-    cuatro conceptos en tarjetas (epistemología, sesgos cognitivos, posverdad y
-    educación mediática) con su papel —reglas, falla, entorno, defensa— y un
-    panel sin encabezado con seis términos, sin iconos ni ejemplos. Los decks
-    van después, sin encabezados de grupo: la primera tarjeta es destacada a
-    ancho completo y el resto en rejilla de tres columnas. La
-    tarjeta no lleva borde ni flecha: su fondo es distinto al del body, con
-    8 px de margen interior para que el color se vea. Sobre la miniatura van
-    solo el número y el estado. El título del deck no se muestra porque la
-    portada lo dice, pero se conserva oculto (`<h3 class="sr-only">`), en el
-    `alt` y en el JSON-LD `ItemList` para SEO y accesibilidad. El 000 no se
-    publica ni entra al índice: es material interno de sistema. La fecha de
-    cada tarjeta sale de `meta.emission` (no de `meta.updated`) y solo se
-    muestra si hay emisión publicada o prevista. La cabecera es una barra
-    flotante de 1080 px, con radio 12, sin línea y transparente en el tope;
-    deja 20 px arriba en escritorio y 16 px en móvil. Al bajar se reduce a
-    80 % (tope 850 px) y se vuelve casi transparente:
-    `color-mix(in srgb, var(--bg) 58%, transparent)` con
-    `blur(18px) saturate(140%)`, sin sombra y sin rojo; logo y navegación
-    conservan los colores del tema. La navegación es un botón «Ver datos» sin
-    borde, con fondo translúcido y padding 10×18 px; en hover se llena de rojo
-    y el foco de teclado es visible. El ancla usa
-    `scroll-padding-top: 84px` para que la barra no corte el contenido. El
-    método vive dentro del hero: círculos sin borde, fondo
-    `color-mix(text 6%)`, hover que solo invierte el círculo a rojo (el título
-    no cambia). El ritmo vertical y los componentes del índice se documentan
-    en `references/design-system.md` §14.
+    deck incluye «← INICIO» hacia `../../index.html`; el enlace vive en el shell
+    canónico (001), así que los decks generados lo heredan. El tema del índice
+    no se propaga al deck: cada presentación abre en oscuro por la regla 33. El
+    índice es un catálogo limpio con micro-animaciones ambientales. El hero
+    ocupa el viewport y contiene el titular, la bajada y el método en tres
+    círculos —Medir, Comparar, Verificar—. Debajo va «Último live» cuando hay
+    una emisión publicada con URL (`meta.emission.published` + `url` + título
+    opcional en `meta.emission.title`): portada local, botón de play que
+    inyecta `youtube-nocookie.com` solo al clic y enlaces «Abrir presentación»
+    y «Ver en YouTube». Siguen las presentaciones: la tarjeta destacada a ancho
+    completo y el resto en rejilla de tres columnas; la tarjeta muestra número,
+    estado, período, láminas, título visible en `<h3>`, resumen, fecha
+    localizada y enlaces «Ver live» / «Fuentes · N». El título no se oculta con
+    `sr-only`; sigue en el `alt` y en el JSON-LD `ItemList`. El 000 no se
+    publica ni entra al índice: es material interno de sistema. Después van
+    «Del relato al dato.» y «Pensamiento crítico» con sus cuatro tarjetas y seis
+    términos. La cabecera y el pie viven en `scripts/lib/site-ui.mjs` y los
+    comparten el índice y el archivo de fuentes: barra flotante de 1080 px,
+    transparente en el tope, píldora translúcida al bajar (80 %, tope 850 px),
+    navegación Presentaciones / Lives / Fuentes y botón de tema claro/oscuro
+    persistente. La fecha se escribe en es-DO corto (`23 dic 2026`), nunca en
+    ISO. El movimiento se apaga con `prefers-reduced-motion`. El ritmo vertical
+    y los componentes del índice se documentan en
+    `references/design-system.md` §14.
 35. **El cierre también es constante.** Después del contenido van siempre tres
     láminas, en este orden: (1) `statement` «Piensa. Verifica. Decide.» con la
     última línea en rojo y el pie `Racionalítico · <shortTitle> <período>. Cada

@@ -1,0 +1,403 @@
+{
+  "$schema": "../../.opencode/skills/dd-presentation-racionalitico/references/deck.schema.json",
+  "slug": "logros-abinader-electrico",
+  "title": "Logros de Luis Abinader en el sector eléctrico",
+  "shortTitle": "Logros de Luis Abinader en el sector eléctrico",
+  "subtitle": "¿Ha mejorado entre 2020 y 2026? ¿Todo está mal?",
+  "lang": "es",
+  "theme": "dark",
+  "footer": "Todas las fuentes en la descripción.",
+  "meta": {
+    "author": "Racionalítico",
+    "number": "008",
+    "status": "draft",
+    "version": "0.1.0",
+    "created": "2026-12-12",
+    "updated": "2026-12-12",
+    "period": "2020–2026",
+    "description": "¿Qué cambió en el sector eléctrico dominicano entre 2020 y 2026? Renovables, inversión, almacenamiento, comparación regional y el costo de ser isla.",
+    "emission": {
+      "planned": null,
+      "published": null,
+      "platform": null,
+      "url": null
+    },
+    "nextReview": null,
+    "history": [
+      {
+        "type": "created",
+        "date": "2026-12-12",
+        "version": "0.1.0",
+        "note": "Maqueta inicial; datos y fuentes en data/.",
+        "slides": []
+      }
+    ],
+    "series": "Racionalítico Lives"
+  },
+  "acts": [
+    {
+      "name": "Apertura",
+      "from": 1,
+      "to": 7
+    },
+    {
+      "name": "Balance",
+      "from": 8,
+      "to": 11
+    },
+    {
+      "name": "Cierre",
+      "from": 12,
+      "to": 13
+    }
+  ],
+  "sources": [
+    {
+      "id": "NIETZSCHE-FRAGMENTOS",
+      "org": "Friedrich Nietzsche",
+      "title": "Fragmentos póstumos (1886–1888)",
+      "url": "",
+      "period": "1886–1888",
+      "cut": "1888",
+      "accessed": "6 dic 2026",
+      "unit": "—",
+      "geography": "—",
+      "formula": "—",
+      "confidence": "A",
+      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa.",
+      "format": "print"
+    },
+    {
+      "id": "MIT-FALSEDAD-2018",
+      "org": "MIT / Science",
+      "title": "Study: On Twitter, false news travels faster than true stories",
+      "url": "https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308",
+      "period": "2018",
+      "cut": "8 mar 2018",
+      "accessed": "1 dic 2026",
+      "unit": "veces; %",
+      "geography": "Global (Twitter)",
+      "formula": "126,000 historias; 3 millones de usuarios; 2006–2017",
+      "confidence": "A",
+      "notes": "Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos."
+    },
+    {
+      "id": "UNESCO-DESINFORMACION-2023",
+      "org": "UNESCO / Ipsos",
+      "title": "Survey on the impact of online disinformation and hate speech",
+      "url": "https://www.unesco.org/en/internet-trust/working-papers",
+      "period": "2023",
+      "cut": "nov 2023",
+      "accessed": "1 dic 2026",
+      "unit": "%",
+      "geography": "16 países",
+      "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas",
+      "confidence": "A",
+      "notes": "85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda."
+    }
+  ],
+  "slides": [
+    {
+      "key": "1",
+      "title": "Portada",
+      "type": "cover",
+      "act": "Apertura",
+      "objective": "Presentar el tema, el período y el marco del deck.",
+      "duration": 40,
+      "data": "Período 2019–2026; precios al 27 nov 2026.",
+      "visual": "Portada tipográfica con regla roja.",
+      "animation": "Entrada escalonada del titular, período y regla.",
+      "source": [],
+      "footnote": "",
+      "notes": "Abrir con la pregunta: ¿ha mejorado el sector eléctrico entre 2020 y 2026? ¿Todo está mal?",
+      "copy": {
+        "headline": "LOGROS DE\n**ABINADER**",
+        "sub": "SECTOR ELÉCTRICO · 2020 — 2026"
+      }
+    },
+    {
+      "key": "2",
+      "title": "Tesis",
+      "type": "thesis",
+      "act": "Apertura",
+      "objective": "Fijar la postura: el dato vence al relato.",
+      "duration": 35,
+      "data": "",
+      "visual": "Titular a la izquierda; isotipo a la derecha.",
+      "animation": "Tres líneas escalonadas y logo.",
+      "source": [],
+      "footnote": "",
+      "notes": "No cambiar: es el slogan del proyecto.",
+      "copy": {
+        "lines": [
+          "EL DATO",
+          "VENCE AL",
+          "**RELATO.**"
+        ]
+      }
+    },
+    {
+      "key": "~",
+      "title": "Método",
+      "type": "statement",
+      "act": "Apertura",
+      "objective": "Establecer el criterio de verificación antes de mirar cifras.",
+      "duration": 35,
+      "data": "—",
+      "visual": "Statement a sangre; primera línea atenuada y última en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "notes": "No cambiar el orden ni la última línea.",
+      "copy": {
+        "size": "clamp(2.6rem, 6vw, 5.8rem)",
+        "lines": [
+          {
+            "text": "Un relato se repite.",
+            "tone": "dim"
+          },
+          "Un dato se verifica.",
+          "El dato vence al relato."
+        ]
+      },
+      "footnote": ""
+    },
+    {
+      "key": "¿",
+      "title": "¿Qué es la verdad?",
+      "type": "truth",
+      "act": "Apertura",
+      "objective": "Recordar que el contexto cambia la lectura de una cifra y que el objetivo es investigar, comparar y decidir con evidencia.",
+      "duration": 45,
+      "data": "—",
+      "visual": "Panel de acento a sangre con comilla de marca; titular, explicación, línea de cierre y remate.",
+      "animation": "Entrada escalonada del titular, la explicación, la línea de cierre y el remate.",
+      "source": [
+        "NIETZSCHE-FRAGMENTOS"
+      ],
+      "copy": {
+        "title": "¿Qué es la verdad?",
+        "quote": "Ningún dato habla solo.",
+        "body": "Una cifra cambia de sentido según qué se mide, con qué se compara y qué se deja fuera. El contexto importa.",
+        "close": "Verifica, compara y decide.",
+        "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
+      },
+      "footnote": "Friedrich Nietzsche, fragmentos póstumos (1886–1888)."
+    },
+    {
+      "key": "¬",
+      "title": "Toy' Jalto",
+      "type": "toy",
+      "act": "Apertura",
+      "objective": "Fijar la postura editorial del segmento: contra la manipulación y el dato sesgado.",
+      "duration": 25,
+      "data": "",
+      "visual": "Manifiesto noir a sangre: 'Yo toy' jalto.' + cuatro líneas + lockup vertical.",
+      "animation": "Entrada escalonada del hero, las líneas y el lockup.",
+      "source": [],
+      "footnote": "",
+      "notes": "Lámina canónica 04. Sin rojo, sin kicker, sin footline: el negro/blanco se invierte con el tema.",
+      "copy": {
+        "variant": "manifesto",
+        "hero": "Yo toy'",
+        "heroDim": "jalto.",
+        "lines": [
+          "De la manipulación.",
+          "De los datos sesgados.",
+          "De las mentiras viles.",
+          "**De la ignorancia colectiva.**"
+        ]
+      }
+    },
+    {
+      "key": "§",
+      "title": "La mentira colectiva",
+      "type": "toy",
+      "act": "Apertura",
+      "objective": "Explicar cómo la mentira repetida se vuelve ignorancia común y qué hacer con ella.",
+      "duration": 35,
+      "data": "",
+      "visual": "Noir stack: título, subhead, tres pasos y cierre; pie Racionalítico × Toy' Jalto.",
+      "animation": "Entrada escalonada del título, los pasos y el pie.",
+      "source": [],
+      "footnote": "",
+      "notes": "Lámina canónica 05. El pie usa el isotipo monocromo y el lockup de Toy' Jalto; no introducir rojo.",
+      "copy": {
+        "variant": "lie",
+        "title": "La mentira colectiva",
+        "titleLead": "se vuelve",
+        "titleDim": "ignorancia común.",
+        "sub": "Algunos buscan que te molestes y que te indignes: a veces con fines partidarios, a veces con argumentos incompletos y sesgados.",
+        "steps": [
+          {
+            "label": "Educación mediática",
+            "text": "Leer el dato, no el titular. Preguntar quién lo publica y qué gana con que se repita."
+          },
+          {
+            "label": "Verificación",
+            "text": "Fuente, fecha, unidad y método. Si falta uno, no se comparte."
+          },
+          {
+            "label": "Decisión",
+            "text": "Reclamar con razón. No reclamar por inercia. No apoyar a quien vive de tu enojo."
+          }
+        ],
+        "close": "No repitamos lo que escuchamos.",
+        "closeDim": "Molestarse no resuelve nada, y menos con datos incompletos y algún interés detrás."
+      }
+    },
+    {
+      "key": "j",
+      "title": "La posverdad no miente, te enseña lo que ya crees verdad",
+      "type": "toy",
+      "act": "Apertura",
+      "objective": "Explicar en una sola idea qué es la posverdad y por qué el dato deja de importar.",
+      "duration": 40,
+      "data": "Posverdad: la emoción y la identidad pesan más que el hecho. MIT/Science 2018: las noticias falsas se difunden ~6 veces más rápido y son 70% más probables de ser compartidas. UNESCO/Ipsos 2023: 85% está preocupado por la desinformación en línea.",
+      "visual": "Noir stack: título en dos líneas, definición breve con sesgo de confirmación, tres cifras y cierre. Sin rojo; se invierte con el tema.",
+      "animation": "Entrada escalonada del título, la definición, las tres cifras y el cierre.",
+      "source": [
+        "MIT-FALSEDAD-2018",
+        "UNESCO-DESINFORMACION-2023"
+      ],
+      "footnote": "",
+      "notes": "La posverdad no es solo mentir: es hacer que el hecho pierda peso frente a lo que se siente. El sesgo de confirmación es su motor: buscamos lo que nos da la razón y descartamos lo que nos contradice. Las cifras no adoctrinan; muestran que el problema es de todos. Cierre: una mentira se desmiente con un dato; el sesgo de confirmación la hace verdad otra vez.",
+      "copy": {
+        "variant": "posttruth",
+        "title": "La posverdad no miente,",
+        "titleLead": "",
+        "titleDim": "te enseña lo que ya crees verdad.",
+        "sub": "No hace falta inventarlo todo. Basta con darte la razón: repetir lo que ya crees y descartar lo que te contradice.",
+        "stats": [
+          {
+            "value": "6×",
+            "text": "más rápido se difunde una noticia falsa que una verdadera (MIT, Science, 2018)."
+          },
+          {
+            "value": "70%",
+            "text": "más probable es que se comparta una noticia falsa que una verdadera (mismo estudio)."
+          },
+          {
+            "value": "85%",
+            "text": "de las personas dice preocuparle la desinformación en línea (UNESCO/Ipsos, 2023)."
+          }
+        ],
+        "close": "Una mentira se desmiente con un dato.",
+        "closeDim": "Tu sesgo de confirmación la hace verdad."
+      }
+    },
+    {
+      "key": "3",
+      "title": "Punto de partida",
+      "type": "statement",
+      "act": "Balance",
+      "objective": "Fijar la foto de 2020: capacidad, generación, pérdidas, subsidio y tarifa.",
+      "duration": 60,
+      "copy": {
+        "lines": [
+          "El punto",
+          "de partida."
+        ]
+      },
+      "data": "Completar con la foto de 2020 y su fuente primaria.",
+      "visual": "Statement. Si hay serie, cambiar a metrics, table o line.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "Completar la fuente en FUENTES.md.",
+      "notes": "Trabajo: reutilizar o adaptar las láminas 14, 15 y 21 del 001. Ver data/maqueta.md."
+    },
+    {
+      "key": "4",
+      "title": "Lo que cambió",
+      "type": "statement",
+      "act": "Balance",
+      "objective": "Mostrar el avance 2020–2026 en renovables, inversión y almacenamiento.",
+      "duration": 60,
+      "copy": {
+        "lines": [
+          "Lo que",
+          "**cambió.**"
+        ]
+      },
+      "data": "Completar con capacidad renovable, inversión y baterías.",
+      "visual": "Statement o timeline.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "Completar la fuente en FUENTES.md.",
+      "notes": "Trabajo: reutilizar o adaptar las láminas 21, 22 y 34 del 001. No confundir capacidad con generación."
+    },
+    {
+      "key": "5",
+      "title": "Lo que costó",
+      "type": "statement",
+      "act": "Balance",
+      "objective": "Traducir el avance a inversión, subsidio y costo de respaldo.",
+      "duration": 60,
+      "copy": {
+        "lines": [
+          "Lo que",
+          "**costó.**"
+        ]
+      },
+      "data": "Completar con inversión, subsidio y costo de baterías/gas.",
+      "visual": "Metrics, hbars o table.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "Completar la fuente en FUENTES.md.",
+      "notes": "Trabajo: reutilizar o adaptar las láminas 22 y 39 del 001. Separar inversión pública, privada y subsidio."
+    },
+    {
+      "key": "6",
+      "title": "Lo que falta",
+      "type": "statement",
+      "act": "Balance",
+      "objective": "Cerrar con lo pendiente: almacenamiento, red, pérdidas, tarifa y comparación regional.",
+      "duration": 60,
+      "copy": {
+        "lines": [
+          "Lo que",
+          "**falta.**"
+        ]
+      },
+      "data": "Completar con los límites verificables.",
+      "visual": "Statement o lista de tres puntos.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "Completar la fuente en FUENTES.md.",
+      "notes": "Trabajo: reutilizar o adaptar las láminas 17, 27, 28, 29 y 44 del 001. Ver data/maqueta.md."
+    },
+    {
+      "key": "-",
+      "title": "Racionalítico",
+      "type": "closing",
+      "act": "Cierre",
+      "objective": "Cerrar con la marca y el slogan.",
+      "duration": 25,
+      "copy": {
+        "sub": "Donde **el dato vence al relato**."
+      },
+      "data": "",
+      "visual": "Isotipo + wordmark y slogan.",
+      "animation": "Entrada de marca.",
+      "source": [],
+      "footnote": "",
+      "notes": ""
+    },
+    {
+      "key": "=",
+      "title": "Fuentes",
+      "type": "sources",
+      "act": "Cierre",
+      "objective": "Mostrar el respaldo y remitir a FUENTES.md.",
+      "duration": 30,
+      "copy": {
+        "title": "Fuentes oficiales"
+      },
+      "data": "",
+      "visual": "Dos columnas de fuentes; se generan desde deck.json → sources.",
+      "animation": "Entrada estándar.",
+      "source": [],
+      "footnote": "Todas las fuentes en la descripción.",
+      "notes": "Se llena sola cuando agregues sources."
+    }
+  ]
+}

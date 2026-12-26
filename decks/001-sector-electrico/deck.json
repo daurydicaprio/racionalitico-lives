@@ -13,17 +13,18 @@
     "author": "Racionalítico",
     "series": "Racionalítico Lives",
     "number": "001",
-    "status": "ready",
-    "version": "0.9.19",
+    "status": "published",
+    "version": "1.0.0",
     "created": "2026-11-29",
-    "updated": "2026-12-12",
+    "updated": "2026-12-23",
     "emission": {
       "planned": null,
-      "published": null,
-      "platform": null,
-      "url": null
+      "published": "2026-12-23",
+      "platform": "YouTube",
+      "url": "https://youtube.com/live/H_WTftbIVsA?feature=share",
+      "title": "Las mentiras del sistema eléctrico en RD: subsidios, pérdidas y factura real"
     },
-    "nextReview": "2027-03-12",
+    "nextReview": "2027-03-23",
     "history": [
       {
         "type": "created",
@@ -283,6 +284,15 @@
         "date": "2026-12-12",
         "version": "0.9.19",
         "note": "Se retira la fecha de emisión planificada (7 dic 2026) porque quedó vencida; el deck sigue en estado listo, sin fecha pasada. No cambia contenido ni láminas.",
+        "slides": []
+      },
+      {
+        "type": "emission",
+        "date": "2026-12-23",
+        "version": "1.0.0",
+        "note": "Emisión en vivo: «Las mentiras del sistema eléctrico en RD: subsidios, pérdidas y factura real».",
+        "platform": "YouTube",
+        "url": "https://youtube.com/live/H_WTftbIVsA?feature=share",
         "slides": []
       }
     ],

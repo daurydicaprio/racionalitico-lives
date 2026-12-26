@@ -1,0 +1,45 @@
+bloque,indicador,valor,unidad,periodo,fuente_id,estado,nota
+matriz,capacidad_limpia_2020,23.5,%,2020,MEM-MATRIZ-2020-2026,sin_verificar,Incluye hidroeléctrica según el material.
+matriz,capacidad_limpia_2026,38.5,%,2026,MEM-MATRIZ-2020-2026,sin_verificar,Capacidad instalada; no es participación en generación.
+matriz,renovables_variables_2020,555.9,MW,2020,MEM-MATRIZ-2020-2026,sin_verificar,Solar + eólica + biomasa.
+matriz,renovables_variables_2026,2517,MW,mediados 2026,MEM-MATRIZ-2020-2026,sin_verificar,Solar + eólica + biomasa.
+matriz,solar_crecimiento,806.6,%,2020-2026,MEM-MATRIZ-2020-2026,sin_verificar,Crecimiento de capacidad solar.
+matriz,solar_participacion_renovable,>54,%,2026,MEM-MATRIZ-2020-2026,sin_verificar,Porción de la capacidad renovable.
+matriz,solar_consumo_total,>10,%,2026,MEM-MATRIZ-2020-2026,sin_verificar,Porción del consumo eléctrico total.
+matriz,solar_techos,>460,MW,2026,MEM-MATRIZ-2020-2026,sin_verificar,Generación distribuida en techos.
+matriz,hidro_capacidad,627,MW,2020-2026,EGEHID-HIDRO,sin_verificar,Capacidad estable.
+matriz,hidro_generacion,~6,%,2026,OC-GENERACION-2026,sin_verificar,Depende de lluvias y sequías.
+matriz,eolica_crecimiento,30.2,%,2020-2026,MEM-MATRIZ-2020-2026,sin_verificar,Crecimiento de capacidad eólica.
+matriz,eolica_generacion,~5,%,2026,OC-GENERACION-2026,sin_verificar,Participación en generación.
+matriz,biomasa_participacion,<2,%,2026,OC-GENERACION-2026,sin_verificar,Principalmente bagazo de caña.
+matriz,baterias_2026,200,MW,finales 2026,MEM-MATRIZ-2020-2026,sin_verificar,Primeros 200 MW de almacenamiento a gran escala.
+demanda,pico_material,4300,MW,2026,MEM-DEMANDA-2026,sin_verificar,Cifra usada en el material; verificar definición.
+demanda,pico_mem,4077.97,MW,2026,MEM-DEMANDA-2026,oficial_provisional,Máximo histórico reportado por MEM.
+demanda,generacion_anual,22000,GWh,2026,OC-GENERACION-2026,sin_verificar,"Enero 2026: 1,797 GWh."
+demanda,generacion_90,27000,GWh,2034-2036,CNE-PEN,estimacion,"90% de ~30,000 GWh/año."
+inversion,renovables_total,>3000,US$M,2020-2026,CNE-INVERSION-DETALLE,sin_verificar,Casi toda privada.
+inversion,anual_2016_2020,193,US$M/año,2016-2020,CNE-INVERSION-DETALLE,sin_verificar,Promedio.
+inversion,anual_2021_2026,900.4,US$M/año,2021-2026,CNE-INVERSION-DETALLE,sin_verificar,Promedio.
+inversion,total_sector,>11360,US$M,hasta 2026,CNE-INVERSION-DETALLE,sin_verificar,"Declarada ante la CNE; incluye gas, redes y renovables."
+inversion,ied_1s2026,910.9,US$M,1S2026,BCRD-IED,sin_verificar,Inversión extranjera directa del sector energético.
+propiedad,privado_renovables,>95,%,2020-2026,CNE-INVERSION-DETALLE,sin_verificar,Inversión privada nacional y extranjera.
+propiedad,publico_hidro,627,MW,2026,EGEHID-HIDRO,sin_verificar,"EGEHDID; Sabaneta, Guayubín y Los Limones."
+tarifa,cepm_rd,22.90,RD$/kWh,2026,CEPM-PLIEGO,sin_verificar,Tarifa citada; verificar tipo de cliente e impuestos.
+tarifa,cepm_usd,0.36-0.38,US$/kWh,2026,CEPM-PLIEGO,sin_verificar,Equivalencia aproximada.
+tarifa,nacional_usd,0.115,US$/kWh,2026,SIE-TARIFAS,sin_verificar,Promedio residencial subsidiado.
+tarifa,guatemala,0.294,US$/kWh,2026,BLOOMBERG-TARIFAS,sin_verificar,Comparación regional.
+tarifa,bahamas,0.262,US$/kWh,2026,BLOOMBERG-TARIFAS,sin_verificar,Comparación regional.
+tarifa,jamaica,0.258,US$/kWh,2026,BLOOMBERG-TARIFAS,sin_verificar,Comparación regional.
+tarifa,paraguay,0.056,US$/kWh,2026,BLOOMBERG-TARIFAS,sin_verificar,Comparación regional.
+tarifa,ecuador,0.097,US$/kWh,2026,BLOOMBERG-TARIFAS,sin_verificar,Comparación regional.
+comparacion,costa_rica,92,%,2026,AMIF-RENOVABLES,sin_verificar,Participación renovable citada.
+comparacion,paraguay,100,%,2026,AMIF-RENOVABLES,sin_verificar,Participación renovable citada.
+comparacion,uruguay,97,%,2026,BLOOMBERG-URUGUAY-2026,sin_verificar,Participación renovable citada.
+escenario,solar_nuevo,10000,MW,2034-2036,CNE-PEN,estimacion,Para 90% renovable.
+escenario,eolica_nueva,1500,MW,2034-2036,CNE-PEN,estimacion,Para 90% renovable.
+escenario,baterias,36000,MWh,2034-2036,CNE-PEN,estimacion,8 horas de respaldo nocturno.
+escenario,red,2500-3500,US$M,2034-2036,CNE-PEN,estimacion,"Subestaciones, líneas y estabilidad."
+escenario,total,20950-26250,US$M,2034-2036,CNE-PEN,estimacion,Suma de componentes.
+escenario,anual_10,2100-2625,US$M/año,10 años,CNE-PEN,estimacion,Total dividido entre 10.
+escenario,anual_7,3000-3750,US$M/año,7 años,CNE-PEN,estimacion,Total dividido entre 7.
+impuesto,impuesto_25,25,%,por identificar,DGII-IMPUESTO-25,pendiente,No se sabe si es ITBIS; arancel; renta u otro. No usar hasta verificar.

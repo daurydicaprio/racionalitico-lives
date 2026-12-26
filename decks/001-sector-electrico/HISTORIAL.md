@@ -4,9 +4,9 @@
 > usa `npm run deck:issue` o `npm run deck:revise`.
 
 - **Deck:** 001
-- **Estado:** Listo para emitir
-- **Versión:** 0.9.19
-- **Emisión:** Emisión por definir
+- **Estado:** Emitido
+- **Versión:** 1.0.0
+- **Emisión:** Emitido 2026-12-23 · YouTube
 
 | Fecha | Tipo | Versión | Detalle | Láminas |
 |---|---|---|---|---|
@@ -32,6 +32,7 @@
 | 2026-12-11 | revision | 0.9.17 | QA de las láminas 27–28: copy de Punta Cana ajustado a «casi sin pérdidas» (3.23% es pérdida técnica, no cero), tabla regional compacta hasta 920 px de alto con .slide--region sin bajar de 12.8 px, y footnote reducido a fuentes con la metodología en FUENTES.md §18 y §22. | 27, 28 |
 | 2026-12-11 | correction | 0.9.18 | Corrección de copy en la lámina 27: el título añade «, R.D.», la tarjeta abre con mi factura de 355 kWh de la 26 (RD$2,950.03) frente a la de CEPM y las pérdidas de 3.23% se explican porque todos pagan la luz y no hay subsidio. Sin cifras nuevas. | 27 |
 | 2026-12-12 | note | 0.9.19 | Se retira la fecha de emisión planificada (7 dic 2026) porque quedó vencida; el deck sigue en estado listo, sin fecha pasada. No cambia contenido ni láminas. | — |
+| 2026-12-23 | emission | 1.0.0 | Emisión en vivo: «Las mentiras del sistema eléctrico en RD: subsidios, pérdidas y factura real». · YouTube · https://youtube.com/live/H_WTftbIVsA?feature=share | — |
 
 ## Convención de versiones
 

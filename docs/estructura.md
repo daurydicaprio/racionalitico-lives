@@ -15,7 +15,8 @@ racionalitico-lives/
 │   ├── charts/
 │   ├── icons/
 │   ├── shared/
-│   └── thumbs/
+│   ├── thumbs/
+│   └── lives/
 ├── decks/
 │   ├── 000-sistema/
 │   ├── 001-sector-electrico/
@@ -24,7 +25,8 @@ racionalitico-lives/
 │   ├── 004-economia-y-deuda-rd/
 │   ├── 005-muertes-accion-policial-rd/
 │   ├── 006-corrupcion-rd/
-│   └── 007-publicidad-y-metro-rd/
+│   ├── 007-publicidad-y-metro-rd/
+│   └── 008-logros-abinader-electrico/
 └── .opencode/skills/
 ```
 
@@ -76,6 +78,10 @@ demás decks. No se reconstruye desde `slides`.
   `assets/icons/README.md`.
 - `assets/thumbs/`: miniaturas WebP de la primera lámina de cada deck. Se
   generan con `npm run thumbs:build`, se versionan y alimentan el índice.
+- `assets/lives/`: portadas WebP de las emisiones publicadas, nombradas con el
+  ID del video de YouTube (`<videoId>.webp`). Se versionan; su procedencia está
+  en `assets/lives/README.md`. El índice usa la portada local y, si falta, la
+  miniatura remota de YouTube.
 - `decks/00X/assets/`: recursos de un solo deck.
 
 ## Datos

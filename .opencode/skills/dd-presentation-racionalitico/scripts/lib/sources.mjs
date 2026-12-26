@@ -12,6 +12,15 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { attr, esc, slugify, writeFile } from './util.mjs';
+import {
+  BASE_CSS,
+  SITE_URL,
+  formatDate,
+  siteFooter,
+  siteHeader,
+  siteScripts,
+  themeHeadScript,
+} from './site-ui.mjs';
 
 const STATUS = {
   draft: 'Borrador',
@@ -20,14 +29,6 @@ const STATUS = {
   published: 'Emitido',
   archived: 'Archivado',
 };
-
-const MONTHS = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
-
-function formatDate(iso) {
-  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ''));
-  if (!match) return null;
-  return `${Number(match[3])} ${MONTHS[Number(match[2]) - 1]} ${match[1]}`;
-}
 
 function deckTitle(deck) {
   const raw = (deck.spec && (deck.spec.shortTitle || deck.spec.title)) || deck.slug;
@@ -157,6 +158,11 @@ function markdownToHtml(markdown) {
   return blocks.join('\n');
 }
 
+function countLinks(markdown) {
+  const urls = String(markdown).match(/https?:\/\/[^\s)>]+/g) || [];
+  return new Set(urls.map((url) => url.replace(/[.,;]+$/, ''))).size;
+}
+
 function parseFuentes(text) {
   const lines = text.replace(/\r\n/g, '\n').split('\n');
   const intro = [];
@@ -187,6 +193,7 @@ function parseFuentes(text) {
 
   return {
     intro: intro.join('\n').trim(),
+    links: countLinks(text),
     sections: sections.map((section) => ({
       ...section,
       ...splitSectionTitle(section.title),
@@ -213,87 +220,17 @@ function splitSectionTitle(title) {
 /* ------------------------------------------------------------------ */
 
 const PAGE_CSS = `
-  :root {
-    color-scheme: dark;
-    --bg: #101012; --surface: #17171A; --surface-2: #1E1E22;
-    --text: #F2F1EC; --muted: #9A9AA4; --line: #26262B; --line-strong: #3B3B42;
-    --accent: #E52421; --accent-text: #F04A47;
-    --radius: 14px; --max: 1320px; --sidebar: 264px;
-  }
-  html[data-theme="light"] {
-    color-scheme: light;
-    --bg: #F5F3ED; --surface: #FBFAF6; --surface-2: #EEECE5;
-    --text: #131315; --muted: #68686F; --line: #E0DDD4; --line-strong: #C9C5BA;
-    --accent: #E52421; --accent-text: #D61F1C;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 104px; }
-  body {
-    margin: 0; background: var(--bg); color: var(--text);
-    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    -webkit-font-smoothing: antialiased; line-height: 1.55;
-    font-size: 16px;
-  }
-  a { color: inherit; }
-  img { display: block; max-width: 100%; }
-  ::selection { background: var(--accent); color: #fff; }
-  :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
-  .sr-only {
-    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
-  }
-  .skip {
-    position: fixed; top: 8px; left: 8px; z-index: 60; padding: 10px 14px;
-    border-radius: 8px; background: var(--accent); color: #fff;
-    font-size: .84rem; font-weight: 700; text-decoration: none;
-    transform: translateY(-160%);
-  }
-  .skip:focus { transform: none; }
-
-  .site-header {
-    position: sticky; top: 0; z-index: 20;
-    padding: 0 24px;
-    background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: blur(16px) saturate(140%);
-    -webkit-backdrop-filter: blur(16px) saturate(140%);
-    border-bottom: 1px solid transparent;
-    transition: border-color .2s ease;
-  }
-  .site-header.is-scrolled { border-bottom-color: var(--line); }
-  .header-inner {
-    max-width: var(--max); height: 64px; margin: 0 auto;
-    display: flex; align-items: center; justify-content: space-between; gap: 20px;
-  }
-  .brand img { height: 26px; width: auto; }
-  .brand .logo-light { display: none; }
-  html[data-theme="light"] .brand .logo-dark { display: none; }
-  html[data-theme="light"] .brand .logo-light { display: block; }
-  .nav { display: flex; align-items: center; gap: 6px; }
-  .nav a {
-    padding: 8px 12px; border-radius: 8px; text-decoration: none;
-    color: var(--muted); font-size: .84rem; font-weight: 650; line-height: 1;
-    white-space: nowrap;
-  }
-  .nav a:hover { color: var(--text); background: var(--surface-2); }
-  .nav a[aria-current="page"] { color: var(--accent-text); }
-  .theme-toggle {
-    width: 34px; height: 34px; display: grid; place-items: center;
-    border: 1px solid var(--line); border-radius: 50%;
-    background: transparent; color: var(--muted); cursor: pointer;
-  }
-  .theme-toggle:hover { border-color: var(--line-strong); color: var(--text); }
-  .theme-toggle svg { width: 15px; height: 15px; }
-  html[data-theme="dark"] .icon-moon { display: none; }
-  html[data-theme="light"] .icon-sun { display: none; }
-
-  main { max-width: var(--max); margin: 0 auto; padding: 48px 32px 120px; }
+  html { scroll-padding-top: 108px; }
+  main { max-width: var(--max); margin: 0 auto; padding: 40px 24px 120px; }
   .doc-head {
     display: grid; grid-template-columns: minmax(0, 1fr) auto;
     align-items: end; gap: 40px;
     padding-bottom: 32px; border-bottom: 1px solid var(--line);
   }
+  .doc-head > div:first-child { animation: riseIn .65s cubic-bezier(.22, 1, .36, 1) both; }
+  .doc-head-side { animation: riseIn .65s cubic-bezier(.22, 1, .36, 1) .08s both; }
   .kicker {
-    margin: 0 0 14px; color: var(--muted);
+    margin: 0 0 16px; color: var(--muted);
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
     font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
   }
@@ -314,16 +251,6 @@ const PAGE_CSS = `
     padding-bottom: 2px;
   }
   .actions { display: flex; flex-wrap: wrap; gap: 10px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: .45em;
-    padding: 11px 16px; border-radius: 999px; text-decoration: none;
-    border: 1px solid var(--line-strong); color: var(--text);
-    font-size: .88rem; font-weight: 650; line-height: 1;
-    transition: border-color .15s ease, color .15s ease, background-color .15s ease;
-  }
-  .btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-  .btn:hover { border-color: var(--accent-text); color: var(--accent-text); }
-  .btn--primary:hover { color: #fff; background: var(--accent-text); border-color: var(--accent-text); }
   .doc-meta {
     display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px 28px;
     margin: 0; text-align: right;
@@ -344,7 +271,7 @@ const PAGE_CSS = `
     padding-top: clamp(36px, 4vw, 56px);
   }
   .toc {
-    position: sticky; top: 96px; max-height: calc(100vh - 128px);
+    position: sticky; top: 108px; max-height: calc(100vh - 140px);
     overflow: auto; padding-bottom: 24px; scrollbar-width: thin;
   }
   .toc-label {
@@ -359,6 +286,7 @@ const PAGE_CSS = `
     border-left: 2px solid transparent; border-radius: 0 6px 6px 0;
     color: var(--muted); text-decoration: none;
     font-size: .83rem; line-height: 1.35;
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease;
   }
   .toc a:hover { color: var(--text); background: var(--surface); }
   .toc .toc-num {
@@ -459,9 +387,41 @@ const PAGE_CSS = `
     background: var(--surface); border: 1px solid var(--line);
     color: var(--text); font-size: .78rem; font-weight: 600;
     line-height: 1.2; text-decoration: none; white-space: nowrap;
-    transition: border-color .15s ease, color .15s ease;
+    transition: border-color .15s ease, color .15s ease, transform .2s cubic-bezier(.22, 1, .36, 1);
   }
-  .chip:hover { border-color: var(--accent-text); color: var(--accent-text); }
+  .chip:hover { border-color: var(--accent-text); color: var(--accent-text); transform: translateY(-1px); }
+
+  .source-filter {
+    display: none;
+    margin: 0 0 28px; padding: 16px 18px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  }
+  html.js .source-filter { display: flex; flex-direction: column; gap: 12px; }
+  .source-filter-label {
+    margin: 0; color: var(--muted);
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .75rem; font-weight: 600; letter-spacing: .07em; text-transform: uppercase;
+  }
+  .source-filter-list {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .source-filter button {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 11px; border-radius: 999px;
+    background: transparent; border: 1px solid var(--line);
+    color: var(--muted); font: inherit; font-size: .78rem; font-weight: 600;
+    line-height: 1.2; cursor: pointer; white-space: nowrap;
+    transition: border-color .18s ease, color .18s ease, background-color .18s ease;
+  }
+  .source-filter button b {
+    font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    font-size: .72rem; font-weight: 600; opacity: .7;
+  }
+  .source-filter button:hover { border-color: var(--line-strong); color: var(--text); }
+  .source-filter button[aria-pressed="true"] {
+    border-color: var(--accent); background: var(--accent); color: #FFFFFF;
+  }
+  .source-filter button[aria-pressed="true"] b { opacity: .85; }
 
   .table-wrap {
     overflow-x: auto; margin: 0 0 24px;
@@ -551,10 +511,10 @@ const PAGE_CSS = `
     display: grid; grid-template-columns: 52px minmax(0, 1fr) auto 130px 28px;
     align-items: center; gap: 20px;
     padding: 26px 4px; border-top: 1px solid var(--line);
-    text-decoration: none;
+    text-decoration: none; border-radius: 8px;
     transition: padding .18s ease, background-color .18s ease;
   }
-  .archive-row:first-child { border-top: 0; }
+  .archive-list li:first-child .archive-row { border-top: 0; }
   .archive-row:hover { padding-left: 14px; padding-right: 14px; background: var(--surface); }
   .archive-num {
     color: var(--line-strong);
@@ -566,23 +526,19 @@ const PAGE_CSS = `
     line-height: 1.2; letter-spacing: -.02em;
   }
   .archive-main p { margin: 5px 0 0; color: var(--muted); font-size: .84rem; }
+  .archive-mobile-count { display: none; }
   .archive-count {
     color: var(--muted);
     font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
     font-size: .76rem; white-space: nowrap;
   }
   .archive-date { color: var(--muted); font-size: .8rem; text-align: right; white-space: nowrap; }
-  .archive-arrow { color: var(--accent-text); font-size: 1.1rem; text-align: right; }
-  .empty { padding: 40px 0; color: var(--muted); }
-
-  .site-footer { border-top: 1px solid var(--line); }
-  .footer-inner {
-    max-width: var(--max); margin: 0 auto; padding: 28px 32px 40px;
-    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
-    color: var(--muted); font-size: .82rem;
+  .archive-arrow {
+    color: var(--accent-text); font-size: 1.1rem; text-align: right;
+    transition: transform .25s cubic-bezier(.22, 1, .36, 1);
   }
-  .footer-inner a { color: var(--muted); text-underline-offset: 3px; }
-  .footer-inner a:hover { color: var(--text); }
+  .archive-row:hover .archive-arrow { transform: translateX(3px); }
+  .empty { padding: 40px 0; color: var(--muted); }
 
   @media (max-width: 1040px) {
     .doc-head { grid-template-columns: 1fr; gap: 28px; }
@@ -590,7 +546,7 @@ const PAGE_CSS = `
     .doc-meta { justify-content: flex-start; text-align: left; }
   }
   @media (max-width: 860px) {
-    main { padding: 36px 22px 80px; }
+    main { padding: 32px 20px 80px; }
     .doc-grid { grid-template-columns: 1fr; gap: 32px; }
     .toc--desktop { display: none; }
     .toc.toc-mobile {
@@ -615,13 +571,10 @@ const PAGE_CSS = `
       grid-template-columns: 42px minmax(0, 1fr) 24px; gap: 14px;
     }
     .archive-count, .archive-date { display: none; }
+    .archive-mobile-count { display: inline; }
   }
   @media (max-width: 620px) {
-    .site-header { padding: 0 14px; }
-    .header-inner { height: 58px; }
-    .brand img { height: 23px; }
-    .nav a { padding: 8px 9px; font-size: .78rem; }
-    main { padding: 28px 18px 64px; }
+    main { padding: 26px 16px 64px; }
     .doc-head h1 { font-size: clamp(2rem, 10vw, 2.8rem); }
     .doc-intro { padding: 22px 20px; }
     .section-head { grid-template-columns: 28px minmax(0, 1fr); gap: 10px; }
@@ -630,24 +583,18 @@ const PAGE_CSS = `
     .record { grid-template-columns: 32px minmax(0, 1fr); gap: 10px; }
     .record-index { padding-top: 3px; }
     .toc-mobile nav { grid-template-columns: 1fr; }
-    .footer-inner { padding: 24px 18px 32px; }
-    table { min-width: 500px; }
+    table { min-width: 0; font-size: .82rem; }
+    th, td { padding: 9px 10px; }
+    .source-filter { padding: 14px; }
   }
   @media (max-width: 430px) {
-    .nav a:first-child { display: none; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    * { transition-duration: .01ms !important; }
+    .doc-head-side .actions { width: 100%; }
   }
 `;
 
-const SITE_URL = 'https://racionalitico.daurydicaprio.com';
-
-function page({ title, description, body, depth = 0, current = 'fuentes', canonical = null }) {
+function page({ title, description, body, depth = 0, canonical = null, latest = null, script = '' }) {
   const root = depth === 0 ? './' : '../'.repeat(depth);
   const url = canonical || `${SITE_URL}/fuentes/`;
-  const sourcesHref = `${root}fuentes/index.html`;
   return `<!doctype html>
 <html lang="es" data-theme="dark">
 <head>
@@ -668,108 +615,25 @@ function page({ title, description, body, depth = 0, current = 'fuentes', canoni
 <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)" />
 <meta name="theme-color" content="#F5F3ED" media="(prefers-color-scheme: light)" />
 <link rel="icon" href="${root}assets/brand/isotipo-black-and-red.png" />
-<script>
-  try {
-    var saved = localStorage.getItem('racionalitico-theme');
-    if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-  } catch (err) { /* almacenamiento no disponible */ }
-</script>
-<style>${PAGE_CSS}</style>
+${themeHeadScript()}
+<style>${BASE_CSS}${PAGE_CSS}</style>
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="${root}index.html" aria-label="Racionalítico — presentaciones">
-      <img class="logo-dark" src="${root}assets/brand/logo-white.png" alt="Racionalítico" />
-      <img class="logo-light" src="${root}assets/brand/logo-black.png" alt="Racionalítico" />
-    </a>
-    <nav class="nav" aria-label="Navegación principal">
-      <a href="${root}index.html">Presentaciones</a>
-      <a href="${sourcesHref}"${current === 'fuentes' ? ' aria-current="page"' : ''}>Fuentes</a>
-      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Cambiar a tema claro">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"></circle>
-          <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"></path>
-        </svg>
-      </button>
-    </nav>
-  </div>
-</header>
+${siteHeader({
+    root,
+    current: 'fuentes',
+    homeHref: `${root}index.html`,
+    sourcesHref: `${root}fuentes/index.html`,
+    livesHref: `${root}index.html#lives`,
+  })}
 ${body}
-<footer class="site-footer">
-  <div class="footer-inner">
-    <p style="margin:0;">Datos, contexto y fuentes para entender República Dominicana.</p>
-    <p style="margin:0;">Contenido CC BY-NC-SA 4.0 · <a href="https://github.com/daurydicaprio/racionalitico-lives">GitHub</a></p>
-  </div>
-</footer>
-<script>
-(function () {
-  var root = document.documentElement;
-  var button = document.getElementById('themeToggle');
-  function label() {
-    if (!button) return;
-    button.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
-  }
-  label();
-  if (button) {
-    button.addEventListener('click', function () {
-      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-      root.dataset.theme = next;
-      try { localStorage.setItem('racionalitico-theme', next); } catch (err) { /* noop */ }
-      label();
-    });
-  }
-
-  var header = document.querySelector('.site-header');
-  function onScroll() {
-    if (header) header.classList.toggle('is-scrolled', window.scrollY > 6);
-  }
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
-
-  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
-  var sections = links
-    .map(function (link) { return document.getElementById(link.getAttribute('href').slice(1)); })
-    .filter(Boolean);
-  if (!links.length || !sections.length) return;
-
-  var ticking = false;
-  function setActive() {
-    ticking = false;
-    var line = window.scrollY + 132;
-    var current = sections[0];
-    for (var i = 0; i < sections.length; i += 1) {
-      if (sections[i].getBoundingClientRect().top + window.scrollY <= line) current = sections[i];
-    }
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
-      current = sections[sections.length - 1];
-    }
-    links.forEach(function (link) {
-      var active = link.getAttribute('href') === '#' + current.id;
-      link.classList.toggle('is-active', active);
-      if (active) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  function requestActive() {
-    if (ticking) return;
-    ticking = true;
-    window.requestAnimationFrame(setActive);
-  }
-  window.addEventListener('scroll', requestActive, { passive: true });
-  window.addEventListener('resize', requestActive);
-  window.addEventListener('hashchange', requestActive);
-  window.addEventListener('load', setActive);
-  links.forEach(function (link) {
-    link.addEventListener('click', function () { window.setTimeout(setActive, 80); });
-  });
-  setActive();
-})();
-</script>
+${siteFooter({
+    homeHref: `${root}index.html`,
+    sourcesHref: `${root}fuentes/index.html`,
+    latest,
+  })}
+${script}
+${siteScripts()}
 </body>
 </html>
 `;
@@ -805,11 +669,12 @@ function sourceCard(source, index, deck, htmlName) {
     ['Formato', source.format === 'print' ? 'Impreso' : source.format],
   ].filter(([, value]) => value);
   const slides = Array.isArray(source.slides) ? source.slides.filter((n) => Number.isFinite(Number(n))) : [];
-  return `<li class="record" id="src-${attr(slugify(source.id))}" data-toc>
+  const org = source.org || source.id;
+  return `<li class="record" id="src-${attr(slugify(source.id))}" data-toc data-org="${attr(org)}">
     <span class="record-index" aria-hidden="true">${pad2(index + 1)}</span>
     <div class="record-body">
       <div class="record-head">
-        <span class="record-org">${esc(source.org || source.id)}</span>
+        <span class="record-org">${esc(org)}</span>
         ${source.confidence ? `<span class="record-conf" title="Confianza de la fuente">${esc(source.confidence)}</span>` : ''}
       </div>
       <h3>${esc(source.title || source.id)}</h3>
@@ -852,7 +717,9 @@ function tocMarkdown(sections) {
           (section, index) =>
             `<a href="#${attr(section.anchor)}"><span class="toc-num">${esc(
               section.number || pad2(index + 1)
-            )}</span><span class="toc-text">${esc(section.heading)}</span></a>`
+            )}</span><span class="toc-text">${
+              section.subtitle ? `<span class="toc-org">${esc(section.subtitle)}</span>` : ''
+            }${esc(section.heading)}</span></a>`
         )
         .join('')}
     </nav>`;
@@ -861,16 +728,114 @@ function tocMarkdown(sections) {
 function tocStructured(sources) {
   return `<nav aria-label="Fuentes del deck">
       ${sources
-        .map(
-          (source, index) =>
-            `<a href="#src-${attr(slugify(source.id))}"><span class="toc-num">${pad2(
-              index + 1
-            )}</span><span class="toc-text"><span class="toc-org">${esc(
-              source.org || source.id
-            )}</span>${esc(source.title || source.id)}</span></a>`
-        )
+        .map((source, index) => {
+          const org = source.org || source.id;
+          return `<a href="#src-${attr(slugify(source.id))}" data-org="${attr(org)}"><span class="toc-num">${pad2(
+            index + 1
+          )}</span><span class="toc-text"><span class="toc-org">${esc(
+            org
+          )}</span>${esc(source.title || source.id)}</span></a>`;
+        })
         .join('')}
     </nav>`;
+}
+
+function orgFilter(sources) {
+  const counts = new Map();
+  for (const source of sources) {
+    const org = source.org || source.id;
+    counts.set(org, (counts.get(org) || 0) + 1);
+  }
+  if (counts.size <= 1) return '';
+  const buttons = [...counts.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'es'))
+    .map(
+      ([org, count]) =>
+        `<button type="button" data-org-filter="${attr(org)}" aria-pressed="false">${esc(
+          org
+        )} <b>${count}</b></button>`
+    )
+    .join('');
+  return `<div class="source-filter" role="group" aria-label="Filtrar fuentes por organización">
+      <p class="source-filter-label">Organización</p>
+      <div class="source-filter-list">
+        <button type="button" data-org-filter="" aria-pressed="true">Todas <b>${sources.length}</b></button>
+        ${buttons}
+      </div>
+    </div>`;
+}
+
+function detailScript(isStructured) {
+  const filterScript = isStructured
+    ? `
+  var filterButtons = Array.prototype.slice.call(document.querySelectorAll('[data-org-filter]'));
+  var records = Array.prototype.slice.call(document.querySelectorAll('.record[data-org]'));
+  var tocLinks = Array.prototype.slice.call(document.querySelectorAll('.toc a[data-org]'));
+  filterButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+      var org = button.getAttribute('data-org-filter');
+      filterButtons.forEach(function (other) {
+        other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+      });
+      records.forEach(function (record) {
+        record.hidden = Boolean(org) && record.getAttribute('data-org') !== org;
+      });
+      tocLinks.forEach(function (link) {
+        link.hidden = Boolean(org) && link.getAttribute('data-org') !== org;
+      });
+    });
+  });`
+    : '';
+  return `<script>
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+  var sections = links
+    .map(function (link) { return document.getElementById(link.getAttribute('href').slice(1)); })
+    .filter(Boolean);
+  if (!links.length || !sections.length) return;
+
+  var ticking = false;
+  function setActive() {
+    ticking = false;
+    var line = window.scrollY + 136;
+    var current = null;
+    for (var i = 0; i < sections.length; i += 1) {
+      if (sections[i].hidden) continue;
+      if (sections[i].getBoundingClientRect().top + window.scrollY <= line) current = sections[i];
+    }
+    if (!current) {
+      for (var j = 0; j < sections.length; j += 1) {
+        if (!sections[j].hidden) { current = sections[j]; break; }
+      }
+    }
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      for (var k = sections.length - 1; k >= 0; k -= 1) {
+        if (!sections[k].hidden) { current = sections[k]; break; }
+      }
+    }
+    links.forEach(function (link) {
+      var section = document.getElementById(link.getAttribute('href').slice(1));
+      var active = Boolean(section && current && section === current && !link.hidden);
+      link.classList.toggle('is-active', active);
+      if (active) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  function requestActive() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(setActive);
+  }
+  window.addEventListener('scroll', requestActive, { passive: true });
+  window.addEventListener('resize', requestActive);
+  window.addEventListener('hashchange', requestActive);
+  window.addEventListener('load', setActive);
+  links.forEach(function (link) {
+    link.addEventListener('click', function () { window.setTimeout(setActive, 80); });
+  });
+  setActive();${filterScript}
+})();
+</script>`;
 }
 
 function detailPage(deck, archive) {
@@ -883,7 +848,8 @@ function detailPage(deck, archive) {
   const isMarkdown = archive.kind === 'markdown';
   const count = isMarkdown ? archive.sections.length : archive.sources.length;
   const countLabel = isMarkdown ? 'secciones' : 'fuentes';
-  const updated = formatDate(deck.meta && deck.meta.updated);
+  const updatedIso = (deck.meta && deck.meta.updated) || null;
+  const updated = formatDate(updatedIso);
 
   const toc = isMarkdown ? tocMarkdown(archive.sections) : tocStructured(archive.sources);
   const tocInner = `${toc}<a class="toc-back" href="../index.html">← Todas las fuentes</a>`;
@@ -905,7 +871,8 @@ function detailPage(deck, archive) {
         </section>`
           )
           .join('\n')}`
-    : `<ol class="records">
+    : `${orgFilter(archive.sources)}
+      <ol class="records">
         ${archive.sources.map((source, index) => sourceCard(source, index, deck, htmlName)).join('\n')}
       </ol>`;
 
@@ -914,7 +881,8 @@ function detailPage(deck, archive) {
     description: `Fuentes, períodos, cortes y cálculos del deck ${title}. Cada cifra con su documento original.`,
     canonical: `${SITE_URL}/fuentes/${deck.folder}/`,
     depth: 2,
-    current: 'detalle',
+    latest: updatedIso,
+    script: detailScript(!isMarkdown),
     body: `<main id="contenido">
   <header class="doc-head">
     <div>
@@ -930,6 +898,7 @@ function detailPage(deck, archive) {
       <dl class="doc-meta">
         <div><dt>Estado</dt><dd>${esc(status)}</dd></div>
         <div><dt>${isMarkdown ? 'Secciones' : 'Fuentes'}</dt><dd>${count}</dd></div>
+        ${isMarkdown ? `<div><dt>Enlaces</dt><dd>${archive.links || 0}</dd></div>` : ''}
         <div><dt>Actualizado</dt><dd>${esc(updated || 'Sin fecha')}</dd></div>
       </dl>
     </div>
@@ -951,28 +920,38 @@ function detailPage(deck, archive) {
   });
 }
 
-function indexPage(decks) {
-  const updated = decks
+function indexPage(entries) {
+  const updatedIso = entries
     .map((entry) => entry.deck.meta && entry.deck.meta.updated)
     .filter(Boolean)
     .sort()
     .pop();
-  const rows = decks.length
-    ? decks
-        .map((entry) => {
+  const updated = updatedIso || null;
+  const totalItems = entries.reduce(
+    (sum, entry) =>
+      sum + (entry.archive.kind === 'markdown' ? entry.archive.sections.length : entry.archive.sources.length),
+    0
+  );
+  const rows = entries.length
+    ? entries
+        .map((entry, index) => {
           const title = deckTitle(entry.deck);
           const count =
+            entry.archive.kind === 'markdown'
+              ? `${entry.archive.sections.length} secciones · ${entry.archive.links || 0} enlaces`
+              : `${entry.archive.sources.length} fuentes`;
+          const countShort =
             entry.archive.kind === 'markdown'
               ? `${entry.archive.sections.length} secciones`
               : `${entry.archive.sources.length} fuentes`;
           const date = formatDate(entry.deck.meta && entry.deck.meta.updated);
           const period = entry.deck.meta && entry.deck.meta.period;
-          return `<li>
+          return `<li data-reveal style="--reveal-delay:${Math.min(index, 6) * 50}ms">
   <a class="archive-row" href="${attr(entry.deck.folder)}/index.html">
     <span class="archive-num">${esc(entry.deck.number)}</span>
     <span class="archive-main">
       <h2>${esc(title)}</h2>
-      <p>${esc(deckStatus(entry.deck))}${period ? ` · ${esc(period)}` : ''}</p>
+      <p>${esc(deckStatus(entry.deck))}${period ? ` · ${esc(period)}` : ''}<span class="archive-mobile-count"> · ${esc(countShort)}</span></p>
     </span>
     <span class="archive-count">${esc(count)}</span>
     <span class="archive-date">${esc(date || 'Sin fecha')}</span>
@@ -988,7 +967,7 @@ function indexPage(decks) {
     description: 'Archivo público de fuentes, períodos y cálculos de las presentaciones de Racionalítico.',
     canonical: `${SITE_URL}/fuentes/`,
     depth: 1,
-    current: 'fuentes',
+    latest: updated,
     body: `<main id="contenido">
   <header class="doc-head">
     <div>
@@ -998,7 +977,8 @@ function indexPage(decks) {
     </div>
     <div class="doc-head-side">
       <dl class="doc-meta">
-        <div><dt>Presentaciones</dt><dd>${decks.length}</dd></div>
+        <div><dt>Presentaciones</dt><dd>${entries.length}</dd></div>
+        <div><dt>Registros</dt><dd>${totalItems}</dd></div>
         <div><dt>Actualizado</dt><dd>${esc(formatDate(updated) || 'Sin fecha')}</dd></div>
       </dl>
     </div>
@@ -1076,11 +1056,13 @@ export function buildSources({ decks, outDir }) {
         : {
             ...common,
             source: 'FUENTES.md',
+            links: archive.links || 0,
             sections: archive.sections.map((section) => ({
               title: section.title,
               heading: section.heading,
               subtitle: section.subtitle,
               anchor: section.anchor,
+              slides: section.slides,
               markdown: section.markdown,
             })),
           };
@@ -1097,6 +1079,7 @@ export function buildSources({ decks, outDir }) {
       {
         href: `fuentes/${deck.folder}/index.html`,
         count: archive.kind === 'markdown' ? archive.sections.length : archive.sources.length,
+        links: archive.kind === 'markdown' ? archive.links || 0 : archive.sources.filter((s) => s.url).length,
         kind: archive.kind,
       },
     ])

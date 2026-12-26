@@ -1528,6 +1528,7 @@ lectura, no una lámina proyectada.
 | `--line` / `--line-strong` | `#26262B` / `#3B3B42` | `#E0DDD4` / `#C9C5BA` | Bordes mínimos |
 | `--accent` | `#E52421` | `#E52421` | Rojo de marca: «dato», círculos en hover |
 | `--accent-text` | `#F04A47` | `#D61F1C` | Iconos y texto pequeño acentuado |
+| `--focus` | `#F04A47` | `#D61F1C` | Outline de foco de teclado (2 px, offset 3 px) |
 | `--header-h` | `74px` | `74px` | Alto real de la barra en escritorio (64 px a ≤760 px) |
 
 Regla de color: el rojo de marca (`#E52421`) es el único acento. `--accent` se
@@ -1552,17 +1553,19 @@ referencia; los `clamp()` solo reducen en móvil y crecen hasta un tope.
 | Tramo | Regla | Medido |
 |---|---|---|
 | Alto del hero | `min-height: 100vh` → `100svh` | alto del viewport |
-| Contenido del hero | `padding-top: calc(--header-h + 32px)`, 48 px abajo | — |
+| Contenido del hero | `padding: calc(--header-h + 32px) 24px 48px` | — |
 | Titular → bajada | `24px` | 24 px |
 | Bajada → método | `clamp(56px, 6vw, 80px)` | 80 px |
-| Hero → about | `clamp(48px, 5.5vw, 72px)` | 72 px |
+| Hero → live | `.lives` `padding-top: clamp(64px, 7vw, 96px)` | 96 px |
+| Live → presentaciones | `.decks` `padding-top: clamp(64px, 7vw, 96px)` | 96 px |
+| Encabezado de sección → contenido | `clamp(22px, 2.8vw, 32px)` | 32 px |
+| Rejilla de decks | `gap: clamp(18px, 2vw, 26px)` | 26 px |
+| Presentaciones → about | `.decks` `padding-bottom: clamp(88px, 9vw, 120px)` | 120 px |
 | Bloques del «about» | `gap: clamp(40px, 5vw, 64px)` | 64 px |
-| About → conceptos | `clamp(88px, 9vw, 120px)` | 120 px |
-| Encabezado de conceptos → rejilla | `clamp(40px, 5vw, 64px)` | 64 px |
-| Conceptos → síntesis | `clamp(48px, 6vw, 80px)` | 80 px |
-| Conceptos → decks | `clamp(96px, 9vw, 128px)` | 128 px |
-| Rejilla de conceptos | `gap: clamp(32px, 4vw, 56px) clamp(32px, 5vw, 72px)` | 56 / 72 px |
-| Rejilla de decks | `gap: clamp(20px, 2.2vw, 30px)` | 30 px |
+| About → conceptos | `.about` `padding-bottom: clamp(56px, 6vw, 80px)` | 80 px |
+| Cierre de conceptos | `padding-bottom: clamp(88px, 8vw, 112px)` | 110 px |
+| Rejilla de conceptos | `gap: clamp(12px, 1.4vw, 18px)` | 18 px |
+| Términos del panel | `gap: 22px clamp(24px, 3vw, 40px)` | 22 / 40 px |
 
 Ningún hueco se escribe a mano fuera de esta tabla. Si un tramo necesita más
 aire, se sube el token del tramo, no un `margin` suelto.
@@ -1579,36 +1582,44 @@ su altura en el flujo y el hero lo cubre con un margen negativo:
 }
 ```
 
-- En el tope de la página el `.header-inner` es **transparente**: el logo y
-  «Ver datos» flotan sobre la banda, sin caja visible. El `<header>` deja 20 px
-  arriba en escritorio y 16 px en móvil para que no quede pegado al borde.
+- En el tope de la página el `.header-inner` es **transparente**: el logo, la
+  navegación y el botón de tema flotan sobre la banda, sin caja visible. El
+  `<header>` deja 20 px arriba en escritorio y 16 px en móvil para que no quede
+  pegado al borde.
 - Al bajar (`scrollY > 8`) el header recibe `.is-scrolled` y se convierte en
-  píldora: ancho **80 %** con tope de **850 px** (84 % a ≤360 px, 94 % a
-  ≤340 px), fondo `color-mix(in srgb, var(--bg) 58%, transparent)` y
+  píldora: ancho **80 %** con tope de **850 px** (92 % a ≤380 px), fondo
+  `color-mix(in srgb, var(--bg) 68%, transparent)`, borde
+  `color-mix(in srgb, var(--line) 82%, transparent)` y
   `backdrop-filter: blur(18px) saturate(140%)`; el logo baja a `.94`. **Sin
   sombra y sin rojo**: la barra es casi transparente y deja leer el contenido
   que pasa por debajo. La transición dura 400 ms para el ancho y 300 ms para
   el fondo, con `cubic-bezier(.22, 1, .36, 1)`.
 - Logo y navegación conservan los colores del tema en ambos estados. Con
   scroll no se fuerza blanco: en oscuro se ve `logo-white.png` y en claro
-  `logo-black.png`; «Ver datos» mantiene su fondo translúcido de `--text` al
-  8 %.
+  `logo-black.png`.
 - Ancho máximo en reposo **1080 px**, radio **12 px**, padding `10px 18px` en
-  escritorio y `8px 16px` en móvil. No ocupa todo el ancho y no lleva línea
+  escritorio y `8px 14px` en móvil. No ocupa todo el ancho y no lleva línea
   inferior.
-- La navegación es un botón de acción, «Ver datos», sin borde: fondo
-  `color-mix(in srgb, var(--text) 8%, transparent)`, radio 8 px y padding
-  `10px 18px`. El texto va en `--text`, no en `--muted`. En móvil el padding
-  baja a `9px 14px` (`9px 12px` a ≤400 px); a ≤400 px el `gap` del header se
-  reduce a 8 px para que el botón nunca parta el texto.
-- **Hover:** el botón parte de `color-mix(in srgb, var(--text) 8%,
-  transparent)` y al pasar el mouse se llena de `--accent` con texto blanco,
-  con o sin scroll. El foco de teclado usa el outline global de 2 px en
-  `--focus`.
+- La navegación es una lista de enlaces, no un botón único:
+  **Presentaciones** (`#decks` en el home), **Lives** (`#lives`) y **Fuentes**
+  (`fuentes/index.html`). Cada enlace tiene padding `9px 12px`, radio 8 px,
+  texto `.84rem` en `--muted` y `line-height: 1`; en hover se aclara a `--text`
+  con fondo `color-mix(text 7%)`. El enlace de la página activa usa
+  `aria-current` y una línea inferior roja de 2 px que entra con `navLine`.
+  A ≤560 px «Presentaciones» se acorta a «Decks».
+- El botón de tema es un círculo de **34 px** (32 px en móvil) con borde
+  `--line`, icono sol/luna de 15 px en `--muted` y giro leve en hover. Cambia
+  `html[data-theme]` y guarda la preferencia en `localStorage`
+  (`racionalitico-theme`); el `aria-label` alterna «Cambiar a tema claro» y
+  «Cambiar a tema oscuro». El script de cabecera aplica el tema guardado antes
+  de pintar para evitar destello.
 - El wordmark usa los PNG canónicos `logo-white.png` y `logo-black.png`. La
   «I» antes de «CO» vive en el asset: no se simula con CSS ni se sustituye por
   texto. Si se cambia el wordmark, se corrige el PNG y se reconstruye.
-- El ancla usa `scroll-padding-top: 84px` para que la barra no corte el destino.
+- El foco de teclado usa el outline global de 2 px en `--focus`; hay un enlace
+  «Saltar al contenido» visible solo al enfocar.
+- `scroll-padding-top: 92px` y `scroll-behavior: smooth` (auto con movimiento
+  reducido) para que la barra no corte el destino del ancla.
 
 ### 14.4 Hero
 
@@ -1690,42 +1701,104 @@ términos. Sin ejemplos y sin copy introductorio: solo definición y función.
 
 ### 14.7 Tarjetas de deck
 
-- Sin encabezados de grupo: todas las tarjetas viven en una sola rejilla de
-  **tres columnas** (2 a ≤1000 px, 1 a ≤680 px). La primera es destacada y va a
-  ancho completo. El estado sigue visible en cada miniatura; no se resume
-  arriba.
-- La tarjeta no lleva borde ni flecha. Fondo `--surface`, radio 14 px y 8 px de
-  margen interior para que el color se vea aunque la miniatura sea negra.
-- Sobre la miniatura solo van el número y el estado, en una franja con degradado
-  oscuro. Nada de títulos visibles ni contadores agregados.
-- El título se conserva oculto (`<h3 class="sr-only">`), en el `alt` y en el
-  JSON-LD `ItemList`; la fecha solo aparece si hay emisión publicada o prevista.
-- Las miniaturas se cargan sin `loading="lazy"` (92 KB en total): el catálogo
-  completo entra en la primera visita y no hay saltos al bajar. La destacada
-  usa `fetchpriority="high"`.
-- Hover: `--surface-2` y un zoom de 1.02 en la miniatura. Sin sombra ni borde.
+- Los decks publicados o en estado `ready` forman la fila destacada
+  (`.deck-feature`): una tarjeta a ancho completo con miniatura a la izquierda
+  y texto a la derecha (`minmax(0, 1.35fr) minmax(300px, .85fr)`). Los decks en
+  revisión o borrador viven debajo en una rejilla de **tres columnas** (2 a
+  ≤1000 px, 1 a ≤680 px) con `gap: clamp(18px, 2vw, 26px)`.
+- La tarjeta tiene fondo `--surface`, borde mínimo `1px solid var(--line)`,
+  radio 16 px y `overflow: hidden`. El sistema no usa sombras: el relieve lo
+  dan el borde, el cambio a `--surface-2` y un desplazamiento de −4 px en
+  hover.
+- Sobre la miniatura va una franja superior con degradado oscuro que contiene
+  el número (`001`) en mono y una píldora de estado translúcida con blur
+  (`Emitido`, `Listo`, `En revisión`, `Borrador`). El estado publicado/ready usa
+  punto rojo; el resto, un punto neutro.
+- Debajo de la miniatura, el cuerpo muestra en orden: metadatos
+  (`período · N láminas`), título visible en `<h3>` (enlazado, `.1.08rem` en
+  tarjeta normal; `clamp(1.6rem, 2.6vw, 2.3rem)` en la destacada), resumen en
+  `--muted` (3 líneas en tarjeta, 4 en la destacada) y pie con la fecha
+  localizada (`Emitido 23 dic 2026`, `Emisión prevista …` o `Actualizado …`)
+  más los enlaces `Ver live` (si hay `meta.emission.published` con URL) y
+  `Fuentes · N`. Los enlaces no se recortan: el pie usa `flex-wrap`.
+- La fecha se escribe en es-DO corto (`23 dic 2026`), nunca en ISO. El estado
+  no se resume en un contador superior: cada tarjeta lleva el suyo.
+- Las miniaturas se cargan sin `loading="lazy"` (92 KB en total) para que el
+  catálogo completo esté disponible en la primera visita y en capturas de
+  página completa. La destacada usa `fetchpriority="high"`.
+- Hover: `--surface-2`, borde `--line-strong`, elevación de 4 px y zoom de
+  1.035 en la miniatura. El título enlazado pasa a `--accent-text`.
+- Un deck en borrador sin HTML construido no aparece en el índice; el 000 de
+  sistema tampoco se publica.
 
-### 14.8 Pie
+### 14.8 Último live
 
-- Fondo `--header`, sin línea superior. Frase de cierre a la izquierda; GitHub,
-  tema y fecha/copyright a la derecha.
-- En móvil se apila a la izquierda y conserva el mismo orden.
+La sección `#lives` se genera sola a partir de `deck.json → meta.emission`:
+solo entran los decks con `published` y `url`. Se ordena por fecha descendente
+y muestra el más reciente como pieza principal; si hay más, van como lista de
+enlaces debajo.
 
-### 14.9 Reglas del índice
+- El video se reconoce por la URL (`youtube.com/live/<id>`, `watch?v=<id>`,
+  `youtu.be/<id>` o `embed/<id>`). La portada local vive en
+  `assets/lives/<videoId>.webp` (versionada, con su procedencia en
+  `assets/lives/README.md`); si falta, se usa la miniatura remota de YouTube.
+- La pieza principal es una tarjeta de dos columnas
+  (`minmax(0, 1.35fr) minmax(300px, .85fr)`): a la izquierda el medio 16:9 y a
+  la derecha la fecha (`Emitido …`), el deck, el título del video
+  (`meta.emission.title` o el título del deck), el resumen y dos acciones:
+  **Abrir presentación** (primaria) y **Ver en YouTube**. El encabezado enlaza
+  al canal.
+- **Sin carga externa hasta que el usuario pulsa play.** La portada es un
+  `<button class="live-play">` con icono de reproducción; al hacer clic se
+  inyecta un `<iframe>` de `youtube-nocookie.com` con `autoplay=1&rel=0` y se
+  enfoca. El título del video va en `aria-label`, `title` del iframe y
+  `VideoObject` del JSON-LD.
+- Sobre la portada: insignia de plataforma (`YouTube`) con punto rojo y pulso
+  suave (`softPulse`), y botón circular de play en el centro. Hover: la
+  portada hace un zoom lento de 1.035 y el botón de play crece y se invierte a
+  `--accent`. El degradado inferior no tapa la portada.
+- Micro-animaciones del sitio: `heroGlow` muy lento en el resplandor del hero,
+  `riseIn` en titular/bajada y en la cabecera de fuentes, y entrada con
+  `[data-reveal]` + `IntersectionObserver` para tarjetas, filas del archivo y
+  bloques del about (retardo escalonado por `--reveal-delay`). Todas usan
+  `cubic-bezier(.22, 1, .36, 1)`; nada rebota ni llaman la atención sin
+  scroll.
+- Con `prefers-reduced-motion: reduce` se apagan `heroGlow`, `softPulse`,
+  `riseIn`, la entrada por reveal, los desplazamientos en hover y el zoom de
+  las miniaturas. El sitio queda quieto y completo.
 
-1. Una sección, una idea. El hero no compite con el about, los conceptos ni los
-   decks.
+### 14.9 Pie
+
+- Fondo `--header`, sin línea superior. Frase de cierre a la izquierda; enlaces
+  Presentaciones, Fuentes y GitHub más fecha localizada y licencia CC
+  BY-NC-SA 4.0 a la derecha.
+- La fecha del pie sale de la emisión publicada más reciente o del `updated`
+  más nuevo, formateada en es-DO corto.
+- En móvil se apila a la izquierda y conserva el mismo orden. La misma pieza
+  (`siteFooter`) se reutiliza en el índice y en el archivo de fuentes.
+
+### 14.10 Reglas del índice
+
+1. Una sección, una idea. El hero no compite con el live, los decks, el about
+   ni los conceptos.
 2. Sin líneas decorativas: la jerarquía es tamaño, peso, color y espacio.
 3. El rojo es énfasis, no superficie: solo «dato», iconos, números de concepto,
-   círculos en hover y el punto de estado. La barra con scroll es la única
-   superficie roja, y va translúcida y sin resplandor.
-4. Nada de microcopy de relleno ni contadores resumen.
-5. El título del deck no se muestra, pero el SEO y la accesibilidad se cubren
-   con `sr-only`, `alt`, `aria-label` y JSON-LD.
+   círculos en hover, puntos de estado y el botón primario. No se tiñen
+   bloques grandes.
+4. Nada de microcopy de relleno ni contadores resumen. Cada sección tiene un
+   solo encabezado y, si aporta, un enlace de acción a la derecha.
+5. El título del deck es visible en la tarjeta y se conserva en el `alt`, el
+   `aria-label` y el JSON-LD `ItemList`. El estado se lee en la píldora de la
+   miniatura.
 6. El enlace «← INICIO» de los decks apunta a `../../index.html`, para que
    funcione igual en producción y en local.
-7. `prefers-reduced-motion` deja el sitio quieto: sin `riseIn`, sin transición
-   de la barra y sin hover animado.
+7. `prefers-reduced-motion` deja el sitio quieto: sin `heroGlow`, sin `riseIn`,
+   sin reveal, sin pulso, sin transición de la barra y sin hover animado.
+8. La sección de live no se muestra si no hay ninguna emisión publicada con
+   URL; no se deja un bloque vacío.
+9. El índice y el archivo de fuentes comparten tokens, cabecera, pie y scripts
+   en `scripts/lib/site-ui.mjs`. Si cambia la marca o la navegación, se cambia
+   allí y se reconstruyen ambos.
 
 ## 15. Lectura móvil del deck
 

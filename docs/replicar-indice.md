@@ -8,7 +8,7 @@ nada:
 
 | Pieza | Qué aporta | ¿Obligatoria? |
 |---|---|---|
-| Índice | Catálogo, hero, método, conceptos y tarjetas | Sí |
+| Índice | Catálogo, hero, método, live, tarjetas y conceptos | Sí |
 | Generador de decks | `deck.json` → HTML único, guion y validaciones | Si habrá varios decks |
 | Archivo de fuentes | `/fuentes/` público, JSON y anclas por lámina | Opcional |
 | Lectura móvil | El deck se lee en teléfono, sin encoger la letra | Incluida en el shell |
@@ -27,6 +27,7 @@ index.html                      # public/index.html renombrado
 assets/brand/logo-white.png
 assets/brand/logo-black.png
 assets/thumbs/*.webp            # solo si vas a reutilizar las tarjetas
+assets/lives/*.webp             # solo si vas a reutilizar la sección de lives
 ```
 
 ### Qué cambiar
@@ -56,18 +57,27 @@ assets/thumbs/*.webp            # solo si vas a reutilizar las tarjetas
    proyecto no necesita la sección, elimínala entera; no dejes el encabezado
    solo. No añadas copy introductorio, ejemplos ni iconos: el esquema es
    número, definición y función.
-6. **Navegación.** El enlace dice «Ver datos», apunta a `#decks` y es un botón
-   de fondo translúcido, sin borde, con padding `10px 18px`; en hover sin
-   scroll se llena de rojo y el foco de teclado es visible. Si el destino usa
-   otra etiqueta, mantén el fondo y el padding para que se lea como acción.
+6. **Navegación.** La barra lleva enlaces a Presentaciones, Lives y Fuentes,
+   más el botón circular de tema. El enlace activo usa `aria-current` y una
+   línea inferior roja; al hacer scroll la barra se convierte en píldora
+   translúcida con blur. En móvil «Presentaciones» se acorta a «Decks».
 7. **Tarjetas.** Cada tarjeta enlaza a una URL propia. Cambia el `href`, el
-   número, el estado, el `alt` de la miniatura y el `<h3 class="sr-only">`. No
-   repongas encabezados de grupo ni contadores.
-8. **Pie.** El enlace a GitHub y la frase de cierre. La fecha se escribe a mano
-   en el HTML copiado.
-9. **Metadatos.** `<title>`, `meta description`, `canonical`, Open Graph y el
-   JSON-LD `ItemList` con las URLs y los títulos reales.
-10. **Clave del tema.** `localStorage.getItem('racionalitico-theme')` y
+   número, el estado, el `alt`, el `<h3>` visible (título y resumen), la fecha
+   del pie y los enlaces «Ver live» y «Fuentes · N». No repongas encabezados
+   de grupo ni contadores resumen.
+8. **Último live.** La sección `#lives` se arma desde las emisiones publicadas
+   con URL (`meta.emission.published` + `meta.emission.url`). Usa una portada
+   local en `assets/lives/<videoId>.webp` y un botón de play que inyecta el
+   iframe de `youtube-nocookie.com` solo al pulsar. Si el destino no tiene
+   videos, elimina la sección, el enlace «Lives» de la barra y el bloque
+   `VideoObject` del JSON-LD; no dejes un bloque vacío.
+9. **Pie.** Enlaces Presentaciones, Fuentes y GitHub, frase de cierre, fecha
+   localizada (`23 dic 2026`, no ISO) y licencia. La fecha se escribe a mano en
+   el HTML copiado.
+10. **Metadatos.** `<title>`, `meta description`, `canonical`, Open Graph, el
+    JSON-LD `ItemList` y un `VideoObject` por live con `name`, `description`,
+    `thumbnailUrl`, `uploadDate`, `embedUrl` y `url`.
+11. **Clave del tema.** `localStorage.getItem('racionalitico-theme')` y
     `setItem`. Cámbiala a `<proyecto>-theme` para no mezclar preferencias si los
     dos sitios comparten dominio.
 
@@ -89,11 +99,12 @@ package.json                                  # scripts site:build, deck:all, �
 .opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs
 .opencode/skills/dd-presentation-racionalitico/scripts/build-deck.mjs
 .opencode/skills/dd-presentation-racionalitico/scripts/check-deck.mjs
-.opencode/skills/dd-presentation-racionalitico/scripts/lib/     # dependencias
+.opencode/skills/dd-presentation-racionalitico/scripts/lib/     # dependencias (site-ui, sources, util…)
 .opencode/skills/dd-presentation-racionalitico/references/      # sistema visual
 decks/<número>-<slug>/deck.json               # uno por deck
 assets/brand/
 assets/thumbs/
+assets/lives/                                 # portadas de lives (opcional)
 ```
 
 El shell canónico (CSS y JS de las láminas) se lee de
@@ -103,19 +114,26 @@ no conserva ese nombre, ajusta `canonicalPath()` en `lib/util.mjs`. No copies
 
 ### Qué cambiar
 
-1. `siteUrl` en `build-site.mjs` y `SITE_URL` en `lib/sources.mjs` (hoy
-   `https://racionalitico.daurydicaprio.com`).
+1. `SITE_URL`, `GITHUB_URL` y `YOUTUBE_URL` en `lib/site-ui.mjs` (hoy
+   `https://racionalitico.daurydicaprio.com`). `lib/sources.mjs` importa
+   `SITE_URL` desde ahí; no lo dupliques.
 2. El enlace de GitHub del pie.
 3. Los tokens `--accent`, `--accent-text`, `--nav-red`, `--hero`, `--hero-glow`,
-   `--bg`, `--header` y `--header-h` del bloque `<style>`.
+   `--bg`, `--header` y `--header-h` de `BASE_CSS` en `lib/site-ui.mjs`.
 4. Los textos fijos del hero, el método, el «about», la sección de conceptos y
    el pie.
-5. Las rutas de los decks: `build-site.mjs` espera `decks/`, `deck.json` y
-   `assets/thumbs/`. Si el destino usa otra estructura, ajusta el lector de
-   decks antes de generar. Las miniaturas se cargan sin `loading="lazy"` porque
-   el catálogo completo pesa ~92 KB; si el destino crece, vuelve a activar la
-   carga diferida solo cuando el peso lo justifique.
-6. La clave de tema en el `<script>` y el JSON-LD.
+5. Las rutas de los decks: `build-site.mjs` espera `decks/`, `deck.json`,
+   `assets/thumbs/` y, si hay emisiones, `assets/lives/`. Si el destino usa otra
+   estructura, ajusta el lector de decks antes de generar. Las miniaturas se
+   cargan sin `loading="lazy"` porque el catálogo completo pesa ~92 KB; si el
+   destino crece, vuelve a activar la carga diferida solo cuando el peso lo
+   justifique.
+6. La sección `#lives`: depende de `meta.emission` publicado con URL. Si el
+   destino no tiene lives, elimina la sección, el enlace de navegación y el
+   `VideoObject` del JSON-LD.
+7. La clave de tema en el `<script>`, el `aria-label` del botón y el JSON-LD.
+8. El estilo y el script del índice y del archivo comparten
+   `lib/site-ui.mjs`; el archivo de fuentes añade su propio CSS documental.
 
 ### Verificación
 
@@ -133,17 +151,24 @@ Abre `public/index.html` y comprueba:
 - [ ] Al hacer scroll la barra se reduce a ~80 % y se vuelve casi
       transparente con blur, **sin rojo y sin resplandor**; logo y navegación
       conservan los colores del tema.
-- [ ] Sin scroll, «Ver datos» se llena de rojo al pasar el mouse y muestra foco
-      de teclado; a 320 px el texto no se parte.
+- [ ] La barra muestra Presentaciones, Lives, Fuentes y el botón de tema; el
+      enlace activo lleva línea roja y el botón cambia claro/oscuro y recuerda
+      la preferencia.
 - [ ] El círculo del método crece e invierte a rojo con el mouse y con teclado;
       el título no cambia de color.
 - [ ] «dato» es lo único en rojo del titular.
+- [ ] La sección «Último live» muestra portada local, fecha, deck, título y dos
+      acciones; el botón de play no carga YouTube hasta el clic; sin emisiones
+      la sección no aparece.
+- [ ] Las tarjetas muestran número, estado, período, láminas, título visible,
+      resumen, fecha localizada y enlaces al deck, al live y a fuentes.
 - [ ] La sección «Pensamiento crítico» muestra el título centrado y 4 tarjetas
       con número, definición y papel, más un panel sin encabezado con 6
       términos, sin copy introductorio, iconos ni ejemplos.
-- [ ] A 1366×768, 1920×1080 y 390 px no hay overflow ni texto bajo 12 px.
+- [ ] A 1366×768, 1920×1080 y 390 px no hay overflow ni texto funcional bajo
+      12 px.
 - [ ] Claro y oscuro conservan contraste.
-- [ ] `prefers-reduced-motion` deja todo quieto.
+- [ ] `prefers-reduced-motion` deja todo quieto (hero, reveal, pulso, hover).
 - [ ] Cada tarjeta abre su deck y «← INICIO» vuelve a `../../index.html`.
 - [ ] Si el destino activa fuentes, cada tarjeta con fuentes muestra
       «Fuentes · N» en el pie y el enlace abre
@@ -176,8 +201,8 @@ public/fuentes/<carpeta>.json             # datos para futuras integraciones
 
 Además, `build-site.mjs` añade:
 
-- «Fuentes · N» en el pie de cada tarjeta del índice; no hay botón global de
-  fuentes en la barra ni en el pie del home;
+- «Fuentes · N» en el pie de cada tarjeta del índice, además del enlace
+  «Fuentes» en la barra y en el pie del home;
 - «VER FUENTES» en el topbar de cada deck, al lado de «ATAJOS»;
 - «Ver el archivo de fuentes» en la lámina de cierre de los decks generados;
 - enlace al archivo en el cierre del deck canónico.
@@ -188,18 +213,28 @@ un directorio sin archivo no se resuelve.
 
 ### Diseño del archivo
 
+- Comparte tokens, cabecera, pie, botón de tema y animaciones con el home a
+  través de `lib/site-ui.mjs`; su CSS documental vive en `lib/sources.mjs`.
 - Ancho máximo de 1320 px: cabecera documental, columna de contenido y un
   índice lateral de 264 px.
 - El índice lateral es sticky y resalta la sección activa al hacer scroll
   (`aria-current="location"`). En móvil se convierte en un `<details>`
   colapsado para no empujar el contenido.
-- Cada sección de `FUENTES.md` muestra su número, título, organismo y los chips
-  «Lámina N» antes del cuerpo. Las tablas se envuelven en un contenedor con
-  scroll horizontal.
+- Cada sección de `FUENTES.md` muestra su número, título, organismo (también
+  en el índice lateral) y los chips «Lámina N» antes del cuerpo. Las tablas se
+  envuelven en un contenedor con scroll horizontal; en móvil la tabla se
+  ajusta al ancho con texto más compacto.
 - Los decks con `sources[]` se leen como bibliografía anotada: número, órgano,
-  título, enlace, campos, fórmula, notas y chips.
-- El home conserva «Fuentes · N» por tarjeta; la fecha del pie usa la emisión
-  publicada, la emisión prevista o, si no hay ninguna, `Actualizado <fecha>`.
+  título, enlace, campos, fórmula, notas y chips. Si hay más de una
+  organización, aparece un filtro por organismo en chips que oculta las fichas
+  y sus entradas del índice.
+- El índice de fuentes separa las etiquetas: los decks con `sources[]` cuentan
+  «N fuentes»; el deck canónico con `FUENTES.md` muestra «N secciones ·
+  M enlaces» y su detalle declara ambos totales.
+- El home conserva «Fuentes · N» por tarjeta (con el total de enlaces en el
+  `aria-label` cuando es `FUENTES.md`); la fecha usa la emisión publicada, la
+  emisión prevista o, si no hay ninguna, `Actualizado <fecha>`, siempre en
+  es-DO corto.
 
 ### Cómo se enlaza una fuente con una lámina
 
@@ -242,11 +277,13 @@ revisión.
 ### Qué cambiar en el destino
 
 1. El dominio si el sitio no es `racionalitico.daurydicaprio.com`; aparece en
-   `siteUrl` (`build-site.mjs`), `SITE_URL` (`lib/sources.mjs`) y el JSON-LD.
+   `SITE_URL` (`lib/site-ui.mjs`), que importan tanto `build-site.mjs` como
+   `lib/sources.mjs`, y en el JSON-LD.
 2. Los textos fijos del archivo («El respaldo documental de cada
-   presentación», «Archivo de fuentes», pie).
-3. La paleta y los logos del módulo, que viven en `PAGE_CSS` dentro de
-   `lib/sources.mjs`.
+   presentación», «Archivo de fuentes», pie compartido).
+3. La paleta, los logos y el chrome salen de `BASE_CSS`, `siteHeader` y
+   `siteFooter` en `lib/site-ui.mjs`. En `PAGE_CSS` de `lib/sources.mjs` solo
+   vive la composición documental (cabecera, TOC, fichas, filtro).
 4. Si el destino no usa `FUENTES.md`, deja solo `sources[]` y elimina el parser
    Markdown; el resto del módulo sigue igual.
 
@@ -256,6 +293,10 @@ revisión.
       `/<carpeta>/index.html`.
 - [ ] El detalle muestra organización, título, período, corte, acceso, unidad,
       geografía, confianza, fórmula y notas cuando existan.
+- [ ] Si hay varias organizaciones, el filtro muestra el conteo por organismo,
+      oculta fichas del índice lateral y «Todas» restaura la lista.
+- [ ] La fecha del pie y de las filas está en es-DO corto y el botón de tema
+      funciona también en el archivo.
 - [ ] Las tablas de `FUENTES.md` se renderizan y hacen scroll sin romper el
       ancho de la página.
 - [ ] Los enlaces externos abren el documento original y los `<https://…>` se
@@ -272,8 +313,8 @@ revisión.
       enlace.
 - [ ] Todos los enlaces internos terminan en `index.html` y funcionan con
       `file://`.
-- [ ] El home no muestra un botón global de fuentes; cada tarjeta conserva el
-      suyo y la fecha.
+- [ ] El home enlaza al archivo desde la barra y el pie, y cada tarjeta
+      conserva «Fuentes · N» y su fecha.
 
 ## Módulo incluido — Lectura móvil
 
@@ -329,7 +370,7 @@ decks que no copiaste.
 
 ## Qué no se replica
 
-- Los decks 000–007 y sus fuentes.
+- Los decks 000–008 y sus fuentes.
 - Los datos de `data/raw/`.
 - Las decisiones de estilo: si el proyecto destino cambia de paleta, actualiza
   su propio sistema de diseño; no heredes el rojo de Racionalítico por
@@ -341,8 +382,8 @@ Conviene hacerlo en una **sesión nueva dentro del proyecto destino**. Esa
 sesión debe leer:
 
 1. Este repositorio, en particular
-   `.opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs`
-   (implementación) y
+   `.opencode/skills/dd-presentation-racionalitico/scripts/build-site.mjs` y
+   `scripts/lib/site-ui.mjs` (implementación y chrome compartido) y
    `.opencode/skills/dd-presentation-racionalitico/references/design-system.md`
    §14 (tokens, escala y comportamiento).
 2. Esta guía.
