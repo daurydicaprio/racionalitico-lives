@@ -436,6 +436,14 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     sobra, se mueve al footnote y se borra del área visible. Esta regla es
     recurrente: ante la duda, quita la letra pequeña y comprueba si la lámina
     sigue entendiéndose.
+41. **Lo observado, lo anunciado y lo proyectado no se mezclan.** Cuando una
+    cifra de cierre no está ejecutada, etiqueta cada tramo: observado (con
+    fecha de corte), anunciado (semanas, decretos o leyes aprobadas) y
+    proyección (fuente y fecha). Si una suma combina partidas con distinto
+    corte, fuente o perímetro —cierre estimado de electricidad más proyección
+    de combustibles, por ejemplo—, dilo en la bajada y en el footnote; no lo
+    presentes como una sola ejecución contable. Al retirar una lámina, retira o
+    marca como retirado su CSV o su nota para no dejar cifras huérfanas.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 

@@ -5,7 +5,7 @@ reconstruir cualquier número.
 
 ## Estructura
 
-- `raw/` — originales pesados (PDF, XLSX, capturas). **Ignorado por git.**
+- `raw/` — originales pesados (PDF, HTML, capturas). **Ignorado por git.**
 - `processed/` — CSV y derivados que sí se versionan.
 - `notes/` — fórmulas, verificación y límites de los cálculos.
 
@@ -13,18 +13,50 @@ reconstruir cualquier número.
 
 | Archivo | Qué es | Fuente | Corte / período | Confianza | Láminas | SHA-256 |
 |---|---|---|---|---|---|---|
-| `processed/serie-anual-2019-2026.csv` | Gasolina regular, WTI, tipo de cambio, spot Gulf Coast, costo del producto, participación y prima refinada | MICM, EIA, BCRD | 2019–2026 | A/B | 7–12 | `c5b4eaf3…` |
-| `processed/serie-mundial-2017-2026.csv` | WTI, gasolina refinada por barril equivalente, prima del producto y tipo de cambio | EIA, BCRD | 2017–2026 | A | 10–12 | `7fda4dbd…` |
-| `processed/serie-mensual-2026.csv` | WTI y gasolina refinada del Golfo, mes a mes | EIA | ene–oct 2026 | A | 13–14 | `53d66e1a…` |
-| `processed/precios-locales-2026.csv` | Precios oficiales de Premium y Regular al inicio de 2026, semana 28 nov–4 dic y diciembre congelado | MICM | 2026 | A | 15–16 | `07231c18…` |
-| `processed/premium-mensual-2026.csv` | Serie mensual de Premium usada en la lámina 20; diciembre oficial congelado y cierres reconstruidos de la serie semanal | MICM + estimación propia | ene–dic 2026 | B/C | 20 | `97cc35a8…` |
-| `processed/consumo-mensual-2026.csv` | Galones mensuales de hidrocarburos gravados; nov–dic proyectados | DGII | ene–oct observado; nov–dic proyección | A/B | 20 | `eb9fca6a…` |
-| `processed/obras-equivalentes.csv` | Costo de cada obra y veces que el subsidio cabe en ella | Cálculo propio sobre costos públicos | 2026 | B | 27–28 | `d81d9abe…` |
-| `notes/notas-serie-anual.md` | Fórmulas, verificación y límites de los cálculos anuales | — | — | — | — | — |
-| `notes/refidomsa-ampliacion.md` | Capacidad, consumo, costo y tiempo de ampliación de Refidomsa | — | — | — | — | — |
+| `processed/serie-anual-2019-2026.csv` | Gasolina regular y Premium, WTI, tipo de cambio, spot Gulf Coast, costo del producto, participación y prima refinada | MICM, EIA, BCRD | 2019–2026 | A/B | 8, 10, 12, 16 | `c5b4eaf3…` |
+| `processed/serie-mundial-2017-2026.csv` | WTI, gasolina refinada por barril equivalente, prima del producto y tipo de cambio | EIA, BCRD | 2017–2026 | A | 13, 16 | `7fda4dbd…` |
+| `processed/serie-mensual-2026.csv` | WTI y gasolina refinada del Golfo, mes a mes | EIA | ene–oct 2026 | A | 8, 13 | `53d66e1a…` |
+| `processed/precios-locales-2026.csv` | Precios oficiales de Premium y Regular al inicio de 2026, semana 28 nov–4 dic y semana 26 dic–1 ene 2027 | MICM | 2026 | A | 8, 9, 12, 14–16, 19 | `edbd20fd…` |
+| `processed/premium-mensual-2026.csv` | Serie mensual de Premium y apoyo estimado por galón; diciembre oficial congelado y cierres reconstruidos de la serie semanal | MICM + estimación propia | ene–dic 2026 | B/C | 15 | `97cc35a8…` |
+| `processed/consumo-mensual-2026.csv` | Galones mensuales de hidrocarburos gravados; nov–dic proyectados | DGII | ene–oct observado; nov–dic proyección | A/B | 15 | `eb9fca6a…` |
+| `processed/subsidio-mensual-2026.csv` | Asignación mensual del subsidio a combustibles (todos los combustibles) y cierre observado+anunciado | MICM + cálculo propio | ene–dic 2026 | B | 15, 21, 22 | `1cb2c5a1…` |
+| `processed/subsidio-combinado-2026.csv` | Electricidad (cierre estimado) + combustibles (proyección de cierre) | Digepres vía Diario Libre; MICM vía Acento | 2026 | B | 20, 22, 23, 25 | `f8a3f64b…` |
+| `processed/costo-oportunidad-2026.csv` | Subsidio combinado frente a presupuestos aprobados 2026 de MINERD, Salud y MOPC | PGE 2027, Tabla 40 (Ley 99-25) | 2026 aprobado | A/B | 23 | `74e07665…` |
+| `processed/chile-combustibles-2026-2028.csv` | Efecto fiscal estimado del paquete chileno (MEPCO + Ley 21.857) | Dipres, Informe Financiero Sustitutivo | 2026–2028 | A | 24 | `ebf09be7…` |
+| `processed/macro-2026.csv` | Crecimiento, déficit y deuda SPNF para el balance de plazo | BCRD, Ley 99-26, DGCP | nov 2026 / 2026 | A | 25 | `be3ee370…` |
+| `notes/notas-serie-anual.md` | Fórmulas, verificación y límites de las series, subsidio y costo de oportunidad | — | — | — | — | `d5275f11…` |
+| `notes/subsidio-y-chile-2026.md` | Resumen metodológico de las láminas 20–25 | — | — | — | — | `de0f9ed9…` |
+| `notes/refidomsa-ampliacion.md` | Capacidad, consumo y participación de Refidomsa (solo lámina 11) | — | — | — | — | `1a2880c0…` |
 | `processed/gobiernos-2000-2026-aportada.csv` | Comparativa por gobierno y mandato: WTI y USGC nominales y reales, picos mensuales | Material aportado en sesión (EIA, BLS) | 2000–2026 | D | — (exploratorio) | `3b16823d…` |
 | `processed/serie-anual-2000-2026-aportada.csv` | Serie anual 2000–2026 de WTI, USGC y precio en bomba RD nominal y real | Material aportado en sesión (EIA, BLS, MICM, BCRD) | 2000–2026 | D | — (exploratorio) | `83b12fbc…` |
 | `notes/serie-2000-2026-aportada.md` | Texto original y notas metodológicas de la serie ampliada aportada por el usuario | Material aportado en sesión | 2000–2026 | D | — (exploratorio) | `12f7cd15…` |
+
+## Originales descargados (`raw/`, ignorado por git)
+
+| Archivo | Qué es | URL | SHA-256 |
+|---|---|---|---|
+| `PGE-2027-informe-explicativo.pdf` | Informe explicativo del Proyecto de Ley de PGE 2027 (Tablas 40 y 59) | `https://digepres.gob.do/wp-content/uploads/2026/12/2.1-Informe-Explicativo-Ley-103-26-PGE-2027-VF-1.pdf` | `e78c97e9…` |
+| `Chile-Dipres-21857-2026.pdf` | Informe Financiero Sustitutivo del proyecto de Ley 21.857 (Chile) | `http://www.dipres.gob.cl/604/articles-437459_doc_pdf.pdf` | `a993e651…` |
+| `Chile-CNE-MEPCO-2026-12-24.pdf` | Informe MEPCO, Decreto Exento 314 | `https://www.cne.cl/wp-content/uploads/2026/12/2026_12_24_MEPCO.pdf` | `62d01db0…` |
+
+También se guardan localmente, sin versionar, las capturas HTML de Diario Libre
+(7, 18 y 24 dic 2026), Acento (19 nov 2026), BCRD (nov 2026) y el texto del
+informe MEPCO del 24 dic 2026.
+
+## Notas de la edición diciembre 2026
+
+- La cuenta de combustibles separa **observado+anunciado** (~RD$48,323M) de la
+  **proyección de cierre** (~RD$50,000M). El cuadro mensual de diciembre usa
+  1,655 derivado al 18 dic + 231.7 anunciado + 291.0 anunciado = 2,178*.
+- La electricidad usa un **cierre estimado** de RD$121,501.5M (Digepres vía
+  prensa); el presupuesto inicial 2026 era RD$92,475.8M (Ley 99-25).
+- La comparación con Chile es solo de combustibles y de instrumento; las cifras
+  de Dipres son estimaciones, no ejecución.
+- Se retiró la equivalencia con obras y se eliminó `obras-equivalentes.csv`
+  para no dejar cifras atadas al acumulado anterior de RD$46,145M.
+- Los presupuestos de MINERD, Salud y MOPC son **aprobados** (Ley 99-25; PGE
+  2027, Tabla 40), no ejecutados.
+- La serie ampliada 2000–2026 sigue fuera de las láminas publicadas.
 
 ## Nota sobre la serie ampliada 2000–2026
 
@@ -37,7 +69,7 @@ corte y acceso y pasar la revisión de `sources:audit`.
 ## Reglas
 
 - No edites los originales: documenta la transformación en `notes/`.
-- Los PDFs y XLSX no se versionan; se recuperan por URL y hash.
+- Los PDFs, XLSX y HTML pesados no se versionan; se recuperan por URL y hash.
 - Toda cifra publicada debe estar en `FUENTES.md` y, si aplica, aquí.
 - La tabla mensual se declara con `type: "monthly"`; ver
   `.opencode/skills/dd-presentation-racionalitico/references/monthly-subsidy.md`.

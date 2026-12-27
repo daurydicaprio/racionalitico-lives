@@ -1,0 +1,5 @@
+rubro,monto_rd_m,tipo,ratio_subsidio_pct,fuente,nota
+Subsidio combinado 2026,171501.5,"cierre estimado + proyección",100.0,"DIGEPRES-PRES-2026; DL-ELECTRICO-2026; ACENTO-COMBUSTIBLES-2026","Numerador: 121,501.5 de electricidad + ~50,000 de combustibles"
+Educación (MINERD),332030.6,presupuesto aprobado 2026,51.7,"PGE 2027, Tabla 40 (Ley 99-25)","Presupuesto aprobado, no ejecución"
+Salud,180686.7,presupuesto aprobado 2026,94.9,"PGE 2027, Tabla 40 (Ley 99-25)","Presupuesto aprobado, no ejecución"
+Obras Públicas (MOPC),73881.7,presupuesto aprobado 2026,232.1,"PGE 2027, Tabla 40 (Ley 99-25)","Presupuesto aprobado, no ejecución; 2.32 veces el presupuesto"

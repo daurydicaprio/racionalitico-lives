@@ -14,9 +14,9 @@
     "series": "Racionalítico Lives",
     "number": "002",
     "status": "review",
-    "version": "0.9.4",
+    "version": "0.10.0",
     "created": "2026-12-01",
-    "updated": "2026-12-26",
+    "updated": "2026-12-27",
     "emission": {
       "planned": "2026-12-28",
       "published": null,
@@ -78,9 +78,43 @@
           20,
           21
         ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-27",
+        "version": "0.10.0",
+        "note": "Reestructura a 28 láminas: condensa el precio (8–15), fusiona el mecanismo semanal con el rezago, actualiza el cierre 2026 con electricidad (RD$121,501.5M) y combustibles (~RD$50,000M), añade costo de oportunidad, comparación con Chile y balance de plazo. Separa observado de proyección y retira láminas de Refidomsa, obras y series exploratorias no verificadas.",
+        "slides": []
       }
     ],
-    "summary": "Del crudo al galón: precios, composición, importación y subsidio de los combustibles en República Dominicana."
+    "summary": "Del crudo al galón: precios, composición, importación y subsidio de los combustibles en República Dominicana.",
+    "acts": [
+      {
+        "name": "Apertura",
+        "from": 1,
+        "to": 7
+      },
+      {
+        "name": "El precio",
+        "from": 8,
+        "to": 15
+      },
+      {
+        "name": "El mundo",
+        "from": 16,
+        "to": 19
+      },
+      {
+        "name": "El subsidio",
+        "from": 20,
+        "to": 25
+      },
+      {
+        "name": "Cierre",
+        "from": 26,
+        "to": 28
+      }
+    ]
   },
   "acts": [
     {
@@ -111,6 +145,49 @@
   ],
   "sources": [
     {
+      "id": "NIETZSCHE-FRAGMENTOS",
+      "org": "Friedrich Nietzsche",
+      "title": "Fragmentos póstumos (1886–1888)",
+      "url": "",
+      "period": "1886–1888",
+      "cut": "1888",
+      "accessed": "6 dic 2026",
+      "unit": "—",
+      "geography": "—",
+      "formula": "—",
+      "confidence": "A",
+      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa.",
+      "format": "print"
+    },
+    {
+      "id": "MIT-FALSEDAD-2018",
+      "org": "MIT / Science",
+      "title": "Study: On Twitter, false news travels faster than true stories",
+      "url": "https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308",
+      "period": "2018",
+      "cut": "8 mar 2018",
+      "accessed": "1 dic 2026",
+      "unit": "veces; %",
+      "geography": "Global (Twitter)",
+      "formula": "126,000 historias; 3 millones de usuarios; 2006–2017",
+      "confidence": "A",
+      "notes": "Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos."
+    },
+    {
+      "id": "UNESCO-DESINFORMACION-2023",
+      "org": "UNESCO / Ipsos",
+      "title": "Survey on the impact of online disinformation and hate speech",
+      "url": "https://www.unesco.org/en/internet-trust/working-papers",
+      "period": "2023",
+      "cut": "nov 2023",
+      "accessed": "1 dic 2026",
+      "unit": "%",
+      "geography": "16 países",
+      "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas",
+      "confidence": "A",
+      "notes": "85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda."
+    },
+    {
       "id": "MICM-PRECIOS-2026",
       "org": "MICM",
       "title": "Gobierno congela precios de principales combustibles (semana 28 nov–4 dic 2026)",
@@ -122,7 +199,7 @@
       "geography": "República Dominicana",
       "formula": "Precios oficiales por galón; subsidio semanal y acumulado del año",
       "confidence": "A",
-      "notes": "Precios vigentes en diciembre: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Subsidio semanal RD$402.4M; acumulado RD$46,145M; tope RD$1,500M/semana; congelamiento hasta 7 ene 2027."
+      "notes": "Precios vigentes en la semana 28 nov–4 dic 2026: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Congelamiento hasta 7 ene 2027. Se usa para la serie mensual y la tabla anual; la semana más reciente se documenta en MICM-PRECIOS-DIC-2026."
     },
     {
       "id": "MICM-AVISO-2026",
@@ -137,20 +214,6 @@
       "formula": "PPI + Ley 112-00 + Ley 495-06 + distribuidor + detallista + transporte − ajuste Res. 201-14",
       "confidence": "A",
       "notes": "Premium: 210.70 + 71.85 + 33.71 + 16.59 + 28.07 + 6.68 − 5.50 = 362.10. Regular: 178.99 + 63.83 + 28.64 + 16.59 + 27.67 + 6.68 − 4.90 = 317.50. GLP: 83.71 + 0 + 13.40 + 11.71 + 18.90 + 6.68 + 0.80 = 135.20."
-    },
-    {
-      "id": "BCRD-PETROLEO-2026",
-      "org": "BCRD",
-      "title": "Resultados preliminares de la economía dominicana, enero–septiembre 2026",
-      "url": "https://cdn.bancentral.gov.do/documents/publicaciones-economicas/resultados-preliminares-de-la-economia-dominicana/documents/infeco_preliminar2026-09.pdf",
-      "period": "ene–sep 2026",
-      "cut": "30 sep 2026",
-      "accessed": "30 nov 2026",
-      "unit": "US$ millones",
-      "geography": "República Dominicana",
-      "formula": "Factura petrolera = valor de las importaciones de crudo y derivados",
-      "confidence": "A",
-      "notes": "Ene–sep 2026: US$4,737.4M (+34.5% interanual). Proyección 2026: US$6,316.5M (oct–dic US$1,580M). 2019: US$3,557.6M; 2020: US$1,954.4M."
     },
     {
       "id": "EIA-WTI-2026",
@@ -223,20 +286,6 @@
       "notes": "RD$527 costo; RD$316 impuestos; RD$157 márgenes. Impuestos: 31.6% del precio."
     },
     {
-      "id": "DL-2019",
-      "org": "Diario Libre",
-      "title": "Los dominicanos pagan la gasolina premium más cara de América Central",
-      "url": "https://www.diariolibre.com/economia/los-dominicanos-pagan-la-gasolina-premium-mas-cara-de-america-central-GG16239096",
-      "period": "2019",
-      "cut": "dic 2019",
-      "accessed": "30 nov 2026",
-      "unit": "RD$/galón",
-      "geography": "República Dominicana",
-      "formula": "Precios de cierre 2019",
-      "confidence": "C",
-      "notes": "Premium RD$231.20; regular RD$216.30; gasoil regular RD$182.20; gasoil óptimo RD$195.30; GLP RD$100.70."
-    },
-    {
       "id": "MICM-SERIE-2026",
       "org": "MICM",
       "title": "Comunicados semanales de precios de combustibles 2019–2026",
@@ -277,48 +326,6 @@
       "formula": "Prima = (gasolina regular Gulf Coast US$/gal × 42 ÷ WTI US$/bbl) − 1",
       "confidence": "B",
       "notes": "Promedios anuales. 2017 32.4%; 2018 21.5%; 2019 25.4%; 2020 20.6%; 2021 27.3%; 2022 30.5%; 2023 34.5%; 2024 22.7%; 2025 29.6%; 2026 (ene–oct) 46.3%. Promedio 2017–2025: 27.2%. La prima incluye margen de refinación, fletes y estrechez de producto; no es un arancel ni un impuesto."
-    },
-    {
-      "id": "OBRAS-REF-2026",
-      "org": "MOPC / OPRET / INS / El Caribe",
-      "title": "Costos de obras de referencia: Metro L1, Teleférico L1, Túnel Luperón y Paseo 30 de Mayo",
-      "url": "https://www.diariolibre.com/actualidad/ciudad/2026/07/16/gobierno-completa-solucion-vial-de-la-luperon-con-apertura-del-tunel/3601634",
-      "period": "2009–2026",
-      "cut": "16 jul 2026",
-      "accessed": "30 nov 2026",
-      "unit": "US$ / RD$ millones",
-      "geography": "República Dominicana",
-      "formula": "Costo nominal de cada obra; US$ × RD$60.21 para llevar a pesos de 2026",
-      "confidence": "C",
-      "notes": "Metro L1: US$750M, 2009 (https://es.wikipedia.org/wiki/Metro_de_Santo_Domingo) ≈ RD$45,158M. Teleférico L1: US$60.7M, 2018 (https://internewsservice.com/2018/05/23/r-dominicana-inauguran-el-teleferico-de-santo-domingo-construido-a-un-costo-de-607-millones-de-dolares/) ≈ RD$3,655M. Túnel Luperón: RD$3,300M, 2026 (Diario Libre/MOPC). Paseo Marítimo 30 de Mayo: RD$253M, 2013 (https://www.elcaribe.com.do/sin-categoria/obras-publicas-adn-abren-hoy-paseo-30-mayo/). Sin ajuste por inflación."
-    },
-    {
-      "id": "MINERD-ESCUELAS-2025",
-      "org": "MINERD / RDÉ Digital",
-      "title": "Presupuesto 2025: 146 escuelas nuevas con RD$11,391 millones",
-      "url": "https://rdedigital.com/minerd-solo-incluye-construccion-de-146-escuelas-en-presupuesto-2025",
-      "period": "2025",
-      "cut": "2 oct 2024",
-      "accessed": "30 nov 2026",
-      "unit": "RD$ millones",
-      "geography": "República Dominicana",
-      "formula": "11,391 ÷ 146 = RD$78.0M por plantel (promedio; incluye ampliaciones y rehabilitaciones)",
-      "confidence": "C",
-      "notes": "El presupuesto de capital del MINERD 2025 es RD$24,360M; RD$11,391M van a instalaciones escolares y 146 escuelas nuevas. El promedio por plantel es un techo: incluye ampliaciones y rehabilitaciones."
-    },
-    {
-      "id": "UASD-EXT-2026",
-      "org": "Diario Libre",
-      "title": "Desafíos en la expansión de la UASD en las provincias",
-      "url": "https://diariolibre.com/actualidad/educacion/2026/01/07/desafios-en-la-expansion-de-la-uasd-en-las-provincias/3395090",
-      "period": "2025–2026",
-      "cut": "7 ene 2026",
-      "accessed": "30 nov 2026",
-      "unit": "RD$ millones",
-      "geography": "República Dominicana",
-      "formula": "Inversión reportada por centro",
-      "confidence": "C",
-      "notes": "Cotuí RD$1,227M (inaugurado oct 2025); Santo Domingo Este RD$1,615M (en construcción); Neiba RD$783M; Santiago Rodríguez RD$684M. Presupuesto MIVED 2025 para expansión UASD: RD$102.4M."
     },
     {
       "id": "EIA-CHOKEPOINTS-2026",
@@ -391,34 +398,6 @@
       "notes": "Alzas desde el inicio de la guerra: Emiratos +84%; Nigeria +62.5%; EE.UU. +47.3% (regular, EIA US$2.94 → US$4.33); Reino Unido +31.6%; Francia +29%; Alemania +22%; Japón +10%; India +7%; Brasil +4%. RD: MICM, 27 ene → 7 nov 2026: Premium +24.9%, regular +16.7%."
     },
     {
-      "id": "PRESUPUESTO-2026",
-      "org": "Digepres / El Dinero",
-      "title": "Presupuesto vigente 2026 por institución y ejecución a octubre",
-      "url": "https://eldinero.com.do/387846/cuales-instituciones-del-gobierno-ha-ejecutado-mas-recursos-durante-2026/",
-      "period": "2026",
-      "cut": "30 oct 2026",
-      "accessed": "1 dic 2026",
-      "unit": "RD$ millones",
-      "geography": "República Dominicana",
-      "formula": "Subsidio ÷ presupuesto vigente de cada institución",
-      "confidence": "B",
-      "notes": "Presupuesto vigente: MINERD RD$330,030.6M; Salud Pública RD$184,123.8M; MOPC RD$85,909.1M. Presupuesto total 2026: RD$1,744,000M (20.1% del PIB; Presidencia). Subsidio RD$46,145M = 14.0% de MINERD; 25.1% de Salud; 53.7% de MOPC."
-    },
-    {
-      "id": "ONE-POBLACION-2026",
-      "org": "ONE",
-      "title": "Estimaciones y Proyecciones Nacionales de Población, revisión 2026",
-      "url": "https://www.one.gob.do/noticias/2026/proyecciones-de-la-one-republica-dominicana-entra-en-nueva-etapa-de-transicion-demografica-con-mayor-esperanza-de-vida-y-fecundidad-moderada",
-      "period": "2026",
-      "cut": "jun 2026",
-      "accessed": "1 dic 2026",
-      "unit": "habitantes",
-      "geography": "República Dominicana",
-      "formula": "Subsidio ÷ población estimada",
-      "confidence": "A",
-      "notes": "Población 2026: 11,087,418 habitantes. RD$46,145M ÷ 11,087,418 = RD$4,162 por habitante."
-    },
-    {
       "id": "DINERO-COMBUSTIBLES-2026",
       "org": "elDinero",
       "title": "El Gobierno aplicará “regla automática” a los precios de los combustibles",
@@ -447,48 +426,6 @@
       "notes": "Art. 8: resoluciones semanales; los precios reflejan el mercado internacional y el tipo de cambio. La ley no crea un fondo de estabilización."
     },
     {
-      "id": "BCRD-IPC-2026",
-      "org": "Banco Central de la República Dominicana (BCRD)",
-      "title": "Índice de Precios al Consumidor Nacional, serie mensual 1984–2026",
-      "url": "https://cdn.bancentral.gov.do/documents/estadisticas/precios/documents/ipc_base_2019-2020.xls",
-      "period": "2009–2026",
-      "cut": "oct 2026",
-      "accessed": "1 dic 2026",
-      "unit": "Índice base oct 2019–sep 2020 = 100",
-      "geography": "República Dominicana",
-      "formula": "Promedio anual del IPC; 2026 = promedio ene–oct. Factor = IPC 2026 ÷ IPC del año.",
-      "confidence": "A",
-      "notes": "Promedios anuales usados: 2009 67.382; 2013 84.472; 2018 95.355; 2025 133.426; 2026 (ene–oct) 139.594. Inflación interanual oct 2026: 5.14%."
-    },
-    {
-      "id": "BLS-CPI-2026",
-      "org": "U.S. Bureau of Labor Statistics (BLS), vía FRED",
-      "title": "Consumer Price Index for All Urban Consumers: All Items (CPIAUCSL)",
-      "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
-      "period": "2009–2026",
-      "cut": "oct 2026",
-      "accessed": "1 dic 2026",
-      "unit": "Índice 1982–84 = 100",
-      "geography": "Estados Unidos",
-      "formula": "Promedio anual del CPI-U; 2026 = promedio ene–oct. Factor = CPI 2026 ÷ CPI del año.",
-      "confidence": "B",
-      "notes": "Promedios anuales usados: 2009 214.565; 2018 251.100; 2026 (ene–oct) 332.401. Sirve para actualizar costos contratados en US$."
-    },
-    {
-      "id": "BM-TC-2026",
-      "org": "Banco Mundial",
-      "title": "Official exchange rate (LCU per US$, period average) — PA.NUS.FCRF",
-      "url": "https://api.worldbank.org/v2/country/DOM/indicator/PA.NUS.FCRF",
-      "period": "2017–2025",
-      "cut": "2025",
-      "accessed": "1 dic 2026",
-      "unit": "RD$/US$",
-      "geography": "República Dominicana",
-      "formula": "Promedio anual del tipo de cambio oficial; serie basada en datos del BCRD",
-      "confidence": "A",
-      "notes": "2017: 47.534; 2018: 49.510. Se usa solo para completar 2017–2018; 2019–2026 sigue la serie del BCRD del deck."
-    },
-    {
       "id": "REFIDOMSA-EXPANSION-2026",
       "org": "Refidomsa / Periódico HOY",
       "title": "Refidomsa ampliará su capacidad de almacenamiento en 2027; invertirá US$20 MM",
@@ -501,62 +438,6 @@
       "formula": "Declaraciones de Samuel Pereyra, presidente de Refidomsa",
       "confidence": "A",
       "notes": "Procesa 30,000 bpd; consumo nacional 140,000–145,000 bpd; una refinería nueva de 150,000 bpd costaría ~US$6,000M y no es factible ahora porque habría que importar el crudo. Consumo de 50 millones de barriles al año; Refidomsa refina 10.4 millones. US$20M en tanques para 2027; US$91M en esferas de GLP."
-    },
-    {
-      "id": "REFINERIA-TIEMPO-2025",
-      "org": "El Financiero",
-      "title": "Refinería Dos Bocas, entre las más costosas del mundo por sobreprecio",
-      "url": "https://www.elfinanciero.com.mx/economia/2025/07/17/refineria-dos-bocas-entre-las-mas-costosas-del-mundo-por-sobreprecio-cuanto-costo-su-construccion",
-      "period": "2025",
-      "cut": "17 jul 2025",
-      "accessed": "1 dic 2026",
-      "unit": "años; US$ millones",
-      "geography": "México / referencia internacional",
-      "formula": "Tiempo típico de construcción de una refinería",
-      "confidence": "B",
-      "notes": "La construcción normal de una refinería varía entre cinco y siete años. Dos Bocas (340,000 bpd) tomó ~6 años y costó ~US$20,000M."
-    },
-    {
-      "id": "REFIDOMSA-2014-AMPLIACION",
-      "org": "elDinero",
-      "title": "Falta de transparencia limita información en Refidomsa",
-      "url": "https://eldinero.com.do/9155/falta-de-transparencia-limita-informacion-en-refidomsa",
-      "period": "2014",
-      "cut": "2014",
-      "accessed": "1 dic 2026",
-      "unit": "US$ millones; bpd",
-      "geography": "República Dominicana",
-      "formula": "Anuncio de inversión para ampliar la capacidad de refinación",
-      "confidence": "B",
-      "notes": "US$25M para aumentar la capacidad de 30,500 a 34,000 bpd; las operaciones se paralizarían 80 días."
-    },
-    {
-      "id": "MIT-FALSEDAD-2018",
-      "org": "MIT / Science",
-      "title": "Study: On Twitter, false news travels faster than true stories",
-      "url": "https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308",
-      "period": "2018",
-      "cut": "8 mar 2018",
-      "accessed": "1 dic 2026",
-      "unit": "veces; %",
-      "geography": "Global (Twitter)",
-      "formula": "126,000 historias; 3 millones de usuarios; 2006–2017",
-      "confidence": "A",
-      "notes": "Las noticias falsas se difunden ~6 veces más rápido; 70% más probables de ser retuiteadas; las verdaderas tardan ~6 veces más en llegar a 1,500 personas. Los bots no explican la diferencia: son los humanos."
-    },
-    {
-      "id": "UNESCO-DESINFORMACION-2023",
-      "org": "UNESCO / Ipsos",
-      "title": "Survey on the impact of online disinformation and hate speech",
-      "url": "https://www.unesco.org/en/internet-trust/working-papers",
-      "period": "2023",
-      "cut": "nov 2023",
-      "accessed": "1 dic 2026",
-      "unit": "%",
-      "geography": "16 países",
-      "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas",
-      "confidence": "A",
-      "notes": "85% de las personas está preocupada por la desinformación en línea; 87% cree que ya afectó la política de su país; 68% señala las redes sociales como el lugar donde más abunda."
     },
     {
       "id": "EIA-WPSR-2026",
@@ -584,7 +465,7 @@
       "geography": "República Dominicana",
       "formula": "Subsidio acumulado = suma de asignaciones semanales; apoyo por galón = precio sin subsidio − precio oficial. Premium: subsidio regular − brecha premium-regular + diferencial impositivo (~RD$11.3/gal).",
       "confidence": "B",
-      "notes": "Hitos: >RD$30,000M al 5 sep; RD$33,807M al 18 sep; >RD$40,200M al 16 oct; RD$43,324M al 7 nov; RD$46,145M al 27 nov. Apoyo a la regular: RD$69.32/gal (26 sep), RD$55.65/gal (17 oct), RD$15.45/gal (7 nov). Apoyo a la premium: RD$45.81/gal (26 sep) y RD$26.39/gal (17 oct). MICM no publica una serie mensual de subsidio por octanaje: la asignación mensual y los meses mar–ago de la premium son estimaciones reconciliadas con esos acumulados y apoyos, no datos oficiales mes a mes."
+      "notes": "Avisos y comunicados semanales de subsidio a combustibles; la serie mensual se estima con los acumulados publicados. Diciembre incorpora semanas anunciadas (ver DL-PRECIOS-19-25-DIC-2026 y DL-PRECIOS-DIC-2026)."
     },
     {
       "id": "DGII-HIDROCARBUROS-2026",
@@ -601,19 +482,172 @@
       "notes": "Archivo \"Volumen HID Octubre 2026.xlsx\" (DGII, actualizado 13 nov 2026). Totales mensuales: ene 185.9M; feb 151.3M; mar 160.2M; abr 188.6M; may 150.4M; jun 148.3M; jul 191.8M; ago 155.5M; sep 150.2M; oct 182.5M; ene–oct 1,664.8M. Nov–dic 2026 se proyectan con la participación de nov–dic 2025 (18.8% de ene–oct): 145.9M y 167.2M; total anual 1,977.9M. El archivo declara \"miles de galones\", pero los totales mensuales coinciden con los millones de galones publicados (enero 2026: 185.9M)."
     },
     {
-      "id": "NIETZSCHE-FRAGMENTOS",
-      "org": "Friedrich Nietzsche",
-      "title": "Fragmentos póstumos (1886–1888)",
-      "url": "",
-      "period": "1886–1888",
-      "cut": "1888",
-      "accessed": "6 dic 2026",
-      "unit": "—",
-      "geography": "—",
-      "formula": "—",
+      "id": "MICM-PRECIOS-DIC-2026",
+      "org": "MICM",
+      "title": "Aviso de precios de combustibles — semana 26 dic 2026–1 ene 2027",
+      "url": "https://micm.gob.do/post_combustibles/aviso-precios-combustibles-26-de-diciembre-al-01-enero-del-2027/",
+      "period": "26 dic 2026–1 ene 2027",
+      "cut": "24 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "RD$/galón",
+      "geography": "República Dominicana",
+      "formula": "Precios oficiales semanales; subsidio semanal anunciado por el MICM",
       "confidence": "A",
-      "notes": "Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa.",
-      "format": "print"
+      "notes": "Precios sin cambio: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. Subsidio semanal RD$291.0M; congelamiento hasta 7 ene 2027. Aviso oficial publicado el 24 dic 2026; cifras corroboradas con Diario Libre (24 dic 2026). El acumulado de prensa del mismo día (“supera los 47.000 millones”) es rezagado y no se usa."
+    },
+    {
+      "id": "DL-PRECIOS-DIC-2026",
+      "org": "Diario Libre",
+      "title": "Gobierno mantiene congelados los precios de los principales combustibles",
+      "url": "https://www.diariolibre.com/economia/consumo/2026/12/24/gobierno-mantiene-congelados-los-precios-de-los-principales-combustible/3758278",
+      "period": "26 dic 2026–1 ene 2027",
+      "cut": "24 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "RD$/galón; RD$M",
+      "geography": "República Dominicana",
+      "formula": "Reporte del aviso semanal del MICM; subsidio semanal anunciado",
+      "confidence": "B",
+      "notes": "Semana 26 dic 2026–1 ene 2027: subsidio RD$291.0M; gasolina Premium 362.10; regular 317.50; gasoil regular 270.80; óptimo 322.10; GLP 135.20; avtur 244.92 (+0.48); kerosene 280.50 (+0.80); fuel oil #1 206.15 (+4.30); #6 163.87; gas natural 43.97/m³; TC RD$61.26; subsidio GLP RD$48.30/gal. Publicado 24 dic 2026 18:53 (UTC−4). El texto dice que el acumulado “supera los 47.000 millones”; es una cifra redondeada/rezagada y no se usa para el acumulado del deck."
+    },
+    {
+      "id": "DL-PRECIOS-19-25-DIC-2026",
+      "org": "Diario Libre",
+      "title": "Gobierno congela precios de combustibles y reduce el subsidio 37%",
+      "url": "https://www.diariolibre.com/economia/energia/2026/12/18/gobierno-congela-precios-de-combustibles-y-reduce-el-subsidio-367-/3753684",
+      "period": "19–25 dic 2026",
+      "cut": "18 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "RD$/galón; RD$M",
+      "geography": "República Dominicana",
+      "formula": "Reporte del aviso semanal del MICM; variación vs semana anterior y acumulado",
+      "confidence": "B",
+      "notes": "Semana 19–25 dic 2026: subsidio RD$231.7M, −RD$134.5M (−36.7%) frente a la semana previa; acumulado “supera los RD$47,800M”; Premium 362.10; regular 317.50; gasoil regular 270.80; gasoil óptimo 322.10. Publicado 18 dic 2026 16:49 (UTC−4)."
+    },
+    {
+      "id": "DL-ELECTRICO-2026",
+      "org": "Diario Libre / Digepres",
+      "title": "Subsidio eléctrico consumiría US$2,020 millones durante el 2026",
+      "url": "https://www.diariolibre.com/economia/energia/2026/12/07/subsidio-electrico-consumiria-us2020-millones-durante-el-2026/3741717",
+      "period": "2026",
+      "cut": "7 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "RD$M / US$M",
+      "geography": "República Dominicana",
+      "formula": "Transferencia a las tres EDE: presupuesto inicial + incrementos de agosto, octubre y noviembre; cierre estimado",
+      "confidence": "B",
+      "notes": "Presupuesto inicial RD$92,475.8M; cierre estimado RD$121,501.5M (~US$2,020M con tipo de cambio promedio esperado); incremento RD$29,025.7M (+31.4%) entre julio y noviembre; mayor salto oct–nov RD$17,517.1M (+16.8%); citado a registros de Digepres. Es cierre estimado, no ejecución final auditada. Pérdidas EDE citadas: 44.1% / cerca de 40%."
+    },
+    {
+      "id": "ACENTO-COMBUSTIBLES-2026",
+      "org": "Acento",
+      "title": "Subsidio a los combustibles superó el techo de RD$1,500 millones en cuatro de las últimas seis semanas",
+      "url": "https://acento.com.do/economia/subsidio-a-los-combustibles-supero-el-techo-de-rd-1500-millones-en-cuatro-de-las-ultimas-seis-semanas-9792499.html",
+      "period": "ene–nov 2026",
+      "cut": "19 nov 2026",
+      "accessed": "27 dic 2026",
+      "unit": "RD$M",
+      "geography": "República Dominicana",
+      "formula": "Datos del MICM citados por prensa; proyección de cierre",
+      "confidence": "B",
+      "notes": "Acumulado RD$45,253M a la semana 14–20 nov 2026; datos del MICM proyectan un cierre cercano a RD$50,000M; congelamiento hasta 7 ene 2027 condicionado a que el subsidio semanal no supere RD$1,500M. Publicado 19 nov 2026 06:00 (UTC−3). Es proyección de prensa, no documento primario de Hacienda/MICM."
+    },
+    {
+      "id": "DIGEPRES-PRES-2026",
+      "org": "DIGEPRES / Ministerio de Hacienda y Economía",
+      "title": "Informe explicativo del Proyecto de Ley de Presupuesto General del Estado 2027",
+      "url": "https://digepres.gob.do/wp-content/uploads/2026/12/2.1-Informe-Explicativo-Ley-103-26-PGE-2027-VF-1.pdf",
+      "period": "2026–2027",
+      "cut": "22 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "RD$ millones / % del PIB",
+      "geography": "República Dominicana",
+      "formula": "Presupuestos aprobados (Ley 99-25 para 2026; Ley 103-26 para 2027); déficit financiero y gasto adicional",
+      "confidence": "A",
+      "notes": "Tabla 40: gastos aprobados 2026 (Ley 99-25) y 2027: MINERD RD$332,030.6M → 365,570.5M; Salud RD$180,686.7M → 198,727.0M; MOPC RD$73,881.7M → 83,744.8M. Tabla 59 electricidad de fuentes termoeléctricas: ejecución 2025 RD$107,855.1M; aprobado 2026 RD$92,475.8M; aprobado 2027 RD$117,458.0M (1.2% PIB); devengado 1S2026 RD$58,851.3M. Ley 99-26 (25 nov 2026): déficit RD$365,968.3M (4.2% PIB), gasto adicional RD$54,100M (81.3% subsidios). Documento con última modificación 23 dic 2026."
+    },
+    {
+      "id": "DGCP-SPNF-NOV-2026",
+      "org": "DGCP / Ministerio de Hacienda y Economía",
+      "title": "Deuda del Sector Público No Financiero al 30 de noviembre de 2026",
+      "url": "https://www.transparenciafiscal.gob.do/wp-content/uploads/2026/12/Noviembre-2026-Cifras-de-deuda-Web-MHE.xlsx",
+      "period": "nov 2026",
+      "cut": "30 nov 2026",
+      "accessed": "27 dic 2026",
+      "unit": "US$ millones / % del PIB",
+      "geography": "República Dominicana",
+      "formula": "SPNF = deuda externa + deuda interna; ratio = saldo / PIB nominal × 100",
+      "confidence": "A",
+      "notes": "Saldo US$67,430.12M; 46.5% del PIB (PIB US$145,026.7M; TC 60.646). Externo US$47,905.06M (71.0%); interno US$19,525.07M (29.0%). Cifras preliminares."
+    },
+    {
+      "id": "BCRD-NOV-2026",
+      "org": "Banco Central de la República Dominicana (BCRD)",
+      "title": "BCRD informa que la economía dominicana registra expansión interanual de 5.1 % en noviembre de 2026",
+      "url": "https://www.bancentral.gov.do/a/d/6747-bcrd-informa-que-la-economia-dominicana-registra-expansion-interanual-de-51--en-noviembre-de-2026",
+      "period": "nov 2026",
+      "cut": "nov 2026",
+      "accessed": "27 dic 2026",
+      "unit": "% interanual",
+      "geography": "República Dominicana",
+      "formula": "Variación interanual de la actividad económica (IMAE)",
+      "confidence": "A",
+      "notes": "Título y metadatos oficiales del BCRD: expansión interanual de 5.1% en noviembre de 2026. El cuerpo de la página está cargado dinámicamente y no fue extraíble; no se usa el acumulado enero–noviembre ni se presenta como promedio anual."
+    },
+    {
+      "id": "DIPRES-LEY-21857-2026",
+      "org": "Dirección de Presupuestos (Dipres) / Ministerio de Hacienda de Chile",
+      "title": "Informe Financiero Sustitutivo — Proyecto de Ley que establece medidas para contener las alzas de los precios de la gasolina automotriz y el petróleo diésel (Boletín N°18.885-05)",
+      "url": "http://www.dipres.gob.cl/604/articles-437459_doc_pdf.pdf",
+      "period": "2026–2028",
+      "cut": "16 nov 2026",
+      "accessed": "27 dic 2026",
+      "unit": "CLP millones de 2026",
+      "geography": "Chile",
+      "formula": "Efecto fiscal total = menores ingresos (MEPCO, reintegros IEC carga, peajes, crédito buses) + efecto gasto MEPCO",
+      "confidence": "A",
+      "notes": "Tabla 1 (millones de CLP de 2026): ingresos MEPCO −151.720 (2026), −328.688 (2027); reintegro IEC carga −63.233 (2027); reintegro peajes −8.332 (2027), −18.349 (2028); crédito IEC buses −9.310 (2027); gasto MEPCO −127.107 (2026), −113.848 (2027); total −278.827 (2026), −523.411 (2027), −18.349 (2028); paquete CLP$820.587 mil millones en 2026–2028. Estimaciones, no ejecución; supone vigencia del 19 nov 2026 y paridad proyectada; el impacto efectivo puede ser mayor o menor."
+    },
+    {
+      "id": "CNE-MEPCO-2026",
+      "org": "Comisión Nacional de Energía (CNE), Chile",
+      "title": "Mecanismo de Estabilización de Precios de los Combustibles (MEPCO) 2026",
+      "url": "https://www.cne.cl/tarificacion/hidrocarburos/mecanismo-de-estabilizacion-de-precios-de-los-combustibles-mepco/2026-2/",
+      "period": "2026",
+      "cut": "24 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "CLP/m³; impuesto específico",
+      "geography": "Chile",
+      "formula": "MEPCO (Ley 20.765): componente variable del impuesto específico a gasolinas, diésel, GLP y GNC; banda ±5% respecto de paridad; ajuste semanal",
+      "confidence": "A",
+      "notes": "Página oficial del MEPCO 2026: Ley 20.765 (9 jul 2014); el componente variable del impuesto específico varía semanalmente dentro de una banda de ±5% respecto del precio de paridad. Decreto Exento 103 (20 mar 2026) fija una ventana de paridad de 4 semanas. La Ley 21.857 suspende temporalmente el artículo 4 de la Ley 20.765 y fija topes hasta el 7 abr 2027."
+    },
+    {
+      "id": "CNE-MEPCO-DIC-2026",
+      "org": "Comisión Nacional de Energía (CNE), Chile",
+      "title": "Informe MEPCO — Decreto Exento 314 (paridad desde el 24 de diciembre de 2026)",
+      "url": "https://www.cne.cl/wp-content/uploads/2026/12/2026_12_24_MEPCO.pdf",
+      "period": "24 dic 2026",
+      "cut": "24 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "CLP/m³; CLP/US$",
+      "geography": "Chile",
+      "formula": "Precios de paridad por combustible y tipo de cambio de referencia",
+      "confidence": "A",
+      "notes": "Decreto Exento 314 (22 dic 2026, publicado 23 dic) fija precios de paridad desde el 24 dic: gasolina 93 776,029.6 CLP/m³; 97 877,429.4; diésel 1,021,978.4; GLP 444,588.4; cita la Ley 21.857; tipo de cambio de referencia 1,029.39 CLP/US$ (rango 1,028.38–1,030.25). Decreto 313 es la referencia de banda media."
+    },
+    {
+      "id": "BCN-LEY-21857-2026",
+      "org": "Biblioteca del Congreso Nacional (BCN), Chile",
+      "title": "Ley N° 21.857 — Establece medidas para contener las alzas de los precios de la gasolina automotriz y el petróleo diésel",
+      "url": "https://www.bcn.cl/leychile/Navegar?idNorma=1230385",
+      "period": "nov 2026–abr 2027",
+      "cut": "17 nov 2026",
+      "accessed": "27 dic 2026",
+      "unit": "CLP/L; %",
+      "geography": "Chile",
+      "formula": "Tope de gasolinas al nivel del 5 nov 2026; diésel CLP$100/L bajo el nivel del 5 nov; vigencia hasta 7 abr 2027; recuperación 90/65/50%",
+      "confidence": "A",
+      "notes": "Publicada el 17 nov 2026. Topes desde el primer decreto posterior a la entrada en vigencia hasta el 7 abr 2027; el MEPCO normal retoma el 8 abr 2027; recuperación del IEC diésel para transporte de carga 90% (≤6.000 UF), 65% (>6.000–20.000 UF) y 50% (>20.000 UF) en 2027; reintegro de peajes sube de 35% a 70% en 2027; crédito tributario para transporte público de pasajeros. No elimina el MEPCO: suspende temporalmente su artículo 4 y agrega topes."
     }
   ],
   "slides": [
@@ -812,22 +846,23 @@
       "act": "El precio",
       "objective": "Abrir con la brecha entre el costo internacional y el precio local; sembrar la pregunta del subsidio.",
       "duration": 55,
-      "data": "WTI ene–oct 2026: US$60.04 → US$102.07/bbl (+70.0%). Refinada Golfo: US$2.050 → US$3.341/gal (+63.0%); US$86.10 → US$140.32/bbl. Premium RD$290.10 → RD$362.10 (+24.8%). Regular RD$272.50 → RD$317.50 (+16.5%). Costo del galón importado 2026: RD$182.50 (3.031 × 60.21).",
+      "data": "WTI ene–oct 2026: US$60.04 → US$102.07/bbl (+70.0%). Refinada Golfo: US$2.050 → US$3.341/gal (+63.0%); US$86.10 → US$140.32/bbl. Premium RD$290.10 → RD$362.10 (+24.8%). Regular RD$272.50 → RD$317.50 (+16.5%). Costo del galón importado 2026: RD$182.50 (3.031 × 60.21). Precios RD vigentes al 26 dic 2026–1 ene 2027.",
       "visual": "Dos líneas mensuales (WTI y refinada por barril equivalente) y panel de cuatro variaciones en US$ y RD$.",
       "animation": "Las líneas se trazan; el panel de cifras entra escalonado.",
       "source": [
         "EIA-WTI-2026",
         "EIA-GULF-2026",
         "MICM-SERIE-2026",
-        "MICM-PRECIOS-2026"
+        "MICM-PRECIOS-DIC-2026",
+        "DL-PRECIOS-DIC-2026"
       ],
-      "footnote": "WTI: EIA, promedio mensual ene–oct 2026. Refinada: gasolina regular spot del Golfo de EE.UU. × 42 galones/barril, EIA. Precios RD: MICM, enero vs semana 28 nov–4 dic 2026. Variación de precios, no de consumo. La brecha entre el producto refinado y el precio local incluye impuestos, márgenes y subsidio.",
-      "notes": "La lámina abre con la paradoja: el insumo internacional subió 63–70%, pero el surtidor dominicano solo 17–25%. Ojo con las unidades: 102.07 es el WTI de octubre por barril; 182.50 es el costo promedio del galón importado en RD$, no el precio de surtidor; 317.50 es la regular en surtidor. La brecha incluye impuestos, márgenes y subsidio.",
+      "footnote": "WTI: EIA, promedio mensual ene–oct 2026. Refinada: gasolina regular spot del Golfo de EE.UU. × 42 galones/barril, EIA. Precios RD: MICM, enero vs semana 26 dic 2026–1 ene 2027. Variación de precios, no de consumo. La brecha entre el producto refinado y el precio local incluye impuestos, márgenes y subsidio. 102.07 = WTI de octubre, US$/barril; 317.50 = surtidor regular.",
+      "notes": "La lámina abre con la paradoja: el insumo internacional subió 63–70%, pero el surtidor dominicano solo 17–25%. Ojo con las unidades: 102.07 es el WTI de octubre por barril; 182.50 es el costo promedio del galón importado en RD$, no el precio de surtidor; 317.50 es la regular en surtidor. La brecha incluye impuestos, márgenes y subsidio. Los precios locales siguen congelados hasta el 7 de enero de 2027.",
       "copy": {
         "title": "El barril subió 70%. El surtidor local, 17–25%.",
-        "sub": "El WTI subió 70% y la gasolina refinada 63%; el surtidor dominicano, 17–25%. La diferencia la pagó el Estado."
+        "sub": "El WTI subió 70% y la gasolina refinada 63%; el surtidor dominicano, 17–25%. La diferencia la compensó el Estado."
       },
-      "html": "      <div class=\"stage stage--ed\">\n        <div class=\"ed\">\n          <div class=\"ed-head\">\n            <h2 class=\"ed-title anim\" style=\"max-width: none;\">El barril subió <span class=\"accent\">70%</span>. El surtidor local, <span class=\"accent\">17–25%</span>.</h2>\n            <p class=\"ed-context ed-context--plain anim d1\">El WTI subió <strong>70%</strong> y la gasolina refinada <strong>63%</strong>; el surtidor dominicano, <strong>17–25%</strong>. La diferencia la pagó el Estado.</p>\n          </div>\n          <div class=\"ed-grid-2 anim d1\" style=\"grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.78fr); gap: clamp(20px, 2.6vw, 38px); align-items: center;\">\n            <div>\n              <div style=\"display: flex; gap: 20px; align-items: center; margin-bottom: 6px;\">\n                <span class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .05em; color: var(--muted);\"><span style=\"color: var(--accent-text);\">●</span> REFINADA · US$/BBL EQ.</span>\n                <span class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .05em; color: var(--muted);\"><span style=\"color: var(--text-sec);\">●</span> WTI · US$/BBL</span>\n              </div>\n              <svg viewBox=\"0 0 760 320\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"WTI y gasolina refinada del Golfo, enero a octubre 2026\">\n                <line x1=\"56\" y1=\"280\" x2=\"690\" y2=\"280\" stroke=\"var(--border)\"/>\n                <line x1=\"56\" y1=\"193.3\" x2=\"690\" y2=\"193.3\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <line x1=\"56\" y1=\"106.7\" x2=\"690\" y2=\"106.7\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <line x1=\"56\" y1=\"20\" x2=\"690\" y2=\"20\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"48\" y=\"284\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">40</text>\n                <text x=\"48\" y=\"197\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">80</text>\n                <text x=\"48\" y=\"111\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">120</text>\n                <text x=\"48\" y=\"24\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">160</text>\n                <text x=\"56\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">ENE</text>\n                <text x=\"126.4\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">FEB</text>\n                <text x=\"196.9\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">MAR</text>\n                <text x=\"267.3\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">ABR</text>\n                <text x=\"337.8\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">MAY</text>\n                <text x=\"408.2\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">JUN</text>\n                <text x=\"478.7\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">JUL</text>\n                <text x=\"549.1\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">AGO</text>\n                <text x=\"619.6\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">SEP</text>\n                <text x=\"690\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">OCT</text>\n\n                <polyline class=\"svg-line\" style=\"--d: .10s;\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                  points=\"56,236.6 126.4,226.9 196.9,168.7 267.3,149.3 337.8,145.4 408.2,182.9 478.7,192.3 549.1,184.9 619.6,155.8 690,145.5\" />\n                <polyline class=\"svg-line\" style=\"--d: .32s;\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                  points=\"56,180.1 126.4,187.0 196.9,105.6 267.3,71.8 337.8,49.0 408.2,92.6 478.7,68.5 549.1,64.3 619.6,27.1 690,62.6\" />\n\n                <circle cx=\"56\" cy=\"236.6\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"126.4\" cy=\"226.9\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"196.9\" cy=\"168.7\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"267.3\" cy=\"149.3\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"337.8\" cy=\"145.4\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"408.2\" cy=\"182.9\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"478.7\" cy=\"192.3\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"549.1\" cy=\"184.9\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"619.6\" cy=\"155.8\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"690\" cy=\"145.5\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n\n                <circle cx=\"56\" cy=\"180.1\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"126.4\" cy=\"187.0\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"196.9\" cy=\"105.6\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"267.3\" cy=\"71.8\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"337.8\" cy=\"49.0\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"408.2\" cy=\"92.6\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"478.7\" cy=\"68.5\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"549.1\" cy=\"64.3\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"619.6\" cy=\"27.1\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"690\" cy=\"62.6\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n\n                <text x=\"62\" y=\"228\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">60.04</text>\n                <text x=\"62\" y=\"172\" fill=\"var(--accent-text)\" font-size=\"12.5\" class=\"mono\">86.10</text>\n                <text x=\"684\" y=\"137\" text-anchor=\"end\" fill=\"var(--text-sec)\" font-size=\"12.5\" font-weight=\"900\" class=\"mono\">102.07</text>\n                <text x=\"619.6\" y=\"16\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"12.5\" font-weight=\"900\" class=\"mono\">140.32</text>\n              </svg>\n            </div>\n            <div style=\"display: grid; gap: 0;\">\n              <div style=\"padding: 9px 0 8px; border-top: 1px solid var(--border);\">\n                <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">WTI · OCT 2026 · US$/BARRIL</div>\n                <div style=\"display: flex; align-items: baseline; gap: 7px; margin-top: 3px; flex-wrap: wrap;\">\n                  <span class=\"mono\" style=\"font-size: .76rem; color: var(--muted);\">60.04 →</span>\n                  <span style=\"font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 900; letter-spacing: -.03em; line-height: 1;\">102.07</span>\n                  <span class=\"mono\" style=\"font-size: .75rem; font-weight: 900; color: var(--text-sec);\">+70.0%</span>\n                </div>\n                <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 2px;\">+US$42.03 · promedio ene–oct: 87.02</div>\n              </div>\n              <div style=\"padding: 9px 0 8px; border-top: 1px solid var(--border);\">\n                <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">REFINADA · OCT 2026 · US$/GALÓN</div>\n                <div style=\"display: flex; align-items: baseline; gap: 7px; margin-top: 3px; flex-wrap: wrap;\">\n                  <span class=\"mono\" style=\"font-size: .76rem; color: var(--muted);\">2.050 →</span>\n                  <span style=\"font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 900; letter-spacing: -.03em; line-height: 1;\">3.341</span>\n                  <span class=\"mono\" style=\"font-size: .75rem; font-weight: 900; color: var(--accent-text);\">+63.0%</span>\n                </div>\n                <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 2px;\">spot Golfo · 140.32/bbl ÷ 42 gal</div>\n              </div>\n              <div style=\"padding: 9px 0 8px; border-top: 1px solid var(--border);\">\n                <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">PREMIUM · RD$/GALÓN · 28 NOV</div>\n                <div style=\"display: flex; align-items: baseline; gap: 7px; margin-top: 3px; flex-wrap: wrap;\">\n                  <span class=\"mono\" style=\"font-size: .76rem; color: var(--muted);\">290.10 →</span>\n                  <span style=\"font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 900; letter-spacing: -.03em; line-height: 1;\">362.10</span>\n                  <span class=\"mono\" style=\"font-size: .75rem; font-weight: 900; color: var(--accent-text);\">+24.8%</span>\n                </div>\n                <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 2px;\">+RD$72.00 · semana 28 nov</div>\n              </div>\n              <div style=\"padding: 9px 0 8px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);\">\n                <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">REGULAR · RD$/GALÓN · 28 NOV</div>\n                <div style=\"display: flex; align-items: baseline; gap: 7px; margin-top: 3px; flex-wrap: wrap;\">\n                  <span class=\"mono\" style=\"font-size: .76rem; color: var(--muted);\">272.50 →</span>\n                  <span style=\"font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 900; letter-spacing: -.03em; line-height: 1;\">317.50</span>\n                  <span class=\"mono\" style=\"font-size: .75rem; font-weight: 900; color: var(--accent-text);\">+16.5%</span>\n                </div>\n                <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 2px;\">+RD$45.00 · semana 28 nov</div>\n              </div>\n            </div>\n          </div>\n          <p class=\"ed-foot ed-foot--plain anim d2\">WTI: EIA, promedio mensual ene–oct 2026. Refinada: gasolina regular spot del Golfo de EE.UU. × 42 galones/barril, EIA. Precios RD: MICM, enero vs semana 28 nov–4 dic 2026. Variación de precios, no de consumo. La brecha entre el producto refinado y el precio local incluye impuestos, márgenes y subsidio. 102.07 = WTI de octubre, US$/barril; 182.50 = costo promedio 2026 del galón importado en RD$; 317.50 = surtidor regular.</p>\n        </div>\n      </div>\n"
+      "html": "      <div class=\"stage stage--ed\">\n        <div class=\"ed\">\n          <div class=\"ed-head\">\n            <h2 class=\"ed-title anim\" style=\"max-width: none;\">El barril subió <span class=\"accent\">70%</span>. El surtidor local, <span class=\"accent\">17–25%</span>.</h2>\n            <p class=\"ed-context ed-context--plain anim d1\">El WTI subió <strong>70%</strong> y la gasolina refinada <strong>63%</strong>; el surtidor dominicano, <strong>17–25%</strong>. La diferencia la pagó el Estado.</p>\n          </div>\n          <div class=\"ed-grid-2 anim d1\" style=\"grid-template-columns: minmax(0, 1.55fr) minmax(0, 0.78fr); gap: clamp(20px, 2.6vw, 38px); align-items: center;\">\n            <div>\n              <div style=\"display: flex; gap: 20px; align-items: center; margin-bottom: 6px;\">\n                <span class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .05em; color: var(--muted);\"><span style=\"color: var(--accent-text);\">●</span> REFINADA · US$/BBL EQ.</span>\n                <span class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .05em; color: var(--muted);\"><span style=\"color: var(--text-sec);\">●</span> WTI · US$/BBL</span>\n              </div>\n              <svg viewBox=\"0 0 760 320\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"WTI y gasolina refinada del Golfo, enero a octubre 2026\">\n                <line x1=\"56\" y1=\"280\" x2=\"690\" y2=\"280\" stroke=\"var(--border)\"/>\n                <line x1=\"56\" y1=\"193.3\" x2=\"690\" y2=\"193.3\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <line x1=\"56\" y1=\"106.7\" x2=\"690\" y2=\"106.7\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <line x1=\"56\" y1=\"20\" x2=\"690\" y2=\"20\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"48\" y=\"284\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">40</text>\n                <text x=\"48\" y=\"197\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">80</text>\n                <text x=\"48\" y=\"111\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">120</text>\n                <text x=\"48\" y=\"24\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">160</text>\n                <text x=\"56\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">ENE</text>\n                <text x=\"126.4\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">FEB</text>\n                <text x=\"196.9\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">MAR</text>\n                <text x=\"267.3\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">ABR</text>\n                <text x=\"337.8\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">MAY</text>\n                <text x=\"408.2\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">JUN</text>\n                <text x=\"478.7\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">JUL</text>\n                <text x=\"549.1\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">AGO</text>\n                <text x=\"619.6\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">SEP</text>\n                <text x=\"690\" y=\"302\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">OCT</text>\n\n                <polyline class=\"svg-line\" style=\"--d: .10s;\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                  points=\"56,236.6 126.4,226.9 196.9,168.7 267.3,149.3 337.8,145.4 408.2,182.9 478.7,192.3 549.1,184.9 619.6,155.8 690,145.5\" />\n                <polyline class=\"svg-line\" style=\"--d: .32s;\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                  points=\"56,180.1 126.4,187.0 196.9,105.6 267.3,71.8 337.8,49.0 408.2,92.6 478.7,68.5 549.1,64.3 619.6,27.1 690,62.6\" />\n\n                <circle cx=\"56\" cy=\"236.6\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"126.4\" cy=\"226.9\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"196.9\" cy=\"168.7\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"267.3\" cy=\"149.3\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"337.8\" cy=\"145.4\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"408.2\" cy=\"182.9\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"478.7\" cy=\"192.3\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"549.1\" cy=\"184.9\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"619.6\" cy=\"155.8\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n                <circle cx=\"690\" cy=\"145.5\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.7\"/>\n\n                <circle cx=\"56\" cy=\"180.1\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"126.4\" cy=\"187.0\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"196.9\" cy=\"105.6\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"267.3\" cy=\"71.8\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"337.8\" cy=\"49.0\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"408.2\" cy=\"92.6\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"478.7\" cy=\"68.5\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"549.1\" cy=\"64.3\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"619.6\" cy=\"27.1\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n                <circle cx=\"690\" cy=\"62.6\" r=\"2.5\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"1.7\"/>\n\n                <text x=\"62\" y=\"228\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">60.04</text>\n                <text x=\"62\" y=\"172\" fill=\"var(--accent-text)\" font-size=\"12.5\" class=\"mono\">86.10</text>\n                <text x=\"684\" y=\"137\" text-anchor=\"end\" fill=\"var(--text-sec)\" font-size=\"12.5\" font-weight=\"900\" class=\"mono\">102.07</text>\n                <text x=\"619.6\" y=\"16\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"12.5\" font-weight=\"900\" class=\"mono\">140.32</text>\n              </svg>\n            </div>\n            <div style=\"display: grid; gap: 0;\">\n              <div style=\"padding: 9px 0 8px; border-top: 1px solid var(--border);\">\n                <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">WTI · OCT 2026 · US$/BARRIL</div>\n                <div style=\"display: flex; align-items: baseline; gap: 7px; margin-top: 3px; flex-wrap: wrap;\">\n                  <span class=\"mono\" style=\"font-size: .76rem; color: var(--muted);\">60.04 →</span>\n                  <span style=\"font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 900; letter-spacing: -.03em; line-height: 1;\">102.07</span>\n                  <span class=\"mono\" style=\"font-size: .75rem; font-weight: 900; color: var(--text-sec);\">+70.0%</span>\n                </div>\n                <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 2px;\">+US$42.03 · promedio ene–oct: 87.02</div>\n              </div>\n              <div style=\"padding: 9px 0 8px; border-top: 1px solid var(--border);\">\n                <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">REFINADA · OCT 2026 · US$/GALÓN</div>\n                <div style=\"display: flex; align-items: baseline; gap: 7px; margin-top: 3px; flex-wrap: wrap;\">\n                  <span class=\"mono\" style=\"font-size: .76rem; color: var(--muted);\">2.050 →</span>\n                  <span style=\"font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 900; letter-spacing: -.03em; line-height: 1;\">3.341</span>\n                  <span class=\"mono\" style=\"font-size: .75rem; font-weight: 900; color: var(--accent-text);\">+63.0%</span>\n                </div>\n                <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 2px;\">spot Golfo · 140.32/bbl ÷ 42 gal</div>\n              </div>\n              <div style=\"padding: 9px 0 8px; border-top: 1px solid var(--border);\">\n                <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">PREMIUM · RD$/GALÓN · 26 DIC</div>\n                <div style=\"display: flex; align-items: baseline; gap: 7px; margin-top: 3px; flex-wrap: wrap;\">\n                  <span class=\"mono\" style=\"font-size: .76rem; color: var(--muted);\">290.10 →</span>\n                  <span style=\"font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 900; letter-spacing: -.03em; line-height: 1;\">362.10</span>\n                  <span class=\"mono\" style=\"font-size: .75rem; font-weight: 900; color: var(--accent-text);\">+24.8%</span>\n                </div>\n                <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 2px;\">+RD$72.00 · semana 26 dic</div>\n              </div>\n              <div style=\"padding: 9px 0 8px; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);\">\n                <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">REGULAR · RD$/GALÓN · 26 DIC</div>\n                <div style=\"display: flex; align-items: baseline; gap: 7px; margin-top: 3px; flex-wrap: wrap;\">\n                  <span class=\"mono\" style=\"font-size: .76rem; color: var(--muted);\">272.50 →</span>\n                  <span style=\"font-size: clamp(1.2rem, 1.8vw, 1.55rem); font-weight: 900; letter-spacing: -.03em; line-height: 1;\">317.50</span>\n                  <span class=\"mono\" style=\"font-size: .75rem; font-weight: 900; color: var(--accent-text);\">+16.5%</span>\n                </div>\n                <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 2px;\">+RD$45.00 · semana 26 dic</div>\n              </div>\n            </div>\n          </div>\n          <p class=\"ed-foot ed-foot--plain anim d2\">WTI: EIA, promedio mensual ene–oct 2026. Refinada: gasolina regular spot del Golfo de EE.UU. × 42 galones/barril, EIA. Precios RD: MICM, enero vs semana 26 dic 2026–1 ene 2027. Variación de precios, no de consumo. La brecha entre el producto refinado y el precio local incluye impuestos, márgenes y subsidio. 102.07 = WTI de octubre, US$/barril; 317.50 = surtidor regular.</p>\n        </div>\n      </div>\n"
     },
     {
       "key": "4",
@@ -844,11 +879,11 @@
         "LISTIN-IMPUESTOS-2026",
         "CREES-2026"
       ],
-      "footnote": "MICM, aviso de precios 28 nov–4 dic 2026. El ajuste de −RD$5.50 aplica por Resolución 201-14. Impuestos = Ley 112-00 + Ley 495-06.",
-      "notes": "La idea: el precio no es solo crudo; impuestos y márgenes también pesan.",
+      "footnote": "MICM, aviso de precios 28 nov–4 dic 2026, vigente hasta el 7 de enero de 2027. El ajuste de −RD$5.50 aplica por Resolución 201-14. Impuestos = Ley 112-00 + Ley 495-06.",
+      "notes": "La idea: el precio no es solo crudo; impuestos y márgenes también pesan. El desglose es el del aviso de la semana 28 nov–4 dic 2026; el precio final sigue congelado hasta el 7 de enero de 2027.",
       "copy": {
         "title": "De cada RD$362.10, **RD$105.56 son impuestos**.",
-        "sub": "Anatomía del galón de gasolina Premium, semana 28 nov–4 dic 2026.",
+        "sub": "Anatomía del galón de gasolina Premium; precios congelados hasta el 7 de enero de 2027.",
         "unit": "",
         "items": [
           {
@@ -958,42 +993,22 @@
       "act": "El precio",
       "objective": "Explicar que el país importa casi todo el combustible que consume y por eso el precio local sigue al mercado internacional.",
       "duration": 50,
-      "data": "Consumo nacional 140,000–145,000 bpd (~142,500). Refidomsa procesa 30,000 bpd; capacidad instalada 34,000. Importado 112,500 bpd (79%).",
+      "data": "Consumo nacional 140,000–145,000 bpd (~142,500). Refidomsa procesa 30,000 bpd; capacidad instalada 34,000. Importado 112,500 bpd (79%). Precios locales: MICM, semana 26 dic 2026–1 ene 2027.",
       "visual": "Donut con 79% importado y tres cifras animadas: consumo 142.5 mil, Refidomsa 30 mil, importado 112.5 mil bpd.",
       "animation": "El arco del donut se llena hasta 79% y las cifras suben de 0 a su valor.",
       "source": [
         "REFIDOMSA-EXPANSION-2026",
-        "MICM-PRECIOS-2026"
+        "MICM-PRECIOS-DIC-2026",
+        "DL-PRECIOS-DIC-2026"
       ],
-      "footnote": "Consumo y refinación local: Refidomsa (Samuel Pereyra, 26 nov 2026). Consumo de referencia: 142.5 mil bpd (punto medio de 140–145 mil). Importado: 142.5 − 30 = 112.5 mil bpd (79%). Precios locales: MICM, 28 nov–4 dic 2026.",
-      "notes": "La idea: el país no fija el precio, lo compra. Refidomsa cubre ~21%; el 79% restante llega ya refinado. El donut hace visible la dependencia; las cifras suben al entrar.",
+      "footnote": "Consumo y refinación local: Refidomsa (Samuel Pereyra, 26 nov 2026). Consumo de referencia: 142.5 mil bpd (punto medio de 140–145 mil). Importado: 142.5 − 30 = 112.5 mil bpd (79%). Precios locales: MICM, semana 26 dic 2026–1 ene 2027.",
+      "notes": "La idea: el país no fija el precio, lo compra. Refidomsa cubre ~21%; el 79% restante llega ya refinado. El donut hace visible la dependencia; las cifras suben al entrar. Precios locales vigentes: 26 dic 2026–1 ene 2027.",
       "copy": {
         "title": "El país importa **casi todo** el combustible.",
         "sub": "Refidomsa refina ~21%. El resto —8 de cada 10 galones— llega ya refinado y se paga al precio internacional.",
-        "note": "Consumo de referencia: 142.5 mil bpd. Refidomsa procesa 30 mil (21%); se importan 112.5 mil (79%)."
+        "note": "Consumo: 142.5 mil bpd. Refidomsa: 30 mil (21%); importado: 112.5 mil (79%). Precios locales: 26 dic 2026–1 ene 2027."
       },
-      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none;\">El país importa <span class=\"accent\">casi todo</span> el combustible.</h2>\n        <p class=\"sub anim d1\" style=\"max-width: 92ch;\">Refidomsa refina ~21%. El resto —8 de cada 10 galones— llega ya refinado y se paga al precio internacional.</p>\n        <div class=\"anim d1\" style=\"display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: clamp(28px, 4vw, 64px); align-items: center; width: 100%; margin-top: clamp(24px, 3.6vh, 40px);\">\n          <div class=\"import-donut\" role=\"img\" aria-label=\"79% del combustible que consume el país es importado\">\n            <svg viewBox=\"0 0 200 200\" aria-hidden=\"true\">\n              <circle class=\"import-donut__track\" cx=\"100\" cy=\"100\" r=\"78\" pathLength=\"100\" />\n              <circle class=\"import-donut__arc\" cx=\"100\" cy=\"100\" r=\"78\" pathLength=\"100\" />\n            </svg>\n            <div class=\"import-donut__center\">\n              <div class=\"import-donut__num\"><span data-countup data-to=\"79\" data-dur=\"1500\">79</span>%</div>\n              <div class=\"import-donut__label\">importado</div>\n            </div>\n          </div>\n          <div style=\"display: grid; gap: clamp(16px, 2.4vh, 26px);\">\n            <div style=\"border-top: 1px solid var(--border); padding-top: 10px;\">\n              <div class=\"kpi-label\">Consumo nacional</div>\n              <div class=\"kpi-num\"><span data-countup data-to=\"142.5\" data-decimals=\"1\" data-dur=\"1500\">142.5</span><span class=\"unit\">mil bpd</span></div>\n              <div class=\"kpi-sub\">Rango oficial: 140–145 mil barriles por día.</div>\n            </div>\n            <div style=\"border-top: 1px solid var(--border); padding-top: 10px;\">\n              <div class=\"kpi-label\">Refidomsa procesa</div>\n              <div class=\"kpi-num\"><span data-countup data-to=\"30\" data-dur=\"1500\">30</span><span class=\"unit\">mil bpd</span></div>\n              <div class=\"kpi-sub\">21% del consumo. Capacidad instalada: 34 mil bpd.</div>\n            </div>\n            <div style=\"border-top: 1px solid var(--border); padding-top: 10px;\">\n              <div class=\"kpi-label\" style=\"color: var(--accent-text);\">Importado</div>\n              <div class=\"kpi-num\" style=\"color: var(--accent);\"><span data-countup data-to=\"112.5\" data-decimals=\"1\" data-dur=\"1500\">112.5</span><span class=\"unit\">mil bpd</span></div>\n              <div class=\"kpi-sub\">79% del consumo · 8 de cada 10 galones.</div>\n            </div>\n          </div>\n        </div>\n        <p class=\"footnote anim d2\" style=\"margin-top: clamp(16px, 2.4vh, 24px);\">Consumo y refinación local: Refidomsa (Samuel Pereyra, 26 nov 2026). Consumo de referencia: 142.5 mil bpd (punto medio de 140–145 mil). Importado: 142.5 − 30 = 112.5 mil bpd (79%). Precios locales: MICM, 28 nov–4 dic 2026.</p>\n      </div>\n"
-    },
-    {
-      "key": "l",
-      "title": "La factura petrolera subió 78% desde 2019",
-      "type": "raw",
-      "act": "El precio",
-      "objective": "Copiar la lámina canónica 29: crudo, precios y factura petrolera.",
-      "duration": 55,
-      "data": "WTI 2019 57; 2026 80–87. Premium 231.20 → 362.10 (+56.6%). Factura 2019 US$3,558M; 2026 US$6,317M proyectada.",
-      "visual": "Tabla + barras SVG de factura petrolera; copia exacta de la lámina 29 canónica.",
-      "animation": "La del deck canónico (svg-bar y anim d1/d2).",
-      "source": [
-        "EIA-WTI-2026",
-        "MICM-PRECIOS-2026",
-        "BCRD-PETROLEO-2026",
-        "DL-2019",
-        "MICM-SERIE-2026"
-      ],
-      "footnote": "",
-      "notes": "Lámina canónica 29. Solo se actualizó la semana de referencia a 28 nov–4 dic 2026; los precios no cambiaron.",
-      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none; font-size: clamp(1.5rem, 2.4vw, 2.2rem);\">La factura petrolera subió <span class=\"accent\">78%</span> desde 2019.</h2>\n        <p class=\"statement anim d1\" style=\"font-size: clamp(1rem, 1.5vw, 1.2rem); max-width: 82ch;\">El crudo no lo explica todo: también pesan el margen, el dólar y el volumen.</p>\n        <div class=\"anim d2\" style=\"display: grid; grid-template-columns: 1.4fr 0.6fr; gap: clamp(44px, 5vw, 72px); align-items: center; width: 100%; margin-top: clamp(26px, 3.6vh, 40px); text-align: left;\">\n          <div>\n            <table class=\"data-table\" style=\"margin-top: 0;\">\n              <thead>\n                <tr><th>Referencia</th><th>2019</th><th>2020</th><th>2026</th><th>Δ 2019→26</th></tr>\n              </thead>\n              <tbody>\n                <tr><td>Petróleo WTI (US$/barril)</td><td>57</td><td>39</td><td>80–87</td><td>+40% a +53%</td></tr>\n                <tr><td>Gasolina Premium (RD$/gal)</td><td>231.20</td><td>217.20</td><td>362.10</td><td>+56.6%</td></tr>\n                <tr><td>Gasolina Regular (RD$/gal)</td><td>216.30</td><td>203.90</td><td>317.50</td><td>+46.8%</td></tr>\n                <tr><td>Gasoil Regular (RD$/gal)</td><td>182.20</td><td>168.00</td><td>270.80</td><td>+48.6%</td></tr>\n                <tr><td>Gasoil Óptimo (RD$/gal)</td><td>195.30</td><td>179.00</td><td>322.10</td><td>+64.9%</td></tr>\n                <tr><td>GLP (RD$/gal)</td><td>100.70</td><td>122.70</td><td>135.20</td><td>+34.3%</td></tr>\n              </tbody>\n            </table>\n            <p class=\"sub\" style=\"font-size: 0.8rem; margin-top: 12px;\">Precios por galón; WTI por barril. 2019 y 2020: cierre; 2026: 28 nov–4 dic. Promedio de los 5 combustibles: RD$185.14 → RD$178.02 → RD$281.54 (+52.1%).</p>\n          </div>\n          <div>\n            <div class=\"mono accent\" style=\"font-size: 0.76rem; font-weight: 800; letter-spacing: .05em;\">FACTURA PETROLERA (US$M)</div>\n            <svg viewBox=\"0 0 300 210\" width=\"100%\" height=\"auto\">\n              <line x1=\"20\" y1=\"180\" x2=\"280\" y2=\"180\" stroke=\"var(--border)\"/>\n              <!-- 2019 -->\n              <rect class=\"svg-bar\" x=\"35\" y=\"95.5\" width=\"50\" height=\"84.5\" rx=\"4\" fill=\"var(--text)\" style=\"--d: .05s;\"/>\n              <text x=\"60\" y=\"85\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">3,558</text>\n              <text x=\"60\" y=\"200\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">2019</text>\n              <!-- 2020 -->\n              <rect class=\"svg-bar\" x=\"125\" y=\"133.6\" width=\"50\" height=\"46.4\" rx=\"4\" fill=\"var(--muted)\" style=\"--d: .2s;\"/>\n              <text x=\"150\" y=\"123\" text-anchor=\"middle\" fill=\"var(--text)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">1,954</text>\n              <text x=\"150\" y=\"200\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">2020</text>\n              <!-- 2026: actual + proyección -->\n              <rect class=\"svg-bar\" x=\"215\" y=\"67.5\" width=\"50\" height=\"112.5\" rx=\"4\" fill=\"var(--accent)\" style=\"--d: .35s;\"/>\n              <rect x=\"215\" y=\"30\" width=\"50\" height=\"37.5\" rx=\"4\" fill=\"var(--accent)\" opacity=\"0.35\" stroke=\"var(--accent)\" stroke-dasharray=\"4 3\"/>\n              <text x=\"240\" y=\"20\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"13\" font-weight=\"900\" class=\"mono\">6,317*</text>\n              <text x=\"240\" y=\"130\" text-anchor=\"middle\" fill=\"#F9F9F9\" font-size=\"12.5\" font-weight=\"800\" class=\"mono\">4,737</text>\n              <text x=\"240\" y=\"200\" text-anchor=\"middle\" fill=\"var(--accent)\" font-size=\"12\" font-weight=\"800\" class=\"mono\">2026</text>\n            </svg>\n            <p class=\"sub\" style=\"font-size: 0.78rem; margin-top: 10px;\">*2026: US$4,737M ene–sep + US$1,580M proyectados (oct–dic).</p>\n          </div>\n        </div>\n                <p class=\"footnote anim d2\" style=\"margin-top: clamp(16px, 2.4vh, 24px);\">WTI: EIA, promedio anual. Precios: MICM, cierre 2019 y semana 28 nov–4 dic 2026. Factura: BCRD; 2019 US$3,557.6M; 2020 US$1,954.4M; 2026 ene–sep US$4,737.4M + proyección oct–dic US$1,580M. Incluye toda la economía.</p>\n      </div>\n    "
+      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none;\">El país importa <span class=\"accent\">casi todo</span> el combustible.</h2>\n        <p class=\"sub anim d1\" style=\"max-width: 92ch;\">Refidomsa refina ~21%. El resto —8 de cada 10 galones— llega ya refinado y se paga al precio internacional.</p>\n        <div class=\"anim d1\" style=\"display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: clamp(28px, 4vw, 64px); align-items: center; width: 100%; margin-top: clamp(24px, 3.6vh, 40px);\">\n          <div class=\"import-donut\" role=\"img\" aria-label=\"79% del combustible que consume el país es importado\">\n            <svg viewBox=\"0 0 200 200\" aria-hidden=\"true\">\n              <circle class=\"import-donut__track\" cx=\"100\" cy=\"100\" r=\"78\" pathLength=\"100\" />\n              <circle class=\"import-donut__arc\" cx=\"100\" cy=\"100\" r=\"78\" pathLength=\"100\" />\n            </svg>\n            <div class=\"import-donut__center\">\n              <div class=\"import-donut__num\"><span data-countup data-to=\"79\" data-dur=\"1500\">79</span>%</div>\n              <div class=\"import-donut__label\">importado</div>\n            </div>\n          </div>\n          <div style=\"display: grid; gap: clamp(16px, 2.4vh, 26px);\">\n            <div style=\"border-top: 1px solid var(--border); padding-top: 10px;\">\n              <div class=\"kpi-label\">Consumo nacional</div>\n              <div class=\"kpi-num\"><span data-countup data-to=\"142.5\" data-decimals=\"1\" data-dur=\"1500\">142.5</span><span class=\"unit\">mil bpd</span></div>\n              <div class=\"kpi-sub\">Rango oficial: 140–145 mil barriles por día.</div>\n            </div>\n            <div style=\"border-top: 1px solid var(--border); padding-top: 10px;\">\n              <div class=\"kpi-label\">Refidomsa procesa</div>\n              <div class=\"kpi-num\"><span data-countup data-to=\"30\" data-dur=\"1500\">30</span><span class=\"unit\">mil bpd</span></div>\n              <div class=\"kpi-sub\">21% del consumo. Capacidad instalada: 34 mil bpd.</div>\n            </div>\n            <div style=\"border-top: 1px solid var(--border); padding-top: 10px;\">\n              <div class=\"kpi-label\" style=\"color: var(--accent-text);\">Importado</div>\n              <div class=\"kpi-num\" style=\"color: var(--accent);\"><span data-countup data-to=\"112.5\" data-decimals=\"1\" data-dur=\"1500\">112.5</span><span class=\"unit\">mil bpd</span></div>\n              <div class=\"kpi-sub\">79% del consumo · 8 de cada 10 galones.</div>\n            </div>\n          </div>\n        </div>\n        <p class=\"footnote anim d2\" style=\"margin-top: clamp(16px, 2.4vh, 24px);\">Consumo y refinación local: Refidomsa (Samuel Pereyra, 26 nov 2026). Consumo de referencia: 142.5 mil bpd (punto medio de 140–145 mil). Importado: 142.5 − 30 = 112.5 mil bpd (79%). Precios locales: MICM, semana 26 dic 2026–1 ene 2027.</p>\n      </div>\n"
     },
     {
       "key": "i",
@@ -1002,7 +1017,7 @@
       "act": "El precio",
       "objective": "Mostrar que RD importa producto refinado, no crudo, y separar la prima de refinación del precio del barril.",
       "duration": 55,
-      "data": "WTI 2026: US$87.02/bbl. Refinada importada: US$127.30/bbl eq. = US$3.031/gal × 60.21 = RD$182.50/gal (costo del producto). Prima 46.3%. Surtidor regular: RD$317.50/gal.",
+      "data": "WTI 2026: US$87.02/bbl. Refinada importada: US$127.30/bbl eq. = US$3.031/gal × 60.21 = RD$182.50/gal (costo del producto). Prima 46.3%. Surtidor regular: RD$317.50/gal (MICM, semana 26 dic 2026–1 ene 2027).",
       "visual": "Cadena de cuatro pasos (crudo, refinería exterior, transporte, distribuidor-surtidor) con foco secuencial y cifras que suben.",
       "animation": "Cada paso se ilumina en orden; los números suben de 0 a su valor al entrar la lámina.",
       "source": [
@@ -1010,128 +1025,22 @@
         "DINERO-COMBUSTIBLES-2026",
         "EIA-WTI-2026",
         "EIA-GULF-2026",
-        "MICM-PRECIOS-2026",
+        "MICM-PRECIOS-DIC-2026",
         "PRIMA-REFINADA-2026"
       ],
-      "footnote": "Gasolina refinada: spot regular del Golfo de EE.UU. × 42 galones/barril (EIA, ene–oct 2026). Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, 28 nov–4 dic 2026). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.",
-      "notes": "La cadena se ilumina paso a paso: crudo, refinería exterior, transporte y distribuidor-surtidor. El barril es la materia prima; el galón es el producto. 127.30 US$/bbl ÷ 42 = 3.031 US$/gal × 60.21 = 182.50 RD$/gal: ese es el costo del producto importado, no el precio de surtidor.",
+      "footnote": "Gasolina refinada: spot regular del Golfo de EE.UU. × 42 galones/barril (EIA, ene–oct 2026). Es el producto que RD importa, no el costo de Refidomsa. Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, semana 26 dic 2026–1 ene 2027). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.",
+      "notes": "La cadena se ilumina paso a paso: crudo, refinería exterior, transporte y distribuidor-surtidor. El barril es la materia prima; el galón es el producto. 127.30 US$/bbl ÷ 42 = 3.031 US$/gal × 60.21 = 182.50 RD$/gal: ese es el costo del producto importado, no el precio de surtidor. Precio local congelado hasta el 7 de enero de 2027.",
       "copy": {
         "title": "No compramos barriles. **Compramos galones.**",
         "sub": "Ocho de cada diez galones llegan ya refinados. El barril es la materia prima; el surtidor vende el producto terminado."
       },
-      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none;\">No compramos barriles. <span class=\"accent\">Compramos galones.</span></h2>\n        <p class=\"sub anim d1\" style=\"max-width: 80ch;\">Ocho de cada diez galones llegan ya refinados. El barril es la materia prima; el surtidor vende el producto terminado.</p>\n        <div class=\"anim d1\" style=\"display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.54fr) minmax(0, 0.54fr); gap: clamp(16px, 2.2vw, 30px); align-items: center; margin-top: 20px; width: 100%;\">\n          <div style=\"position: relative;\">\n            <div style=\"position: absolute; left: 20px; top: 42px; bottom: 42px; width: 2px; background: var(--border);\"></div>\n            <div class=\"chain-progress\" style=\"position: absolute; left: 20px; top: 42px; bottom: 42px; width: 2px; background: var(--accent);\"></div>\n            <div class=\"chain-row\" style=\"--i: 0; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;\">\n              <div class=\"chain-badge mono\" style=\"width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;\">01</div>\n              <div>\n                <div style=\"font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;\">Crudo</div>\n                <div class=\"sub\" style=\"margin-top: 1px; font-size: .8rem; max-width: none;\">Materia prima; se compra por barril.</div>\n              </div>\n              <div class=\"mono chain-num\" style=\"text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap;\">US$<span data-countup data-to=\"87.02\" data-decimals=\"2\" data-dur=\"1500\">87.02</span><span style=\"display: block; color: var(--muted); font-size: .75rem; font-weight: 600;\">/bbl</span></div>\n            </div>\n            <div class=\"chain-row\" style=\"--i: 1; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;\">\n              <div class=\"chain-badge mono\" style=\"width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;\">02</div>\n              <div>\n                <div style=\"font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;\">Refinería exterior</div>\n                <div class=\"sub\" style=\"margin-top: 1px; font-size: .8rem; max-width: none;\">La mayor parte se refina fuera.</div>\n              </div>\n              <div class=\"mono chain-num\" style=\"text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap; color: var(--accent-text);\">+<span data-countup data-to=\"46.3\" data-decimals=\"1\" data-dur=\"1500\">46.3</span>%<span style=\"display: block; color: var(--muted); font-size: .75rem; font-weight: 600;\">prima 2026</span></div>\n            </div>\n            <div class=\"chain-row\" style=\"--i: 2; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;\">\n              <div class=\"chain-badge mono\" style=\"width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;\">03</div>\n              <div>\n                <div style=\"font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;\">Transporte</div>\n                <div class=\"sub\" style=\"margin-top: 1px; font-size: .8rem; max-width: none;\">Buque, flete e inventario.</div>\n              </div>\n              <div class=\"mono chain-num\" style=\"text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap;\">semanas<span style=\"display: block; color: var(--muted); font-size: .75rem; font-weight: 600;\">de tránsito</span></div>\n            </div>\n            <div class=\"chain-row\" style=\"--i: 3; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;\">\n              <div class=\"chain-badge mono\" style=\"width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); color: var(--accent-text); position: relative; z-index: 1;\">04</div>\n              <div>\n                <div style=\"font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;\">Distribuidor → surtidor</div>\n                <div class=\"sub\" style=\"margin-top: 1px; font-size: .8rem; max-width: none;\">Surte al detallista; precio final congelado.</div>\n              </div>\n              <div class=\"mono chain-num\" style=\"text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap; color: var(--accent-text);\">RD$<span data-countup data-to=\"317.50\" data-decimals=\"2\" data-dur=\"1500\">317.50</span><span style=\"display: block; color: var(--muted); font-size: .75rem; font-weight: 600;\">/galón regular</span></div>\n            </div>\n          </div>\n          <div style=\"text-align: center; border-left: 1px solid var(--border); padding-left: clamp(18px, 2.2vw, 32px);\">\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted);\">ORIGEN DEL GALÓN</div>\n            <div style=\"font-size: clamp(2.9rem, 4.4vw, 4rem); font-weight: 900; letter-spacing: -.07em; line-height: .9; margin-top: 8px;\">8<span style=\"font-size: .42em; color: var(--muted); letter-spacing: -.02em;\">/10</span></div>\n            <div style=\"font-size: .88rem; font-weight: 750; color: var(--text-sec); margin-top: 2px;\">llegan ya refinados</div>\n            <div style=\"display: flex; height: 16px; border-radius: 999px; overflow: hidden; margin-top: 18px; background: var(--elevated);\">\n              <div style=\"width: 79%; background: var(--accent);\"></div>\n              <div style=\"width: 21%; background: var(--muted); opacity: .5;\"></div>\n            </div>\n            <div class=\"mono\" style=\"display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: .75rem; color: var(--muted);\">\n              <span><b style=\"color: var(--accent-text);\">79%</b> importado</span>\n              <span><b style=\"color: var(--text-sec);\">21%</b> local</span>\n            </div>\n            <div class=\"sub\" style=\"font-size: .76rem; margin-top: 14px; text-align: left; max-width: none;\">Consumo: <b>140–145 mil bpd</b>.<br />Refidomsa: <b>~30 mil bpd</b> (21%).</div>\n          </div>\n          <div style=\"text-align: center; border-left: 1px solid var(--border); padding-left: clamp(16px, 2vw, 28px);\">\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .07em; color: var(--accent-text);\">GASOLINA IMPORTADA</div>\n            <div style=\"font-size: clamp(2.9rem, 4.4vw, 4rem); font-weight: 900; letter-spacing: -.06em; line-height: .95; margin-top: 8px; color: var(--accent-text);\">+46.3%</div>\n            <div style=\"font-size: .88rem; font-weight: 750; color: var(--text-sec); margin-top: 2px;\">prima sobre el WTI · spot Golfo EE.UU.</div>\n            <div style=\"display: grid; gap: 5px; margin-top: 16px; text-align: left;\">\n              <div style=\"display: flex; justify-content: space-between; gap: 8px; font-size: .75rem;\"><span style=\"color: var(--muted);\">Refinada importada</span><b class=\"mono\" style=\"font-size: .75rem;\">US$127.30</b></div>\n              <div style=\"height: 8px; border-radius: 999px; overflow: hidden; background: var(--elevated);\"><div style=\"width: 100%; height: 100%; background: var(--accent);\"></div></div>\n              <div style=\"display: flex; justify-content: space-between; gap: 8px; font-size: .75rem; margin-top: 2px;\"><span style=\"color: var(--muted);\">WTI</span><b class=\"mono\" style=\"font-size: .75rem;\">US$87.02</b></div>\n              <div style=\"height: 8px; border-radius: 999px; overflow: hidden; background: var(--elevated);\"><div style=\"width: 68.4%; height: 100%; background: var(--muted); opacity: .6;\"></div></div>\n            </div>\n            <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 7px;\">+US$40.28 por barril</div>\n          </div>\n        </div>\n        <p class=\"footnote anim d2\">Gasolina refinada: spot regular del Golfo de EE.UU. × 42 galones/barril (EIA, ene–oct 2026). Es el producto que RD importa, no el costo de Refidomsa. Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, 28 nov–4 dic 2026). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.</p>\n      </div>\n"
-    },
-    {
-      "key": "p",
-      "title": "La gasolina refinada cuesta 46% más",
-      "type": "table",
-      "act": "El precio",
-      "objective": "Separar el precio del crudo del precio del producto refinado que importa RD y mostrar la prima en cada choque.",
-      "duration": 60,
-      "data": "WTI 2017–2026 (US$/bbl): 50.80, 65.23, 56.99, 39.16, 68.13, 94.90, 77.58, 76.63, 65.39, 87.02. Refinada (US$/bbl): 67.28, 79.25, 71.44, 47.21, 86.73, 123.86, 104.37, 94.04, 84.71, 127.30. Prima: 32.4%, 21.5%, 25.4%, 20.6%, 27.3%, 30.5%, 34.5%, 22.7%, 29.6%, 46.3%. Dólar 47.53 → 60.21 (+26.7%).",
-      "visual": "Tabla de cinco columnas y diez años; la prima de 2026 en acento.",
-      "animation": "Tabla entra como bloque; fila 2026 resaltada.",
-      "source": [
-        "EIA-WTI-2026",
-        "EIA-GULF-2026",
-        "PRIMA-REFINADA-2026",
-        "BCRD-TC-2026",
-        "BM-TC-2026"
-      ],
-      "footnote": "WTI: promedio anual, EIA (2026: ene–oct). Refinada: gasolina regular spot del Golfo de EE.UU. × 42 galones/barril, EIA (2026: ene–oct). Prima = refinada ÷ WTI − 1. Tipo de cambio: BCRD (2019–2026); 2017–2018, Banco Mundial, promedio anual. Cálculos propios.",
-      "notes": "La idea: el barril es referencia; RD compra gasolina ya refinada. La prima no es un impuesto ni un flete fijo: incluye margen de refinación y estrechez de producto. 127.30 US$/bbl eq. ÷ 42 = 3.031 US$/gal; × 60.21 = 182.50 RD$/gal. No es el precio de surtidor.",
-      "copy": {
-        "title": "La gasolina refinada cuesta **46% más** que el barril.",
-        "sub": "WTI, gasolina regular del Golfo de EE.UU. y tipo de cambio, por barril equivalente. Promedios anuales 2017–2026.",
-        "columns": [
-          "Año",
-          "WTI (US$/bbl)",
-          "Refinada (US$/bbl)",
-          "Prima",
-          "Dólar (RD$/US$)"
-        ],
-        "rows": [
-          [
-            "2017",
-            "50.80",
-            "67.28",
-            "32.4%",
-            "47.53"
-          ],
-          [
-            "2018",
-            "65.23",
-            "79.25",
-            "21.5%",
-            "49.51"
-          ],
-          [
-            "2019",
-            "56.99",
-            "71.44",
-            "25.4%",
-            "51.25"
-          ],
-          [
-            "2020",
-            "39.16",
-            "47.21",
-            "20.6%",
-            "56.47"
-          ],
-          [
-            "2021",
-            "68.13",
-            "86.73",
-            "27.3%",
-            "57.20"
-          ],
-          [
-            "2022",
-            "94.90",
-            "123.86",
-            "30.5%",
-            "55.09"
-          ],
-          [
-            "2023",
-            "77.58",
-            "104.37",
-            "34.5%",
-            "56.15"
-          ],
-          [
-            "2024",
-            "76.63",
-            "94.04",
-            "22.7%",
-            "59.57"
-          ],
-          [
-            "2025",
-            "65.39",
-            "84.71",
-            "29.6%",
-            "61.99"
-          ],
-          {
-            "cells": [
-              "2026*",
-              "87.02",
-              "127.30",
-              "**46.3%**",
-              "60.21"
-            ],
-            "highlight": true
-          }
-        ]
-      }
+      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none;\">No compramos barriles. <span class=\"accent\">Compramos galones.</span></h2>\n        <p class=\"sub anim d1\" style=\"max-width: 80ch;\">Ocho de cada diez galones llegan ya refinados. El barril es la materia prima; el surtidor vende el producto terminado.</p>\n        <div class=\"anim d1\" style=\"display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.54fr) minmax(0, 0.54fr); gap: clamp(16px, 2.2vw, 30px); align-items: center; margin-top: 20px; width: 100%;\">\n          <div style=\"position: relative;\">\n            <div style=\"position: absolute; left: 20px; top: 42px; bottom: 42px; width: 2px; background: var(--border);\"></div>\n            <div class=\"chain-progress\" style=\"position: absolute; left: 20px; top: 42px; bottom: 42px; width: 2px; background: var(--accent);\"></div>\n            <div class=\"chain-row\" style=\"--i: 0; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;\">\n              <div class=\"chain-badge mono\" style=\"width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;\">01</div>\n              <div>\n                <div style=\"font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;\">Crudo</div>\n                <div class=\"sub\" style=\"margin-top: 1px; font-size: .8rem; max-width: none;\">Materia prima; se compra por barril.</div>\n              </div>\n              <div class=\"mono chain-num\" style=\"text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap;\">US$<span data-countup data-to=\"87.02\" data-decimals=\"2\" data-dur=\"1500\">87.02</span><span style=\"display: block; color: var(--muted); font-size: .75rem; font-weight: 600;\">/bbl</span></div>\n            </div>\n            <div class=\"chain-row\" style=\"--i: 1; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;\">\n              <div class=\"chain-badge mono\" style=\"width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;\">02</div>\n              <div>\n                <div style=\"font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;\">Refinería exterior</div>\n                <div class=\"sub\" style=\"margin-top: 1px; font-size: .8rem; max-width: none;\">La mayor parte se refina fuera.</div>\n              </div>\n              <div class=\"mono chain-num\" style=\"text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap; color: var(--accent-text);\">+<span data-countup data-to=\"46.3\" data-decimals=\"1\" data-dur=\"1500\">46.3</span>%<span style=\"display: block; color: var(--muted); font-size: .75rem; font-weight: 600;\">prima 2026</span></div>\n            </div>\n            <div class=\"chain-row\" style=\"--i: 2; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;\">\n              <div class=\"chain-badge mono\" style=\"width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;\">03</div>\n              <div>\n                <div style=\"font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;\">Transporte</div>\n                <div class=\"sub\" style=\"margin-top: 1px; font-size: .8rem; max-width: none;\">Buque, flete e inventario.</div>\n              </div>\n              <div class=\"mono chain-num\" style=\"text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap;\">semanas<span style=\"display: block; color: var(--muted); font-size: .75rem; font-weight: 600;\">de tránsito</span></div>\n            </div>\n            <div class=\"chain-row\" style=\"--i: 3; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;\">\n              <div class=\"chain-badge mono\" style=\"width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); color: var(--accent-text); position: relative; z-index: 1;\">04</div>\n              <div>\n                <div style=\"font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;\">Distribuidor → surtidor</div>\n                <div class=\"sub\" style=\"margin-top: 1px; font-size: .8rem; max-width: none;\">Surte al detallista; precio final congelado.</div>\n              </div>\n              <div class=\"mono chain-num\" style=\"text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap; color: var(--accent-text);\">RD$<span data-countup data-to=\"317.50\" data-decimals=\"2\" data-dur=\"1500\">317.50</span><span style=\"display: block; color: var(--muted); font-size: .75rem; font-weight: 600;\">/galón regular</span></div>\n            </div>\n          </div>\n          <div style=\"text-align: center; border-left: 1px solid var(--border); padding-left: clamp(18px, 2.2vw, 32px);\">\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted);\">ORIGEN DEL GALÓN</div>\n            <div style=\"font-size: clamp(2.9rem, 4.4vw, 4rem); font-weight: 900; letter-spacing: -.07em; line-height: .9; margin-top: 8px;\">8<span style=\"font-size: .42em; color: var(--muted); letter-spacing: -.02em;\">/10</span></div>\n            <div style=\"font-size: .88rem; font-weight: 750; color: var(--text-sec); margin-top: 2px;\">llegan ya refinados</div>\n            <div style=\"display: flex; height: 16px; border-radius: 999px; overflow: hidden; margin-top: 18px; background: var(--elevated);\">\n              <div style=\"width: 79%; background: var(--accent);\"></div>\n              <div style=\"width: 21%; background: var(--muted); opacity: .5;\"></div>\n            </div>\n            <div class=\"mono\" style=\"display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: .75rem; color: var(--muted);\">\n              <span><b style=\"color: var(--accent-text);\">79%</b> importado</span>\n              <span><b style=\"color: var(--text-sec);\">21%</b> local</span>\n            </div>\n            <div class=\"sub\" style=\"font-size: .76rem; margin-top: 14px; text-align: left; max-width: none;\">Consumo: <b>140–145 mil bpd</b>.<br />Refidomsa: <b>~30 mil bpd</b> (21%).</div>\n          </div>\n          <div style=\"text-align: center; border-left: 1px solid var(--border); padding-left: clamp(16px, 2vw, 28px);\">\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .07em; color: var(--accent-text);\">GASOLINA IMPORTADA</div>\n            <div style=\"font-size: clamp(2.9rem, 4.4vw, 4rem); font-weight: 900; letter-spacing: -.06em; line-height: .95; margin-top: 8px; color: var(--accent-text);\">+46.3%</div>\n            <div style=\"font-size: .88rem; font-weight: 750; color: var(--text-sec); margin-top: 2px;\">prima sobre el WTI · spot Golfo EE.UU.</div>\n            <div style=\"display: grid; gap: 5px; margin-top: 16px; text-align: left;\">\n              <div style=\"display: flex; justify-content: space-between; gap: 8px; font-size: .75rem;\"><span style=\"color: var(--muted);\">Refinada importada</span><b class=\"mono\" style=\"font-size: .75rem;\">US$127.30</b></div>\n              <div style=\"height: 8px; border-radius: 999px; overflow: hidden; background: var(--elevated);\"><div style=\"width: 100%; height: 100%; background: var(--accent);\"></div></div>\n              <div style=\"display: flex; justify-content: space-between; gap: 8px; font-size: .75rem; margin-top: 2px;\"><span style=\"color: var(--muted);\">WTI</span><b class=\"mono\" style=\"font-size: .75rem;\">US$87.02</b></div>\n              <div style=\"height: 8px; border-radius: 999px; overflow: hidden; background: var(--elevated);\"><div style=\"width: 68.4%; height: 100%; background: var(--muted); opacity: .6;\"></div></div>\n            </div>\n            <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 7px;\">+US$40.28 por barril</div>\n          </div>\n        </div>\n        <p class=\"footnote anim d2\">Gasolina refinada: spot regular del Golfo de EE.UU. × 42 galones/barril (EIA, ene–oct 2026). Es el producto que RD importa, no el costo de Refidomsa. Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, semana 26 dic 2026–1 ene 2027). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.</p>\n      </div>\n"
     },
     {
       "key": "e",
       "title": "El crudo no explica todo. La prima de refino se disparó",
       "type": "raw",
-      "act": "Combustible",
+      "act": "El precio",
       "objective": "Explicar por qué la gasolina refinada costó más que el crudo en 2026 y qué factores siguen tensos.",
       "duration": 45,
       "data": "Prima mensual 2026: ene 43.4%, feb 28.5%, mar 31.9%, abr 35.6%, may 43.6%, jun 49.2%, jul 71.1%, ago 66.3%, sep 61.1%, oct 37.5%. Promedio ene–oct: 46.3% (2017–2025: 27.2%). Utilización de refinerías EE.UU.: 97.5% (semana al 20 nov 2026). Inventarios: diésel 6% bajo el promedio de 5 años; gasolina 3% sobre. Flujo por Hormuz: 4.9 mb/d en 2T2026 vs 21.6 en 4T2025.",
@@ -1153,114 +1062,30 @@
       }
     },
     {
-      "key": "x",
-      "title": "¿Por qué no refinamos nosotros la gasolina?",
-      "type": "raw",
-      "act": "El precio",
-      "objective": "Explicar por qué el país no refina a escala: capacidad pequeña, crudo importado y costo de una refinería nueva.",
-      "duration": 55,
-      "data": "Refidomsa procesa 30,000 bpd de una capacidad instalada de 34,000; el consumo nacional es 140,000–145,000 bpd (~142,500). Importado: 112,500 bpd (~79%). Una refinería nueva de 150,000 bpd costaría ~US$6,000M. RD no produce petróleo: el crudo se importa.",
-      "visual": "Barra apilada del consumo nacional: 21% Refidomsa y 79% importado, con tres razones (escala, crudo, costo).",
-      "animation": "Entra el titular, la barra y las tres razones.",
-      "source": [
-        "REFIDOMSA-EXPANSION-2026",
-        "MICM-PRECIOS-2026"
-      ],
-      "footnote": "Refidomsa: declaraciones de Samuel Pereyra, 26 nov 2026 (30,000 bpd procesados; consumo 140,000–145,000 bpd; refinería nueva de 150,000 bpd ~US$6,000M). Consumo anual: 50 millones de barriles; Refidomsa refina 10.4 millones. Cálculos propios: 30 ÷ 142.5 = 21%; 142.5 − 30 = 112.5 mil bpd.",
-      "notes": "La idea: no es que falte voluntad, es que la escala no cierra. Refidomsa cubre ~21% del consumo; el resto llega refinado. Y aunque se ampliara, el crudo tendría que importarse porque RD no produce petróleo. Ese es el límite físico y económico.",
-      "copy": {
-        "title": "¿Por qué no refinamos nosotros la gasolina?",
-        "sub": "Refidomsa procesa 30 mil barriles diarios; el país consume 140–145 mil. Refinar aquí no elimina la importación: la mueve al crudo."
-      },
-      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none;\">¿Por qué no refinamos nosotros la gasolina?</h2>\n        <p class=\"sub anim d1\" style=\"max-width: 94ch;\">Refidomsa procesa 30 mil barriles diarios; el país consume 140–145 mil. Refinar aquí no elimina la importación: la mueve al crudo.</p>\n        <div class=\"anim d1\" style=\"display: grid; grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.72fr); gap: clamp(24px, 3.4vw, 54px); align-items: center; width: 100%; margin-top: 18px;\">\n          <div>\n            <svg viewBox=\"0 0 620 170\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Consumo nacional de 142.5 mil barriles diarios: 30 mil refinados por Refidomsa y 112.5 mil importados\">\n              <defs>\n                <clipPath id=\"barConsumo\"><rect x=\"0\" y=\"30\" width=\"600\" height=\"64\" rx=\"6\"/></clipPath>\n              </defs>\n              <text x=\"0\" y=\"14\" fill=\"var(--muted)\" font-size=\"11.5\" font-weight=\"800\" letter-spacing=\"0.5\" class=\"mono\">CONSUMO NACIONAL · 142.5 MIL BPD</text>\n              <g clip-path=\"url(#barConsumo)\">\n                <rect x=\"0\" y=\"30\" width=\"126.3\" height=\"64\" fill=\"var(--accent)\"/>\n                <rect x=\"126.3\" y=\"30\" width=\"473.7\" height=\"64\" fill=\"var(--text)\" opacity=\"0.86\"/>\n              </g>\n              <text x=\"0\" y=\"122\" fill=\"var(--accent-text)\" font-size=\"11.5\" font-weight=\"900\" class=\"mono\">REFIDOMSA · 30 MIL (21%)</text>\n              <text x=\"600\" y=\"122\" text-anchor=\"end\" fill=\"var(--text-sec)\" font-size=\"11.5\" font-weight=\"900\" class=\"mono\">IMPORTADO · 112.5 MIL (79%)</text>\n              <line x1=\"126.3\" y1=\"100\" x2=\"126.3\" y2=\"108\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/>\n              <line x1=\"0\" y1=\"100\" x2=\"0\" y2=\"108\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/>\n              <line x1=\"600\" y1=\"100\" x2=\"600\" y2=\"108\" stroke=\"var(--muted)\" stroke-width=\"1.4\"/>\n            </svg>\n          </div>\n          <div style=\"display: grid; gap: 13px;\">\n            <div style=\"border-top: 1px solid var(--border); padding-top: 11px;\">\n              <div style=\"font-size: clamp(.94rem, 1.18vw, 1.06rem); font-weight: 800; margin-top: 3px; line-height: 1.15;\">30 mil bpd no cubren 142.5 mil.</div>\n              <div class=\"sub\" style=\"font-size: .82rem; margin-top: 2px; max-width: none;\">La refinería cubre ~21% del consumo.</div>\n            </div>\n            <div style=\"border-top: 1px solid var(--border); padding-top: 11px;\">\n              <div style=\"font-size: clamp(.94rem, 1.18vw, 1.06rem); font-weight: 800; margin-top: 3px; line-height: 1.15;\">RD no produce petróleo.</div>\n              <div class=\"sub\" style=\"font-size: .82rem; margin-top: 2px; max-width: none;\">Aun con más capacidad, el crudo llegaría importado.</div>\n            </div>\n            <div style=\"border-top: 1px solid var(--border); padding-top: 11px;\">\n              <div style=\"font-size: clamp(.94rem, 1.18vw, 1.06rem); font-weight: 800; margin-top: 3px; line-height: 1.15;\">Una refinería nueva: ~US$6,000M.</div>\n              <div class=\"sub\" style=\"font-size: .82rem; margin-top: 2px; max-width: none;\">Y tarda 5–7 años en operar.</div>\n            </div>\n          </div>\n        </div>\n        <p class=\"footnote anim d2\">Refidomsa: declaraciones de Samuel Pereyra, 26 nov 2026 (30,000 bpd procesados; consumo 140,000–145,000 bpd; refinería nueva de 150,000 bpd ~US$6,000M). Consumo anual: 50 millones de barriles; Refidomsa refina 10.4 millones. Cálculos propios: 30 ÷ 142.5 = 21%; 142.5 − 30 = 112.5 mil bpd.</p>\n      </div>\n"
-    },
-    {
-      "key": "y",
-      "title": "¿Cuánto costaría ampliar Refidomsa?",
-      "type": "raw",
-      "act": "El precio",
-      "objective": "Cuantificar el costo y el tiempo de ampliar la refinación: ampliación incremental vs refinería nueva a escala.",
-      "duration": 55,
-      "data": "Ampliación 2014: US$25M para pasar de 30,500 a 34,000 bpd (+3,500), con 80 días de parada. Refinería nueva de 150,000 bpd: ~US$6,000M y 5–7 años. Subsidio 2026: RD$46,145M ÷ 60.21 = US$766M; 6,000 ÷ 766 = 7.8 años de subsidio. Costo por bpd: nueva US$40,000; ampliación 2014 US$7,143.",
-      "visual": "Gráfico de dos barras: inversión de una refinería nueva (US$6,000M) vs subsidio de un año (US$766M), con 7.8×.",
-      "animation": "Entra el titular, las barras y las tres cifras.",
-      "source": [
-        "REFIDOMSA-EXPANSION-2026",
-        "REFINERIA-TIEMPO-2025",
-        "REFIDOMSA-2014-AMPLIACION",
-        "MICM-PRECIOS-2026",
-        "BCRD-TC-2026"
-      ],
-      "footnote": "Refinería nueva: ~US$6,000M para 150,000 bpd (Samuel Pereyra, Refidomsa, 26 nov 2026). Tiempo: 5–7 años para una refinería de escala (El Financiero, 17 jul 2025; Dos Bocas, 340,000 bpd, ~6 años). Ampliación 2014: US$25M para pasar de 30,500 a 34,000 bpd, con 80 días de parada (elDinero, 2014). Subsidio 2026: RD$46,145M ÷ 60.21 = US$766M; 6,000 ÷ 766 = 7.8. Cálculos propios.",
-      "notes": "Dos verdades incómodas: ampliar lo que existe es barato por barril (US$25M por +3,500 bpd en 2014), pero no alcanza para cubrir el consumo; llegar a escala implica una refinería nueva de ~US$6,000M y 5–7 años. Y el crudo seguiría importándose. El subsidio de 2026 equivale a 7.8 años de esa inversión.",
-      "copy": {
-        "title": "¿Cuánto costaría ampliar Refidomsa?",
-        "sub": "Ampliar lo existente suma ~3,500 bpd por US$25M. Una refinería nueva cuesta ~US$6,000M y toma 5–7 años: 7.8 veces el subsidio de 2026."
-      },
-      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none;\">¿Cuánto costaría ampliar Refidomsa?</h2>\n        <p class=\"sub anim d1\" style=\"max-width: 94ch;\">Ampliar lo existente suma ~3,500 bpd por US$25M. Una refinería nueva cuesta ~US$6,000M y toma 5–7 años: 7.8 veces el subsidio de 2026.</p>\n        <div class=\"anim d1\" style=\"display: grid; grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.68fr); gap: clamp(24px, 3.4vw, 50px); align-items: center; width: 100%; margin-top: 16px;\">\n          <div>\n            <svg viewBox=\"0 0 620 200\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Inversión: refinería nueva US$6,000 millones vs subsidio de 2026 US$766 millones\">\n              <text x=\"0\" y=\"12\" fill=\"var(--muted)\" font-size=\"11\" font-weight=\"800\" letter-spacing=\"0.5\" class=\"mono\">INVERSIÓN · US$ MILLONES</text>\n\n              <text x=\"0\" y=\"46\" fill=\"var(--text)\" font-size=\"13\" font-weight=\"800\">Refinería nueva</text>\n              <text x=\"0\" y=\"62\" fill=\"var(--muted)\" font-size=\"10.5\" class=\"mono\">150 mil bpd</text>\n              <text x=\"620\" y=\"46\" text-anchor=\"end\" fill=\"var(--accent-text)\" font-size=\"13\" font-weight=\"900\" class=\"mono\">US$6,000M</text>\n              <rect x=\"0\" y=\"72\" width=\"560\" height=\"30\" rx=\"4\" fill=\"var(--accent)\"/>\n\n              <text x=\"0\" y=\"134\" fill=\"var(--text)\" font-size=\"13\" font-weight=\"800\">Subsidio 2026</text>\n              <text x=\"0\" y=\"150\" fill=\"var(--muted)\" font-size=\"10.5\" class=\"mono\">un año</text>\n              <text x=\"620\" y=\"134\" text-anchor=\"end\" fill=\"var(--text)\" font-size=\"13\" font-weight=\"900\" class=\"mono\">US$766M</text>\n              <rect x=\"0\" y=\"160\" width=\"71.5\" height=\"30\" rx=\"4\" fill=\"var(--text)\" opacity=\"0.82\"/>\n\n              <line x1=\"0\" y1=\"198\" x2=\"560\" y2=\"198\" stroke=\"var(--border)\"/>\n            </svg>\n          </div>\n          <div style=\"display: grid; gap: 14px;\">\n            <div style=\"border-top: 1px solid var(--border); padding-top: 10px;\">\n              <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted);\">TIEMPO</div>\n              <div style=\"font-size: clamp(1.45rem, 2.2vw, 1.9rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; margin-top: 3px;\">5–7 años</div>\n              <div class=\"sub\" style=\"font-size: .8rem; margin-top: 2px; max-width: none;\">para una refinería nueva</div>\n            </div>\n            <div style=\"border-top: 1px solid var(--border); padding-top: 10px;\">\n              <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted);\">AMPLIACIÓN 2014</div>\n              <div style=\"font-size: clamp(1.45rem, 2.2vw, 1.9rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; margin-top: 3px;\">US$25M</div>\n              <div class=\"sub\" style=\"font-size: .8rem; margin-top: 2px; max-width: none;\">+3,500 bpd · 80 días</div>\n            </div>\n            <div style=\"border-top: 1px solid var(--border); padding-top: 10px;\">\n              <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted);\">COSTO POR BPD</div>\n              <div style=\"font-size: clamp(1.45rem, 2.2vw, 1.9rem); font-weight: 900; letter-spacing: -.04em; line-height: 1; margin-top: 3px;\">US$7,143</div>\n              <div class=\"sub\" style=\"font-size: .8rem; margin-top: 2px; max-width: none;\">ampliando; nueva: US$40,000</div>\n            </div>\n          </div>\n        </div>\n        <p class=\"footnote anim d2\">Refinería nueva: ~US$6,000M para 150,000 bpd (Samuel Pereyra, Refidomsa, 26 nov 2026). Tiempo: 5–7 años para una refinería de escala (El Financiero, 17 jul 2025; Dos Bocas, 340,000 bpd, ~6 años). Ampliación 2014: US$25M para pasar de 30,500 a 34,000 bpd, con 80 días de parada (elDinero, 2014). Subsidio 2026: RD$46,145M ÷ 60.21 = US$766M; 6,000 ÷ 766 = 7.8. Cálculos propios.</p>\n      </div>\n"
-    },
-    {
-      "key": "d",
-      "title": "La baja del barril llega tarde",
-      "type": "raw",
-      "act": "El precio",
-      "objective": "Explicar el rezago entre el barril y el surtidor, y el caso en que el margen de refinación impide la baja.",
-      "duration": 55,
-      "data": "Esquema de rezago de ~4 semanas. Caso 24 sep 2026: WTI US$94 → US$91 (−3%); costo de refinar diésel +10%; galón local sin baja.",
-      "visual": "Esquema de dos líneas (barril y precio local) con banda de rezago; panel de caso real con las tres cifras.",
-      "animation": "Las líneas se trazan; la banda de rezago y el panel entran después.",
-      "source": [
-        "DINERO-COMBUSTIBLES-2026",
-        "LEY-112-00",
-        "MICM-PRECIOS-2026"
-      ],
-      "footnote": "Caso del 24 sep 2026, citado por Sanz Lovatón (MICM) el 5 nov 2026, vía elDinero. Precio oficial semanal: Ley 112-00, art. 8. Esquema: elaboración propia; no es una serie histórica.",
-      "notes": "No es que el gobierno «esconda» la baja: el precio oficial se fija semanalmente con referencias internacionales, y entre contrato, buque e inventario pasan semanas. Además, si el margen de refinación sube, el producto puede costar más aunque el crudo baje. El caso del 24 sep es la prueba.",
-      "copy": {
-        "title": "La baja del barril llega tarde. Y a veces no llega.",
-        "sub": "El precio se fija cada semana. Entre contrato, buque e inventario pasan semanas; si sube el margen de refino, el galón no baja."
-      },
-      "html": "      <div class=\"stage stage--ed\">\n        <div class=\"ed\">\n          <div class=\"ed-head\">\n            <h2 class=\"ed-title anim\" style=\"max-width: none;\">La baja del barril llega tarde. <span class=\"accent\">Y a veces no llega.</span></h2>\n            <p class=\"ed-context ed-context--plain anim d1\">El precio se fija cada semana. Entre contrato, buque e inventario pasan semanas; si sube el margen de refino, el galón no baja.</p>\n          </div>\n          <div class=\"ed-grid-2 anim d1\" style=\"grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: clamp(22px, 3vw, 42px); align-items: center;\">\n            <div>\n              <div style=\"display: flex; gap: 20px; align-items: center; margin-bottom: 4px;\">\n                <span class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .05em; color: var(--muted);\"><span style=\"color: var(--muted);\">●</span> BARRIL</span>\n                <span class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .05em; color: var(--muted);\"><span style=\"color: var(--text-sec);\">●</span> PRECIO LOCAL</span>\n              </div>\n              <svg viewBox=\"0 0 620 300\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Esquema del rezago entre la caída del barril y la baja del precio local\">\n                <rect x=\"147.2\" y=\"67.1\" width=\"279.6\" height=\"108.6\" fill=\"var(--accent)\" opacity=\"0.07\"/>\n                <line x1=\"54\" y1=\"67.1\" x2=\"520\" y2=\"67.1\" stroke=\"var(--border)\" stroke-dasharray=\"4 5\"/>\n                <line x1=\"54\" y1=\"230\" x2=\"520\" y2=\"230\" stroke=\"var(--border)\"/>\n                <text x=\"46\" y=\"70.5\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">100</text>\n                <text x=\"46\" y=\"180\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">80</text>\n                <text x=\"54\" y=\"272\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">HOY</text>\n                <text x=\"147.2\" y=\"272\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">SEM 1</text>\n                <text x=\"240.4\" y=\"272\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">SEM 2</text>\n                <text x=\"333.6\" y=\"272\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">SEM 3</text>\n                <text x=\"426.8\" y=\"272\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">SEM 4</text>\n                <text x=\"520\" y=\"272\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">SEM 5</text>\n\n                <polyline class=\"svg-line\" style=\"--d: .10s;\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                  points=\"54,67.1 147.2,148.6 240.4,154.0 333.6,132.3 426.8,175.7 520,164.9\" />\n                <polyline class=\"svg-line\" style=\"--d: .34s;\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                  points=\"54,67.1 426.8,67.1 426.8,110.6 520,110.6\" />\n\n                <circle cx=\"147.2\" cy=\"148.6\" r=\"4.2\" fill=\"var(--accent)\"/>\n                <circle cx=\"426.8\" cy=\"110.6\" r=\"4.2\" fill=\"var(--text-sec)\"/>\n                <text x=\"147.2\" y=\"136\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"12\" font-weight=\"800\" class=\"mono\">CAE EL BARRIL</text>\n                <text x=\"420\" y=\"98\" text-anchor=\"end\" fill=\"var(--text-sec)\" font-size=\"12\" font-weight=\"800\" class=\"mono\">BAJA EL SURTIDOR</text>\n\n                <text x=\"526\" y=\"169\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">Barril</text>\n                <text x=\"526\" y=\"115\" fill=\"var(--text-sec)\" font-size=\"12\" class=\"mono\">Local</text>\n\n                <line x1=\"147.2\" y1=\"238\" x2=\"426.8\" y2=\"238\" stroke=\"var(--accent-text)\" stroke-width=\"1.4\"/>\n                <line x1=\"147.2\" y1=\"238\" x2=\"147.2\" y2=\"243\" stroke=\"var(--accent-text)\" stroke-width=\"1.4\"/>\n                <line x1=\"426.8\" y1=\"238\" x2=\"426.8\" y2=\"243\" stroke=\"var(--accent-text)\" stroke-width=\"1.4\"/>\n                <text x=\"287\" y=\"254\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"12\" font-weight=\"900\" class=\"mono\">REZAGO</text>\n                <text x=\"54\" y=\"292\" fill=\"var(--muted)\" font-size=\"12\" class=\"mono\">Esquema didáctico; no es una serie histórica.</text>\n              </svg>\n            </div>\n            <div style=\"background: var(--surface); border-left: 3px solid var(--accent); padding: 18px 20px;\">\n              <div class=\"mono\" style=\"font-size: .75rem; font-weight: 900; letter-spacing: .08em; color: var(--accent-text);\">CASO REAL · 24 SEP 2026</div>\n              <div style=\"display: grid; gap: 12px; margin-top: 14px;\">\n                <div>\n                  <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted);\">BARRIL</div>\n                  <div style=\"font-size: clamp(1.1rem, 1.5vw, 1.32rem); font-weight: 900; letter-spacing: -.02em;\">US$94 → US$91 <span class=\"mono\" style=\"font-size: .75rem; color: var(--muted);\">−3%</span></div>\n                </div>\n                <div>\n                  <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted);\">COSTO DE REFINAR DIÉSEL</div>\n                  <div style=\"font-size: clamp(1.1rem, 1.5vw, 1.32rem); font-weight: 900; letter-spacing: -.02em;\">+10%</div>\n                </div>\n                <div>\n                  <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted);\">GALÓN LOCAL</div>\n                  <div style=\"font-size: clamp(1.1rem, 1.5vw, 1.32rem); font-weight: 900; letter-spacing: -.02em; color: var(--accent-text);\">Sin baja</div>\n                </div>\n              </div>\n              <p style=\"font-size: .86rem; line-height: 1.45; color: var(--text-sec); margin-top: 14px;\">«El combustible no pudo bajar, a pesar de que el crudo descendió.»</p>\n              <div class=\"mono\" style=\"font-size: .75rem; color: var(--muted); margin-top: 4px;\">— Yayo Sanz Lovatón, MICM</div>\n            </div>\n          </div>\n          <p class=\"ed-foot ed-foot--plain anim d2\">Caso del 24 sep 2026, citado por Sanz Lovatón (MICM) el 5 nov 2026, vía elDinero. Precio oficial semanal: Ley 112-00, art. 8. Esquema: elaboración propia; no es una serie histórica.</p>\n        </div>\n      </div>\n"
-    },
-    {
       "key": "v",
       "title": "¿Por qué la gasolina no baja en República Dominicana?",
       "type": "raw",
       "act": "El precio",
-      "objective": "Explicar el mecanismo semanal del congelamiento: el Estado cubre la brecha cuando el costo sube y la reduce cuando baja.",
+      "objective": "Explicar el mecanismo semanal del congelamiento y el rezago entre el barril y el surtidor, con el caso del 24 sep 2026.",
       "duration": 55,
-      "data": "Tope semanal RD$1,500M; semana 28 nov–4 dic RD$402.4M; acumulado 2026 RD$46,145M. Esquema de tres vasos: costo, precio congelado y cuenta del Estado. Cuando el costo cae, la brecha se reduce y el surtidor no se mueve.",
-      "visual": "Dos paneles de tres vasos cada uno (costo alto vs bajo), con el precio congelado fijo y el vaso del Estado que paga o repone.",
+      "data": "Tope semanal RD$1,500M; semana 26 dic–1 ene 2027 RD$291.0M; acumulado observado+anunciado ~RD$48,323M* (al 18 dic >47,800 + 231.7 + 291.0). Esquema de tres vasos: costo, precio congelado y cuenta del Estado. Caso de rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), costo de refinar diésel +10%, galón local sin baja.",
+      "visual": "Dos paneles de tres vasos (costo alto vs bajo) con el precio congelado y el Estado que paga o repone; el rezago va en la bajada y el pie.",
       "animation": "Los vasos se llenan escalonados; los niveles del Estado cambian entre paneles.",
       "source": [
-        "MICM-PRECIOS-2026",
-        "LEY-112-00"
+        "MICM-PRECIOS-DIC-2026",
+        "DL-PRECIOS-DIC-2026",
+        "DL-PRECIOS-19-25-DIC-2026",
+        "DINERO-COMBUSTIBLES-2026",
+        "LEY-112-00",
+        "MICM-PRECIOS-2026"
       ],
-      "footnote": "MICM, 27 nov 2026. El congelamiento rige hasta el 7 de enero de 2027 mientras el subsidio semanal no supere RD$1,500M. Esquema: el precio congelado no se mueve; la compensación semanal sube o baja. No es un fondo formal: es el efecto del congelamiento sobre la cuenta.",
-      "notes": "El titular plantea la pregunta que el esquema responde: la caída del barril no llega al surtidor porque el precio está congelado; la brecha que paga el Estado se reduce. No afirmar que existe un fondo de estabilización: el MICM no lo ha confirmado. El mecanismo es una compensación semanal. La analogía de los vasos es didáctica, no contable.",
+      "footnote": "MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 15). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.",
+      "notes": "El titular plantea la pregunta que el esquema responde: el precio está congelado; si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce y el surtidor no se mueve. No afirmar que existe un fondo de estabilización: el MICM no lo ha confirmado; es el efecto del congelamiento sobre la cuenta, no un fondo formal. La analogía de los vasos es didáctica, no contable. Rezago: entre contrato, buque e inventario pasan semanas; el 24 sep 2026 el WTI bajó de US$94 a US$91 (−3%), pero el costo de refinar diésel subió 10% y el galón local no bajó (Sanz Lovatón, MICM, 5 nov, vía elDinero).",
       "copy": {
         "title": "¿Por qué la gasolina **no baja** en República Dominicana?",
-        "sub": "El precio está congelado: si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce."
+        "sub": "El precio se fija cada semana y está congelado: si el costo sube, el Estado cubre; si baja, la brecha se reduce. El barril llega tarde."
       },
-      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none;\">¿Por qué la gasolina <span class=\"accent\">no baja</span> en República Dominicana?</h2>\n        <p class=\"sub anim d1\" style=\"max-width: 86ch;\">El precio está congelado: si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce.</p>\n        <div class=\"anim d1\" style=\"display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 3vw, 44px); width: 100%; margin-top: 16px;\">\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 900; letter-spacing: .08em; color: var(--accent-text);\">CUANDO EL COSTO SUBE</div>\n            <svg viewBox=\"0 0 460 260\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Tres vasos: costo alto, precio congelado y Estado que paga\" style=\"height:auto;aspect-ratio:460/260;display:block\">\n              <defs>\n                <clipPath id=\"vLc\"><path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\"/></clipPath>\n                <clipPath id=\"vLp\"><path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\"/></clipPath>\n                <clipPath id=\"vLs\"><path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\"/></clipPath>\n              </defs>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"var(--elevated)\"/>\n              <g class=\"glass-water\" style=\"--d: .12s;\">\n                <rect x=\"24\" y=\"93.2\" width=\"86\" height=\"116.8\" fill=\"var(--muted)\" opacity=\".55\" clip-path=\"url(#vLc)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.2s;\" x1=\"34\" y1=\"93.2\" x2=\"100\" y2=\"93.2\" stroke=\"var(--muted)\" stroke-width=\"2\" opacity=\".7\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .24s;\">\n                <rect x=\"187\" y=\"144.3\" width=\"86\" height=\"65.7\" fill=\"var(--text-sec)\" opacity=\".75\" clip-path=\"url(#vLp)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.5s;\" x1=\"197\" y1=\"144.3\" x2=\"263\" y2=\"144.3\" stroke=\"var(--text-sec)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .36s;\">\n                <rect x=\"350\" y=\"180.8\" width=\"86\" height=\"29.2\" fill=\"var(--accent)\" opacity=\".9\" clip-path=\"url(#vLs)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.8s;\" x1=\"360\" y1=\"180.8\" x2=\"426\" y2=\"180.8\" stroke=\"var(--accent)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <text x=\"67\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">COSTO</text>\n              <text x=\"230\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">PRECIO</text>\n              <text x=\"393\" y=\"50\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ESTADO</text>\n              <text x=\"67\" y=\"232\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ALTO</text>\n              <text x=\"230\" y=\"232\" text-anchor=\"middle\" fill=\"var(--text-sec)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">CONGELADO</text>\n              <text x=\"393\" y=\"232\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">↓ PAGA</text>\n            </svg>\n            <div style=\"font-size: .88rem; font-weight: 700; color: var(--text-sec); margin-top: 2px;\">El Estado pone la diferencia.</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 900; letter-spacing: .08em; color: var(--text-sec);\">CUANDO EL COSTO BAJA</div>\n            <svg viewBox=\"0 0 460 260\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Tres vasos: costo bajo, precio congelado y Estado que repone\" style=\"height:auto;aspect-ratio:460/260;display:block\">\n              <defs>\n                <clipPath id=\"vRc\"><path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\"/></clipPath>\n                <clipPath id=\"vRp\"><path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\"/></clipPath>\n                <clipPath id=\"vRs\"><path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\"/></clipPath>\n              </defs>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"var(--elevated)\"/>\n              <g class=\"glass-water\" style=\"--d: .12s;\">\n                <rect x=\"24\" y=\"129.7\" width=\"86\" height=\"80.3\" fill=\"var(--muted)\" opacity=\".55\" clip-path=\"url(#vRc)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.2s;\" x1=\"34\" y1=\"129.7\" x2=\"100\" y2=\"129.7\" stroke=\"var(--muted)\" stroke-width=\"2\" opacity=\".7\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .24s;\">\n                <rect x=\"187\" y=\"144.3\" width=\"86\" height=\"65.7\" fill=\"var(--text-sec)\" opacity=\".75\" clip-path=\"url(#vRp)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.5s;\" x1=\"197\" y1=\"144.3\" x2=\"263\" y2=\"144.3\" stroke=\"var(--text-sec)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .36s;\">\n                <rect x=\"350\" y=\"137\" width=\"86\" height=\"73\" fill=\"var(--accent)\" opacity=\".9\" clip-path=\"url(#vRs)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.8s;\" x1=\"360\" y1=\"137\" x2=\"426\" y2=\"137\" stroke=\"var(--accent)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <text x=\"67\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">COSTO</text>\n              <text x=\"230\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">PRECIO</text>\n              <text x=\"393\" y=\"50\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ESTADO</text>\n              <text x=\"67\" y=\"232\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">BAJO</text>\n              <text x=\"230\" y=\"232\" text-anchor=\"middle\" fill=\"var(--text-sec)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">CONGELADO</text>\n              <text x=\"393\" y=\"232\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">↑ REPONE</text>\n            </svg>\n            <div style=\"font-size: .88rem; font-weight: 700; color: var(--text-sec); margin-top: 2px;\">La diferencia se reduce; repone.</div>\n          </div>\n        </div>\n        <div class=\"anim d2\" style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;\">\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">TOPE SEMANAL</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em;\">RD$1,500M</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">ESTA SEMANA</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em;\">RD$402.4M</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">ACUMULADO 2026</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em; color: var(--accent-text);\">RD$46,145M</div>\n          </div>\n        </div>\n        <p class=\"footnote anim d2\">MICM, 27 nov 2026. El congelamiento rige hasta el 7 de enero de 2027 mientras el subsidio semanal no supere RD$1,500M. Esquema: el precio congelado no se mueve; la compensación semanal sube o baja. No es un fondo formal: es el efecto del congelamiento sobre la cuenta.</p>\n      </div>\n"
-    },
-    {
-      "key": "$",
-      "title": "Gasolina ene–dic 2026",
-      "type": "raw",
-      "act": "El precio",
-      "objective": "Mostrar la serie mensual de 2026 con los precios oficiales de diciembre ya fijados y el congelamiento hasta enero de 2027.",
-      "duration": 55,
-      "data": "Premium: +17.6% al 11-S y +24.8% al cierre (RD$290.10 → RD$362.10); regular: +16.5% (RD$272.50 → RD$317.50); EE.UU.: +48.7%; subsidio RD$46,145M al 27 nov. Diciembre: precios oficiales congelados hasta el 7 de enero de 2027.",
-      "visual": "Gráfico de líneas SVG con datos finales a diciembre; copia de la lámina 30 canónica.",
-      "animation": "La del deck canónico (trazado, pulso y viajero).",
-      "source": [
-        "MICM-PRECIOS-2026",
-        "EIA-WTI-2026"
-      ],
-      "footnote": "",
-      "notes": "Lámina canónica 30. El titular va en premium (24.8% al cierre); la regular va aparte en +16.5%. Se actualizó el subsidio de RD$45,598M (20 nov) a RD$46,145M (27 nov). Los tramos planos de enero–febrero y diciembre reflejan precios oficiales sin cambio, no datos faltantes; diciembre quedó congelado hasta el 7 de enero de 2027.",
-      "html": "      <div class=\"stage stage--ed\">\n        <div class=\"ed\">\n          <div class=\"ed-head\">\n            <div>\n              <h2 class=\"ed-title anim\">La premium subió <span class=\"accent\">24.8%</span> en 2026.</h2>\n            </div>\n            <p class=\"ed-context ed-context--plain anim d1\">Premium: +24.8% (RD$290.10 → RD$362.10). Regular: +16.5%. EE.UU.: +48.7%. Diciembre cerró con precios congelados hasta enero.</p>\n          </div>\n          <div class=\"chart-wrap anim d1\" style=\"margin-top: 8px;\">\n            <svg viewBox=\"0 0 900 300\" width=\"100%\" height=\"auto\">\n              <line x1=\"70\" y1=\"250\" x2=\"840\" y2=\"250\" stroke=\"var(--border)\"/>\n              <line x1=\"70\" y1=\"184\" x2=\"840\" y2=\"184\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n              <line x1=\"70\" y1=\"118\" x2=\"840\" y2=\"118\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n              <line x1=\"70\" y1=\"52\" x2=\"840\" y2=\"52\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n              <text x=\"8\" y=\"254\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">0%</text>\n              <text x=\"8\" y=\"188\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">+20%</text>\n              <text x=\"8\" y=\"122\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">+40%</text>\n              <text x=\"8\" y=\"56\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\">+60%</text>\n              <text x=\"70\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">ENE</text>\n              <text x=\"140\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">FEB</text>\n              <text x=\"210\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">MAR</text>\n              <text x=\"280\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">ABR</text>\n              <text x=\"350\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">MAY</text>\n              <text x=\"420\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">JUN</text>\n              <text x=\"490\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">JUL</text>\n              <text x=\"560\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">AGO</text>\n              <text x=\"630\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">SEP</text>\n              <text x=\"700\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">OCT</text>\n              <text x=\"770\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">NOV</text>\n              <text x=\"840\" y=\"272\" fill=\"var(--muted)\" font-size=\"12.5\" class=\"mono\" text-anchor=\"middle\">DIC</text>\n              <line x1=\"653.3\" y1=\"40\" x2=\"653.3\" y2=\"262\" stroke=\"var(--border)\" stroke-dasharray=\"4 5\"/>\n\n              <polyline class=\"svg-line\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                points=\"70,250 86.8,252 103.6,248.8 120.4,243.3 137.2,241.6 154,237.5 170.8,234.9 187.6,233.4 204.4,224.2 221.2,166.7 238,140.9 254.8,112.5 271.6,109.1 288.4,93.7 305.2,93.4 322,102.7 338.9,93.4 355.7,54.5 372.5,48.9 389.3,50.1 406.1,51.8 422.9,71.9 439.7,90.7 456.5,101.8 473.3,118 490.1,127.8 506.9,134.2 523.7,125 540.5,107.8 557.3,96.6 574.1,98.6 590.9,107.2 607.7,102.1 624.5,97.9 641.3,99.5 653.3,89.4\" />\n              <polyline class=\"svg-line\" style=\"--d: .15s;\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                points=\"70,250 118,250 233.2,244 250,231.8 283.6,231.8 298.1,223.4 334,223.4 350.8,214.9 384.4,210 418.1,207.6 451.7,204 502.1,210 586.1,211.3 619.7,204 653.3,204\" />\n              <polyline class=\"svg-line\" style=\"--d: .5s;\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                points=\"653.3,204 672,197.9 688.3,195.5 830.7,195.5 840,195.5\" />\n\n              <polyline class=\"svg-line\" style=\"--d: .25s;\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                points=\"70,250 118,250 233.2,244.3 250,232.9 283.6,232.9 298.1,222.7 334,222.7 350.8,212.4 384.4,203.4 418.1,198.8 451.7,192 502.1,195.4 586.1,192 619.7,192 653.3,192\" />\n              <polyline class=\"svg-line\" style=\"--d: .55s;\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"\n                points=\"653.3,192 672,181.7 688.3,178.3 721,172.6 736.3,172.6 752.7,172.6 769,172.6 784,168.1 830.7,168.1 840,168.1\" />\n\n              <circle cx=\"672\" cy=\"181.7\" r=\"2.4\" fill=\"var(--text-sec)\" opacity=\"0.65\"/>\n              <circle cx=\"688.3\" cy=\"178.3\" r=\"2.4\" fill=\"var(--text-sec)\" opacity=\"0.65\"/>\n              <circle cx=\"721\" cy=\"172.6\" r=\"2.4\" fill=\"var(--text-sec)\" opacity=\"0.65\"/>\n              <circle cx=\"784\" cy=\"168.1\" r=\"2.4\" fill=\"var(--text-sec)\" opacity=\"0.65\"/>\n\n              <circle cx=\"653.3\" cy=\"89.4\" r=\"4.5\" fill=\"var(--muted)\"/>\n              <circle class=\"pulse-ring\" style=\"--delay: 1.9s;\" cx=\"653.3\" cy=\"192\" r=\"4.5\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"1.5\"/>\n              <circle class=\"anim-pop\" style=\"--d: 1.05s;\" cx=\"653.3\" cy=\"192\" r=\"4.5\" fill=\"var(--accent)\"/>\n              <circle cx=\"830.7\" cy=\"168.1\" r=\"3.6\" fill=\"var(--accent)\"/>\n              <circle cx=\"840\" cy=\"168.1\" r=\"4.2\" fill=\"var(--accent)\"/>\n\n              <text x=\"648\" y=\"78\" fill=\"var(--muted)\" font-size=\"11.5\" font-weight=\"800\" class=\"mono\" text-anchor=\"end\">EE.UU. +48.7%</text>\n              <text x=\"653.3\" y=\"288\" fill=\"var(--accent)\" font-size=\"12.5\" font-weight=\"900\" class=\"mono\" text-anchor=\"middle\">11 SEP · +17.6%</text>\n              <text x=\"830.7\" y=\"288\" fill=\"var(--accent-text)\" font-size=\"12.5\" font-weight=\"800\" class=\"mono\" text-anchor=\"middle\">DIC · +24.8%</text>\n              <text x=\"838\" y=\"147\" fill=\"var(--accent-text)\" font-size=\"12.5\" font-weight=\"900\" class=\"mono\" text-anchor=\"end\">RD$362.10</text>\n\n              <path id=\"gasPremiumPath\" fill=\"none\" stroke=\"none\"\n                d=\"M70,250 L118,250 L233.2,244.3 L250,232.9 L283.6,232.9 L298.1,222.7 L334,222.7 L350.8,212.4 L384.4,203.4 L418.1,198.8 L451.7,192 L502.1,195.4 L586.1,192 L619.7,192 L653.3,192 L672,181.7 L688.3,178.3 L721,172.6 L736.3,172.6 L752.7,172.6 L769,172.6 L784,168.1 L830.7,168.1 L840,168.1\"/>\n              <circle class=\"gas-traveler\" r=\"4.5\" fill=\"var(--accent-text)\">\n                <animateMotion dur=\"4.6s\" begin=\"indefinite\" fill=\"freeze\">\n                  <mpath href=\"#gasPremiumPath\"/>\n                </animateMotion>\n              </circle>\n            </svg>\n          </div>\n          <div class=\"chart-legend anim d2\" style=\"grid-template-columns: repeat(3, 1fr); margin-top: 6px;\">\n            <div><div class=\"legend-key\" style=\"color: var(--accent);\">RD · Premium</div><div class=\"legend-desc\">RD$290.10 → RD$362.10<br /><span style=\"color: var(--muted);\">+24.8% al cierre · dic congelado hasta 7 ene 2027</span></div></div>\n            <div><div class=\"legend-key\">RD · Regular</div><div class=\"legend-desc\">RD$272.50 → RD$317.50<br /><span style=\"color: var(--muted);\">+16.5% al cierre · dic congelada hasta 7 ene 2027</span></div></div>\n            <div><div class=\"legend-key\">EE.UU. · Regular</div><div class=\"legend-desc\">US$2.796 → US$4.157/galón<br /><span style=\"color: var(--muted);\">+48.7% al 11 sep</span></div></div>\n          </div>\n          <p class=\"ed-foot ed-foot--plain anim d2\">RD: MICM, ene–dic 2026; los tramos planos reflejan precios oficiales sin cambio, no datos faltantes. Diciembre usa los precios oficiales congelados hasta el 7 de enero de 2027. EE.UU.: EIA, ene–sep. Variación porcentual; impuestos y octanaje impiden comparar el precio absoluto.</p>\n        </div>\n      </div>\n    "
+      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none;\">¿Por qué la gasolina <span class=\"accent\">no baja</span> en República Dominicana?</h2>\n        <p class=\"sub anim d1\" style=\"max-width: 86ch;\">El precio se fija cada semana y está congelado: si el costo sube, el Estado cubre; si baja, la brecha se reduce. El barril llega tarde.</p>\n        <div class=\"anim d1\" style=\"display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 3vw, 44px); width: 100%; margin-top: 16px;\">\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 900; letter-spacing: .08em; color: var(--accent-text);\">CUANDO EL COSTO SUBE</div>\n            <svg viewBox=\"0 0 460 260\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Tres vasos: costo alto, precio congelado y Estado que paga\" style=\"height:auto;aspect-ratio:460/260;display:block\">\n              <defs>\n                <clipPath id=\"vLc\"><path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\"/></clipPath>\n                <clipPath id=\"vLp\"><path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\"/></clipPath>\n                <clipPath id=\"vLs\"><path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\"/></clipPath>\n              </defs>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"var(--elevated)\"/>\n              <g class=\"glass-water\" style=\"--d: .12s;\">\n                <rect x=\"24\" y=\"93.2\" width=\"86\" height=\"116.8\" fill=\"var(--muted)\" opacity=\".55\" clip-path=\"url(#vLc)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.2s;\" x1=\"34\" y1=\"93.2\" x2=\"100\" y2=\"93.2\" stroke=\"var(--muted)\" stroke-width=\"2\" opacity=\".7\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .24s;\">\n                <rect x=\"187\" y=\"144.3\" width=\"86\" height=\"65.7\" fill=\"var(--text-sec)\" opacity=\".75\" clip-path=\"url(#vLp)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.5s;\" x1=\"197\" y1=\"144.3\" x2=\"263\" y2=\"144.3\" stroke=\"var(--text-sec)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .36s;\">\n                <rect x=\"350\" y=\"180.8\" width=\"86\" height=\"29.2\" fill=\"var(--accent)\" opacity=\".9\" clip-path=\"url(#vLs)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.8s;\" x1=\"360\" y1=\"180.8\" x2=\"426\" y2=\"180.8\" stroke=\"var(--accent)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <text x=\"67\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">COSTO</text>\n              <text x=\"230\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">PRECIO</text>\n              <text x=\"393\" y=\"50\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ESTADO</text>\n              <text x=\"67\" y=\"232\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ALTO</text>\n              <text x=\"230\" y=\"232\" text-anchor=\"middle\" fill=\"var(--text-sec)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">CONGELADO</text>\n              <text x=\"393\" y=\"232\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">↓ PAGA</text>\n            </svg>\n            <div style=\"font-size: .88rem; font-weight: 700; color: var(--text-sec); margin-top: 2px;\">El Estado pone la diferencia.</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 900; letter-spacing: .08em; color: var(--text-sec);\">CUANDO EL COSTO BAJA</div>\n            <svg viewBox=\"0 0 460 260\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Tres vasos: costo bajo, precio congelado y Estado que repone\" style=\"height:auto;aspect-ratio:460/260;display:block\">\n              <defs>\n                <clipPath id=\"vRc\"><path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\"/></clipPath>\n                <clipPath id=\"vRp\"><path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\"/></clipPath>\n                <clipPath id=\"vRs\"><path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\"/></clipPath>\n              </defs>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"var(--elevated)\"/>\n              <g class=\"glass-water\" style=\"--d: .12s;\">\n                <rect x=\"24\" y=\"129.7\" width=\"86\" height=\"80.3\" fill=\"var(--muted)\" opacity=\".55\" clip-path=\"url(#vRc)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.2s;\" x1=\"34\" y1=\"129.7\" x2=\"100\" y2=\"129.7\" stroke=\"var(--muted)\" stroke-width=\"2\" opacity=\".7\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .24s;\">\n                <rect x=\"187\" y=\"144.3\" width=\"86\" height=\"65.7\" fill=\"var(--text-sec)\" opacity=\".75\" clip-path=\"url(#vRp)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.5s;\" x1=\"197\" y1=\"144.3\" x2=\"263\" y2=\"144.3\" stroke=\"var(--text-sec)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .36s;\">\n                <rect x=\"350\" y=\"137\" width=\"86\" height=\"73\" fill=\"var(--accent)\" opacity=\".9\" clip-path=\"url(#vRs)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.8s;\" x1=\"360\" y1=\"137\" x2=\"426\" y2=\"137\" stroke=\"var(--accent)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <text x=\"67\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">COSTO</text>\n              <text x=\"230\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">PRECIO</text>\n              <text x=\"393\" y=\"50\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ESTADO</text>\n              <text x=\"67\" y=\"232\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">BAJO</text>\n              <text x=\"230\" y=\"232\" text-anchor=\"middle\" fill=\"var(--text-sec)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">CONGELADO</text>\n              <text x=\"393\" y=\"232\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">↑ REPONE</text>\n            </svg>\n            <div style=\"font-size: .88rem; font-weight: 700; color: var(--text-sec); margin-top: 2px;\">La diferencia se reduce; repone.</div>\n          </div>\n        </div>\n        <div class=\"anim d2\" style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;\">\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">TOPE SEMANAL</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em;\">RD$1,500M</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">SEMANA 26 DIC–1 ENE</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em;\">RD$291.0M</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">ACUMULADO 2026</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em; color: var(--accent-text);\">RD$48,323M*</div>\n          </div>\n        </div>\n        <p class=\"footnote anim d2\">MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 15). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.</p>\n      </div>\n"
     },
     {
       "key": "u",
@@ -1269,21 +1094,24 @@
       "act": "El precio",
       "objective": "Mostrar mes a mes el precio oficial, el precio sin subsidio y el subsidio por galón de la gasolina regular y premium, y la cuenta fiscal de 2026 con galones mensuales de DGII, subsidio y acumulado.",
       "duration": 50,
-      "data": "Precio oficial RD$/gal, regular/premium: ene 272.50/290.10; feb 272.50/290.10; mar 277.50/305.10; abr 287.50/314.10; may 294.50/331.10; jun 301.50/341.10; jul 305.50/338.10; ago 310.50/341.10; sep 317.50/353.10; oct 317.50/358.10; nov 317.50/362.10; dic 317.50/362.10 (congelado hasta 7 ene 2027). Precio sin subsidio RD$/gal, regular/premium: 272.50/290.10; 272.50/290.10; 318.40/329.70; 336.40/347.70; 349.50/360.80; 322.80/341.10; 338.50/349.80; 342.90/354.20; 386.82/398.91; 373.15/384.49; 332.95/362.10; 317.50/362.10. Subsidio RD$/gal, regular/premium: —/—; —/—; 40.90/24.60; 48.90/33.60; 55.00/29.70; 21.30/—; 33.00/11.70; 32.40/13.10; 69.32/45.81; 55.65/26.39; 15.45/—; —/—. Galones (millones, DGII ene–oct): 185.9; 151.3; 160.2; 188.6; 150.4; 148.3; 191.8; 155.5; 150.2; 182.5; nov 145.9 (proy.); dic 167.2 (proy.); total 2026 1,977.9 (1,664.8 ene–oct observados). Subsidio del mes (todos los combustibles, RD$M): 600; 800; 4,400; 5,200; 5,700; 4,200; 3,800; 4,000; 5,200; 8,400; 3,845; 1,750 (proy.). Acumulado: 46,145 al 27 nov; 47,895 con diciembre proyectado.",
+      "data": "Precio oficial RD$/gal, regular/premium: ene 272.50/290.10; feb 272.50/290.10; mar 277.50/305.10; abr 287.50/314.10; may 294.50/331.10; jun 301.50/341.10; jul 305.50/338.10; ago 310.50/341.10; sep 317.50/353.10; oct 317.50/358.10; nov 317.50/362.10; dic 317.50/362.10 (congelado hasta 7 ene 2027). Galones (millones, DGII ene–oct): 185.9; 151.3; 160.2; 188.6; 150.4; 148.3; 191.8; 155.5; 150.2; 182.5; nov 145.9 (proy.); dic 167.2 (proy.); total 2026 1,977.9* (1,664.8 ene–oct observados). Subsidio del mes (todos los combustibles, RD$M): 600; 800; 4,400; 5,200; 5,700; 4,200; 3,800; 4,000; 5,200; 8,400; 3,845; 2,178* (1,655 derivado al 18 dic + 231.7 anunciado 19–25 dic + 291.0 anunciado 26 dic–1 ene 2027). Acumulado: ~48,323* al cierre observado+anunciado; proyección de prensa ~50,000M.",
       "visual": "Tabla de 12 meses con tres bloques: precios (oficial y sin subsidio), subsidio por galón y cuenta fiscal (galones DGII, subsidio y acumulado). Fila de total anual y octubre resaltado.",
       "animation": "La tabla entra completa; octubre se resalta como el mes más caro.",
       "source": [
         "MICM-PRECIOS-2026",
+        "MICM-PRECIOS-DIC-2026",
+        "DL-PRECIOS-19-25-DIC-2026",
+        "DL-PRECIOS-DIC-2026",
         "MICM-SUBSIDIO-2026",
         "EIA-GULF-2026",
         "BCRD-TC-2026",
         "DGII-HIDROCARBUROS-2026"
       ],
-      "footnote": "* Nov–dic: galones y subsidio mensual proyectados; precios de diciembre oficiales y congelados hasta el 7 de enero de 2027. Galones: DGII, hidrocarburos gravados (todos los combustibles), ene–oct 2026; nov–dic estimados con la estacionalidad 2025. Precio sin subsidio = oficial + apoyo por galón; sin apoyo, coincide con el oficial. Premium: estimación con la brecha de paridad y el diferencial impositivo; sep–oct anclados a apoyos publicados (RD$45.81 y RD$26.39). MICM no publica desglose mensual por octanaje. La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados de MICM y no es el subsidio de la gasolina por esos galones. Cálculos propios.",
-      "notes": "La columna de galones ya no usa un promedio diario fijo: emplea el volumen mensual de hidrocarburos gravados que publica la DGII (enero 185.9M; febrero 151.3M; julio 191.8M; octubre 182.5M). Noviembre y diciembre se proyectan con la estacionalidad de 2025. El precio sin subsidio se calcula como precio oficial + apoyo por galón; cuando no hubo apoyo, coincide con el precio oficial. Así se ve la brecha que pagó el Estado: en octubre, la regular debía costar 373.15 y se vendió a 317.50; la premium, 384.49 vs 358.10. Diciembre ya usa los precios oficiales finales (regular 317.50; premium 362.10), congelados hasta el 7 de enero de 2027; solo galones y subsidio mensual siguen como proyección. La premium sigue siendo una estimación porque MICM no publica una serie mensual por octanaje: se usa la brecha de paridad y el diferencial impositivo, con septiembre y octubre anclados a los apoyos publicados (45.81 y 26.39 por galón de premium). La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados publicados por MICM y no se multiplica por el subsidio de la gasolina. Octubre es el mes más caro y va resaltado.",
+      "footnote": "* Nov–dic: galones y subsidio mensual proyectados; diciembre oficial congelado hasta el 7 ene 2027. Galones: DGII, hidrocarburos gravados (todos los combustibles), ene–oct 2026; nov–dic estimados con estacionalidad 2025. Precio sin subsidio = oficial + apoyo por galón; sin apoyo coincide con el oficial. Premium: estimación con brecha de paridad y diferencial impositivo; sep–oct anclados a apoyos publicados (RD$45.81 y RD$26.39); MICM no publica desglose mensual por octanaje. La cuenta fiscal cubre todos los combustibles. Dic = 1,655 derivado al 18 dic (47,800 − 46,145) + 231.7 anunciado (19–25 dic) + 291.0 anunciado (26 dic–1 ene 2027; cruza el año) = 2,178*. La proyección de prensa ~RD$50,000M al cierre (MICM/Hacienda vía Acento, 19 nov) supone mayor ritmo y no es cifra observada. Cálculos propios.",
+      "notes": "La columna de galones usa el volumen mensual de hidrocarburos gravados que publica la DGII; noviembre y diciembre se proyectan con la estacionalidad de 2025. El precio sin subsidio se calcula como precio oficial + apoyo por galón; cuando no hubo apoyo, coincide con el precio oficial. Diciembre ya usa los precios oficiales finales (regular 317.50; premium 362.10), congelados hasta el 7 de enero de 2027. La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados publicados por MICM y no se multiplica por el subsidio de la gasolina. Diciembre: 1,655 derivado de 47,800 − 46,145, más 231.7 anunciado para 19–25 dic y 291.0 anunciado para 26 dic–1 ene 2027 (esta última cruza a 2027): total mensual ~2,178* y acumulado ~48,323*. El acumulado del 18 dic era “más de” 47,800, así que el total es un piso observado+anunciado, no un cierre auditado. La proyección de prensa de ~RD$50,000M al cierre (datos MICM citados por Acento, 19 nov) supone un ritmo mayor y no se trata como observada. Octubre es el mes más caro y va resaltado.",
       "copy": {
         "title": "La gasolina mes a mes. **Lo que costó no pagarla.**",
-        "sub": "Precio oficial, sin subsidio y subsidio por galón de regular y premium. La cuenta fiscal cubre todos los combustibles.",
+        "sub": "Precio oficial, sin subsidio y subsidio por galón. La cuenta fiscal cubre todos los combustibles; dic incluye semanas anunciadas.",
         "titleStyle": "max-width: none;",
         "subStyle": "max-width: 96ch;",
         "monthLabel": "Mes",
@@ -1494,15 +1322,15 @@
             "subsidyRegular": "—",
             "subsidyPremium": "—",
             "gallons": "167.2*",
-            "monthly": "1,750*",
-            "cumulative": "47,895*"
+            "monthly": "2,178*",
+            "cumulative": "48,323*"
           }
         ],
         "total": {
           "label": "Total 2026 · todos los combustibles",
           "values": {
             "gallons": "1,977.9*",
-            "monthly": "47,895*",
+            "monthly": "48,323*",
             "cumulative": "—"
           }
         }
@@ -1542,7 +1370,7 @@
       "key": "s",
       "title": "El costo importado subió 109%",
       "type": "table",
-      "act": "El precio",
+      "act": "El mundo",
       "objective": "Mostrar la serie anual completa: precio de la gasolina, crudo, dólar y costo del producto refinado.",
       "duration": 60,
       "data": "Premium 231.20 → 362.10 (+56.6%); regular 216.30 → 317.50 (+46.8%); WTI 56.99 → 87.02 (2026 ene–oct); TC 51.25 → 60.21; spot 1.701 → 3.031; prima refinada 25.4% → 46.3%; costo 87.18 → 182.50; costo/precio 40.3% → 57.5%.",
@@ -1553,10 +1381,11 @@
         "EIA-WTI-2026",
         "BCRD-TC-2026",
         "EIA-GULF-2026",
-        "MICM-PRECIOS-2026"
+        "MICM-PRECIOS-DIC-2026",
+        "DL-PRECIOS-DIC-2026"
       ],
-      "footnote": "Precios: MICM, cierre de año y semana 28 nov–4 dic 2026. WTI y Gulf Coast: EIA (2026, ene–oct). Tipo de cambio: BCRD. Prima = refinada × 42 ÷ WTI − 1. Cálculos propios.",
-      "notes": "La columna de costo reproduce el PPI oficial de 2026 (RD$178.99) con una diferencia de 2%: el spot promedio ene–oct no captura el repunte de noviembre. El costo (182.50) es el producto importado en RD$/galón; no es el precio de surtidor (regular 317.50).",
+      "footnote": "Precios: MICM, cierre de año y semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). WTI y Gulf Coast: EIA (2026, ene–oct). Tipo de cambio: BCRD. Prima = refinada × 42 ÷ WTI − 1. Cálculos propios.",
+      "notes": "La columna de costo reproduce el PPI oficial de 2026 (RD$178.99) con una diferencia de 2%: el spot promedio ene–oct no captura el repunte de noviembre. El costo (182.50) es el producto importado en RD$/galón; no es el precio de surtidor (regular 317.50, congelado hasta el 7 de enero de 2027).",
       "copy": {
         "title": "La Premium subió **57%**; el costo importado, **109%**.",
         "sub": "Precio Premium y regular, crudo, dólar y costo importado, por año. La última columna compara el costo importado con la regular.",
@@ -1868,15 +1697,16 @@
       "act": "El mundo",
       "objective": "Comparar el alza dominicana con otros países y atribuir la diferencia al congelamiento.",
       "duration": 55,
-      "data": "RD regular +16.7%, Premium +24.9%; EE.UU. +47.3%; Reino Unido +31.6%; Francia +29%; Alemania +22%; Brasil +4%; Emiratos +84%; Nigeria +62.5%.",
+      "data": "RD regular +16.7%, Premium +24.9% al 26 dic; EE.UU. +47.3%; Reino Unido +31.6%; Francia +29%; Alemania +22%; Brasil +4%; Emiratos +84%; Nigeria +62.5%.",
       "visual": "Barras horizontales de alza porcentual; las dos de RD en acento.",
       "animation": "Barras crecen; la regular dominicana pulsa.",
       "source": [
         "GPP-2026",
+        "MICM-PRECIOS-DIC-2026",
         "MICM-PRECIOS-2026"
       ],
-      "footnote": "Alza desde el 23 feb 2026 (inicio de la guerra) hasta oct/nov 2026. RD: MICM, 27 ene 2026 (último precio antes de la guerra) → 7 nov 2026. EE.UU.: EIA regular. Resto: GlobalPetrolPrices, gasolina 95. La base y el octanaje varían; compara dirección, no niveles.",
-      "notes": "Sin el congelamiento, la regular dominicana se habría acercado al alza de EE.UU. La diferencia es el subsidio. RD se mide desde el 27 ene, el último precio antes de la guerra: por eso el alza regular es 16.7% y no el 16.5% de la lámina 20, que usa el cierre de enero (272.50 → 317.50).",
+      "footnote": "Alza desde el 23 feb 2026 (inicio de la guerra) hasta oct/nov 2026. RD: MICM, 27 ene 2026 (último precio antes de la guerra) → 26 dic 2026 (precios congelados hasta el 7 de enero de 2027). EE.UU.: EIA regular. Resto: GlobalPetrolPrices, gasolina 95. La base y el octanaje varían; compara dirección, no niveles.",
+      "notes": "Sin el congelamiento, la regular dominicana se habría acercado al alza de EE.UU. La diferencia es el subsidio. RD se mide desde el 27 ene, el último precio antes de la guerra: por eso el alza regular es 16.7% y no el 16.5% de la lámina 15, que usa el cierre de enero (272.50 → 317.50). Los precios de RD al 26 dic siguen congelados.",
       "copy": {
         "title": "La regular subió **17%**; en EE.UU., **47%**.",
         "sub": "Alza desde el último precio antes de la guerra. La premium subió 25%; RD congeló y pagó la diferencia.",
@@ -1940,56 +1770,62 @@
       "key": "r",
       "title": "El precio se congela; la cuenta no",
       "type": "statement",
-      "act": "El mundo",
-      "objective": "Contrastar el titular viral con la cuenta fiscal.",
-      "duration": 30,
-      "data": "Subsidio RD$46,145M; precio congelado hasta 7 ene 2027.",
-      "visual": "Statement a sangre; última línea en rojo.",
+      "act": "El subsidio",
+      "objective": "Contrastar el precio congelado con la cuenta combinada de electricidad y combustibles en 2026.",
+      "duration": 35,
+      "data": "Subsidio combinado 2026: electricidad 121,501.5M (cierre estimado) + combustibles ~50,000M (proyección de cierre) = 171,501.5M. Precio de combustibles congelado hasta 7 ene 2027.",
+      "visual": "Statement a sangre; última línea en acento.",
       "animation": "Tres líneas escalonadas.",
       "source": [
-        "MICM-PRECIOS-2026"
+        "DL-ELECTRICO-2026",
+        "ACENTO-COMBUSTIBLES-2026",
+        "DIGEPRES-PRES-2026",
+        "DL-PRECIOS-DIC-2026"
       ],
-      "footnote": "MICM, 27 nov 2026. Precio congelado; subsidio acumulado RD$46,145M.",
-      "notes": "En redes se discute el precio; casi nadie mira la cuenta. Esta lámina es el puente al acto del subsidio.",
+      "footnote": "Electricidad: cierre estimado RD$121,501.5M (Digepres, vía Diario Libre, 7 dic 2026). Combustibles: proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026); observado+anunciado ~RD$48,323M. No es una sola ejecución contable: suma dos partidas con cortes y fuentes distintas. Precio congelado hasta el 7 de enero de 2027.",
+      "notes": "Puente al acto del subsidio: en redes se discute el precio; casi nadie mira la cuenta. La cifra combinada ronda RD$171,500M al cierre de 2026, pero no es un registro único: electricidad es cierre estimado y combustibles, proyección. La cifra observada+anunciada de combustibles es ~RD$48,323M. No presentar como gasto ejecutado.",
       "copy": {
         "lines": [
           "El precio se congela.",
           "La cuenta no.",
-          "**RD$46,145M.**"
+          "**~RD$171,500M.**"
         ]
       }
     },
     {
       "key": "7",
-      "title": "El subsidio en una cifra",
+      "title": "El subsidio a combustibles ronda RD$50,000 millones",
       "type": "metrics",
       "act": "El subsidio",
-      "objective": "Cuantificar el costo del congelamiento y su regla de tope.",
-      "duration": 50,
-      "data": "Acumulado RD$46,145M al 27 nov; semana RD$402.4M; tope RD$1,500M/semana; vigencia hasta 7 ene 2027.",
-      "visual": "Cuatro KPI; el acumulado en acento.",
+      "objective": "Cuantificar el costo del congelamiento de combustibles y separar lo observado de la proyección de cierre.",
+      "duration": 55,
+      "data": "Observado >47,800M al 18 dic + 231.7M (19–25 dic) + 291.0M (26 dic–1 ene 2027) = ~48,323M*. Proyección de cierre ~50,000M (MICM/Hacienda vía Acento, 19 nov). Tope semanal 1,500M; vigencia hasta 7 ene 2027.",
+      "visual": "Cuatro KPI; el acumulado observado en acento.",
       "animation": "Entrada escalonada de los KPI.",
       "source": [
-        "MICM-PRECIOS-2026"
+        "DL-PRECIOS-19-25-DIC-2026",
+        "DL-PRECIOS-DIC-2026",
+        "ACENTO-COMBUSTIBLES-2026",
+        "MICM-PRECIOS-DIC-2026"
       ],
-      "footnote": "MICM, 27 nov 2026. RD$46,145M acumulados; RD$402.4M esta semana; congelamiento hasta el 7 de enero de 2027 condicionado a un subsidio semanal ≤ RD$1,500M.",
-      "notes": "El subsidio no es un precio: es una cuenta que alguien paga.",
+      "footnote": "Proyección ~RD$50,000M: datos del MICM citados por Acento (19 nov 2026); no es una ejecución oficial. Observado >RD$47,800M al 18 dic (Diario Libre/MICM) + RD$231.7M (19–25 dic) + RD$291.0M (26 dic–1 ene 2027) = ~RD$48,323M*; la última semana cruza a 2027 y el saldo es un piso, no un cierre auditado. Tope y vigencia: MICM, 24 dic 2026.",
+      "notes": "El subsidio no es un precio: es una cuenta que alguien paga. Hay que separar tres cosas: lo observado y anunciado (~RD$48,323M; piso porque el acumulado del 18 dic era “más de” RD$47,800M y se suman dos semanas anunciadas), la proyección de prensa (~RD$50,000M, atribuida a datos del MICM/Hacienda) y el tope semanal (RD$1,500M) con vigencia hasta el 7 de enero de 2027. El congelamiento se mantiene si el subsidio semanal no supera el tope.",
       "copy": {
-        "title": "El congelamiento ya costó **RD$46,145 millones**.",
-        "sub": "Acumulado al 27 de noviembre; el precio no se movió, la cuenta sí. Esta semana usa 27% del tope semanal.",
+        "title": "El subsidio a combustibles ronda **RD$50,000 millones**.",
+        "sub": "Proyección de cierre: ~RD$50,000M. Observado y anunciado: ~RD$48,323M. El congelamiento sigue hasta el 7 de enero de 2027.",
         "items": [
           {
-            "label": "Acumulado 2026",
-            "value": "46,145",
+            "label": "Observado + anunciado",
+            "value": "48,323",
             "unit": "RD$M",
-            "sub": "al 27 nov",
+            "sub": "al 18 dic + semanas 19 dic–1 ene",
             "accent": true
           },
           {
             "label": "Esta semana",
-            "value": "402.4",
+            "value": "291.0",
             "unit": "RD$M",
-            "sub": "28 nov–4 dic"
+            "sub": "26 dic–1 ene 2027"
           },
           {
             "label": "Tope semanal",
@@ -2006,165 +1842,200 @@
       }
     },
     {
-      "key": "9",
-      "title": "Qué se deja de hacer con el subsidio",
-      "type": "circles",
+      "key": "n",
+      "title": "La cuenta de 2026 ronda RD$171,500 millones",
+      "type": "hbars",
       "act": "El subsidio",
-      "objective": "Poner el subsidio en proporción con la factura petrolera que lo origina.",
-      "duration": 50,
-      "data": "Subsidio RD$46,145M; factura petrolera 2026 proyectada US$6,316.5M × 60.21 = RD$380,236M; ratio 12.1%.",
-      "visual": "Dos círculos de área proporcional; el subsidio en acento.",
-      "animation": "Círculos aparecen con pop escalonado.",
+      "objective": "Sumar el subsidio eléctrico y el de combustibles de 2026 y mostrar el costo combinado con los cortes de cada cifra.",
+      "duration": 55,
+      "data": "Electricidad 2026: 121,501.5M (cierre estimado). Combustibles 2026: ~50,000M (proyección de cierre; observado+anunciado ~48,323M). Suma 171,501.5M. Participación: electricidad 70.8%; combustibles 29.2%.",
+      "visual": "Dos barras horizontales con el total combinado.",
+      "animation": "Las barras crecen; el total se resalta.",
       "source": [
-        "MICM-PRECIOS-2026",
-        "BCRD-PETROLEO-2026",
-        "BCRD-TC-2026"
+        "DL-ELECTRICO-2026",
+        "DIGEPRES-PRES-2026",
+        "ACENTO-COMBUSTIBLES-2026",
+        "DL-PRECIOS-19-25-DIC-2026",
+        "DL-PRECIOS-DIC-2026"
       ],
-      "footnote": "Subsidio: MICM al 27 nov 2026. Factura: BCRD, US$4,737.4M ene–sep + US$1,580M oct–dic = US$6,316.5M; × RD$60.21 = RD$380,236M. Ratio = 46,145 ÷ 380,236 = 12.1%.",
-      "notes": "No es “gratis”: el subsidio compite con la importación que sostiene el consumo.",
+      "footnote": "Electricidad: cierre estimado RD$121,501.5M, Digepres vía Diario Libre (7 dic 2026); presupuesto inicial 2026 RD$92,475.8M (Ley 99-25). Combustibles: proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026); acumulado observado+anunciado ~RD$48,323M (láminas 15 y 21). No es una ejecución contable única: mezcla partidas, cortes y fuentes; la cifra de combustibles es proyección y la eléctrica, cierre estimado.",
+      "notes": "La cifra combinada ronda RD$171,500M: electricidad 121,501.5M (70.8%) y combustibles ~50,000M (29.2%). No presentarla como un solo registro contable: la electricidad es cierre estimado según Digepres vía prensa; los combustibles son proyección de cierre, con observado+anunciado ~48,323M. El título redondea a 171,500M y la suma exacta es 171,501.5M. La cifra de electricidad del PGE 2027 aprobada para 2026 era 92,475.8M; el cierre estimado es 121,501.5M.",
       "copy": {
-        "title": "Doce centavos de cada peso de la **factura petrolera**.",
-        "sub": "El subsidio compite con la importación que lo hace posible.",
-        "items": [
+        "title": "La cuenta de 2026 ronda **RD$171,500 millones**.",
+        "sub": "Electricidad y combustibles: dos partidas, dos cortes. La eléctrica pesa 71%; los combustibles, 29%.",
+        "max": 125000,
+        "bars": [
           {
-            "label": "Subsidio a combustibles",
-            "sub": "RD$46,145M · ene–27 nov 2026",
-            "value": 46145,
-            "display": "RD$46 mil M",
-            "accent": true
+            "label": "Electricidad",
+            "sub": "cierre estimado · transferencias a EDE",
+            "value": 121501.5,
+            "display": "RD$121,501.5M",
+            "accent": true,
+            "loop": true
           },
           {
-            "label": "Factura petrolera",
-            "sub": "2026 proyectada",
-            "value": 380236,
-            "display": "RD$380 mil M"
+            "label": "Combustibles",
+            "sub": "proyección de cierre",
+            "value": 50000,
+            "display": "~RD$50,000M"
           }
         ],
-        "scale": "Área proporcional al monto en pesos. Factura: US$6,316.5M × RD$60.21."
+        "note": "Total combinado: **RD$171,501.5M** · electricidad 70.8% · combustibles 29.2%. La cifra de combustibles incluye una proyección; el dato observado+anunciado es ~RD$48,323M."
       }
     },
     {
-      "key": "w",
-      "title": "El subsidio, en obras",
-      "type": "circles",
+      "key": "o",
+      "title": "El subsidio combinado es 52% del presupuesto de Educación",
+      "type": "hbars",
       "act": "El subsidio",
-      "objective": "Traducir el subsidio acumulado a obras y centros educativos concretos.",
-      "duration": 60,
-      "data": "Subsidio RD$46,145M. Ajustado a RD$ de 2026: Metro L1 RD$69,957M (0.66×); Teleférico RD$4,838M (9.5×); Túnel Luperón RD$3,300M (14.0×); UASD SDE RD$1,615M (28.6×); UASD Cotuí RD$1,284M (35.9×); Paseo RD$418M (110.4×); escuela RD$81.6M (565×).",
-      "visual": "Un círculo grande de subsidio con el Metro L1 dentro; lista aireada de obras con círculos proporcionales.",
-      "animation": "El círculo del subsidio aparece; las obras entran escalonadas.",
-      "source": [
-        "MICM-PRECIOS-2026",
-        "OBRAS-REF-2026",
-        "MINERD-ESCUELAS-2025",
-        "UASD-EXT-2026",
-        "BCRD-IPC-2026",
-        "BLS-CPI-2026"
-      ],
-      "footnote": "Subsidio: MICM, RD$46,145M al 27 nov 2026. Obras en RD$: costo nominal del año, ajustado a RD$ de 2026 con IPC del BCRD (promedio ene–oct 2026). Metro y Teleférico se contrataron en US$: se ajustan con IPC de EE.UU. y se convierten a RD$60.21.",
-      "notes": "Corrección de inflación: obras en pesos, IPC del BCRD base oct 2019–sep 2020 = 100, promedio anual del año de la obra contra promedio ene–oct 2026 (139.59). Factores: 2013 1.653; 2025 1.046; 2026 1.000. Metro L1: US$750M de 2009 × (IPC EE.UU. 2026 332.40 ÷ 2009 214.57) × 60.21 = RD$69,957M. Teleférico: US$60.7M de 2018 × (332.40 ÷ 251.10) × 60.21 = RD$4,838M. La comparación cambia: el subsidio ya no equivale a un Metro completo, sino a 0.66.",
-      "copy": {
-        "title": "El subsidio de 2026 = **0.66 Metro L1**.",
-        "sub": "El mismo monto, en RD$ de 2026: costo nominal y costo ajustado por inflación.",
-        "layout": "works",
-        "maxSize": 250,
-        "scale": "Área del círculo ∝ costo ajustado a RD$ de 2026 · la cifra indica cuántas veces cabe el subsidio.",
-        "reference": {
-          "value": 46145,
-          "label": "Subsidio 2026",
-          "headline": "RD$46,145M = 0.66 Metro L1",
-          "sub": "Metro L1: US$750M (2009) → RD$69,957M de 2026."
-        },
-        "hero": {
-          "value": 69957,
-          "display": "0.66×",
-          "label": "Metro L1"
-        },
-        "items": [
-          {
-            "label": "Teleférico L1",
-            "cost": "US$60.7M (2018)\n→ RD$4,838M de 2026",
-            "value": 4838,
-            "times": "9.5×"
-          },
-          {
-            "label": "Túnel Luperón",
-            "cost": "RD$3,300M · 2026",
-            "value": 3300,
-            "times": "14.0×"
-          },
-          {
-            "label": "UASD Santo Domingo Este",
-            "cost": "RD$1,615M · 2026",
-            "value": 1615,
-            "times": "28.6×"
-          },
-          {
-            "label": "UASD Cotuí",
-            "cost": "RD$1,227M nominal (2025)\n→ RD$1,284M de 2026",
-            "value": 1284,
-            "times": "35.9×"
-          },
-          {
-            "label": "Paseo 30 de Mayo",
-            "cost": "RD$253M nominal (2013)\n→ RD$418M de 2026",
-            "value": 418,
-            "times": "110.4×"
-          },
-          {
-            "label": "Escuela promedio",
-            "cost": "RD$78M nominal (2025)\n→ RD$81.6M de 2026",
-            "value": 81.6,
-            "times": "565×"
-          }
-        ]
-      }
-    },
-    {
-      "key": "q",
-      "title": "14 de cada 100 pesos del presupuesto de Educación",
-      "type": "metrics",
-      "act": "El subsidio",
-      "objective": "Traducir el subsidio a presupuesto y a costo por habitante; conectar con obras y generaciones futuras.",
+      "objective": "Comparar el subsidio combinado de 2026 con presupuestos aprobados de 2026, aclarando que el denominador es presupuesto y no ejecución.",
       "duration": 55,
-      "data": "RD$46,145M = 14.0% de MINERD RD$330,030.6M; 25.1% de Salud RD$184,123.8M; 53.7% de MOPC RD$85,909.1M; RD$4,162 por habitante (11,087,418).",
-      "visual": "Cuatro KPI; el primero en acento.",
-      "animation": "Entrada escalonada de los KPI.",
+      "data": "Combinado 171,501.5M = 51.7% de MINERD 332,030.6; 94.9% de Salud 180,686.7; 232.1% de MOPC 73,881.7 (presupuestos aprobados 2026, Ley 99-25; PGE 2027, Tabla 40).",
+      "visual": "Cuatro barras horizontales con la razón subsidio ÷ presupuesto aprobado.",
+      "animation": "Las barras crecen; el subsidio combinado en acento.",
       "source": [
-        "PRESUPUESTO-2026",
-        "ONE-POBLACION-2026",
-        "MICM-PRECIOS-2026"
+        "DIGEPRES-PRES-2026",
+        "DL-ELECTRICO-2026",
+        "ACENTO-COMBUSTIBLES-2026"
       ],
-      "footnote": "Subsidio: MICM, RD$46,145M al 27 nov 2026. Presupuesto vigente 2026: MINERD RD$330,030.6M; Salud RD$184,123.8M; MOPC RD$85,909.1M (Digepres). Población 2026: 11,087,418 (ONE).",
-      "notes": "No es un gasto que desaparece: se paga con aulas, camas y obras que no se hacen. Si se financia con deuda, lo pagan los que vienen.",
+      "footnote": "Subsidio combinado: electricidad RD$121,501.5M (cierre estimado, Digepres vía Diario Libre, 7 dic 2026) + ~RD$50,000M de combustibles (proyección de cierre, datos MICM vía Acento, 19 nov 2026); ver láminas 21–22. Denominadores: presupuestos aprobados 2026 (Ley 99-25) según PGE 2027, Tabla 40: MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M. Son presupuestos aprobados, no ejecución; el numerador mezcla cierre estimado y proyección.",
+      "notes": "No es un gasto que desaparece: compite con aulas, camas y obras. La comparación usa presupuestos aprobados de 2026 (Ley 99-25) según el PGE 2027 (Tabla 40), no ejecución. Ratios: 171,501.5 ÷ 332,030.6 = 51.7%; ÷ 180,686.7 = 94.9%; ÷ 73,881.7 = 232.1%. El numerador combina un cierre estimado de electricidad y una proyección de combustibles; no es una ejecución auditada.",
       "copy": {
-        "title": "**14 de cada 100** pesos del presupuesto de Educación.",
-        "sub": "El subsidio de 2026 frente a lo que el Estado ya comprometió: se paga con aulas, camas y obras que no se hacen.",
-        "items": [
+        "title": "El subsidio combinado es **52% del presupuesto de Educación**.",
+        "sub": "Frente a presupuestos aprobados de 2026, no ejecutados. El subsidio también supera el presupuesto de Salud y duplica el de Obras Públicas.",
+        "max": 340000,
+        "header": true,
+        "labelLabel": "Rubro",
+        "metaLabel": "Subsidio ÷ presupuesto",
+        "valueLabel": "Monto 2026",
+        "bars": [
           {
-            "label": "Presupuesto de Educación",
-            "value": "14.0",
-            "unit": "%",
-            "sub": "RD$46,145M ÷ RD$330,031M",
-            "accent": true
+            "label": "Subsidio combinado 2026",
+            "sub": "electricidad + combustibles",
+            "value": 171501.5,
+            "display": "RD$171,501.5M",
+            "meta": "100%",
+            "accent": true,
+            "loop": true
           },
           {
-            "label": "Presupuesto de Salud",
-            "value": "25.1",
-            "unit": "%",
-            "sub": "÷ RD$184,124M"
+            "label": "Educación (MINERD)",
+            "sub": "presupuesto aprobado 2026",
+            "value": 332030.6,
+            "display": "RD$332,030.6M",
+            "meta": "51.7%"
           },
           {
-            "label": "Presupuesto de Obras Públicas",
-            "value": "53.7",
-            "unit": "%",
-            "sub": "÷ RD$85,909M"
+            "label": "Salud",
+            "sub": "presupuesto aprobado 2026",
+            "value": 180686.7,
+            "display": "RD$180,686.7M",
+            "meta": "94.9%"
           },
           {
-            "label": "Por cada dominicano",
-            "value": "4,162",
-            "unit": "RD$",
-            "sub": "11,087,418 habitantes"
+            "label": "Obras Públicas (MOPC)",
+            "sub": "presupuesto aprobado 2026",
+            "value": 73881.7,
+            "display": "RD$73,881.7M",
+            "meta": "232.1%"
+          }
+        ],
+        "note": "El subsidio combinado es 51.7% del presupuesto de Educación, 94.9% del de Salud y 2.32 veces el de Obras Públicas. Los denominadores son presupuestos aprobados, no gasto ejecutado."
+      }
+    },
+    {
+      "key": "k",
+      "title": "RD congeló el precio; Chile cambió los impuestos",
+      "type": "hbars",
+      "act": "El subsidio",
+      "objective": "Comparar el instrumento y el costo fiscal del subsidio a combustibles en RD y Chile, sin afirmar causalidad macroeconómica.",
+      "duration": 60,
+      "data": "RD combustibles 2026: ~US$830M (RD$50,000M ÷ 60.21). Chile paquete 2026–2028: CLP$820.587 mil millones ÷ 1,029.39 = ~US$797M (2026 ~US$271M; 2027 ~US$508M; 2028 ~US$18M). Dipres: estimaciones, no ejecución. Instrumentos: RD congelamiento semanal con compensación; Chile MEPCO + topes Ley 21.857 hasta 7 abr 2027.",
+      "visual": "Tres barras horizontales: RD 2026, Chile 2026 y Chile 2026–2028.",
+      "animation": "Las barras crecen; RD en acento.",
+      "source": [
+        "ACENTO-COMBUSTIBLES-2026",
+        "BCRD-TC-2026",
+        "DIPRES-LEY-21857-2026",
+        "CNE-MEPCO-2026",
+        "CNE-MEPCO-DIC-2026",
+        "BCN-LEY-21857-2026"
+      ],
+      "footnote": "RD: proyección de cierre ~RD$50,000M ÷ 60.21 = ~US$830M (datos MICM citados por Acento, 19 nov 2026; láminas 21–22). Chile: Dipres, Informe Financiero Sustitutivo de la Ley 21.857 (16 nov 2026), CLP$820.587 mil millones de 2026 en 2026–2028 (CLP$278.827B; 523.411B; 18.349B) ÷ 1,029.39 = ~US$797M; estimaciones de Dipres, no ejecución. RD congela y compensa (tope RD$1,500M/semana hasta 7 ene 2027); Chile varía el impuesto específico vía MEPCO y, desde el 19 nov 2026, topa gasolinas y baja el diésel CLP$100/L hasta el 7 abr 2027 (Ley 21.857). Ambos intervinieron; la comparación no atribuye causalidad macroeconómica.",
+      "notes": "La premisa “Chile no subsidió” no resiste: Chile también intervino, con otro instrumento. MEPCO (Ley 20.765) varía el impuesto específico a gasolinas, diésel, GLP y GNC dentro de una banda de ±5%; la Ley 21.857 (17 nov 2026) añade topes: gasolinas al nivel del 5 nov 2026 y diésel CLP$100/L por debajo hasta el 7 abr 2027; el MEPCO normal retoma el 8 abr 2027. El paquete chileno incluye MEPCO, reintegro del IEC para transporte de carga, peajes y crédito tributario para buses; el Informe Financiero de Dipres estima CLP$820.587 mil millones en 2026–2028 (estimaciones, no ejecución). RD congela el precio y compensa semanalmente; su costo de combustibles es una proyección de ~RD$50,000M en 2026 (~US$830M). Chile es un paquete de tres años y RD es un año; la comparación es de orden de magnitud y de instrumento, no de tamaño de economía. No se afirma que el mecanismo chileno cause la evolución macroeconómica de Chile.",
+      "copy": {
+        "title": "RD congeló el precio; Chile **cambió los impuestos**.",
+        "sub": "Ambos intervinieron: RD congeló precios y compensó; Chile varió impuestos y puso topes. Cambia el instrumento y el horizonte.",
+        "max": 900,
+        "bars": [
+          {
+            "label": "RD · combustibles 2026",
+            "sub": "proyección de cierre",
+            "value": 830.4,
+            "display": "~US$830M",
+            "accent": true,
+            "loop": true
+          },
+          {
+            "label": "Chile · 2026",
+            "sub": "MEPCO + reintegro diésel",
+            "value": 270.9,
+            "display": "~US$271M"
+          },
+          {
+            "label": "Chile · 2026–2028",
+            "sub": "paquete completo estimado",
+            "value": 797.2,
+            "display": "~US$797M"
+          }
+        ],
+        "note": "Chile: ~US$271M en 2026, ~US$508M en 2027 y ~US$18M en 2028. RD es un año; Chile, tres. Solo combustibles; no compara el tamaño de las economías."
+      }
+    },
+    {
+      "key": "z",
+      "title": "¿Bueno o malo? Depende del plazo",
+      "type": "panel",
+      "act": "El subsidio",
+      "objective": "Cerrar el acto con una lectura equilibrada: alivio de corto plazo, costo fiscal y oportunidad, sin monocausalidad.",
+      "duration": 50,
+      "data": "Crecimiento RD +5.1% interanual nov 2026 (BCRD); déficit 4.2% PIB (RD$365,968.3M) Ley 99-26; deuda SPNF 46.5% PIB (US$67,430.12M) nov 2026.",
+      "visual": "Panel de acento a sangre completa con tres líneas y tres métricas.",
+      "animation": "Líneas y métricas entran escalonadas.",
+      "source": [
+        "BCRD-NOV-2026",
+        "DIGEPRES-PRES-2026",
+        "DGCP-SPNF-NOV-2026"
+      ],
+      "footnote": "Crecimiento: BCRD, 5.1% interanual en noviembre de 2026 (no promedio anual). Déficit: Ley 99-26, 4.2% del PIB (RD$365,968.3M); 81.3% del gasto adicional fue subsidios. Deuda SPNF: 46.5% del PIB (US$67,430.12M) al 30 nov 2026 (DGCP; preliminar). El subsidio combinado (~RD$171,500M) mezcla cierre estimado y proyección. Alivio de corto plazo con costo fiscal y de oportunidad; no prueba causalidad única ni efecto neto. 2027 depende del petróleo, la ejecución y las decisiones fiscales.",
+      "notes": "La respuesta honesta es depende del plazo. En el corto plazo, el congelamiento y el subsidio eléctrico amortiguaron el golpe de precios mientras la economía creció 5.1% interanual en noviembre de 2026. En el mediano plazo, el déficit reformulado subió a 4.2% del PIB (RD$365,968.3M; 81.3% del gasto adicional fueron subsidios) y la deuda SPNF está en 46.5% del PIB. Además hay costo de oportunidad: el subsidio combinado equivale a ~52% del presupuesto aprobado de Educación. No es monocausal: el crecimiento también depende de minería, turismo, remesas y consumo; el déficit y la deuda tienen otras presiones. La comparación con Chile debe leerse como instrumentos distintos, no como causalidad. El resultado neto de 2027 depende de la trayectoria del petróleo, la ejecución y las decisiones fiscales.",
+      "copy": {
+        "lines": [
+          {
+            "text": "¿Bueno o malo?",
+            "tone": "paper"
+          },
+          {
+            "text": "Depende del plazo.",
+            "tone": "ink"
+          },
+          {
+            "text": "Y de lo que pase después.",
+            "tone": "paper"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "+5.1%",
+            "label": "crecimiento interanual\nnov 2026"
+          },
+          {
+            "value": "4.2%",
+            "label": "déficit del PIB\nLey 99-26"
+          },
+          {
+            "value": "46.5%",
+            "label": "deuda SPNF / PIB\nnov 2026"
           }
         ]
       }

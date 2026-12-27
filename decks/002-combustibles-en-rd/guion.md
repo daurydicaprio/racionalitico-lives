@@ -3,13 +3,13 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 002** · **En revisión** · **v0.9.4** · 33 láminas
-- **Período:** 2019–2026 · **Actualizado:** 2026-12-26
+- **Deck 002** · **En revisión** · **v0.10.0** · 28 láminas
+- **Período:** 2019–2026 · **Actualizado:** 2026-12-27
 - **Emisión planeada 2026-12-28**
 - **Slug:** `combustibles-en-rd`
-- **Láminas:** 33
+- **Láminas:** 28
 - **Tema por defecto:** dark
-- **Duración estimada:** 26 min (1560 s)
+- **Duración estimada:** 22 min (1290 s)
 - **Fuentes:** 36
 
 ## Mapa de teclas
@@ -27,28 +27,23 @@
 | 09 | `4` | Anatomía del galón | waterfall | El precio | 55 |
 | 10 | `5` | El crudo en pesos | hbars | El precio | 50 |
 | 11 | `6` | El país importa casi todo el combustible | raw | El precio | 50 |
-| 12 | `l` | La factura petrolera subió 78% desde 2019 | raw | El precio | 55 |
-| 13 | `i` | No compramos barriles; compramos galones | raw | El precio | 55 |
-| 14 | `p` | La gasolina refinada cuesta 46% más | table | El precio | 60 |
-| 15 | `e` | El crudo no explica todo. La prima de refino se disparó | raw | Combustible | 45 |
-| 16 | `x` | ¿Por qué no refinamos nosotros la gasolina? | raw | El precio | 55 |
-| 17 | `y` | ¿Cuánto costaría ampliar Refidomsa? | raw | El precio | 55 |
-| 18 | `d` | La baja del barril llega tarde | raw | El precio | 55 |
-| 19 | `v` | ¿Por qué la gasolina no baja en República Dominicana? | raw | El precio | 55 |
-| 20 | `$` | Gasolina ene–dic 2026 | raw | El precio | 55 |
-| 21 | `u` | La gasolina mes a mes. Lo que costó no pagarla | monthly | El precio | 50 |
-| 22 | `s` | El costo importado subió 109% | table | El precio | 60 |
-| 23 | `h` | El mundo pasa por un estrecho | map | El mundo | 55 |
-| 24 | `g` | Seis años de choques | timeline | El mundo | 60 |
-| 25 | `c` | La regular subió 17%; en EE.UU., 47% | hbars | El mundo | 55 |
-| 26 | `r` | El precio se congela; la cuenta no | statement | El mundo | 30 |
-| 27 | `7` | El subsidio en una cifra | metrics | El subsidio | 50 |
-| 28 | `9` | Qué se deja de hacer con el subsidio | circles | El subsidio | 50 |
-| 29 | `w` | El subsidio, en obras | circles | El subsidio | 60 |
-| 30 | `q` | 14 de cada 100 pesos del presupuesto de Educación | metrics | El subsidio | 55 |
-| 31 | `0` | Piensa, verifica, decide | statement | Cierre | 25 |
-| 32 | `-` | Racionalítico | closing | Cierre | 25 |
-| 33 | `=` | Fuentes | sources | Cierre | 30 |
+| 12 | `i` | No compramos barriles; compramos galones | raw | El precio | 55 |
+| 13 | `e` | El crudo no explica todo. La prima de refino se disparó | raw | El precio | 45 |
+| 14 | `v` | ¿Por qué la gasolina no baja en República Dominicana? | raw | El precio | 55 |
+| 15 | `u` | La gasolina mes a mes. Lo que costó no pagarla | monthly | El precio | 50 |
+| 16 | `s` | El costo importado subió 109% | table | El mundo | 60 |
+| 17 | `h` | El mundo pasa por un estrecho | map | El mundo | 55 |
+| 18 | `g` | Seis años de choques | timeline | El mundo | 60 |
+| 19 | `c` | La regular subió 17%; en EE.UU., 47% | hbars | El mundo | 55 |
+| 20 | `r` | El precio se congela; la cuenta no | statement | El subsidio | 35 |
+| 21 | `7` | El subsidio a combustibles ronda RD$50,000 millones | metrics | El subsidio | 55 |
+| 22 | `n` | La cuenta de 2026 ronda RD$171,500 millones | hbars | El subsidio | 55 |
+| 23 | `o` | El subsidio combinado es 52% del presupuesto de Educación | hbars | El subsidio | 55 |
+| 24 | `k` | RD congeló el precio; Chile cambió los impuestos | hbars | El subsidio | 60 |
+| 25 | `z` | ¿Bueno o malo? Depende del plazo | panel | El subsidio | 50 |
+| 26 | `0` | Piensa, verifica, decide | statement | Cierre | 25 |
+| 27 | `-` | Racionalítico | closing | Cierre | 25 |
+| 28 | `=` | Fuentes | sources | Cierre | 30 |
 
 ## Acto · Apertura
 
@@ -139,28 +134,28 @@
 - **Tecla:** `%` · **Tipo:** `raw` · **Duración:** 55 s
 - **Objetivo:** Abrir con la brecha entre el costo internacional y el precio local; sembrar la pregunta del subsidio.
 - **Titular:** El barril subió 70%. El surtidor local, 17–25%.
-- **Contexto:** El WTI subió 70% y la gasolina refinada 63%; el surtidor dominicano, 17–25%. La diferencia la pagó el Estado.
-- **Datos:** WTI ene–oct 2026: US$60.04 → US$102.07/bbl (+70.0%). Refinada Golfo: US$2.050 → US$3.341/gal (+63.0%); US$86.10 → US$140.32/bbl. Premium RD$290.10 → RD$362.10 (+24.8%). Regular RD$272.50 → RD$317.50 (+16.5%). Costo del galón importado 2026: RD$182.50 (3.031 × 60.21).
+- **Contexto:** El WTI subió 70% y la gasolina refinada 63%; el surtidor dominicano, 17–25%. La diferencia la compensó el Estado.
+- **Datos:** WTI ene–oct 2026: US$60.04 → US$102.07/bbl (+70.0%). Refinada Golfo: US$2.050 → US$3.341/gal (+63.0%); US$86.10 → US$140.32/bbl. Premium RD$290.10 → RD$362.10 (+24.8%). Regular RD$272.50 → RD$317.50 (+16.5%). Costo del galón importado 2026: RD$182.50 (3.031 × 60.21). Precios RD vigentes al 26 dic 2026–1 ene 2027.
 - **Visual:** Dos líneas mensuales (WTI y refinada por barril equivalente) y panel de cuatro variaciones en US$ y RD$.
 - **Animación:** Las líneas se trazan; el panel de cifras entra escalonado.
-- **Fuente:** `EIA-WTI-2026`, `EIA-GULF-2026`, `MICM-SERIE-2026`, `MICM-PRECIOS-2026`
-- **Footnote:** WTI: EIA, promedio mensual ene–oct 2026. Refinada: gasolina regular spot del Golfo de EE.UU. × 42 galones/barril, EIA. Precios RD: MICM, enero vs semana 28 nov–4 dic 2026. Variación de precios, no de consumo. La brecha entre el producto refinado y el precio local incluye impuestos, márgenes y subsidio.
-- **Notas:** La lámina abre con la paradoja: el insumo internacional subió 63–70%, pero el surtidor dominicano solo 17–25%. Ojo con las unidades: 102.07 es el WTI de octubre por barril; 182.50 es el costo promedio del galón importado en RD$, no el precio de surtidor; 317.50 es la regular en surtidor. La brecha incluye impuestos, márgenes y subsidio.
+- **Fuente:** `EIA-WTI-2026`, `EIA-GULF-2026`, `MICM-SERIE-2026`, `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-DIC-2026`
+- **Footnote:** WTI: EIA, promedio mensual ene–oct 2026. Refinada: gasolina regular spot del Golfo de EE.UU. × 42 galones/barril, EIA. Precios RD: MICM, enero vs semana 26 dic 2026–1 ene 2027. Variación de precios, no de consumo. La brecha entre el producto refinado y el precio local incluye impuestos, márgenes y subsidio. 102.07 = WTI de octubre, US$/barril; 317.50 = surtidor regular.
+- **Notas:** La lámina abre con la paradoja: el insumo internacional subió 63–70%, pero el surtidor dominicano solo 17–25%. Ojo con las unidades: 102.07 es el WTI de octubre por barril; 182.50 es el costo promedio del galón importado en RD$, no el precio de surtidor; 317.50 es la regular en surtidor. La brecha incluye impuestos, márgenes y subsidio. Los precios locales siguen congelados hasta el 7 de enero de 2027.
 
 ### 09 · Anatomía del galón
 
 - **Tecla:** `4` · **Tipo:** `waterfall` · **Duración:** 55 s
 - **Objetivo:** Descomponer el precio de un galón de Premium en costo, impuestos y márgenes.
 - **Titular:** De cada RD$362.10, RD$105.56 son impuestos.
-- **Contexto:** Anatomía del galón de gasolina Premium, semana 28 nov–4 dic 2026.
+- **Contexto:** Anatomía del galón de gasolina Premium; precios congelados hasta el 7 de enero de 2027.
 - **Datos:** Importación: 210.7 · Ley 112-00: 71.85 · Ley 495-06: 33.71 · Distribuidor: 16.59 · Detallista: 28.07 · Transporte: 6.68 · Ajuste: -5.5 · Precio final: 362.1
 - **Nota:** Cifras en RD$ por galón. Impuestos: 29.2% del precio. Márgenes de comercialización: RD$51.34 (14.2%).
 - **Datos:** Premium RD$362.10: PPI 210.70; Ley 112-00 71.85; Ley 495-06 33.71; distribuidor 16.59; detallista 28.07; transporte 6.68; ajuste −5.50.
 - **Visual:** Waterfall de composición; barra final en acento.
 - **Animación:** Barras escalonadas y conectores.
 - **Fuente:** `MICM-AVISO-2026`, `LISTIN-IMPUESTOS-2026`, `CREES-2026`
-- **Footnote:** MICM, aviso de precios 28 nov–4 dic 2026. El ajuste de −RD$5.50 aplica por Resolución 201-14. Impuestos = Ley 112-00 + Ley 495-06.
-- **Notas:** La idea: el precio no es solo crudo; impuestos y márgenes también pesan.
+- **Footnote:** MICM, aviso de precios 28 nov–4 dic 2026, vigente hasta el 7 de enero de 2027. El ajuste de −RD$5.50 aplica por Resolución 201-14. Impuestos = Ley 112-00 + Ley 495-06.
+- **Notas:** La idea: el precio no es solo crudo; impuestos y márgenes también pesan. El desglose es el del aviso de la semana 28 nov–4 dic 2026; el precio final sigue congelado hasta el 7 de enero de 2027.
 
 ### 10 · El crudo en pesos
 
@@ -183,56 +178,28 @@
 - **Objetivo:** Explicar que el país importa casi todo el combustible que consume y por eso el precio local sigue al mercado internacional.
 - **Titular:** El país importa casi todo el combustible.
 - **Contexto:** Refidomsa refina ~21%. El resto —8 de cada 10 galones— llega ya refinado y se paga al precio internacional.
-- **Nota:** Consumo de referencia: 142.5 mil bpd. Refidomsa procesa 30 mil (21%); se importan 112.5 mil (79%).
-- **Datos:** Consumo nacional 140,000–145,000 bpd (~142,500). Refidomsa procesa 30,000 bpd; capacidad instalada 34,000. Importado 112,500 bpd (79%).
+- **Nota:** Consumo: 142.5 mil bpd. Refidomsa: 30 mil (21%); importado: 112.5 mil (79%). Precios locales: 26 dic 2026–1 ene 2027.
+- **Datos:** Consumo nacional 140,000–145,000 bpd (~142,500). Refidomsa procesa 30,000 bpd; capacidad instalada 34,000. Importado 112,500 bpd (79%). Precios locales: MICM, semana 26 dic 2026–1 ene 2027.
 - **Visual:** Donut con 79% importado y tres cifras animadas: consumo 142.5 mil, Refidomsa 30 mil, importado 112.5 mil bpd.
 - **Animación:** El arco del donut se llena hasta 79% y las cifras suben de 0 a su valor.
-- **Fuente:** `REFIDOMSA-EXPANSION-2026`, `MICM-PRECIOS-2026`
-- **Footnote:** Consumo y refinación local: Refidomsa (Samuel Pereyra, 26 nov 2026). Consumo de referencia: 142.5 mil bpd (punto medio de 140–145 mil). Importado: 142.5 − 30 = 112.5 mil bpd (79%). Precios locales: MICM, 28 nov–4 dic 2026.
-- **Notas:** La idea: el país no fija el precio, lo compra. Refidomsa cubre ~21%; el 79% restante llega ya refinado. El donut hace visible la dependencia; las cifras suben al entrar.
+- **Fuente:** `REFIDOMSA-EXPANSION-2026`, `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-DIC-2026`
+- **Footnote:** Consumo y refinación local: Refidomsa (Samuel Pereyra, 26 nov 2026). Consumo de referencia: 142.5 mil bpd (punto medio de 140–145 mil). Importado: 142.5 − 30 = 112.5 mil bpd (79%). Precios locales: MICM, semana 26 dic 2026–1 ene 2027.
+- **Notas:** La idea: el país no fija el precio, lo compra. Refidomsa cubre ~21%; el 79% restante llega ya refinado. El donut hace visible la dependencia; las cifras suben al entrar. Precios locales vigentes: 26 dic 2026–1 ene 2027.
 
-### 12 · La factura petrolera subió 78% desde 2019
-
-- **Tecla:** `l` · **Tipo:** `raw` · **Duración:** 55 s
-- **Objetivo:** Copiar la lámina canónica 29: crudo, precios y factura petrolera.
-- —
-- **Datos:** WTI 2019 57; 2026 80–87. Premium 231.20 → 362.10 (+56.6%). Factura 2019 US$3,558M; 2026 US$6,317M proyectada.
-- **Visual:** Tabla + barras SVG de factura petrolera; copia exacta de la lámina 29 canónica.
-- **Animación:** La del deck canónico (svg-bar y anim d1/d2).
-- **Fuente:** `EIA-WTI-2026`, `MICM-PRECIOS-2026`, `BCRD-PETROLEO-2026`, `DL-2019`, `MICM-SERIE-2026`
-- **Notas:** Lámina canónica 29. Solo se actualizó la semana de referencia a 28 nov–4 dic 2026; los precios no cambiaron.
-
-### 13 · No compramos barriles; compramos galones
+### 12 · No compramos barriles; compramos galones
 
 - **Tecla:** `i` · **Tipo:** `raw` · **Duración:** 55 s
 - **Objetivo:** Mostrar que RD importa producto refinado, no crudo, y separar la prima de refinación del precio del barril.
 - **Titular:** No compramos barriles. Compramos galones.
 - **Contexto:** Ocho de cada diez galones llegan ya refinados. El barril es la materia prima; el surtidor vende el producto terminado.
-- **Datos:** WTI 2026: US$87.02/bbl. Refinada importada: US$127.30/bbl eq. = US$3.031/gal × 60.21 = RD$182.50/gal (costo del producto). Prima 46.3%. Surtidor regular: RD$317.50/gal.
+- **Datos:** WTI 2026: US$87.02/bbl. Refinada importada: US$127.30/bbl eq. = US$3.031/gal × 60.21 = RD$182.50/gal (costo del producto). Prima 46.3%. Surtidor regular: RD$317.50/gal (MICM, semana 26 dic 2026–1 ene 2027).
 - **Visual:** Cadena de cuatro pasos (crudo, refinería exterior, transporte, distribuidor-surtidor) con foco secuencial y cifras que suben.
 - **Animación:** Cada paso se ilumina en orden; los números suben de 0 a su valor al entrar la lámina.
-- **Fuente:** `REFIDOMSA-2026`, `DINERO-COMBUSTIBLES-2026`, `EIA-WTI-2026`, `EIA-GULF-2026`, `MICM-PRECIOS-2026`, `PRIMA-REFINADA-2026`
-- **Footnote:** Gasolina refinada: spot regular del Golfo de EE.UU. × 42 galones/barril (EIA, ene–oct 2026). Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, 28 nov–4 dic 2026). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.
-- **Notas:** La cadena se ilumina paso a paso: crudo, refinería exterior, transporte y distribuidor-surtidor. El barril es la materia prima; el galón es el producto. 127.30 US$/bbl ÷ 42 = 3.031 US$/gal × 60.21 = 182.50 RD$/gal: ese es el costo del producto importado, no el precio de surtidor.
+- **Fuente:** `REFIDOMSA-2026`, `DINERO-COMBUSTIBLES-2026`, `EIA-WTI-2026`, `EIA-GULF-2026`, `MICM-PRECIOS-DIC-2026`, `PRIMA-REFINADA-2026`
+- **Footnote:** Gasolina refinada: spot regular del Golfo de EE.UU. × 42 galones/barril (EIA, ene–oct 2026). Es el producto que RD importa, no el costo de Refidomsa. Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, semana 26 dic 2026–1 ene 2027). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.
+- **Notas:** La cadena se ilumina paso a paso: crudo, refinería exterior, transporte y distribuidor-surtidor. El barril es la materia prima; el galón es el producto. 127.30 US$/bbl ÷ 42 = 3.031 US$/gal × 60.21 = 182.50 RD$/gal: ese es el costo del producto importado, no el precio de surtidor. Precio local congelado hasta el 7 de enero de 2027.
 
-### 14 · La gasolina refinada cuesta 46% más
-
-- **Tecla:** `p` · **Tipo:** `table` · **Duración:** 60 s
-- **Objetivo:** Separar el precio del crudo del precio del producto refinado que importa RD y mostrar la prima en cada choque.
-- **Titular:** La gasolina refinada cuesta 46% más que el barril.
-- **Contexto:** WTI, gasolina regular del Golfo de EE.UU. y tipo de cambio, por barril equivalente. Promedios anuales 2017–2026.
-- **Columnas:** Año · WTI (US$/bbl) · Refinada (US$/bbl) · Prima · Dólar (RD$/US$)
-- **Filas:** 10
-- **Datos:** WTI 2017–2026 (US$/bbl): 50.80, 65.23, 56.99, 39.16, 68.13, 94.90, 77.58, 76.63, 65.39, 87.02. Refinada (US$/bbl): 67.28, 79.25, 71.44, 47.21, 86.73, 123.86, 104.37, 94.04, 84.71, 127.30. Prima: 32.4%, 21.5%, 25.4%, 20.6%, 27.3%, 30.5%, 34.5%, 22.7%, 29.6%, 46.3%. Dólar 47.53 → 60.21 (+26.7%).
-- **Visual:** Tabla de cinco columnas y diez años; la prima de 2026 en acento.
-- **Animación:** Tabla entra como bloque; fila 2026 resaltada.
-- **Fuente:** `EIA-WTI-2026`, `EIA-GULF-2026`, `PRIMA-REFINADA-2026`, `BCRD-TC-2026`, `BM-TC-2026`
-- **Footnote:** WTI: promedio anual, EIA (2026: ene–oct). Refinada: gasolina regular spot del Golfo de EE.UU. × 42 galones/barril, EIA (2026: ene–oct). Prima = refinada ÷ WTI − 1. Tipo de cambio: BCRD (2019–2026); 2017–2018, Banco Mundial, promedio anual. Cálculos propios.
-- **Notas:** La idea: el barril es referencia; RD compra gasolina ya refinada. La prima no es un impuesto ni un flete fijo: incluye margen de refinación y estrechez de producto. 127.30 US$/bbl eq. ÷ 42 = 3.031 US$/gal; × 60.21 = 182.50 RD$/gal. No es el precio de surtidor.
-
-## Acto · Combustible
-
-### 15 · El crudo no explica todo. La prima de refino se disparó
+### 13 · El crudo no explica todo. La prima de refino se disparó
 
 - **Tecla:** `e` · **Tipo:** `raw` · **Duración:** 45 s
 - **Objetivo:** Explicar por qué la gasolina refinada costó más que el crudo en 2026 y qué factores siguen tensos.
@@ -245,88 +212,38 @@
 - **Footnote:** Prima = gasolina regular spot del Golfo (EIA) × 42 ÷ WTI − 1. Promedio 2026 ene–oct: 46.3%; 2017–2025: 27.2%. Flujo por Hormuz: EIA, 2T2026 4.9 mb/d vs 4T2025 21.6. Utilización e inventarios: EIA, Weekly Petroleum Status Report, semana al 20 nov 2026 (97.5%; diésel 6% bajo el promedio de 5 años; gasolina 3% sobre). Cálculos propios.
 - **Notas:** La prima no es un impuesto ni un flete fijo: es margen de refinación y escasez de producto. En 2026 promedió 46.3% frente a 27.2% en 2017–2025. El gráfico muestra el pico de julio (71.1%) y el descenso de octubre (37.5%). En noviembre la gasolina afloja, pero el diésel sigue tenso: inventarios 6% bajo el promedio de 5 años y refinerías al 97.5%. No confundir la prima con el precio de surtidor.
 
-## Acto · El precio
-
-### 16 · ¿Por qué no refinamos nosotros la gasolina?
-
-- **Tecla:** `x` · **Tipo:** `raw` · **Duración:** 55 s
-- **Objetivo:** Explicar por qué el país no refina a escala: capacidad pequeña, crudo importado y costo de una refinería nueva.
-- **Titular:** ¿Por qué no refinamos nosotros la gasolina?
-- **Contexto:** Refidomsa procesa 30 mil barriles diarios; el país consume 140–145 mil. Refinar aquí no elimina la importación: la mueve al crudo.
-- **Datos:** Refidomsa procesa 30,000 bpd de una capacidad instalada de 34,000; el consumo nacional es 140,000–145,000 bpd (~142,500). Importado: 112,500 bpd (~79%). Una refinería nueva de 150,000 bpd costaría ~US$6,000M. RD no produce petróleo: el crudo se importa.
-- **Visual:** Barra apilada del consumo nacional: 21% Refidomsa y 79% importado, con tres razones (escala, crudo, costo).
-- **Animación:** Entra el titular, la barra y las tres razones.
-- **Fuente:** `REFIDOMSA-EXPANSION-2026`, `MICM-PRECIOS-2026`
-- **Footnote:** Refidomsa: declaraciones de Samuel Pereyra, 26 nov 2026 (30,000 bpd procesados; consumo 140,000–145,000 bpd; refinería nueva de 150,000 bpd ~US$6,000M). Consumo anual: 50 millones de barriles; Refidomsa refina 10.4 millones. Cálculos propios: 30 ÷ 142.5 = 21%; 142.5 − 30 = 112.5 mil bpd.
-- **Notas:** La idea: no es que falte voluntad, es que la escala no cierra. Refidomsa cubre ~21% del consumo; el resto llega refinado. Y aunque se ampliara, el crudo tendría que importarse porque RD no produce petróleo. Ese es el límite físico y económico.
-
-### 17 · ¿Cuánto costaría ampliar Refidomsa?
-
-- **Tecla:** `y` · **Tipo:** `raw` · **Duración:** 55 s
-- **Objetivo:** Cuantificar el costo y el tiempo de ampliar la refinación: ampliación incremental vs refinería nueva a escala.
-- **Titular:** ¿Cuánto costaría ampliar Refidomsa?
-- **Contexto:** Ampliar lo existente suma ~3,500 bpd por US$25M. Una refinería nueva cuesta ~US$6,000M y toma 5–7 años: 7.8 veces el subsidio de 2026.
-- **Datos:** Ampliación 2014: US$25M para pasar de 30,500 a 34,000 bpd (+3,500), con 80 días de parada. Refinería nueva de 150,000 bpd: ~US$6,000M y 5–7 años. Subsidio 2026: RD$46,145M ÷ 60.21 = US$766M; 6,000 ÷ 766 = 7.8 años de subsidio. Costo por bpd: nueva US$40,000; ampliación 2014 US$7,143.
-- **Visual:** Gráfico de dos barras: inversión de una refinería nueva (US$6,000M) vs subsidio de un año (US$766M), con 7.8×.
-- **Animación:** Entra el titular, las barras y las tres cifras.
-- **Fuente:** `REFIDOMSA-EXPANSION-2026`, `REFINERIA-TIEMPO-2025`, `REFIDOMSA-2014-AMPLIACION`, `MICM-PRECIOS-2026`, `BCRD-TC-2026`
-- **Footnote:** Refinería nueva: ~US$6,000M para 150,000 bpd (Samuel Pereyra, Refidomsa, 26 nov 2026). Tiempo: 5–7 años para una refinería de escala (El Financiero, 17 jul 2025; Dos Bocas, 340,000 bpd, ~6 años). Ampliación 2014: US$25M para pasar de 30,500 a 34,000 bpd, con 80 días de parada (elDinero, 2014). Subsidio 2026: RD$46,145M ÷ 60.21 = US$766M; 6,000 ÷ 766 = 7.8. Cálculos propios.
-- **Notas:** Dos verdades incómodas: ampliar lo que existe es barato por barril (US$25M por +3,500 bpd en 2014), pero no alcanza para cubrir el consumo; llegar a escala implica una refinería nueva de ~US$6,000M y 5–7 años. Y el crudo seguiría importándose. El subsidio de 2026 equivale a 7.8 años de esa inversión.
-
-### 18 · La baja del barril llega tarde
-
-- **Tecla:** `d` · **Tipo:** `raw` · **Duración:** 55 s
-- **Objetivo:** Explicar el rezago entre el barril y el surtidor, y el caso en que el margen de refinación impide la baja.
-- **Titular:** La baja del barril llega tarde. Y a veces no llega.
-- **Contexto:** El precio se fija cada semana. Entre contrato, buque e inventario pasan semanas; si sube el margen de refino, el galón no baja.
-- **Datos:** Esquema de rezago de ~4 semanas. Caso 24 sep 2026: WTI US$94 → US$91 (−3%); costo de refinar diésel +10%; galón local sin baja.
-- **Visual:** Esquema de dos líneas (barril y precio local) con banda de rezago; panel de caso real con las tres cifras.
-- **Animación:** Las líneas se trazan; la banda de rezago y el panel entran después.
-- **Fuente:** `DINERO-COMBUSTIBLES-2026`, `LEY-112-00`, `MICM-PRECIOS-2026`
-- **Footnote:** Caso del 24 sep 2026, citado por Sanz Lovatón (MICM) el 5 nov 2026, vía elDinero. Precio oficial semanal: Ley 112-00, art. 8. Esquema: elaboración propia; no es una serie histórica.
-- **Notas:** No es que el gobierno «esconda» la baja: el precio oficial se fija semanalmente con referencias internacionales, y entre contrato, buque e inventario pasan semanas. Además, si el margen de refinación sube, el producto puede costar más aunque el crudo baje. El caso del 24 sep es la prueba.
-
-### 19 · ¿Por qué la gasolina no baja en República Dominicana?
+### 14 · ¿Por qué la gasolina no baja en República Dominicana?
 
 - **Tecla:** `v` · **Tipo:** `raw` · **Duración:** 55 s
-- **Objetivo:** Explicar el mecanismo semanal del congelamiento: el Estado cubre la brecha cuando el costo sube y la reduce cuando baja.
+- **Objetivo:** Explicar el mecanismo semanal del congelamiento y el rezago entre el barril y el surtidor, con el caso del 24 sep 2026.
 - **Titular:** ¿Por qué la gasolina no baja en República Dominicana?
-- **Contexto:** El precio está congelado: si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce.
-- **Datos:** Tope semanal RD$1,500M; semana 28 nov–4 dic RD$402.4M; acumulado 2026 RD$46,145M. Esquema de tres vasos: costo, precio congelado y cuenta del Estado. Cuando el costo cae, la brecha se reduce y el surtidor no se mueve.
-- **Visual:** Dos paneles de tres vasos cada uno (costo alto vs bajo), con el precio congelado fijo y el vaso del Estado que paga o repone.
+- **Contexto:** El precio se fija cada semana y está congelado: si el costo sube, el Estado cubre; si baja, la brecha se reduce. El barril llega tarde.
+- **Datos:** Tope semanal RD$1,500M; semana 26 dic–1 ene 2027 RD$291.0M; acumulado observado+anunciado ~RD$48,323M* (al 18 dic >47,800 + 231.7 + 291.0). Esquema de tres vasos: costo, precio congelado y cuenta del Estado. Caso de rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), costo de refinar diésel +10%, galón local sin baja.
+- **Visual:** Dos paneles de tres vasos (costo alto vs bajo) con el precio congelado y el Estado que paga o repone; el rezago va en la bajada y el pie.
 - **Animación:** Los vasos se llenan escalonados; los niveles del Estado cambian entre paneles.
-- **Fuente:** `MICM-PRECIOS-2026`, `LEY-112-00`
-- **Footnote:** MICM, 27 nov 2026. El congelamiento rige hasta el 7 de enero de 2027 mientras el subsidio semanal no supere RD$1,500M. Esquema: el precio congelado no se mueve; la compensación semanal sube o baja. No es un fondo formal: es el efecto del congelamiento sobre la cuenta.
-- **Notas:** El titular plantea la pregunta que el esquema responde: la caída del barril no llega al surtidor porque el precio está congelado; la brecha que paga el Estado se reduce. No afirmar que existe un fondo de estabilización: el MICM no lo ha confirmado. El mecanismo es una compensación semanal. La analogía de los vasos es didáctica, no contable.
+- **Fuente:** `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-DIC-2026`, `DL-PRECIOS-19-25-DIC-2026`, `DINERO-COMBUSTIBLES-2026`, `LEY-112-00`, `MICM-PRECIOS-2026`
+- **Footnote:** MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 15). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.
+- **Notas:** El titular plantea la pregunta que el esquema responde: el precio está congelado; si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce y el surtidor no se mueve. No afirmar que existe un fondo de estabilización: el MICM no lo ha confirmado; es el efecto del congelamiento sobre la cuenta, no un fondo formal. La analogía de los vasos es didáctica, no contable. Rezago: entre contrato, buque e inventario pasan semanas; el 24 sep 2026 el WTI bajó de US$94 a US$91 (−3%), pero el costo de refinar diésel subió 10% y el galón local no bajó (Sanz Lovatón, MICM, 5 nov, vía elDinero).
 
-### 20 · Gasolina ene–dic 2026
-
-- **Tecla:** `$` · **Tipo:** `raw` · **Duración:** 55 s
-- **Objetivo:** Mostrar la serie mensual de 2026 con los precios oficiales de diciembre ya fijados y el congelamiento hasta enero de 2027.
-- —
-- **Datos:** Premium: +17.6% al 11-S y +24.8% al cierre (RD$290.10 → RD$362.10); regular: +16.5% (RD$272.50 → RD$317.50); EE.UU.: +48.7%; subsidio RD$46,145M al 27 nov. Diciembre: precios oficiales congelados hasta el 7 de enero de 2027.
-- **Visual:** Gráfico de líneas SVG con datos finales a diciembre; copia de la lámina 30 canónica.
-- **Animación:** La del deck canónico (trazado, pulso y viajero).
-- **Fuente:** `MICM-PRECIOS-2026`, `EIA-WTI-2026`
-- **Notas:** Lámina canónica 30. El titular va en premium (24.8% al cierre); la regular va aparte en +16.5%. Se actualizó el subsidio de RD$45,598M (20 nov) a RD$46,145M (27 nov). Los tramos planos de enero–febrero y diciembre reflejan precios oficiales sin cambio, no datos faltantes; diciembre quedó congelado hasta el 7 de enero de 2027.
-
-### 21 · La gasolina mes a mes. Lo que costó no pagarla
+### 15 · La gasolina mes a mes. Lo que costó no pagarla
 
 - **Tecla:** `u` · **Tipo:** `monthly` · **Duración:** 50 s
 - **Objetivo:** Mostrar mes a mes el precio oficial, el precio sin subsidio y el subsidio por galón de la gasolina regular y premium, y la cuenta fiscal de 2026 con galones mensuales de DGII, subsidio y acumulado.
 - **Titular:** La gasolina mes a mes. Lo que costó no pagarla.
-- **Contexto:** Precio oficial, sin subsidio y subsidio por galón de regular y premium. La cuenta fiscal cubre todos los combustibles.
+- **Contexto:** Precio oficial, sin subsidio y subsidio por galón. La cuenta fiscal cubre todos los combustibles; dic incluye semanas anunciadas.
 - **Bloques:** Precio oficial · Precio sin subsidio · Subsidio por galón · Cuenta fiscal · todos los combustibles
 - **Meses:** Ene · Feb · Mar · Abr · May · Jun · Jul · Ago · Sep · Oct · Nov · Dic
 - **Total:** Total 2026 · todos los combustibles
-- **Datos:** Precio oficial RD$/gal, regular/premium: ene 272.50/290.10; feb 272.50/290.10; mar 277.50/305.10; abr 287.50/314.10; may 294.50/331.10; jun 301.50/341.10; jul 305.50/338.10; ago 310.50/341.10; sep 317.50/353.10; oct 317.50/358.10; nov 317.50/362.10; dic 317.50/362.10 (congelado hasta 7 ene 2027). Precio sin subsidio RD$/gal, regular/premium: 272.50/290.10; 272.50/290.10; 318.40/329.70; 336.40/347.70; 349.50/360.80; 322.80/341.10; 338.50/349.80; 342.90/354.20; 386.82/398.91; 373.15/384.49; 332.95/362.10; 317.50/362.10. Subsidio RD$/gal, regular/premium: —/—; —/—; 40.90/24.60; 48.90/33.60; 55.00/29.70; 21.30/—; 33.00/11.70; 32.40/13.10; 69.32/45.81; 55.65/26.39; 15.45/—; —/—. Galones (millones, DGII ene–oct): 185.9; 151.3; 160.2; 188.6; 150.4; 148.3; 191.8; 155.5; 150.2; 182.5; nov 145.9 (proy.); dic 167.2 (proy.); total 2026 1,977.9 (1,664.8 ene–oct observados). Subsidio del mes (todos los combustibles, RD$M): 600; 800; 4,400; 5,200; 5,700; 4,200; 3,800; 4,000; 5,200; 8,400; 3,845; 1,750 (proy.). Acumulado: 46,145 al 27 nov; 47,895 con diciembre proyectado.
+- **Datos:** Precio oficial RD$/gal, regular/premium: ene 272.50/290.10; feb 272.50/290.10; mar 277.50/305.10; abr 287.50/314.10; may 294.50/331.10; jun 301.50/341.10; jul 305.50/338.10; ago 310.50/341.10; sep 317.50/353.10; oct 317.50/358.10; nov 317.50/362.10; dic 317.50/362.10 (congelado hasta 7 ene 2027). Galones (millones, DGII ene–oct): 185.9; 151.3; 160.2; 188.6; 150.4; 148.3; 191.8; 155.5; 150.2; 182.5; nov 145.9 (proy.); dic 167.2 (proy.); total 2026 1,977.9* (1,664.8 ene–oct observados). Subsidio del mes (todos los combustibles, RD$M): 600; 800; 4,400; 5,200; 5,700; 4,200; 3,800; 4,000; 5,200; 8,400; 3,845; 2,178* (1,655 derivado al 18 dic + 231.7 anunciado 19–25 dic + 291.0 anunciado 26 dic–1 ene 2027). Acumulado: ~48,323* al cierre observado+anunciado; proyección de prensa ~50,000M.
 - **Visual:** Tabla de 12 meses con tres bloques: precios (oficial y sin subsidio), subsidio por galón y cuenta fiscal (galones DGII, subsidio y acumulado). Fila de total anual y octubre resaltado.
 - **Animación:** La tabla entra completa; octubre se resalta como el mes más caro.
-- **Fuente:** `MICM-PRECIOS-2026`, `MICM-SUBSIDIO-2026`, `EIA-GULF-2026`, `BCRD-TC-2026`, `DGII-HIDROCARBUROS-2026`
-- **Footnote:** * Nov–dic: galones y subsidio mensual proyectados; precios de diciembre oficiales y congelados hasta el 7 de enero de 2027. Galones: DGII, hidrocarburos gravados (todos los combustibles), ene–oct 2026; nov–dic estimados con la estacionalidad 2025. Precio sin subsidio = oficial + apoyo por galón; sin apoyo, coincide con el oficial. Premium: estimación con la brecha de paridad y el diferencial impositivo; sep–oct anclados a apoyos publicados (RD$45.81 y RD$26.39). MICM no publica desglose mensual por octanaje. La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados de MICM y no es el subsidio de la gasolina por esos galones. Cálculos propios.
-- **Notas:** La columna de galones ya no usa un promedio diario fijo: emplea el volumen mensual de hidrocarburos gravados que publica la DGII (enero 185.9M; febrero 151.3M; julio 191.8M; octubre 182.5M). Noviembre y diciembre se proyectan con la estacionalidad de 2025. El precio sin subsidio se calcula como precio oficial + apoyo por galón; cuando no hubo apoyo, coincide con el precio oficial. Así se ve la brecha que pagó el Estado: en octubre, la regular debía costar 373.15 y se vendió a 317.50; la premium, 384.49 vs 358.10. Diciembre ya usa los precios oficiales finales (regular 317.50; premium 362.10), congelados hasta el 7 de enero de 2027; solo galones y subsidio mensual siguen como proyección. La premium sigue siendo una estimación porque MICM no publica una serie mensual por octanaje: se usa la brecha de paridad y el diferencial impositivo, con septiembre y octubre anclados a los apoyos publicados (45.81 y 26.39 por galón de premium). La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados publicados por MICM y no se multiplica por el subsidio de la gasolina. Octubre es el mes más caro y va resaltado.
+- **Fuente:** `MICM-PRECIOS-2026`, `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-19-25-DIC-2026`, `DL-PRECIOS-DIC-2026`, `MICM-SUBSIDIO-2026`, `EIA-GULF-2026`, `BCRD-TC-2026`, `DGII-HIDROCARBUROS-2026`
+- **Footnote:** * Nov–dic: galones y subsidio mensual proyectados; diciembre oficial congelado hasta el 7 ene 2027. Galones: DGII, hidrocarburos gravados (todos los combustibles), ene–oct 2026; nov–dic estimados con estacionalidad 2025. Precio sin subsidio = oficial + apoyo por galón; sin apoyo coincide con el oficial. Premium: estimación con brecha de paridad y diferencial impositivo; sep–oct anclados a apoyos publicados (RD$45.81 y RD$26.39); MICM no publica desglose mensual por octanaje. La cuenta fiscal cubre todos los combustibles. Dic = 1,655 derivado al 18 dic (47,800 − 46,145) + 231.7 anunciado (19–25 dic) + 291.0 anunciado (26 dic–1 ene 2027; cruza el año) = 2,178*. La proyección de prensa ~RD$50,000M al cierre (MICM/Hacienda vía Acento, 19 nov) supone mayor ritmo y no es cifra observada. Cálculos propios.
+- **Notas:** La columna de galones usa el volumen mensual de hidrocarburos gravados que publica la DGII; noviembre y diciembre se proyectan con la estacionalidad de 2025. El precio sin subsidio se calcula como precio oficial + apoyo por galón; cuando no hubo apoyo, coincide con el precio oficial. Diciembre ya usa los precios oficiales finales (regular 317.50; premium 362.10), congelados hasta el 7 de enero de 2027. La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados publicados por MICM y no se multiplica por el subsidio de la gasolina. Diciembre: 1,655 derivado de 47,800 − 46,145, más 231.7 anunciado para 19–25 dic y 291.0 anunciado para 26 dic–1 ene 2027 (esta última cruza a 2027): total mensual ~2,178* y acumulado ~48,323*. El acumulado del 18 dic era “más de” 47,800, así que el total es un piso observado+anunciado, no un cierre auditado. La proyección de prensa de ~RD$50,000M al cierre (datos MICM citados por Acento, 19 nov) supone un ritmo mayor y no se trata como observada. Octubre es el mes más caro y va resaltado.
 
-### 22 · El costo importado subió 109%
+## Acto · El mundo
+
+### 16 · El costo importado subió 109%
 
 - **Tecla:** `s` · **Tipo:** `table` · **Duración:** 60 s
 - **Objetivo:** Mostrar la serie anual completa: precio de la gasolina, crudo, dólar y costo del producto refinado.
@@ -337,13 +254,11 @@
 - **Datos:** Premium 231.20 → 362.10 (+56.6%); regular 216.30 → 317.50 (+46.8%); WTI 56.99 → 87.02 (2026 ene–oct); TC 51.25 → 60.21; spot 1.701 → 3.031; prima refinada 25.4% → 46.3%; costo 87.18 → 182.50; costo/precio 40.3% → 57.5%.
 - **Visual:** Tabla de ocho columnas y ocho años; 2026 en acento.
 - **Animación:** Tabla entra como bloque; fila 2026 resaltada.
-- **Fuente:** `MICM-SERIE-2026`, `EIA-WTI-2026`, `BCRD-TC-2026`, `EIA-GULF-2026`, `MICM-PRECIOS-2026`
-- **Footnote:** Precios: MICM, cierre de año y semana 28 nov–4 dic 2026. WTI y Gulf Coast: EIA (2026, ene–oct). Tipo de cambio: BCRD. Prima = refinada × 42 ÷ WTI − 1. Cálculos propios.
-- **Notas:** La columna de costo reproduce el PPI oficial de 2026 (RD$178.99) con una diferencia de 2%: el spot promedio ene–oct no captura el repunte de noviembre. El costo (182.50) es el producto importado en RD$/galón; no es el precio de surtidor (regular 317.50).
+- **Fuente:** `MICM-SERIE-2026`, `EIA-WTI-2026`, `BCRD-TC-2026`, `EIA-GULF-2026`, `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-DIC-2026`
+- **Footnote:** Precios: MICM, cierre de año y semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). WTI y Gulf Coast: EIA (2026, ene–oct). Tipo de cambio: BCRD. Prima = refinada × 42 ÷ WTI − 1. Cálculos propios.
+- **Notas:** La columna de costo reproduce el PPI oficial de 2026 (RD$178.99) con una diferencia de 2%: el spot promedio ene–oct no captura el repunte de noviembre. El costo (182.50) es el producto importado en RD$/galón; no es el precio de surtidor (regular 317.50, congelado hasta el 7 de enero de 2027).
 
-## Acto · El mundo
-
-### 23 · El mundo pasa por un estrecho
+### 17 · El mundo pasa por un estrecho
 
 - **Tecla:** `h` · **Tipo:** `map` · **Duración:** 55 s
 - **Objetivo:** Mostrar la fragilidad física del suministro mundial de petróleo.
@@ -357,7 +272,7 @@
 - **Footnote:** EIA, 1S2025: 20.9 mb/d por Hormuz = 26% del comercio marítimo mundial (79.8 mb/d). Ancho mínimo del estrecho: 39 km (IEA).
 - **Notas:** La idea: no es un mercado abstracto; es un embudo físico. Si Hormuz se cierra, no hay sustituto rápido.
 
-### 24 · Seis años de choques
+### 18 · Seis años de choques
 
 - **Tecla:** `g` · **Tipo:** `timeline` · **Duración:** 60 s
 - **Objetivo:** Ordenar los conflictos que movieron el petróleo desde 2020.
@@ -371,95 +286,109 @@
 - **Footnote:** Hitos y precios citados: Reuters, Britannica, World Bank y EIA. Son máximos o cierres de referencia, no promedios anuales. COVID: WTI negativo el 20 abr 2020.
 - **Notas:** El mundo no es un adorno: cada choque llega a RD por la factura petrolera y el tipo de cambio.
 
-### 25 · La regular subió 17%; en EE.UU., 47%
+### 19 · La regular subió 17%; en EE.UU., 47%
 
 - **Tecla:** `c` · **Tipo:** `hbars` · **Duración:** 55 s
 - **Objetivo:** Comparar el alza dominicana con otros países y atribuir la diferencia al congelamiento.
 - **Titular:** La regular subió 17%; en EE.UU., 47%.
 - **Contexto:** Alza desde el último precio antes de la guerra. La premium subió 25%; RD congeló y pagó la diferencia.
 - **Barras:** Emiratos Árabes +84% · EE.UU. +47% · Reino Unido +32% · Francia +29% · RD Premium +25% · Alemania +22% · RD Regular +17% · Brasil +4%
-- **Datos:** RD regular +16.7%, Premium +24.9%; EE.UU. +47.3%; Reino Unido +31.6%; Francia +29%; Alemania +22%; Brasil +4%; Emiratos +84%; Nigeria +62.5%.
+- **Datos:** RD regular +16.7%, Premium +24.9% al 26 dic; EE.UU. +47.3%; Reino Unido +31.6%; Francia +29%; Alemania +22%; Brasil +4%; Emiratos +84%; Nigeria +62.5%.
 - **Visual:** Barras horizontales de alza porcentual; las dos de RD en acento.
 - **Animación:** Barras crecen; la regular dominicana pulsa.
-- **Fuente:** `GPP-2026`, `MICM-PRECIOS-2026`
-- **Footnote:** Alza desde el 23 feb 2026 (inicio de la guerra) hasta oct/nov 2026. RD: MICM, 27 ene 2026 (último precio antes de la guerra) → 7 nov 2026. EE.UU.: EIA regular. Resto: GlobalPetrolPrices, gasolina 95. La base y el octanaje varían; compara dirección, no niveles.
-- **Notas:** Sin el congelamiento, la regular dominicana se habría acercado al alza de EE.UU. La diferencia es el subsidio. RD se mide desde el 27 ene, el último precio antes de la guerra: por eso el alza regular es 16.7% y no el 16.5% de la lámina 20, que usa el cierre de enero (272.50 → 317.50).
-
-### 26 · El precio se congela; la cuenta no
-
-- **Tecla:** `r` · **Tipo:** `statement` · **Duración:** 30 s
-- **Objetivo:** Contrastar el titular viral con la cuenta fiscal.
-- **Líneas:** El precio se congela. / La cuenta no. / RD$46,145M.
-- **Datos:** Subsidio RD$46,145M; precio congelado hasta 7 ene 2027.
-- **Visual:** Statement a sangre; última línea en rojo.
-- **Animación:** Tres líneas escalonadas.
-- **Fuente:** `MICM-PRECIOS-2026`
-- **Footnote:** MICM, 27 nov 2026. Precio congelado; subsidio acumulado RD$46,145M.
-- **Notas:** En redes se discute el precio; casi nadie mira la cuenta. Esta lámina es el puente al acto del subsidio.
+- **Fuente:** `GPP-2026`, `MICM-PRECIOS-DIC-2026`, `MICM-PRECIOS-2026`
+- **Footnote:** Alza desde el 23 feb 2026 (inicio de la guerra) hasta oct/nov 2026. RD: MICM, 27 ene 2026 (último precio antes de la guerra) → 26 dic 2026 (precios congelados hasta el 7 de enero de 2027). EE.UU.: EIA regular. Resto: GlobalPetrolPrices, gasolina 95. La base y el octanaje varían; compara dirección, no niveles.
+- **Notas:** Sin el congelamiento, la regular dominicana se habría acercado al alza de EE.UU. La diferencia es el subsidio. RD se mide desde el 27 ene, el último precio antes de la guerra: por eso el alza regular es 16.7% y no el 16.5% de la lámina 15, que usa el cierre de enero (272.50 → 317.50). Los precios de RD al 26 dic siguen congelados.
 
 ## Acto · El subsidio
 
-### 27 · El subsidio en una cifra
+### 20 · El precio se congela; la cuenta no
 
-- **Tecla:** `7` · **Tipo:** `metrics` · **Duración:** 50 s
-- **Objetivo:** Cuantificar el costo del congelamiento y su regla de tope.
-- **Titular:** El congelamiento ya costó RD$46,145 millones.
-- **Contexto:** Acumulado al 27 de noviembre; el precio no se movió, la cuenta sí. Esta semana usa 27% del tope semanal.
-- **Datos:** Acumulado 2026: 46,145RD$M · Esta semana: 402.4RD$M · Tope semanal: 1,500RD$M · Vigencia: 7 ene 2027
-- **Datos:** Acumulado RD$46,145M al 27 nov; semana RD$402.4M; tope RD$1,500M/semana; vigencia hasta 7 ene 2027.
-- **Visual:** Cuatro KPI; el acumulado en acento.
+- **Tecla:** `r` · **Tipo:** `statement` · **Duración:** 35 s
+- **Objetivo:** Contrastar el precio congelado con la cuenta combinada de electricidad y combustibles en 2026.
+- **Líneas:** El precio se congela. / La cuenta no. / ~RD$171,500M.
+- **Datos:** Subsidio combinado 2026: electricidad 121,501.5M (cierre estimado) + combustibles ~50,000M (proyección de cierre) = 171,501.5M. Precio de combustibles congelado hasta 7 ene 2027.
+- **Visual:** Statement a sangre; última línea en acento.
+- **Animación:** Tres líneas escalonadas.
+- **Fuente:** `DL-ELECTRICO-2026`, `ACENTO-COMBUSTIBLES-2026`, `DIGEPRES-PRES-2026`, `DL-PRECIOS-DIC-2026`
+- **Footnote:** Electricidad: cierre estimado RD$121,501.5M (Digepres, vía Diario Libre, 7 dic 2026). Combustibles: proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026); observado+anunciado ~RD$48,323M. No es una sola ejecución contable: suma dos partidas con cortes y fuentes distintas. Precio congelado hasta el 7 de enero de 2027.
+- **Notas:** Puente al acto del subsidio: en redes se discute el precio; casi nadie mira la cuenta. La cifra combinada ronda RD$171,500M al cierre de 2026, pero no es un registro único: electricidad es cierre estimado y combustibles, proyección. La cifra observada+anunciada de combustibles es ~RD$48,323M. No presentar como gasto ejecutado.
+
+### 21 · El subsidio a combustibles ronda RD$50,000 millones
+
+- **Tecla:** `7` · **Tipo:** `metrics` · **Duración:** 55 s
+- **Objetivo:** Cuantificar el costo del congelamiento de combustibles y separar lo observado de la proyección de cierre.
+- **Titular:** El subsidio a combustibles ronda RD$50,000 millones.
+- **Contexto:** Proyección de cierre: ~RD$50,000M. Observado y anunciado: ~RD$48,323M. El congelamiento sigue hasta el 7 de enero de 2027.
+- **Datos:** Observado + anunciado: 48,323RD$M · Esta semana: 291.0RD$M · Tope semanal: 1,500RD$M · Vigencia: 7 ene 2027
+- **Datos:** Observado >47,800M al 18 dic + 231.7M (19–25 dic) + 291.0M (26 dic–1 ene 2027) = ~48,323M*. Proyección de cierre ~50,000M (MICM/Hacienda vía Acento, 19 nov). Tope semanal 1,500M; vigencia hasta 7 ene 2027.
+- **Visual:** Cuatro KPI; el acumulado observado en acento.
 - **Animación:** Entrada escalonada de los KPI.
-- **Fuente:** `MICM-PRECIOS-2026`
-- **Footnote:** MICM, 27 nov 2026. RD$46,145M acumulados; RD$402.4M esta semana; congelamiento hasta el 7 de enero de 2027 condicionado a un subsidio semanal ≤ RD$1,500M.
-- **Notas:** El subsidio no es un precio: es una cuenta que alguien paga.
+- **Fuente:** `DL-PRECIOS-19-25-DIC-2026`, `DL-PRECIOS-DIC-2026`, `ACENTO-COMBUSTIBLES-2026`, `MICM-PRECIOS-DIC-2026`
+- **Footnote:** Proyección ~RD$50,000M: datos del MICM citados por Acento (19 nov 2026); no es una ejecución oficial. Observado >RD$47,800M al 18 dic (Diario Libre/MICM) + RD$231.7M (19–25 dic) + RD$291.0M (26 dic–1 ene 2027) = ~RD$48,323M*; la última semana cruza a 2027 y el saldo es un piso, no un cierre auditado. Tope y vigencia: MICM, 24 dic 2026.
+- **Notas:** El subsidio no es un precio: es una cuenta que alguien paga. Hay que separar tres cosas: lo observado y anunciado (~RD$48,323M; piso porque el acumulado del 18 dic era “más de” RD$47,800M y se suman dos semanas anunciadas), la proyección de prensa (~RD$50,000M, atribuida a datos del MICM/Hacienda) y el tope semanal (RD$1,500M) con vigencia hasta el 7 de enero de 2027. El congelamiento se mantiene si el subsidio semanal no supera el tope.
 
-### 28 · Qué se deja de hacer con el subsidio
+### 22 · La cuenta de 2026 ronda RD$171,500 millones
 
-- **Tecla:** `9` · **Tipo:** `circles` · **Duración:** 50 s
-- **Objetivo:** Poner el subsidio en proporción con la factura petrolera que lo origina.
-- **Titular:** Doce centavos de cada peso de la factura petrolera.
-- **Contexto:** El subsidio compite con la importación que lo hace posible.
-- **Círculos:** Subsidio a combustibles RD$46 mil M · Factura petrolera RD$380 mil M
-- **Escala:** Área proporcional al monto en pesos. Factura: US$6,316.5M × RD$60.21.
-- **Datos:** Subsidio RD$46,145M; factura petrolera 2026 proyectada US$6,316.5M × 60.21 = RD$380,236M; ratio 12.1%.
-- **Visual:** Dos círculos de área proporcional; el subsidio en acento.
-- **Animación:** Círculos aparecen con pop escalonado.
-- **Fuente:** `MICM-PRECIOS-2026`, `BCRD-PETROLEO-2026`, `BCRD-TC-2026`
-- **Footnote:** Subsidio: MICM al 27 nov 2026. Factura: BCRD, US$4,737.4M ene–sep + US$1,580M oct–dic = US$6,316.5M; × RD$60.21 = RD$380,236M. Ratio = 46,145 ÷ 380,236 = 12.1%.
-- **Notas:** No es “gratis”: el subsidio compite con la importación que sostiene el consumo.
+- **Tecla:** `n` · **Tipo:** `hbars` · **Duración:** 55 s
+- **Objetivo:** Sumar el subsidio eléctrico y el de combustibles de 2026 y mostrar el costo combinado con los cortes de cada cifra.
+- **Titular:** La cuenta de 2026 ronda RD$171,500 millones.
+- **Contexto:** Electricidad y combustibles: dos partidas, dos cortes. La eléctrica pesa 71%; los combustibles, 29%.
+- **Barras:** Electricidad RD$121,501.5M · Combustibles ~RD$50,000M
+- **Nota:** Total combinado: RD$171,501.5M · electricidad 70.8% · combustibles 29.2%. La cifra de combustibles incluye una proyección; el dato observado+anunciado es ~RD$48,323M.
+- **Datos:** Electricidad 2026: 121,501.5M (cierre estimado). Combustibles 2026: ~50,000M (proyección de cierre; observado+anunciado ~48,323M). Suma 171,501.5M. Participación: electricidad 70.8%; combustibles 29.2%.
+- **Visual:** Dos barras horizontales con el total combinado.
+- **Animación:** Las barras crecen; el total se resalta.
+- **Fuente:** `DL-ELECTRICO-2026`, `DIGEPRES-PRES-2026`, `ACENTO-COMBUSTIBLES-2026`, `DL-PRECIOS-19-25-DIC-2026`, `DL-PRECIOS-DIC-2026`
+- **Footnote:** Electricidad: cierre estimado RD$121,501.5M, Digepres vía Diario Libre (7 dic 2026); presupuesto inicial 2026 RD$92,475.8M (Ley 99-25). Combustibles: proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026); acumulado observado+anunciado ~RD$48,323M (láminas 15 y 21). No es una ejecución contable única: mezcla partidas, cortes y fuentes; la cifra de combustibles es proyección y la eléctrica, cierre estimado.
+- **Notas:** La cifra combinada ronda RD$171,500M: electricidad 121,501.5M (70.8%) y combustibles ~50,000M (29.2%). No presentarla como un solo registro contable: la electricidad es cierre estimado según Digepres vía prensa; los combustibles son proyección de cierre, con observado+anunciado ~48,323M. El título redondea a 171,500M y la suma exacta es 171,501.5M. La cifra de electricidad del PGE 2027 aprobada para 2026 era 92,475.8M; el cierre estimado es 121,501.5M.
 
-### 29 · El subsidio, en obras
+### 23 · El subsidio combinado es 52% del presupuesto de Educación
 
-- **Tecla:** `w` · **Tipo:** `circles` · **Duración:** 60 s
-- **Objetivo:** Traducir el subsidio acumulado a obras y centros educativos concretos.
-- **Titular:** El subsidio de 2026 = 0.66 Metro L1.
-- **Contexto:** El mismo monto, en RD$ de 2026: costo nominal y costo ajustado por inflación.
-- **Círculos:** Teleférico L1 4838 · Túnel Luperón 3300 · UASD Santo Domingo Este 1615 · UASD Cotuí 1284 · Paseo 30 de Mayo 418 · Escuela promedio 81.6
-- **Escala:** Área del círculo ∝ costo ajustado a RD$ de 2026 · la cifra indica cuántas veces cabe el subsidio.
-- **Datos:** Subsidio RD$46,145M. Ajustado a RD$ de 2026: Metro L1 RD$69,957M (0.66×); Teleférico RD$4,838M (9.5×); Túnel Luperón RD$3,300M (14.0×); UASD SDE RD$1,615M (28.6×); UASD Cotuí RD$1,284M (35.9×); Paseo RD$418M (110.4×); escuela RD$81.6M (565×).
-- **Visual:** Un círculo grande de subsidio con el Metro L1 dentro; lista aireada de obras con círculos proporcionales.
-- **Animación:** El círculo del subsidio aparece; las obras entran escalonadas.
-- **Fuente:** `MICM-PRECIOS-2026`, `OBRAS-REF-2026`, `MINERD-ESCUELAS-2025`, `UASD-EXT-2026`, `BCRD-IPC-2026`, `BLS-CPI-2026`
-- **Footnote:** Subsidio: MICM, RD$46,145M al 27 nov 2026. Obras en RD$: costo nominal del año, ajustado a RD$ de 2026 con IPC del BCRD (promedio ene–oct 2026). Metro y Teleférico se contrataron en US$: se ajustan con IPC de EE.UU. y se convierten a RD$60.21.
-- **Notas:** Corrección de inflación: obras en pesos, IPC del BCRD base oct 2019–sep 2020 = 100, promedio anual del año de la obra contra promedio ene–oct 2026 (139.59). Factores: 2013 1.653; 2025 1.046; 2026 1.000. Metro L1: US$750M de 2009 × (IPC EE.UU. 2026 332.40 ÷ 2009 214.57) × 60.21 = RD$69,957M. Teleférico: US$60.7M de 2018 × (332.40 ÷ 251.10) × 60.21 = RD$4,838M. La comparación cambia: el subsidio ya no equivale a un Metro completo, sino a 0.66.
+- **Tecla:** `o` · **Tipo:** `hbars` · **Duración:** 55 s
+- **Objetivo:** Comparar el subsidio combinado de 2026 con presupuestos aprobados de 2026, aclarando que el denominador es presupuesto y no ejecución.
+- **Titular:** El subsidio combinado es 52% del presupuesto de Educación.
+- **Contexto:** Frente a presupuestos aprobados de 2026, no ejecutados. El subsidio también supera el presupuesto de Salud y duplica el de Obras Públicas.
+- **Barras:** Subsidio combinado 2026 RD$171,501.5M · Educación (MINERD) RD$332,030.6M · Salud RD$180,686.7M · Obras Públicas (MOPC) RD$73,881.7M
+- **Nota:** El subsidio combinado es 51.7% del presupuesto de Educación, 94.9% del de Salud y 2.32 veces el de Obras Públicas. Los denominadores son presupuestos aprobados, no gasto ejecutado.
+- **Datos:** Combinado 171,501.5M = 51.7% de MINERD 332,030.6; 94.9% de Salud 180,686.7; 232.1% de MOPC 73,881.7 (presupuestos aprobados 2026, Ley 99-25; PGE 2027, Tabla 40).
+- **Visual:** Cuatro barras horizontales con la razón subsidio ÷ presupuesto aprobado.
+- **Animación:** Las barras crecen; el subsidio combinado en acento.
+- **Fuente:** `DIGEPRES-PRES-2026`, `DL-ELECTRICO-2026`, `ACENTO-COMBUSTIBLES-2026`
+- **Footnote:** Subsidio combinado: electricidad RD$121,501.5M (cierre estimado, Digepres vía Diario Libre, 7 dic 2026) + ~RD$50,000M de combustibles (proyección de cierre, datos MICM vía Acento, 19 nov 2026); ver láminas 21–22. Denominadores: presupuestos aprobados 2026 (Ley 99-25) según PGE 2027, Tabla 40: MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M. Son presupuestos aprobados, no ejecución; el numerador mezcla cierre estimado y proyección.
+- **Notas:** No es un gasto que desaparece: compite con aulas, camas y obras. La comparación usa presupuestos aprobados de 2026 (Ley 99-25) según el PGE 2027 (Tabla 40), no ejecución. Ratios: 171,501.5 ÷ 332,030.6 = 51.7%; ÷ 180,686.7 = 94.9%; ÷ 73,881.7 = 232.1%. El numerador combina un cierre estimado de electricidad y una proyección de combustibles; no es una ejecución auditada.
 
-### 30 · 14 de cada 100 pesos del presupuesto de Educación
+### 24 · RD congeló el precio; Chile cambió los impuestos
 
-- **Tecla:** `q` · **Tipo:** `metrics` · **Duración:** 55 s
-- **Objetivo:** Traducir el subsidio a presupuesto y a costo por habitante; conectar con obras y generaciones futuras.
-- **Titular:** 14 de cada 100 pesos del presupuesto de Educación.
-- **Contexto:** El subsidio de 2026 frente a lo que el Estado ya comprometió: se paga con aulas, camas y obras que no se hacen.
-- **Datos:** Presupuesto de Educación: 14.0% · Presupuesto de Salud: 25.1% · Presupuesto de Obras Públicas: 53.7% · Por cada dominicano: 4,162RD$
-- **Datos:** RD$46,145M = 14.0% de MINERD RD$330,030.6M; 25.1% de Salud RD$184,123.8M; 53.7% de MOPC RD$85,909.1M; RD$4,162 por habitante (11,087,418).
-- **Visual:** Cuatro KPI; el primero en acento.
-- **Animación:** Entrada escalonada de los KPI.
-- **Fuente:** `PRESUPUESTO-2026`, `ONE-POBLACION-2026`, `MICM-PRECIOS-2026`
-- **Footnote:** Subsidio: MICM, RD$46,145M al 27 nov 2026. Presupuesto vigente 2026: MINERD RD$330,030.6M; Salud RD$184,123.8M; MOPC RD$85,909.1M (Digepres). Población 2026: 11,087,418 (ONE).
-- **Notas:** No es un gasto que desaparece: se paga con aulas, camas y obras que no se hacen. Si se financia con deuda, lo pagan los que vienen.
+- **Tecla:** `k` · **Tipo:** `hbars` · **Duración:** 60 s
+- **Objetivo:** Comparar el instrumento y el costo fiscal del subsidio a combustibles en RD y Chile, sin afirmar causalidad macroeconómica.
+- **Titular:** RD congeló el precio; Chile cambió los impuestos.
+- **Contexto:** Ambos intervinieron: RD congeló precios y compensó; Chile varió impuestos y puso topes. Cambia el instrumento y el horizonte.
+- **Barras:** RD · combustibles 2026 ~US$830M · Chile · 2026 ~US$271M · Chile · 2026–2028 ~US$797M
+- **Nota:** Chile: ~US$271M en 2026, ~US$508M en 2027 y ~US$18M en 2028. RD es un año; Chile, tres. Solo combustibles; no compara el tamaño de las economías.
+- **Datos:** RD combustibles 2026: ~US$830M (RD$50,000M ÷ 60.21). Chile paquete 2026–2028: CLP$820.587 mil millones ÷ 1,029.39 = ~US$797M (2026 ~US$271M; 2027 ~US$508M; 2028 ~US$18M). Dipres: estimaciones, no ejecución. Instrumentos: RD congelamiento semanal con compensación; Chile MEPCO + topes Ley 21.857 hasta 7 abr 2027.
+- **Visual:** Tres barras horizontales: RD 2026, Chile 2026 y Chile 2026–2028.
+- **Animación:** Las barras crecen; RD en acento.
+- **Fuente:** `ACENTO-COMBUSTIBLES-2026`, `BCRD-TC-2026`, `DIPRES-LEY-21857-2026`, `CNE-MEPCO-2026`, `CNE-MEPCO-DIC-2026`, `BCN-LEY-21857-2026`
+- **Footnote:** RD: proyección de cierre ~RD$50,000M ÷ 60.21 = ~US$830M (datos MICM citados por Acento, 19 nov 2026; láminas 21–22). Chile: Dipres, Informe Financiero Sustitutivo de la Ley 21.857 (16 nov 2026), CLP$820.587 mil millones de 2026 en 2026–2028 (CLP$278.827B; 523.411B; 18.349B) ÷ 1,029.39 = ~US$797M; estimaciones de Dipres, no ejecución. RD congela y compensa (tope RD$1,500M/semana hasta 7 ene 2027); Chile varía el impuesto específico vía MEPCO y, desde el 19 nov 2026, topa gasolinas y baja el diésel CLP$100/L hasta el 7 abr 2027 (Ley 21.857). Ambos intervinieron; la comparación no atribuye causalidad macroeconómica.
+- **Notas:** La premisa “Chile no subsidió” no resiste: Chile también intervino, con otro instrumento. MEPCO (Ley 20.765) varía el impuesto específico a gasolinas, diésel, GLP y GNC dentro de una banda de ±5%; la Ley 21.857 (17 nov 2026) añade topes: gasolinas al nivel del 5 nov 2026 y diésel CLP$100/L por debajo hasta el 7 abr 2027; el MEPCO normal retoma el 8 abr 2027. El paquete chileno incluye MEPCO, reintegro del IEC para transporte de carga, peajes y crédito tributario para buses; el Informe Financiero de Dipres estima CLP$820.587 mil millones en 2026–2028 (estimaciones, no ejecución). RD congela el precio y compensa semanalmente; su costo de combustibles es una proyección de ~RD$50,000M en 2026 (~US$830M). Chile es un paquete de tres años y RD es un año; la comparación es de orden de magnitud y de instrumento, no de tamaño de economía. No se afirma que el mecanismo chileno cause la evolución macroeconómica de Chile.
+
+### 25 · ¿Bueno o malo? Depende del plazo
+
+- **Tecla:** `z` · **Tipo:** `panel` · **Duración:** 50 s
+- **Objetivo:** Cerrar el acto con una lectura equilibrada: alivio de corto plazo, costo fiscal y oportunidad, sin monocausalidad.
+- **Líneas:** ¿Bueno o malo? / Depende del plazo. / Y de lo que pase después.
+- **Métricas:** +5.1% (crecimiento interanual<br>nov 2026) · 4.2% (déficit del PIB<br>Ley 99-26) · 46.5% (deuda SPNF / PIB<br>nov 2026)
+- **Datos:** Crecimiento RD +5.1% interanual nov 2026 (BCRD); déficit 4.2% PIB (RD$365,968.3M) Ley 99-26; deuda SPNF 46.5% PIB (US$67,430.12M) nov 2026.
+- **Visual:** Panel de acento a sangre completa con tres líneas y tres métricas.
+- **Animación:** Líneas y métricas entran escalonadas.
+- **Fuente:** `BCRD-NOV-2026`, `DIGEPRES-PRES-2026`, `DGCP-SPNF-NOV-2026`
+- **Footnote:** Crecimiento: BCRD, 5.1% interanual en noviembre de 2026 (no promedio anual). Déficit: Ley 99-26, 4.2% del PIB (RD$365,968.3M); 81.3% del gasto adicional fue subsidios. Deuda SPNF: 46.5% del PIB (US$67,430.12M) al 30 nov 2026 (DGCP; preliminar). El subsidio combinado (~RD$171,500M) mezcla cierre estimado y proyección. Alivio de corto plazo con costo fiscal y de oportunidad; no prueba causalidad única ni efecto neto. 2027 depende del petróleo, la ejecución y las decisiones fiscales.
+- **Notas:** La respuesta honesta es depende del plazo. En el corto plazo, el congelamiento y el subsidio eléctrico amortiguaron el golpe de precios mientras la economía creció 5.1% interanual en noviembre de 2026. En el mediano plazo, el déficit reformulado subió a 4.2% del PIB (RD$365,968.3M; 81.3% del gasto adicional fueron subsidios) y la deuda SPNF está en 46.5% del PIB. Además hay costo de oportunidad: el subsidio combinado equivale a ~52% del presupuesto aprobado de Educación. No es monocausal: el crecimiento también depende de minería, turismo, remesas y consumo; el déficit y la deuda tienen otras presiones. La comparación con Chile debe leerse como instrumentos distintos, no como causalidad. El resultado neto de 2027 depende de la trayectoria del petróleo, la ejecución y las decisiones fiscales.
 
 ## Acto · Cierre
 
-### 31 · Piensa, verifica, decide
+### 26 · Piensa, verifica, decide
 
 - **Tecla:** `0` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Cerrar con la prescripción de marca.
@@ -471,7 +400,7 @@
 - **Footnote:** Racionalítico · Combustibles RD 2019–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.
 - **Notas:** No cambiar el orden ni la última línea.
 
-### 32 · Racionalítico
+### 27 · Racionalítico
 
 - **Tecla:** `-` · **Tipo:** `closing` · **Duración:** 25 s
 - **Objetivo:** Cerrar con la marca y el slogan.
@@ -481,7 +410,7 @@
 - **Animación:** Entrada de marca.
 - **Fuente:** —
 
-### 33 · Fuentes
+### 28 · Fuentes
 
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 30 s
 - **Objetivo:** Mostrar el respaldo y remitir a FUENTES.md.

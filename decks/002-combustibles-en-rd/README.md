@@ -1,7 +1,7 @@
 # Racionalítico — Combustibles RD (2019–2026)
 
-> Deck 002 · En revisión · v0.9.4 · 33 láminas · 2019–2026
-> Emisión planeada 2026-12-28 · Actualizado 2026-12-26
+> Deck 002 · En revisión · v0.10.0 · 28 láminas · 2019–2026
+> Emisión planeada 2026-12-28 · Actualizado 2026-12-27
 
 Del crudo al galón: precios, composición, importación y subsidio de los combustibles en República Dominicana.
 
@@ -19,10 +19,10 @@ Del crudo al galón: precios, composición, importación y subsidio de los combu
 |---|---|
 | Número | 002 |
 | Estado | En revisión |
-| Versión | 0.9.4 |
+| Versión | 0.10.0 |
 | Período | 2019–2026 |
 | Emisión | Emisión planeada 2026-12-28 |
-| Actualizado | 2026-12-26 |
+| Actualizado | 2026-12-27 |
 | Próxima revisión | — |
 
 ## Estructura

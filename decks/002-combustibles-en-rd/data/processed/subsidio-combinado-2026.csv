@@ -1,0 +1,4 @@
+partida,monto_rd_m,tipo,corte,fuente,nota
+Electricidad (transferencias a EDE),121501.5,cierre estimado,2026,"Digepres vía Diario Libre, 7 dic 2026","Presupuesto inicial 92,475.8 (Ley 99-25); cierre estimado 121,501.5; incremento 29,025.7 (+31.4%)"
+Combustibles,50000,proyección de cierre,2026,"Datos MICM citados por Acento, 19 nov 2026","Acumulado observado+anunciado ~48,323 al cierre de la información disponible"
+Total combinado,171501.5,suma de partidas con distinto corte y fuente,—,"Cálculo propio","No es una ejecución contable única; electricidad 70.8% y combustibles 29.2%"

@@ -1,0 +1,14 @@
+mes,subsidio_rd_m,estado,nota
+2026-01,600,estimado,asignación mensual con acumulados publicados por MICM
+2026-02,800,estimado,asignación mensual con acumulados publicados por MICM
+2026-03,4400,estimado,asignación mensual con acumulados publicados por MICM
+2026-04,5200,estimado,asignación mensual con acumulados publicados por MICM
+2026-05,5700,estimado,asignación mensual con acumulados publicados por MICM
+2026-06,4200,estimado,asignación mensual con acumulados publicados por MICM
+2026-07,3800,estimado,asignación mensual con acumulados publicados por MICM
+2026-08,4000,estimado,asignación mensual con acumulados publicados por MICM
+2026-09,5200,estimado,asignación mensual con acumulados publicados por MICM
+2026-10,8400,estimado,asignación mensual con acumulados publicados por MICM; mes de mayor subsidio
+2026-11,3845,observado,acumulado 46,145 al 27 nov
+2026-12,2178,observado+anunciado,"1,655 derivado al 18 dic (47,800 − 46,145) + 231.7 anunciado 19–25 dic + 291.0 anunciado 26 dic–1 ene 2027; cruza el año; redondeo de 2,177.7"
+Total,48323,observado+anunciado,"suma de meses; piso porque el acumulado al 18 dic era más de 47,800; la proyección de prensa de cierre es ~50,000"

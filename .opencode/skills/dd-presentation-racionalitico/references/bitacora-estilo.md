@@ -1450,3 +1450,33 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `scripts/lib/sources.mjs`; `scripts/lib/shell.mjs`;
   `scripts/lib/renderers.mjs`; `references/design-system.md`;
   `docs/replicar-indice.md`; `SKILL.md`; esta bitácora.
+
+## 2026-12-27 — Deck 002: separar observado, anunciado y proyectado
+
+- **Decks:** 002 Combustibles RD.
+- **Cambio:** reestructuración a 28 láminas. El acto «El precio» condensa 8–15
+  (se retiran la factura petrolera, la tabla anual de prima, Refidomsa
+  ¿por qué?/¿cuánto costaría?, la línea de gasolina, las equivalencias con
+  obras y las métricas presupuestarias viejas). «El subsidio» queda en 20–25:
+  statement del precio congelado frente a la cuenta combinada, métricas de
+  combustibles, barras de la cuenta 2026 (RD$171,501.5M), costo de oportunidad
+  contra presupuestos aprobados 2026 (52% de Educación), comparación con Chile
+  y panel de balance «¿Bueno o malo? Depende del plazo.». Se actualizan fuentes,
+  CSV, notas y `data/README.md`; se elimina `obras-equivalentes.csv`.
+- **Motivo:** el deck mezclaba ejecución, proyección y acumulados de cortes
+  distintos sin etiqueta visible; además comparaba el subsidio con cifras
+  viejas de presupuestos y mantenía láminas laterales que repetían el mismo
+  argumento. La comparación con Chile se corrige: Chile también intervino, vía
+  MEPCO y la Ley 21.857, no solo con subsidio directo.
+- **Regla:** `SKILL.md` regla 41; `references/legibilidad.md` piso de 12 px;
+  esta bitácora. Las sumas de partidas con distinto corte se rotulan como
+  «cierre estimado» + «proyección de cierre» y no como ejecución contable. El
+  panel de balance usa `panel` con tres métricas y `copy.footnote`; el
+  renderer `panel` ya soporta `metrics`. Las teclas reservadas incluyen `A`
+  además de `T/B/F/M` (por eso la suma usa `n`, no `a`).
+- **Consecuencia:** el índice se reconstruye con `npm run site:build`; la
+  portada no cambió, así que la miniatura se conserva. `data/` documenta hashes
+  nuevos y distingue observado+anunciado (~RD$48,323M) de la proyección de
+  prensa (~RD$50,000M).
+- **Archivos:** `decks/002-combustibles-en-rd/deck.json`; `decks/002-combustibles-en-rd/data/`;
+  `SKILL.md`; esta bitácora.
