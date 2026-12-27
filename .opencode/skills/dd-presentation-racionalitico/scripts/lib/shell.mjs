@@ -62,7 +62,7 @@ function setSourcesButton(prefix, spec) {
   const folder = `${number}-${spec.slug}`;
   return prefix.replace(
     anchor,
-    `\n      <a class="ui-btn ui-btn--sources" href="../../fuentes/index.html?deck=${folder}" title="Abrir el archivo de fuentes"><span class="ui-btn__long">VER </span>FUENTES</a>`
+    `\n      <a class="ui-btn ui-btn--sources" href="../../fuentes/${folder}/index.html" title="Abrir el archivo de fuentes"><span class="ui-btn__long">VER </span>FUENTES</a>`
   );
 }
 

@@ -1834,30 +1834,38 @@ enlaces debajo.
 
 ### 14.11 Archivo de fuentes
 
-- `/fuentes/` es un **archivo único** de fuentes, no un índice de decks ni una
-  vista por láminas. Agrupa las fichas de todos los decks con `sources[]`,
-  deduplicadas por institución, título y URL; cada ficha enlaza en
-  «Presentaciones» a los decks donde se usó, sin mostrar láminas.
-- La cabecera es sobria: título «Fuentes», una bajada corta y una línea de
-  métricas (fuentes, presentaciones, actualizado). Sin kicker, sin panel de
-  metadatos al lado y sin tarjetas de resumen.
-- El buscador filtra por institución, título, URL, período, unidad o notas.
-  Con `?deck=<carpeta>` se muestra solo lo usado en esa presentación y una
-  nota ofrece «Ver todas las fuentes». `buildSources()` devuelve ese mismo
-  enlace para las tarjetas y el pie del deck.
-- Las fichas se ordenan alfabéticamente por institución y título; cada una
-  muestra institución, confianza, título, URL, campos (período, corte, acceso,
-  unidad, geografía, formato), presentaciones, fórmula y notas. Texto cómodo
-  (1 rem, interlineado 1.7) y `overflow-wrap: anywhere` para URLs y notas.
-- El documento temático de `001` (`FUENTES.md`) conserva su ruta
-  `/fuentes/001-sector-electrico/index.html` (enlazada desde el HTML canónico)
-  como documento de 22 secciones por tema, sin chips de láminas: cabecera
-  simple, TOC en una columna, secciones numeradas y tablas con scroll
-  horizontal. El índice incluye un enlace discreto a ese documento.
-- Los antiguos `/fuentes/<carpeta>/index.html` de decks estructurados se
-  generan como redirección mínima a `/fuentes/index.html?deck=<carpeta>` para
-  no romper enlaces existentes; el JSON por deck se conserva en
-  `/fuentes/<carpeta>.json`.
+- **Layout de documentación en tres columnas.** Todas las páginas de fuentes
+  usan `.docs-layout`: barra lateral izquierda fija con «Todas las fuentes» y
+  las presentaciones con fuentes (número, título, conteo y estado); cuerpo
+  central; y, en las páginas de presentación, TOC derecho «En esta página» con
+  anclas a cada ficha o sección y estado activo al hacer scroll. A ≤1160 px se
+  oculta el TOC derecho; a ≤820 px la barra lateral se convierte en una fila
+  horizontal desplazable. Referencia visual: documentación tipo CloudPanel.
+- `/fuentes/` es el **archivo público paginado**: agrupa las fuentes de todos
+  los decks con `sources[]`, deduplicadas por institución, título y URL,
+  ordenadas alfabéticamente por institución y título. Muestra tarjetas
+  compactas en dos columnas (una en móvil), 12 por página, con «Anterior»,
+  números con elipsis y «Siguiente», contador de rango y buscador que filtra
+  por institución, título, URL, período, corte, acceso, unidad, geografía,
+  fórmula, notas y decks. Buscar reinicia a la página 1; `?q=` y `?page=` se
+  sincronizan en la URL; sin JavaScript se ve la lista completa. Cada tarjeta
+  enlaza a la ficha en `/fuentes/<carpeta>/index.html#src-<id>` y a la
+  presentación donde se usó.
+- `/fuentes/<carpeta>/index.html` es el **documento de fuentes de cada
+  presentación**: los decks generados muestran sus fichas con institución,
+  confianza, título, URL, campos (período, corte, acceso, unidad, geografía,
+  formato), fórmula y notas. Cada ficha tiene `id="src-<id>"`. `buildSources()`
+  devuelve este enlace para las tarjetas del índice y el pie del deck.
+- El documento temático de `001` (`FUENTES.md`) vive en
+  `/fuentes/001-sector-electrico/index.html` como documento de 22 secciones por
+  tema, con secciones numeradas y tablas con scroll horizontal, dentro del
+  mismo layout de tres columnas.
+- `?deck=<carpeta>` en `/fuentes/index.html` se conserva como redirección
+  JavaScript a `/fuentes/<carpeta>/index.html` para no romper enlaces
+  anteriores. El JSON por deck se conserva en `/fuentes/<carpeta>.json`.
+- La cabecera del archivo es sobria: título «Todas las fuentes», una bajada
+  corta y una línea de métricas (fuentes, presentaciones, actualizado). Sin
+  kicker, sin panel de metadatos al lado y sin tarjetas de resumen.
 
 ## 15. Lectura móvil del deck
 

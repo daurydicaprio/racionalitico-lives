@@ -189,9 +189,8 @@ Abre `public/index.html` y comprueba:
 - [ ] `prefers-reduced-motion` deja todo quieto (hero, reveal, pulso, hover).
 - [ ] Cada tarjeta abre su deck y «← INICIO» vuelve a `../../index.html`.
 - [ ] Si el destino activa fuentes, cada tarjeta con fuentes muestra
-      «Fuentes» en el pie y el enlace abre
-      `/fuentes/index.html?deck=<carpeta>` (o el documento temático de 001 en
-      `/fuentes/001-sector-electrico/index.html`).
+      «Fuentes» en el pie y el enlace abre el documento de la presentación en
+      `/fuentes/<carpeta>/index.html`.
 
 ## Módulo opcional — Archivo público de fuentes
 
@@ -213,10 +212,9 @@ Un deck tiene fuentes cuando cumple una de estas dos condiciones:
 `buildSources()` en `lib/sources.mjs` produce:
 
 ```text
-public/fuentes/index.html                 # archivo único de fuentes
-public/fuentes/<carpeta>/index.html       # redirección a ?deck=<carpeta>
+public/fuentes/index.html                 # archivo público paginado
+public/fuentes/<carpeta>/index.html       # documento de fuentes del deck
 public/fuentes/<carpeta>.json             # datos para futuras integraciones
-public/fuentes/001-sector-electrico/index.html  # documento temático de 001
 ```
 
 Además, `build-site.mjs` añade:
@@ -227,32 +225,36 @@ Además, `build-site.mjs` añade:
 - «Ver el archivo de fuentes» en la lámina de cierre de los decks generados;
 - enlace al archivo en el cierre del deck canónico.
 
-Los decks estructurados enlazan a `../../fuentes/index.html?deck=<carpeta>`; el
-canónico 001 mantiene `/fuentes/001-sector-electrico/index.html`. Todos los
-enlaces internos terminan en `index.html` para funcionar también con `file://`.
+Todos los enlaces internos terminan en `index.html` para funcionar también con
+`file://`.
 
 ### Diseño del archivo
 
 - Comparte tokens, cabecera, pie, botón de tema y animaciones con el home a
   través de `lib/site-ui.mjs`; su CSS documental vive en `lib/sources.mjs`.
-- `/fuentes/` es un archivo único: agrupa las fichas de todos los decks con
-  `sources[]`, deduplicadas por institución, título y URL, ordenadas
-  alfabéticamente por institución. Cada ficha enlaza en «Presentaciones» a los
-  decks donde se usó, sin chips de lámina ni agrupación por deck.
-- La cabecera es sobria: título «Fuentes», una bajada corta y una línea de
-  métricas. Incluye un buscador por institución, título, URL, período, unidad y
-  notas, y acepta `?deck=<carpeta>` para filtrar por presentación con una nota
-  que ofrece «Ver todas las fuentes».
-- Cada ficha muestra institución, confianza, título, URL, campos (período,
-  corte, acceso, unidad, geografía, formato), presentaciones, fórmula y notas,
-  con texto de 1 rem e `overflow-wrap: anywhere`.
-- El documento temático de 001 conserva su ruta
-  `/fuentes/001-sector-electrico/index.html` como cabecera simple, TOC en una
-  columna, secciones numeradas y tablas con scroll horizontal, sin chips de
-  lámina ni barra lateral.
-- Los antiguos `/fuentes/<carpeta>/index.html` de decks estructurados son
-  redirecciones mínimas a `/fuentes/index.html?deck=<carpeta>` para no romper
-  enlaces existentes.
+- **Tres columnas tipo documentación.** Cada página de fuentes comparte el
+  layout `.docs-layout`: barra lateral izquierda fija con «Todas las fuentes» y
+  la lista de presentaciones con fuentes (número, título, conteo y estado), un
+  cuerpo central de lectura y, en las páginas de presentación, una barra derecha
+  «En esta página» con anclas a cada ficha o sección y estado activo al hacer
+  scroll. En ≤1160 px se oculta el TOC derecho; en ≤820 px la barra izquierda
+  pasa a una fila horizontal desplazable sobre el contenido.
+- `/fuentes/` es el archivo público paginado: agrupa las fuentes de todos los
+  decks con `sources[]`, deduplicadas por institución, título y URL, ordenadas
+  alfabéticamente por institución. Muestra tarjetas compactas en dos columnas
+  (una en móvil), con paginación de 12 por página («Anterior», números con
+  elipsis y «Siguiente»), contador de rango y buscador que reinicia a la página
+  1. `?q=` y `?page=` se sincronizan en la URL; sin JavaScript se ve la lista
+  completa. Cada tarjeta enlaza a la ficha del deck en
+  `/fuentes/<carpeta>/index.html#src-<id>` y a la presentación donde se usó.
+- `/fuentes/<carpeta>/index.html` es el **documento de fuentes de cada
+  presentación**: los decks generados muestran sus fichas estructuradas con
+  institución, confianza, título, URL, campos (período, corte, acceso, unidad,
+  geografía, formato), fórmula y notas; 001 conserva el documento temático
+  numerado con tablas. Ambos usan el layout de tres columnas.
+- La compatibilidad hacia atrás se conserva: `/fuentes/index.html?deck=<carpeta>`
+  redirige por JavaScript a `/fuentes/<carpeta>/index.html`, de modo que los
+  enlaces antiguos siguen funcionando.
 - El home conserva «Fuentes» por tarjeta (con el conteo en el `aria-label`); la
   fecha usa la emisión publicada, la emisión prevista o, si no hay ninguna,
   `Actualizado <fecha>`, siempre en es-DO corto.
@@ -313,18 +315,21 @@ revisión.
 ### Verificación del archivo
 
 - [ ] `/fuentes/index.html` agrupa todas las fuentes de forma única, sin
-      duplicados entre decks, y cada ficha enlaza a las presentaciones donde se
-      usó.
-- [ ] El buscador filtra por institución, título, URL y campos; `?deck=<carpeta>`
-      muestra solo las fuentes de esa presentación y permite volver a todas.
+      duplicados entre decks, y cada tarjeta enlaza a la ficha de la
+      presentación donde se usó.
+- [ ] El buscador filtra por institución, título, URL y campos, reinicia a la
+      página 1 y `?q=`/`?page=` se sincronizan; la paginación muestra 12 por
+      página con números, elipsis, «Anterior» y «Siguiente».
+- [ ] `/fuentes/index.html?deck=<carpeta>` redirige a `<carpeta>/index.html`.
+- [ ] Cada página de presentación tiene barra lateral izquierda, cuerpo central
+      y TOC derecho «En esta página» con ancla activa; en móvil la barra
+      lateral se vuelve una fila horizontal sin overflow del documento.
 - [ ] Cada ficha muestra institución, título, período, corte, acceso, unidad,
       geografía, confianza, fórmula y notas cuando existan.
 - [ ] La fecha del pie está en es-DO corto y el botón de tema funciona también
       en el archivo.
 - [ ] El documento temático de 001 conserva secciones, anclas y tablas con
-      scroll horizontal, sin chips de lámina ni barra lateral.
-- [ ] Las redirecciones de `<carpeta>/index.html` llevan a
-      `../index.html?deck=<carpeta>`.
+      scroll horizontal dentro del layout de tres columnas.
 - [ ] `npm run sources:audit -- <deck>` termina sin errores y, antes de emitir,
       `--urls` no deja enlaces muertos.
 - [ ] El JSON del deck existe y declara `source` y su arreglo de fuentes o

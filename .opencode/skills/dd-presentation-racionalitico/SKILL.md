@@ -389,11 +389,14 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     viven en `scripts/lib/site-ui.mjs` y los comparten el índice y el archivo
     de fuentes: barra flotante de 1080 px, transparente en el tope, píldora
     translúcida al bajar (80 %, tope 850 px), navegación con **solo Lives** y
-    botón de tema claro/oscuro persistente. `/fuentes/` es un archivo único de
-    fichas deduplicadas por institución, título y URL, ordenadas por
-    institución, con buscador y filtro `?deck=<carpeta>`; no agrupa por deck ni
-    muestra chips de lámina. El documento temático de 001 conserva
-    `/fuentes/001-sector-electrico/index.html`. La fecha se escribe en es-DO
+    botón de tema claro/oscuro persistente. `/fuentes/` usa un layout de
+    documentación en tres columnas (barra lateral de presentaciones, cuerpo
+    central, TOC «En esta página» en las páginas de presentación). El archivo
+    global es paginado (12 por página) con buscador, `?q=`/`?page=` y tarjetas
+    deduplicadas por institución, título y URL que enlazan a la ficha en
+    `/fuentes/<carpeta>/index.html#src-<id>`. Cada presentación tiene su
+    documento de fuentes en `/fuentes/<carpeta>/index.html`; 001 conserva ahí
+    su documento temático. `?deck=<carpeta>` redirige a la página del deck. La fecha se escribe en es-DO
     corto (`23 dic 2026`), nunca en ISO. La interfaz del sitio no usa glifos de
     flecha. El movimiento se apaga con `prefers-reduced-motion`. El ritmo
     vertical y los componentes del índice se documentan en

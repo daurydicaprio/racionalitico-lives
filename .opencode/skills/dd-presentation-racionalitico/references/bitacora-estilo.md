@@ -1423,3 +1423,30 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `SKILL.md`; `references/design-system.md`;
   `references/bitacora-estilo.md`; `AGENTS.md`; `docs/ciclo-de-vida.md`;
   `docs/publicacion.md`; `public/index.html` (generado, ignorado por git).
+
+## 2026-12-27 — Fuentes con layout de documentación y archivo paginado
+
+- **Decks:** todos los que declaran `sources[]` o `FUENTES.md`.
+- **Cambio:** el archivo público `/fuentes/` pasa a un layout de tres columnas
+  tipo documentación: barra lateral izquierda con «Todas las fuentes» y las
+  presentaciones con fuentes, cuerpo central y TOC derecho «En esta página» con
+  ancla activa. Cada deck tiene su propia página
+  `/fuentes/<carpeta>/index.html` (ya no es redirección); 001 conserva ahí su
+  documento temático. El archivo global deduplica y pagina las tarjetas de 12
+  en 12 con buscador, `?q=`/`?page=` y enlaces a `#src-<id>`. Las tarjetas,
+  el topbar y el cierre del deck enlazan directamente a la página del deck;
+  `?deck=<carpeta>` queda como redirección de compatibilidad.
+- **Motivo:** el archivo único con 145 fichas expandidas era largo y difícil de
+  recorrer; el dueño pidió una vista por tema parecida a la documentación de
+  CloudPanel y un archivo general rediseñado con paginación.
+- **Regla:** `design-system.md` §14.11; `docs/replicar-indice.md`; `SKILL.md`
+  regla 34. La paginación usa el patrón del índice (`.page-step`, `.page-num`,
+  elipsis) y conserva fallback sin JavaScript. En móvil la barra lateral se
+  vuelve fila horizontal desplazable y el TOC derecho se oculta.
+- **Consecuencia:** `buildSources()` devuelve `fuentes/<carpeta>/index.html`
+  para todos los decks; `shell.mjs` y `renderers.mjs` generan ese enlace. Los
+  decks existentes conservan enlaces viejos hasta reconstruirse, pero la
+  redirección `?deck=` los cubre.
+- **Archivos:** `scripts/lib/sources.mjs`; `scripts/lib/shell.mjs`;
+  `scripts/lib/renderers.mjs`; `references/design-system.md`;
+  `docs/replicar-indice.md`; `SKILL.md`; esta bitácora.
