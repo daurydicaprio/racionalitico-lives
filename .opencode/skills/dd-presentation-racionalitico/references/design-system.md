@@ -1749,6 +1749,10 @@ términos. Sin ejemplos y sin copy introductorio: solo definición y función.
   1.035 en la miniatura. El título enlazado pasa a `--accent-text`.
 - Un deck en borrador sin HTML construido no aparece en el índice; el 000 de
   sistema tampoco se publica.
+- **Toda edición refresca el índice:** tras reconstruir cualquier deck —nuevo o
+  existente— se ejecuta `npm run site:build` y se verifica la tarjeta en
+  `public/index.html` (fecha, número de fuentes y enlace), salvo que el autor
+  pida no actualizarlo. El catálogo completo se regenera; no se edita a mano.
 
 ### 14.8 Último live
 

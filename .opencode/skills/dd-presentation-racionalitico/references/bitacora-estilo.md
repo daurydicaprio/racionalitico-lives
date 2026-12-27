@@ -1398,3 +1398,28 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `decks/008-sector-electrico-2020-2026/`; `assets/thumbs/`;
   `references/design-system.md` §14; `docs/replicar-indice.md`; `SKILL.md`;
   esta bitácora.
+
+## 2026-12-27 — El índice se refresca en cada edición de un deck
+
+- **Decks:** todos; corrección de flujo tras reconstruir el 004.
+- **Cambio:** al cerrar cualquier edición de un deck —nuevo o existente— se
+  ejecuta `npm run site:build` y se verifica que su tarjeta en
+  `public/index.html` muestre la fecha, el número de fuentes y el enlace
+  actualizados. Si cambió la portada o el deck es nuevo, primero se regenera la
+  miniatura con `npm run thumbs:build -- <deck> --force`. Solo se omite si el
+  autor pide explícitamente no actualizar el índice.
+- **Motivo:** el índice local quedó desactualizado tras la reconstrucción del
+  deck 004 (seguía mostrando 9 fuentes y la fecha anterior), aunque el deck ya
+  estaba construido. El flujo anterior solo exigía `site:build` al crear un
+  deck o cambiar la portada, no al editar un deck existente.
+- **Regla:** `SKILL.md` regla 34 y pipeline 4d; `AGENTS.md` regla 15 y cierre 6;
+  `docs/ciclo-de-vida.md`; `docs/publicacion.md`;
+  `references/design-system.md` §14.7. `public/index.html` nunca se edita a
+  mano.
+- **Consecuencia:** `npm run repo:check` y el pipeline de cierre deben recordar
+  que el índice forma parte del entregable de cada edición. El sitio local se
+  reconstruye aunque `public/` no se versione; Cloudflare Pages lo reconstruye
+  desde `decks/` en cada push.
+- **Archivos:** `SKILL.md`; `references/design-system.md`;
+  `references/bitacora-estilo.md`; `AGENTS.md`; `docs/ciclo-de-vida.md`;
+  `docs/publicacion.md`; `public/index.html` (generado, ignorado por git).

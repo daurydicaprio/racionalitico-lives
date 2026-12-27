@@ -41,9 +41,14 @@
 3. **Revisar:** `npm run deck:check -- <número>`, `npm run title:audit -- <número>`,
    `npm run legibility:audit -- <número> --include-svg`,
    `npm run sources:audit -- <número>` y `npm run deck:qa -- <número>`.
-4. **Emitir:** `npm run deck:issue -- <número> --date 2026-12-10 --platform YouTube --url ...`.
-5. **Corregir:** `npm run deck:revise -- <número> --note "Qué cambió" --slides 14`.
-6. **Revisar de nuevo:** `npm run decks:due`.
+4. **Refrescar el índice:** `npm run site:build` tras cualquier edición —nueva o
+   existente— y verificar la tarjeta del deck en `public/index.html` (fecha,
+   fuentes y enlace), salvo indicación contraria del autor. Si cambió la portada
+   o el deck es nuevo, regenerar antes la miniatura con
+   `npm run thumbs:build -- <número> --force`.
+5. **Emitir:** `npm run deck:issue -- <número> --date 2026-12-10 --platform YouTube --url ...`.
+6. **Corregir:** `npm run deck:revise -- <número> --note "Qué cambió" --slides 14`.
+7. **Revisar de nuevo:** `npm run decks:due`.
 
 ## Mantenimiento de fuentes y URL
 

@@ -43,6 +43,10 @@ npm run legibility:audit -- 006
 npm run sources:audit -- 006
 npm run sources:audit -- 006 --urls
 
+# 4d. Refrescar el índice local y verificar la tarjeta del deck
+# Obligatorio al cerrar cualquier edición, salvo que el autor diga lo contrario.
+npm run site:build
+
 # 5. Emitir y registrar correcciones
 npm run deck:issue -- 006 --date 2026-12-17 --platform YouTube --url ...
 npm run deck:revise -- 006 --note "Ajuste de cifra" --slides 14
@@ -341,13 +345,18 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     existiendo con paridad real y se alterna con `T`; no se persiste. Un deck
     solo puede abrir en light si el autor lo pide explícitamente (`theme:
     "light"`).
-34. **Toda presentación entra al índice con su primera lámina.** El índice de
-    Cloudflare Pages se genera desde `decks/` en `public/`: un deck nuevo
-    aparece solo cuando existe su carpeta con `deck.json` y su HTML construido.
-    Genera su miniatura con `npm run thumbs:build -- <deck> --force`, ejecuta
-    `npm run site:build` y verifica la tarjeta. No se edita `public/index.html`
-    a mano. Las miniaturas se versionan en `assets/thumbs/` y las portadas de
-    lives en `assets/lives/<videoId>.webp`; no se generan en CI. La URL
+34. **Toda presentación entra al índice con su primera lámina y toda edición
+    se refleja en él.** El índice de Cloudflare Pages se genera desde `decks/`
+    en `public/`: un deck aparece solo cuando existe su carpeta con `deck.json`
+    y su HTML construido. Después de reconstruir **cualquier** deck —nuevo o
+    existente— ejecuta `npm run site:build` antes de cerrar, salvo que el autor
+    pida explícitamente no actualizar el índice, y verifica en
+    `public/index.html` que la tarjeta tenga la fecha, el número de fuentes y el
+    enlace correctos. Si cambió la portada o el deck es nuevo, genera antes su
+    miniatura con `npm run thumbs:build -- <deck> --force`. No se edita
+    `public/index.html` a mano. Las miniaturas se versionan en
+    `assets/thumbs/` y las portadas de lives en
+    `assets/lives/<videoId>.webp`; no se generan en CI. La URL
     canónica es `https://racionalitico.daurydicaprio.com/`. Cada tarjeta abre
     el deck en pestaña nueva (`target="_blank" rel="noopener"`) y el chrome del
     deck incluye «← INICIO» hacia `../../index.html`; el enlace vive en el shell
@@ -654,7 +663,8 @@ rápida y consistente.
 8. **Inclúyelo en el índice:** `npm run thumbs:build -- <deck> --force`,
    `npm run site:build` y verifica que aparezca en `public/index.html` con su
    miniatura, número, título, fecha y enlace «Fuentes». El índice se genera
-   solo desde `decks/`; no se edita a mano.
+   solo desde `decks/`; no se edita a mano. En ediciones posteriores al mismo
+   deck, repite `npm run site:build` y verifica la tarjeta actualizada.
 9. Pasa `npm run deck:check -- 00X`, `npm run title:audit -- --only 00X` y el QA
    visual completo (`npm run deck:qa -- 00X`).
 10. Al emitir: `npm run deck:issue -- 00X --date AAAA-MM-DD --platform ... --url ...`.
@@ -674,6 +684,9 @@ componente nuevo hace falta, nace en el canónico y se convierte en renderer.
 - Prueba `A` (pausa), `prefers-reduced-motion` y el estado final tras 2–3 s.
 - Si es una corrección de una emisión publicada, registra el cambio con
   `npm run deck:revise` y revisa `HISTORIAL.md`.
+- Al cerrar cualquier edición, ejecuta `npm run site:build` y verifica la
+  tarjeta del deck en `public/index.html` (fecha, fuentes y enlace), salvo que
+  el autor pida no actualizar el índice.
 
 ### E. Ciclo de vida y emisión
 
@@ -778,8 +791,10 @@ costas); ver `plan.md`, Fase 9.
 - [ ] La 03 es idéntica en todos los decks: primera línea atenuada, última en
       rojo; Toy' Jalto tiene cuatro líneas; la posverdad no tiene footnote.
 - [ ] El cierre respeta el orden: Piensa/Verifica/Decide → logo → fuentes.
-- [ ] El deck aparece en el índice con su primera lámina
-      (`npm run thumbs:build -- <deck> --force` y `npm run site:build`).
+- [ ] El deck aparece en el índice con su primera lámina y la tarjeta refleja
+      la última edición (fecha, fuentes y enlace); `npm run site:build` se
+      ejecutó tras el último cambio y, si cambió la portada o el deck es nuevo,
+      se regeneró la miniatura con `npm run thumbs:build -- <deck> --force`.
 - [ ] Las láminas noir (04–06) invierten fondo, texto, chrome y logos en dark y
       light; sin rojo ni letras mono de relleno.
 - [ ] Dark y light legibles.

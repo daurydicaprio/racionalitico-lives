@@ -70,6 +70,13 @@ docs/                          # reglas de repo, ciclo de vida y títulos
     06 Mentira colectiva y 07 Posverdad. Solo la 01 cambia de tema y período.
     La 04 usa el tipo `truth`, su copy canónico y la cita a Nietzsche; no se
     reescribe ni se adapta al tema. `npm run deck:check` la exige.
+15. **El índice se reconstruye en cada edición.** Después de reconstruir
+    cualquier deck —nuevo o existente— ejecuta `npm run site:build` y verifica
+    su tarjeta en `public/index.html` (fecha, número de fuentes y enlace), salvo
+    que el usuario pida explícitamente lo contrario. No se edita
+    `public/index.html` a mano. Si cambió la portada o el deck es nuevo,
+    regenera antes la miniatura con `npm run thumbs:build -- <deck> --force` y
+    versiona el WebP.
 
 ## Ciclo de vida
 
@@ -88,8 +95,10 @@ Al cerrar cualquier edición, pregunta:
 4. ¿Es una corrección de una emisión ya publicada? → ejecuta
    `npm run deck:revise -- <deck> --note "..." --slides 14,22`.
 5. ¿Se va a emitir ahora? → ejecuta `npm run deck:issue -- <deck> --date ...`.
-6. ¿Cambió la portada o el deck es nuevo? → ejecuta
-   `npm run thumbs:build -- <deck> --force` y luego `npm run site:build`.
+6. ¿Reconstruiste o cambió un deck? → ejecuta `npm run site:build` y verifica su
+   tarjeta en `public/index.html` (fecha, fuentes y enlace), salvo que el usuario
+   pida no actualizar el índice. Si cambió la portada o el deck es nuevo, ejecuta
+   antes `npm run thumbs:build -- <deck> --force` y versiona el WebP.
 
 Estados: `draft → review → ready → published → archived`.
 
