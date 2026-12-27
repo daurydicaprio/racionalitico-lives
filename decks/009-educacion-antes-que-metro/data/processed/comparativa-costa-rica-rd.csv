@@ -23,11 +23,11 @@ educacion,pisa_lectura,416,346,2025,sin_verificar,RD +4 pts vs 2018; 23% nivel m
 educacion,pisa_matematica,387,339,2025,sin_verificar,RD +5 pts vs 2018
 educacion,pisa_ciencias,424,361,2025,sin_verificar,RD +25 pts vs 2018; nivel mínimo 15% a 26%
 educacion,gasto_publico_pib,~4.9%-5.4%,3.86% ejecutado,2025,sin_verificar,CR bajó desde 7.07% en 2017; RD asigna 4% a preuniversitaria
-deuda,deuda_gobierno_central_spnf,"US$71,706 M (oct 2026)","US$67,629 M (oct 2026)",2026,sin_verificar,Hacienda CR; DGCP RD
-deuda,deuda_spnf_pib,61.2%,46.6%,2026,sin_verificar,Fitch proy. cierre RD 47.9%
-deuda,deuda_consolidada,"US$84,844 M / ~72.9% PIB","US$84,804 M / ~57.9% PIB",2025-2026,sin_verificar,SECMCA jun 2026; RD sep 2026 SPNF+BCRD
-deuda,deuda_consolidada_por_habitante,"~US$16,348","~US$7,304",2026,sin_verificar,
-deuda,composicion_interna_externa,78% interna / 22% externa,29% interna / 71% externa,2026,sin_verificar,CR GC oct 2026; RD SPNF oct 2026
+deuda,deuda_gobierno_central_spnf,"US$71,706 M (oct 2026)","US$67,430 M (nov 2026)",2026,sin_verificar,Hacienda CR; DGCP RD
+deuda,deuda_spnf_pib,61.2%,46.5%,2026,sin_verificar,CR oct 2026; RD DGCP nov 2026; cierre 2025 BCRD 48.14%
+deuda,deuda_consolidada,"US$84,844 M / ~72.9% PIB","US$82,098.3 M / 56.61% PIB",2026,sin_verificar,SECMCA jun 2026; RD BCRD T3 2026
+deuda,deuda_consolidada_por_habitante,"~US$16,348","~US$7,100 (SPNF ~US$5,800)",2026,sin_verificar,"Población RD ~11.52-11.61 millones sin verificar; cálculo propio"
+deuda,composicion_interna_externa,78% interna / 22% externa,29% interna / 71% externa,2026,sin_verificar,CR GC oct 2026; RD SPNF nov 2026
 deuda,intereses,~40% del presupuesto,21.9% de ingresos fiscales,2026,sin_verificar,CR +8.4% real en 2026
 deuda,calificacion_soberana,BB+ Fitch / BB S&P / Ba2 Moody's,BB Fitch / BB S&P / Ba2 Moody's,2026,sin_verificar,RD subió a BB en Fitch nov 2026
 deuda,embi,158 pb,215 pb,2026,sin_verificar,Latam 220 pb

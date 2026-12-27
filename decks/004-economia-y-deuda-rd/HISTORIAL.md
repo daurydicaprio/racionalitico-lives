@@ -5,7 +5,7 @@
 
 - **Deck:** 004
 - **Estado:** En revisión
-- **Versión:** 0.9.2
+- **Versión:** 0.10.0
 - **Emisión:** Emisión por definir
 
 | Fecha | Tipo | Versión | Detalle | Láminas |
@@ -14,6 +14,7 @@
 | 2026-12-03 | migration | 0.9.0 | Migración a decks/00X, metadata y ciclo de vida. | — |
 | 2026-12-06 | correction | 0.9.1 | Nueva lámina constante 04 «¿Qué es la verdad?» después de Método: perspectivismo de Nietzsche, humildad ante el dato e invitación a verificar y decidir. Se renumeraron las láminas siguientes. | 4 |
 | 2026-12-06 | correction | 0.9.2 | Copy ampliado de la lámina 04 «¿Qué es la verdad?»: el dato no habla por sí solo y toda cifra lleva una interpretación previa. Se aplica el margen vertical seguro e igualitario del shell canónico. | 4 |
+| 2026-12-26 | correction | 0.10.0 | Reconstrucción con series oficiales BCRD/DGCP: SPNF mensual (nov 2026), consolidada trimestral (T3 2026), serie anual 2000–2025, desglose por acreedor y presupuesto reformulado. Se añaden láminas sobre el pico de cierre de 2020, la crisis bancaria de 2003, el marco legal 2004–2007 y la deuda en bonos; se corrigen cortes, fuentes y notas metodológicas. | 8, 9, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 29 |
 
 ## Convención de versiones
 

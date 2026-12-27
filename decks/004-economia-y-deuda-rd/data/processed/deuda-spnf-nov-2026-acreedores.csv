@@ -1,0 +1,7 @@
+acreedor,tipo,monto_usd_m,monto_rd_m,participacion_spnf_pct
+Organismos Multilaterales,externo,7869.01,477224.27,11.67
+Bilaterales,externo,2101.01,127417.62,3.12
+Bonos Externos,externo,37935.04,2300608.22,56.26
+Bonos Internos,interno,19435.33,1178675.10,28.82
+Banca/Suplidores,interno,89.74,5442.09,0.13
+Total SPNF,total,67430.12,4089367.30,100.00

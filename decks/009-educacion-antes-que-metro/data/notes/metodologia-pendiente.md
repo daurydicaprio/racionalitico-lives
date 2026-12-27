@@ -11,3 +11,19 @@ construir láminas hay que confirmar:
 
 Toda cifra del dossier debe llevar corte, acceso, fuente y confianza antes de
 entrar a `deck.json → sources`.
+
+## Avance — deuda RD (27 dic 2026)
+
+Las filas de deuda de RD se alinearon con los cortes oficiales verificados en
+el deck 004, manteniendo `sin_verificar` en 009 hasta completar su ledger:
+
+- **Consolidada T3 2026 (BCRD):** US$82,098.31 M (56.61 % PIB) = SPNF
+  US$68,171.14 M + BCRD bruto US$16,152.07 M − intragubernamental
+  US$2,224.90 M. BCRD neto: US$13,927.17 M.
+- **SPNF nov 2026 (DGCP):** US$67,430.12 M (46.5 % PIB); 71.0 % externa y
+  29.0 % interna.
+- **Cierre 2025 (BCRD):** SPNF 48.14 % PIB; consolidada 57.93 % PIB.
+
+El resto de los indicadores (educación, PISA, macro, salarios, informalidad,
+zonas francas, ITLA, Amazon y las cifras de Costa Rica) sigue pendiente de
+verificación primaria.

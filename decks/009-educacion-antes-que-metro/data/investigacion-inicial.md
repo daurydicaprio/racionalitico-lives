@@ -1,9 +1,11 @@
 # Investigación inicial — Educación antes que Metro (deck 009)
 
 > **Estado:** material de trabajo recibido el **26 dic 2026**. No es `FUENTES.md`
-> ni contiene datos verificados. Es el dossier de arranque del deck 009 y sirve
-> para decidir la narrativa; cada cifra debe confirmarse con fuente primaria
-> antes de entrar a una lámina publicada.
+> y la mayoría de las cifras sigue sin verificar. Es el dossier de arranque del
+> deck 009 y sirve para decidir la narrativa; cada cifra debe confirmarse con
+> fuente primaria antes de entrar a una lámina publicada. Las filas de deuda de
+> RD se alinearon con los cortes oficiales BCRD/DGCP verificados en el deck 004,
+> pero mantienen `sin_verificar` hasta completar el ledger propio del 009.
 >
 > **Nota cambiaria usada (cierre dic. 2026):** RD$61.13 por dólar (BCRD, venta)
 > y ₡445–453 por dólar en Costa Rica. **Sin verificar.**
@@ -90,15 +92,15 @@ barco a EE. UU., con peso más competitivo que el colón apreciado), pero su
 economía sigue apoyándose más en turismo y remesas que en servicios tecnológicos
 de alto salario.
 
-## 3. Deuda pública Costa Rica vs República Dominicana (cierre 2026)
+## 3. Deuda pública Costa Rica vs República Dominicana (cortes oficiales 2026)
 
 | Indicador | Costa Rica | República Dominicana | Lectura justa |
 |---|---|---|---|
-| Deuda Gobierno Central / SPNF | US$71,706 M (oct. 2026, Hacienda) | US$67,629 M (oct. 2026, DGCP) | Montos nominales cercanos; RD amplió tope de emisión en RD$75,667 M en dic. 2026 |
-| Gobierno / SPNF como % del PIB | 61.2 % (oct. 2026) | 46.6 % (oct. 2026; Fitch proy. cierre 47.9 %) | Ventaja para RD; CR sigue por encima del umbral de 60 % que activa su regla fiscal |
-| Deuda pública total / consolidada | US$84,844 M (jun. 2026, SECMCA) / ~72.9 % PIB (2025) | US$84,804 M (sept. 2026, SPNF + BCRD) / ~57.9 % PIB (2025) | Al sumar deuda cuasifiscal del BCRD (~US$16,600 M+ en RD), el saldo total casi se iguala, pero pesa menos sobre el PIB dominicano |
-| Deuda consolidada por habitante | ~US$16,348/hab. (GC ~US$13,816) | ~US$7,304/hab. (SPNF US$5,825) | Cada tico carga más del doble de deuda que cada dominicano, amortiguado por su mayor ingreso per cápita |
-| Composición interna / externa | 78 % interna / 22 % externa (GC, oct. 2026) | 29 % interna / 71 % externa (SPNF, oct. 2026) | CR se endeuda en casa; RD depende más del mercado externo en dólares |
+| Deuda Gobierno Central / SPNF | US$71,706 M (oct. 2026, Hacienda) | US$67,430 M (nov. 2026, DGCP) | Montos nominales cercanos; RD amplió tope de emisión en RD$75,667 M en dic. 2026 (sin verificar) |
+| Gobierno / SPNF como % del PIB | 61.2 % (oct. 2026) | 46.5 % (nov. 2026, DGCP; cierre 2025: 48.14 % BCRD) | Ventaja para RD; CR sigue por encima del umbral de 60 % que activa su regla fiscal |
+| Deuda pública total / consolidada | US$84,844 M (jun. 2026, SECMCA) / ~72.9 % PIB (2025) | US$82,098.3 M (T3 2026, BCRD) / 56.61 % PIB (T3 2026) | La consolidada de RD ya suma al BCRD (bruto US$16,152.1 M; neto de intragubernamental US$13,927.2 M) y resta US$2,224.9 M; el saldo casi se iguala a CR, pero pesa menos sobre el PIB dominicano |
+| Deuda consolidada por habitante | ~US$16,348/hab. (GC ~US$13,816) | ~US$7,100/hab. (SPNF ~US$5,800) | Cada tico carga más del doble de deuda que cada dominicano, amortiguado por su mayor ingreso per cápita |
+| Composición interna / externa | 78 % interna / 22 % externa (GC, oct. 2026) | 29 % interna / 71 % externa (SPNF, nov. 2026) | CR se endeuda en casa; RD depende más del mercado externo en dólares |
 | Peso de los intereses | Servicio total ~40 % del presupuesto; intereses +8.4 % real en 2026 | Intereses 21.9 % de ingresos fiscales (doble de la mediana BB de 11.9 %) | Ambos países tienen el pago de intereses como cuello de botella social |
 | Calificación soberana (dic. 2026) | BB+ (Fitch) / BB (S&P) / Ba2 (Moody's) | BB (Fitch, subió en nov. 2026) / BB (S&P) / Ba2 (Moody's) | Empate en S&P y Moody's; CR lleva 1 escalón de ventaja en Fitch |
 | Riesgo país (EMBI) | 158 pb (oct. 2026; 50 pb mejor que Latam) | 215 pb (dic. 2026; Latam en 220 pb) | El mercado le presta más barato a CR pese a mayor deuda/PIB, por fortaleza institucional y reservas (US$20,342 M) |
