@@ -1,14 +1,21 @@
 # Historial — Racionalítico — Educación antes que Metro
 
-> Generado manualmente mientras el deck está en investigación.
+> Generado desde `deck.json` → `meta.history`. No editar a mano:
+> usa `npm run deck:issue` o `npm run deck:revise`.
 
-- **Deck 009** · **Borrador** · **v0.1.0** · 13 láminas
-- **Período:** 1997–2026 · **Actualizado:** 2026-12-26
-- **Emisión por definir**
+- **Deck:** 009
+- **Estado:** Borrador
+- **Versión:** 0.2.0
+- **Emisión:** Emisión por definir
 
-## Eventos
-
-| Fecha | Versión | Tipo | Nota | Láminas |
+| Fecha | Tipo | Versión | Detalle | Láminas |
 |---|---|---|---|---|
-| 2026-12-26 | 0.1.0 | Creación | Se crea carpeta con apertura fija y material de investigación sin verificar. | — |
-| 2026-12-27 | 0.1.0 | Nota | Se alinean las filas de deuda de RD con los cortes oficiales BCRD/DGCP verificados en el deck 004 (T3 2026 consolidada y nov 2026 SPNF); 009 sigue sin construir y las filas conservan `sin_verificar`. | — |
+| 2026-12-26 | created | 0.1.0 | Creación del deck. | — |
+| 2026-12-26 | note | 0.1.0 | Se guarda el material de investigación recibido en sesión; fuentes y cifras pendientes de verificar. | — |
+| 2026-12-27 | correction | 0.2.0 | Reconstrucción con fuentes oficiales verificadas: gasto MINERD/MESCyT 2003–2024, piso legal y gasto CR, PISA 2025, cobertura, empleo, zonas francas, ITLA, Línea 2C y tren eléctrico de Costa Rica. Se retiran las cifras sin fuente primaria. | — |
+
+## Convención de versiones
+
+- **Major:** rediseño o reestructuración profunda.
+- **Minor:** láminas nuevas o cambios de argumento.
+- **Patch:** corrección de dato, título o footnote.

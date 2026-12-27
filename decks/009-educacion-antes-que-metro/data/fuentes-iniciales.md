@@ -1,7 +1,9 @@
 # Fuentes iniciales — deck 009
 
-> **Estado:** material de trabajo del **26 dic 2026**. La lista de fuentes aún
-> no está verificada. Solo se recibió un enlace de video como pista.
+> **Estado:** verificación cerrada el **27 dic 2026**. La lista completa de
+> fuentes usadas, con corte, acceso, fórmula y confianza, vive en
+> `deck.json → sources` y `FUENTES.md`. Este archivo conserva la pista inicial
+> y el mapa de fuentes primarias.
 
 ## Pista recibida
 
@@ -9,45 +11,49 @@
 |---|---|---|---|---|---|
 | YOUTUBE-COMPARACION-CR-RD | Video comparativo | Comparación económica entre República Dominicana y Costa Rica | <https://www.youtube.com/watch?v=-SYKpeyC4rI> | Pista audiovisual; no citar como fuente primaria | D |
 
-## Fuentes primarias por conseguir
+## Fuentes primarias finalmente usadas
 
-| ID | Organismo | Qué debe respaldar |
+| ID | Organismo / fuente | Qué respalda |
 |---|---|---|
-| LEY-66-97 | Congreso / MINERD | Texto de la Ley General de Educación 66-97 y piso de 4 % del PIB. |
-| MINERD-GASTO | MINERD / DGEPE / Hacienda | Gasto educativo ejecutado 1997–2026; días de docencia perdidos. |
-| PISA-2025 | OCDE / INEFI | Resultados de lectura, matemática y ciencias; comparación 2018–2025. |
-| BCRD-MACRO | BCRD | PIB, crecimiento, PIB per cápita, inflación, salarios, informalidad, IED y remesas. |
-| INEC-CR-EMPLO | INEC Costa Rica | Informalidad, desempleo, salarios y costo de vida. |
-| CCSS-SALARIOS | CCSS / TSS | Salario promedio formal y salario mínimo. |
-| HACIENDA-CR-DEUDA | Ministerio de Hacienda CR | Deuda Gobierno Central / SPNF y composición 2026. |
-| DGCP-DEUDA-RD | DGCP / Hacienda RD | Deuda SPNF mensual (nov 2026: US$67,430.1 M; 46.5 % PIB), composición y tope de emisión. |
-| BCRD-DEUDA-RD | BCRD | Deuda consolidada trimestral (T3 2026: US$82,098.3 M; 56.61 % PIB), serie anual 2000–2025 y deuda del BCRD. |
-| SECMCA-DEUDA | SECMCA / BCRD | Deuda consolidada de Costa Rica y cuasifiscal. |
-| FMI-BANCO-MUNDIAL | FMI / Banco Mundial | PIB nominal, PIB PPA, deuda/PIB y proyecciones. |
-| CALIFICADORAS | Fitch / S&P / Moody's | Calificaciones soberanas 2026 y EMBI. |
-| SIPRI | SIPRI | Gasto militar RD 2025–2026. |
-| CR-CONSTITUCION-8 | Constitución de Costa Rica | Piso constitucional de 8 % del PIB para educación (2011). |
-| CR-GASTO-EDUCATIVO | MEP Costa Rica / Hacienda CR | Gasto educativo 1997–2026 y recortes recientes. |
-| ZONAS-FRANCAS | AZFA / ADZ / ProDominicana / INEC CR | Empresas, empleos, exportaciones y salarios de zonas francas. |
-| ITLA | ITLA | Graduados históricos, empleabilidad y oferta académica. |
-| AMAZON-CR | Amazon / prensa seria | Nómina en Costa Rica y composición de perfiles. |
-| TURISMO-REMESAS-IED | BCRD / Banco Central CR | Divisas por turismo, remesas, zonas francas e IED. |
+| NIETZSCHE-FRAGMENTOS | Friedrich Nietzsche | Cita canónica de la lámina 04. |
+| MIT-FALSEDAD-2018 | MIT / Science | Difusión de noticias falsas en Twitter. |
+| UNESCO-DESINFORMACION-2023 | UNESCO / Ipsos | Preocupación por desinformación en línea. |
+| LEY-66-97 | MINERD / Congreso Nacional | Piso de 4 % del PIB o 16 % del gasto público (art. 197). |
+| CR-CONSTITUCION-78 | TSE de Costa Rica | Piso de 8 % del PIB (art. 78) y abolición del ejército (art. 12). |
+| MINERD-FINANCIAMIENTO-2025 | MINERD / SIIE — David Lapaix | Serie consolidada MINERD + MESCyT 2003–2024 y ejecución 2024. |
+| PEN-EDUCACION-2025 | PEN / Estado de la Nación | Inversión social pública en educación CR 2017–2026. |
+| WB-EDU-GDP | Banco Mundial (WDI) | Gasto público en educación (% PIB), CR y RD. |
+| WB-GDP-2025 / WB-GDP-PC-2025 / WB-GDP-PPP-2025 / WB-POP-2025 | Banco Mundial (WDI) | Tamaño económico y demográfico 2025. |
+| WB-PISA-RD-2025 | Banco Mundial | PISA 2025 RD, brechas y contexto escolar. |
+| MEP-PISA-2025 / MEP-PISA-NEWS-2025 | MEP Costa Rica | PISA 2025 CR y serie de ciencias 2009–2025. |
+| WB-LITERACY-2025 / WB-ENROLL-SEC-2024 | Banco Mundial (WDI) | Alfabetización y matrícula bruta secundaria. |
+| BCRD-EMPLEO-2026 | BCRD | Ocupados, desempleo e informalidad RD T2 2026. |
+| INEC-EMPLEO-T3-2026 | INEC Costa Rica | Informalidad y desempleo CR T3 2026. |
+| PROCOMER-ZF-2025 | PROCOMER | Zonas francas CR 2021–2025. |
+| CNZFE-2025 | CNZFE | Zonas francas RD 2025. |
+| ITLA-642-2026 / ITLA-595-2026 | ITLA | Graduados acumulados y graduaciones 2026. |
+| PRESIDENCIA-L2C-2026 / PRESIDENCIA-5ANOS-2026 | Presidencia RD | Inauguración, capacidad y costo de la Línea 2C. |
+| OPRET-100M-2023 | OPRET | 100 millones de viajeros anuales del Metro. |
+| INCOFER-PMO-2026 | INCOFER | Estado de licitación del tren eléctrico del GAM. |
+| WB-MILITARY-2025 | Banco Mundial / SIPRI | Gasto militar (% PIB) 2023–2025. |
+| MATERIAL-009-2026 | Racionalítico | Registro interno de cifras retiradas y decisiones. |
 
-## Avance de verificación — deuda RD (27 dic 2026)
+## Fuentes que se descartaron
 
-Las cifras de deuda de RD usadas en el dossier se alinearon con los cortes
-oficiales verificados en el deck 004. Todavía deben registrarse en el ledger
-propio del 009 antes de construir:
-
-- **T3 2026 (BCRD, Deuda Consolidada por Sector Trimestral):** SPNF US$68,171.14 M; BCRD bruto US$16,152.07 M; intragubernamental US$2,224.90 M; consolidada US$82,098.31 M (56.61 % PIB); BCRD neto US$13,927.17 M. <https://cdn.bancentral.gov.do/documents/estadisticas/sector-externo/documents/Deuda_Consolidada_Por_Sector_Trimestral.xlsx>
-- **Nov 2026 (DGCP, Cifras de deuda SPNF):** US$67,430.12 M (46.5 % PIB); externa 71.0 %, interna 29.0 %. <https://www.transparenciafiscal.gob.do/wp-content/uploads/2026/12/Noviembre-2026-Cifras-de-deuda-Web-MHE.xlsx>
-- **Cierre 2025 (BCRD):** SPNF 48.14 % PIB; consolidada 57.93 % PIB (serie anual). <https://cdn.bancentral.gov.do/documents/estadisticas/sector-externo/documents/Deuda_Consolidada_Por_Sector.xls>
+- Pista de YouTube como fuente citable.
+- Índice EF English, cifras de salarios y costo de vida, nómina de Amazon CR,
+  deuda CR–RD como comparación directa, días de clase perdidos, monorriel de
+  Santiago e intereses vs gasto educativo 2025: sin fuente primaria verificable
+  o con perímetros incompatibles.
+- Detalles del dossier sobre el Metro y el monorriel: reemplazados por
+  comunicados oficiales.
 
 ## Reglas
 
-1. No usar cifras del dossier en láminas publicadas hasta tener fuente
-   primaria, corte, acceso y confianza.
-2. Marcar toda estimación con `~`, `>`, “sin verificar” o “estimación”.
+1. No usar cifras del dossier en láminas publicadas sin fuente primaria,
+   corte, acceso y confianza.
+2. Marcar toda estimación con `~`, `>`, «sin verificar» o «estimación».
 3. No incorporar enlaces de YouTube, Instagram ni Wikipedia como fuentes
    citables; solo como pistas.
-4. Antes de construir: definir tesis, título, período y secuencia de láminas.
+4. Cada cambio de cifra actualiza `FUENTES.md`, `deck.json → sources`, fechas
+   de corte/acceso y `data/`.

@@ -3,7 +3,7 @@
   "slug": "educacion-antes-que-metro",
   "title": "Racionalítico — Educación antes que Metro",
   "shortTitle": "Educación antes que Metro",
-  "subtitle": "Por qué la educación importa más que una obra de transporte y qué revela la comparación con Costa Rica.",
+  "subtitle": "Qué muestran los datos oficiales de gasto, aprendizaje, cobertura y empleo cuando se comparan Costa Rica y República Dominicana.",
   "lang": "es",
   "theme": "dark",
   "footer": "Todas las fuentes en la descripción.",
@@ -11,11 +11,12 @@
     "author": "Racionalítico",
     "number": "009",
     "status": "draft",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "created": "2026-12-26",
-    "updated": "2026-12-26",
+    "updated": "2026-12-27",
     "period": "1997–2026",
-    "description": "Investigación en borrador: educación antes que Metro, gestión educativa 1997–2026 y comparación con Costa Rica. Material sin verificar.",
+    "description": "Comparación entre Costa Rica y República Dominicana: gasto educativo, PISA 2025, cobertura, empleo, zonas francas, ITLA y el costo de la Línea 2C del Metro. Datos oficiales con límites declarados.",
+    "summary": "Gasto educativo RD 2003–2024, piso legal 4 % vs 8 % en CR, PISA 2025, cobertura, informalidad, zonas francas, ITLA, Línea 2C del Metro y tren eléctrico de CR.",
     "emission": {
       "planned": null,
       "published": null,
@@ -37,6 +38,13 @@
         "version": "0.1.0",
         "note": "Se guarda el material de investigación recibido en sesión; fuentes y cifras pendientes de verificar.",
         "slides": []
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-27",
+        "version": "0.2.0",
+        "note": "Reconstrucción con fuentes oficiales verificadas: gasto MINERD/MESCyT 2003–2024, piso legal y gasto CR, PISA 2025, cobertura, empleo, zonas francas, ITLA, Línea 2C y tren eléctrico de Costa Rica. Se retiran las cifras sin fuente primaria.",
+        "slides": []
       }
     ]
   },
@@ -47,14 +55,29 @@
       "to": 7
     },
     {
-      "name": "Balance",
+      "name": "Gasto y método",
       "from": 8,
-      "to": 10
+      "to": 13
+    },
+    {
+      "name": "Aprendizaje",
+      "from": 14,
+      "to": 18
+    },
+    {
+      "name": "Cobertura y empleo",
+      "from": 19,
+      "to": 24
+    },
+    {
+      "name": "Transporte y límites",
+      "from": 25,
+      "to": 29
     },
     {
       "name": "Cierre",
-      "from": 11,
-      "to": 13
+      "from": 30,
+      "to": 32
     }
   ],
   "sources": [
@@ -78,14 +101,14 @@
       "org": "MIT / Science",
       "title": "Study: On Twitter, false news travels faster than true stories",
       "url": "https://news.mit.edu/2018/study-twitter-false-news-travels-faster-true-stories-0308",
-      "period": "2018",
+      "period": "2006–2017",
       "cut": "8 mar 2018",
       "accessed": "1 dic 2026",
       "unit": "veces; %",
       "geography": "Global (Twitter)",
-      "formula": "126,000 historias; 3 millones de usuarios; 2006–2017",
+      "formula": "126,000 historias; 3 millones de usuarios",
       "confidence": "A",
-      "notes": "Las noticias falsas se difunden ~6 veces más rápido."
+      "notes": "Las noticias falsas se difunden ~6 veces más rápido y son 70% más probables de ser compartidas."
     },
     {
       "id": "UNESCO-DESINFORMACION-2023",
@@ -100,6 +123,371 @@
       "formula": "Encuesta Ipsos para UNESCO; más de 8,000 personas",
       "confidence": "A",
       "notes": "85% preocupado por la desinformación en línea."
+    },
+    {
+      "id": "LEY-66-97",
+      "org": "MINERD / Congreso Nacional",
+      "title": "Ley General de Educación 66-97 (art. 197)",
+      "url": "https://www.ministeriodeeducacion.gob.do/docs/marco-legal/leyes/ley-general-de-educacion-no-66-97-go-no-9951-del-10-de-abril-de-1997.pdf",
+      "period": "1997–vigente",
+      "cut": "1997",
+      "accessed": "27 dic 2026",
+      "unit": "% del PIB / % del gasto público",
+      "geography": "República Dominicana",
+      "formula": "Gasto público anual en educación ≥ 16 % del gasto público total o 4 % del PIB, el mayor; ajustado al menos por inflación",
+      "confidence": "A",
+      "notes": "Artículo 197. La fuente es el texto oficial publicado por el MINERD. El mandato legal no equivale a gasto ejecutado."
+    },
+    {
+      "id": "CR-CONSTITUCION-78",
+      "org": "Tribunal Supremo de Elecciones de Costa Rica (TSE)",
+      "title": "Constitución Política de la República de Costa Rica, art. 78",
+      "url": "https://tse.go.cr/pdf/normativa/constitucion.pdf",
+      "period": "1949–vigente",
+      "cut": "reforma 2011",
+      "accessed": "27 dic 2026",
+      "unit": "% del PIB",
+      "geography": "Costa Rica",
+      "formula": "Gasto público en educación ≥ 8 % del PIB anual, incluyendo educación superior",
+      "confidence": "A",
+      "notes": "Reformado por Ley 7676 (1997) y Ley 8954 (2011). El artículo 12 prohíbe el ejército permanente. El mandato del 8 % se incumple de forma sistemática según el PEN (ver PEN-EDUCACION-2025)."
+    },
+    {
+      "id": "MINERD-FINANCIAMIENTO-2025",
+      "org": "MINERD / SIIE — David Lapaix Ávila",
+      "title": "Informe sobre el financiamiento educativo dominicano: límites, desafíos y sostenibilidad del 4 % del PIB para MINERD y MESCyT",
+      "url": "https://siie.minerd.gob.do/storage/app/uploads/public/699/5d2/105/6995d2105e9e1160522566.pdf",
+      "period": "2003–2024",
+      "cut": "dic 2025 (datos hasta 2024)",
+      "accessed": "27 dic 2026",
+      "unit": "% del PIB; RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "Gasto consolidado MINERD + MESCyT / PIB nominal × 100. Promedio simple propio 2003–2012: 1.92 %; 2013–2024: 4.07 %",
+      "confidence": "A",
+      "notes": "Serie consolidada 2003–2024: 1.70, 1.42, 1.67, 1.64, 1.96, 2.01, 2.15, 2.09, 2.06, 2.47, 4.04, 4.01, 3.97, 3.99, 4.13, 3.96, 4.02, 4.86, 3.75, 3.92, 4.01 y 4.22. 7 de 22 años ≥4 %; 7 de 12 desde 2013; máximo previo 2.47 % (2012). 2024: MINERD RD$290,852.35M + MESCyT RD$21,883.18M = RD$312,735.53M; PIB nominal RD$7,402,888.49M; 93.0 % MINERD y 7.0 % MESCyT. El informe contiene tablas internas con diferencias leves; se usa esta serie consolidada sin mezclarla con la serie «función educación». El 4 % es mínimo, no techo; ejecución promedio 2014–2024: MINERD 97.93 % y MESCyT 98.54 % (2023 MINERD 91.8 %)."
+    },
+    {
+      "id": "PEN-EDUCACION-2025",
+      "org": "PEN / Estado de la Nación — Costa Rica",
+      "title": "Décimo Informe Estado de la Educación 2025 — Resumen",
+      "url": "https://estadonacion.or.cr/wp-content/uploads/2025/08/RESUMEN-EE-2025-WEB.pdf",
+      "period": "2017–2026",
+      "cut": "ago 2025",
+      "accessed": "27 dic 2026",
+      "unit": "% del PIB",
+      "geography": "Costa Rica",
+      "formula": "Inversión social pública en educación / PIB × 100 (métrica propia del PEN, distinta del gasto del Banco Mundial)",
+      "confidence": "A",
+      "notes": "Máximo de 7.5 % en 2017; 5.0 % en la ley de presupuesto 2025 (comparable con 5.28 % de los años 80); 4.6 % posible en el anteproyecto 2026 (rango preliminar 4.40–4.67 %); piso constitucional de 8 % incumplido de forma sistemática; en 2023 la prioridad educativa fue 4.4 % del gasto del Gobierno central; la regla fiscal contribuyó, pero el recorte fue una decisión política mayor a lo que exigía la regla."
+    },
+    {
+      "id": "WB-EDU-GDP",
+      "org": "Banco Mundial (WDI)",
+      "title": "Government expenditure on education, total (% of GDP) — SE.XPD.TOTL.GD.ZS",
+      "url": "https://api.worldbank.org/v2/country/CRI;DOM/indicator/SE.XPD.TOTL.GD.ZS?format=json&per_page=500&date=1995:2025",
+      "period": "1995–2025",
+      "cut": "2024 (CR) / 2025 (RD); actualizado 16 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "% del PIB",
+      "geography": "Costa Rica y República Dominicana",
+      "formula": "Gasto público en educación / PIB × 100 (definición WDI)",
+      "confidence": "A",
+      "notes": "CR 2024: 5.3788 %; CR 2023: 5.2505 %; RD 2024: 3.9292 %; RD 2025: 3.8611 %; RD 2023: 3.7915 %. CR 2025 sin dato. Serie distinta de la inversión social del PEN y de la serie consolidada MINERD + MESCyT."
+    },
+    {
+      "id": "WB-GDP-2025",
+      "org": "Banco Mundial (WDI)",
+      "title": "GDP (current US$) — NY.GDP.MKTP.CD",
+      "url": "https://api.worldbank.org/v2/country/CRI;DOM/indicator/NY.GDP.MKTP.CD?format=json&per_page=500&date=2024:2025",
+      "period": "2024–2025",
+      "cut": "2025; actualizado 16 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "US$ millones",
+      "geography": "Costa Rica y República Dominicana",
+      "formula": "PIB nominal en dólares corrientes",
+      "confidence": "A",
+      "notes": "2025: CR US$102,904.9M; RD US$127,407.5M. La cifra del BCRD para RD es US$127,849.2M; no se mezclan."
+    },
+    {
+      "id": "WB-GDP-PC-2025",
+      "org": "Banco Mundial (WDI)",
+      "title": "GDP per capita (current US$) — NY.GDP.PCAP.CD",
+      "url": "https://api.worldbank.org/v2/country/CRI;DOM/indicator/NY.GDP.PCAP.CD?format=json&per_page=500&date=2024:2025",
+      "period": "2024–2025",
+      "cut": "2025; actualizado 16 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "US$ por habitante",
+      "geography": "Costa Rica y República Dominicana",
+      "formula": "PIB nominal / población",
+      "confidence": "A",
+      "notes": "2025: CR US$19,970.10; RD US$11,059.21."
+    },
+    {
+      "id": "WB-GDP-PPP-2025",
+      "org": "Banco Mundial (WDI)",
+      "title": "GDP per capita, PPP (current international $) — NY.GDP.PCAP.PP.CD",
+      "url": "https://api.worldbank.org/v2/country/CRI;DOM/indicator/NY.GDP.PCAP.PP.CD?format=json&per_page=500&date=2024:2025",
+      "period": "2024–2025",
+      "cut": "2025; actualizado 16 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "US$ internacionales por habitante",
+      "geography": "Costa Rica y República Dominicana",
+      "formula": "PIB per cápita en paridad de poder adquisitivo",
+      "confidence": "A",
+      "notes": "2025: CR US$33,814.77; RD US$28,721.10."
+    },
+    {
+      "id": "WB-POP-2025",
+      "org": "Banco Mundial (WDI)",
+      "title": "Population, total — SP.POP.TOTL",
+      "url": "https://api.worldbank.org/v2/country/CRI;DOM/indicator/SP.POP.TOTL?format=json&per_page=500&date=2024:2025",
+      "period": "2024–2025",
+      "cut": "2025; actualizado 16 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "habitantes",
+      "geography": "Costa Rica y República Dominicana",
+      "formula": "Población total",
+      "confidence": "A",
+      "notes": "2025: CR 5,152,950; RD 11,520,487 (2.24 veces la población de CR)."
+    },
+    {
+      "id": "WB-PISA-RD-2025",
+      "org": "Banco Mundial",
+      "title": "República Dominicana en PISA 2025 · Brief país",
+      "url": "https://documents1.worldbank.org/curated/en/099750109142615652/pdf/IDU-57bb7fe6-80f6-4100-a9fc-13ea0d3104dc.pdf",
+      "period": "2015–2025",
+      "cut": "12 sep 2026",
+      "accessed": "27 dic 2026",
+      "unit": "puntos; %",
+      "geography": "República Dominicana",
+      "formula": "Resultados PISA 2025; porcentajes de estudiantes por debajo del nivel 2; brechas y encuestas de contexto",
+      "confidence": "A",
+      "notes": "RD: lectura 346; matemática 339; ciencias 361; resolución de problemas 379. Promedios ALC: 389, 370 y 399. Bajo nivel 2: lectura 77 % (OCDE 31 %), matemática 91 % (OCDE 35 %), ciencias 74 % (OCDE 26 %); 69 % bajo nivel 2 en las tres áreas (OCDE 20 %); 0 % en niveles 5–6 (OCDE 12 %). Cambios 2022–2025: lectura −6, matemática 0, ciencias 0 (ninguno estadísticamente significativo); 2015–2025: matemática +11, ciencias +29, lectura −12. Contexto: 64 % faltó al menos un día en las dos semanas previas (OCDE 34 %); 55 % reporta bullying (OCDE 48 %); 71 % en centros con escasez de material; brecha socioeconómica en ciencias 69 puntos. Distancia a la OCDE ≈6 años de escolaridad (~20 puntos por año)."
+    },
+    {
+      "id": "MEP-PISA-2025",
+      "org": "Ministerio de Educación Pública de Costa Rica (MEP)",
+      "title": "Resultados de PISA 2025 Costa Rica",
+      "url": "https://www.mep.go.cr/sites/default/files/2026-09/RESULTADOS%20DE%20PISA%202025%20COSTA%20RICA-08092026v2%20%281%29.pdf",
+      "period": "2009–2025",
+      "cut": "8 sep 2026",
+      "accessed": "27 dic 2026",
+      "unit": "puntos",
+      "geography": "Costa Rica",
+      "formula": "Puntajes promedio PISA 2025 y serie de ciencias 2009–2025",
+      "confidence": "A",
+      "notes": "CR 2025: lectura 416 (+1), matemática 387 (+3), ciencias 424 (+13). Promedios OCDE 2025: 461, 463 y 482; brechas CR-OCDE: 45, 76 y 58 puntos. Serie de ciencias: 2009* 430; 2012 429; 2015 420; 2018 416; 2022 411; 2025 424. *2009 con cambio de marco, no estrictamente comparable. OCDE cayó 5 puntos en ciencias 2022–2025."
+    },
+    {
+      "id": "MEP-PISA-NEWS-2025",
+      "org": "Ministerio de Educación Pública de Costa Rica (MEP)",
+      "title": "Costa Rica desafía la crisis global: sube 13 puntos en Ciencias en PISA 2025",
+      "url": "https://mep.go.cr/noticias/historico-costa-rica-desafia-crisis-global-sube-13-puntos-ciencias-pisa-2025-se-ubica",
+      "period": "2022–2025",
+      "cut": "8 sep 2026",
+      "accessed": "27 dic 2026",
+      "unit": "países; puntos",
+      "geography": "Costa Rica / OCDE",
+      "formula": "Comunicado oficial del MEP con lectura de resultados PISA 2025",
+      "confidence": "A",
+      "notes": "Según el MEP, Costa Rica es uno de los tres países de la OCDE con datos comparables sin retrocesos en las tres áreas; 28 de 38 países de la OCDE cayeron en lectura y 22 en matemática; CR cayó en lectura 1 punto y subió 3 en matemática y 13 en ciencias."
+    },
+    {
+      "id": "WB-LITERACY-2025",
+      "org": "Banco Mundial (WDI)",
+      "title": "Literacy rate, adult total (% of people ages 15 and above) — SE.ADT.LITR.ZS",
+      "url": "https://api.worldbank.org/v2/country/CRI;DOM/indicator/SE.ADT.LITR.ZS?format=json&per_page=500&date=2024:2025",
+      "period": "2024–2025",
+      "cut": "2025; actualizado 16 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "%",
+      "geography": "Costa Rica y República Dominicana",
+      "formula": "Población de 15 años o más que sabe leer y escribir / población total × 100",
+      "confidence": "A",
+      "notes": "2025: CR 98.04 %; RD 94.35 %. RD 2024: 94.03 %."
+    },
+    {
+      "id": "WB-ENROLL-SEC-2024",
+      "org": "Banco Mundial (WDI)",
+      "title": "School enrollment, secondary (% gross) — SE.SEC.ENRR",
+      "url": "https://api.worldbank.org/v2/country/CRI;DOM/indicator/SE.SEC.ENRR?format=json&per_page=500&date=2024:2025",
+      "period": "2024–2025",
+      "cut": "2024 (CR) / 2025 (RD); actualizado 16 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "% de matrícula bruta",
+      "geography": "Costa Rica y República Dominicana",
+      "formula": "Matrícula total en secundaria / población en edad oficial de secundaria × 100 (bruta; puede superar 100 %)",
+      "confidence": "A",
+      "notes": "CR 2024: 121.81 % (2025 sin dato). RD 2024: 76.36 %; RD 2025: 76.43 %. Es matrícula bruta, no tasa neta ni asistencia."
+    },
+    {
+      "id": "BCRD-EMPLEO-2026",
+      "org": "Banco Central de la República Dominicana (BCRD)",
+      "title": "BCRD informa que el total de ocupados alcanzó 5,271,005 en abril-junio de 2026",
+      "url": "https://www.bancentral.gov.do/a/d/6666-bcrd-informa-que-el-total-de-ocupados-alcanzo-5271005-en-abriljunio-del-2026-para-una-expansion-de-147456-nuevos-ocupados-netos",
+      "period": "T2 2026; 2014–2026",
+      "cut": "jun 2026",
+      "accessed": "27 dic 2026",
+      "unit": "% ; personas",
+      "geography": "República Dominicana",
+      "formula": "Encuesta Nacional Continua de Fuerza de Trabajo (ENCFT), trimestre abril–junio 2026",
+      "confidence": "A",
+      "notes": "Ocupados 5,271,005; empleo neto +147,456; desempleo abierto 5.3 %; informalidad 53.8 %. Promedio histórico de informalidad 56.7 % desde 2014."
+    },
+    {
+      "id": "INEC-EMPLEO-T3-2026",
+      "org": "Instituto Nacional de Estadística y Censos de Costa Rica (INEC)",
+      "title": "Encuesta Continua de Empleo, III trimestre 2026",
+      "url": "https://sistemas.inec.cr/nada5.4/index.php/catalog/384/download/7399",
+      "period": "T3 2026",
+      "cut": "sep 2026",
+      "accessed": "27 dic 2026",
+      "unit": "% ; personas",
+      "geography": "Costa Rica",
+      "formula": "Encuesta Continua de Empleo (ECE), tercer trimestre 2026",
+      "confidence": "A",
+      "notes": "Informalidad 36.7 % (811,000 personas); desempleo abierto 6.5 % (155,000); participación 54.9 %; subempleo 3.3 %. Trimestre distinto al de RD (T2 2026)."
+    },
+    {
+      "id": "PROCOMER-ZF-2025",
+      "org": "PROCOMER — Costa Rica",
+      "title": "Zona franca: inversión que transforma a Costa Rica. Balance 2021–2025",
+      "url": "https://procomer.com/wp-content/uploads/2026/12/Zona_Franca_Inversion_que_transforma_a_Costa_Rica_2021-2025.pdf",
+      "period": "2021–2025",
+      "cut": "2025; publicado 2 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "empresas; empleos; US$ millones; %",
+      "geography": "Costa Rica",
+      "formula": "Registro y encuesta del régimen de zona franca; datos 2025 preliminares",
+      "confidence": "A",
+      "notes": "2025: 669 empresas; 441 de servicios (66 %); 172 industriales; 56 agroindustriales. Empleo directo 198,619: servicios 117,032 (59 %) y bienes 81,587. Con empleo indirecto 267,781. 121 empresas fuera del Gran Área Metropolitana (18 %). Exportaciones de bienes US$22,731M = 68 % de las exportaciones de bienes; precisión y dispositivos médicos 70 % de las exportaciones de bienes. Cifras preliminares."
+    },
+    {
+      "id": "CNZFE-2025",
+      "org": "Consejo Nacional de Zonas Francas de Exportación (CNZFE)",
+      "title": "Informe Estadístico 2025",
+      "url": "https://cnzfe.gob.do/wp-content/uploads/2025/04/INFORME-ESTADISTICO-2025-DIGITAL-1_compressed-1.pdf",
+      "period": "2025",
+      "cut": "2025; publicado 11 jun 2026",
+      "accessed": "27 dic 2026",
+      "unit": "empresas; empleos; US$ millones; %",
+      "geography": "República Dominicana",
+      "formula": "Registro de empresas de zona franca y reportes de empleo y exportaciones",
+      "confidence": "A",
+      "notes": "2025: 98 parques; 858 empresas; 200,237 empleos directos; 53 % mujeres; exportaciones US$8,548.6M (preliminares); 1,607 productos y 148 países. Empleo por subsector: tabaco 38,622 (19.3 %); call centers/BPO 37,218 (18.6 %, 114 empresas); textiles 34,321 (17.1 %); médicos/farma 33,454 (16.7 %); eléctrico/electrónica 10,216; servicios 8,749; calzado 5,782; plásticos 5,544; otros 26,231. Los cuatro mayores suman 143,615 (71.7 %)."
+    },
+    {
+      "id": "ITLA-642-2026",
+      "org": "Instituto Tecnológico de Las Américas (ITLA)",
+      "title": "Presidente Abinader encabeza vigésima graduación ordinaria del ITLA, con cifra récord de 642 nuevos profesionales tecnológicos",
+      "url": "https://itla.edu.do/presidente-abinader-encabeza-vigesima-graduacion-ordinaria-del-itla-la-mas-grande-en-la-historia-de-la-institucion-con-cifra-record-de-642-nuevos-profesionales-tecnologicos/",
+      "period": "acumulado a jun 2026",
+      "cut": "9 jun 2026",
+      "accessed": "27 dic 2026",
+      "unit": "personas",
+      "geography": "República Dominicana",
+      "formula": "Comunicado institucional; graduados acumulados de educación superior",
+      "confidence": "A",
+      "notes": "Reporta «más de 7,161 profesionales» graduados de educación superior, incluida la promoción de 642 de junio de 2026; más de 136,000 participantes en educación continua. La cifra acumulada no es una serie oficial descargable."
+    },
+    {
+      "id": "ITLA-595-2026",
+      "org": "Instituto Tecnológico de Las Américas (ITLA)",
+      "title": "ITLA gradúa a 595 nuevos profesionales y refuerza su apuesta por la educación tecnológica",
+      "url": "https://itla.edu.do/itla-gradua-a-595-nuevos-profesionales-y-refuerza-su-apuesta-por-la-educacion-tecnologica/",
+      "period": "oct 2026",
+      "cut": "23 oct 2026",
+      "accessed": "27 dic 2026",
+      "unit": "personas",
+      "geography": "República Dominicana",
+      "formula": "Comunicado institucional de la XXI graduación ordinaria",
+      "confidence": "A",
+      "notes": "595 graduados en la XXI graduación ordinaria. Afirma más de 90 % de empleabilidad de egresados, sin metodología pública en el comunicado. Suma propia con el acumulado de junio: más de 7,756."
+    },
+    {
+      "id": "PRESIDENCIA-L2C-2026",
+      "org": "Presidencia de la República Dominicana",
+      "title": "Presidente Abinader pone en marcha Línea 2C del Metro de Santo Domingo",
+      "url": "https://presidencia.gob.do/noticias/presidente-abinader-pone-en-marcha-linea-2c-del-metro-de-santo-domingo",
+      "period": "feb 2026",
+      "cut": "24 feb 2026",
+      "accessed": "27 dic 2026",
+      "unit": "km; estaciones; pasajeros/día; %",
+      "geography": "Santo Domingo, República Dominicana",
+      "formula": "Datos oficiales de inauguración y capacidad; no miden demanda efectivamente transportada",
+      "confidence": "A",
+      "notes": "Línea 2C: 7.3 km María Montez–Pablo Adón Guzmán; 5 estaciones; 6.5 km de vía marginal; 940 m de túnel; más de 1 millón de habitantes y 14 comunidades; capacidad 15,000 pasajeros/hora/dirección = 150,000/día. Operación gratuita del 25 feb hasta Semana Santa. Estimaciones oficiales: hasta 2 horas ahorradas al día y hasta 60 % menos gasto en transporte. El Metro existente mueve 400,000 usuarios/día."
+    },
+    {
+      "id": "PRESIDENCIA-5ANOS-2026",
+      "org": "Presidencia de la República Dominicana",
+      "title": "5 años de gestión del Presidente Abinader: provincia Santo Domingo se llevó el pastel más grande en descentralización de la inversión pública",
+      "url": "https://presidencia.gob.do/noticias/5-anos-de-gestion-del-presidente-abinader-provincia-santo-domingo-se-llevo-el-pastel-mas",
+      "period": "2020–2026",
+      "cut": "2026",
+      "accessed": "27 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "Monto de inversión pública declarado para la Línea 2C",
+      "confidence": "A",
+      "notes": "La Línea 2C del Metro de Santo Domingo se ejecutó con una inversión de RD$29,850 millones, según la Presidencia."
+    },
+    {
+      "id": "OPRET-100M-2023",
+      "org": "Oficina para el Reordenamiento del Transporte (OPRET)",
+      "title": "OPRET celebra sus 100 millones de viajeros anuales en el Metro de Santo Domingo",
+      "url": "https://mt.opret.gob.do/Noticias/NoticiaDetalle?Id_Noticia=2225",
+      "period": "2023",
+      "cut": "11 dic 2023",
+      "accessed": "27 dic 2026",
+      "unit": "pasajeros/año",
+      "geography": "Santo Domingo, República Dominicana",
+      "formula": "Viajeros anuales reportados por OPRET; proyección 2023",
+      "confidence": "A",
+      "notes": "El Metro superó 100 millones de pasajeros anuales el 11 dic 2023; proyección de 108 millones para 2023. La Presidencia reporta 400,000 usuarios/día en 2026."
+    },
+    {
+      "id": "INCOFER-PMO-2026",
+      "org": "Instituto Costarricense de Ferrocarriles (INCOFER)",
+      "title": "INCOFER publica cartel para contratación de la PMO del Proyecto Tren Eléctrico de Pasajeros del GAM",
+      "url": "https://www.incofer.go.cr/incofer-publica-cartel-para-contratacion-de-la-pmo-del-proyecto-tren-electrico-de-pasajeros-del-gam/",
+      "period": "2026",
+      "cut": "10 nov 2026",
+      "accessed": "27 dic 2026",
+      "unit": "fecha; meses; líneas",
+      "geography": "Gran Área Metropolitana, Costa Rica",
+      "formula": "Cartel publicado para la contratación de la Oficina de Gestión de Proyectos (PMO) del proyecto",
+      "confidence": "A",
+      "notes": "Cartel publicado el 10 nov 2026 para líneas 1 y 2 (diseño, construcción, equipos y puesta en marcha); plazo de ofertas de dos meses. Artículo publicado el 16 nov 2026. No hay obra iniciada ni fecha de operación en la fuente."
+    },
+    {
+      "id": "MATERIAL-009-2026",
+      "org": "Racionalítico / Material de investigación",
+      "title": "Material interno 009: dossier inicial y decisiones de verificación",
+      "url": "",
+      "period": "2026",
+      "cut": "27 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "—",
+      "geography": "—",
+      "formula": "Documento de trabajo interno; no es una fuente estadística",
+      "confidence": "B",
+      "format": "print",
+      "notes": "Registra las afirmaciones del dossier recibido el 26 dic 2026 que no entraron al deck por falta de fuente primaria, perímetro incomparable o cifra en conflicto: gasto RD 2025–2026, EF English, salarios y costo de vida, Amazon Costa Rica, deuda CR-RD como comparación directa, días de clase perdidos, monorriel de Santiago e intereses vs gasto educativo 2025."
+    },
+    {
+      "id": "WB-MILITARY-2025",
+      "org": "Banco Mundial (WDI) / SIPRI",
+      "title": "Military expenditure (% of GDP) — MS.MIL.XPND.GD.ZS",
+      "url": "https://api.worldbank.org/v2/country/CRI;DOM/indicator/MS.MIL.XPND.GD.ZS?format=json&per_page=500&date=2023:2025",
+      "period": "2023–2025",
+      "cut": "2025; actualizado 16 dic 2026",
+      "accessed": "27 dic 2026",
+      "unit": "% del PIB",
+      "geography": "Costa Rica y República Dominicana",
+      "formula": "Gasto militar / PIB × 100 (datos SIPRI vía Banco Mundial)",
+      "confidence": "A",
+      "notes": "2025: CR 0 %; RD 0.8023 %. RD 2024: 0.8143 %; 2023: 0.7857 %. Costa Rica abolió el ejército en 1948 (Constitución, art. 12)."
     }
   ],
   "slides": [
@@ -108,17 +496,17 @@
       "title": "Portada",
       "type": "cover",
       "act": "Apertura",
-      "objective": "Presentar el tema, el período y el marco del deck.",
+      "objective": "Presentar la comparación entre Costa Rica y República Dominicana en gasto, aprendizaje, cobertura y prioridades de inversión.",
       "duration": 40,
-      "data": "Comparación 2020–2026.",
+      "data": "Comparación 1997–2026 con datos oficiales; PISA 2025, gasto educativo, empleo, zonas francas y Metro.",
       "visual": "Portada tipográfica con regla roja.",
       "animation": "Entrada escalonada del titular, período y regla.",
       "source": [],
       "footnote": "",
-      "notes": "Abrir con la pregunta: ¿por qué elegir educación antes que un Metro? Comparar con Costa Rica sin caricaturas.",
+      "notes": "Abrir con la pregunta: ¿qué revela comparar la educación con Costa Rica antes de discutir el Metro? Sin caricaturas ni monocausalidad.",
       "copy": {
         "headline": "EDUCACIÓN\n**ANTES QUE METRO**",
-        "sub": "REPÚBLICA DOMINICANA · 1997–2026"
+        "sub": "REPÚBLICA DOMINICANA · COSTA RICA · 1997–2026"
       }
     },
     {
@@ -293,84 +681,1151 @@
     },
     {
       "key": "3",
-      "title": "Base",
-      "type": "statement",
-      "act": "Base",
-      "objective": "Primera evidencia: el punto de partida verificable.",
-      "duration": 60,
-      "copy": {
-        "lines": [
-          "El punto",
-          "de partida."
-        ]
-      },
-      "data": "Completar con la cifra base y su período.",
-      "visual": "Statement. Si hay serie, cambiar a metrics, table o line.",
+      "title": "Dos países, dos tamaños",
+      "type": "metrics",
+      "act": "Gasto y método",
+      "objective": "Fijar el punto de partida demográfico y económico antes de comparar gasto educativo.",
+      "duration": 45,
+      "data": "Población 2025: CR 5,152,950; RD 11,520,487. PIB nominal: CR US$102,904.9M; RD US$127,407.5M. PIB per cápita: CR US$19,970.10; RD US$11,059.21. PIB per cápita PPA: CR US$33,814.77; RD US$28,721.10.",
+      "visual": "Cuatro métricas de contexto demográfico y económico.",
       "animation": "Entrada estándar.",
-      "source": [],
-      "footnote": "Completar la fuente en FUENTES.md.",
-      "notes": "Lámina de trabajo: sustituir por la primera evidencia real."
+      "source": [
+        "WB-POP-2025",
+        "WB-GDP-2025",
+        "WB-GDP-PC-2025",
+        "WB-GDP-PPP-2025"
+      ],
+      "footnote": "Banco Mundial, WDI 2025 (actualizado 16 dic 2026).",
+      "notes": "No usar el PIB total para afirmar que RD es más rico: el tamaño poblacional explica el volumen. La PPA reduce la brecha de ingreso, no la elimina.",
+      "copy": {
+        "title": "Dos países, dos tamaños",
+        "sub": "Población, PIB nominal y PIB por habitante en 2025, según el Banco Mundial. RD es más grande en volumen; CR es más rico por habitante.",
+        "items": [
+          {
+            "label": "Población 2025",
+            "value": "2.24",
+            "unit": "×",
+            "sub": "RD 11.52 M vs CR 5.15 M",
+            "accent": true
+          },
+          {
+            "label": "PIB nominal",
+            "value": "127,407",
+            "unit": "US$M",
+            "sub": "RD 2025 · CR US$102,905M"
+          },
+          {
+            "label": "PIB per cápita",
+            "value": "19,970",
+            "unit": "US$",
+            "sub": "CR 2025 · RD US$11,059"
+          },
+          {
+            "label": "PIB per cápita PPA",
+            "value": "33,815",
+            "unit": "US$ int.",
+            "sub": "CR 2025 · RD US$28,721"
+          }
+        ]
+      }
     },
     {
       "key": "4",
-      "title": "Quiebre",
-      "type": "statement",
-      "act": "Quiebre",
-      "objective": "Mostrar qué cambió y cuándo.",
-      "duration": 60,
+      "title": "El gasto educativo dominicano rozó el 4 % desde 2013",
+      "type": "line",
+      "act": "Gasto y método",
+      "objective": "Mostrar la serie consolidada MINERD + MESCyT y distinguir el piso legal del gasto ejecutado.",
+      "duration": 65,
+      "data": "Gasto consolidado MINERD + MESCyT: 1.70 % (2003), 2.47 % (2012), 4.04 % (2013), 4.86 % (2020), 3.75 % (2021), 4.22 % (2024). Promedio simple 2003–2012: 1.92 %; 2013–2024: 4.07 %.",
+      "visual": "Línea de 22 años con umbral punteado en 4 % y pico de 2020 resaltado.",
+      "animation": "Trazo de la línea y pulso en el punto final.",
+      "source": [
+        "MINERD-FINANCIAMIENTO-2025",
+        "LEY-66-97"
+      ],
+      "footnote": "MINERD + MESCyT / PIB, 2003–2024. Promedio propio: 1.92 % y 4.07 %.",
+      "notes": "El salto de 2012 a 2013 coincide con la entrada en vigor del piso del 4 %. El pico de 2020 (4.86 %) es atípico por la caída del PIB nominal y el gasto de emergencia; en 2021 cayó a 3.75 %. No mezclar con la serie «función educación» del MINERD.",
       "copy": {
-        "lines": [
-          "Lo que",
-          "**cambió.**"
-        ]
-      },
-      "data": "Completar con el hito, la fecha y la cifra.",
-      "visual": "Statement o timeline.",
-      "animation": "Entrada estándar.",
-      "source": [],
-      "footnote": "Completar la fuente en FUENTES.md.",
-      "notes": "Lámina de trabajo."
+        "title": "El gasto educativo dominicano rozó el 4 % desde 2013",
+        "sub": "Gasto consolidado MINERD y MESCyT como porcentaje del PIB, 2003–2024. El piso legal de 4 % se alcanzó de forma sostenida desde 2013.",
+        "unit": "%",
+        "min": 1,
+        "max": 5.2,
+        "labels": [
+          "2003",
+          "2004",
+          "2005",
+          "2006",
+          "2007",
+          "2008",
+          "2009",
+          "2010",
+          "2011",
+          "2012",
+          "2013",
+          "2014",
+          "2015",
+          "2016",
+          "2017",
+          "2018",
+          "2019",
+          "2020",
+          "2021",
+          "2022",
+          "2023",
+          "2024"
+        ],
+        "series": [
+          {
+            "label": "MINERD + MESCyT",
+            "values": [
+              1.7,
+              1.42,
+              1.67,
+              1.64,
+              1.96,
+              2.01,
+              2.15,
+              2.09,
+              2.06,
+              2.47,
+              4.04,
+              4.01,
+              3.97,
+              3.99,
+              4.13,
+              3.96,
+              4.02,
+              4.86,
+              3.75,
+              3.92,
+              4.01,
+              4.22
+            ],
+            "tone": "text",
+            "showValues": false
+          }
+        ],
+        "threshold": {
+          "value": 4,
+          "label": "Piso legal 4 %"
+        },
+        "callouts": [
+          {
+            "series": 0,
+            "index": 9,
+            "value": "2.47 %",
+            "label": "máximo previo a 2013",
+            "dx": -16,
+            "dy": -22
+          },
+          {
+            "series": 0,
+            "index": 17,
+            "value": "4.86 %",
+            "label": "pico 2020",
+            "dx": 10,
+            "dy": -24
+          },
+          {
+            "series": 0,
+            "index": 21,
+            "value": "4.22 %",
+            "label": "2024",
+            "dx": -10,
+            "dy": -28
+          }
+        ],
+        "pulse": true
+      }
     },
     {
       "key": "5",
-      "title": "Costo",
-      "type": "statement",
-      "act": "Costo",
-      "objective": "Traducir el quiebre a costo verificable.",
-      "duration": 60,
+      "title": "El 4 % es piso, no techo",
+      "type": "panel",
+      "act": "Gasto y método",
+      "objective": "Separa el mandato legal del resultado: el 4 % es mínimo y el promedio reciente apenas lo supera.",
+      "duration": 50,
+      "data": "Piso legal 4 % del PIB (Ley 66-97, art. 197); 2024 ejecutado 4.22 % (RD$312,735.53M / PIB RD$7,402,888.49M); promedio simple 2013–2024 4.07 %; 7 de 12 años ≥4 %; 7 de 22 años en total.",
+      "visual": "Panel de acento con dos líneas y tres métricas de cumplimiento.",
+      "animation": "Entrada escalonada de líneas y métricas.",
+      "source": [
+        "LEY-66-97",
+        "MINERD-FINANCIAMIENTO-2025"
+      ],
+      "footnote": "Ley 66-97, art. 197. 2024: RD$312,735.53M / PIB RD$7,402,888.49M.",
+      "notes": "El piso legal no es una meta de calidad ni un techo. La discusión pública suele citar «4 % del PIB» como si fuera una asignación ideal; en realidad es el mínimo que la ley exige. Además, 15 de 22 años de la serie quedaron por debajo del 4 %.",
       "copy": {
         "lines": [
-          "Lo que",
-          "**cuesta.**"
+          {
+            "text": "El 4 % es el mínimo legal.",
+            "tone": "paper"
+          },
+          {
+            "text": "No el techo ni la meta cumplida.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "4 %",
+            "label": "piso legal del PIB · Ley 66-97"
+          },
+          {
+            "value": "4.22 %",
+            "label": "gasto consolidado 2024 · MINERD + MESCyT"
+          },
+          {
+            "value": "7 de 12",
+            "label": "años ≥4 % desde 2013 · 7 de 22 en total"
+          }
         ]
-      },
-      "data": "Completar con la cifra, unidad y período.",
-      "visual": "Metrics, hbars o table.",
-      "animation": "Entrada estándar.",
-      "source": [],
-      "footnote": "Completar la fuente en FUENTES.md.",
-      "notes": "Lámina de trabajo."
+      }
     },
     {
       "key": "6",
-      "title": "Prescripción",
-      "type": "statement",
-      "act": "Prescripción",
-      "objective": "Cerrar con la decisión o la pregunta que debe quedar.",
+      "title": "Costa Rica también incumple su piso",
+      "type": "panel",
+      "act": "Gasto y método",
+      "objective": "Mostrar que Costa Rica gasta más pero tampoco cumple su mandato constitucional del 8 %.",
+      "duration": 50,
+      "data": "Inversión social pública en educación de Costa Rica: 7.5 % del PIB en 2017; 5.0 % en ley de presupuesto 2025; 4.6 % posible en anteproyecto 2026. Piso constitucional 8 %.",
+      "visual": "Panel de acento con dos líneas y tres métricas de la caída costarricense.",
+      "animation": "Entrada escalonada de líneas y métricas.",
+      "source": [
+        "CR-CONSTITUCION-78",
+        "PEN-EDUCACION-2025"
+      ],
+      "footnote": "Constitución CR, art. 78; PEN, Décimo Informe 2025 (anteproyecto 2026 preliminar).",
+      "notes": "La métrica del PEN es «inversión social pública en educación» y no es idéntica al gasto del Banco Mundial ni a la serie dominicana. Sirve para mostrar la trayectoria política costarricense y que el incumplimiento no es exclusivo de RD.",
+      "copy": {
+        "title": "Costa Rica también incumple su piso",
+        "sub": "El piso constitucional es 8 % del PIB. La inversión social pública en educación cayó de 7.5 % en 2017 a 5.0 % en la ley de 2025.",
+        "lines": [
+          {
+            "text": "El piso costarricense es 8 %.",
+            "tone": "paper"
+          },
+          {
+            "text": "La tendencia reciente es a la baja.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "7.5 %",
+            "label": "inversión social en educación · 2017"
+          },
+          {
+            "value": "5.0 %",
+            "label": "ley de presupuesto 2025"
+          },
+          {
+            "value": "4.6 %",
+            "label": "posible en anteproyecto 2026 · preliminar"
+          }
+        ]
+      }
+    },
+    {
+      "key": "7",
+      "title": "Costa Rica gasta más y su piso es el doble",
+      "type": "hbars",
+      "act": "Gasto y método",
+      "objective": "Comparar el gasto educativo reciente con la misma definición del Banco Mundial y aclarar el piso legal de cada país.",
       "duration": 45,
+      "data": "Gasto público en educación (% PIB, Banco Mundial): CR 5.38 % (2024); RD 3.93 % (2024); RD 3.86 % (2025). CR 2025 sin dato. Pisos legales: CR 8 %, RD 4 %.",
+      "visual": "Tres barras horizontales con la brecha 2024 y el dato más reciente de RD.",
+      "animation": "Entrada secuencial de las barras.",
+      "source": [
+        "WB-EDU-GDP",
+        "CR-CONSTITUCION-78",
+        "LEY-66-97",
+        "MATERIAL-009-2026"
+      ],
+      "footnote": "Banco Mundial, WDI, SE.XPD.TOTL.GD.ZS. CR 2025 sin dato.",
+      "notes": "La barra compara la misma serie para el último año común (2024). El piso legal se menciona en el subtítulo y el pie, no se dibuja como barra porque es un mandato, no gasto ejecutado.",
+      "copy": {
+        "title": "Costa Rica gasta más y su piso es el doble",
+        "sub": "Gasto público en educación como porcentaje del PIB, 2024. Costa Rica está por encima de RD, pero su mandato legal es el doble.",
+        "max": 6,
+        "header": true,
+        "labelLabel": "País y año",
+        "valueLabel": "% del PIB",
+        "bars": [
+          {
+            "label": "Costa Rica",
+            "value": 5.38,
+            "display": "5.38 %",
+            "sub": "2024 · piso legal 8 %",
+            "accent": true
+          },
+          {
+            "label": "República Dominicana",
+            "value": 3.93,
+            "display": "3.93 %",
+            "sub": "2024 · piso legal 4 %"
+          },
+          {
+            "label": "República Dominicana",
+            "value": 3.86,
+            "display": "3.86 %",
+            "sub": "2025 · CR sin dato"
+          }
+        ]
+      }
+    },
+    {
+      "key": "8",
+      "title": "Cuatro cifras que no miden lo mismo",
+      "type": "table",
+      "act": "Gasto y método",
+      "objective": "Evitar mezclar perímetros: gasto del Banco Mundial, inversión social del PEN, serie consolidada MINERD-MESCyT y pisos legales.",
+      "duration": 60,
+      "data": "Banco Mundial 2024: CR 5.38 % / RD 3.93 %. PEN CR 2025: 5.0 % (2017: 7.5 %). MINERD-MESCyT RD 2024: 4.22 % (promedio 2013–2024: 4.07 %). Pisos legales: CR 8 %, RD 4 %.",
+      "visual": "Tabla de cuatro filas que separa definiciones, perímetros y años.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "WB-EDU-GDP",
+        "PEN-EDUCACION-2025",
+        "MINERD-FINANCIAMIENTO-2025",
+        "CR-CONSTITUCION-78",
+        "LEY-66-97",
+        "MATERIAL-009-2026"
+      ],
+      "footnote": "Series distintas; no se suman ni comparan directamente. Ver notas de cada fuente.",
+      "notes": "Esta lámina es el escudo metodológico del bloque de gasto. Si alguien cita «Costa Rica gasta 5 % y RD 4 %», aclarar que son series distintas y que los pisos legales tampoco son comparables sin leer cada constitución o ley.",
+      "copy": {
+        "title": "Cuatro cifras que no miden lo mismo",
+        "sub": "Gasto del Banco Mundial, inversión social del PEN, serie consolidada MINERD-MESCyT y pisos legales miden cosas distintas. No se mezclan.",
+        "columns": [
+          "Serie",
+          "Qué mide",
+          "Costa Rica",
+          "República Dominicana"
+        ],
+        "rows": [
+          [
+            "Banco Mundial (2024)",
+            "Gasto público en educación / PIB",
+            "5.38 %",
+            "3.93 %"
+          ],
+          [
+            "PEN Estado de la Educación (2025)",
+            "Inversión social pública en educación / PIB",
+            "5.0 % · 7.5 % en 2017",
+            "No comparable"
+          ],
+          {
+            "cells": [
+              "MINERD + MESCyT (2024)",
+              "Gasto consolidado ejecutado / PIB",
+              "No comparable",
+              "4.22 % · promedio 2013–2024: 4.07 %"
+            ],
+            "highlight": true
+          },
+          [
+            "Piso legal",
+            "Mandato constitucional o legal, no gasto",
+            "8 % del PIB",
+            "4 % del PIB o 16 % del gasto público"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "9",
+      "title": "Costa Rica supera a República Dominicana en PISA",
+      "type": "table",
+      "act": "Aprendizaje",
+      "objective": "Comparar los puntajes PISA 2025 de ambos países con la OCDE y el promedio regional.",
+      "duration": 55,
+      "data": "PISA 2025: CR lectura 416, matemática 387, ciencias 424. RD lectura 346, matemática 339, ciencias 361; resolución de problemas 379. OCDE 461, 463, 482. ALC 389, 370, 399.",
+      "visual": "Tabla comparativa de cuatro filas y tres áreas.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "MEP-PISA-2025",
+        "WB-PISA-RD-2025",
+        "MEP-PISA-NEWS-2025"
+      ],
+      "footnote": "PISA 2025, 15 años. RD: resolución de problemas 379; ALC según Banco Mundial.",
+      "notes": "No presentar PISA como una medida completa de la educación: mide un conjunto de competencias en estudiantes de 15 años. Sí permite comparar resultados entre países con un instrumento común.",
+      "copy": {
+        "title": "Costa Rica supera a República Dominicana en PISA",
+        "sub": "Puntaje promedio de estudiantes de 15 años en PISA 2025. RD rindió además resolución de problemas con 379 puntos.",
+        "columns": [
+          "País o región",
+          "Lectura",
+          "Matemática",
+          "Ciencias"
+        ],
+        "rows": [
+          [
+            "Costa Rica",
+            "416",
+            "387",
+            "424"
+          ],
+          {
+            "cells": [
+              "República Dominicana",
+              "346",
+              "339",
+              "361"
+            ],
+            "highlight": true
+          },
+          [
+            "OCDE",
+            "461",
+            "463",
+            "482"
+          ],
+          [
+            "América Latina y el Caribe",
+            "389",
+            "370",
+            "399"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "d",
+      "title": "Casi 7 de cada 10 en RD no alcanzan el nivel 2",
+      "type": "metrics",
+      "act": "Aprendizaje",
+      "objective": "Mostrar la magnitud de la brecha de aprendizaje en RD y compararla con la OCDE.",
+      "duration": 50,
+      "data": "RD bajo nivel 2 en PISA 2025: lectura 77 % (OCDE 31 %); matemática 91 % (OCDE 35 %); ciencias 74 % (OCDE 26 %); 69 % en las tres áreas (OCDE 20 %). 0 % en niveles 5–6 (OCDE 12 %).",
+      "visual": "Cuatro métricas de porcentaje con comparación OCDE.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "WB-PISA-RD-2025"
+      ],
+      "footnote": "Banco Mundial, brief país RD en PISA 2025. Nivel 2 = competencia mínima.",
+      "notes": "La comparación con OCDE no es una excusa: es el parámetro internacional del propio PISA. El dato de 91 % en matemática es el más crítico del bloque.",
+      "copy": {
+        "title": "Casi 7 de cada 10 en RD no alcanzan el nivel 2",
+        "sub": "Porcentaje de estudiantes de RD bajo el nivel 2 en PISA 2025. La OCDE registra 31 % en lectura, 35 % en matemática y 26 % en ciencias.",
+        "items": [
+          {
+            "label": "Lectura",
+            "value": "77",
+            "unit": "%",
+            "sub": "bajo nivel 2 · OCDE 31 %"
+          },
+          {
+            "label": "Matemática",
+            "value": "91",
+            "unit": "%",
+            "sub": "bajo nivel 2 · OCDE 35 %",
+            "accent": true
+          },
+          {
+            "label": "Ciencias",
+            "value": "74",
+            "unit": "%",
+            "sub": "bajo nivel 2 · OCDE 26 %"
+          },
+          {
+            "label": "En las tres áreas",
+            "value": "69",
+            "unit": "%",
+            "sub": "bajo nivel 2 · OCDE 20 %"
+          }
+        ]
+      }
+    },
+    {
+      "key": "e",
+      "title": "Costa Rica recuperó 13 puntos en ciencias",
+      "type": "line",
+      "act": "Aprendizaje",
+      "objective": "Mostrar la serie de ciencias de Costa Rica y contrastarla con la caída promedio de la OCDE.",
+      "duration": 55,
+      "data": "CR ciencias: 430 (2009*), 429 (2012), 420 (2015), 416 (2018), 411 (2022), 424 (2025). +13 pts 2022–2025. OCDE 2025: 482, −5 pts frente a 2022.",
+      "visual": "Línea de ciencias 2009–2025 con mínimo 2022 y rebote 2025.",
+      "animation": "Trazo de la línea y pulso en el punto final.",
+      "source": [
+        "MEP-PISA-2025",
+        "MEP-PISA-NEWS-2025"
+      ],
+      "footnote": "PISA ciencias, CR. *2009 con cambio de marco, no estrictamente comparable.",
+      "notes": "El rebote es real pero no cierra la brecha: CR sigue 58 puntos debajo de la OCDE en ciencias. El contexto regional importa: la OCDE también cayó en ciencias y lectura.",
+      "copy": {
+        "title": "Costa Rica recuperó 13 puntos en ciencias",
+        "sub": "Puntaje de Costa Rica en ciencias, 2009–2025. Subió 13 puntos entre 2022 y 2025; la OCDE cayó 5 puntos en el mismo período.",
+        "unit": "pts",
+        "min": 390,
+        "max": 450,
+        "labels": [
+          "2009*",
+          "2012",
+          "2015",
+          "2018",
+          "2022",
+          "2025"
+        ],
+        "series": [
+          {
+            "label": "Costa Rica",
+            "values": [
+              430,
+              429,
+              420,
+              416,
+              411,
+              424
+            ],
+            "tone": "text",
+            "showValues": false
+          }
+        ],
+        "callouts": [
+          {
+            "series": 0,
+            "index": 4,
+            "value": "411",
+            "label": "mínimo 2022",
+            "dx": 0,
+            "dy": 28
+          },
+          {
+            "series": 0,
+            "index": 5,
+            "value": "424",
+            "label": "2025 · +13",
+            "dx": -8,
+            "dy": -24
+          }
+        ],
+        "pulse": true
+      }
+    },
+    {
+      "key": "x",
+      "title": "La brecha con la OCDE se mide en años",
+      "type": "metrics",
+      "act": "Aprendizaje",
+      "objective": "Traducir la distancia de puntajes a una magnitud comprensible sin exagerar su precisión.",
+      "duration": 45,
+      "data": "RD ≈6 años de escolaridad debajo de la OCDE (~20 pts/año). CR bajo OCDE: matemática 76 pts (387 vs 463), ciencias 58 pts (424 vs 482), lectura 45 pts (416 vs 461).",
+      "visual": "Cuatro métricas de brecha con la OCDE.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "WB-PISA-RD-2025",
+        "MEP-PISA-2025"
+      ],
+      "footnote": "Brechas CR-OCDE con promedios 2025. Años RD: estimación del Banco Mundial.",
+      "notes": "La conversión de puntos a años es una estimación del Banco Mundial, no una medida psicométrica exacta. Sirve para comunicar magnitud, no para proyectar cuántos años tomaría cerrar la brecha.",
+      "copy": {
+        "title": "La brecha con la OCDE se mide en años",
+        "sub": "Costa Rica está 58 puntos bajo la OCDE en ciencias, 76 en matemática y 45 en lectura. RD está a unos seis años de escolaridad de la OCDE.",
+        "items": [
+          {
+            "label": "RD vs OCDE",
+            "value": "6",
+            "unit": "años",
+            "sub": "estimación del Banco Mundial · ~20 pts/año",
+            "accent": true
+          },
+          {
+            "label": "CR en matemática",
+            "value": "76",
+            "unit": "pts",
+            "sub": "387 vs 463 · OCDE 2025"
+          },
+          {
+            "label": "CR en ciencias",
+            "value": "58",
+            "unit": "pts",
+            "sub": "424 vs 482 · OCDE 2025"
+          },
+          {
+            "label": "CR en lectura",
+            "value": "45",
+            "unit": "pts",
+            "sub": "416 vs 461 · OCDE 2025"
+          }
+        ]
+      }
+    },
+    {
+      "key": "g",
+      "title": "La escuela dominicana también explica el resultado",
+      "type": "metrics",
+      "act": "Aprendizaje",
+      "objective": "Añadir factores de contexto escolar y socioeconómico que acompañan el bajo desempeño.",
+      "duration": 50,
+      "data": "RD en PISA 2025: 64 % faltó al menos un día en las dos semanas previas (OCDE 34 %); 71 % en centros con escasez de material; 55 % reporta bullying (OCDE 48 %); brecha socioeconómica en ciencias 69 puntos.",
+      "visual": "Cuatro métricas de contexto escolar.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "WB-PISA-RD-2025"
+      ],
+      "footnote": "Banco Mundial, brief país RD en PISA 2025 (contexto). Asociación, no causalidad.",
+      "notes": "Cuidado con la monocausalidad: estos factores se correlacionan con el rendimiento, no explican por sí solos todo el resultado. La escuela y el entorno socioeconómico se refuerzan mutuamente.",
+      "copy": {
+        "title": "La escuela dominicana también explica el resultado",
+        "sub": "Indicadores del informe del Banco Mundial sobre RD en PISA 2025. La brecha socioeconómica en ciencias es de 69 puntos.",
+        "items": [
+          {
+            "label": "Faltó al menos un día",
+            "value": "64",
+            "unit": "%",
+            "sub": "en las dos semanas previas · OCDE 34 %",
+            "accent": true
+          },
+          {
+            "label": "Escasez de material",
+            "value": "71",
+            "unit": "%",
+            "sub": "estudia en centros con materiales insuficientes"
+          },
+          {
+            "label": "Bullying",
+            "value": "55",
+            "unit": "%",
+            "sub": "reporta haberlo sufrido · OCDE 48 %"
+          },
+          {
+            "label": "Brecha socioeconómica",
+            "value": "69",
+            "unit": "pts",
+            "sub": "en ciencias · favorecidos vs desfavorecidos"
+          }
+        ]
+      }
+    },
+    {
+      "key": "h",
+      "title": "La cobertura educativa favorece a Costa Rica",
+      "type": "table",
+      "act": "Cobertura y empleo",
+      "objective": "Comparar alfabetización y matrícula secundaria con una lectura correcta de la tasa bruta.",
+      "duration": 50,
+      "data": "Alfabetización 15+ 2025: CR 98.04 %, RD 94.35 %. Matrícula bruta secundaria 2024: CR 121.81 %, RD 76.36 %; RD 2025: 76.43 %, CR sin dato.",
+      "visual": "Tabla de tres filas con indicador, ambos países y lectura.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "WB-LITERACY-2025",
+        "WB-ENROLL-SEC-2024"
+      ],
+      "footnote": "Banco Mundial, WDI 2024–2025. Matrícula bruta, no tasa neta ni asistencia.",
+      "notes": "No usar la matrícula bruta como prueba de aprendizaje de calidad: mide acceso y flujo, no lo que aprenden los estudiantes. La alfabetización de adultos es un stock histórico, no solo resultado de la escuela actual.",
+      "copy": {
+        "title": "La cobertura educativa favorece a Costa Rica",
+        "sub": "Alfabetización de 15 años o más y matrícula bruta en secundaria. La matrícula bruta puede superar 100 % por extraedad y repetición.",
+        "columns": [
+          "Indicador",
+          "Costa Rica",
+          "República Dominicana",
+          "Lectura"
+        ],
+        "rows": [
+          [
+            "Alfabetización 15+ (2025)",
+            "98.04 %",
+            "94.35 %",
+            "Diferencia de 3.7 puntos"
+          ],
+          {
+            "cells": [
+              "Matrícula bruta secundaria (2024)",
+              "121.81 %",
+              "76.36 %",
+              "CR supera 100 % por extraedad y repetición"
+            ],
+            "highlight": true
+          },
+          [
+            "Matrícula bruta secundaria (2025)",
+            "Sin dato",
+            "76.43 %",
+            "RD sube 0.07 puntos; CR aún sin publicar"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "i",
+      "title": "La informalidad laboral separa a los dos mercados",
+      "type": "hbars",
+      "act": "Cobertura y empleo",
+      "objective": "Mostrar un contrapunto donde RD tiene una ventaja (desempleo) y una desventaja (informalidad).",
+      "duration": 50,
+      "data": "Informalidad 2026: CR 36.7 % (811,000; T3 2026); RD 53.8 % (T2 2026; promedio histórico 56.7 % desde 2014). Desempleo abierto: CR 6.5 % vs RD 5.3 %.",
+      "visual": "Dos barras horizontales de informalidad con nota de desempleo.",
+      "animation": "Entrada secuencial de las barras.",
+      "source": [
+        "INEC-EMPLEO-T3-2026",
+        "BCRD-EMPLEO-2026"
+      ],
+      "footnote": "INEC T3 2026 y BCRD T2 2026; trimestres y encuestas distintas.",
+      "notes": "Los trimestres no coinciden (RD T2, CR T3) y las encuestas son distintas. La comparación es de magnitud, no de precisión decimal. RD tiene menos desempleo abierto pero más de la mitad de sus ocupados en informalidad, lo que limita la protección social y la productividad.",
+      "copy": {
+        "title": "La informalidad laboral separa a los dos mercados",
+        "sub": "Informalidad laboral en 2026. RD tiene menos desempleo abierto (5.3 %) pero más informalidad (53.8 %) que Costa Rica (36.7 %).",
+        "max": 60,
+        "header": true,
+        "labelLabel": "País y trimestre",
+        "valueLabel": "Informalidad",
+        "bars": [
+          {
+            "label": "Costa Rica",
+            "value": 36.7,
+            "display": "36.7 %",
+            "sub": "T3 2026 · INEC · 811,000 personas"
+          },
+          {
+            "label": "República Dominicana",
+            "value": 53.8,
+            "display": "53.8 %",
+            "sub": "T2 2026 · BCRD · promedio histórico 56.7 %",
+            "accent": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "k",
+      "title": "Las zonas francas costarricenses crecen en servicios",
+      "type": "metrics",
+      "act": "Cobertura y empleo",
+      "objective": "Mostrar el modelo costarricense de zona franca: servicios, empresas diversas y empleo formal.",
+      "duration": 50,
+      "data": "CR zonas francas 2025: 669 empresas (441 servicios, 66 %); 198,619 empleos directos (servicios 117,032, 59 %; bienes 81,587); 267,781 con indirectos; 121 empresas fuera del GAM (18 %).",
+      "visual": "Cuatro métricas del régimen costarricense de zona franca.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "PROCOMER-ZF-2025"
+      ],
+      "footnote": "PROCOMER, Balance 2021–2025 (datos 2025 preliminares). Servicios es categoría amplia.",
+      "notes": "La categoría «servicios» de PROCOMER es amplia y no es idéntica a la de call centers de RD. El dato de empleo directo es comparable en magnitud con CNZFE, pero no en definición de régimen.",
+      "copy": {
+        "title": "Las zonas francas costarricenses crecen en servicios",
+        "sub": "Zonas francas de Costa Rica en 2025. Los servicios concentran 59 % del empleo directo y 66 % de las empresas del régimen.",
+        "items": [
+          {
+            "label": "Empleo directo",
+            "value": "198,619",
+            "unit": "personas",
+            "sub": "2025 · 267,781 con indirectos",
+            "accent": true
+          },
+          {
+            "label": "Servicios en el empleo",
+            "value": "59",
+            "unit": "%",
+            "sub": "117,032 de 198,619 empleos directos"
+          },
+          {
+            "label": "Empresas de servicios",
+            "value": "66",
+            "unit": "%",
+            "sub": "441 de 669 empresas del régimen"
+          },
+          {
+            "label": "Empresas fuera del GAM",
+            "value": "121",
+            "unit": "empresas",
+            "sub": "18 % del total · fuera de la capital"
+          }
+        ]
+      }
+    },
+    {
+      "key": "l",
+      "title": "Las zonas francas dominicanas suman 200,237 empleos",
+      "type": "metrics",
+      "act": "Cobertura y empleo",
+      "objective": "Mostrar el modelo dominicano de zona franca: más empleo industrial, mujeres y concentración sectorial.",
+      "duration": 50,
+      "data": "RD zonas francas 2025: 858 empresas, 98 parques, 200,237 empleos directos, 53 % mujeres, exportaciones US$8,548.6M; cuatro subsectores concentran 71.7 % (143,615 empleos).",
+      "visual": "Cuatro métricas del régimen dominicano de zona franca.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "CNZFE-2025"
+      ],
+      "footnote": "CNZFE, Informe Estadístico 2025 (preliminar). Cuatro subsectores: 143,615 empleos.",
+      "notes": "El empleo directo de RD (200,237) es levemente mayor al de CR (198,619), pero los regímenes no son idénticos: en CR los servicios pesan 59 % y en RD los cuatro subsectores industriales/de servicios concentran 71.7 %. No usar el total como ranking de calidad.",
+      "copy": {
+        "title": "Las zonas francas dominicanas suman 200,237 empleos",
+        "sub": "Zonas francas de República Dominicana en 2025. El empleo directo llegó a 200,237, con 53 % de mujeres y 71.7 % en cuatro subsectores.",
+        "items": [
+          {
+            "label": "Empleo directo",
+            "value": "200,237",
+            "unit": "personas",
+            "sub": "2025 · 98 parques y 858 empresas",
+            "accent": true
+          },
+          {
+            "label": "Mujeres",
+            "value": "53",
+            "unit": "%",
+            "sub": "del empleo directo del régimen"
+          },
+          {
+            "label": "Cuatro subsectores",
+            "value": "71.7",
+            "unit": "%",
+            "sub": "143,615 empleos · tabaco, call centers, textiles y médicos"
+          },
+          {
+            "label": "Exportaciones",
+            "value": "8,548.6",
+            "unit": "US$M",
+            "sub": "2025 preliminar · 1,607 productos y 148 países"
+          }
+        ]
+      }
+    },
+    {
+      "key": "n",
+      "title": "Dos modelos, dos composiciones",
+      "type": "panel",
+      "act": "Cobertura y empleo",
+      "objective": "Sintetizar la diferencia entre zonas francas de servicios en CR y de industria/call centers en RD.",
+      "duration": 45,
+      "data": "CR: 59 % del empleo directo en servicios; 66 % de las empresas son de servicios. RD: 71.7 % del empleo en cuatro subsectores. Empleo directo 2025: CR 198,619; RD 200,237.",
+      "visual": "Panel de acento con dos líneas y tres métricas comparativas.",
+      "animation": "Entrada escalonada de líneas y métricas.",
+      "source": [
+        "PROCOMER-ZF-2025",
+        "CNZFE-2025"
+      ],
+      "footnote": "PROCOMER y CNZFE 2025. Definiciones de zona franca y servicios no idénticas.",
+      "notes": "No presentar los totales como una competencia ganada: las definiciones de zona franca y de servicios difieren. La utilidad está en ver las vocaciones productivas distintas y sus riesgos: concentración en pocos subsectores en RD, dependencia de servicios en CR.",
+      "copy": {
+        "title": "Dos modelos, dos composiciones",
+        "sub": "Costa Rica se especializa en servicios; RD concentra su empleo en tabaco, call centers, textiles y dispositivos médicos.",
+        "lines": [
+          {
+            "text": "Costa Rica: servicios.",
+            "tone": "paper"
+          },
+          {
+            "text": "RD: industria y call centers.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "59 %",
+            "label": "empleo directo en servicios · CR 2025"
+          },
+          {
+            "value": "71.7 %",
+            "label": "empleo directo en cuatro subsectores · RD 2025"
+          },
+          {
+            "value": "198,619",
+            "label": "empleos directos CR · RD 200,237"
+          }
+        ]
+      }
+    },
+    {
+      "key": "o",
+      "title": "ITLA supera 7,756 tecnólogos graduados",
+      "type": "metrics",
+      "act": "Cobertura y empleo",
+      "objective": "Cuantificar el aporte del ITLA sin sobrestimarlo frente al sistema educativo ni compararlo con una sola empresa.",
+      "duration": 50,
+      "data": "ITLA: más de 7,161 graduados de educación superior a jun 2026 (incluye 642); 595 en oct 2026; suma propia >7,756; más de 136,000 participantes en educación continua; >90 % empleabilidad (dato institucional).",
+      "visual": "Cuatro métricas de graduación y alcance del ITLA.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "ITLA-642-2026",
+        "ITLA-595-2026"
+      ],
+      "footnote": "Suma propia: >7,161 (jun 2026) + 595 (oct 2026) = >7,756. Empleabilidad institucional.",
+      "notes": "No comparar los 7,756 tecnólogos del ITLA con la nómina de Amazon en Costa Rica (dato retirado del deck): son universos distintos y Amazon no es una institución educativa. El ITLA es una institución técnica especializada; su escala es pequeña frente al sistema educativo dominicano.",
+      "copy": {
+        "title": "ITLA supera 7,756 tecnólogos graduados",
+        "sub": "Graduados de educación superior del ITLA hasta octubre de 2026. La cifra acumulada es cálculo propio a partir de dos comunicados oficiales.",
+        "items": [
+          {
+            "label": "Acumulado superior",
+            "value": ">7,756",
+            "unit": "tecnólogos",
+            "sub": "2009–oct 2026 · suma propia de dos comunicados",
+            "accent": true
+          },
+          {
+            "label": "Graduación octubre 2026",
+            "value": "595",
+            "unit": "egresados",
+            "sub": "XXI graduación ordinaria"
+          },
+          {
+            "label": "Educación continua",
+            "value": "136,000",
+            "unit": "+ participantes",
+            "sub": "acumulado reportado por el ITLA"
+          },
+          {
+            "label": "Empleabilidad",
+            "value": ">90",
+            "unit": "%",
+            "sub": "dato institucional · sin metodología pública"
+          }
+        ]
+      }
+    },
+    {
+      "key": "p",
+      "title": "La Línea 2C costó RD$29,850 millones",
+      "type": "metrics",
+      "act": "Transporte y límites",
+      "objective": "Dimensionar la inversión de la Línea 2C frente al gasto educativo ejecutado y separar costo total de gasto anual.",
+      "duration": 60,
+      "data": "L2C: RD$29,850M; 7.3 km, 5 estaciones, 940 m de túnel; capacidad 150,000 pasajeros/día. RD$29,850M / RD$312,735.53M (gasto educativo ejecutado 2024) = 9.5 %, cálculo propio. Metro existente: 400,000 usuarios/día.",
+      "visual": "Cuatro métricas de costo, comparación y capacidad.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "PRESIDENCIA-L2C-2026",
+        "PRESIDENCIA-5ANOS-2026",
+        "OPRET-100M-2023",
+        "MINERD-FINANCIAMIENTO-2025"
+      ],
+      "footnote": "Costo total L2C vs gasto educativo ejecutado 2024 (cálculo propio). No es deuda anual.",
+      "notes": "El 9.5 % es una razón de magnitud: costo total de una obra plurianual frente a un solo año de gasto educativo ejecutado. No es servicio anual de deuda ni gasto recurrente. La capacidad no es demanda actual; la fuente no reporta pasajeros diarios de la 2C.",
+      "copy": {
+        "title": "La Línea 2C costó RD$29,850 millones",
+        "sub": "Costo total de la Línea 2C del Metro de Santo Domingo, inaugurada en febrero de 2026, frente a un año de gasto educativo ejecutado.",
+        "items": [
+          {
+            "label": "Costo total L2C",
+            "value": "29,850",
+            "unit": "RD$M",
+            "sub": "7.3 km · 5 estaciones · túnel de 940 m",
+            "accent": true
+          },
+          {
+            "label": "Vs. gasto educativo 2024",
+            "value": "9.5",
+            "unit": "%",
+            "sub": "29,850 / 312,735.53 · cálculo propio"
+          },
+          {
+            "label": "Capacidad L2C",
+            "value": "150,000",
+            "unit": "pasajeros/día",
+            "sub": "15,000/hora/dirección · capacidad, no demanda"
+          },
+          {
+            "label": "Usuarios del Metro",
+            "value": "400,000",
+            "unit": "por día",
+            "sub": "sistema existente · Presidencia 2026"
+          }
+        ]
+      }
+    },
+    {
+      "key": "q",
+      "title": "Costa Rica licita el tren, no lo inaugura",
+      "type": "panel",
+      "act": "Transporte y límites",
+      "objective": "Registrar el estado real del tren eléctrico costarricense para evitar compararlo como si ya operara.",
+      "duration": 45,
+      "data": "INCOFER publicó el 10 nov 2026 el cartel para la PMO del Tren Eléctrico de Pasajeros del GAM (líneas 1 y 2: diseño, construcción, equipos y puesta en marcha); plazo de ofertas de dos meses. Obras no iniciadas.",
+      "visual": "Panel de acento con dos líneas y tres métricas de estado.",
+      "animation": "Entrada escalonada de líneas y métricas.",
+      "source": [
+        "INCOFER-PMO-2026",
+        "MATERIAL-009-2026"
+      ],
+      "footnote": "INCOFER, cartel de PMO publicado el 10 nov 2026. Sin obra iniciada.",
+      "notes": "No decir que Costa Rica «ya tiene tren eléctrico» ni compararlo con el Metro como si estuviera operando. El proyecto está en etapa de licitación de la oficina de gestión (PMO).",
+      "copy": {
+        "title": "Costa Rica licita el tren, no lo inaugura",
+        "sub": "INCOFER publicó en noviembre de 2026 el cartel para la PMO del tren eléctrico del Gran Área Metropolitana. Las obras aún no han comenzado.",
+        "lines": [
+          {
+            "text": "El tren eléctrico costarricense",
+            "tone": "paper"
+          },
+          {
+            "text": "sigue en licitación.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "10 nov 2026",
+            "label": "cartel de la PMO publicado"
+          },
+          {
+            "value": "2 meses",
+            "label": "plazo para presentar ofertas"
+          },
+          {
+            "value": "Líneas 1 y 2",
+            "label": "diseño, construcción, equipos y puesta en marcha"
+          }
+        ]
+      }
+    },
+    {
+      "key": "r",
+      "title": "La prioridad no es Metro contra escuela",
+      "type": "statement",
+      "act": "Transporte y límites",
+      "objective": "Cerrar el bloque de transporte sin convertir la comparación en una falsa disyuntiva.",
+      "duration": 40,
+      "data": "L2C RD$29,850M; tren CR en licitación; gasto educativo RD 2024 RD$312,735.53M. La comparación es de magnitud y prioridades, no de causalidad.",
+      "visual": "Statement a sangre; última línea en acento.",
+      "animation": "Entrada estándar de las tres líneas.",
+      "source": [
+        "PRESIDENCIA-L2C-2026",
+        "PRESIDENCIA-5ANOS-2026",
+        "MINERD-FINANCIAMIENTO-2025",
+        "INCOFER-PMO-2026",
+        "MATERIAL-009-2026"
+      ],
+      "footnote": "Comparar magnitudes no prueba causalidad; ambos gastos responden a prioridades.",
+      "notes": "Evitar el falso dilema: una ciudad necesita transporte y un país necesita educación. La pregunta es cómo se prioriza el presupuesto y qué se sacrifica cuando se posterga la inversión educativa.",
+      "copy": {
+        "lines": [
+          "La prioridad no es",
+          "Metro contra escuela.",
+          "Es cómo se reparte."
+        ]
+      }
+    },
+    {
+      "key": "s",
+      "title": "Lo que no se puede afirmar",
+      "type": "table",
+      "act": "Transporte y límites",
+      "objective": "Documentar las afirmaciones del dossier que se retiraron o se limitaron por falta de fuente primaria.",
+      "duration": 55,
+      "data": "Exclusiones: gasto RD 2025–2026; EF English; salarios y costo de vida; Amazon CR; deuda CR-RD directa; días de clase perdidos, monorriel de Santiago e intereses vs gasto educativo 2025.",
+      "visual": "Tabla de seis filas: afirmación, qué falta y decisión.",
+      "animation": "Entrada estándar.",
+      "source": [
+        "MATERIAL-009-2026"
+      ],
+      "footnote": "Material interno 009; ninguna cifra retirada se usa en las demás láminas.",
+      "notes": "Esta lámina deja constancia pública de lo que no entró. No convertirla en una lista de acusaciones: es una disciplina de fuentes. Si en el futuro aparece la fuente primaria, se puede reincorporar con corte y acceso.",
+      "copy": {
+        "title": "Lo que no se puede afirmar",
+        "sub": "Afirmaciones del material inicial que se retiraron por falta de fuente primaria o por perímetros que no se pueden comparar.",
+        "columns": [
+          "Afirmación del material inicial",
+          "Qué falta",
+          "Decisión"
+        ],
+        "rows": [
+          [
+            "Gasto educativo RD 2025–2026 de 3.8–3.9 % del PIB",
+            "Ejecución 2025–2026 MINERD/MESCyT; 2025 solo tiene dato del Banco Mundial (3.86 %)",
+            "Usar serie 2003–2024 y aclarar 2025"
+          ],
+          [
+            "EF English 516 (CR) y 500 (RD)",
+            "Índice no oficial para este deck; metodología y muestra sin verificar",
+            "Excluir"
+          ],
+          [
+            "Salarios, costo de vida y salario de zonas francas",
+            "Fuentes primarias comparables y metodología",
+            "Excluir"
+          ],
+          [
+            "Amazon Costa Rica con 8,225 a 15,000 empleos",
+            "Nómina oficial de la empresa; cifras de prensa variable",
+            "Excluir; no comparar con ITLA"
+          ],
+          [
+            "Deuda CR y RD como comparación directa",
+            "Perímetros distintos: gobierno central, SPNF y consolidada",
+            "Remitir al deck 004; no mezclar aquí"
+          ],
+          [
+            "Días de clase perdidos, monorriel de Santiago e intereses vs gasto educativo",
+            "Fuente primaria, fecha de corte y series comparables",
+            "Excluir"
+          ]
+        ]
+      }
+    },
+    {
+      "key": "u",
+      "title": "Un balance con ganadores distintos",
+      "type": "panel",
+      "act": "Transporte y límites",
+      "objective": "Cerrar el contenido con un balance equilibrado: CR gana en gasto y aprendizaje; RD gana en desempleo y sostiene el 4 %.",
+      "duration": 60,
+      "data": "Gasto educativo 2024: CR 5.38 % vs RD 3.93 % del PIB. Lectura PISA 2025: CR 416 vs RD 346. Gasto militar 2025: CR 0 % vs RD 0.80 % del PIB. Desempleo abierto 2026: RD 5.3 % vs CR 6.5 %.",
+      "visual": "Panel de acento con dos líneas y tres métricas de cierre.",
+      "animation": "Entrada escalonada de líneas y métricas.",
+      "source": [
+        "WB-EDU-GDP",
+        "MEP-PISA-2025",
+        "WB-PISA-RD-2025",
+        "WB-MILITARY-2025",
+        "BCRD-EMPLEO-2026",
+        "INEC-EMPLEO-T3-2026",
+        "MATERIAL-009-2026"
+      ],
+      "footnote": "Desempleo: RD T2 2026 y CR T3 2026. Gasto militar: WDI/SIPRI 2025.",
+      "notes": "Cierre argumental: no hay un país perfecto ni una sola causa. Costa Rica gasta más, tiene mejor cobertura y resultados PISA, y no gasta en ejército; RD ya sostiene el 4 %, tiene menos desempleo abierto y un sector de zonas francas pujante, pero su aprendizaje y su informalidad siguen siendo el cuello de botella. La lección no es copiar a CR, sino priorizar con datos.",
+      "copy": {
+        "title": "Un balance con ganadores distintos",
+        "sub": "Costa Rica gasta más y tiene mejores resultados; RD sostiene el 4 % y tiene menos desempleo abierto. Ninguno gana en todo.",
+        "lines": [
+          {
+            "text": "Costa Rica gasta más y aprende más.",
+            "tone": "paper"
+          },
+          {
+            "text": "RD ya sostiene el 4 % y tiene menos desempleo.",
+            "tone": "ink"
+          }
+        ],
+        "metrics": [
+          {
+            "value": "5.38 vs 3.93",
+            "label": "gasto educativo % PIB · 2024 · CR vs RD"
+          },
+          {
+            "value": "416 vs 346",
+            "label": "lectura PISA 2025 · CR vs RD"
+          },
+          {
+            "value": "0 vs 0.80",
+            "label": "gasto militar % PIB · 2025 · CR vs RD"
+          }
+        ]
+      }
+    },
+    {
+      "key": "0",
+      "title": "Piensa, verifica, decide",
+      "type": "statement",
+      "act": "Cierre",
+      "objective": "Cerrar con la prescripción de marca.",
+      "duration": 25,
+      "data": "",
+      "visual": "Statement a sangre; última línea en rojo.",
+      "animation": "Entrada de las tres líneas.",
+      "source": [],
+      "footnote": "Racionalítico · Educación antes que Metro · 1997–2026.",
+      "notes": "No cambiar el orden ni la última línea.",
       "copy": {
         "lines": [
           "Piensa.",
           "Verifica.",
-          "**Decide.**"
+          "Decide."
         ]
-      },
-      "data": "",
-      "visual": "Statement de cierre argumental; última línea en rojo.",
-      "animation": "Entrada de las tres líneas.",
-      "source": [],
-      "footnote": "Racionalítico · Educación antes que Metro 1997–2026. Cada cifra de este deck se puede rastrear en FUENTES.md.",
-      "notes": "No cambiar el orden ni la última línea."
+      }
     },
     {
       "key": "-",
@@ -394,17 +1849,20 @@
       "title": "Fuentes",
       "type": "sources",
       "act": "Cierre",
-      "objective": "Mostrar el respaldo y remitir a FUENTES.md.",
+      "objective": "Mostrar el respaldo y remitir al archivo de fuentes.",
       "duration": 30,
       "copy": {
-        "title": "Fuentes oficiales"
+        "title": "Fuentes y método",
+        "sub": "Datos oficiales, series comparables y límites declarados; cada cifra de este deck se puede rastrear.",
+        "cols": 4,
+        "compact": true
       },
       "data": "",
-      "visual": "Dos columnas de fuentes; se generan desde deck.json → sources.",
+      "visual": "Cuatro columnas compactas de fuentes; se generan desde deck.json → sources.",
       "animation": "Entrada estándar.",
       "source": [],
-      "footnote": "Todas las fuentes en la descripción.",
-      "notes": "Se llena sola cuando agregues sources."
+      "footnote": "Todas las fuentes y cálculos están en el archivo de fuentes.",
+      "notes": "Se llena sola desde deck.json → sources."
     }
   ]
 }

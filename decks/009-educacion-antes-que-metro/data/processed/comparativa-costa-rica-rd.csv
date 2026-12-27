@@ -1,39 +1,47 @@
-bloque,indicador,costa_rica,republica_dominicana,periodo,estado,nota
-poblacion,poblacion,~5.19 millones,~11.52-11.61 millones,2025-2026,sin_verificar,"RD 2.2x habitantes; territorio 48,300 vs 51,100 km2"
-poblacion,edad_mediana,~35.7 años,~28.7-29.7 años,2026,sin_verificar,RD bono demográfico más joven
-economia,pib_nominal,US$102.9 mil M,US$127.4-127.9 mil M,2025,sin_verificar,RD ~24% más grande en volumen
-economia,crecimiento_pib_real,4.6% / ~3.3% 2026p,2.1%-2.5% / 4.3%-4.6% 2026p,2025-2026,sin_verificar,
-economia,pib_per_capita_nominal,"~US$19,970","~US$11,059-11,749",2025,sin_verificar,CR casi duplica a RD en dólares nominales
-economia,pib_per_capita_ppa,"~US$28,443-33,815","~US$24,543-27,500",2025,sin_verificar,Brecha menor en PPA
-economia,costo_de_vida_relativo,+53% (comida +75%),Base más económica,2026,sin_verificar,Inflación RD 3.9% vs CR ~0%
-trabajo,salario_promedio_formal,"~US$1,380-1,550","~RD$38,000 (~US$622; 31-55 ~US$705)",2026,sin_verificar,TSS/CCSS
-trabajo,salario_minimo_legal,"~US$825-1,760","RD$16,993-29,988 (US$278-491; ZF US$341)",2026,sin_verificar,CR por título/oficio; RD por tamaño de empresa
-trabajo,informalidad_laboral,36.7%,53.5%-53.8%,2026,sin_verificar,INEC T3 2026; BCRD/OIT
-trabajo,desempleo_abierto,6.5%,5.0%-5.3%,2026,sin_verificar,"RD menor desempleo, mayor informalidad"
-zonas_francas,empresas,669,858,2025,sin_verificar,RD en 98 parques
-zonas_francas,empleos_directos,"198,619","200,237",2025,sin_verificar,
-zonas_francas,salario_promedio_bruto,"~US$2,448/mes",Mínimo legal ~US$341/mes; MedTech operarios ~US$372/mes,2026,sin_verificar,
-comercio,dispositivos_medicos_exportados,"~US$10,900 M","US$2,890 M",2025,sin_verificar,RD #3 exportador a EE.UU. en Latam; 33% de ZF
-comercio,empleos_tech_bpo_zf,"117,032","37,218",2025,sin_verificar,"CR incluye Amazon, Microsoft, Intel I+D; RD call centers"
-comercio,exportaciones_alta_tecnologia,22.9%,7.7%,2025,sin_verificar,Sobre exportaciones manufacturadas
-energia,matriz_renovable,98.6%,~25%,2025,sin_verificar,RD ~75% fósil
-educacion,alfabetizacion_15+,~98%,94.0%-94.4%,2025,sin_verificar,RD analfabetismo 5.6%-6.0%; 13.2% rural
-educacion,ingles_ef_epi,516,500,2025,sin_verificar,RD IT 548
-educacion,pisa_lectura,416,346,2025,sin_verificar,RD +4 pts vs 2018; 23% nivel mínimo
-educacion,pisa_matematica,387,339,2025,sin_verificar,RD +5 pts vs 2018
-educacion,pisa_ciencias,424,361,2025,sin_verificar,RD +25 pts vs 2018; nivel mínimo 15% a 26%
-educacion,gasto_publico_pib,~4.9%-5.4%,3.86% ejecutado,2025,sin_verificar,CR bajó desde 7.07% en 2017; RD asigna 4% a preuniversitaria
-deuda,deuda_gobierno_central_spnf,"US$71,706 M (oct 2026)","US$67,430 M (nov 2026)",2026,sin_verificar,Hacienda CR; DGCP RD
-deuda,deuda_spnf_pib,61.2%,46.5%,2026,sin_verificar,CR oct 2026; RD DGCP nov 2026; cierre 2025 BCRD 48.14%
-deuda,deuda_consolidada,"US$84,844 M / ~72.9% PIB","US$82,098.3 M / 56.61% PIB",2026,sin_verificar,SECMCA jun 2026; RD BCRD T3 2026
-deuda,deuda_consolidada_por_habitante,"~US$16,348","~US$7,100 (SPNF ~US$5,800)",2026,sin_verificar,"Población RD ~11.52-11.61 millones sin verificar; cálculo propio"
-deuda,composicion_interna_externa,78% interna / 22% externa,29% interna / 71% externa,2026,sin_verificar,CR GC oct 2026; RD SPNF nov 2026
-deuda,intereses,~40% del presupuesto,21.9% de ingresos fiscales,2026,sin_verificar,CR +8.4% real en 2026
-deuda,calificacion_soberana,BB+ Fitch / BB S&P / Ba2 Moody's,BB Fitch / BB S&P / Ba2 Moody's,2026,sin_verificar,RD subió a BB en Fitch nov 2026
-deuda,embi,158 pb,215 pb,2026,sin_verificar,Latam 220 pb
-transporte_metro,metro_teleferico,Ninguno (tren diésel limitado; tren eléctrico proy. 2031),Metro SD L1/L2/2C; teleféricos SD y Santiago; monorriel Santiago en pruebas,2026,sin_verificar,2C inaugurada feb 2026
-defensa,gasto_militar,0% (FF.AA. abolidas 1948),"~0.8% PIB (~US$1,000-1,100 M/año)",2026,sin_verificar,SIPRI 2025-2026
-educacion,itla_graduados_historicos,No aplica,"7,756 tecnólogos (2009-oct 2026)",2026,sin_verificar,"~1,000-1,240/año; 92% empleabilidad"
-empleo,amazon_cr_nomina,"8,225 (piso feb 2026) a ~15,000 (pico 2024)",No aplica,2026,sin_verificar,Una sola empresa
-educacion,ley_66_97_piso_4_pib,No aplica,4% PIB,1997-2026,sin_verificar,Incumplida 1997-2012 (~2% PIB); 4% desde 2013
-educacion,gasto_educativo_rd_2013_2026,No aplica,3.8%-3.9% PIB (pico 4.52% en 2020),2013-2026,sin_verificar,Intereses superaron gasto educativo en 2025
+bloque,indicador,costa_rica,republica_dominicana,periodo,estado,fuente,nota
+poblacion,poblacion,5152950,11520487,2025,verificado,WB-POP-2025,RD tiene 2.24 veces la poblacion de CR
+economia,pib_nominal_usd_m,102904.9,127407.5,2025,verificado,WB-GDP-2025,Serie Banco Mundial; no mezclar con BCRD (RD US$127849.2M)
+economia,pib_per_capita_usd,19970.10,11059.21,2025,verificado,WB-GDP-PC-2025,CR casi duplica a RD
+economia,pib_per_capita_ppa_usd,33814.77,28721.10,2025,verificado,WB-GDP-PPP-2025,La brecha se reduce en PPA
+gasto_educativo,piso_legal,8,4,1997-2026,verificado,CR-CONSTITUCION-78;LEY-66-97,CR 8% PIB; RD 4% PIB o 16% gasto publico el mayor
+gasto_educativo,gasto_publico_educacion_pib_bm,5.38,3.93,2024,verificado,WB-EDU-GDP,Definicion WDI; CR 2025 sin dato
+gasto_educativo,gasto_publico_educacion_pib_bm,,3.86,2025,verificado,WB-EDU-GDP,Serie WDI; mismo indicador
+gasto_educativo,inversion_social_publica_educacion_pib,5.0,,2025,verificado,PEN-EDUCACION-2025,Ley de presupuesto 2025; metrica PEN distinta del WDI
+gasto_educativo,inversion_social_publica_educacion_pib,7.5,,2017,verificado,PEN-EDUCACION-2025,Maximo historico reportado por el PEN
+gasto_educativo,inversion_social_publica_educacion_pib,4.6,,2026,verificado,PEN-EDUCACION-2025,Anteproyecto 2026 preliminar; rango 4.40-4.67%
+gasto_educativo,gasto_consolidado_minerd_mescyt_pib,,4.22,2024,verificado,MINERD-FINANCIAMIENTO-2025,MINERD RD$290852.35M + MESCyT RD$21883.18M = RD$312735.53M; PIB RD$7402888.49M
+gasto_educativo,promedio_simple_minerd_mescyt_pib,,1.92,2003-2012,derivado,MINERD-FINANCIAMIENTO-2025,Calculo propio sobre serie consolidada
+gasto_educativo,promedio_simple_minerd_mescyt_pib,,4.07,2013-2024,derivado,MINERD-FINANCIAMIENTO-2025,Calculo propio; 7 de 12 anos >=4%
+gasto_educativo,anios_sobre_4_pib,,7_de_22,2003-2024,derivado,MINERD-FINANCIAMIENTO-2025,7 de 22 en total y 7 de 12 desde 2013
+pisa,pisa_lectura,416,346,2025,verificado,MEP-PISA-2025;WB-PISA-RD-2025,OCDE 461; ALC 389
+pisa,pisa_matematica,387,339,2025,verificado,MEP-PISA-2025;WB-PISA-RD-2025,OCDE 463; ALC 370
+pisa,pisa_ciencias,424,361,2025,verificado,MEP-PISA-2025;WB-PISA-RD-2025,OCDE 482; ALC 399; RD resolucion de problemas 379
+pisa,rd_bajo_nivel_2_lectura,,77,2025,verificado,WB-PISA-RD-2025,OCDE 31%
+pisa,rd_bajo_nivel_2_matematica,,91,2025,verificado,WB-PISA-RD-2025,OCDE 35%
+pisa,rd_bajo_nivel_2_ciencias,,74,2025,verificado,WB-PISA-RD-2025,OCDE 26%
+pisa,rd_bajo_nivel_2_tres_areas,,69,2025,verificado,WB-PISA-RD-2025,OCDE 20%
+pisa,cr_ciencias_serie,430;429;420;416;411;424,,2009-2025,verificado,MEP-PISA-2025,2009* con cambio de marco; +13 pts 2022-2025
+cobertura,alfabetizacion_15_mas,98.04,94.35,2025,verificado,WB-LITERACY-2025,Diferencia de 3.7 puntos
+cobertura,matricula_bruta_secundaria,121.81,76.36,2024,verificado,WB-ENROLL-SEC-2024,Tasa bruta; puede superar 100% por extraedad y repeticion
+cobertura,matricula_bruta_secundaria,,76.43,2025,verificado,WB-ENROLL-SEC-2024,CR 2025 sin dato
+empleo,informalidad,36.7,53.8,2026,verificado,INEC-EMPLEO-T3-2026;BCRD-EMPLEO-2026,CR T3 2026 (811000 personas); RD T2 2026 (promedio historico 56.7% desde 2014)
+empleo,desempleo_abierto,6.5,5.3,2026,verificado,INEC-EMPLEO-T3-2026;BCRD-EMPLEO-2026,Trimestres y encuestas distintas
+zonas_francas,empresas,669,858,2025,verificado,PROCOMER-ZF-2025;CNZFE-2025,CR 441 de servicios (66%); RD en 98 parques
+zonas_francas,empleos_directos,198619,200237,2025,verificado,PROCOMER-ZF-2025;CNZFE-2025,Definiciones de regimen no identicas; cifras preliminares
+zonas_francas,empleos_directos_servicios_pct,59,,2025,verificado,PROCOMER-ZF-2025,117032 empleos; categoria amplia
+zonas_francas,concentracion_cuatro_subsectores_pct,,71.7,2025,verificado,CNZFE-2025,143615 empleos; tabaco call centers textiles medicos
+itla,graduados_superiores_acumulados,,7756,2009-oct2026,derivado,ITLA-642-2026;ITLA-595-2026,Suma propia: >7161 a jun 2026 + 595 en oct 2026
+itla,participantes_educacion_continua,,136000,2026,verificado,ITLA-642-2026,Acumulado reportado por ITLA
+itla,empleabilidad_pct,,90,2026,verificado,ITLA-595-2026,Afirmacion institucional >90% sin metodologia publica en el comunicado
+transporte,l2c_costo_total_rd_m,,29850,2026,verificado,PRESIDENCIA-5ANOS-2026,7.3 km; 5 estaciones; 940 m de tunel
+transporte,l2c_costo_vs_gasto_educativo_2024_pct,,9.5,2024-2026,derivado,PRESIDENCIA-5ANOS-2026;MINERD-FINANCIAMIENTO-2025,Calculo propio 29850/312735.53; costo total vs un ano ejecutado
+transporte,l2c_capacidad_pasajeros_dia,,150000,2026,verificado,PRESIDENCIA-L2C-2026,Capacidad 15000/hora/direccion; no demanda efectiva
+transporte,metro_usuarios_dia,,400000,2026,verificado,PRESIDENCIA-L2C-2026,Sistema existente
+transporte,opret_viajeros_anuales,,100000000,2023,verificado,OPRET-100M-2023,Superado el 11 dic 2023; proyeccion 108 millones
+transporte,tren_electrico_cr_estado,licitacion_pmo,,2026,verificado,INCOFER-PMO-2026,Cartel 10 nov 2026; plazo dos meses; lineas 1 y 2; sin obra iniciada
+defensa,gasto_militar_pib,0,0.8023,2025,verificado,WB-MILITARY-2025,WDI/SIPRI; CR abolió ejercito en 1948
+tratado,ingles_ef_epi,516,500,2025,descartado,MATERIAL-009-2026,Indice no oficial para este deck; metodologia y muestra sin verificar
+tratado,salarios_costo_vida,sin_verificar,sin_verificar,2026,descartado,MATERIAL-009-2026,Falta fuente primaria comparable
+tratado,amazon_cr_nomina,8225-15000,,2026,descartado,MATERIAL-009-2026,Sin nomina oficial; no se compara con ITLA
+tratado,deuda_cr_rd_comparable,sin_verificar,sin_verificar,2026,descartado,MATERIAL-009-2026,Perimetros distintos; ver deck 004
+tratado,dias_clase_monorriel_intereses,sin_verificar,sin_verificar,2026,descartado,MATERIAL-009-2026,Falta fuente primaria y series comparables
