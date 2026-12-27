@@ -1480,3 +1480,41 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   prensa (~RD$50,000M).
 - **Archivos:** `decks/002-combustibles-en-rd/deck.json`; `decks/002-combustibles-en-rd/data/`;
   `SKILL.md`; esta bitácora.
+
+## 2026-12-27 — Deck 004: crecimiento real y deuda en dos paneles sincronizados
+
+- **Deck:** 004 Economía y Deuda RD (lámina 16; sustituye la curva de deuda
+  2000–2026 para no repetir la misma serie en dos láminas seguidas).
+- **Cambio:** se registra la serie oficial de crecimiento real del PIB base
+  2018 del BCRD (`pib_dolares_2018.xls`, índice de volumen encadenado;
+  `processed/pib-real-1996-2025.csv`) y la lámina 16 pasa a «Crecimiento y
+  deuda, año por año» con el nuevo renderer `sync`: barras de crecimiento real
+  arriba, línea de deuda consolidada como % del PIB abajo, escalas propias,
+  mismo eje de años 2000–2025. El recorrido anual es una sola pasada
+  (600 ms/año) con banda y puntos sincronizados; `A` pausa y reanuda; reduced
+  motion y QA dejan foco estático en 2025. El pie aclara base, años
+  provisionales 2023–2025 y los parciales 2026 (PIB +4.6% ene–sep; deuda T3
+  56.61%). La lámina conserva la tecla `r`.
+- **Motivo:** el usuario aportó una tabla de crecimiento y deuda para contrastar
+  ambas series; la serie oficial del BCRD difiere de las cifras redondeadas de
+  prensa en 2020 (−7.64% vs −7.9%) y 2021 (13.66% vs 14.0%). Superponer dos
+  unidades en un eje dual induce a error; dos paneles alineados permiten leer
+  el mismo año sin mezclar escalas ni afirmar causalidad.
+- **Regla:** `SKILL.md` reglas 13/42 y §6.1; `design-system.md` §5.8c, §6.7,
+  §7.7; `deck-spec.md` §3.28; `chart-library.md` §1, §2.2, §4.1, §6. La
+  animación `sync` es de una sola pasada, no un bucle; no compite con
+  `trace`/`tour`. Los SVG deben medir ≥12 px efectivos a 1366×768. Se
+  documentan las discrepancias de cifras y las fuentes primarias en
+  `data/notes/metodologia-deuda.md` y `data/README.md`.
+- **Consecuencia:** se reconstruye el índice con `npm run site:build`; la
+  portada no cambia y la miniatura se conserva. Los parciales 2026 no se
+  mezclan en la serie anual de la lámina.
+- **Archivos:** `decks/004-economia-y-deuda-rd/deck.json`;
+  `decks/004-economia-y-deuda-rd/data/README.md`;
+  `decks/004-economia-y-deuda-rd/data/processed/pib-real-1996-2025.csv`;
+  `decks/004-economia-y-deuda-rd/data/notes/metodologia-deuda.md`;
+  `scripts/lib/renderers.mjs`; `scripts/lib/spec.mjs`;
+  `references/deck.schema.json`; `references/deck-spec.md`;
+  `references/design-system.md`; `references/chart-library.md`; `SKILL.md`;
+  `decks/001-sector-electrico/racionalitico-sector-electrico.html`; esta
+  bitácora.

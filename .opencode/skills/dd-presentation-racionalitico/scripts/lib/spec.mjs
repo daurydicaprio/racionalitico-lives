@@ -24,6 +24,7 @@ export const SLIDE_TYPES = [
   'bars',
   'timeline',
   'line',
+  'sync',
   'step',
   'sharebar',
   'stackbar',
@@ -212,6 +213,20 @@ export function validateSpec(spec) {
     }
     if (slide.type === 'ranges' && !Array.isArray(copy.rows) && !Array.isArray(copy.items)) {
       errors.push(`${label}: "ranges" sin "rows"; el gráfico saldría vacío.`);
+    }
+    if (slide.type === 'sync') {
+      const labels = Array.isArray(copy.labels) ? copy.labels : [];
+      const panels = Array.isArray(copy.panels) ? copy.panels : [];
+      if (labels.length < 2) errors.push(`${label}: "sync" necesita "labels" con al menos 2 años.`);
+      if (panels.length !== 2) errors.push(`${label}: "sync" necesita exactamente 2 "panels" alineados.`);
+      panels.forEach((panel, pi) => {
+        const values = Array.isArray(panel?.values) ? panel.values : [];
+        if (!['bars', 'line'].includes(panel?.type)) errors.push(`${label}: panel ${pi + 1} de "sync" debe ser "bars" o "line".`);
+        if (labels.length && values.length !== labels.length) errors.push(`${label}: panel ${pi + 1} de "sync" tiene ${values.length} valores y hay ${labels.length} años.`);
+        if (!Number.isFinite(Number(panel?.min)) || !Number.isFinite(Number(panel?.max)) || Number(panel.max) <= Number(panel.min)) {
+          errors.push(`${label}: panel ${pi + 1} de "sync" necesita "min" y "max" válidos (escalas propias, sin eje dual).`);
+        }
+      });
     }
     if (slide.footnote && slide.footnote.length > 110) {
       warnings.push(`${label}: footnote de ${slide.footnote.length} caracteres; resume la cita a una línea (máx. 110).`);

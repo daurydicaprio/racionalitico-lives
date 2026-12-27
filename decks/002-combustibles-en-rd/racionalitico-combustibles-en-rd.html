@@ -1184,6 +1184,20 @@
       font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
     }
 
+    /* Dos paneles sincronizados (sync): banda y puntos marcan el mismo año en
+       un panel de barras y otro de línea. Escalas propias, sin eje dual. */
+    .sync-focus-layer { pointer-events: none; }
+    .sync-band { fill: var(--accent); opacity: 0.10; }
+    .sync-focus-dot {
+      fill: var(--accent);
+      stroke: var(--bg);
+      stroke-width: 2;
+    }
+    .sync-readout-year,
+    .sync-readout-value {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+
     @keyframes dashFlow { to { stroke-dashoffset: -22; } }
     .slide.active .loop-dash,
     .slide.active .loop-dash path {
@@ -5969,6 +5983,127 @@
       lineTraceRaf = requestAnimationFrame(frame);
     }
 
+    // Recorrido sincronizado de dos paneles: banda vertical y puntos marcan
+    // el mismo año en crecimiento y deuda. Una sola pasada; `A` pausa y
+    // reanuda; reduced motion deja el foco estático del render.
+    let syncTourToken = 0;
+    let syncTourRaf = null;
+    let syncTourState = null;
+    function stopSyncTour() {
+      syncTourToken += 1;
+      if (syncTourRaf) cancelAnimationFrame(syncTourRaf);
+      syncTourRaf = null;
+      syncTourState = null;
+    }
+    function pauseSyncTour() {
+      if (!syncTourState) return;
+      syncTourState.paused = true;
+      if (syncTourRaf) cancelAnimationFrame(syncTourRaf);
+      syncTourRaf = null;
+    }
+    function syncApplyFocus(state, index) {
+      const i = Math.max(0, Math.min(state.n - 1, index));
+      if (i === state.index) return;
+      state.index = i;
+      const x = state.xs[i];
+      state.band.setAttribute('x', (x - state.bandW / 2).toFixed(1));
+      state.dots.forEach((dot, pi) => {
+        dot.setAttribute('cx', x.toFixed(1));
+        dot.setAttribute('cy', state.ys[pi][i].toFixed(1));
+      });
+      state.year.textContent = state.years[i] || '';
+      state.readouts.forEach((el, pi) => {
+        el.textContent = `${state.labels[pi]} ${state.displays[pi][i]}`.trim();
+      });
+    }
+    function scheduleSyncTour(state) {
+      function frame(now) {
+        if (state.token !== syncTourToken || syncTourState !== state) return;
+        if (state.paused) return;
+        const dt = now - state.last;
+        state.last = now;
+        state.elapsed += dt;
+        const total = (state.n - 1) * state.stepMs;
+        const end = state.loop ? total + state.holdMs : total;
+        if (state.elapsed >= end) {
+          if (state.loop) {
+            state.elapsed = 0;
+            syncApplyFocus(state, 0);
+          } else {
+            syncApplyFocus(state, state.n - 1);
+            state.done = true;
+            syncTourRaf = null;
+            return;
+          }
+        } else {
+          const idx = Math.min(state.n - 1, Math.floor(state.elapsed / state.stepMs));
+          syncApplyFocus(state, idx);
+        }
+        syncTourRaf = requestAnimationFrame(frame);
+      }
+      state.last = performance.now();
+      syncTourRaf = requestAnimationFrame(frame);
+    }
+    function startSyncTour(slide) {
+      stopSyncTour();
+      if (!slide || reduceMotion || qaStatic()) return;
+      const svg = slide.querySelector('svg[data-sync]');
+      if (!svg) return;
+      if (document.body.classList.contains('motion-paused')) return;
+      const split = (value) => (value || '').split(',').filter((v) => v !== '');
+      const xs = split(svg.dataset.x).map(Number);
+      const ys = [split(svg.dataset.y0).map(Number), split(svg.dataset.y1).map(Number)];
+      const displays = [split(svg.dataset.display0), split(svg.dataset.display1)];
+      const years = split(svg.dataset.years);
+      const labels = [svg.dataset.label0 || '', svg.dataset.label1 || ''];
+      const n = years.length;
+      if (n < 2 || xs.length !== n || ys.some((list) => list.length !== n)) return;
+      const band = svg.querySelector('.sync-band');
+      const yearEl = svg.querySelector('.sync-readout-year');
+      const dots = Array.from(svg.querySelectorAll('.sync-focus-dot'));
+      const readouts = Array.from(svg.querySelectorAll('.sync-readout-value'));
+      if (!band || !yearEl || dots.length !== 2 || readouts.length !== 2) return;
+      const state = {
+        svg,
+        n,
+        xs,
+        ys,
+        displays,
+        years,
+        labels,
+        band,
+        year: yearEl,
+        dots,
+        readouts,
+        bandW: Number(svg.dataset.bandWidth) || 24,
+        stepMs: Math.max(200, Number(svg.dataset.stepMs) || 600),
+        holdMs: Math.max(0, Number(svg.dataset.holdMs) || 2200),
+        loop: svg.dataset.loop === 'true',
+        index: -1,
+        elapsed: 0,
+        last: 0,
+        token: syncTourToken,
+        done: false,
+        paused: false,
+      };
+      syncTourState = state;
+      syncApplyFocus(state, 0);
+      scheduleSyncTour(state);
+    }
+    function resumeSyncTour(slide) {
+      if (!slide || reduceMotion || qaStatic()) return;
+      const svg = slide.querySelector('svg[data-sync]');
+      if (!svg) return;
+      const state = syncTourState;
+      if (!state || state.svg !== svg) {
+        startSyncTour(slide);
+        return;
+      }
+      if (state.done || !state.paused) return;
+      state.paused = false;
+      scheduleSyncTour(state);
+    }
+
     // Recorrido de los círculos: un punto pasa de círculo en círculo y cada
     // cifra sube desde cero al llegar. Se repite mientras la lámina esté activa.
     let circleTourToken = 0;
@@ -6075,6 +6210,7 @@
       restartMotion(slides[current]);
       runCountUps(slides[current]);
       startLineTrace(slides[current]);
+      startSyncTour(slides[current]);
       startCircleTour(slides[current]);
       try {
         history.replaceState(null, '', `#slide-${current + 1}`);
@@ -6173,10 +6309,12 @@
         if (paused) {
           stopLineTrace();
           hideLineTrace(slides[current]);
+          pauseSyncTour();
           stopCircleTour();
           finishCircleTour(slides[current]);
         } else {
           startLineTrace(slides[current]);
+          resumeSyncTour(slides[current]);
           startCircleTour(slides[current]);
         }
         if (motionHint) motionHint.textContent = paused ? 'Reanudar' : 'Animación';

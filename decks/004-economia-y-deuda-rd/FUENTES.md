@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 004** · **En revisión** · **v0.10.0** · 29 láminas
-- **Período:** 2000–2026 · **Actualizado:** 2026-12-26
+- **Deck 004** · **En revisión** · **v0.11.0** · 29 láminas
+- **Período:** 2000–2026 · **Actualizado:** 2026-12-27
 - **Emisión por definir**
 
 ## Cobertura
@@ -29,9 +29,10 @@
 | `DGCP-SPNF-DIC-2025` | DGCP / Ministerio de Hacienda y Economía | Deuda del Sector Público No Financiero al 31 de diciembre de 2025 | dic 2025 | 31 dic 2025 | 26 dic 2026 | A | 11 |
 | `BCRD-DEUDA-TRIMESTRAL` | Banco Central de la República Dominicana (BCRD) | Deuda Consolidada por Sector, serie trimestral | 2024–T3 2026 | 30 sep 2026 | 26 dic 2026 | A | 01, 08, 09, 10, 13, 14, 15, 16, 17, 20, 21, 25, 26 |
 | `BCRD-DEUDA-ANUAL` | Banco Central de la República Dominicana (BCRD) | Deuda Consolidada por Sector, serie anual 2000–2025 | 2000–2025 | 31 dic 2025 | 26 dic 2026 | A | 14, 15, 16, 17, 20, 21, 26 |
-| `BCRD-PRELIMINAR-2026` | Banco Central de la República Dominicana (BCRD) | Resultados preliminares de la economía dominicana, enero–septiembre de 2026 | ene–sep 2026 | 30 sep 2026 | 26 dic 2026 | A | 26 |
+| `BCRD-PIB-ANUAL` | Banco Central de la República Dominicana (BCRD) | PIB corriente, índice de volumen encadenado y tasas de crecimiento, base 2018 | 1996–2025 | 31 dic 2025 | 26 dic 2026 | A | 16 |
+| `BCRD-PRELIMINAR-2026` | Banco Central de la República Dominicana (BCRD) | Resultados preliminares de la economía dominicana, enero–septiembre de 2026 | ene–sep 2026 | 30 sep 2026 | 26 dic 2026 | A | 16, 26 |
 | `DIGEPRES-PRES-2026` | DIGEPRES / Ministerio de Hacienda y Economía | Informe explicativo del Proyecto de Ley de Presupuesto General del Estado 2027 | oct–nov 2026 | 25 nov 2026 | 26 dic 2026 | A | 09, 20, 23, 24, 26 |
-| `LEY-35-24` | Congreso Nacional / Ministerio de Hacienda | Ley núm. 35-24 de Responsabilidad Fiscal de las Instituciones Estatales | jul 2024–nov 2026 | nov 2026 | 26 dic 2026 | A | 16, 23, 24, 25, 26 |
+| `LEY-35-24` | Congreso Nacional / Ministerio de Hacienda | Ley núm. 35-24 de Responsabilidad Fiscal de las Instituciones Estatales | jul 2024–nov 2026 | nov 2026 | 26 dic 2026 | A | 23, 24, 25, 26 |
 | `LEY-30-26` | Congreso Nacional / Presidencia | Ley núm. 30-26 de medidas pro-crecimiento económico, simplificación fiscal y mitigación | jun–dic 2026 | 18 jun 2026 | 26 dic 2026 | A | 24 |
 | `LEY-6-06` | Congreso Nacional | Ley núm. 6-06 de Crédito Público | 20 ene 2006 | 20 ene 2006 | 26 dic 2026 | A | 19 |
 | `LEY-167-07` | Congreso Nacional | Ley núm. 167-07 de Recapitalización del Banco Central de la República Dominicana | 13 jul 2007 | 13 jul 2007 | 26 dic 2026 | A | 18, 19 |
@@ -82,7 +83,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Consolidada = SPNF + BCRD bruto − deuda intragubernamental; BCRD neto = BCRD bruto − intragubernamental
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 08 · Cómo medir la deuda; 09 · Radiografía 2026; 10 · Dos bolsas distintas; 13 · Sin contradicción; 14 · Cuatro gobiernos, cuatro resultados; 15 · Por año, Mejía subió más; 16 · Curva 2000–2026; 17 · El pico de 2020 fue de cierre; 20 · Qué explica cada salto; 21 · De 32.1% a 56.9% en ocho años; 25 · La vulnerabilidad real; 26 · Estabilidad macro, ajuste pendiente
+- **Láminas:** 01 · Portada; 08 · Cómo medir la deuda; 09 · Radiografía 2026; 10 · Dos bolsas distintas; 13 · Sin contradicción; 14 · Cuatro gobiernos, cuatro resultados; 15 · Por año, Mejía subió más; 16 · Crecimiento y deuda, año por año; 17 · El pico de 2020 fue de cierre; 20 · Qué explica cada salto; 21 · De 32.1% a 56.9% en ocho años; 25 · La vulnerabilidad real; 26 · Estabilidad macro, ajuste pendiente
 - **Notas:** T3 2026: SPNF 68,171.14; BCRD bruto 16,152.07; intragubernamental 2,224.90; consolidada 82,098.31 (56.61% del PIB); BCRD neto 13,927.17 (9.60%). PIB 145,026.7. Externo 49,325.73; interno 32,772.58.
 
 ### BCRD-DEUDA-ANUAL · Banco Central de la República Dominicana (BCRD)
@@ -96,8 +97,22 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Consolidada = SPNF + BCRD bruto − deuda intragubernamental; ratios copiados de la hoja «Por Sector (% PIB)»
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · Cuatro gobiernos, cuatro resultados; 15 · Por año, Mejía subió más; 16 · Curva 2000–2026; 17 · El pico de 2020 fue de cierre; 20 · Qué explica cada salto; 21 · De 32.1% a 56.9% en ocho años; 26 · Estabilidad macro, ajuste pendiente
+- **Láminas:** 14 · Cuatro gobiernos, cuatro resultados; 15 · Por año, Mejía subió más; 16 · Crecimiento y deuda, año por año; 17 · El pico de 2020 fue de cierre; 20 · Qué explica cada salto; 21 · De 32.1% a 56.9% en ocho años; 26 · Estabilidad macro, ajuste pendiente
 - **Notas:** Hojas «Por Sector (US$)» y «Por Sector (% PIB)». Cierres: consolidada 18.20% (2000), 46.90% (2004), 41.34% (2012), 69.40% (2020), 57.93% (2025); SPNF 13.41%, 28.40%, 32.10%, 56.86%, 48.14%. PIB 2025: US$127,849.2M.
+
+### BCRD-PIB-ANUAL · Banco Central de la República Dominicana (BCRD)
+
+- **Qué mide:** PIB corriente, índice de volumen encadenado y tasas de crecimiento, base 2018
+- **URL:** https://cdn.bancentral.gov.do/documents/estadisticas/sector-real/documents/pib_dolares_2018.xls
+- **Período:** 1996–2025
+- **Corte:** 31 dic 2025
+- **Acceso:** 26 dic 2026
+- **Unidad:** variación % anual / índice 2018=100
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** Variación real anual = (índice de volumen encadenado t / índice t−1 − 1) × 100; coincide con la fila de tasas publicada
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 16 · Crecimiento y deuda, año por año
+- **Notas:** Hoja «PIB per Cápita»: columna 6, PIB Referencia 2018 (índices encadenados), 1991–2025; bloque «Tasas de Crecimiento (%)», 1992–2025. 2023–2025 marcados (p) provisionales. Crecimiento real: 2000 4.65%, 2003 −1.35%, 2020 −7.64%, 2021 13.66%, 2024 4.77%, 2025 2.35%. No se usan las cifras redondeadas de prensa (−7.9%, 14.0%).
 
 ### BCRD-PRELIMINAR-2026 · Banco Central de la República Dominicana (BCRD)
 
@@ -110,8 +125,8 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** IMAE: variación interanual del indicador mensual de actividad económica
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 26 · Estabilidad macro, ajuste pendiente
-- **Notas:** IMAE creció 4.7% en julio–septiembre de 2026 y 4.6% en enero–septiembre de 2026.
+- **Láminas:** 16 · Crecimiento y deuda, año por año; 26 · Estabilidad macro, ajuste pendiente
+- **Notas:** IMAE creció 4.7% en julio–septiembre de 2026 y 4.6% en enero–septiembre de 2026. Por trimestre: 4.1% ene–mar, 5.0% abr–jun y 4.7% jul–sep. Cifras preliminares.
 
 ### DIGEPRES-PRES-2026 · DIGEPRES / Ministerio de Hacienda y Economía
 
@@ -138,7 +153,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Ancla de deuda <40% del PIB al 31 dic 2035 para el Gobierno General Nacional; regla fiscal del artículo 5
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 16 · Curva 2000–2026; 23 · En noviembre de 2026 el déficit subió a 4.2%; 24 · Reglas fiscales en tensión; 25 · La vulnerabilidad real; 26 · Estabilidad macro, ajuste pendiente
+- **Láminas:** 23 · En noviembre de 2026 el déficit subió a 4.2%; 24 · Reglas fiscales en tensión; 25 · La vulnerabilidad real; 26 · Estabilidad macro, ajuste pendiente
 - **Notas:** Promulgada en julio 2024. El ancla de deuda aplica al Gobierno General Nacional, no exactamente al perímetro consolidado SPNF+BCRD. El artículo 5 fue suspendido excepcionalmente hasta el 31 dic 2026 por la Ley 99-26.
 
 ### LEY-30-26 · Congreso Nacional / Presidencia

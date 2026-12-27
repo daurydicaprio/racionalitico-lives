@@ -172,6 +172,7 @@
             "bars",
             "timeline",
             "line",
+            "sync",
             "step",
             "sharebar",
             "stackbar",

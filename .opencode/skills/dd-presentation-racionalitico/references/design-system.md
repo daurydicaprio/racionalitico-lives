@@ -267,6 +267,26 @@ contenedor `.anim`. Aplicado en la lámina 14 (comparación 2019/2020).
 `.legend-key` va en mono .7rem/800 uppercase `--text-sec`; `.legend-desc` en
 .76rem `--muted`. En móvil colapsa a 1 columna. Se usa en la lámina 14.
 
+### 5.8c Dos paneles sincronizados (`sync`)
+Para dos magnitudes con **unidades o escalas distintas** en el mismo período.
+No se usa eje dual: dos paneles apilados comparten un solo eje de años.
+
+- `viewBox` 900×384, `max-width: 1000px`; panel de barras arriba (eje propio,
+  línea cero sólida, barras positivas `--text-sec`, negativas `--accent`) y
+  panel de línea abajo (eje propio, línea `--accent`, puntos de 2.6 px).
+- Cada panel rotula su escala con ticks de 12.5 px y su título en 13.5 px; el
+  eje de años rotula cada 5 años; el texto SVG se mide con `--include-svg`.
+- El marcador común es una banda vertical `--accent` al 10 % y un punto por
+  panel (`.sync-band`, `.sync-focus-dot`), más un marcador de lectura
+  (`.sync-readout-year`, `.sync-readout-value`) con año y valores actuales. El
+  estado estático usa `copy.focus` y debe leerse sin animación.
+- El recorrido es una sola pasada (`startSyncTour`/`resumeSyncTour`), 600 ms
+  por año; termina en el último año y no compite con un bucle. `A` pausa y
+  reanuda el año actual; `prefers-reduced-motion` y `#qa-static` dejan el foco
+  estático del render. No combinar con `trace`, `tour` ni otro bucle.
+- El contraste no afirma causalidad: el copy describe las dos series y deja la
+  lectura al espectador.
+
 ### 5.9 Donut
 Círculo de fondo `--elevated`, arco de acento con
 `stroke-dasharray="{pct*C} {C}"`, `stroke-linecap: round`,
@@ -1192,6 +1212,7 @@ color de marca. Clases principales:
 | Leyenda | `.rc-legend`, `.rc-legend-swatch` | Automática en `stackbar` y waffle; multi-serie en el resto. |
 | Recorrido de línea | `.line-trace-layer`, `.line-trace-dot`, `.line-trace-card` | `copy.trace: true`. Un punto recorre la serie y una tarjeta muestra año, muertes y acumulado. Lo controla JS, no CSS. |
 | Recorrido de círculos | `.circle-tour-dot` | `copy.tour: true`. Un punto salta de círculo en círculo y dispara el contador de cada cifra. Lo controla JS. |
+| Paneles sincronizados | `.sync-band`, `.sync-focus-dot`, `.sync-readout-year`, `.sync-readout-value` | Tipo `sync`. Banda y puntos recorren el mismo año en dos paneles; escalas propias, un eje de años. Lo controla JS, no CSS. |
 
 La decisión de qué arquetipo usar vive en `chart-library.md`; las recetas de
 campos, en `deck-spec.md` §3. Regla de marca: series en `text → muted → accent
@@ -1350,22 +1371,25 @@ estándar es suficiente.
 
 ### 7.7 Recorridos de datos (JS)
 
-Dos animaciones no son bucles CSS: dependen del estado de la lámina y del botón
-`A`. Se activan desde `goTo()` y se detienen al salir.
+Tres animaciones no son bucles CSS: dependen del estado de la lámina y del
+botón `A`. Se activan desde `goTo()` y se detienen al salir.
 
-| Flag | Lámina | Efecto | Implementación |
+| Flag / tipo | Lámina | Efecto | Implementación |
 |---|---|---|---|
 | `copy.trace: true` | `line` | Un punto recorre la polilínea; una tarjeta muestra año, muertes y acumulado; ~25 s por vuelta. | `startLineTrace()` / `stopLineTrace()` leen `data-line-trace`, `data-values` y `data-labels`; dibujan en `.line-trace-layer`. |
 | `copy.tour: true` | `circles` | Un punto salta de círculo en círculo; cada cifra sube desde 0; ~12 s por vuelta. | `startCircleTour()` / `stopCircleTour()` leen `data-circle-tour` y `data-tour-value`; usan `.circle-tour-dot`. |
+| `type: "sync"` | `sync` | Banda y puntos marcan el mismo año en dos paneles alineados; una sola pasada, 600 ms/año, termina en el último año (o repite si `loop: true`). | `startSyncTour()` / `pauseSyncTour()` / `resumeSyncTour()` leen `data-sync`, `data-x`, `data-y-0/1`, `data-display-0/1`, `data-label-0/1` y los años; mueven `.sync-band`, `.sync-focus-dot`, `.sync-readout-*`. |
 
 Reglas:
 
-- El renderer solo emite los atributos si el flag está en `copy`; sin flag no
-  hay capa ni JS.
-- `A` detiene y reanuda; `goTo()` detiene el recorrido anterior.
+- El renderer solo emite los atributos si el flag o tipo corresponde; sin flag
+  no hay capa ni JS.
+- `A` detiene y reanuda; `goTo()` detiene el recorrido anterior. En `sync`,
+  pausar conserva el año actual y reanudar continúa desde ahí.
 - `#qa-static` (inyectado por `qa-deck.mjs`) deja el estado final: línea sin
-  punto y círculos con su cifra. Las capturas de QA no dependen del tiempo.
-- No combinar `trace` y `tour` en la misma lámina.
+  punto, círculos con su cifra y `sync` en su año estático (`focus`). Las
+  capturas de QA no dependen del tiempo.
+- No combinar `trace`, `tour` y `sync` en la misma lámina.
 
 ## 8. Teclado
 

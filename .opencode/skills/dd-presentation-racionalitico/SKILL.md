@@ -444,6 +444,16 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     de combustibles, por ejemplo—, dilo en la bajada y en el footnote; no lo
     presentes como una sola ejecución contable. Al retirar una lámina, retira o
     marca como retirado su CSV o su nota para no dejar cifras huérfanas.
+42. **Dos escalas distintas se separan en dos paneles, nunca en un eje dual.**
+    Si dos series tienen unidades o magnitudes incomparables en el mismo
+    período, usa `sync`: paneles alineados con escalas propias y un mismo eje
+    de años, una banda y un punto que marcan el mismo año. El recorrido es una
+    sola pasada prudente (600 ms/año), `A` pausa y reanuda en el año actual, y
+    `prefers-reduced-motion` deja el foco estático. El pie declara base, corte y
+    perímetro; el copy contrasta sin afirmar causalidad y deja la conclusión al
+    espectador. `sync` no compite con bucles ni con `trace`/`tour` en la misma
+    lámina, y todo su texto SVG debe medir ≥12 px efectivos con
+    `legibility:audit --include-svg`.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 
@@ -719,6 +729,15 @@ Estados: `draft → review → ready → published → archived`.
 Reglas de versión: `0.x` antes de emitir; `1.0.0` en la primera emisión;
 `1.x.0` para láminas nuevas o cambio de argumento; `1.0.x` para corregir un
 dato, título o footnote. Detalle en `docs/ciclo-de-vida.md`.
+
+### 6.1 Contraste de dos series con `sync`
+
+Cuando el deck necesite contrastar dos magnitudes de distinta unidad en el
+mismo período (por ejemplo, crecimiento real del PIB y deuda como % del PIB), no
+las superpongas en un eje dual. Usa el renderer `sync` (`deck-spec.md` §3.28):
+dos paneles apilados, escalas propias rotuladas, mismo eje de años y una sola
+pasada anual con `A` para pausar. El estado estático (`copy.focus`) debe
+entenderse sin animación y el footnote debe declarar base, corte y perímetro.
 
 ## 7. Animación (resumen operativo)
 

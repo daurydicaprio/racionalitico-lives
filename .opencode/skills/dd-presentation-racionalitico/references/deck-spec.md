@@ -988,6 +988,58 @@ etiqueta o en `note`.
 }
 ```
 
+### 3.28 `sync` (dos paneles alineados)
+
+Dos series con **unidades o escalas distintas** a lo largo del mismo tiempo.
+Nunca se dibujan en un eje dual: van en dos paneles apilados, cada uno con su
+propio `min`/`max` y sus `ticks`, y comparten el mismo eje de años. Una banda y
+un punto por panel marcan el mismo año en ambos.
+
+```json
+{
+  "type": "sync",
+  "copy": {
+    "title": "Crecimiento y deuda, año por año.",
+    "sub": "PIB real anual y deuda consolidada como % del PIB, 2000–2025. Dos escalas propias y un mismo eje de años.",
+    "labels": ["2000", "2001", "2025"],
+    "focus": 2,
+    "stepMs": 600,
+    "panels": [
+      {
+        "label": "Crecimiento real del PIB, variación anual (%)",
+        "shortLabel": "PIB real",
+        "type": "bars",
+        "values": [4.65, 2.47, 2.35],
+        "min": -10, "max": 15, "ticks": [-10, 0, 10],
+        "decimals": 2, "signed": true, "unit": "%"
+      },
+      {
+        "label": "Deuda pública consolidada (% del PIB)",
+        "shortLabel": "Deuda",
+        "type": "line",
+        "values": [18.2, 19.76, 57.93],
+        "min": 0, "max": 80, "ticks": [0, 20, 40, 60, 80],
+        "decimals": 2, "unit": "%"
+      }
+    ]
+  }
+}
+```
+
+- `panels`: exactamente dos; `type` es `bars` o `line`. `values` tiene una
+  entrada por `labels`; `label` es el título del panel y `shortLabel` la
+  etiqueta corta del marcador. `min`/`max` son obligatorios.
+- `focus`: índice del año que se ve en el estado estático (reduced motion / QA).
+- `stepMs` (600 por defecto): ritmo del recorrido anual. `loop: true` repite
+  tras `holdMs` (2200 por defecto); sin `loop`, el recorrido es una sola pasada
+  y termina en el último año.
+- `signed: true` antepone `+` a los positivos (para variaciones); `decimals`
+  fija decimales; `unit` se pega al valor (`%` por defecto).
+- El SVG tiene `max-width: 1000px`; el texto del gráfico se dimensiona para
+  leerse a ≥12 px efectivos a 1366×768.
+- No lleva `copy.note` posterior: la aclaración de corte o método va en `sub` o
+  en `footnote`.
+
 ---
 
 ## 4. Fuentes

@@ -32,6 +32,7 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
 | ¿De cada 100, cuántos caen en cada grupo? | Waffle de 100 con glifo | `dots` (`mode: "waffle"`, `glyph: "window"`) | Cuando la suma no es 100. |
 | ¿Cuánto es esto al lado de aquello? | Círculos de área | `circles` | Diferencias menores al 30%. |
 | ¿Cuál es la tendencia? | Línea | `line` | Menos de 4 puntos. |
+| ¿Cómo evolucionan dos series de distinta unidad en el mismo tiempo? | Dos paneles sincronizados | `sync` | Si comparten unidad o no hay un mismo eje temporal. |
 | ¿Cuándo cambió el régimen? | Escalera | `step` | Tendencias continuas. |
 | ¿Cuándo ocurrió cada hito? | Timeline de puntos | `timeline` | Más de 6 hitos. |
 | ¿Dónde cae una fecha entre dos extremos? | Timeline con eje proporcional | `timeline` (`mode: "axis"`) | Hitos que necesitan detalle largo. |
@@ -61,7 +62,10 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
     área se mantiene honesta.
 11. Si la idea es **una secuencia de pasos o etapas**, escalera (`steps`) o
     proyección (`plan`), y se declara que la altura es ordinal.
-12. Si el gráfico no aclara, no va: usa `statement` o `metrics`.
+12. Si la idea es **dos magnitudes de distinta unidad en el tiempo**, dos
+    paneles alineados (`sync`) con escalas propias y un mismo eje de años;
+    nunca un eje dual.
+13. Si el gráfico no aclara, no va: usa `statement` o `metrics`.
 
 ---
 
@@ -90,6 +94,7 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
 | Arquetipo | Tipo | Campos clave | Receta |
 |---|---|---|---|
 | Línea simple | `line` | `series` objeto o array, `pulse` | 4+ puntos; resalta el último; `pulse` añade el anillo del corte. |
+| Dos paneles sincronizados | `sync` | `labels`, `panels[2]` (`type`, `values`, `label`, `shortLabel`, `min`, `max`, `ticks`), `focus`, `stepMs` | Dos unidades distintas, mismo eje de años; barras arriba y línea abajo; recorrido único 2000→2025, `A` pausa; estado estático en `focus`. |
 | Línea multi-serie | `line` | `series[]`, `tone`, `dashed`, `endLabels` | Máximo 3 series; etiquetas al final. |
 | Línea con umbral | `line` | `threshold` | Línea punteada roja; rótulo a la derecha. |
 | Línea con umbrales | `line` | `thresholds[].value`, `label` | Dos o tres umbrales; el rótulo va sobre el extremo izquierdo. |
@@ -188,6 +193,10 @@ arquetipo, verifica estas reglas.
 - **Cambio porcentual con base explícita.** `+22.7% desde 2019`, no `+22.7%`
   colgando de un gráfico que empieza en 2016. La base y el período van en la
   misma frase o en la etiqueta.
+- **Dos unidades, dos paneles.** Si dos series tienen unidades o escalas
+  distintas (crecimiento real % y deuda % del PIB), no comparten eje dual: usa
+  `sync` con dos paneles apilados, escalas propias y el mismo eje de años. La
+  banda vertical marca el mismo año en ambos sin sugerir causalidad.
 
 ### Magnitud, área y conteo
 
@@ -274,6 +283,10 @@ arquetipo; el renderer lo produce con los tokens de la marca.
 - [ ] La distancia o el área es proporcional al dato (timeline, círculos, puntos).
 - [ ] En `growth`, el área es honesta y el pie declara la razón.
 - [ ] En `figures`, todas las siluetas comparten escala y línea de base.
+- [ ] En `sync`, cada panel tiene su propia escala visible, comparten el mismo
+      eje de años y el texto del SVG se lee a ≥12 px efectivos.
+- [ ] En `sync`, el estado estático (`focus`) se entiende sin animación y el
+      recorrido anual no afirma causalidad.
 - [ ] En `steps` y `plan`, el pie aclara que la altura es una secuencia, no una magnitud.
 - [ ] El título usa el mismo denominador y la misma base que la tasa.
 - [ ] Las partes suman el total declarado o el footnote explica el redondeo.

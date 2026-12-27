@@ -1,6 +1,7 @@
 # Metodología y trazabilidad — deuda pública RD (2000–2026)
 
 > Nota de cálculo del deck 004. Fecha de acceso a fuentes: **26 dic 2026**.
+> Última actualización metodológica: **27 dic 2026** (crecimiento real del PIB).
 > Todos los archivos originales están en `data/raw/` (ignorado por git) y sus
 > URL, cortes y SHA-256 están en `../README.md`.
 
@@ -14,6 +15,8 @@
 | Deuda SPNF mensual y acreedores | DGCP / Ministerio de Hacienda, `Noviembre-2026-Cifras-de-deuda-Web-MHE.xlsx`, `Octubre-2026-Cifras-de-deuda-Web-MHE_5597.xlsx`, `Diciembre-2025-Cifras-de-deuda-Web-MHE.xlsx`, hoja `Saldo Deuda` | 31 dic 2025, 31 oct 2026 y 30 nov 2026 |
 | Contexto pre-2000 (solo deuda externa) | BCRD, `Deuda1961-2004.xls` | 1996–1999 (cierre) |
 | PIB nominal en US$ (verificación de denominadores) | BCRD, `pib_dolares_2018.xls` | 1996–2025(p) |
+| Crecimiento real anual del PIB (base 2018) | BCRD, `pib_dolares_2018.xls`, hoja `PIB per Cápita` (índice de volumen encadenado) | 1996–2025(p) |
+| PIB trimestral base 2018 (verificación 2026) | BCRD, `pib_2018.xlsx`, hoja `PIB_Trimestral` | Q1–Q2 2026(p) |
 | Presupuesto 2027 y reformulaciones 2026 | DIGEPRES, Informe Explicativo Ley 103-26 (PGE 2027) | nov 2026 |
 | Macroeconomía 2026 | BCRD, Resultados preliminares de la economía dominicana, enero–septiembre 2026 | sep 2026 |
 | Crisis bancaria y recapitalización | Ley 167-07, Ley 6-06, Decreto 1093-04 y estados financieros auditados del BCRD 2004–2005 | 2003–2007 |
@@ -209,10 +212,44 @@ de `pib_dolares_2018.xls`:
 El archivo pre-2000 termina en junio de 2004; para 2004 se usa la serie anual
 consolidada (`Deuda_Consolidada_Por_Sector.xls`).
 
-## 10. Redondeo y archivos procesados
+## 10. Crecimiento real del PIB (base 2018)
+
+- **Fuente:** BCRD, `pib_dolares_2018.xls`, hoja `PIB per Cápita`.
+  Columna 6: `PIB Referencia 2018 (Índices Encadenados)`, años 1991–2025;
+  bloque `Tasas de Crecimiento (%)`, columna 6: variación real anual
+  1992–2025. 2023–2025 están marcados `(p)` provisionales.
+- **Fórmula:** `(Índice de volumen t / Índice de volumen t−1 − 1) × 100`.
+  Se verificó que coincide con la fila publicada de crecimiento para cada año.
+- **Serie 2000–2025 usada en la lámina de contraste (% anual):**
+  2000 4.65; 2001 2.47; 2002 4.49; 2003 −1.35; 2004 2.59; 2005 9.43;
+  2006 9.17; 2007 7.42; 2008 3.27; 2009 1.00; 2010 8.40; 2011 3.19;
+  2012 2.78; 2013 4.93; 2014 7.11; 2015 6.99; 2016 6.72; 2017 3.93;
+  2018 7.10; 2019 4.90; 2020 −7.64; 2021 13.66; 2022 5.27; 2023 2.16;
+  2024 4.77; 2025 2.35.
+- **Discrepancias con la tabla de prensa o de terceros:** la tabla recibida
+  redondeaba 2020 a −7.9% y 2021 a 14.0%; la serie oficial base 2018 publica
+  **−7.64%** y **13.66%**. Para 2024 y 2025 coinciden 4.77% y 2.35%. Las
+  cifras pre-2000 de terceros son aproximadas y no se usan para la lámina
+  (que empieza en 2000). Se prioriza la serie oficial del BCRD.
+- **2026 parcial (no se mezcla con la serie anual):** `infeco_preliminar2026-09.pdf`
+  reporta crecimiento de **4.6%** en enero–septiembre 2026: 4.1% ene–mar,
+  5.0% abr–jun y 4.7% jul–sep. `pib_2018.xlsx` solo llega a Q2 2026:
+  4.0759% (Q1), 4.9463% (Q2) y promedio 4.5122%; es un corte anterior y se
+  usa solo como verificación. El pie de la lámina cita 4.6% (ene–sep) y la
+  deuda consolidada de T3 2026 (56.61%).
+- **Contraste con deuda:** los ratios de deuda se leen de
+  `Deuda_Consolidada_Por_Sector.xls` (hoja `Por Sector (% PIB)`), no se
+  recalculan con este archivo de PIB. La lámina `sync` usa dos paneles con
+  escalas propias y un mismo eje de años; no hay eje dual ni afirmación causal.
+  Años: 2000–2025 (26 cierres anuales).
+
+## 11. Redondeo y archivos procesados
 
 - `processed/serie-deuda-2000-2025.csv`: US$M con 2 decimales; ratios con
   2 decimales; PIB con 1 decimal. Reproduce 2000–2025.
+- `processed/pib-real-1996-2025.csv`: índice de volumen encadenado con 6
+  decimales y variación real con 2 decimales; `estado` indica `preliminar`
+  para 2023–2025. Reproduce 1996–2025.
 - `processed/deuda-trimestral-2024-2026.csv`: 8 trimestres (dic 2024–sep
   2026) con US$M y ratios a 2 decimales. Incluye BCRD neta calculada.
 - `processed/deuda-spnf-mensual-2025-2026.csv`: dic 2025, oct 2026 y nov

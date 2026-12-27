@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 004** · **En revisión** · **v0.10.0** · 29 láminas
-- **Período:** 2000–2026 · **Actualizado:** 2026-12-26
+- **Deck 004** · **En revisión** · **v0.11.0** · 29 láminas
+- **Período:** 2000–2026 · **Actualizado:** 2026-12-27
 - **Emisión por definir**
 - **Slug:** `economia-y-deuda-rd`
 - **Láminas:** 29
 - **Tema por defecto:** dark
-- **Duración estimada:** 23 min (1350 s)
-- **Fuentes:** 15
+- **Duración estimada:** 22 min (1345 s)
+- **Fuentes:** 16
 
 ## Mapa de teclas
 
@@ -31,7 +31,7 @@
 | 13 | `9` | Sin contradicción | statement | Radiografía 2026 | 30 |
 | 14 | `w` | Cuatro gobiernos, cuatro resultados | table | Quién se endeudó más | 90 |
 | 15 | `e` | Por año, Mejía subió más | bars | Quién se endeudó más | 55 |
-| 16 | `r` | Curva 2000–2026 | line | Quién se endeudó más | 70 |
+| 16 | `r` | Crecimiento y deuda, año por año | sync | Quién se endeudó más | 65 |
 | 17 | `5` | El pico de 2020 fue de cierre | metrics | Quién se endeudó más | 50 |
 | 18 | `6` | La crisis bancaria de 2003 | panel | Quién se endeudó más | 55 |
 | 19 | `k` | De 2004 a 2007 se armó el marco | timeline | Quién se endeudó más | 60 |
@@ -230,18 +230,17 @@
 - **Fuente:** `BCRD-DEUDA-ANUAL`, `BCRD-DEUDA-TRIMESTRAL`
 - **Footnote:** Var. neta consolidada/PIB ÷ años; 2020–2026 usa 5.75 años hasta T3 2026. Cálculo propio sobre BCRD.
 
-### 16 · Curva 2000–2026
+### 16 · Crecimiento y deuda, año por año
 
-- **Tecla:** `r` · **Tipo:** `line` · **Duración:** 70 s
-- **Objetivo:** Mostrar la trayectoria completa de la deuda consolidada con sus puntos de inflexión y la meta de la Ley 35-24.
-- **Titular:** 26 años de deuda en una curva.
-- **Contexto:** Deuda Pública Consolidada (% del PIB) desde 2000 hasta el tercer trimestre de 2026.
-- **Hitos:** rescate BC 2003–04 · pandemia 2020
-- **Datos:** 2000 18.20%; 2004 46.90%; 2009 36.39%; 2012 41.34%; 2020 69.40%; T3 2026 56.61%.
-- **Visual:** Línea histórica con eventos 2003–04 y 2020, umbral 40% (Ley 35-24) y rótulos en inicio, 2004, 2020 y T3 2026.
-- **Animación:** Trazo progresivo de línea.
-- **Fuente:** `BCRD-DEUDA-ANUAL`, `BCRD-DEUDA-TRIMESTRAL`, `LEY-35-24`
-- **Footnote:** BCRD anual 2000–2025 y T3 2026. Línea roja: meta <40% PIB a 2035 (Ley 35-24, Gobierno General).
+- **Tecla:** `r` · **Tipo:** `sync` · **Duración:** 65 s
+- **Objetivo:** Contrastar en un mismo eje de años cuánto creció la economía real y cuánto pesó la deuda consolidada, sin mezclar escalas ni inferir causalidad.
+- **Titular:** Crecimiento y deuda, año por año.
+- **Contexto:** PIB real anual y deuda consolidada como % del PIB, 2000–2025. Dos escalas propias y un mismo eje de años.
+- **Datos:** PIB real anual 2000 4.65%, 2003 −1.35%, 2020 −7.64%, 2021 13.66%, 2025 2.35%; deuda consolidada/PIB 2000 18.20%, 2004 46.90%, 2020 69.40%, 2025 57.93%.
+- **Visual:** Dos paneles alineados con un solo eje de años: barras de crecimiento real arriba y línea de deuda consolidada como % del PIB abajo; escalas propias, sin eje dual.
+- **Animación:** Recorrido único 2000–2025 (600 ms/año): banda y puntos marcan el mismo año en ambos paneles; termina en 2025. A pausa y reanuda; reduced motion deja el foco estático.
+- **Fuente:** `BCRD-PIB-ANUAL`, `BCRD-DEUDA-ANUAL`, `BCRD-DEUDA-TRIMESTRAL`, `BCRD-PRELIMINAR-2026`
+- **Footnote:** PIB real base 2018 (2023–2025 p); deuda consolidada BCRD. Ene–sep 2026: PIB +4.6%; T3: 56.61%.
 
 ### 17 · El pico de 2020 fue de cierre
 
@@ -402,7 +401,7 @@
 - **Objetivo:** Listar las fuentes primarias oficiales, legales y de contexto con sus cortes.
 - **Titular:** Fuentes oficiales
 - **Contexto:** Documentos primarios, legislación y contexto. Cada cifra del deck se rastrea en esta lista y en FUENTES.md.
-- **Datos:** 15 fichas: DGCP, BCRD, DIGEPRES, legislación y contexto.
+- **Datos:** 16 fichas: DGCP, BCRD, DIGEPRES, legislación y contexto.
 - **Visual:** Tres columnas compactas generadas desde sources.
 - **Animación:** Entrada estándar.
 - **Fuente:** —

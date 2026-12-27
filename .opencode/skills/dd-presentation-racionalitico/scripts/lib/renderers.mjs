@@ -1539,6 +1539,164 @@ ${legend}${c.note ? `        <p class="sub anim d2" style="margin-top: 12px; fon
 }
 
 /* ------------------------------------------------------------------ */
+/* Dos paneles sincronizados (barras arriba, línea abajo)              */
+/* ------------------------------------------------------------------ */
+
+function syncNumber(v, decimals = 2, signed = false, unit = '') {
+  const value = n(v);
+  const text = Math.abs(value).toFixed(decimals);
+  if (value < 0) return `−${text}${unit}`;
+  return `${signed && value > 0 ? '+' : ''}${text}${unit}`;
+}
+
+function sync(slide) {
+  const c = slide.copy;
+  const labels = Array.isArray(c.labels) ? c.labels.map((label) => String(label)) : [];
+  const panels = Array.isArray(c.panels) ? c.panels.slice(0, 2) : [];
+  if (!labels.length || panels.length !== 2) {
+    return { body: '      <div class="stage stage--data"><p class="sub">Gráfico sync sin datos.</p></div>\n' };
+  }
+
+  const count = labels.length;
+  const W = 900;
+  const H = 384;
+  const left = 64;
+  const right = 24;
+  const plotW = W - left - right;
+  const step = plotW / count;
+  const bandW = Math.max(18, step - 4);
+  const cx = (i) => left + (i + 0.5) * step;
+
+  const top0 = 68;
+  const bottom0 = 188;
+  const top1 = 228;
+  const bottom1 = 344;
+  const bounds = [
+    { top: top0, bottom: bottom0, labelY: 56 },
+    { top: top1, bottom: bottom1, labelY: 216 },
+  ];
+
+  const geo = panels.map((panel, pi) => {
+    const values = (Array.isArray(panel.values) ? panel.values : []).map(n);
+    const min = panel.min != null ? n(panel.min) : Math.min(...values, 0);
+    const max = panel.max != null ? n(panel.max) : Math.max(...values, 1);
+    const span = max - min || 1;
+    const { top, bottom, labelY } = bounds[pi];
+    const y = (value) => top + ((max - value) / span) * (bottom - top);
+    const ticks = Array.isArray(panel.ticks) && panel.ticks.length
+      ? panel.ticks.map(n)
+      : [min, min + span / 2, max];
+    return { panel, values, min, max, span, top, bottom, labelY, y, ticks };
+  });
+
+  const focus = c.focus != null && Number.isFinite(Number(c.focus))
+    ? Math.max(0, Math.min(count - 1, Math.round(Number(c.focus))))
+    : count - 1;
+
+  const grid = geo.map((g) => g.ticks.map((tick) => {
+    const gy = g.y(tick);
+    const isZero = Math.abs(tick) < 1e-9;
+    return `            <line x1="${left}" y1="${gy.toFixed(1)}" x2="${W - right}" y2="${gy.toFixed(1)}" stroke="var(--border)" stroke-dasharray="${isZero ? 'none' : '3 6'}" opacity="${isZero ? 1 : 0.65}"/>
+            <text x="${left - 10}" y="${(gy + 4).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">${esc(syncNumber(tick, 0))}</text>`;
+  }).join('\n')).join('\n');
+
+  let marks = '';
+  const yAttrs = [];
+  const displayAttrs = [];
+
+  geo.forEach((g, pi) => {
+    const color = pi === 1 ? 'var(--accent)' : 'var(--text-sec)';
+    const yList = [];
+    const displays = [];
+    if (g.panel.type === 'bars') {
+      const zeroY = g.y(0);
+      marks += g.values.map((value, i) => {
+        const valueY = g.y(value);
+        const y = value >= 0 ? valueY : zeroY;
+        const height = Math.max(0.8, Math.abs(valueY - zeroY));
+        yList.push(valueY.toFixed(1));
+        displays.push(syncNumber(value, g.panel.decimals ?? 2, !!g.panel.signed, g.panel.unit ?? '%'));
+        return `            <rect class="sync-bar" x="${(cx(i) - step * 0.29).toFixed(1)}" y="${y.toFixed(1)}" width="${(step * 0.58).toFixed(1)}" height="${height.toFixed(1)}" rx="2" fill="${value < 0 ? 'var(--accent)' : 'var(--text-sec)'}" opacity="${value < 0 ? 1 : 0.9}"/>`;
+      }).join('\n');
+    } else {
+      const points = g.values.map((value, i) => {
+        const py = g.y(value);
+        yList.push(py.toFixed(1));
+        displays.push(syncNumber(value, g.panel.decimals ?? 2, !!g.panel.signed, g.panel.unit ?? '%'));
+        return `${cx(i).toFixed(1)},${py.toFixed(1)}`;
+      }).join(' ');
+      marks += `            <polyline class="svg-line" fill="none" stroke="${color}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" points="${points}"/>\n`;
+      marks += g.values.map((value, i) => `            <circle cx="${cx(i).toFixed(1)}" cy="${g.y(value).toFixed(1)}" r="2.6" fill="${color}"/>`).join('\n');
+    }
+    marks += `\n            <text class="sync-panel-label" x="16" y="${g.labelY}" fill="var(--text-sec)" font-size="13.5" font-weight="800">${esc(g.panel.label || '')}</text>`;
+    yAttrs.push(yList);
+    displayAttrs.push(displays);
+  });
+
+  const xTicks = Array.isArray(c.xTicks) && c.xTicks.length
+    ? c.xTicks.map(n)
+    : labels.map((_, i) => i).filter((i) => i === 0 || i === count - 1 || i % 5 === 0);
+  const xLabels = xTicks.map((i) => {
+    const idx = Math.max(0, Math.min(count - 1, Math.round(i)));
+    return `            <text x="${cx(idx).toFixed(1)}" y="370" text-anchor="middle" fill="var(--muted)" font-size="12.5" font-weight="700" class="mono">${esc(labels[idx])}</text>`;
+  }).join('\n');
+
+  const focusX = cx(focus);
+  const focus0 = geo[0].y(geo[0].values[focus]);
+  const focus1 = geo[1].y(geo[1].values[focus]);
+  const readout = geo.map((g, pi) => {
+    const display = displayAttrs[pi][focus];
+    const label = g.panel.shortLabel || '';
+    const classes = 'sync-readout-value';
+    const fill = pi === 1 ? 'var(--accent)' : 'var(--text-sec)';
+    return `            <text class="${classes} mono" x="${pi === 0 ? 82 : 256}" y="26" fill="${fill}" font-size="15" font-weight="800">${esc(`${label} ${display}`.trim())}</text>`;
+  }).join('\n');
+
+  const dataAttrs = [
+    'data-sync="true"',
+    `data-x="${labels.map((_, i) => cx(i).toFixed(1)).join(',')}"`,
+    `data-y-0="${yAttrs[0].join(',')}"`,
+    `data-y-1="${yAttrs[1].join(',')}"`,
+    `data-display-0="${attr(displayAttrs[0].join(','))}"`,
+    `data-display-1="${attr(displayAttrs[1].join(','))}"`,
+    `data-label-0="${attr(geo[0].panel.shortLabel || '')}"`,
+    `data-label-1="${attr(geo[1].panel.shortLabel || '')}"`,
+    `data-years="${attr(labels.join(','))}"`,
+    `data-band-width="${bandW.toFixed(1)}"`,
+    `data-focus="${focus}"`,
+    `data-step-ms="${Math.max(200, Number(c.stepMs) || 600)}"`,
+    `data-hold-ms="${Math.max(0, Number(c.holdMs) || 2200)}"`,
+    `data-loop="${c.loop === true ? 'true' : 'false'}"`,
+  ].join(' ');
+
+  return {
+    body: `      <div class="stage stage--data">
+${titleBlock(c)}        <div class="chart-wrap anim d1" style="max-width: 1000px;">
+          <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="${attr(plain(c.title || slide.title))}" ${dataAttrs}>
+            <g class="sync-grid">
+${grid}
+            </g>
+            <g class="sync-marks">
+${marks}
+            </g>
+            <g class="sync-axis">
+${xLabels}
+            </g>
+            <g class="sync-focus-layer" aria-hidden="true">
+              <rect class="sync-band" x="${(focusX - bandW / 2).toFixed(1)}" y="${(top0 - 4).toFixed(1)}" width="${bandW.toFixed(1)}" height="${(bottom1 - top0 + 8).toFixed(1)}" rx="4"/>
+              <circle class="sync-focus-dot sync-focus-dot--0" cx="${focusX.toFixed(1)}" cy="${focus0.toFixed(1)}" r="4.4"/>
+              <circle class="sync-focus-dot sync-focus-dot--1" cx="${focusX.toFixed(1)}" cy="${focus1.toFixed(1)}" r="5.4"/>
+              <text class="sync-readout-year mono" x="16" y="26" fill="var(--accent)" font-size="21" font-weight="900">${esc(labels[focus])}</text>
+${readout}
+            </g>
+          </svg>
+        </div>
+${footnote(slide)}      </div>
+`,
+  };
+}
+
+/* ------------------------------------------------------------------ */
 /* Escalera (step chart)                                               */
 /* ------------------------------------------------------------------ */
 
@@ -2204,6 +2362,7 @@ const RENDERERS = {
   bars,
   timeline,
   line,
+  sync,
   step,
   sharebar,
   stackbar,

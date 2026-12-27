@@ -10,13 +10,13 @@
   "meta": {
     "author": "Racionalítico",
     "period": "2000–2026",
-    "description": "Análisis de la deuda pública consolidada y del SPNF en República Dominicana (2000–2026), con énfasis en la gestión 2020–2026, la crisis bancaria de 2003, el marco legal 2004–2007, el presupuesto reformulado de noviembre de 2026 y la Ley 35-24.",
+    "description": "Análisis de la deuda pública consolidada y del SPNF en República Dominicana (2000–2026), con series oficiales BCRD/DGCP, crecimiento real del PIB base 2018, énfasis en la gestión 2020–2026, la crisis bancaria de 2003, el marco legal 2004–2007, el presupuesto reformulado de noviembre de 2026 y la Ley 35-24.",
     "series": "Racionalítico Lives",
     "number": "004",
     "status": "review",
-    "version": "0.10.0",
+    "version": "0.11.0",
     "created": "2026-11-30",
-    "updated": "2026-12-26",
+    "updated": "2026-12-27",
     "emission": {
       "planned": null,
       "published": null,
@@ -83,9 +83,18 @@
           26,
           29
         ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-27",
+        "version": "0.11.0",
+        "note": "Registra la serie oficial de crecimiento real del PIB base 2018 (BCRD) y sustituye la lámina 16 «26 años de deuda en una curva» por «Crecimiento y deuda, año por año», con dos paneles sincronizados y escalas propias; evita repetir la misma curva en dos láminas seguidas. Se actualizan fuentes y notas metodológicas.",
+        "slides": [
+          16
+        ]
       }
     ],
-    "summary": "Deuda consolidada, SPNF y Banco Central en República Dominicana (2000–2026), con datos oficiales BCRD/DGCP, origen de la crisis de 2003, marco legal y presupuesto reformulado de noviembre de 2026."
+    "summary": "Deuda consolidada, SPNF y Banco Central en República Dominicana (2000–2026), con datos oficiales BCRD/DGCP, crecimiento real del PIB, origen de la crisis de 2003, marco legal y presupuesto reformulado de noviembre de 2026."
   },
   "acts": [
     {
@@ -172,6 +181,20 @@
       "notes": "Hojas «Por Sector (US$)» y «Por Sector (% PIB)». Cierres: consolidada 18.20% (2000), 46.90% (2004), 41.34% (2012), 69.40% (2020), 57.93% (2025); SPNF 13.41%, 28.40%, 32.10%, 56.86%, 48.14%. PIB 2025: US$127,849.2M."
     },
     {
+      "id": "BCRD-PIB-ANUAL",
+      "org": "Banco Central de la República Dominicana (BCRD)",
+      "title": "PIB corriente, índice de volumen encadenado y tasas de crecimiento, base 2018",
+      "url": "https://cdn.bancentral.gov.do/documents/estadisticas/sector-real/documents/pib_dolares_2018.xls",
+      "period": "1996–2025",
+      "cut": "31 dic 2025",
+      "accessed": "26 dic 2026",
+      "unit": "variación % anual / índice 2018=100",
+      "geography": "República Dominicana",
+      "formula": "Variación real anual = (índice de volumen encadenado t / índice t−1 − 1) × 100; coincide con la fila de tasas publicada",
+      "confidence": "A",
+      "notes": "Hoja «PIB per Cápita»: columna 6, PIB Referencia 2018 (índices encadenados), 1991–2025; bloque «Tasas de Crecimiento (%)», 1992–2025. 2023–2025 marcados (p) provisionales. Crecimiento real: 2000 4.65%, 2003 −1.35%, 2020 −7.64%, 2021 13.66%, 2024 4.77%, 2025 2.35%. No se usan las cifras redondeadas de prensa (−7.9%, 14.0%)."
+    },
+    {
       "id": "BCRD-PRELIMINAR-2026",
       "org": "Banco Central de la República Dominicana (BCRD)",
       "title": "Resultados preliminares de la economía dominicana, enero–septiembre de 2026",
@@ -183,7 +206,7 @@
       "geography": "República Dominicana",
       "formula": "IMAE: variación interanual del indicador mensual de actividad económica",
       "confidence": "A",
-      "notes": "IMAE creció 4.7% en julio–septiembre de 2026 y 4.6% en enero–septiembre de 2026."
+      "notes": "IMAE creció 4.7% en julio–septiembre de 2026 y 4.6% en enero–septiembre de 2026. Por trimestre: 4.1% ene–mar, 5.0% abr–jun y 4.7% jul–sep. Cifras preliminares."
     },
     {
       "id": "DIGEPRES-PRES-2026",
@@ -858,24 +881,24 @@
     },
     {
       "key": "r",
-      "title": "Curva 2000–2026",
-      "type": "line",
+      "title": "Crecimiento y deuda, año por año",
+      "type": "sync",
       "act": "Quién se endeudó más",
-      "objective": "Mostrar la trayectoria completa de la deuda consolidada con sus puntos de inflexión y la meta de la Ley 35-24.",
-      "duration": 70,
-      "data": "2000 18.20%; 2004 46.90%; 2009 36.39%; 2012 41.34%; 2020 69.40%; T3 2026 56.61%.",
-      "visual": "Línea histórica con eventos 2003–04 y 2020, umbral 40% (Ley 35-24) y rótulos en inicio, 2004, 2020 y T3 2026.",
-      "animation": "Trazo progresivo de línea.",
+      "objective": "Contrastar en un mismo eje de años cuánto creció la economía real y cuánto pesó la deuda consolidada, sin mezclar escalas ni inferir causalidad.",
+      "duration": 65,
+      "data": "PIB real anual 2000 4.65%, 2003 −1.35%, 2020 −7.64%, 2021 13.66%, 2025 2.35%; deuda consolidada/PIB 2000 18.20%, 2004 46.90%, 2020 69.40%, 2025 57.93%.",
+      "visual": "Dos paneles alineados con un solo eje de años: barras de crecimiento real arriba y línea de deuda consolidada como % del PIB abajo; escalas propias, sin eje dual.",
+      "animation": "Recorrido único 2000–2025 (600 ms/año): banda y puntos marcan el mismo año en ambos paneles; termina en 2025. A pausa y reanuda; reduced motion deja el foco estático.",
       "source": [
+        "BCRD-PIB-ANUAL",
         "BCRD-DEUDA-ANUAL",
         "BCRD-DEUDA-TRIMESTRAL",
-        "LEY-35-24"
+        "BCRD-PRELIMINAR-2026"
       ],
-      "footnote": "BCRD anual 2000–2025 y T3 2026. Línea roja: meta <40% PIB a 2035 (Ley 35-24, Gobierno General).",
+      "footnote": "PIB real base 2018 (2023–2025 p); deuda consolidada BCRD. Ene–sep 2026: PIB +4.6%; T3: 56.61%.",
       "copy": {
-        "title": "26 años de deuda **en una curva**.",
-        "sub": "Deuda Pública Consolidada (% del PIB) desde 2000 hasta el tercer trimestre de 2026.",
-        "unit": "%",
+        "title": "Crecimiento y deuda, **año por año**.",
+        "sub": "PIB real anual y deuda consolidada como % del PIB, 2000–2025. Dos escalas propias y un mismo eje de años.",
         "labels": [
           "2000",
           "2001",
@@ -902,12 +925,59 @@
           "2022",
           "2023",
           "2024",
-          "2025",
-          "T3 2026"
+          "2025"
         ],
-        "series": [
+        "focus": 25,
+        "stepMs": 600,
+        "panels": [
           {
-            "label": "Consolidada / PIB",
+            "key": "growth",
+            "label": "Crecimiento real del PIB, variación anual (%)",
+            "shortLabel": "PIB real",
+            "type": "bars",
+            "values": [
+              4.65,
+              2.47,
+              4.49,
+              -1.35,
+              2.59,
+              9.43,
+              9.17,
+              7.42,
+              3.27,
+              1.0,
+              8.4,
+              3.19,
+              2.78,
+              4.93,
+              7.11,
+              6.99,
+              6.72,
+              3.93,
+              7.1,
+              4.9,
+              -7.64,
+              13.66,
+              5.27,
+              2.16,
+              4.77,
+              2.35
+            ],
+            "min": -10,
+            "max": 15,
+            "ticks": [
+              -10,
+              0,
+              10
+            ],
+            "decimals": 2,
+            "signed": true
+          },
+          {
+            "key": "debt",
+            "label": "Deuda pública consolidada (% del PIB)",
+            "shortLabel": "Deuda",
+            "type": "line",
             "values": [
               18.2,
               19.76,
@@ -934,52 +1004,20 @@
               58.61,
               58.75,
               57.41,
-              57.93,
-              56.61
+              57.93
             ],
-            "tone": "text",
-            "showValues": false
+            "min": 0,
+            "max": 80,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80
+            ],
+            "decimals": 2
           }
-        ],
-        "threshold": {
-          "value": 40,
-          "label": "meta 40% (2035)"
-        },
-        "events": [
-          {
-            "index": 4,
-            "label": "2003–04",
-            "date": "rescate BC"
-          },
-          {
-            "index": 20,
-            "label": "2020",
-            "date": "pandemia"
-          }
-        ],
-        "callouts": [
-          {
-            "index": 4,
-            "value": "46.90%",
-            "label": "2004",
-            "dx": 8,
-            "dy": -12,
-            "tone": "text"
-          },
-          {
-            "index": 20,
-            "value": "69.40%",
-            "label": "pico",
-            "dx": 10,
-            "dy": -14,
-            "tone": "accent"
-          }
-        ],
-        "edgeLabels": true,
-        "highlight": 26,
-        "pulse": true,
-        "min": 0,
-        "max": 70
+        ]
       }
     },
     {
@@ -1498,7 +1536,7 @@
       "act": "Veredicto y cierre",
       "objective": "Listar las fuentes primarias oficiales, legales y de contexto con sus cortes.",
       "duration": 25,
-      "data": "15 fichas: DGCP, BCRD, DIGEPRES, legislación y contexto.",
+      "data": "16 fichas: DGCP, BCRD, DIGEPRES, legislación y contexto.",
       "visual": "Tres columnas compactas generadas desde sources.",
       "animation": "Entrada estándar.",
       "source": [],
