@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 003** · **En revisión** · **v0.9.3** · 40 láminas
-- **Período:** 2025–2026 · **Actualizado:** 2026-12-07
+- **Deck 003** · **En revisión** · **v0.9.4** · 40 láminas
+- **Período:** 2025–2026 · **Actualizado:** 2026-12-28
 - **Emisión por definir**
 - **Slug:** `costo-estudiante-rd`
 - **Láminas:** 40
 - **Tema por defecto:** dark
 - **Duración estimada:** 28 min (1670 s)
-- **Fuentes:** 25
+- **Fuentes:** 26
 
 ## Mapa de teclas
 
@@ -27,7 +27,7 @@
 | 09 | `%` | El 4% solo se cumplió en 2020 | line | La promesa del 4% | 55 |
 | 10 | `3` | 29 años, una vez | metrics | La promesa del 4% | 40 |
 | 11 | `!` | ¿Para eso fue el 4%? | panel | La promesa del 4% | 35 |
-| 12 | `z` | Once años para 11 puntos | line | La promesa del 4% | 50 |
+| 12 | `z` | Diez años para 11 puntos | line | La promesa del 4% | 50 |
 | 13 | `0` | 9 de cada 10 no llegan al mínimo | hbars | La promesa del 4% | 40 |
 | 14 | `e` | La prueba nacional confirma el 6% | hbars | La promesa del 4% | 40 |
 | 15 | `$` | El promedio esconde la brecha | hbars | El costo y el aula | 50 |
@@ -38,19 +38,19 @@
 | 20 | `l` | El salario subió; PISA no | line | El costo y el aula | 50 |
 | 21 | `(` | El sueldo se va 73.6% en la canasta | donut | El costo y el aula | 45 |
 | 22 | `)` | Cuatro cifras del bolsillo docente | metrics | El costo y el aula | 40 |
-| 23 | `-` | La ADP tiene secuestrados a 2 millones de estudiantes | panel | El secuestro del aula | 40 |
+| 23 | `-` | Un tercio del calendario sin clases | panel | El secuestro del aula | 40 |
 | 24 | `_` | El monitor de EDUCA | metrics | El secuestro del aula | 50 |
 | 25 | `+` | Uno de cada tres días, algún centro sin clases | donut | El secuestro del aula | 40 |
-| 26 | `[` | El paro costó RD$4,471 millones | metrics | El secuestro del aula | 50 |
+| 26 | `[` | La suspensión costó RD$4,471 millones | metrics | El secuestro del aula | 50 |
 | 27 | `{` | El paro no es solo dominicano | table | El secuestro del aula | 65 |
-| 28 | `}` | Anatomía de un paro | stack | El secuestro del aula | 45 |
+| 28 | `}` | Anatomía de una suspensión | stack | El secuestro del aula | 45 |
 | 29 | `:` | La demanda puede ser justa. El método no. | statement | El secuestro del aula | 30 |
 | 30 | `"` | ¿Quién decide las clases? | panel | ¿Quién tiene la culpa? | 40 |
 | 31 | `<` | La culpa no es del niño | table | ¿Quién tiene la culpa? | 60 |
 | 32 | `>` | La brecha no se cerró. Quedan 124 puntos | bars | ¿Quién tiene la culpa? | 45 |
 | 33 | `?` | El paro golpea a 1.4 millones | metrics | ¿Quién tiene la culpa? | 45 |
 | 34 | `/` | La educación es un derecho fundamental | panel | ¿Quién tiene la culpa? | 35 |
-| 35 | `;` | La ADP debe desaparecer | panel | ¿Quién tiene la culpa? | 45 |
+| 35 | `;` | La ADP debe cambiar de método | panel | ¿Quién tiene la culpa? | 45 |
 | 36 | `.` | Tres reglas para salir del conflicto | metrics | Decisión y cierre | 45 |
 | 37 | `'` | Si la demanda es justa, que no la pague el niño | statement | Decisión y cierre | 30 |
 | 38 | `c` | Piensa, verifica, decide | statement | Cierre | 25 |
@@ -69,7 +69,7 @@
 - **Visual:** Portada tipográfica a sangre: tres líneas, regla roja y período.
 - **Animación:** Entrada escalonada del titular, el subtítulo y la regla.
 - **Fuente:** `MINERD-EFICIENCIA`, `MINERD-MATRICULA-2025`, `LEY-99-25`
-- **Notas:** Abrimos con la pregunta que ordena todo: ¿cuánto cuesta un estudiante público y qué compra el Estado con ese dinero? La respuesta corta es RD$131,051 al año en 2025. Pero el costo real incluye otra cosa: 61 días de calendario afectados por paros y 1,384 horas de clase que no se reponen.
+- **Notas:** Abrimos con la pregunta que ordena todo: ¿cuánto cuesta un estudiante público y qué compra el Estado con ese dinero? La respuesta corta es RD$131,051 al año en 2025. Pero el costo real incluye otra cosa: 61 días lectivos con algún centro afectado por suspensiones de diversas causas y 1,384 horas de clase, sin calendario público de reposición documentado.
 
 ### 02 · Tesis
 
@@ -163,13 +163,13 @@
 - **Tecla:** `%` · **Tipo:** `line` · **Duración:** 55 s
 - **Objetivo:** Mostrar la serie completa del gasto educativo como % del PIB y desmontar la idea de que el 4% se sostuvo.
 - **Titular:** El 4% solo se cumplió en 2020.
-- **Contexto:** Gasto del MINERD como % del PIB. En 2020 el PIB cayó 12.8%: el 4.51% es aritmética de la crisis, no esfuerzo fiscal.
-- **Datos:** 2013 3.65%; 2015 3.60%; 2017 3.74%; 2019 3.71%; 2020 4.51%; 2021 3.46%; 2022 3.61%; 2023 3.71%; 2024 3.93%; 2025 3.89%.
+- **Contexto:** Gasto del MINERD como % del PIB. En 2020 el PIB real cayó 7.64%: el 4.51% es aritmética de la crisis, no esfuerzo fiscal.
+- **Datos:** 2013 3.65%; 2015 3.60%; 2017 3.74%; 2019 3.71%; 2020 4.51%; 2021 3.46%; 2022 3.61%; 2023 3.71%; 2024 3.93%; 2025 3.89%. PIB real 2020: −7.64% (BCRD, base 2018).
 - **Visual:** Línea de gasto con umbral punteado en 4% y valores visibles.
 - **Animación:** La línea se dibuja y el umbral aparece al final.
-- **Fuente:** `MINERD-GASTO-2025`, `ELNACIONAL-4PCT`
+- **Fuente:** `MINERD-GASTO-2025`, `BCRD-PIB-ANUAL`, `ELNACIONAL-4PCT`
 - **Footnote:** Fuente: MINERD, Informe sobre Eficiencia del Gasto Educativo 2013–2025. Gasto del MINERD como % del PIB nominal. Corte: 2025.
-- **Notas:** La serie es plana alrededor de 3.6%–3.9%, con un solo pico en 2020. Ese pico no fue un esfuerzo fiscal: el PIB cayó 12.8% y el cociente subió. Si se mira el nivel de ejecución, el 4% nunca se sostuvo. La ley tiene 29 años; el cumplimiento, un año.
+- **Notas:** La serie es plana alrededor de 3.6%–3.9%, con un solo pico en 2020. Ese pico no fue un esfuerzo fiscal: el PIB real cayó 7.64% en 2020 (BCRD, base 2018) y el cociente subió. Si se mira el nivel de ejecución, el 4% nunca se sostuvo. La ley tiene 29 años; el cumplimiento, un año.
 
 ### 10 · 29 años, una vez
 
@@ -198,18 +198,18 @@
 - **Footnote:** Gasto: MINERD, 2013–2025. PISA 2025: RD 339 en matemática; 91% por debajo del nivel 2. OCDE: 463.
 - **Notas:** Esta es la bisagra del deck. El 4% fue una promesa de recursos, no de resultados. Se gastó más, se pagó mejor y el aprendizaje no se movió al ritmo del gasto. La pregunta no es si el 4% fue necesario: es para qué se usó.
 
-### 12 · Once años para 11 puntos
+### 12 · Diez años para 11 puntos
 
 - **Tecla:** `z` · **Tipo:** `line` · **Duración:** 50 s
 - **Objetivo:** Mostrar la evolución de PISA desde 2015 y la lentitud del avance en matemática.
-- **Titular:** Once años para 11 puntos.
+- **Titular:** Diez años para 11 puntos.
 - **Contexto:** PISA: matemática pasó de 327.7 (2015) a 339 (2025); la OCDE promedia 463. Lectura sigue por debajo de 2015.
 - **Datos:** Matemática: 327.7 (2015), 325.1 (2018), 339.1 (2022), 339 (2025). Lectura: 357.7, 341.6, 351.3, 346. Ciencias: 331.6, 335.6, 360.4, 361.
 - **Visual:** Tres líneas PISA con etiquetas finales; matemática en acento.
 - **Animación:** Las tres líneas se dibujan en secuencia.
 - **Fuente:** `PISA-2025`, `PISA-2022`
 - **Footnote:** Fuente: OCDE, PISA 2015–2025. Puntajes de República Dominicana. Corte: 2025.
-- **Notas:** En once años, matemática subió 11.3 puntos: de 327.7 a 339. Lectura está 11.7 puntos por debajo de 2015. Ciencias subió 29.4, pero desde una base muy baja. A este ritmo, cerrar la brecha con la OCDE tomaría décadas, no un período de gobierno.
+- **Notas:** En diez años, matemática subió 11.3 puntos: de 327.7 a 339. Lectura está 11.7 puntos por debajo de 2015. Ciencias subió 29.4, pero desde una base muy baja. A este ritmo, cerrar la brecha con la OCDE tomaría décadas, no un período de gobierno.
 
 ### 13 · 9 de cada 10 no llegan al mínimo
 
@@ -354,88 +354,88 @@
 
 ## Acto · El secuestro del aula
 
-### 23 · La ADP tiene secuestrados a 2 millones de estudiantes
+### 23 · Un tercio del calendario sin clases
 
 - **Tecla:** `-` · **Tipo:** `panel` · **Duración:** 40 s
-- **Objetivo:** Dimensionar el costo humano del paro: no es un conflicto gremial abstracto, son 2 millones de estudiantes.
-- **Líneas:** La ADP tiene / secuestrados a / 2 millones de estudiantes.
+- **Objetivo:** Dimensionar el costo humano de las suspensiones: no es un conflicto gremial abstracto, son 2 millones de estudiantes.
+- **Líneas:** Un tercio del calendario / sin clases. / 2 millones de estudiantes.
 - **Métricas:** 2,062,061 (estudiantes públicos) · 7,807 (centros públicos) · 31.9% (días afectados 2025–26)
-- **Datos:** 2,062,061 estudiantes públicos; 7,807 centros; 143,913 docentes; 31.9% días afectados.
+- **Datos:** 2,062,061 estudiantes públicos; 7,807 centros; 143,913 docentes; 31.9% de días con algún centro sin docencia (todas las causas).
 - **Visual:** Panel de acento a sangre con tres líneas y tres métricas.
 - **Animación:** Entrada escalonada de las líneas y las métricas.
 - **Fuente:** `MINERD-MATRICULA-2025`, `MINERD-ANUARIO-2025`, `EDUCA-PAROS-2026`
 - **Footnote:** Matrícula pública 2025–26 y docentes: MINERD (143,913). Centros públicos 2024–25: Anuario MINERD. Días afectados: EDUCA 2025–26.
-- **Notas:** Esta lámina nombra el costo humano. No son 2 millones de expedientes: son 2,062,061 estudiantes. 7,807 centros públicos. 143,913 docentes. Y uno de cada tres días del calendario tuvo algún centro sin docencia. La ADP no secuestra personas: secuestra el calendario.
+- **Notas:** Esta lámina nombra el costo humano. No son 2 millones de expedientes: son 2,062,061 estudiantes. 7,807 centros públicos. 143,913 docentes. Y uno de cada tres días del calendario tuvo algún centro sin docencia. El 31.9% de EDUCA incluye todas las causas de suspensión: clima, protestas, asambleas, festividades, infraestructura y otras; no todo es huelga docente.
 
 ### 24 · El monitor de EDUCA
 
 - **Tecla:** `_` · **Tipo:** `metrics` · **Duración:** 50 s
-- **Objetivo:** Presentar las cifras del monitoreo de paros 2025–26 con su alcance y su disputa metodológica.
+- **Objetivo:** Presentar las cifras del monitoreo de suspensiones 2025–26 con su alcance, sus causas y su disputa metodológica.
 - **Titular:** El monitor de EDUCA.
-- **Contexto:** Año escolar 2025–26: 191 días; 61 con algún centro sin docencia (31.9%).
-- **Datos:** Llamados: 55 · Días afectados: 61 · Horas acumuladas: 1,384 · Centros: 7,921
-- **Datos:** 55 llamados; 61 días; 1,384 horas; 7,921 centros; 31.9% de días; RD$883M/día; RD$4,471M.
+- **Contexto:** 191 días; 61 con algún centro sin docencia (31.9%). 25% protestas, 24.5% clima, 17% festividades, 8% asambleas.
+- **Datos:** Convocatorias: 55 · Días afectados: 61 · Horas acumuladas: 1,384 · Centros: 7,921
+- **Datos:** 55 convocatorias; 61 días; 1,384 horas; 7,921 centros; 31.9% de días; RD$883M/día; RD$4,471M. Causas: clima 24.5%, protestas 25%, festividades 17%, asambleas 8%.
 - **Visual:** Tira de cuatro KPI con los días afectados en acento.
 - **Animación:** Entrada escalonada.
 - **Fuente:** `EDUCA-PAROS-2026`, `DL-PAROS-2025`
 - **Footnote:** Fuente: EDUCA, Monitor Económico de Suspensión de Clases, jun 2026. Calendario 2025–26: 191 días y 1,528 horas (Diario Libre). La ADP disputa la metodología.
-- **Notas:** El monitor de EDUCA registra 55 llamados, 61 días afectados, 1,384 horas acumuladas y 7,921 centros. El calendario tiene 191 días: 61 es 31.9%. La ADP disputa la metodología y dice que no convocó huelga nacional en tres años. Ambas cosas pueden ser ciertas: los paros son locales y se suman.
+- **Notas:** El monitor de EDUCA registra 55 convocatorias de suspensión, 61 días afectados, 1,384 horas acumuladas y 7,921 centros. El calendario tiene 191 días: 61 es 31.9%. La cifra cubre todas las causas: clima 24.5%, protestas 25%, festividades 17%, asambleas docentes 8%, otras 8%, congresos 7%, infraestructura 6%, servicios básicos 2%, fumigación 1% y elecciones 1%. Protestas y asambleas juntas explican 33%, no todo el total. La ADP disputa la metodología y dice que no convocó huelga nacional en tres años.
 
 ### 25 · Uno de cada tres días, algún centro sin clases
 
 - **Tecla:** `+` · **Tipo:** `donut` · **Duración:** 40 s
 - **Objetivo:** Traducir los días afectados a una proporción comprensible del calendario escolar.
 - **Titular:** Uno de cada tres días, algún centro sin clases.
-- **Contexto:** 61 días de 191 con algún centro sin docencia. No es un paro continuo: es una suma de paros locales que no se repone.
+- **Contexto:** 61 días de 191 con algún centro sin docencia por causas diversas. No es un paro continuo y no consta calendario público de reposición.
 - **Donas:** días afectados 31.9% · días sin afectación 68.1%
-- **Datos:** 61 días con algún centro afectado de 191 (31.9%); 130 días sin afectación registrada (68.1%).
+- **Datos:** 61 días con algún centro afectado de 191 (31.9%), por causas diversas; 130 días sin afectación registrada (68.1%).
 - **Visual:** Dona de dos segmentos con los días afectados en acento.
 - **Animación:** La dona se dibuja y aparecen las etiquetas.
 - **Fuente:** `EDUCA-PAROS-2026`, `DL-PAROS-2025`
 - **Footnote:** Fuente: EDUCA (61 días) y calendario 2025–26 de 191 días (Diario Libre). La ADP cuestiona el cálculo.
-- **Notas:** No es un paro nacional continuo. Es una suma de paros locales y asambleas que, al final, cubren uno de cada tres días del calendario. Esa es la diferencia entre un conflicto gremial y una pérdida sistémica: la pérdida se reparte, pero no se recupera.
+- **Notas:** No es un paro nacional continuo. Es la suma de suspensiones locales por causas diversas —clima, protestas, asambleas, festividades, infraestructura— que cubren uno de cada tres días del calendario. El monitor no documenta un calendario público de reposición; EDUCA dice que esas oportunidades «difícilmente puedan recuperarse».
 
-### 26 · El paro costó RD$4,471 millones
+### 26 · La suspensión costó RD$4,471 millones
 
 - **Tecla:** `[` · **Tipo:** `metrics` · **Duración:** 50 s
-- **Objetivo:** Cuantificar el costo económico del paro y aterrizarlo por estudiante.
-- **Titular:** El paro costó RD$4,471 millones.
-- **Contexto:** EDUCA estima el costo; la ADP disputa la metodología. RD$2,168 por estudiante, sin contar el aprendizaje.
+- **Objetivo:** Cuantificar el costo económico del tiempo no impartido por todas las causas de suspensión y aterrizarlo por estudiante.
+- **Titular:** La suspensión costó RD$4,471 millones.
+- **Contexto:** EDUCA estima RD$883M por día y RD$4,471M por todas las causas. RD$2,168 por estudiante; la ADP disputa la metodología.
 - **Datos:** Costo por día: RD$883M · Días equivalentes: 5.06 · Costo acumulado: RD$4,471M · Por estudiante: RD$2,168
-- **Datos:** RD$883M por día; 5.06 días equivalentes; RD$4,471M acumulados; RD$2,168 por estudiante.
+- **Datos:** RD$883M por día; 5.06 días equivalentes; RD$4,471M acumulados; RD$2,168 por estudiante. Estimación de EDUCA por todas las causas.
 - **Visual:** Tira de cuatro KPI con el costo acumulado en acento.
 - **Animación:** Entrada escalonada.
 - **Fuente:** `EDUCA-PAROS-2026`, `MINERD-MATRICULA-2025`
 - **Footnote:** Costo por día y acumulado: EDUCA. Cálculo por estudiante: RD$4,471M / 2,062,061. No incluye el aprendizaje no recuperado.
-- **Notas:** EDUCA estima RD$883M por día de paro nacional y RD$4,471M acumulados: unos 5.06 días nacionales equivalentes. Dividido entre 2,062,061 estudiantes, son RD$2,168 por estudiante. La ADP disputa la metodología, y es válido discutirla. Lo que no se puede discutir es que las horas no se reponen.
+- **Notas:** EDUCA estima RD$883M por día de docencia suspendida y RD$4,471M acumulados: unos 5.06 días nacionales equivalentes. Dividido entre 2,062,061 estudiantes, son RD$2,168 por estudiante. La estimación cubre todas las causas de suspensión, no solo paros: 25% protestas y 8% asambleas. La ADP disputa la metodología, y es válido discutirla. No consta calendario público de reposición.
 
 ### 27 · El paro no es solo dominicano
 
 - **Tecla:** `{` · **Tipo:** `table` · **Duración:** 65 s
 - **Objetivo:** Comparar episodios recientes de paros docentes en la región y mostrar que el fenómeno no es exclusivo de RD.
 - **Titular:** El paro no es solo dominicano.
-- **Contexto:** Episodios recientes de conflicto docente en América Latina.
+- **Contexto:** Episodios recientes de conflicto docente. En RD, las 61 jornadas incluyen todas las causas de suspensión; 33% son protestas y asambleas.
 - **Columnas:** País · Episodio · Tipo · Demanda · Desenlace
 - **Filas:** 5
-- **Datos:** RD 55 llamados/61 días; México 12 días; Chile paro indefinido; Colombia 1 día; Uruguay 24 horas.
+- **Datos:** RD 61 días afectados por todas las causas, 33% protestas y asambleas; México 12 días; Chile paro indefinido; Colombia 1 día; Uruguay 24 horas.
 - **Visual:** Tabla de cinco columnas con cinco países; RD resaltada.
 - **Animación:** Entrada estándar de la tabla.
 - **Fuente:** `EDUCA-PAROS-2026`, `NVI-OAXACA-2025`, `COLEGIO-PROFESORES-2023`, `FECODE-2025`, `CSEU-2023`
 - **Footnote:** Episodios documentados, no una base homogénea. Cada país mide y convoca distinto. Cortes: 2023–2026.
-- **Notas:** La comparación no es para consuelo: es para mostrar que el paro docente es un patrón regional. México llegó a 12 días en Oaxaca; Chile convocó un paro indefinido; Colombia y Uruguay hicieron paros de uno y 24 horas. RD se distingue por la frecuencia y por la falta de reposición.
+- **Notas:** La comparación no es homogénea: para RD se reporta el total de suspensiones 2025–26 por todas las causas (61 días; 33% protestas y asambleas), mientras México, Chile, Colombia y Uruguay son episodios de paro docente. Sirve para mostrar que el conflicto docente es un patrón regional, no para igualar perímetros. En RD no consta calendario público de reposición.
 
-### 28 · Anatomía de un paro
+### 28 · Anatomía de una suspensión
 
 - **Tecla:** `}` · **Tipo:** `stack` · **Duración:** 45 s
-- **Objetivo:** Descomponer el paro en cuatro capas: llamado, suspensión, reposición y pérdida.
-- **Titular:** Anatomía de un paro.
-- **Contexto:** Del llamado a la pérdida: cuatro capas. La ADP niega una huelga nacional; el aula se suspende igual.
-- **Datos:** 55 llamados; 61 días; 7,921 centros; 1,384 horas; 31.9%; sin calendario público de reposición.
+- **Objetivo:** Descomponer las suspensiones en cuatro capas: convocatoria, suspensión, reposición y pérdida.
+- **Titular:** Anatomía de una suspensión.
+- **Contexto:** De la convocatoria a la pérdida: cuatro capas. En RD, 33% de las suspensiones son protestas o asambleas docentes.
+- **Datos:** 55 convocatorias de suspensión; 61 días; 7,921 centros; 1,384 horas; 31.9%; sin calendario público de reposición. Protestas 25% y asambleas 8%.
 - **Visual:** Pila de cuatro capas; la pérdida en acento.
 - **Animación:** Las capas aparecen de arriba hacia abajo.
 - **Fuente:** `EDUCA-PAROS-2026`, `DL-PAROS-2025`
 - **Footnote:** Fuente: EDUCA (2026) y Diario Libre (2025). La ADP afirma que no convocó huelga nacional en tres años.
-- **Notas:** El paro no es un evento único: es una cadena. Alguien convoca; el centro suspende; nadie repone; el estudiante pierde. La capa roja es la que importa: la pérdida. La ADP dice que no convocó huelga nacional en tres años. Aun así, el aula se suspende y el calendario no se recupera.
+- **Notas:** La suspensión no es un evento único: es una cadena. Una convocatoria —por causas diversas— suspende la docencia; el centro afectado pierde horas; no consta un calendario público de reposición. Las 55 convocatorias y los 61 días de EDUCA cubren todas las causas; las protestas (25%) y las asambleas docentes (8%) representan 33% del total. La ADP dice que no convocó huelga nacional en tres años.
 
 ### 29 · La demanda puede ser justa. El método no.
 
@@ -446,37 +446,37 @@
 - **Visual:** Declaración a sangre con la última línea en acento.
 - **Animación:** Entrada estándar.
 - **Fuente:** `MINERD-PAROS-2026`
-- **Notas:** Esta lámina separa dos discusiones que se mezclan. Una es la demanda: salario, infraestructura, condiciones. Es legítima. La otra es el método: suspender clases y no reponerlas. Ese método no se justifica con la demanda.
+- **Notas:** Esta lámina se refiere a las suspensiones convocadas por protesta o asamblea docente (33% del total), no a las causas climáticas o de infraestructura. Una es la demanda: salario, infraestructura, condiciones. Puede ser legítima. La otra es el método: suspender clases sin calendario público de reposición. Ese método no se justifica con la demanda.
 
 ## Acto · ¿Quién tiene la culpa?
 
 ### 30 · ¿Quién decide las clases?
 
 - **Tecla:** `"` · **Tipo:** `panel` · **Duración:** 40 s
-- **Objetivo:** Responder la pregunta central de responsabilidad: el estudiante no decide, el docente acata, la ADP y sus seccionales convocan.
+- **Objetivo:** Responder la pregunta de responsabilidad en las suspensiones por protesta o asamblea docente: el estudiante no decide, el docente acata, la ADP y sus seccionales convocan.
 - **Líneas:** ¿Quién decide las clases? / No el estudiante. / 2.06M pagan.
-- **Métricas:** 0% (decide el estudiante) · 55 (llamados de seccionales ADP) · 2.06M (pagan el costo)
-- **Datos:** 0% decide el estudiante; 55 llamados de seccionales ADP; 2.06M pagan el costo.
+- **Métricas:** 0% (decide el estudiante) · 33% (protestas y asambleas) · 2.06M (pagan el costo)
+- **Datos:** 0% decide el estudiante; 33% de las suspensiones son protestas y asambleas; 2.06M pagan el costo.
 - **Visual:** Panel de acento con tres líneas y tres métricas.
 - **Animación:** Entrada estándar.
 - **Fuente:** `EDUCA-PAROS-2026`, `MINERD-MATRICULA-2025`
 - **Footnote:** El estudiante no convoca. El docente acata. La ADP y sus seccionales deciden el calendario.
-- **Notas:** La pregunta es tramposa si se plantea como estudiante contra profesor. El estudiante no tiene poder de convocatoria; el docente acata una decisión gremial; la ADP y sus seccionales convocan. La responsabilidad es de quien controla el calendario.
+- **Notas:** La pregunta se limita a las suspensiones por protesta o asamblea docente (33% del total de EDUCA), no a las de clima o infraestructura. El estudiante no tiene poder de convocatoria; el docente acata una decisión gremial; la ADP y sus seccionales convocan. El 67% restante de las suspensiones responde a otras causas del monitor.
 
 ### 31 · La culpa no es del niño
 
 - **Tecla:** `<` · **Tipo:** `table` · **Duración:** 60 s
-- **Objetivo:** Asignar poder y responsabilidad por actor para evitar la culpa difusa.
+- **Objetivo:** Asignar poder y responsabilidad por actor en las suspensiones por acción gremial, sin ocultar las demás causas.
 - **Titular:** La culpa no es del niño.
-- **Contexto:** Poder real y responsabilidad por actor. La responsabilidad es de quien controla el calendario.
+- **Contexto:** Poder real y responsabilidad en las suspensiones por protesta o asamblea docente (33% del total).
 - **Columnas:** Actor · Poder · Dato · Responsabilidad
 - **Filas:** 5
-- **Datos:** Estudiante 0; docente 143,913; ADP 55 llamados/61 días; MINERD RD$332,030.6M; familias 2.06M.
+- **Datos:** Estudiante 0; docente 143,913; ADP 33% de suspensiones por protestas y asambleas; MINERD RD$332,030.6M; familias 2.06M.
 - **Visual:** Tabla de cuatro columnas con la ADP resaltada.
 - **Animación:** Entrada estándar.
 - **Fuente:** `EDUCA-PAROS-2026`, `MINERD-MATRICULA-2025`, `LEY-99-25`, `MINERD-PAROS-2026`
 - **Footnote:** Poder y responsabilidad por actor. La ADP y sus seccionales convocan los paros; ningún otro actor suspende el aula a esta escala.
-- **Notas:** Esta tabla evita la culpa difusa. El estudiante no decide. El docente tiene poder en el aula, no sobre el calendario nacional. La ADP y sus seccionales convocan y suspenden. El MINERD fija el calendario y ejecuta el presupuesto. Las familias exigen. La responsabilidad principal es de quien puede suspender y no reponer.
+- **Notas:** Esta tabla evita la culpa difusa, pero se limita a las suspensiones por protesta o asamblea docente (33% del total de EDUCA). El estudiante no decide. El docente tiene poder en el aula, no sobre el calendario nacional. La ADP y sus seccionales convocan esa porción. El MINERD fija el calendario, ejecuta el presupuesto y responde por la reposición. Las familias exigen. Las otras causas (clima 24.5%, festividades 17%, infraestructura 6%, etc.) tienen otros responsables.
 
 ### 32 · La brecha no se cerró. Quedan 124 puntos
 
@@ -497,40 +497,40 @@
 - **Tecla:** `?` · **Tipo:** `metrics` · **Duración:** 45 s
 - **Objetivo:** Mostrar el sesgo social del paro: afecta más a los estudiantes pobres y a las regiones más vulnerables.
 - **Titular:** El paro golpea a 1.4 millones.
-- **Contexto:** El paro no afecta igual a todos: quien puede pagar tutoría recupera; quien no, pierde el año.
+- **Contexto:** El paro no afecta igual a todos: quien puede pagar refuerzo compensa; quien no, depende de la escuela.
 - **Datos:** Estudiantes afectados: 1.4M · Centros: 4,800 · Provincias: 8 · Matrícula pública: 2.06M
 - **Datos:** 1.4M estudiantes y 4,800 centros afectados en el primer cuatrimestre 2024–25; 8 provincias con paros en 2025; 2.06M de matrícula pública.
 - **Visual:** Tira de cuatro KPI con los estudiantes afectados en acento.
 - **Animación:** Entrada escalonada.
 - **Fuente:** `FENAPMAES-2025`, `DL-PAROS-2025`, `MINERD-MATRICULA-2025`
 - **Footnote:** Fenapmaes: 1.4M estudiantes y 4,800 centros en el primer cuatrimestre 2024–25. Provincias con paros 2025: Duarte, Monseñor Nouel, Azua, Santo Domingo, San Juan, Tenares, San Pedro de Macorís y Barahona.
-- **Notas:** El paro no afecta igual a todos. Fenapmaes registró 1.4 millones de estudiantes y 4,800 centros afectados en el primer cuatrimestre de 2024–25. Las regiones del sur, las más pobres, fueron las más afectadas. El que tiene recursos paga tutoría; el que no, pierde el año.
+- **Notas:** Fenapmaes registró 1.4 millones de estudiantes y 4,800 centros afectados en el primer cuatrimestre de 2024–25. Las regiones del sur fueron las más afectadas. Quien puede pagar refuerzo educativo compensa; quien no, depende de la escuela.
 
 ### 34 · La educación es un derecho fundamental
 
 - **Tecla:** `/` · **Tipo:** `panel` · **Duración:** 35 s
 - **Objetivo:** Encuadrar el paro como una suspensión de un derecho fundamental, no como un conflicto laboral más.
 - **Líneas:** La educación es / un derecho / fundamental.
-- **Métricas:** 191 (días de calendario) · 1,528 (horas de docencia) · 0 (días de reposición pública)
-- **Datos:** 191 días de calendario; 1,528 horas; 0 días de reposición pública.
+- **Métricas:** 191 (días de calendario) · 1,528 (horas de docencia) · — (reposición pública documentada)
+- **Datos:** 191 días de calendario; 1,528 horas; sin calendario público de reposición documentado.
 - **Visual:** Panel de acento con tres líneas y tres métricas.
 - **Animación:** Entrada estándar.
 - **Fuente:** `MINERD-PAROS-2026`, `DL-PAROS-2025`
 - **Footnote:** MINERD, 4 de marzo de 2026: los paros 'vulneran el derecho fundamental a la educación'. Calendario: 191 días y 1,528 horas.
-- **Notas:** La educación no es un servicio opcional: es un derecho fundamental. Cuando se suspende el aula, se suspende el derecho. El propio MINERD lo dijo en marzo de 2026: los paros vulneran el derecho fundamental a la educación. El problema es que decirlo no basta: hay que garantizar el calendario.
+- **Notas:** La educación no es un servicio opcional: es un derecho fundamental. Cuando se suspende el aula, se suspende el derecho. El propio MINERD lo dijo en marzo de 2026: los paros vulneran el derecho fundamental a la educación. El problema es que decirlo no basta: hay que garantizar el calendario y documentar la reposición. No consta un calendario público de reposición de las horas perdidas.
 
-### 35 · La ADP debe desaparecer
+### 35 · La ADP debe cambiar de método
 
 - **Tecla:** `;` · **Tipo:** `panel` · **Duración:** 45 s
-- **Objetivo:** Formular la tesis central del deck: no se propone eliminar la demanda docente, sino el método que usa el calendario como rehén.
-- **Líneas:** No por sus demandas. / Por su método. / La ADP debe desaparecer.
-- **Métricas:** 55 (llamados) · 61 (días) · 1,384 (horas)
-- **Datos:** 55 llamados; 61 días; 1,384 horas; 0 reposiciones.
+- **Objetivo:** Formular la tesis central del deck: no se propone eliminar la demanda docente, sino el método que usa el calendario como rehén cuando convoca protestas o asambleas.
+- **Líneas:** No por sus demandas. / Por su método. / La ADP debe cambiar de método.
+- **Métricas:** 33% (protestas y asambleas) · 61 (días afectados en total) · — (calendario público de reposición)
+- **Datos:** 33% de las suspensiones son protestas y asambleas; 61 días afectados en total; 1,384 horas; sin calendario público de reposición.
 - **Visual:** Panel de acento a sangre con la tesis en tres líneas y tres métricas.
 - **Animación:** Entrada escalonada de las líneas y las métricas.
 - **Fuente:** `EDUCA-PAROS-2026`, `MINERD-PAROS-2026`
 - **Footnote:** Tesis Racionalítico: sustituir la ADP por una organización que negocie sin suspender clases.
-- **Notas:** Esta es la tesis del deck y hay que decirla sin ambigüedad: la ADP debe desaparecer. No por sus demandas, que son legítimas. Por su método: 55 llamados, 61 días afectados, 1,384 horas y cero reposiciones. Una organización que negocia con el calendario de 2 millones de niños no defiende la educación: la usa como rehén.
+- **Notas:** Esta es la tesis del deck y hay que decirla sin ambigüedad: la ADP debe cambiar de método, no desaparecer. No por sus demandas, que pueden ser legítimas, sino por el método de suspender clases sin calendario público de reposición. Las protestas (25%) y las asambleas docentes (8%) explican 33% de las 61 jornadas y 1,384 horas del monitor de EDUCA; el resto responde a clima, festividades, infraestructura y otras causas. La ADP niega una huelga nacional en tres años: su responsabilidad se limita a la porción que convoca.
 
 ## Acto · Decisión y cierre
 
@@ -590,12 +590,12 @@
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 25 s
 - **Objetivo:** Listar las fuentes primarias, sus cortes y la promesa de trazabilidad.
 - **Titular:** Fuentes oficiales
-- **Contexto:** 25 fichas verificables. Cada cifra tiene institución, corte y unidad.
-- **Datos:** 25 fichas: Ley 99-25, DIGEPRES, MINERD, OCDE/PISA, BCRD, EDUCA, Fenapmaes y prensa regional.
+- **Contexto:** 26 fichas verificables. Cada cifra tiene institución, corte y unidad.
+- **Datos:** 26 fichas: Ley 99-25, DIGEPRES, MINERD, OCDE/PISA, BCRD, EDUCA, Fenapmaes y prensa regional.
 - **Visual:** Tres columnas generadas desde sources.
 - **Animación:** Entrada estándar.
 - **Fuente:** —
-- **Footnote:** URL exactas y notas metodológicas en el archivo de fuentes · Acceso: 2 de diciembre de 2026.
+- **Footnote:** URL exactas y notas metodológicas en el archivo de fuentes · Acceso: 2–28 dic 2026.
 - **Notas:** Cada cifra del deck tiene institución, corte y unidad. Las URL exactas y las notas metodológicas están en FUENTES.md. Si un dato no se puede rastrear, no se usa.
 
 ## Reglas de presentación

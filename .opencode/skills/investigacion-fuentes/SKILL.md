@@ -93,6 +93,21 @@ agregador como si fuera la fuente.
 - **Año base:** si una serie cambia de base, no la empalmes sin nota.
 - **Población y cobertura:** no conviertas un % de clientes en un % de personas
   sin el denominador correcto.
+- **Perímetro y denominador:** deuda consolidada (SPNF + BCRD bruto −
+  intragubernamental) ≠ SPNF ≠ BCRD. Copia el ratio como lo publica la fuente y
+  declara el PIB usado; si la fuente cambia la base del PIB, anota ambas cifras.
+- **Promedios y ponderación:** promedio diario ≠ promedio simple de promedios
+  mensuales; año parcial ≠ año completo. Usa la misma fórmula en numerador y
+  denominador y conserva el valor alternativo en la ficha y el footnote.
+- **Totales y subconjuntos:** un total de causas incluye todas; no atribuyas el
+  total a una subcategoría ni conviertas «sin evidencia de reposición» en «cero
+  reposiciones».
+- **Estados de una cifra:** imputado ≠ decomisado ≠ inmovilizado ≠ confirmado;
+  reportado ≠ liquidación auditada; indemnización al Estado ≠ indemnización a
+  víctimas privadas. No sumes perímetros distintos.
+- **Fechas procesales:** distingue auto de apertura, inicio de juicio,
+  dispositivo, fallo y lectura íntegra; cuando una apelación está pendiente,
+  indica la próxima fecha y no des el caso por cerrado.
 
 ## 5. Resolución de conflictos
 

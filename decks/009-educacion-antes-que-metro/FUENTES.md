@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 009** · **Borrador** · **v0.2.0** · 32 láminas
-- **Período:** 1997–2026 · **Actualizado:** 2026-12-27
+- **Deck 009** · **Borrador** · **v0.2.1** · 32 láminas
+- **Período:** 1997–2026 · **Actualizado:** 2026-12-28
 - **Emisión por definir**
 
 ## Cobertura
@@ -55,6 +55,8 @@
 | `INCOFER-PMO-2026` | Instituto Costarricense de Ferrocarriles (INCOFER) | INCOFER publica cartel para contratación de la PMO del Proyecto Tren Eléctrico de Pasajeros del GAM | 2026 | 10 nov 2026 | 27 dic 2026 | A | 26, 27 |
 | `MATERIAL-009-2026` | Racionalítico / Material de investigación | Material interno 009: dossier inicial y decisiones de verificación | 2026 | 27 dic 2026 | 27 dic 2026 | B | 12, 13, 26, 27, 28, 29 |
 | `WB-MILITARY-2025` | Banco Mundial (WDI) / SIPRI | Military expenditure (% of GDP) — MS.MIL.XPND.GD.ZS | 2023–2025 | 2025; actualizado 16 dic 2026 | 27 dic 2026 | A | 29 |
+| `HACIENDA-2025` | Ministerio de Hacienda | Informe anual de ejecución de proyectos de inversión pública 2025 | 2025 | 31 dic 2025 | 28 dic 2026 | A | 25, 27 |
+| `LISTIN-HACIENDA-2026` | Listín Diario / Ministerio de Hacienda | Obras de transporte llevaron mayor volumen financiero en la inversión pública | 2026 | 1 sep 2026 | 28 dic 2026 | B | 25, 27 |
 
 ## Fichas
 
@@ -138,7 +140,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Gasto consolidado MINERD + MESCyT / PIB nominal × 100. Promedio simple propio 2003–2012: 1.92 %; 2013–2024: 4.07 %
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 09 · El gasto educativo dominicano rozó el 4 % desde 2013; 10 · El 4 % es piso, no techo; 13 · Cuatro cifras que no miden lo mismo; 25 · La Línea 2C costó RD$29,850 millones; 27 · La prioridad no es Metro contra escuela
+- **Láminas:** 09 · El gasto educativo dominicano rozó el 4 % desde 2013; 10 · El 4 % es piso, no techo; 13 · Cuatro cifras que no miden lo mismo; 25 · La Línea 2C reportó RD$29,850 millones; 27 · La prioridad no es Metro contra escuela
 - **Notas:** Serie consolidada 2003–2024: 1.70, 1.42, 1.67, 1.64, 1.96, 2.01, 2.15, 2.09, 2.06, 2.47, 4.04, 4.01, 3.97, 3.99, 4.13, 3.96, 4.02, 4.86, 3.75, 3.92, 4.01 y 4.22. 7 de 22 años ≥4 %; 7 de 12 desde 2013; máximo previo 2.47 % (2012). 2024: MINERD RD$290,852.35M + MESCyT RD$21,883.18M = RD$312,735.53M; PIB nominal RD$7,402,888.49M; 93.0 % MINERD y 7.0 % MESCyT. El informe contiene tablas internas con diferencias leves; se usa esta serie consolidada sin mezclarla con la serie «función educación». El 4 % es mínimo, no techo; ejecución promedio 2014–2024: MINERD 97.93 % y MESCyT 98.54 % (2023 MINERD 91.8 %).
 
 ### PEN-EDUCACION-2025 · PEN / Estado de la Nación — Costa Rica
@@ -390,8 +392,8 @@
 - **Geografía:** Santo Domingo, República Dominicana
 - **Fórmula / tabla:** Datos oficiales de inauguración y capacidad; no miden demanda efectivamente transportada
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 25 · La Línea 2C costó RD$29,850 millones; 27 · La prioridad no es Metro contra escuela
-- **Notas:** Línea 2C: 7.3 km María Montez–Pablo Adón Guzmán; 5 estaciones; 6.5 km de vía marginal; 940 m de túnel; más de 1 millón de habitantes y 14 comunidades; capacidad 15,000 pasajeros/hora/dirección = 150,000/día. Operación gratuita del 25 feb hasta Semana Santa. Estimaciones oficiales: hasta 2 horas ahorradas al día y hasta 60 % menos gasto en transporte. El Metro existente mueve 400,000 usuarios/día.
+- **Láminas:** 25 · La Línea 2C reportó RD$29,850 millones; 27 · La prioridad no es Metro contra escuela
+- **Notas:** Línea 2C: 7.3 km María Montez–Pablo Adón Guzmán; 5 estaciones; 6.5 km de vía marginal; 940 m de túnel; más de 1 millón de habitantes y 14 comunidades; capacidad 15,000 pasajeros/hora/dirección = 150,000/día. Operación gratuita del 25 feb hasta Semana Santa. Estimaciones oficiales: hasta 2 horas ahorradas al día y hasta 60 % menos gasto en transporte. El Metro existente mueve 400,000 usuarios/día. La nota de inauguración no incluye el costo de obra.
 
 ### PRESIDENCIA-5ANOS-2026 · Presidencia de la República Dominicana
 
@@ -404,8 +406,8 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Monto de inversión pública declarado para la Línea 2C
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 25 · La Línea 2C costó RD$29,850 millones; 27 · La prioridad no es Metro contra escuela
-- **Notas:** La Línea 2C del Metro de Santo Domingo se ejecutó con una inversión de RD$29,850 millones, según la Presidencia.
+- **Láminas:** 25 · La Línea 2C reportó RD$29,850 millones; 27 · La prioridad no es Metro contra escuela
+- **Notas:** La Línea 2C del Metro de Santo Domingo se ejecutó con una inversión de RD$29,850 millones, según la Presidencia. Es cifra reportada, no una liquidación auditada; Hacienda registra otros montos.
 
 ### OPRET-100M-2023 · Oficina para el Reordenamiento del Transporte (OPRET)
 
@@ -418,7 +420,7 @@
 - **Geografía:** Santo Domingo, República Dominicana
 - **Fórmula / tabla:** Viajeros anuales reportados por OPRET; proyección 2023
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 25 · La Línea 2C costó RD$29,850 millones
+- **Láminas:** 25 · La Línea 2C reportó RD$29,850 millones
 - **Notas:** El Metro superó 100 millones de pasajeros anuales el 11 dic 2023; proyección de 108 millones para 2023. La Presidencia reporta 400,000 usuarios/día en 2026.
 
 ### INCOFER-PMO-2026 · Instituto Costarricense de Ferrocarriles (INCOFER)
@@ -461,6 +463,34 @@
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 29 · Un balance con ganadores distintos
 - **Notas:** 2025: CR 0 %; RD 0.8023 %. RD 2024: 0.8143 %; 2023: 0.7857 %. Costa Rica abolió el ejército en 1948 (Constitución, art. 12).
+
+### HACIENDA-2025 · Ministerio de Hacienda
+
+- **Qué mide:** Informe anual de ejecución de proyectos de inversión pública 2025
+- **URL:** https://www.hacienda.gob.do/wp-content/uploads/2026/03/Informe-anual-de-ejecucion-de-proyectos-de-inversion-publica-2025.pdf
+- **Período:** 2025
+- **Corte:** 31 dic 2025
+- **Acceso:** 28 dic 2026
+- **Unidad:** RD$ millones
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** Línea 2C (SNIP 14558): costo presupuestario RD$38,111.5M; presupuesto vigente RD$8,076.8M; ejecutado RD$7,877.4M (97.5%).
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 25 · La Línea 2C reportó RD$29,850 millones; 27 · La prioridad no es Metro contra escuela
+- **Notas:** Registro oficial de inversión pública. El costo presupuestario no equivale al costo total del proyecto ni a una liquidación.
+
+### LISTIN-HACIENDA-2026 · Listín Diario / Ministerio de Hacienda
+
+- **Qué mide:** Obras de transporte llevaron mayor volumen financiero en la inversión pública
+- **URL:** https://listindiario.com/economia/20260901/obras-transporte-llevaron-mayor-volumen-financiero-inversion-publica_920362.html
+- **Período:** 2026
+- **Corte:** 1 sep 2026
+- **Acceso:** 28 dic 2026
+- **Unidad:** RD$ millones
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** Línea 2C: costo ejecutado RD$2,421.39M y costo total RD$43,403.6M, según el informe semestral de Hacienda.
+- **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 25 · La Línea 2C reportó RD$29,850 millones; 27 · La prioridad no es Metro contra escuela
+- **Notas:** La cifra de 43,403.6M aparece como costo total del proyecto; no se concilia con el costo presupuestario de 38,111.5M del informe anual 2025.
 
 ## Reglas
 

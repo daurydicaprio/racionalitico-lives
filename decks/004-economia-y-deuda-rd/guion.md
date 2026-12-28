@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 004** · **En revisión** · **v0.11.0** · 29 láminas
-- **Período:** 2000–2026 · **Actualizado:** 2026-12-27
+- **Deck 004** · **En revisión** · **v0.11.1** · 29 láminas
+- **Período:** 2000–2026 · **Actualizado:** 2026-12-28
 - **Emisión por definir**
 - **Slug:** `economia-y-deuda-rd`
 - **Láminas:** 29
@@ -253,7 +253,7 @@
 - **Visual:** Tira de 4 KPIs con el cambio desde el pico en acento.
 - **Animación:** Entrada estándar.
 - **Fuente:** `BCRD-DEUDA-ANUAL`, `BCRD-DEUDA-TRIMESTRAL`
-- **Footnote:** Cierre 2020 y T3 2026, serie oficial BCRD. Variación de −12.79 puntos del PIB entre ambos cortes.
+- **Footnote:** BCRD anual: consolidada = SPNF + BCRD bruto − intra. PIB US$78,481.4M; con PIB base 2018: 69.22%.
 
 ### 18 · La crisis bancaria de 2003
 

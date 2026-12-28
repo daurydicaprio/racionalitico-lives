@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 006** · **En revisión** · **v0.9.2** · 35 láminas
-- **Período:** 2020–3 dic 2026 · **Actualizado:** 2026-12-06
+- **Deck 006** · **En revisión** · **v0.9.3** · 35 láminas
+- **Período:** 2020–3 dic 2026 · **Actualizado:** 2026-12-28
 - **Emisión por definir**
 - **Slug:** `corrupcion-rd`
 - **Láminas:** 35
 - **Tema por defecto:** dark
 - **Duración estimada:** 29 min (1735 s)
-- **Fuentes:** 22
+- **Fuentes:** 24
 
 ## Mapa de teclas
 
@@ -257,8 +257,8 @@
 - **Datos:** 4,796M imputados; 7 años a Alexis Medina; 8 condenados; 13 absueltos; 500M de indemnización.
 - **Visual:** Tira de cuatro KPI.
 - **Animación:** KPI escalonados.
-- **Fuente:** `ANTIPULPO-SENTENCIA`, `ANTIPULPO-MONTO`, `ANTIPULPO-APELACION`, `PC-9`
-- **Footnote:** Sentencia del 14 ago 2025; apelación pautada para enero de 2027. El monto es de la acusación, no un decomiso.
+- **Fuente:** `ANTIPULPO-SENTENCIA`, `ANTIPULPO-MONTO`, `ANTIPULPO-APELACION`, `ANTIPULPO-APELACION-2027`, `PC-9`
+- **Footnote:** Sentencia del 14 ago 2025; apelación el 12 ene 2027. El monto es de la acusación, no un decomiso.
 - **Notas:** No decir que la condena es firme. La apelación revisa condenas y absoluciones.
 
 ### 17 · Coral condenó a 29 de 36 imputados
@@ -272,7 +272,7 @@
 - **Visual:** Tira de cuatro KPI.
 - **Animación:** KPI escalonados.
 - **Fuente:** `CORAL-SENTENCIA`, `PC-9`
-- **Footnote:** Fallo del 16 jun 2026; sentencia íntegra leída el 14 ago 2026. Decomiso y multa son cosas distintas.
+- **Footnote:** Fallo del 16 jun 2026 (dispositivo 15 jun); lectura íntegra 14 ago 2026. Decomiso no es multa.
 - **Notas:** El decomiso de 160 inmuebles y 115 vehículos no es efectivo; la indemnización de 5,000M es una orden.
 
 ### 18 · Medusa sigue en juicio y ya devolvió 457 millones
@@ -286,7 +286,7 @@
 - **Visual:** Tira de cuatro KPI.
 - **Animación:** KPI escalonados.
 - **Fuente:** `MEDUSA-IMPUTADOS`, `MEDUSA-PROCESO`, `MEDUSA-ACUERDOS`, `NDIGITAL-2025`
-- **Footnote:** MP y prensa; acuerdos al 4 sep 2025. El juicio de fondo se reanudó el 23 nov 2026.
+- **Footnote:** 26 acuerdos al 3 abr 2024; devoluciones al 4 sep 2025. El juicio de fondo se retomó el 23 nov 2026.
 - **Notas:** Un acuerdo no cierra el caso ni borra la investigación.
 
 ### 19 · Un acuerdo no es una condena
@@ -306,13 +306,13 @@
 - **Tecla:** `o` · **Tipo:** `metrics` · **Duración:** 60 s
 - **Objetivo:** Marcar el único caso con sentencia firme y su escala.
 - **Titular:** Operación 13 ya tiene sentencia firme.
-- **Contexto:** Ocho condenados, dos absueltos y tres millones de indemnización.
+- **Contexto:** Ocho condenados, dos absueltos y tres millones de indemnización a favor del Estado.
 - **Datos:** Fraude: 500RD$M+ · Condenados: 8 · Absueltos: 2 · Indemnización: 3RD$M
-- **Datos:** 500M+ de fraude; 8 condenados; 2 absueltos; 3M de indemnización.
+- **Datos:** 500M+ de fraude imputado por el MP; 8 condenados; 2 absueltos; 3M de indemnización a favor del Estado.
 - **Visual:** Tira de cuatro KPI.
 - **Animación:** KPI escalonados.
-- **Fuente:** `OPERACION-13-SC`
-- **Footnote:** Hecho del 1 may 2021; SCJ ratificó las condenas el 31 oct 2025, notificadas en feb 2026.
+- **Fuente:** `OPERACION-13-SC`, `PGR-OPERACION-13`
+- **Footnote:** SCJ ratificó el 31 oct 2025 (notificada feb 2026). El fallo fija otras indemnizaciones a víctimas privadas.
 - **Notas:** Es el único caso del deck con sentencia firme. La cifra de 500M es el fraude imputado, no lo recuperado.
 
 ### 21 · Calamar pasó de 41,186 a 19,000 millones
@@ -335,12 +335,12 @@
 - **Objetivo:** Mostrar un caso de la gestión actual y su etapa.
 - **Titular:** INTRANT va a juicio por un contrato de 1,317 millones.
 - **Contexto:** El contrato de la red semafórica se adjudicó en 2023; la primera audiencia fue en agosto de 2026.
-- **Datos:** Contrato: 1,317RD$M · Hechos: 2022–2023 · A juicio: 16 · Apertura: 5 JUN
-- **Datos:** 1,317M de contrato; hechos 2022–2023; 16 imputados; apertura a juicio el 5 jun 2026.
+- **Datos:** Contrato: 1,317RD$M · Hechos: 2022–2023 · A juicio: 16 · Auto de apertura: 5 JUN
+- **Datos:** 1,317M de contrato; hechos 2022–2023; 16 imputados; auto de apertura a juicio el 5 jun 2026; primera audiencia 11 ago 2026.
 - **Visual:** Tira de cuatro KPI.
 - **Animación:** KPI escalonados.
 - **Fuente:** `PC-9`
-- **Footnote:** Contrato INTRANT-CCC-LPN-2023-0001; 16 imputados enviados a juicio el 5 jun 2026.
+- **Footnote:** Contrato INTRANT-CCC-LPN-2023-0001; 16 imputados enviados a juicio el 5 jun 2026; primera audiencia 11 ago.
 - **Notas:** Caso de la gestión actual: los hechos ocurrieron entre agosto de 2022 y noviembre de 2023.
 
 ### 23 · SENASA no es corrupción heredada
@@ -370,7 +370,7 @@
 - **Visual:** Tabla de siete filas y cuatro columnas.
 - **Animación:** Tabla entra completa.
 - **Fuente:** `NDIGITAL-2025`, `ANTIPULPO-SENTENCIA`, `CORAL-SENTENCIA`, `PC-9`, `PGR-DIC-2026`
-- **Footnote:** N Digital, 4 sep 2025; sentencias. Coral decomisó además 160 inmuebles y 115 vehículos. Cifras parciales.
+- **Footnote:** N Digital, 4 sep 2025; sentencias. Coral ordenó decomisar 160 inmuebles y 115 vehículos. Cifras parciales.
 - **Notas:** Las columnas de devolución son acuerdos o entregas; la de orden judicial es una condena, no un cobro.
 
 ### 25 · El INCABIDE recibió 169 inmuebles, no una cuenta
@@ -384,7 +384,7 @@
 - **Visual:** Tira de cuatro KPI.
 - **Animación:** KPI escalonados.
 - **Fuente:** `INCABIDE`
-- **Footnote:** PGR–INCABIDE, 15 nov 2024. La entrega incluyó bienes de Quirino y Figueroa Agosto.
+- **Footnote:** PGR–INCABIDE, nov 2024 (Diario Libre, 21 nov 2024). La entrega incluyó bienes de Quirino y Figueroa Agosto.
 - **Notas:** No usar esta cifra como total de corrupción: incluye narcotráfico y otros delitos.
 
 ### 26 · Un decomiso no paga una nómina
@@ -438,8 +438,8 @@
 - **Datos:** Antipulpo apelación; Coral apelación; Medusa juicio; Operación 13 firme; Calamar juicio; INTRANT juicio; SENASA investigación.
 - **Visual:** Tabla de siete filas y cuatro columnas.
 - **Animación:** Tabla entra completa.
-- **Fuente:** `PC-9`, `ANTIPULPO-APELACION`, `CORAL-SENTENCIA`, `OPERACION-13-SC`, `MEDUSA-PROCESO`, `PGR-CALAMAR`, `SENASA`
-- **Footnote:** Cortes al 3 dic 2026. La apelación de Antipulpo está pautada para enero de 2027.
+- **Fuente:** `PC-9`, `ANTIPULPO-APELACION-2027`, `CORAL-SENTENCIA`, `OPERACION-13-SC`, `MEDUSA-PROCESO`, `PGR-CALAMAR`, `SENASA`
+- **Footnote:** Cortes al 3 dic 2026. La apelación de Antipulpo continúa el 12 de enero de 2027.
 - **Notas:** La firmeza es la única que convierte una condena en cosa juzgada. No usar 'condenado' y 'firme' como sinónimos.
 
 ### 30 · SENASA tiene tres cifras y ninguna es un decomiso
@@ -511,7 +511,7 @@
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 30 s
 - **Objetivo:** Listar las fuentes, sus cortes y su nivel de confianza.
 - **Titular:** Fuentes y método
-- **Datos:** 22 fichas: PGR, Presidencia, Participación Ciudadana, prensa y estudios.
+- **Datos:** 24 fichas: PGR, Presidencia, Participación Ciudadana, prensa y estudios.
 - **Visual:** Tres columnas compactas generadas desde sources.
 - **Animación:** Entrada estándar.
 - **Fuente:** —

@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 009** · **Borrador** · **v0.2.0** · 32 láminas
-- **Período:** 1997–2026 · **Actualizado:** 2026-12-27
+- **Deck 009** · **Borrador** · **v0.2.1** · 32 láminas
+- **Período:** 1997–2026 · **Actualizado:** 2026-12-28
 - **Emisión por definir**
 - **Slug:** `educacion-antes-que-metro`
 - **Láminas:** 32
 - **Tema por defecto:** dark
 - **Duración estimada:** 24 min (1460 s)
-- **Fuentes:** 29
+- **Fuentes:** 31
 
 ## Mapa de teclas
 
@@ -40,7 +40,7 @@
 | 22 | `l` | Las zonas francas dominicanas suman 200,237 empleos | metrics | Cobertura y empleo | 50 |
 | 23 | `n` | Dos modelos, dos composiciones | panel | Cobertura y empleo | 45 |
 | 24 | `o` | ITLA supera 7,756 tecnólogos graduados | metrics | Cobertura y empleo | 50 |
-| 25 | `p` | La Línea 2C costó RD$29,850 millones | metrics | Transporte y límites | 60 |
+| 25 | `p` | La Línea 2C reportó RD$29,850 millones | metrics | Transporte y límites | 60 |
 | 26 | `q` | Costa Rica licita el tren, no lo inaugura | panel | Transporte y límites | 45 |
 | 27 | `r` | La prioridad no es Metro contra escuela | statement | Transporte y límites | 40 |
 | 28 | `s` | Lo que no se puede afirmar | table | Transporte y límites | 55 |
@@ -379,19 +379,19 @@
 
 ## Acto · Transporte y límites
 
-### 25 · La Línea 2C costó RD$29,850 millones
+### 25 · La Línea 2C reportó RD$29,850 millones
 
 - **Tecla:** `p` · **Tipo:** `metrics` · **Duración:** 60 s
-- **Objetivo:** Dimensionar la inversión de la Línea 2C frente al gasto educativo ejecutado y separar costo total de gasto anual.
-- **Titular:** La Línea 2C costó RD$29,850 millones
-- **Contexto:** Costo total de la Línea 2C del Metro de Santo Domingo, inaugurada en febrero de 2026, frente a un año de gasto educativo ejecutado.
-- **Datos:** Costo total L2C: 29,850RD$M · Vs. gasto educativo 2024: 9.5% · Capacidad L2C: 150,000pasajeros/día · Usuarios del Metro: 400,000por día
-- **Datos:** L2C: RD$29,850M; 7.3 km, 5 estaciones, 940 m de túnel; capacidad 150,000 pasajeros/día. RD$29,850M / RD$312,735.53M (gasto educativo ejecutado 2024) = 9.5 %, cálculo propio. Metro existente: 400,000 usuarios/día.
+- **Objetivo:** Dimensionar el costo reportado de la Línea 2C frente al gasto educativo ejecutado y separar costo total reportado de gasto anual, sin presentarlo como liquidación auditada.
+- **Titular:** La Línea 2C reportó RD$29,850 millones
+- **Contexto:** Costo reportado de la Línea 2C, inaugurada en febrero de 2026, frente a un año de gasto educativo. No es liquidación auditada.
+- **Datos:** Costo reportado: 29,850RD$M · Vs. gasto educativo 2024: 9.5% · Capacidad L2C: 150,000pasajeros/día · Usuarios del Metro: 400,000por día
+- **Datos:** L2C: RD$29,850M reportados por el Gobierno (no es liquidación auditada; Hacienda registra RD$38,111.5M y RD$43,403.6M); 7.3 km, 5 estaciones, 940 m de túnel; capacidad 150,000 pasajeros/día. RD$29,850M / RD$312,735.53M (gasto educativo ejecutado 2024) = 9.5 %, cálculo propio. Metro existente: 400,000 usuarios/día.
 - **Visual:** Cuatro métricas de costo, comparación y capacidad.
 - **Animación:** Entrada estándar.
-- **Fuente:** `PRESIDENCIA-L2C-2026`, `PRESIDENCIA-5ANOS-2026`, `OPRET-100M-2023`, `MINERD-FINANCIAMIENTO-2025`
-- **Footnote:** Costo total L2C vs gasto educativo ejecutado 2024 (cálculo propio). No es deuda anual.
-- **Notas:** El 9.5 % es una razón de magnitud: costo total de una obra plurianual frente a un solo año de gasto educativo ejecutado. No es servicio anual de deuda ni gasto recurrente. La capacidad no es demanda actual; la fuente no reporta pasajeros diarios de la 2C.
+- **Fuente:** `PRESIDENCIA-L2C-2026`, `PRESIDENCIA-5ANOS-2026`, `OPRET-100M-2023`, `MINERD-FINANCIAMIENTO-2025`, `HACIENDA-2025`, `LISTIN-HACIENDA-2026`
+- **Footnote:** Costo reportado, no liquidación auditada: Hacienda registra 38,111.5M y 43,403.6M. No es deuda anual.
+- **Notas:** El 9.5 % es una razón de magnitud: costo total reportado de una obra plurianual frente a un solo año de gasto educativo ejecutado. No es servicio anual de deuda ni gasto recurrente. La cifra de RD$29,850M es reportada por la Presidencia y no es una liquidación auditada; Hacienda registra RD$38,111.5M (2025) y RD$43,403.6M (2026), sin conciliación pública. La capacidad no es demanda actual; la fuente no reporta pasajeros diarios de la 2C.
 
 ### 26 · Costa Rica licita el tren, no lo inaugura
 
@@ -413,10 +413,10 @@
 - **Tecla:** `r` · **Tipo:** `statement` · **Duración:** 40 s
 - **Objetivo:** Cerrar el bloque de transporte sin convertir la comparación en una falsa disyuntiva.
 - **Líneas:** La prioridad no es / Metro contra escuela. / Es cómo se reparte.
-- **Datos:** L2C RD$29,850M; tren CR en licitación; gasto educativo RD 2024 RD$312,735.53M. La comparación es de magnitud y prioridades, no de causalidad.
+- **Datos:** L2C: RD$29,850M reportados por el Gobierno (no liquidación auditada); tren CR en licitación; gasto educativo RD 2024 RD$312,735.53M. La comparación es de magnitud y prioridades, no de causalidad.
 - **Visual:** Statement a sangre; última línea en acento.
 - **Animación:** Entrada estándar de las tres líneas.
-- **Fuente:** `PRESIDENCIA-L2C-2026`, `PRESIDENCIA-5ANOS-2026`, `MINERD-FINANCIAMIENTO-2025`, `INCOFER-PMO-2026`, `MATERIAL-009-2026`
+- **Fuente:** `PRESIDENCIA-L2C-2026`, `PRESIDENCIA-5ANOS-2026`, `MINERD-FINANCIAMIENTO-2025`, `INCOFER-PMO-2026`, `MATERIAL-009-2026`, `HACIENDA-2025`, `LISTIN-HACIENDA-2026`
 - **Footnote:** Comparar magnitudes no prueba causalidad; ambos gastos responden a prioridades.
 - **Notas:** Evitar el falso dilema: una ciudad necesita transporte y un país necesita educación. La pregunta es cómo se prioriza el presupuesto y qué se sacrifica cuando se posterga la inversión educativa.
 

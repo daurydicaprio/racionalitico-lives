@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 005** · **En revisión** · **v0.9.2** · 32 láminas
-- **Período:** 2000–20 nov 2026 · **Actualizado:** 2026-12-06
+- **Deck 005** · **En revisión** · **v0.9.3** · 32 láminas
+- **Período:** 2000–20 nov 2026 · **Actualizado:** 2026-12-28
 - **Emisión por definir**
 - **Slug:** `muertes-accion-policial-rd`
 - **Láminas:** 32
@@ -153,15 +153,16 @@
 ### 09 · Radiografía 2026
 
 - **Tecla:** `3` · **Tipo:** `metrics` · **Duración:** 50 s
-- **Objetivo:** Entregar la foto oficial de 2026 y su comparación con 2025.
+- **Objetivo:** Entregar la foto oficial de 2026 y su comparación con el cierre de 2025.
 - **Titular:** 284 muertes antes de diciembre.
-- **Contexto:** Cifra oficial al 20 de noviembre; 2025 cerró con 187.
+- **Contexto:** Cifra oficial al 20 de noviembre; ya supera en 52% el cierre de 2025 (187).
 - **Datos:** Muertes 2026: 284 · Septiembre: 55 · Octubre: 41 · Julio: 4
 - **Datos:** 284 al 20 nov; sep 55; oct 41; jul 4; 2025: 187.
 - **Visual:** Tira de cuatro KPI con 284 en acento; entrada escalonada.
 - **Animación:** KPI entran escalonados; 284 en acento.
 - **Fuente:** `DL-DIC-2026`, `ELDIA-2025`
-- **Footnote:** PN al 20 nov 2026, citado por Diario Libre; cierre 2025: El Día. +52% vs. 2025.
+- **Footnote:** PN al 20 nov 2026, citado por Diario Libre; cierre 2025: El Día. 284 parcial supera en 52% a 187.
+- **Notas:** La cifra oficial es parcial al 20 de noviembre. 284 ya supera en 52% el total con que cerró 2025 (187). No es una comparación de años completos: el año aún no termina.
 
 ### 10 · Serie mensual 2026
 
@@ -194,13 +195,13 @@
 - **Tecla:** `6` · **Tipo:** `hbars` · **Duración:** 45 s
 - **Objetivo:** Mostrar que la mayoría de los casos documentados no eran homicidios.
 - **Titular:** El robo pesa más que el homicidio.
-- **Contexto:** Motivo en 26 casos; en 14 la propiedad fue la única causa. Categorías no excluyentes.
+- **Contexto:** Motivo en 26 casos; en 14 de los 17 casos de robo la propiedad fue la única causa. Categorías no excluyentes.
 - **Barras:** Robo, atraco o asalto 17 · Porte ilegal de arma 8 · Homicidio o asesinato 6 · Sin delito atribuido 6
 - **Datos:** 17 robo/atraco; 8 porte ilegal; 6 homicidio; 6 sin delito atribuido (26 casos).
 - **Visual:** Barras horizontales con categorías no excluyentes.
 - **Animación:** Barras animan; robo o atraco queda en acento.
 - **Fuente:** `DL-DIC-2026`
-- **Footnote:** Diario Libre sobre 26 de los 31 casos oficiales; las categorías se solapan.
+- **Footnote:** Diario Libre sobre 26 de 31 casos oficiales; 14 de 17 robos con propiedad como única causa.
 
 ### 13 · Brecha de transparencia
 

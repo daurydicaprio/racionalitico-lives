@@ -454,6 +454,14 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     espectador. `sync` no compite con bucles ni con `trace`/`tour` en la misma
     lámina, y todo su texto SVG debe medir ≥12 px efectivos con
     `legibility:audit --include-svg`.
+43. **La misma ponderación y el mismo corte en ambos lados de una comparación.**
+    No mezcles promedio diario de una serie con promedio simple mensual de otra,
+    ni año parcial con año completo, ni una base posterior al choque. Si el año
+    está en curso, declara los meses usados (ene–oct) y aplica la misma fórmula
+    a todas las series; el footnote explica la convención y la ficha de fuente
+    conserva el valor alternativo con su método. Lo reportado por un ejecutor no
+    es una liquidación auditada: etiqueta «costo reportado» y cita aparte el
+    registro oficial. Un total de causas no se atribuye a una sola subcategoría.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 

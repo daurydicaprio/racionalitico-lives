@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 003** · **En revisión** · **v0.9.3** · 40 láminas
-- **Período:** 2025–2026 · **Actualizado:** 2026-12-07
+- **Deck 003** · **En revisión** · **v0.9.4** · 40 láminas
+- **Período:** 2025–2026 · **Actualizado:** 2026-12-28
 - **Emisión por definir**
 
 ## Cobertura
@@ -32,6 +32,7 @@
 | `MINERD-EDN-2025` | MINERD — Dirección de Evaluación de la Calidad | Informe nacional EDN 2025 — 3.º de secundaria | 2025 | 2025 | 2 de diciembre de 2026 | A | 14 |
 | `PISA-2022` | OCDE / BID | Gasto inteligente en educación escolar: República Dominicana | PISA 2022 | 2022 | 2 de diciembre de 2026 | A | 12, 19 |
 | `PISA-2025` | OCDE — PISA 2025 | PISA 2025 Results: República Dominicana | PISA 2015–2025 | 2025 | 2 de diciembre de 2026 | A | 11, 12, 13, 32 |
+| `BCRD-PIB-ANUAL` | Banco Central de la República Dominicana (BCRD) | Producto interno bruto nominal y real, base 2018 (serie anual) | 2018–2025 | 2020 (dato usado) | 28 de diciembre de 2026 | A | 09 |
 | `MINERD-GASTO-2025` | MINERD — Viceministerio de Planificación | Informe sobre Eficiencia del Gasto Educativo 2013–2025 | 2013–2025 | 2025 | 2 de diciembre de 2026 | A | 08, 09, 10, 11, 20 |
 | `ELNACIONAL-4PCT` | El Nacional | Educación nunca ha ejecutado 4% del PIB | 2013–2024 | 29 de agosto de 2025 | 2 de diciembre de 2026 | B | 08, 09, 10 |
 | `MINERD-MATRICULA-2025` | MINERD | Arranca el año escolar 2025–2026 con más de 2 millones de estudiantes | 2025–2026 | 25 de agosto de 2025 | 2 de diciembre de 2026 | A | 01, 23, 26, 30, 31, 33 |
@@ -134,7 +135,7 @@
 - **Geografía:** República Dominicana / OCDE
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 12 · Once años para 11 puntos; 19 · RD paga más que Chile y aprende menos
+- **Láminas:** 12 · Diez años para 11 puntos; 19 · RD paga más que Chile y aprende menos
 - **Notas:** RD: 339 matemática. OCDE: 472. PISA 2022 por país: Costa Rica 385; Perú 391; Uruguay 409; Chile 412; México 395; Colombia 383; El Salvador 356.
 
 ### PISA-2025 · OCDE — PISA 2025
@@ -148,8 +149,22 @@
 - **Geografía:** República Dominicana / OCDE
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 11 · ¿Para eso fue el 4%?; 12 · Once años para 11 puntos; 13 · 9 de cada 10 no llegan al mínimo; 32 · La brecha no se cerró. Quedan 124 puntos
+- **Láminas:** 11 · ¿Para eso fue el 4%?; 12 · Diez años para 11 puntos; 13 · 9 de cada 10 no llegan al mínimo; 32 · La brecha no se cerró. Quedan 124 puntos
 - **Notas:** RD 2025: lectura 346; matemática 339; ciencias 361. OCDE: 461/463/482. Bajo nivel 2: 77%/91%/74%. Serie RD: 2015 357.7/327.7/331.6; 2018 341.6/325.1/335.6; 2022 351.3/339.1/360.4.
+
+### BCRD-PIB-ANUAL · Banco Central de la República Dominicana (BCRD)
+
+- **Qué mide:** Producto interno bruto nominal y real, base 2018 (serie anual)
+- **URL:** https://cdn.bancentral.gov.do/documents/estadisticas/sector-real/documents/pib_dolares_2018.xls
+- **Período:** 2018–2025
+- **Corte:** 2020 (dato usado)
+- **Acceso:** 28 de diciembre de 2026
+- **Unidad:** % y RD$
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** —
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 09 · El 4% solo se cumplió en 2020
+- **Notas:** PIB real 2020: −7.6448% (base 2018). PIB nominal 2020: −2.5958%; PIB en US$ corrientes 2020: −11.6441%. PIB nominal 2020: RD$4,450,001.0M. La variación real de 2020 no es −12.8%; el informe del MINERD no contiene esa cifra.
 
 ### MINERD-GASTO-2025 · MINERD — Viceministerio de Planificación
 
@@ -190,7 +205,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 01 · Portada; 23 · La ADP tiene secuestrados a 2 millones de estudiantes; 26 · El paro costó RD$4,471 millones; 30 · ¿Quién decide las clases?; 31 · La culpa no es del niño; 33 · El paro golpea a 1.4 millones
+- **Láminas:** 01 · Portada; 23 · Un tercio del calendario sin clases; 26 · La suspensión costó RD$4,471 millones; 30 · ¿Quién decide las clases?; 31 · La culpa no es del niño; 33 · El paro golpea a 1.4 millones
 - **Notas:** Matrícula pública: 2,062,061 estudiantes. Docentes en servicio: 143,913.
 
 ### MINERD-ANUARIO-2025 · MINERD — Oficina de Planificación
@@ -204,7 +219,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 23 · La ADP tiene secuestrados a 2 millones de estudiantes
+- **Láminas:** 23 · Un tercio del calendario sin clases
 - **Notas:** Centros públicos: 7,807. Matrícula pública 2024–25: 2,006,101. Matrícula total: 2,612,882.
 
 ### ACENTO-SALARIOS-2024 · Acento / MINERD / BCRD
@@ -260,8 +275,8 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 23 · La ADP tiene secuestrados a 2 millones de estudiantes; 24 · El monitor de EDUCA; 25 · Uno de cada tres días, algún centro sin clases; 26 · El paro costó RD$4,471 millones; 27 · El paro no es solo dominicano; 28 · Anatomía de un paro; 30 · ¿Quién decide las clases?; 31 · La culpa no es del niño; 35 · La ADP debe desaparecer; 36 · Tres reglas para salir del conflicto
-- **Notas:** 1,384 horas perdidas; 61 días afectados; 55 llamados; 7,921 centros; 31.9% de días. Costo: RD$883M por día y RD$4,471M acumulado. La ADP disputa la metodología.
+- **Láminas:** 23 · Un tercio del calendario sin clases; 24 · El monitor de EDUCA; 25 · Uno de cada tres días, algún centro sin clases; 26 · La suspensión costó RD$4,471 millones; 27 · El paro no es solo dominicano; 28 · Anatomía de una suspensión; 30 · ¿Quién decide las clases?; 31 · La culpa no es del niño; 35 · La ADP debe cambiar de método; 36 · Tres reglas para salir del conflicto
+- **Notas:** Monitor de EDUCA (Diario Libre, 16 jun 2026): 1,384 horas perdidas; 61 días lectivos afectados de 191 (31.9%); 55 convocatorias de suspensión; 7,921 centros; costo estimado RD$883M por día y RD$4,471M acumulado. Causas: clima 24.5%, protestas 25%, festividades 17%, asambleas docentes 8%, otras 8%, congresos 7%, infraestructura 6%, servicios básicos 2%, fumigación 1% y elecciones 1%. Protestas y asambleas suman 33%. La ADP disputa la metodología. El texto dice que las oportunidades «difícilmente puedan recuperarse»; no documenta un calendario de reposición.
 
 ### DL-PAROS-2025 · Diario Libre
 
@@ -274,7 +289,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 24 · El monitor de EDUCA; 25 · Uno de cada tres días, algún centro sin clases; 28 · Anatomía de un paro; 33 · El paro golpea a 1.4 millones; 34 · La educación es un derecho fundamental
+- **Láminas:** 24 · El monitor de EDUCA; 25 · Uno de cada tres días, algún centro sin clases; 28 · Anatomía de una suspensión; 33 · El paro golpea a 1.4 millones; 34 · La educación es un derecho fundamental
 - **Notas:** Hasta noviembre de 2025 se perdió 36.6% de las horas de clases por huelgas y asambleas. Paros en Duarte, Monseñor Nouel, Azua, Santo Domingo, San Juan, Tenares, San Pedro de Macorís y Barahona. Calendario 2025–26: 191 días y 1,528 horas.
 
 ### FENAPMAES-2025 · Fenapmaes / Diario Libre
@@ -302,7 +317,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** —
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 29 · La demanda puede ser justa. El método no.; 31 · La culpa no es del niño; 34 · La educación es un derecho fundamental; 35 · La ADP debe desaparecer; 36 · Tres reglas para salir del conflicto; 37 · Si la demanda es justa, que no la pague el niño
+- **Láminas:** 29 · La demanda puede ser justa. El método no.; 31 · La culpa no es del niño; 34 · La educación es un derecho fundamental; 35 · La ADP debe cambiar de método; 36 · Tres reglas para salir del conflicto; 37 · Si la demanda es justa, que no la pague el niño
 - **Notas:** MINERD calificó los paros de injustificados y afirmó que vulneran el derecho fundamental a la educación de miles de estudiantes.
 
 ### NVI-OAXACA-2025 · NVI Noticias

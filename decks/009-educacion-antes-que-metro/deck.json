@@ -11,9 +11,9 @@
     "author": "Racionalítico",
     "number": "009",
     "status": "draft",
-    "version": "0.2.0",
+    "version": "0.2.1",
     "created": "2026-12-26",
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "period": "1997–2026",
     "description": "Comparación entre Costa Rica y República Dominicana: gasto educativo, PISA 2025, cobertura, empleo, zonas francas, ITLA y el costo de la Línea 2C del Metro. Datos oficiales con límites declarados.",
     "summary": "Gasto educativo RD 2003–2024, piso legal 4 % vs 8 % en CR, PISA 2025, cobertura, informalidad, zonas francas, ITLA, Línea 2C del Metro y tren eléctrico de CR.",
@@ -45,6 +45,16 @@
         "version": "0.2.0",
         "note": "Reconstrucción con fuentes oficiales verificadas: gasto MINERD/MESCyT 2003–2024, piso legal y gasto CR, PISA 2025, cobertura, empleo, zonas francas, ITLA, Línea 2C y tren eléctrico de Costa Rica. Se retiran las cifras sin fuente primaria.",
         "slides": []
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-28",
+        "version": "0.2.1",
+        "note": "Línea 2C: se sustituye «costo total» por «costo reportado» y se advierte que no hay liquidación auditada. Se añaden los registros de Hacienda (38,111.5M en 2025; 43,403.6M en 2026) y Listín, consistentes con el deck 007.",
+        "slides": [
+          25,
+          27
+        ]
       }
     ]
   },
@@ -416,7 +426,7 @@
       "geography": "Santo Domingo, República Dominicana",
       "formula": "Datos oficiales de inauguración y capacidad; no miden demanda efectivamente transportada",
       "confidence": "A",
-      "notes": "Línea 2C: 7.3 km María Montez–Pablo Adón Guzmán; 5 estaciones; 6.5 km de vía marginal; 940 m de túnel; más de 1 millón de habitantes y 14 comunidades; capacidad 15,000 pasajeros/hora/dirección = 150,000/día. Operación gratuita del 25 feb hasta Semana Santa. Estimaciones oficiales: hasta 2 horas ahorradas al día y hasta 60 % menos gasto en transporte. El Metro existente mueve 400,000 usuarios/día."
+      "notes": "Línea 2C: 7.3 km María Montez–Pablo Adón Guzmán; 5 estaciones; 6.5 km de vía marginal; 940 m de túnel; más de 1 millón de habitantes y 14 comunidades; capacidad 15,000 pasajeros/hora/dirección = 150,000/día. Operación gratuita del 25 feb hasta Semana Santa. Estimaciones oficiales: hasta 2 horas ahorradas al día y hasta 60 % menos gasto en transporte. El Metro existente mueve 400,000 usuarios/día. La nota de inauguración no incluye el costo de obra."
     },
     {
       "id": "PRESIDENCIA-5ANOS-2026",
@@ -430,7 +440,7 @@
       "geography": "República Dominicana",
       "formula": "Monto de inversión pública declarado para la Línea 2C",
       "confidence": "A",
-      "notes": "La Línea 2C del Metro de Santo Domingo se ejecutó con una inversión de RD$29,850 millones, según la Presidencia."
+      "notes": "La Línea 2C del Metro de Santo Domingo se ejecutó con una inversión de RD$29,850 millones, según la Presidencia. Es cifra reportada, no una liquidación auditada; Hacienda registra otros montos."
     },
     {
       "id": "OPRET-100M-2023",
@@ -488,6 +498,34 @@
       "formula": "Gasto militar / PIB × 100 (datos SIPRI vía Banco Mundial)",
       "confidence": "A",
       "notes": "2025: CR 0 %; RD 0.8023 %. RD 2024: 0.8143 %; 2023: 0.7857 %. Costa Rica abolió el ejército en 1948 (Constitución, art. 12)."
+    },
+    {
+      "id": "HACIENDA-2025",
+      "org": "Ministerio de Hacienda",
+      "title": "Informe anual de ejecución de proyectos de inversión pública 2025",
+      "url": "https://www.hacienda.gob.do/wp-content/uploads/2026/03/Informe-anual-de-ejecucion-de-proyectos-de-inversion-publica-2025.pdf",
+      "period": "2025",
+      "cut": "31 dic 2025",
+      "accessed": "28 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "Línea 2C (SNIP 14558): costo presupuestario RD$38,111.5M; presupuesto vigente RD$8,076.8M; ejecutado RD$7,877.4M (97.5%).",
+      "confidence": "A",
+      "notes": "Registro oficial de inversión pública. El costo presupuestario no equivale al costo total del proyecto ni a una liquidación."
+    },
+    {
+      "id": "LISTIN-HACIENDA-2026",
+      "org": "Listín Diario / Ministerio de Hacienda",
+      "title": "Obras de transporte llevaron mayor volumen financiero en la inversión pública",
+      "url": "https://listindiario.com/economia/20260901/obras-transporte-llevaron-mayor-volumen-financiero-inversion-publica_920362.html",
+      "period": "2026",
+      "cut": "1 sep 2026",
+      "accessed": "28 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "Línea 2C: costo ejecutado RD$2,421.39M y costo total RD$43,403.6M, según el informe semestral de Hacienda.",
+      "confidence": "B",
+      "notes": "La cifra de 43,403.6M aparece como costo total del proyecto; no se concilia con el costo presupuestario de 38,111.5M del informe anual 2025."
     }
   ],
   "slides": [
@@ -1579,31 +1617,33 @@
     },
     {
       "key": "p",
-      "title": "La Línea 2C costó RD$29,850 millones",
+      "title": "La Línea 2C reportó RD$29,850 millones",
       "type": "metrics",
       "act": "Transporte y límites",
-      "objective": "Dimensionar la inversión de la Línea 2C frente al gasto educativo ejecutado y separar costo total de gasto anual.",
+      "objective": "Dimensionar el costo reportado de la Línea 2C frente al gasto educativo ejecutado y separar costo total reportado de gasto anual, sin presentarlo como liquidación auditada.",
       "duration": 60,
-      "data": "L2C: RD$29,850M; 7.3 km, 5 estaciones, 940 m de túnel; capacidad 150,000 pasajeros/día. RD$29,850M / RD$312,735.53M (gasto educativo ejecutado 2024) = 9.5 %, cálculo propio. Metro existente: 400,000 usuarios/día.",
+      "data": "L2C: RD$29,850M reportados por el Gobierno (no es liquidación auditada; Hacienda registra RD$38,111.5M y RD$43,403.6M); 7.3 km, 5 estaciones, 940 m de túnel; capacidad 150,000 pasajeros/día. RD$29,850M / RD$312,735.53M (gasto educativo ejecutado 2024) = 9.5 %, cálculo propio. Metro existente: 400,000 usuarios/día.",
       "visual": "Cuatro métricas de costo, comparación y capacidad.",
       "animation": "Entrada estándar.",
       "source": [
         "PRESIDENCIA-L2C-2026",
         "PRESIDENCIA-5ANOS-2026",
         "OPRET-100M-2023",
-        "MINERD-FINANCIAMIENTO-2025"
+        "MINERD-FINANCIAMIENTO-2025",
+        "HACIENDA-2025",
+        "LISTIN-HACIENDA-2026"
       ],
-      "footnote": "Costo total L2C vs gasto educativo ejecutado 2024 (cálculo propio). No es deuda anual.",
-      "notes": "El 9.5 % es una razón de magnitud: costo total de una obra plurianual frente a un solo año de gasto educativo ejecutado. No es servicio anual de deuda ni gasto recurrente. La capacidad no es demanda actual; la fuente no reporta pasajeros diarios de la 2C.",
+      "footnote": "Costo reportado, no liquidación auditada: Hacienda registra 38,111.5M y 43,403.6M. No es deuda anual.",
+      "notes": "El 9.5 % es una razón de magnitud: costo total reportado de una obra plurianual frente a un solo año de gasto educativo ejecutado. No es servicio anual de deuda ni gasto recurrente. La cifra de RD$29,850M es reportada por la Presidencia y no es una liquidación auditada; Hacienda registra RD$38,111.5M (2025) y RD$43,403.6M (2026), sin conciliación pública. La capacidad no es demanda actual; la fuente no reporta pasajeros diarios de la 2C.",
       "copy": {
-        "title": "La Línea 2C costó RD$29,850 millones",
-        "sub": "Costo total de la Línea 2C del Metro de Santo Domingo, inaugurada en febrero de 2026, frente a un año de gasto educativo ejecutado.",
+        "title": "La Línea 2C reportó RD$29,850 millones",
+        "sub": "Costo reportado de la Línea 2C, inaugurada en febrero de 2026, frente a un año de gasto educativo. No es liquidación auditada.",
         "items": [
           {
-            "label": "Costo total L2C",
+            "label": "Costo reportado",
             "value": "29,850",
             "unit": "RD$M",
-            "sub": "7.3 km · 5 estaciones · túnel de 940 m",
+            "sub": "cifra del Gobierno; no es liquidación auditada",
             "accent": true
           },
           {
@@ -1679,7 +1719,7 @@
       "act": "Transporte y límites",
       "objective": "Cerrar el bloque de transporte sin convertir la comparación en una falsa disyuntiva.",
       "duration": 40,
-      "data": "L2C RD$29,850M; tren CR en licitación; gasto educativo RD 2024 RD$312,735.53M. La comparación es de magnitud y prioridades, no de causalidad.",
+      "data": "L2C: RD$29,850M reportados por el Gobierno (no liquidación auditada); tren CR en licitación; gasto educativo RD 2024 RD$312,735.53M. La comparación es de magnitud y prioridades, no de causalidad.",
       "visual": "Statement a sangre; última línea en acento.",
       "animation": "Entrada estándar de las tres líneas.",
       "source": [
@@ -1687,7 +1727,9 @@
         "PRESIDENCIA-5ANOS-2026",
         "MINERD-FINANCIAMIENTO-2025",
         "INCOFER-PMO-2026",
-        "MATERIAL-009-2026"
+        "MATERIAL-009-2026",
+        "HACIENDA-2025",
+        "LISTIN-HACIENDA-2026"
       ],
       "footnote": "Comparar magnitudes no prueba causalidad; ambos gastos responden a prioridades.",
       "notes": "Evitar el falso dilema: una ciudad necesita transporte y un país necesita educación. La pregunta es cómo se prioriza el presupuesto y qué se sacrifica cuando se posterga la inversión educativa.",

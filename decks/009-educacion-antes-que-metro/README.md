@@ -1,7 +1,7 @@
 # Racionalítico — Educación antes que Metro
 
-> Deck 009 · Borrador · v0.2.0 · 32 láminas · 1997–2026
-> Emisión por definir · Actualizado 2026-12-27
+> Deck 009 · Borrador · v0.2.1 · 32 láminas · 1997–2026
+> Emisión por definir · Actualizado 2026-12-28
 
 Gasto educativo RD 2003–2024, piso legal 4 % vs 8 % en CR, PISA 2025, cobertura, informalidad, zonas francas, ITLA, Línea 2C del Metro y tren eléctrico de CR.
 
@@ -19,10 +19,10 @@ Gasto educativo RD 2003–2024, piso legal 4 % vs 8 % en CR, PISA 2025, cobertur
 |---|---|
 | Número | 009 |
 | Estado | Borrador |
-| Versión | 0.2.0 |
+| Versión | 0.2.1 |
 | Período | 1997–2026 |
 | Emisión | Emisión por definir |
-| Actualizado | 2026-12-27 |
+| Actualizado | 2026-12-28 |
 | Próxima revisión | — |
 
 ## Estructura

@@ -14,9 +14,9 @@
     "series": "Racionalítico Lives",
     "number": "001",
     "status": "published",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "created": "2026-11-29",
-    "updated": "2026-12-23",
+    "updated": "2026-12-28",
     "emission": {
       "planned": null,
       "published": "2026-12-23",
@@ -294,6 +294,15 @@
         "platform": "YouTube",
         "url": "https://youtube.com/live/H_WTftbIVsA?feature=share",
         "slides": []
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-28",
+        "version": "1.0.1",
+        "note": "Corrección de fuente macro: PIB real 2020 pasa a −7.64% (serie oficial BCRD base 2018) en la lámina 22 y se documenta la deuda 2020 verificada (69.40% consolidada / 56.86% SPNF; 69.22% con PIB base 2018).",
+        "slides": [
+          "22"
+        ]
       }
     ],
     "slideCount": 47,

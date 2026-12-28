@@ -63,7 +63,7 @@ administrativa.
 | Caso | Etapa al 3 dic 2026 | ¿Firme? |
 |---|---|---|
 | Operación 13 | SCJ ratificó en feb 2026 | Sí |
-| Antipulpo | Condena de primer grado; apelación ene 2027 | No |
+| Antipulpo | Condena de primer grado; apelación continúa el 12 ene 2027 | No |
 | Coral y Coral 5G | Condena de primer grado; defensas anunciaron apelación | No |
 | Medusa | Juicio de fondo en curso | No |
 | Calamar | Juicio de fondo desde ago 2026 | No |

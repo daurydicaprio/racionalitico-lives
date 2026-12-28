@@ -20,14 +20,16 @@ diciembre de 2026**.
 | `raw/ndigital-7002.html` | RD$7,002M recuperados en condenas y negociaciones | N Digital | 4 sep 2025 | `6c3ee097…` |
 | `raw/acento-antipulpo.html` | Condenados y absueltos de Antipulpo | Acento | 14 ago 2025 | `16bf815d…` |
 | `raw/acento-antipulpo-monto.html` | MP atribuye RD$4,796M a la red de Alexis Medina | Acento | 7 feb 2022 | `1d12e378…` |
-| `raw/hoy-antipulpo-apelacion.html` | Corte reabre Antipulpo con 9 recursos de apelación | Hoy | 2026 | `51f365c1…` |
+| `raw/hoy-antipulpo-apelacion.html` | Corte reabre Antipulpo con 9 recursos de apelación | Hoy | 9 sep 2026 | `51f365c1…` |
+| `raw/hoy-antipulpo-apelacion-2027.html` | Corte rechaza separar a Genao y aplaza apelación al 12 ene 2027 | Hoy | 24 nov 2026 | `8024c905…` |
 | `raw/infobae-coral.html` | 29 condenados en Coral y Coral 5G | Infobae | 16 jun 2026 | `1abfbcea…` |
 | `raw/pgr-coral.html` | La red Coral y Coral 5G movió al menos RD$4,500M | PGR | 2021 | `e6de4889…` |
 | `raw/ndigital-medusa.html` | Audiencia de Medusa del 23 nov 2026 | N Digital | 23 nov 2026 | `86b20d3e…` |
 | `raw/veedor-medusa-imputados.html` | 41 personas y 22 empresas imputadas en Medusa | El Veedor Digital | 2 dic 2023 | `c229e7f8…` |
-| `raw/larepublica-medusa-26.html` | 26 imputados admiten culpabilidad en Medusa | La República | 2025 | `939e705e…` |
+| `raw/larepublica-medusa-26.html` | 26 imputados admiten culpabilidad en Medusa | La República | 3 abr 2024 | `939e705e…` |
 | `raw/eldia-operacion-13.html` | Suprema ratifica condenas de Operación 13 | El Día | feb 2026 | `0266b476…` |
-| `raw/pgr-operacion-13.html` | Condenas de Operación 13 quedan firmes | PGR | feb 2026 | `bad507a1…` |
+| `raw/pgr-operacion-13.html` | Condenas de Operación 13 quedan firmes | PGR | 10 feb 2026 | `bad507a1…` |
+| `raw/pgr-operacion-13-500m.html` | MP atribuye más de RD$500M al fraude de Operación 13 | PGR | 13 feb 2023 | `5b583dd1…` |
 | `raw/dl-calamar-41186.html` | Acusados distrajeron más de RD$41,185M | Diario Libre | 15 may 2024 | `411ae1f7…` |
 | `raw/pgr-calamar.html` | Apertura a juicio contra 35 de 40 acusados de Calamar | PGR | 2026 | `b4f7daaa…` |
 | `raw/dl-incabide.html` | Bienes incautados entregados al INCABIDE | Diario Libre | 21 nov 2024 | `4496059b…` |

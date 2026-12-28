@@ -108,7 +108,7 @@ Además, la tabla 3 del Boletín CNE 10 reporta energía facturada 2019 de **10,
 
 | Indicador | 2019 | 2020 | 2025 | 2026 | Fuente | Conf. | Nota |
 |---|---|---|---|---|---|---|---|
-| Crecimiento real del PIB (%) | +5.1 | **−6.7** | — | **+4.6** (ene–sep) | BCRD, *Informe 2020* — https://cdn.bancentral.gov.do/documents/publicaciones-economicas/informe-de-la-economia-dominicana/documents/infeco2020-12.pdf ; BCRD preliminar ene–sep 2026 — https://cdn.bancentral.gov.do/documents/publicaciones-economicas/resultados-preliminares-de-la-economia-dominicana/documents/infeco_preliminar2026-09.pdf | A | 2026: Q1 4.1 %, Q2 5.0 %, Q3 4.7 %. |
+| Crecimiento real del PIB (%) | +4.90 | **−7.64** | — | **+4.6** (ene–sep) | BCRD, serie PIB base 2018 — https://cdn.bancentral.gov.do/documents/estadisticas/sector-real/documents/pib_dolares_2018.xls ; BCRD preliminar ene–sep 2026 — https://cdn.bancentral.gov.do/documents/publicaciones-economicas/resultados-preliminares-de-la-economia-dominicana/documents/infeco_preliminar2026-09.pdf | A | 2020: −7.64 % en la serie base 2018 vigente (el Informe 2020 publicó −6.7 %). 2026: Q1 4.1 %, Q2 5.0 %, Q3 4.7 %. |
 | PIB nominal (US$ MM) | 89,146 | 78,547 | 127,407 | — | Banco Mundial, NY.GDP.MKTP.CD — https://api.worldbank.org/v2/country/DOM/indicator/NY.GDP.MKTP.CD | A | Se usa como denominador del subsidio. |
 | PIB per cápita (US$) | 8,183 | 7,135 | 11,059 | — | Banco Mundial, NY.GDP.PCAP.CD | A | Precios corrientes. |
 | Inflación anual (%) | 3.66 | **5.55** | 4.95 | 5.12 (sep, interanual) | BCRD 2020; BCRD preliminar 2026 | A | 2020: serie empalmada; con canasta nueva, 4.63 %. |
@@ -118,7 +118,7 @@ Además, la tabla 3 del Boletín CNE 10 reporta energía facturada 2019 de **10,
 | Ingresos turísticos (US$ MM) | — | — | — | 9,694.1 (ene–sep, +13.3 %) | BCRD preliminar 2026 | A | 7,143,739 llegadas aéreas. |
 | Salario mínimo sector no sectorizado (RD$/mes) | — | **no verificado** | 27,988.80 (desde abr 2025) | **29,988** (desde 1 feb 2026) | MITRAB | A (2025–2026) / C (2020) | Falta la base 2020 comparable; ver §7. |
 | Inversión pública (% del PIB) | — | no verificado | — | 2.5 (RD$215,284.7 MM) | Presupuesto 2026 / MMP | B | No hay serie comparable 2020 en el mismo documento. |
-| Deuda pública (% del PIB) | — | 56.9 (SPNF) / 69.4 (consolidada) | 48.1 (SPNF) / 57.9 (consolidada) | — | Ministerio de Hacienda, boletines de deuda | C | **Dos definiciones distintas**; no mezclar. Sin URL única: los boletines cambian de mes a mes. Ver §7. |
+| Deuda pública (% del PIB) | — | 56.86 (SPNF) / 69.40 (consolidada) | 48.14 (SPNF) / 57.93 (consolidada) | — | BCRD, *Deuda Consolidada por Sector* (serie anual) — https://cdn.bancentral.gov.do/documents/estadisticas/sector-externo/documents/Deuda_Consolidada_Por_Sector.xls | A | **Dos perímetros distintos**; no mezclar. 2020: PIB del archivo anual US$78,481.4M; con PIB base 2018 (US$78,686.5M) la consolidada sería 69.22%. Ver §7. |
 
 ---
 

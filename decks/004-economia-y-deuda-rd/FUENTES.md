@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 004** · **En revisión** · **v0.11.0** · 29 láminas
-- **Período:** 2000–2026 · **Actualizado:** 2026-12-27
+- **Deck 004** · **En revisión** · **v0.11.1** · 29 láminas
+- **Período:** 2000–2026 · **Actualizado:** 2026-12-28
 - **Emisión por definir**
 
 ## Cobertura
@@ -98,7 +98,7 @@
 - **Fórmula / tabla:** Consolidada = SPNF + BCRD bruto − deuda intragubernamental; ratios copiados de la hoja «Por Sector (% PIB)»
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 14 · Cuatro gobiernos, cuatro resultados; 15 · Por año, Mejía subió más; 16 · Crecimiento y deuda, año por año; 17 · El pico de 2020 fue de cierre; 20 · Qué explica cada salto; 21 · De 32.1% a 56.9% en ocho años; 26 · Estabilidad macro, ajuste pendiente
-- **Notas:** Hojas «Por Sector (US$)» y «Por Sector (% PIB)». Cierres: consolidada 18.20% (2000), 46.90% (2004), 41.34% (2012), 69.40% (2020), 57.93% (2025); SPNF 13.41%, 28.40%, 32.10%, 56.86%, 48.14%. PIB 2025: US$127,849.2M.
+- **Notas:** Hojas «Por Sector (US$)» y «Por Sector (% PIB)». Cierres: consolidada 18.20% (2000), 46.90% (2004), 41.34% (2012), 69.40% (2020), 57.93% (2025); SPNF 13.41%, 28.40%, 32.10%, 56.86%, 48.14%. PIB 2025: US$127,849.2M. 2020: perímetro SPNF + BCRD bruto − intragubernamental (54,469.25 US$M) sobre PIB US$78,481.4M; con el PIB base 2018 (US$78,686.5M) el mismo saldo daría 69.22%. La nota del BCRD de 2021 citaba 69.2% preliminar.
 
 ### BCRD-PIB-ANUAL · Banco Central de la República Dominicana (BCRD)
 

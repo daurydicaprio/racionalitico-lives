@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 005** · **En revisión** · **v0.9.2** · 32 láminas
-- **Período:** 2000–20 nov 2026 · **Actualizado:** 2026-12-06
+- **Deck 005** · **En revisión** · **v0.9.3** · 32 láminas
+- **Período:** 2000–20 nov 2026 · **Actualizado:** 2026-12-28
 - **Emisión por definir**
 
 ## Cobertura
@@ -71,7 +71,7 @@
 - **Fórmula / tabla:** Conteo oficial de la Policía Nacional por mes; 284 = 19+17+20+25+35+26+4+11+55+41+31.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 01 · Portada; 08 · Cinco formas de contar; 09 · Radiografía 2026; 10 · Serie mensual 2026; 11 · Geografía de noviembre; 12 · El robo pesa más que el homicidio; 13 · Brecha de transparencia; 19 · 6,340 muertes en 27 años; 20 · Serie completa 2000–2026; 21 · El peso de cada gobierno; 22 · 44 de cada 100 muertes ocurrieron con Leonel Fernández; 24 · Los siete tramos suman 6,340 muertes; 25 · Fechas que cambian la lectura
-- **Notas:** Reportaje de Indhira Suero Acosta. Cifra oficial PN: 284; desglose mensual 19, 17, 20, 25, 35, 26, 4, 11, 55, 41 y 31 (nov al día 20). Documenta 26 de 31 casos de noviembre: 9 en Gran Santo Domingo, 6 en Santiago, 6 en el Este; 17 con robo/atraco; 6 con homicidio; familiares cuestionan varios partes. Sep: 55 oficiales frente a 37 identificados caso por caso.
+- **Notas:** Reportaje de Indhira Suero Acosta. Cifra oficial PN: 284; desglose mensual 19, 17, 20, 25, 35, 26, 4, 11, 55, 41 y 31 (nov al día 20). Documenta 26 de 31 casos de noviembre: 9 en Gran Santo Domingo, 6 en Santiago, 6 en el Este; 17 con robo/atraco, de los cuales en 14 la propiedad fue la única causa; 8 con porte ilegal de arma; 6 con homicidio; 6 sin delito atribuido (categorías no excluyentes). Sep: 55 oficiales frente a 37 identificados caso por caso.
 
 ### ELDIA-2025 · Periódico El Día
 

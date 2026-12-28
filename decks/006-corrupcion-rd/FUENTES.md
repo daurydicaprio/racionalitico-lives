@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 006** · **En revisión** · **v0.9.2** · 35 láminas
-- **Período:** 2020–3 dic 2026 · **Actualizado:** 2026-12-06
+- **Deck 006** · **En revisión** · **v0.9.3** · 35 láminas
+- **Período:** 2020–3 dic 2026 · **Actualizado:** 2026-12-28
 - **Emisión por definir**
 
 ## Cobertura
@@ -31,12 +31,12 @@
 | `PC-9` | Participación Ciudadana | Noveno Informe del Observatorio de los Casos de Corrupción Administrativa | 2025–2026 | 12 jul 2026 | 4 dic 2026 | B | 14, 15, 16, 17, 21, 22, 23, 24, 29, 31 |
 | `ANTIPULPO-SENTENCIA` | Acento | Caso Antipulpo: estos fueron los condenados y absueltos en el caso de corrupción | 2012–2020 | 14 ago 2025 | 4 dic 2026 | C | 15, 16, 24 |
 | `ANTIPULPO-MONTO` | Acento | Las defensas piden aplazamiento del juicio preliminar del caso Antipulpo | 2012–2020 | 7 feb 2022 | 4 dic 2026 | C | 14, 16 |
-| `ANTIPULPO-APELACION` | Hoy | Corte reabre Antipulpo con 9 recursos de apelación | 2026 | nov 2026 | 4 dic 2026 | C | 16, 29 |
+| `ANTIPULPO-APELACION` | Hoy | Corte reabre Antipulpo con 9 recursos de apelación | 2026 | 9 sep 2026 | 4 dic 2026 | B | 16 |
 | `CORAL-SENTENCIA` | Infobae | Histórico fallo en la Operación Coral: 29 condenados y el desmantelamiento de un millonario fraude militar | 2012–2020 | 16 jun 2026 | 4 dic 2026 | C | 15, 17, 24, 29 |
 | `PGR-CORAL` | Procuraduría General de la República | Red de corrupción desmantelada con las operaciones Coral y Coral 5G movió al menos 4,500 millones de pesos | 2012–2020 | 2021 | 4 dic 2026 | B | 14 |
 | `MEDUSA-PROCESO` | N Digital | Caso Medusa: audiencia contra Jean Alain Rodríguez del 23 de noviembre de 2026 | 2016–2020 | 23 nov 2026 | 4 dic 2026 | C | 15, 18, 29, 31 |
 | `MEDUSA-IMPUTADOS` | El Veedor Digital | Ministerio Público finaliza lectura de las 12,274 páginas del expediente Medusa | 2016–2020 | 2 dic 2023 | 4 dic 2026 | C | 14, 18, 19 |
-| `MEDUSA-ACUERDOS` | La República | Los 26 imputados que admitieron su culpabilidad en el caso Medusa | 2021–2025 | 2025 | 4 dic 2026 | C | 18, 19 |
+| `MEDUSA-ACUERDOS` | La República | Los 26 imputados que admitieron su culpabilidad en el caso Medusa | 2021–2025 | 3 abr 2024 | 4 dic 2026 | C | 18, 19 |
 | `OPERACION-13-SC` | El Día | Operación 13: Suprema ratifica condenas por fraude en la Lotería Nacional | 2021–2026 | feb 2026 | 4 dic 2026 | C | 14, 20, 29 |
 | `CALAMAR-DL` | Diario Libre | Caso Calamar: Ministerio Público acusa a imputados de distraer más de RD$41 mil millones | 2020–2024 | 15 may 2024 | 4 dic 2026 | C | 14, 21 |
 | `PGR-CALAMAR` | Procuraduría General de la República | Ministerio Público obtiene apertura a juicio contra 35 de 40 acusados en el expediente de la Operación Calamar | 2020–2026 | 30 may 2026 | 4 dic 2026 | A | 14, 15, 21, 29 |
@@ -47,6 +47,8 @@
 | `MIT-FALSEDAD-2018` | MIT / Science | Study: On Twitter, false news travels faster than true stories | 2018 | 8 mar 2018 | 1 dic 2026 | A | 07 |
 | `UNESCO-DESINFORMACION-2023` | UNESCO / Ipsos | Survey on the impact of online disinformation and hate speech | 2023 | nov 2023 | 1 dic 2026 | A | 07 |
 | `NIETZSCHE-FRAGMENTOS` | Friedrich Nietzsche | Fragmentos póstumos (1886–1888) | 1886–1888 | 1888 | 6 dic 2026 | A | 04 |
+| `PGR-OPERACION-13` | Procuraduría General de la República | Ministerio Público presentará pruebas el próximo miércoles en juicio contra imputados de Operación 13 | 2021–2023 | 13 feb 2023 | 28 dic 2026 | A | 20 |
+| `ANTIPULPO-APELACION-2027` | Hoy | Corte rechaza solicitud de desglose de la defensa de José Miguel Genao en caso Antipulpo | 2025–2027 | 24 nov 2026 | 28 dic 2026 | B | 16, 29 |
 
 ## Fichas
 
@@ -139,13 +141,13 @@
 - **Qué mide:** Corte reabre Antipulpo con 9 recursos de apelación
 - **URL:** https://hoy.com.do/el-pais/corte-reabre-antipulpo-9-recursos-apelacion_1101762.html
 - **Período:** 2026
-- **Corte:** nov 2026
+- **Corte:** 9 sep 2026
 - **Acceso:** 4 dic 2026
 - **Unidad:** recursos
 - **Geografía:** República Dominicana
-- **Fórmula / tabla:** 9 recursos: 8 condenados y 13 absueltos; audiencia pautada para enero de 2027.
-- **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 16 · Antipulpo condenó a ocho y absolvió a trece; 29 · Solo un caso tiene sentencia firme
+- **Fórmula / tabla:** 9 recursos: 8 condenados y 13 absueltos; apelación en curso.
+- **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 16 · Antipulpo condenó a ocho y absolvió a trece
 - **Notas:** La sentencia de primer grado no está firme. La apelación revisa condenas y absoluciones.
 
 ### CORAL-SENTENCIA · Infobae
@@ -160,7 +162,7 @@
 - **Fórmula / tabla:** 29 condenados de 36 imputados; penas de 5 a 20 años; juicio iniciado en jun 2024.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 15 · Tres casos ocurrieron bajo Abinader; 17 · Coral condenó a 29 de 36 imputados; 24 · Lo devuelto no cubre lo imputado; 29 · Solo un caso tiene sentencia firme
-- **Notas:** Fallo del Primer Tribunal Colegiado del Distrito Nacional. La sentencia íntegra se leyó el 14 ago 2026. PC9 añade 160 inmuebles, 115 vehículos y RD$5,000M de indemnización.
+- **Notas:** Fallo divulgado el 16 jun 2026; dispositivo fechado el 15 jun. Lectura íntegra el 14 ago 2026. PC9 añade 160 inmuebles, 115 vehículos y RD$5,000M de indemnización.
 
 ### PGR-CORAL · Procuraduría General de la República
 
@@ -209,14 +211,14 @@
 - **Qué mide:** Los 26 imputados que admitieron su culpabilidad en el caso Medusa
 - **URL:** https://larepublicaonline.com/los-26-imputados-que-admitieron-su-culpabilidad-en-el-caso-medusa/
 - **Período:** 2021–2025
-- **Corte:** 2025
+- **Corte:** 3 abr 2024
 - **Acceso:** 4 dic 2026
 - **Unidad:** personas
 - **Geografía:** República Dominicana
-- **Fórmula / tabla:** 26 imputados admitieron culpabilidad tras acuerdos con el MP.
+- **Fórmula / tabla:** 26 imputados admitieron culpabilidad tras acuerdos con el MP: 17 personas físicas y 9 empresas.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 18 · Medusa sigue en juicio y ya devolvió 457 millones; 19 · Un acuerdo no es una condena
-- **Notas:** No todos los acuerdos implican devolución de efectivo. El juicio contra los principales continúa.
+- **Notas:** Acuerdos reportados al 3 abr 2024. No todos implican devolución de efectivo; las devoluciones se reportan al 4 sep 2025 (N Digital). El juicio contra los principales continúa.
 
 ### OPERACION-13-SC · El Día
 
@@ -227,10 +229,10 @@
 - **Acceso:** 4 dic 2026
 - **Unidad:** personas y RD$
 - **Geografía:** República Dominicana
-- **Fórmula / tabla:** 8 condenados y 2 absueltos, entre ellos Luis Maisichell Dicent; penas firmes de 3 a 5 años; RD$3M de indemnización; SCJ rechazó casación.
+- **Fórmula / tabla:** 8 condenados y 2 absueltos, entre ellos Luis Maisichell Dicent; penas firmes de 3 a 5 años; SCJ rechazó casación.
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 14 · Siete expedientes, siete etapas; 20 · Operación 13 ya tiene sentencia firme; 29 · Solo un caso tiene sentencia firme
-- **Notas:** Hecho del 1 may 2021. Decisión SCJ-SS-25-1227 del 31 oct 2025, notificada en feb 2026. Fraude imputado superior a RD$500M. Las penas de 7 y 6 años fueron ajustadas en apelación a 5 y 3 años.
+- **Notas:** Hecho del 1 may 2021. Decisión SCJ-SS-25-1227 del 31 oct 2025, notificada en feb 2026. Las penas de 7 y 6 años fueron ajustadas en apelación a 5 y 3 años. El fallo fija RD$3M a favor del Estado por daño a su imagen y otras indemnizaciones a víctimas privadas (ver SCJ).
 
 ### CALAMAR-DL · Diario Libre
 
@@ -356,6 +358,34 @@
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 04 · ¿Qué es la verdad?
 - **Notas:** Cita canónica de la lámina 04: no hay hechos sin mirada; toda cifra lleva una interpretación previa.
+
+### PGR-OPERACION-13 · Procuraduría General de la República
+
+- **Qué mide:** Ministerio Público presentará pruebas el próximo miércoles en juicio contra imputados de Operación 13
+- **URL:** https://pgr.gob.do/ministerio-publico-presentara-pruebas-el-proximo-miercoles-en-juicio-contra-imputados-de-operacion-13/
+- **Período:** 2021–2023
+- **Corte:** 13 feb 2023
+- **Acceso:** 28 dic 2026
+- **Unidad:** RD$ millones
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** Fraude imputado por el MP: más de RD$500M en el sorteo del 1 may 2021.
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 20 · Operación 13 ya tiene sentencia firme
+- **Notas:** Monto imputado por el Ministerio Público al inicio del juicio; no es una liquidación del fallo ni un decomiso. El fallo de la SCJ no fija el monto del fraude.
+
+### ANTIPULPO-APELACION-2027 · Hoy
+
+- **Qué mide:** Corte rechaza solicitud de desglose de la defensa de José Miguel Genao en caso Antipulpo
+- **URL:** https://hoy.com.do/el-pais/corte-rechaza-solicitud-desglose-defensa-jose-miguel-genao-caso-antipulpo_1109723.html
+- **Período:** 2025–2027
+- **Corte:** 24 nov 2026
+- **Acceso:** 28 dic 2026
+- **Unidad:** fecha
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** Audiencia de apelación aplazada para el 12 ene 2027, 10:00 a.m.
+- **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 16 · Antipulpo condenó a ocho y absolvió a trece; 29 · Solo un caso tiene sentencia firme
+- **Notas:** La Primera Sala Penal de la Corte de Apelación del Distrito Nacional aplazó la audiencia por una excusa médica y solicitudes de defensas.
 
 ## Reglas
 

@@ -326,6 +326,8 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 
 - BCRD, *Resultados preliminares de la economía dominicana, enero–septiembre 2026*:
   <https://cdn.bancentral.gov.do/documents/publicaciones-economicas/resultados-preliminares-de-la-economia-dominicana/documents/infeco_preliminar2026-09.pdf>
+- BCRD, PIB corriente, índice de volumen encadenado y tasas de crecimiento, base 2018 (`pib_dolares_2018.xls`):
+  <https://cdn.bancentral.gov.do/documents/estadisticas/sector-real/documents/pib_dolares_2018.xls>
 - BCRD, series históricas de tipo de cambio y factura petrolera.
 
 **Cálculos derivados**
@@ -623,6 +625,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 4. **Tipo de cambio 2019:** unificado en **51.25** (promedio anual BCRD). El cálculo `12.89¢ × 51.25 = RD$6.61` se usa en las láminas 19, 24, 28 y 30.
 5. **Proyecciones 2026:** son lineales desde el último dato oficial (ene–ago para GWh; ene–sep/nov para gasto). No incorporan estacionalidad de diciembre ni cambios tarifarios. La proyección de compras es ~21,390 GWh y ~US$3.39B (láminas 15 y 19).
 6. **PIB nominal 2026:** RD$8,723,358.7M (MMP 2026–2030, ago 2026). Si se revisa, el “~1.9% del PIB” se mueve en décimas.
+7. **PIB real 2020:** el *Informe 2020* del BCRD publicó −6.7%; la serie oficial base 2018 (`pib_dolares_2018.xls`) publica **−7.64%** y 2019 **+4.90%**. El deck usa la serie base 2018 vigente para no mezclar vintages con el +4.6% de 2026 (preliminar ene–sep, que se mantiene como dato oficial parcial).
 
 ---
 
@@ -844,13 +847,13 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 | Pérdidas MEM | 33.1% | 2020 | MEM, *Informe dic 2020* | A |
 | Pérdida total | 36.8% | 2020 | Cálculo propio: `1 − (1 − 0.331) × 0.944` | B |
 | Aportes del Gobierno a las EDE | US$578.6M | 2020 | MEM, resultados financieros EDE | A |
-| PIB real | −6.7% | 2020 | BCRD, *Informe 2020* | A |
+| PIB real | −7.64% | 2020 | BCRD, serie PIB base 2018 (`pib_dolares_2018.xls`) | A |
 | Pobreza monetaria general | 23.4% | 2020 | MEPyD, Boletín de pobreza monetaria | A |
 | Deuda corriente con generadores | US$36.9M | 2020 | MEM, sección “Deuda corriente con generadores” | A |
 | Capacidad instalada | 3,981 MW | 2018 | CNE, Boletín Informativo CNE 10 | A |
 
 - La capacidad de 3,981 MW es el último dato comparable antes de 2020; se usa como base del crecimiento, no como foto de agosto de 2020.
-- **No usar** salario mínimo, inversión pública ni deuda pública de 2020: no hay base comparable verificada (§16 y dossier §7).
+- **No usar** salario mínimo ni inversión pública de 2020: no hay base comparable verificada (§16 y dossier §7). **Deuda pública 2020 verificada:** BCRD, `Deuda_Consolidada_Por_Sector.xls`: consolidada 69.40% del PIB (US$54,469.25M; PIB US$78,481.4M) y SPNF 56.86% (US$44,622.33M); con el PIB base 2018 (US$78,686.5M) el mismo saldo daría 69.22%. No se usa en el balance para no mezclar perímetros con la deuda con generadores.
 
 ### 21.3 Balance 2020–2026 (lámina 22)
 
@@ -862,7 +865,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
 | Pérdida total | 36.8% | 42.0% (año móvil a ago) | `1 − CRI` | MEM / cálculo propio | A / B |
 | Aportes a las EDE | US$578.6M | US$1,659.3M (2025); US$1,284.7M (ene–ago 2026) | año completo 2025 vs. corte 2026 | MEM | A |
 | Deuda corriente con generadores | US$36.9M | US$200.3M (ago) | — | MEM | A |
-| PIB real | −6.7% | +4.6% (ene–sep) | — | BCRD | A |
+| PIB real | −7.64% | +4.6% (ene–sep) | base 2018; 2020 serie oficial vigente | BCRD | A |
 | Pobreza monetaria general | 23.4% | 14.58% (1er sem, preliminar) | no cerrar el año | MEPyD / prensa oct 2026 | A / B |
 
 - **Denominadores de renovables:** 38% es capacidad instalada; 18.0% es generación bruta no convencional (sin hidro). No son intercambiables. El 27.66% de energía neta del CNE incluye hidro y generación distribuida (dossier §2).
@@ -877,7 +880,7 @@ La serie base del deck es la **demanda de energía del SENI** publicada por el O
   <https://camaradecuentas.gob.do/index.php/ultimas-auditorias/item/635-informe-de-la-auditoria-practicada-en-el-ministerio-de-energia-y-minas-mem-sobre-el-activo-central-termoelectrica-punta-catalina-ctpc-desde-sus-inicios-en-el-ano-2013-2021>
 - CNE, *Boletín Informativo CNE 10* (20 oct 2026):
   <https://cne.gob.do/wp-content/uploads/2026/10/Boletin-Informativo-CNE-10-20102026.pdf>
-- BCRD, *Informe de la economía dominicana 2020* y preliminar ene–sep 2026.
+- BCRD, serie PIB base 2018 (`pib_dolares_2018.xls`) y preliminar ene–sep 2026.
 - MEPyD, *Boletín de pobreza monetaria* (A6-N8) y prensa de oct 2026.
 - Cálculos propios de sobrecosto, crecimiento, participación y pérdida total.
 

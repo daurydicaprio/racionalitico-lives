@@ -14,9 +14,9 @@
     "series": "Racionalítico Lives",
     "number": "005",
     "status": "review",
-    "version": "0.9.2",
+    "version": "0.9.3",
     "created": "2026-12-02",
-    "updated": "2026-12-06",
+    "updated": "2026-12-28",
     "emission": {
       "planned": null,
       "published": null,
@@ -55,6 +55,18 @@
         "note": "Copy ampliado de la lámina 04 «¿Qué es la verdad?»: el dato no habla por sí solo y toda cifra lleva una interpretación previa. Se aplica el margen vertical seguro e igualitario del shell canónico.",
         "slides": [
           4
+        ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-28",
+        "version": "0.9.3",
+        "note": "Precisión de dos afirmaciones: «+52% vs. 2025» se califica como 284 parcial frente al cierre de 187 en 2025; «en 14 la propiedad fue la única causa» se limita a 14 de los 17 casos con robo/atraco. Serie 2022 (1,389; tasa 12.4) verificada con CADSECI 2025 y UNODC/BM.",
+        "slides": [
+          8,
+          9,
+          12,
+          14
         ]
       }
     ],
@@ -119,7 +131,7 @@
       "geography": "República Dominicana",
       "formula": "Conteo oficial de la Policía Nacional por mes; 284 = 19+17+20+25+35+26+4+11+55+41+31.",
       "confidence": "C",
-      "notes": "Reportaje de Indhira Suero Acosta. Cifra oficial PN: 284; desglose mensual 19, 17, 20, 25, 35, 26, 4, 11, 55, 41 y 31 (nov al día 20). Documenta 26 de 31 casos de noviembre: 9 en Gran Santo Domingo, 6 en Santiago, 6 en el Este; 17 con robo/atraco; 6 con homicidio; familiares cuestionan varios partes. Sep: 55 oficiales frente a 37 identificados caso por caso."
+      "notes": "Reportaje de Indhira Suero Acosta. Cifra oficial PN: 284; desglose mensual 19, 17, 20, 25, 35, 26, 4, 11, 55, 41 y 31 (nov al día 20). Documenta 26 de 31 casos de noviembre: 9 en Gran Santo Domingo, 6 en Santiago, 6 en el Este; 17 con robo/atraco, de los cuales en 14 la propiedad fue la única causa; 8 con porte ilegal de arma; 6 con homicidio; 6 sin delito atribuido (categorías no excluyentes). Sep: 55 oficiales frente a 37 identificados caso por caso."
     },
     {
       "id": "ELDIA-2025",
@@ -610,7 +622,7 @@
       "title": "Radiografía 2026",
       "type": "metrics",
       "act": "El hallazgo 2026",
-      "objective": "Entregar la foto oficial de 2026 y su comparación con 2025.",
+      "objective": "Entregar la foto oficial de 2026 y su comparación con el cierre de 2025.",
       "duration": 50,
       "data": "284 al 20 nov; sep 55; oct 41; jul 4; 2025: 187.",
       "visual": "Tira de cuatro KPI con 284 en acento; entrada escalonada.",
@@ -619,11 +631,11 @@
         "DL-DIC-2026",
         "ELDIA-2025"
       ],
-      "footnote": "PN al 20 nov 2026, citado por Diario Libre; cierre 2025: El Día. +52% vs. 2025.",
-      "notes": "",
+      "footnote": "PN al 20 nov 2026, citado por Diario Libre; cierre 2025: El Día. 284 parcial supera en 52% a 187.",
+      "notes": "La cifra oficial es parcial al 20 de noviembre. 284 ya supera en 52% el total con que cerró 2025 (187). No es una comparación de años completos: el año aún no termina.",
       "copy": {
         "title": "284 muertes **antes de diciembre**.",
-        "sub": "Cifra oficial al 20 de noviembre; 2025 cerró con 187.",
+        "sub": "Cifra oficial al 20 de noviembre; ya supera en 52% el cierre de 2025 (187).",
         "items": [
           {
             "label": "Muertes 2026",
@@ -781,11 +793,11 @@
       "source": [
         "DL-DIC-2026"
       ],
-      "footnote": "Diario Libre sobre 26 de los 31 casos oficiales; las categorías se solapan.",
+      "footnote": "Diario Libre sobre 26 de 31 casos oficiales; 14 de 17 robos con propiedad como única causa.",
       "notes": "",
       "copy": {
         "title": "El robo pesa más **que el homicidio**.",
-        "sub": "Motivo en 26 casos; en 14 la propiedad fue la única causa. Categorías no excluyentes.",
+        "sub": "Motivo en 26 casos; en 14 de los 17 casos de robo la propiedad fue la única causa. Categorías no excluyentes.",
         "max": 26,
         "bars": [
           {

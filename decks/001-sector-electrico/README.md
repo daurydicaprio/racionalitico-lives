@@ -1,7 +1,7 @@
 # Racionalítico — Sector Eléctrico RD (2019–2026)
 
-> Deck 001 · Emitido · v1.0.0 · 47 láminas · 2019–2026
-> Emitido 2026-12-23 · YouTube · Actualizado 2026-12-23
+> Deck 001 · Emitido · v1.0.1 · 47 láminas · 2019–2026
+> Emitido 2026-12-23 · YouTube · Actualizado 2026-12-28
 
 Anatomía del sector eléctrico dominicano: generación, compra, pérdidas, subsidio y decisiones (2019–2026).
 
@@ -20,10 +20,10 @@ Anatomía del sector eléctrico dominicano: generación, compra, pérdidas, subs
 |---|---|
 | Número | 001 |
 | Estado | Emitido |
-| Versión | 1.0.0 |
+| Versión | 1.0.1 |
 | Período | 2019–2026 |
 | Emisión | Emitido 2026-12-23 · YouTube |
-| Actualizado | 2026-12-23 |
+| Actualizado | 2026-12-28 |
 | Próxima revisión | 2027-03-23 |
 
 ## Estructura

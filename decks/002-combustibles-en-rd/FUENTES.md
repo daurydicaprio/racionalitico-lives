@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 002** · **En revisión** · **v0.10.0** · 28 láminas
-- **Período:** 2019–2026 · **Actualizado:** 2026-12-27
+- **Deck 002** · **En revisión** · **v0.10.1** · 28 láminas
+- **Período:** 2019–2026 · **Actualizado:** 2026-12-28
 - **Emisión planeada 2026-12-28**
 
 ## Cobertura
@@ -30,20 +30,21 @@
 | `MIT-FALSEDAD-2018` | MIT / Science | Study: On Twitter, false news travels faster than true stories | 2018 | 8 mar 2018 | 1 dic 2026 | A | 07 |
 | `UNESCO-DESINFORMACION-2023` | UNESCO / Ipsos | Survey on the impact of online disinformation and hate speech | 2023 | nov 2023 | 1 dic 2026 | A | 07 |
 | `MICM-PRECIOS-2026` | MICM | Gobierno congela precios de principales combustibles (semana 28 nov–4 dic 2026) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 10, 14, 15, 19 |
+| `MICM-PRECIOS-FEB-2026` | MICM | Gobierno mantiene precios de combustibles esenciales con subsidio de RD$130 millones (semana 21–27 feb 2026) | 21–27 feb 2026 | 21 feb 2026 | 28 dic 2026 | A | 15, 19 |
 | `MICM-AVISO-2026` | MICM | Aviso de precios — semana 28 nov–4 dic 2026 (PDF) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 09 |
-| `EIA-WTI-2026` | EIA | Cushing WTI spot price, annual average | 2017–2026 | nov 2026 | 30 nov 2026 | A | 08, 10, 12, 13, 16, 18 |
+| `EIA-WTI-2026` | EIA | Cushing WTI spot price, annual average | 2017–2026 | oct 2026 | 28 dic 2026 | A | 08, 10, 12, 13, 16, 18 |
 | `BCRD-TC-2026` | BCRD | Tipo de cambio promedio anual y semanal | 2019–2026 | 27 nov 2026 | 30 nov 2026 | A | 10, 15, 16, 24 |
 | `REFIDOMSA-2026` | Refidomsa / Infobae | República Dominicana consume hasta 145,000 barriles diarios y depende de las importaciones | nov 2026 | 5 nov 2026 | 30 nov 2026 | C | 12 |
 | `LISTIN-IMPUESTOS-2026` | Listín Diario | Precios de combustibles cargan alza del barril con más de US$100 en impuestos | oct 2026 | 27 oct 2026 | 30 nov 2026 | C | 09 |
 | `CREES-2026` | CREES | Petróleo al alza: el sacrificio lo sigue haciendo el contribuyente | mar 2026 | 24 mar 2026 | 30 nov 2026 | C | 09 |
 | `MICM-SERIE-2026` | MICM | Comunicados semanales de precios de combustibles 2019–2026 | 2019–2026 | 27 nov 2026 | 30 nov 2026 | B | 08, 16 |
-| `EIA-GULF-2026` | EIA | U.S. Gulf Coast conventional gasoline regular spot price, anual y mensual | 2017–2026 | oct 2026 | 30 nov 2026 | A | 08, 12, 13, 15, 16 |
-| `PRIMA-REFINADA-2026` | Cálculo propio | Prima de la gasolina refinada sobre el crudo WTI, 2017–2026 | 2017–2026 | oct 2026 | 1 dic 2026 | B | 12, 13 |
+| `EIA-GULF-2026` | EIA | U.S. Gulf Coast conventional gasoline regular spot price, anual y mensual | 2017–2026 | oct 2026 | 28 dic 2026 | A | 08, 12, 13, 15, 16 |
+| `PRIMA-REFINADA-2026` | Cálculo propio | Prima de la gasolina refinada sobre el crudo WTI, 2017–2026 | 2017–2026 | oct 2026 | 28 dic 2026 | B | 12, 13 |
 | `EIA-CHOKEPOINTS-2026` | EIA | World Oil Transit Chokepoints | 2020–1S2025 | 3 mar 2026 | 1 dic 2026 | A | 17 |
 | `EIA-HORMUZ-2026` | EIA | Global Energy Security Data — flujos trimestrales por Hormuz | 4T2025–2T2026 | 12 ago 2026 | 1 dic 2026 | A | 13, 17 |
 | `IEA-HORMUZ-2026` | IEA | Strait of Hormuz — factsheet | 2025–2026 | feb 2026 | 1 dic 2026 | A | 17 |
 | `CONFLICTO-2017-2026` | Reuters / Britannica / World Bank | Choques petroleros 2017–2026: OPEP, Irán, Aramco, COVID, Ucrania, Gaza, Mar Rojo e Irán–Hormuz | 2017–2026 | nov 2026 | 1 dic 2026 | B | 17, 18 |
-| `GPP-2026` | GlobalPetrolPrices / CarCostBreakdown | Fuel prices by country 2026: before and after the Iran war | 23 feb–12 oct 2026 | 12 oct 2026 | 1 dic 2026 | B | 19 |
+| `GPP-2026` | GlobalPetrolPrices / CarCostBreakdown | Fuel prices by country 2026: before and after the Iran war | 23 feb–12 oct 2026 | 12 oct 2026 | 28 dic 2026 | B | 19 |
 | `DINERO-COMBUSTIBLES-2026` | elDinero | El Gobierno aplicará “regla automática” a los precios de los combustibles | 5 nov 2026 | 5 nov 2026 | 1 dic 2026 | B | 12, 14 |
 | `LEY-112-00` | MICM / Congreso Nacional | Ley No. 112-00 sobre hidrocarburos, artículo 8 | 2000; vigente 2026 | 29 nov 2000 | 1 dic 2026 | A | 14 |
 | `REFIDOMSA-EXPANSION-2026` | Refidomsa / Periódico HOY | Refidomsa ampliará su capacidad de almacenamiento en 2027; invertirá US$20 MM | 2026 | 26 nov 2026 | 1 dic 2026 | A | 11 |
@@ -120,6 +121,20 @@
 - **Láminas:** 10 · El crudo en pesos; 14 · ¿Por qué la gasolina no baja en República Dominicana?; 15 · La gasolina mes a mes. Lo que costó no pagarla; 19 · La regular subió 17%; en EE.UU., 47%
 - **Notas:** Precios vigentes en la semana 28 nov–4 dic 2026: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Congelamiento hasta 7 ene 2027. Se usa para la serie mensual y la tabla anual; la semana más reciente se documenta en MICM-PRECIOS-DIC-2026.
 
+### MICM-PRECIOS-FEB-2026 · MICM
+
+- **Qué mide:** Gobierno mantiene precios de combustibles esenciales con subsidio de RD$130 millones (semana 21–27 feb 2026)
+- **URL:** https://micm.gob.do/gobierno-mantiene-precios-de-combustibles-esenciales-con-subsidio-de-rd130-millones
+- **Período:** 21–27 feb 2026
+- **Corte:** 21 feb 2026
+- **Acceso:** 28 dic 2026
+- **Unidad:** RD$/galón
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** Precios oficiales por galón y subsidio semanal
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 15 · La gasolina mes a mes. Lo que costó no pagarla; 19 · La regular subió 17%; en EE.UU., 47%
+- **Notas:** Precios vigentes en la semana 21–27 feb 2026: Premium RD$290.10; regular RD$272.50; gasoil regular RD$224.80; gasoil óptimo RD$242.10; GLP RD$137.20. TC RD$62.22. Base para el alza de RD en la lámina 19 y la fila de febrero de la lámina 15.
+
 ### MICM-AVISO-2026 · MICM
 
 - **Qué mide:** Aviso de precios — semana 28 nov–4 dic 2026 (PDF)
@@ -139,14 +154,14 @@
 - **Qué mide:** Cushing WTI spot price, annual average
 - **URL:** https://www.eia.gov/dnav/pet/hist/RWTCA.htm
 - **Período:** 2017–2026
-- **Corte:** nov 2026
-- **Acceso:** 30 nov 2026
+- **Corte:** oct 2026
+- **Acceso:** 28 dic 2026
 - **Unidad:** US$/barril
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Promedio anual del precio spot WTI
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 08 · El barril subió 70%; el surtidor local, 17–25%; 10 · El crudo en pesos; 12 · No compramos barriles; compramos galones; 13 · El crudo no explica todo. La prima de refino se disparó; 16 · El costo importado subió 109%; 18 · Seis años de choques
-- **Notas:** Promedios anuales: 2017 50.80; 2018 65.23; 2019 56.99; 2020 39.16; 2021 68.13; 2022 94.90; 2023 77.58; 2024 76.63; 2025 65.39; 2026 (ene–oct) 87.02. Serie mensual 2026 (ene–oct): 60.04, 64.51, 91.38, 100.32, 102.13, 84.81, 80.46, 83.90, 97.31, 102.07. La referencia del 27 nov es US$84.91.
+- **Notas:** Promedios anuales: 2017 50.80; 2018 65.23; 2019 56.99; 2020 39.16; 2021 68.13; 2022 94.90; 2023 77.58; 2024 76.63; 2025 65.39; 2026 (ene–oct) 86.69 (promedio simple de los 10 promedios mensuales; el promedio diario de la EIA es 87.02). Serie mensual 2026 (ene–oct): 60.04, 64.51, 91.38, 100.32, 102.13, 84.81, 80.46, 83.90, 97.31, 102.07. La referencia del 27 nov es US$84.91.
 
 ### BCRD-TC-2026 · BCRD
 
@@ -224,13 +239,13 @@
 - **URL:** https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=A&n=PET&s=EER_EPMRU_PF4_RGC_DPG
 - **Período:** 2017–2026
 - **Corte:** oct 2026
-- **Acceso:** 30 nov 2026
+- **Acceso:** 28 dic 2026
 - **Unidad:** US$/galón
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Spot FOB regular; promedio anual (2026: promedio ene–oct)
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 08 · El barril subió 70%; el surtidor local, 17–25%; 12 · No compramos barriles; compramos galones; 13 · El crudo no explica todo. La prima de refino se disparó; 15 · La gasolina mes a mes. Lo que costó no pagarla; 16 · El costo importado subió 109%
-- **Notas:** Promedios anuales: 2017 1.602; 2018 1.887; 2019 1.701; 2020 1.124; 2021 2.065; 2022 2.949; 2023 2.485; 2024 2.239; 2025 2.017. 2026 ene–oct: 2.050, 1.974, 2.869, 3.240, 3.491, 3.012, 3.277, 3.323, 3.732, 3.341; promedio 3.031. Release 25 nov 2026.
+- **Notas:** Promedios anuales: 2017 1.602; 2018 1.887; 2019 1.701; 2020 1.124; 2021 2.065; 2022 2.949; 2023 2.485; 2024 2.239; 2025 2.017. 2026 ene–oct: 2.050, 1.974, 2.869, 3.240, 3.491, 3.012, 3.277, 3.323, 3.732, 3.341; promedio simple 3.031. Release 25 nov 2026.
 
 ### PRIMA-REFINADA-2026 · Cálculo propio
 
@@ -238,13 +253,13 @@
 - **URL:** https://fred.stlouisfed.org/series/DCOILWTICO
 - **Período:** 2017–2026
 - **Corte:** oct 2026
-- **Acceso:** 1 dic 2026
+- **Acceso:** 28 dic 2026
 - **Unidad:** % sobre el precio del crudo
 - **Geografía:** Mundo / Estados Unidos
 - **Fórmula / tabla:** Prima = (gasolina regular Gulf Coast US$/gal × 42 ÷ WTI US$/bbl) − 1
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 12 · No compramos barriles; compramos galones; 13 · El crudo no explica todo. La prima de refino se disparó
-- **Notas:** Promedios anuales. 2017 32.4%; 2018 21.5%; 2019 25.4%; 2020 20.6%; 2021 27.3%; 2022 30.5%; 2023 34.5%; 2024 22.7%; 2025 29.6%; 2026 (ene–oct) 46.3%. Promedio 2017–2025: 27.2%. La prima incluye margen de refinación, fletes y estrechez de producto; no es un arancel ni un impuesto.
+- **Notas:** Promedios anuales EIA. 2017 32.4%; 2018 21.5%; 2019 25.4%; 2020 20.6%; 2021 27.3%; 2022 30.5%; 2023 34.5%; 2024 22.7%; 2025 29.6%. 2026 (ene–oct): 46.8%, media simple de las primas mensuales calculadas con promedios mensuales EIA (WTI 86.69; refinada 3.031 × 42). Promedio 2017–2025: 27.2% (con promedios anuales). La prima incluye margen de refinación, fletes y estrechez de producto; no es un arancel ni un impuesto.
 
 ### EIA-CHOKEPOINTS-2026 · EIA
 
@@ -308,13 +323,13 @@
 - **URL:** https://carcostbreakdown.com/blog/global-fuel-prices-by-country-2026
 - **Período:** 23 feb–12 oct 2026
 - **Corte:** 12 oct 2026
-- **Acceso:** 1 dic 2026
+- **Acceso:** 28 dic 2026
 - **Unidad:** % de alza
 - **Geografía:** Mundo
-- **Fórmula / tabla:** Precio del 12 oct 2026 vs 23 feb 2026, gasolina 95; EE.UU. regular EIA
+- **Fórmula / tabla:** Precio del 12 oct 2026 vs 23 feb 2026 (último dato GPP antes de la guerra, iniciada el 28 feb), gasolina 95; EE.UU. regular (AAA → EIA)
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 19 · La regular subió 17%; en EE.UU., 47%
-- **Notas:** Alzas desde el inicio de la guerra: Emiratos +84%; Nigeria +62.5%; EE.UU. +47.3% (regular, EIA US$2.94 → US$4.33); Reino Unido +31.6%; Francia +29%; Alemania +22%; Japón +10%; India +7%; Brasil +4%. RD: MICM, 27 ene → 7 nov 2026: Premium +24.9%, regular +16.7%.
+- **Notas:** Alzas desde el inicio de la guerra: Emiratos +84%; Nigeria +62.5%; EE.UU. +47.3% (regular, US$2.94 antes de la guerra vía AAA → US$4.33 EIA al 12 oct); Reino Unido +31.6%; Francia +29%; Alemania +22%; Japón +10%; India +7%; Brasil +4%. RD: MICM, 21–27 feb → 26 dic 2026: Premium +24.8%, regular +16.5% (precios congelados; ver MICM-PRECIOS-FEB-2026 y MICM-PRECIOS-DIC-2026).
 
 ### DINERO-COMBUSTIBLES-2026 · elDinero
 

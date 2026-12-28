@@ -14,9 +14,9 @@
     "series": "Racionalítico Lives",
     "number": "004",
     "status": "review",
-    "version": "0.11.0",
+    "version": "0.11.1",
     "created": "2026-11-30",
-    "updated": "2026-12-27",
+    "updated": "2026-12-28",
     "emission": {
       "planned": null,
       "published": null,
@@ -91,6 +91,15 @@
         "note": "Registra la serie oficial de crecimiento real del PIB base 2018 (BCRD) y sustituye la lámina 16 «26 años de deuda en una curva» por «Crecimiento y deuda, año por año», con dos paneles sincronizados y escalas propias; evita repetir la misma curva en dos láminas seguidas. Se actualizan fuentes y notas metodológicas.",
         "slides": [
           16
+        ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-28",
+        "version": "0.11.1",
+        "note": "Cualifica el pico de 2020 en la lámina 17: perímetro consolidado SPNF + BCRD bruto − intragubernamental, PIB usado US$78,481.4M y 69.22% con PIB base 2018; actualiza notas de fuente y metodología.",
+        "slides": [
+          "17"
         ]
       }
     ],
@@ -178,7 +187,7 @@
       "geography": "República Dominicana",
       "formula": "Consolidada = SPNF + BCRD bruto − deuda intragubernamental; ratios copiados de la hoja «Por Sector (% PIB)»",
       "confidence": "A",
-      "notes": "Hojas «Por Sector (US$)» y «Por Sector (% PIB)». Cierres: consolidada 18.20% (2000), 46.90% (2004), 41.34% (2012), 69.40% (2020), 57.93% (2025); SPNF 13.41%, 28.40%, 32.10%, 56.86%, 48.14%. PIB 2025: US$127,849.2M."
+      "notes": "Hojas «Por Sector (US$)» y «Por Sector (% PIB)». Cierres: consolidada 18.20% (2000), 46.90% (2004), 41.34% (2012), 69.40% (2020), 57.93% (2025); SPNF 13.41%, 28.40%, 32.10%, 56.86%, 48.14%. PIB 2025: US$127,849.2M. 2020: perímetro SPNF + BCRD bruto − intragubernamental (54,469.25 US$M) sobre PIB US$78,481.4M; con el PIB base 2018 (US$78,686.5M) el mismo saldo daría 69.22%. La nota del BCRD de 2021 citaba 69.2% preliminar."
     },
     {
       "id": "BCRD-PIB-ANUAL",
@@ -1034,7 +1043,7 @@
         "BCRD-DEUDA-ANUAL",
         "BCRD-DEUDA-TRIMESTRAL"
       ],
-      "footnote": "Cierre 2020 y T3 2026, serie oficial BCRD. Variación de −12.79 puntos del PIB entre ambos cortes.",
+      "footnote": "BCRD anual: consolidada = SPNF + BCRD bruto − intra. PIB US$78,481.4M; con PIB base 2018: 69.22%.",
       "copy": {
         "title": "El pico de 2020 fue **de cierre**.",
         "sub": "La serie oficial marca el máximo en el cierre de 2020 (69.40% del PIB), no en agosto; desde entonces bajó 12.79 puntos.",

@@ -1,7 +1,7 @@
 # Racionalítico — Economía y Deuda RD (2000–2026)
 
-> Deck 004 · En revisión · v0.11.0 · 29 láminas · 2000–2026
-> Emisión por definir · Actualizado 2026-12-27
+> Deck 004 · En revisión · v0.11.1 · 29 láminas · 2000–2026
+> Emisión por definir · Actualizado 2026-12-28
 
 Deuda consolidada, SPNF y Banco Central en República Dominicana (2000–2026), con datos oficiales BCRD/DGCP, crecimiento real del PIB, origen de la crisis de 2003, marco legal y presupuesto reformulado de noviembre de 2026.
 
@@ -19,10 +19,10 @@ Deuda consolidada, SPNF y Banco Central en República Dominicana (2000–2026), 
 |---|---|
 | Número | 004 |
 | Estado | En revisión |
-| Versión | 0.11.0 |
+| Versión | 0.11.1 |
 | Período | 2000–2026 |
 | Emisión | Emisión por definir |
-| Actualizado | 2026-12-27 |
+| Actualizado | 2026-12-28 |
 | Próxima revisión | — |
 
 ## Estructura

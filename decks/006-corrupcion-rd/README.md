@@ -1,7 +1,7 @@
 # Racionalítico — Corrupción RD (2020–2026)
 
-> Deck 006 · En revisión · v0.9.2 · 35 láminas · 2020–3 dic 2026
-> Emisión por definir · Actualizado 2026-12-06
+> Deck 006 · En revisión · v0.9.3 · 35 láminas · 2020–3 dic 2026
+> Emisión por definir · Actualizado 2026-12-28
 
 Un balance contable de la corrupción en RD: RD$26,000M en bienes decomisados o inmovilizados, RD$6,500M recuperados según el Gobierno y siete expedientes en etapas distintas.
 
@@ -19,10 +19,10 @@ Un balance contable de la corrupción en RD: RD$26,000M en bienes decomisados o 
 |---|---|
 | Número | 006 |
 | Estado | En revisión |
-| Versión | 0.9.2 |
+| Versión | 0.9.3 |
 | Período | 2020–3 dic 2026 |
 | Emisión | Emisión por definir |
-| Actualizado | 2026-12-06 |
+| Actualizado | 2026-12-28 |
 | Próxima revisión | — |
 
 ## Estructura

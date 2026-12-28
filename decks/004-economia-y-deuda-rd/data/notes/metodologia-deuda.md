@@ -123,9 +123,16 @@
   intragubernamental y mezcla cortes. La cifra oficial consolidada BCRD del
   T3 2026 es **82,098.31 US$M / 56.61%** (SPNF 68,171.14 + BCRD bruta
   16,152.07 − intragubernamental 2,224.90). No se usa 84,804.4 / 58.5%.
-- **2020:** el cierre oficial anual es 69.40% consolidada y 56.86% SPNF.
-  No se usa el estimado de traspaso de agosto de 2020 (~61% / ~49.7%) ni se
-  presenta como dato oficial.
+- **2020:** el cierre oficial anual es 69.40% consolidada (US$54,469.25M) y
+  56.86% SPNF (US$44,622.33M), con el perímetro SPNF + BCRD bruto −
+  intragubernamental y el PIB de US$78,481.4M del propio archivo anual. Ese
+  archivo indica que los ratios se actualizaron con el PIB revisado en
+  febrero de 2023. Con el PIB base 2018 de `pib_dolares_2018.xls`
+  (US$78,686.5M), el mismo saldo consolidado daría **69.22%**
+  (`54,469.25 / 78,686.5`). La nota del BCRD de 2021 citaba 69.2%
+  preliminar (<https://www.bancentral.gov.do/a/d/5029-politica-economica-deuda-publica-y-mercados-financieros-en-tiempos-de-pandemia>).
+  No se usa el estimado de traspaso de agosto de 2020
+  (~61% / ~49.7%) ni se presenta como dato oficial.
 - **Ley 35-24:** el ancla de `<40%` del PIB a 2035 del artículo 4 aplica al
   **Gobierno General Nacional** (Administración Pública Central,
   descentralizadas no financieras e instituciones de seguridad social), no

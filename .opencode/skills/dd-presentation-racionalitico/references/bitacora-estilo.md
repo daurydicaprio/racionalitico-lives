@@ -1518,3 +1518,104 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   `references/design-system.md`; `references/chart-library.md`; `SKILL.md`;
   `decks/001-sector-electrico/racionalitico-sector-electrico.html`; esta
   bitácora.
+
+## 2026-12-28 — Deuda 2020 y PIB real base 2018 (001, 003, 004)
+
+- **Decks:** 001 Sector Eléctrico (1.0.1), 003 Costo del estudiante (0.9.4),
+  004 Economía y Deuda RD (0.11.1).
+- **Cambio:** se verificó contra el libro anual del BCRD
+  (`Deuda_Consolidada_Por_Sector.xls`) que la deuda consolidada de 2020 fue
+  69.4040% del PIB (US$54,469.25M / US$78,481.4M; perímetro SPNF + BCRD bruto
+  − intragubernamental), con SPNF 56.86% y 69.22% si se usa el PIB base 2018
+  (US$78,686.5M). La lámina 17 de 004 conserva 69.40% pero cualifica perímetro,
+  denominador y cifra alternativa, y su footnote queda en una línea. La
+  corrección del PIB real 2020 a −7.64% (base 2018) se aplica en 001 (lámina
+  22) y 003; 001 documenta la discrepancia con la cifra redondeada anterior.
+- **Motivo:** la prensa citaba 69.2%/69.3% sin declarar perímetro ni PIB, y
+  algunas series mezclaban SPNF con consolidada. La serie oficial base 2018
+  también corrige el crecimiento 2020 de −6.7% a −7.64%.
+- **Regla:** `investigacion-fuentes` §4 (perímetro y denominador, año base);
+  `SKILL.md` regla 43. Los ratios se copian como los publica la fuente; si se
+  recalcula con otro PIB, se dice y se conservan ambas cifras. El perímetro
+  consolidado no se usa en el balance de gestión de 001 para no mezclar deuda
+  con gasto corriente.
+- **Consecuencia:** `FUENTES.md`, `data/notes/metodologia-deuda.md` y
+  `comparativo-gestion-electrica-2019-2026.md` registran las cifras y
+  discrepancias. Sin cambio de portada; miniatura intacta.
+- **Archivos:** `decks/001-sector-electrico/`; `decks/003-costo-estudiante-rd/`;
+  `decks/004-economia-y-deuda-rd/`; `SKILL.md`; `investigacion-fuentes/SKILL.md`;
+  esta bitácora.
+
+## 2026-12-28 — Deck 002: ponderación de la prima y base de febrero (0.10.1)
+
+- **Deck:** 002 Combustibles RD.
+- **Cambio:** la prima de refinación de 2026 se estandariza en 46.8% usando
+  promedios simples mensuales ene–oct en ambos lados (WTI US$86.69/bbl;
+  refinada US$127.30/bbl; costo RD$182.50/gal; diferencia US$40.61/bbl; 2017–2025
+  se mantiene con promedios anuales EIA y se declara). El alza de RD se fecha
+  contra la semana 21–27 feb 2026 (Premium RD$290.10; regular RD$272.50):
+  +24.8% y +16.5% al 26 dic, con nueva fuente `MICM-PRECIOS-FEB-2026`. Se
+  aclara que EE.UU. usa AAA (US$2.94) antes de la guerra y EIA (US$4.33) al 12
+  oct, que los países del mapa son «del conflicto y del Golfo», y que el
+  margen de RD$51.34 incluye transporte.
+- **Motivo:** la lámina 19 sumaba +16.7%/+24.9% contra el 27 de enero y atribuía
+  la diferencia a una base que no la justificaba; la 12 mezclaba WTI diario
+  (87.02) con Gulf mensual (3.031), produciendo 46.3% frente a 46.8%.
+- **Regla:** `SKILL.md` regla 43; `investigacion-fuentes` §4 (promedios y
+  ponderación). Las series en curso se comparan con la misma convención en
+  ambos lados; la ficha de fuente conserva el valor alternativo y su método.
+- **Consecuencia:** 37 fuentes (se añade `MICM-PRECIOS-FEB-2026`); sin cambio
+  de portada; índice reconstruido.
+- **Archivos:** `decks/002-combustibles-en-rd/deck.json`; `FUENTES.md`;
+  `guion.md`; HTML generado; esta bitácora.
+
+## 2026-12-28 — Decks 003 y 005: causas, subconjuntos y años parciales
+
+- **Decks:** 003 Costo del estudiante (0.9.4); 005 Muertes por acción policial
+  (0.9.3).
+- **Cambio:** en 003, las 61 jornadas, 1,384 horas y RD$4,471M de EDUCA se
+  atribuyen a todas las causas de suspensión (clima 24.5%, protestas 25%,
+  asambleas 8%, entre otras), no solo a paros; las protestas y asambleas suman
+  33%; «once años» pasa a «diez años»; «cero reposiciones» se sustituye por
+  «sin calendario público de reposición documentado» y se recalifican las
+  láminas 23–35. En 005, el +52% de 2026 se marca como parcial (284 al 20 nov)
+  frente al cierre de 187 en 2025; «la propiedad fue la única causa en 14»
+  se limita a 14 de los 17 casos de robo/atraco; se verifica la serie 2022
+  (1,389 intencionales; tasa 12.4).
+- **Motivo:** un total de causas no puede presentarse como efecto exclusivo de
+  los paros; comparar un parcial con un año completo infla la variación; y un
+  subconjunto de 14 de 17 no autoriza un «en 14».
+- **Regla:** `SKILL.md` regla 43; `investigacion-fuentes` §4 (totales y
+  subconjuntos, período). «Sin evidencia documentada» no se convierte en
+  «cero»; los parciales se comparan con el mismo corte o se cualifican.
+- **Consecuencia:** 003 mantiene 26 fuentes; 005 mantiene 17. Sin cambio de
+  portada; miniatura intacta.
+- **Archivos:** `decks/003-costo-estudiante-rd/`; `decks/005-muertes-accion-policial-rd/`;
+  esta bitácora.
+
+## 2026-12-28 — Decks 006 y 009: fuentes primarias y lo reportado (v0.9.3 / v0.2.1)
+
+- **Decks:** 006 Corrupción RD (0.9.3); 009 Educación antes que Metro
+  (0.2.1, draft).
+- **Cambio:** 006 añade la nota oficial de la PGR sobre Operación 13
+  (13 feb 2023, >RD$500M) y la apelación de Antipulpo (audiencia 12 ene 2027),
+  ajusta fechas procesales (dispositivo 15 jun, fallo 16 jun, lectura íntegra
+  14 ago 2026; auto de apertura 5 jun y primera audiencia 11 ago para el caso
+  de Coral), precisa que los RD$3M de Operación 13 son indemnización al Estado
+  por daño a su imagen (con otras indemnizaciones a víctimas privadas), y
+  distingue acuerdos de Medusa al 3 abr 2024 y devoluciones al 4 sep 2025.
+  Pasa de 22 a 24 fuentes. 009 califica la Línea 2C como «costo reportado» de
+  RD$29,850M, no liquidación auditada, y añade los registros de Hacienda
+  (38,111.5M y 43,403.6M) como fuentes `HACIENDA-2025` y
+  `LISTIN-HACIENDA-2026` (29 → 31 fuentes).
+- **Motivo:** las láminas daban por cerrados casos con apelación pendiente,
+  confundían indemnización pública con privada y presentaban una cifra de
+  ejecutor como costo final auditado.
+- **Regla:** `SKILL.md` regla 43; `investigacion-fuentes` §4 (estados de una
+  cifra, fechas procesales, reportado vs. liquidación). Se distingue
+  imputado/decomisado/inmovilizado/confirmado y se declara el perímetro
+  (SENASA PGR vs. CCRD; 2C reportado vs. registros de Hacienda).
+- **Consecuencia:** se actualizan `data/README.md`, CSV y notas de conciliación
+  de 006 con hashes nuevos; sin cambio de portada; índice reconstruido.
+- **Archivos:** `decks/006-corrupcion-rd/`; `decks/009-educacion-antes-que-metro/`;
+  `SKILL.md`; `investigacion-fuentes/SKILL.md`; esta bitácora.

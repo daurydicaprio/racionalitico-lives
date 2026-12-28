@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 002** · **En revisión** · **v0.10.0** · 28 láminas
-- **Período:** 2019–2026 · **Actualizado:** 2026-12-27
+- **Deck 002** · **En revisión** · **v0.10.1** · 28 láminas
+- **Período:** 2019–2026 · **Actualizado:** 2026-12-28
 - **Emisión planeada 2026-12-28**
 - **Slug:** `combustibles-en-rd`
 - **Láminas:** 28
 - **Tema por defecto:** dark
 - **Duración estimada:** 22 min (1290 s)
-- **Fuentes:** 36
+- **Fuentes:** 37
 
 ## Mapa de teclas
 
@@ -53,7 +53,7 @@
 - **Objetivo:** Presentar el tema, el período y el marco del deck.
 - **Titular:** COMBUSTIBLES<br>EN RD
 - **Contexto:** 2019 — 2026 · DEL CRUDO AL GALÓN
-- **Datos:** Período 2019–2026; precios al 27 nov 2026.
+- **Datos:** Período 2019–2026; precios al 26 dic 2026.
 - **Visual:** Portada tipográfica con regla roja.
 - **Animación:** Entrada escalonada del titular, período y regla.
 - **Fuente:** —
@@ -149,7 +149,7 @@
 - **Titular:** De cada RD$362.10, RD$105.56 son impuestos.
 - **Contexto:** Anatomía del galón de gasolina Premium; precios congelados hasta el 7 de enero de 2027.
 - **Datos:** Importación: 210.7 · Ley 112-00: 71.85 · Ley 495-06: 33.71 · Distribuidor: 16.59 · Detallista: 28.07 · Transporte: 6.68 · Ajuste: -5.5 · Precio final: 362.1
-- **Nota:** Cifras en RD$ por galón. Impuestos: 29.2% del precio. Márgenes de comercialización: RD$51.34 (14.2%).
+- **Nota:** Cifras en RD$ por galón. Impuestos: 29.2% del precio. Márgenes y transporte: RD$51.34 (14.2%).
 - **Datos:** Premium RD$362.10: PPI 210.70; Ley 112-00 71.85; Ley 495-06 33.71; distribuidor 16.59; detallista 28.07; transporte 6.68; ajuste −5.50.
 - **Visual:** Waterfall de composición; barra final en acento.
 - **Animación:** Barras escalonadas y conectores.
@@ -192,25 +192,25 @@
 - **Objetivo:** Mostrar que RD importa producto refinado, no crudo, y separar la prima de refinación del precio del barril.
 - **Titular:** No compramos barriles. Compramos galones.
 - **Contexto:** Ocho de cada diez galones llegan ya refinados. El barril es la materia prima; el surtidor vende el producto terminado.
-- **Datos:** WTI 2026: US$87.02/bbl. Refinada importada: US$127.30/bbl eq. = US$3.031/gal × 60.21 = RD$182.50/gal (costo del producto). Prima 46.3%. Surtidor regular: RD$317.50/gal (MICM, semana 26 dic 2026–1 ene 2027).
+- **Datos:** WTI 2026: US$86.69/bbl. Refinada importada: US$127.30/bbl eq. = US$3.031/gal × 60.21 = RD$182.50/gal (costo del producto). Prima 46.8%. Surtidor regular: RD$317.50/gal (MICM, semana 26 dic 2026–1 ene 2027).
 - **Visual:** Cadena de cuatro pasos (crudo, refinería exterior, transporte, distribuidor-surtidor) con foco secuencial y cifras que suben.
 - **Animación:** Cada paso se ilumina en orden; los números suben de 0 a su valor al entrar la lámina.
 - **Fuente:** `REFIDOMSA-2026`, `DINERO-COMBUSTIBLES-2026`, `EIA-WTI-2026`, `EIA-GULF-2026`, `MICM-PRECIOS-DIC-2026`, `PRIMA-REFINADA-2026`
-- **Footnote:** Gasolina refinada: spot regular del Golfo de EE.UU. × 42 galones/barril (EIA, ene–oct 2026). Es el producto que RD importa, no el costo de Refidomsa. Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, semana 26 dic 2026–1 ene 2027). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.
-- **Notas:** La cadena se ilumina paso a paso: crudo, refinería exterior, transporte y distribuidor-surtidor. El barril es la materia prima; el galón es el producto. 127.30 US$/bbl ÷ 42 = 3.031 US$/gal × 60.21 = 182.50 RD$/gal: ese es el costo del producto importado, no el precio de surtidor. Precio local congelado hasta el 7 de enero de 2027.
+- **Footnote:** WTI y gasolina refinada: promedios simples de los meses ene–oct 2026 (EIA); refinada = spot regular del Golfo × 42 galones/barril. Es el producto que RD importa, no el costo de Refidomsa. Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, semana 26 dic 2026–1 ene 2027). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.
+- **Notas:** La cadena se ilumina paso a paso: crudo, refinería exterior, transporte y distribuidor-surtidor. El barril es la materia prima; el galón es el producto. WTI 86.69 US$/bbl y refinada 127.30 US$/bbl: prima 46.8%. 127.30 US$/bbl ÷ 42 = 3.031 US$/gal × 60.21 = 182.50 RD$/gal: ese es el costo del producto importado, no el precio de surtidor. Precio local congelado hasta el 7 de enero de 2027.
 
 ### 13 · El crudo no explica todo. La prima de refino se disparó
 
 - **Tecla:** `e` · **Tipo:** `raw` · **Duración:** 45 s
 - **Objetivo:** Explicar por qué la gasolina refinada costó más que el crudo en 2026 y qué factores siguen tensos.
 - **Titular:** El crudo no explica todo. La prima de refino se disparó.
-- **Contexto:** En 2026 la refinada promedió 46% más que el WTI; en julio llegó a 71%. Pesan Hormuz y refinerías al límite: es margen, no impuesto.
-- **Datos:** Prima mensual 2026: ene 43.4%, feb 28.5%, mar 31.9%, abr 35.6%, may 43.6%, jun 49.2%, jul 71.1%, ago 66.3%, sep 61.1%, oct 37.5%. Promedio ene–oct: 46.3% (2017–2025: 27.2%). Utilización de refinerías EE.UU.: 97.5% (semana al 20 nov 2026). Inventarios: diésel 6% bajo el promedio de 5 años; gasolina 3% sobre. Flujo por Hormuz: 4.9 mb/d en 2T2026 vs 21.6 en 4T2025.
+- **Contexto:** En 2026 la refinada promedió 47% más que el WTI; en julio llegó a 71%. Pesan Hormuz y refinerías al límite: es margen, no impuesto.
+- **Datos:** Prima mensual 2026: ene 43.4%, feb 28.5%, mar 31.9%, abr 35.6%, may 43.6%, jun 49.2%, jul 71.1%, ago 66.3%, sep 61.1%, oct 37.5%. Promedio ene–oct: 46.8% (media simple de las primas mensuales; 2017–2025: 27.2%). Utilización de refinerías EE.UU.: 97.5% (semana al 20 nov 2026). Inventarios: diésel 6% bajo el promedio de 5 años; gasolina 3% sobre. Flujo por Hormuz: 4.9 mb/d en 2T2026 vs 21.6 en 4T2025.
 - **Visual:** Gráfico de línea de la prima mensual 2026 con el pico de julio y el promedio histórico; tres razones con cifras actualizadas a noviembre.
 - **Animación:** La línea y el área se dibujan de enero a octubre; las tres razones entran escalonadas.
 - **Fuente:** `EIA-GULF-2026`, `EIA-WTI-2026`, `PRIMA-REFINADA-2026`, `EIA-HORMUZ-2026`, `EIA-WPSR-2026`
-- **Footnote:** Prima = gasolina regular spot del Golfo (EIA) × 42 ÷ WTI − 1. Promedio 2026 ene–oct: 46.3%; 2017–2025: 27.2%. Flujo por Hormuz: EIA, 2T2026 4.9 mb/d vs 4T2025 21.6. Utilización e inventarios: EIA, Weekly Petroleum Status Report, semana al 20 nov 2026 (97.5%; diésel 6% bajo el promedio de 5 años; gasolina 3% sobre). Cálculos propios.
-- **Notas:** La prima no es un impuesto ni un flete fijo: es margen de refinación y escasez de producto. En 2026 promedió 46.3% frente a 27.2% en 2017–2025. El gráfico muestra el pico de julio (71.1%) y el descenso de octubre (37.5%). En noviembre la gasolina afloja, pero el diésel sigue tenso: inventarios 6% bajo el promedio de 5 años y refinerías al 97.5%. No confundir la prima con el precio de surtidor.
+- **Footnote:** Prima = gasolina regular spot del Golfo (EIA) × 42 ÷ WTI − 1, con promedios mensuales. Promedio 2026 ene–oct: 46.8% (media simple de las primas mensuales); 2017–2025: 27.2% (promedios anuales). Flujo por Hormuz: EIA, 2T2026 4.9 mb/d vs 4T2025 21.6. Utilización e inventarios: EIA, Weekly Petroleum Status Report, semana al 20 nov 2026 (97.5%; diésel 6% bajo el promedio de 5 años; gasolina 3% sobre). Cálculos propios.
+- **Notas:** La prima no es un impuesto ni un flete fijo: es margen de refinación y escasez de producto. En 2026 promedió 46.8% frente a 27.2% en 2017–2025. El gráfico muestra el pico de julio (71.1%) y el descenso de octubre (37.5%). En noviembre la gasolina afloja, pero el diésel sigue tenso: inventarios 6% bajo el promedio de 5 años y refinerías al 97.5%. No confundir la prima con el precio de surtidor.
 
 ### 14 · ¿Por qué la gasolina no baja en República Dominicana?
 
@@ -237,7 +237,7 @@
 - **Datos:** Precio oficial RD$/gal, regular/premium: ene 272.50/290.10; feb 272.50/290.10; mar 277.50/305.10; abr 287.50/314.10; may 294.50/331.10; jun 301.50/341.10; jul 305.50/338.10; ago 310.50/341.10; sep 317.50/353.10; oct 317.50/358.10; nov 317.50/362.10; dic 317.50/362.10 (congelado hasta 7 ene 2027). Galones (millones, DGII ene–oct): 185.9; 151.3; 160.2; 188.6; 150.4; 148.3; 191.8; 155.5; 150.2; 182.5; nov 145.9 (proy.); dic 167.2 (proy.); total 2026 1,977.9* (1,664.8 ene–oct observados). Subsidio del mes (todos los combustibles, RD$M): 600; 800; 4,400; 5,200; 5,700; 4,200; 3,800; 4,000; 5,200; 8,400; 3,845; 2,178* (1,655 derivado al 18 dic + 231.7 anunciado 19–25 dic + 291.0 anunciado 26 dic–1 ene 2027). Acumulado: ~48,323* al cierre observado+anunciado; proyección de prensa ~50,000M.
 - **Visual:** Tabla de 12 meses con tres bloques: precios (oficial y sin subsidio), subsidio por galón y cuenta fiscal (galones DGII, subsidio y acumulado). Fila de total anual y octubre resaltado.
 - **Animación:** La tabla entra completa; octubre se resalta como el mes más caro.
-- **Fuente:** `MICM-PRECIOS-2026`, `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-19-25-DIC-2026`, `DL-PRECIOS-DIC-2026`, `MICM-SUBSIDIO-2026`, `EIA-GULF-2026`, `BCRD-TC-2026`, `DGII-HIDROCARBUROS-2026`
+- **Fuente:** `MICM-PRECIOS-2026`, `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-19-25-DIC-2026`, `DL-PRECIOS-DIC-2026`, `MICM-SUBSIDIO-2026`, `EIA-GULF-2026`, `BCRD-TC-2026`, `DGII-HIDROCARBUROS-2026`, `MICM-PRECIOS-FEB-2026`
 - **Footnote:** * Nov–dic: galones y subsidio mensual proyectados; diciembre oficial congelado hasta el 7 ene 2027. Galones: DGII, hidrocarburos gravados (todos los combustibles), ene–oct 2026; nov–dic estimados con estacionalidad 2025. Precio sin subsidio = oficial + apoyo por galón; sin apoyo coincide con el oficial. Premium: estimación con brecha de paridad y diferencial impositivo; sep–oct anclados a apoyos publicados (RD$45.81 y RD$26.39); MICM no publica desglose mensual por octanaje. La cuenta fiscal cubre todos los combustibles. Dic = 1,655 derivado al 18 dic (47,800 − 46,145) + 231.7 anunciado (19–25 dic) + 291.0 anunciado (26 dic–1 ene 2027; cruza el año) = 2,178*. La proyección de prensa ~RD$50,000M al cierre (MICM/Hacienda vía Acento, 19 nov) supone mayor ritmo y no es cifra observada. Cálculos propios.
 - **Notas:** La columna de galones usa el volumen mensual de hidrocarburos gravados que publica la DGII; noviembre y diciembre se proyectan con la estacionalidad de 2025. El precio sin subsidio se calcula como precio oficial + apoyo por galón; cuando no hubo apoyo, coincide con el precio oficial. Diciembre ya usa los precios oficiales finales (regular 317.50; premium 362.10), congelados hasta el 7 de enero de 2027. La cuenta fiscal cubre todos los combustibles; la asignación mensual se estima con los acumulados publicados por MICM y no se multiplica por el subsidio de la gasolina. Diciembre: 1,655 derivado de 47,800 − 46,145, más 231.7 anunciado para 19–25 dic y 291.0 anunciado para 26 dic–1 ene 2027 (esta última cruza a 2027): total mensual ~2,178* y acumulado ~48,323*. El acumulado del 18 dic era “más de” 47,800, así que el total es un piso observado+anunciado, no un cierre auditado. La proyección de prensa de ~RD$50,000M al cierre (datos MICM citados por Acento, 19 nov) supone un ritmo mayor y no se trata como observada. Octubre es el mes más caro y va resaltado.
 
@@ -251,11 +251,11 @@
 - **Contexto:** Precio Premium y regular, crudo, dólar y costo importado, por año. La última columna compara el costo importado con la regular.
 - **Columnas:** Año · Premium (RD$/gal) · Regular (RD$/gal) · WTI (US$/bbl) · Dólar (RD$/US$) · Refinada (US$/gal) · Prima refinada · Costo imp. (RD$/gal) · Costo imp. ÷ regular
 - **Filas:** 8
-- **Datos:** Premium 231.20 → 362.10 (+56.6%); regular 216.30 → 317.50 (+46.8%); WTI 56.99 → 87.02 (2026 ene–oct); TC 51.25 → 60.21; spot 1.701 → 3.031; prima refinada 25.4% → 46.3%; costo 87.18 → 182.50; costo/precio 40.3% → 57.5%.
+- **Datos:** Premium 231.20 → 362.10 (+56.6%); regular 216.30 → 317.50 (+46.8%); WTI 56.99 → 86.69 (2026 ene–oct); TC 51.25 → 60.21; spot 1.701 → 3.031; prima refinada 25.4% → 46.8%; costo 87.18 → 182.50; costo/precio 40.3% → 57.5%.
 - **Visual:** Tabla de ocho columnas y ocho años; 2026 en acento.
 - **Animación:** Tabla entra como bloque; fila 2026 resaltada.
 - **Fuente:** `MICM-SERIE-2026`, `EIA-WTI-2026`, `BCRD-TC-2026`, `EIA-GULF-2026`, `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-DIC-2026`
-- **Footnote:** Precios: MICM, cierre de año y semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). WTI y Gulf Coast: EIA (2026, ene–oct). Tipo de cambio: BCRD. Prima = refinada × 42 ÷ WTI − 1. Cálculos propios.
+- **Footnote:** Precios: MICM, cierre de año y semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). WTI y Gulf Coast: EIA (2026, ene–oct). Tipo de cambio: BCRD. Prima = refinada × 42 ÷ WTI − 1; 2026 con promedios mensuales ene–oct y años previos con promedios anuales EIA. Cálculos propios.
 - **Notas:** La columna de costo reproduce el PPI oficial de 2026 (RD$178.99) con una diferencia de 2%: el spot promedio ene–oct no captura el repunte de noviembre. El costo (182.50) es el producto importado en RD$/galón; no es el precio de surtidor (regular 317.50, congelado hasta el 7 de enero de 2027).
 
 ### 17 · El mundo pasa por un estrecho
@@ -263,9 +263,9 @@
 - **Tecla:** `h` · **Tipo:** `map` · **Duración:** 55 s
 - **Objetivo:** Mostrar la fragilidad física del suministro mundial de petróleo.
 - **Titular:** Por un estrecho de 39 km pasa 26% del petróleo marítimo.
-- **Contexto:** Estrecho de Hormuz, 2025. Los países del conflicto, alrededor del crudo.
-- **Escala:** Participación sobre 79.8 mb/d de comercio marítimo. Etiquetas: países del conflicto. RD, en rojo.
-- **Datos:** Hormuz 20.9 mb/d (26.2% del comercio marítimo); Malacca 23.2; Suez+SUMED 4.9; Bab el-Mandeb 4.2; comercio marítimo 79.8 mb/d. 2T2026: Hormuz 4.9 mb/d. Países del conflicto: Rusia, Ucrania, EE.UU., Irán, Arabia Saudita, Israel, Yemen y EAU; RD marcada.
+- **Contexto:** Estrecho de Hormuz, 2025. Países del conflicto y del Golfo, alrededor del crudo.
+- **Escala:** Participación sobre 79.8 mb/d de comercio marítimo. Etiquetas: países del conflicto y del Golfo. RD, en rojo.
+- **Datos:** Hormuz 20.9 mb/d (26.2% del comercio marítimo); Malacca 23.2; Suez+SUMED 4.9; Bab el-Mandeb 4.2; comercio marítimo 79.8 mb/d. 2T2026: Hormuz 4.9 mb/d. Países del conflicto y del Golfo: Rusia, Ucrania, EE.UU., Irán, Israel, Yemen, Arabia Saudita y EAU; RD marcada.
 - **Visual:** Mapa mundi equirectangular con cuatro cuellos numerados, países del conflicto rotulados y RD como punto rojo.
 - **Animación:** La tierra aparece; los puntos caen escalonados; Hormuz emite un pulso único y RD parpadea.
 - **Fuente:** `EIA-CHOKEPOINTS-2026`, `EIA-HORMUZ-2026`, `IEA-HORMUZ-2026`, `CONFLICTO-2017-2026`
@@ -293,12 +293,12 @@
 - **Titular:** La regular subió 17%; en EE.UU., 47%.
 - **Contexto:** Alza desde el último precio antes de la guerra. La premium subió 25%; RD congeló y pagó la diferencia.
 - **Barras:** Emiratos Árabes +84% · EE.UU. +47% · Reino Unido +32% · Francia +29% · RD Premium +25% · Alemania +22% · RD Regular +17% · Brasil +4%
-- **Datos:** RD regular +16.7%, Premium +24.9% al 26 dic; EE.UU. +47.3%; Reino Unido +31.6%; Francia +29%; Alemania +22%; Brasil +4%; Emiratos +84%; Nigeria +62.5%.
+- **Datos:** RD regular +16.5%, Premium +24.8% al 26 dic; EE.UU. +47.3%; Reino Unido +31.6%; Francia +29%; Alemania +22%; Brasil +4%; Emiratos +84%; Nigeria +62.5%.
 - **Visual:** Barras horizontales de alza porcentual; las dos de RD en acento.
 - **Animación:** Barras crecen; la regular dominicana pulsa.
-- **Fuente:** `GPP-2026`, `MICM-PRECIOS-DIC-2026`, `MICM-PRECIOS-2026`
-- **Footnote:** Alza desde el 23 feb 2026 (inicio de la guerra) hasta oct/nov 2026. RD: MICM, 27 ene 2026 (último precio antes de la guerra) → 26 dic 2026 (precios congelados hasta el 7 de enero de 2027). EE.UU.: EIA regular. Resto: GlobalPetrolPrices, gasolina 95. La base y el octanaje varían; compara dirección, no niveles.
-- **Notas:** Sin el congelamiento, la regular dominicana se habría acercado al alza de EE.UU. La diferencia es el subsidio. RD se mide desde el 27 ene, el último precio antes de la guerra: por eso el alza regular es 16.7% y no el 16.5% de la lámina 15, que usa el cierre de enero (272.50 → 317.50). Los precios de RD al 26 dic siguen congelados.
+- **Fuente:** `GPP-2026`, `MICM-PRECIOS-DIC-2026`, `MICM-PRECIOS-2026`, `MICM-PRECIOS-FEB-2026`
+- **Footnote:** Alza desde el 23 feb 2026 (último dato antes de la guerra, iniciada el 28 feb) hasta el 12 oct 2026 en el exterior y el 26 dic 2026 en RD. RD: MICM, semana 21–27 feb 2026 (290.10 y 272.50) → 26 dic 2026 (congelados hasta el 7 de enero de 2027). EE.UU.: regular, AAA → EIA (12 oct). Resto: GlobalPetrolPrices, gasolina 95. La base y el octanaje varían; compara dirección, no niveles.
+- **Notas:** Sin el congelamiento, la regular dominicana se habría acercado al alza de EE.UU. La diferencia es el subsidio. RD se mide desde la semana 21–27 feb 2026, previa a la guerra: 272.50 → 317.50 = +16.5%; Premium 290.10 → 362.10 = +24.8%. Coincide con la lámina 8. Los precios de RD al 26 dic siguen congelados.
 
 ## Acto · El subsidio
 
