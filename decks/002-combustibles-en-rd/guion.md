@@ -3,7 +3,7 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 002** · **En revisión** · **v0.13.0** · 35 láminas
+- **Deck 002** · **En revisión** · **v0.14.0** · 35 láminas
 - **Período:** 2019–2026 · **Actualizado:** 2026-12-29
 - **Emisión planeada 2026-12-28**
 - **Slug:** `combustibles-en-rd`
@@ -26,12 +26,12 @@
 | 08 | `%` | El crudo llegó a subir 70%; el surtidor local, 17–25% | raw | El precio | 55 |
 | 09 | `7` | El crudo cayó 18% desde mayo; el surtidor no bajó | monthly | El precio | 50 |
 | 10 | `8` | El crudo y EE.UU. cayeron en diciembre; RD no se movió | table | El precio | 35 |
-| 11 | `4` | Anatomía del galón | waterfall | El precio | 55 |
-| 12 | `5` | El crudo en pesos | hbars | El precio | 50 |
-| 13 | `6` | El país importa casi todo el combustible | raw | El precio | 50 |
-| 14 | `i` | No compramos barriles; compramos galones | raw | El precio | 55 |
-| 15 | `e` | El crudo no explica todo. La prima de refino se disparó | raw | El precio | 45 |
-| 16 | `v` | ¿Por qué la gasolina no baja en República Dominicana? | raw | El precio | 55 |
+| 11 | `v` | ¿Por qué la gasolina no baja en República Dominicana? | raw | El precio | 55 |
+| 12 | `4` | Anatomía del galón | waterfall | El precio | 55 |
+| 13 | `5` | El crudo en pesos | hbars | El precio | 50 |
+| 14 | `6` | El país importa casi todo el combustible | raw | El precio | 50 |
+| 15 | `i` | No compramos barriles; compramos galones | raw | El precio | 55 |
+| 16 | `e` | El crudo no explica todo. La prima de refino se disparó | raw | El precio | 45 |
 | 17 | `s` | El costo importado subió 109% | table | El mundo | 60 |
 | 18 | `h` | El mundo pasa por un estrecho | map | El mundo | 55 |
 | 19 | `g` | Seis años de choques | timeline | El mundo | 60 |
@@ -144,10 +144,10 @@
 - **Contexto:** El WTI llegó a subir 70% y la gasolina de EE.UU. 59%; los precios locales, 17–25%. La diferencia la compensó el Estado.
 - **Datos:** Índice enero 2026 = 100. WTI (US$/bbl, promedio mensual): ene 60.04 (100.00); feb 64.51 (107.45); mar 91.38 (152.20); abr 100.32 (167.09); may 102.13 (170.10); jun 84.81 (141.26); jul 80.46 (134.01); ago 83.90 (139.74); sep 97.31 (162.08); oct 102.07 (170.00); nov 89.38 (148.87); dic* 83.37 (138.86, al 22 dic). Pico may/oct +70.0%. Gasolina regular EE.UU. (US$/gal, promedio semanal): ene 2.809 (100.00); feb 2.908 (103.52); mar 3.638 (129.51); abr 4.103 (146.07); may 4.479 (159.45); jun 4.050 (144.18); jul 3.932 (139.98); ago 4.058 (144.46); sep 4.355 (155.04); oct 4.310 (153.44); nov 3.820 (135.99); dic* 3.394 (120.83, al 21 dic). Pico may +59.5%. RD regular (RD$/gal): 272.50; 272.50; 277.50; 287.50; 294.50; 301.50; 305.50; 310.50; 317.50; 317.50; 317.50; 317.50 (índice 100.00; 100.00; 101.83; 105.50; 108.07; 110.64; 112.11; 113.94; 116.51; 116.51; 116.51; 116.51). RD premium: 290.10; 290.10; 305.10; 314.10; 331.10; 341.10; 338.10; 341.10; 353.10; 358.10; 362.10; 362.10 (índice 100.00; 100.00; 105.17; 108.27; 114.13; 117.58; 116.55; 117.58; 121.72; 123.44; 124.82; 124.82). Variación del mes (vs mes anterior): WTI +7.4, +41.7, +9.8, +1.8, −17.0, −5.1, +4.3, +16.0, +4.9, −12.4, −6.7; EE.UU. +3.5, +25.1, +12.8, +9.2, −9.6, −2.9, +3.2, +7.3, −1.0, −11.4, −11.2 (feb–dic). Acumulada ene→dic*: WTI +38.9%; EE.UU. +20.8%; RD regular +16.5%; Premium +24.8%.
 - **Visual:** Cuatro líneas indexadas a enero 2026 = 100 (WTI, gasolina EE.UU., RD regular y Premium) y tarjetas que avanzan mes a mes con nivel, variación del mes y acumulada.
-- **Animación:** Las líneas se trazan; un cursor con puntos recorre los 12 meses en bucle lento (3.5 s por mes) y actualiza las cuatro tarjetas con el número y los porcentajes de cada mes. A pausa y reanuda; con movimiento reducido queda diciembre.
+- **Animación:** Las líneas se trazan; un cursor con puntos recorre los 12 meses en bucle lento (3.5 s por mes), actualiza las cuatro tarjetas con el número y los porcentajes de cada mes y pinta cada cifra según su dirección (sube en rojo, baja en verde, congelado en ámbar) con un pulso breve en cada cambio. A pausa y reanuda; con movimiento reducido queda diciembre.
 - **Fuente:** `EIA-WTI-DIARIO-2026`, `FRED-GASOLINA-EEUU-2026`, `MICM-PRECIOS-2026`, `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-DIC-2026`, `MICM-SERIE-2026`
 - **Footnote:** * Diciembre parcial: WTI promedio diario al 22 dic (FRED/EIA); gasolina EE.UU. promedio semanal al 21 dic (FRED/EIA). Precios RD: MICM, semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). Índice enero 2026 = 100; WTI y gasolina EE.UU., promedios mensuales; RD, precio oficial vigente al cierre de cada mes. Cálculos propios.
-- **Notas:** La lámina abre con la brecha: el crudo llegó a subir 70% (may y oct) y la gasolina de EE.UU. 59% (may), pero el surtidor dominicano solo 17–25% desde enero. Se usa un solo eje y índice enero 2026 = 100 para comparar cuatro series con unidades distintas sin doble eje. La animación no es un cursor vacío: recorre los meses uno por uno a 3.5 s por mes (42.5 s por ciclo con pausa en diciembre), mueve el cursor y los puntos sobre las cuatro líneas, y actualiza cada tarjeta con nivel, variación del mes (vs mes anterior) y variación acumulada (vs enero). WTI y gasolina EE.UU. son promedios mensuales; diciembre es parcial (WTI al 22 dic, gasolina EE.UU. al 21 dic). Los precios RD son el precio oficial vigente al cierre de cada mes; diciembre corresponde a la semana 26 dic 2026–1 ene 2027. Se pausa con A y con prefers-reduced-motion queda el estado de diciembre. La brecha entre costo internacional y surtidor incluye impuestos, márgenes y subsidio.
+- **Notas:** La lámina abre con la brecha: el crudo llegó a subir 70% (may y oct) y la gasolina de EE.UU. 59% (may), pero el surtidor dominicano solo 17–25% desde enero. Se usa un solo eje y índice enero 2026 = 100 para comparar cuatro series con unidades distintas sin doble eje. La animación no es un cursor vacío: recorre los meses uno por uno a 3.5 s por mes (42.5 s por ciclo con pausa en diciembre), mueve el cursor y los puntos sobre las cuatro líneas, actualiza cada tarjeta con nivel, variación del mes (vs mes anterior) y variación acumulada (vs enero), y pinta cada cifra según la dirección del mes (sube en rojo, baja en verde, congelado en ámbar) con un pulso breve para señalar el cambio. WTI y gasolina EE.UU. son promedios mensuales; diciembre es parcial (WTI al 22 dic, gasolina EE.UU. al 21 dic). Los precios RD son el precio oficial vigente al cierre de cada mes; diciembre corresponde a la semana 26 dic 2026–1 ene 2027. Se pausa con A y con prefers-reduced-motion queda el estado de diciembre. La brecha entre costo internacional y surtidor incluye impuestos, márgenes y subsidio.
 
 ### 09 · El crudo cayó 18% desde mayo; el surtidor no bajó
 
@@ -179,7 +179,20 @@
 - **Footnote:** * Diciembre parcial: WTI al 22 dic; gasolina EE.UU. al 21 dic. RD: semana 26 dic 2026–1 ene 2027. Cambio del mes = dic* vs nov; anual = dic* vs ene. Cálculos propios.
 - **Notas:** Tabla breve que emula la tira de cuatro indicadores de la referencia: crudo WTI, gasolina de EE.UU., RD regular y RD Premium. La fila del crudo va resaltada. Diciembre es parcial en WTI y EE.UU. y oficial en RD (semana 26 dic–1 ene); los cambios del mes comparan diciembre contra noviembre y los anuales contra enero de 2026.
 
-### 11 · Anatomía del galón
+### 11 · ¿Por qué la gasolina no baja en República Dominicana?
+
+- **Tecla:** `v` · **Tipo:** `raw` · **Duración:** 55 s
+- **Objetivo:** Explicar el mecanismo semanal del congelamiento y el rezago entre el barril y el surtidor, con el caso del 24 sep 2026.
+- **Titular:** ¿Por qué la gasolina no baja en República Dominicana?
+- **Contexto:** El precio se fija cada semana y está congelado: si el costo sube, el Estado cubre; si baja, la brecha se reduce. El barril llega tarde.
+- **Datos:** Tope semanal RD$1,500M; semana 26 dic–1 ene 2027 RD$291.0M; acumulado observado+anunciado ~RD$48,323M* (al 18 dic >47,800 + 231.7 + 291.0). Esquema de tres vasos: costo, precio congelado y cuenta del Estado. Caso de rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), costo de refinar diésel +10%, galón local sin baja.
+- **Visual:** Dos paneles de tres vasos (costo alto vs bajo) con el precio congelado y el Estado que paga o repone; el rezago va en la bajada y el pie.
+- **Animación:** Los vasos se llenan escalonados; los niveles del Estado cambian entre paneles.
+- **Fuente:** `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-DIC-2026`, `DL-PRECIOS-19-25-DIC-2026`, `DINERO-COMBUSTIBLES-2026`, `LEY-112-00`, `MICM-PRECIOS-2026`
+- **Footnote:** MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 26). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.
+- **Notas:** El titular plantea la pregunta que el esquema responde: el precio está congelado; si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce y el surtidor no se mueve. No afirmar que existe un fondo de estabilización: el MICM no lo ha confirmado; es el efecto del congelamiento sobre la cuenta, no un fondo formal. La analogía de los vasos es didáctica, no contable. Rezago: entre contrato, buque e inventario pasan semanas; el 24 sep 2026 el WTI bajó de US$94 a US$91 (−3%), pero el costo de refinar diésel subió 10% y el galón local no bajó (Sanz Lovatón, MICM, 5 nov, vía elDinero).
+
+### 12 · Anatomía del galón
 
 - **Tecla:** `4` · **Tipo:** `waterfall` · **Duración:** 55 s
 - **Objetivo:** Descomponer el precio de un galón de Premium en costo, impuestos y márgenes.
@@ -194,7 +207,7 @@
 - **Footnote:** MICM, aviso de precios 28 nov–4 dic 2026, vigente hasta el 7 de enero de 2027. El ajuste de −RD$5.50 aplica por Resolución 201-14. Impuestos = Ley 112-00 + Ley 495-06.
 - **Notas:** La idea: el precio no es solo crudo; impuestos y márgenes también pesan. El desglose es el del aviso de la semana 28 nov–4 dic 2026; el precio final sigue congelado hasta el 7 de enero de 2027.
 
-### 12 · El crudo en pesos
+### 13 · El crudo en pesos
 
 - **Tecla:** `5` · **Tipo:** `hbars` · **Duración:** 50 s
 - **Objetivo:** Mostrar que el precio del crudo en pesos sube más que el crudo en dólares.
@@ -209,7 +222,7 @@
 - **Footnote:** WTI: EIA, promedio anual 2019 y referencia 2026 (US$84.91 al 27 nov). Tipo de cambio: BCRD; 2019 promedio 51.25; semana 28 nov–4 dic 2026: 60.21.
 - **Notas:** El efecto dólar explica una parte del salto que no se ve en el titular del crudo.
 
-### 13 · El país importa casi todo el combustible
+### 14 · El país importa casi todo el combustible
 
 - **Tecla:** `6` · **Tipo:** `raw` · **Duración:** 50 s
 - **Objetivo:** Explicar que el país importa casi todo el combustible que consume y por eso el precio local sigue al mercado internacional.
@@ -223,7 +236,7 @@
 - **Footnote:** Consumo y refinación local: Refidomsa (Samuel Pereyra, 26 nov 2026). Consumo de referencia: 142.5 mil bpd (punto medio de 140–145 mil). Importado: 142.5 − 30 = 112.5 mil bpd (79%). Precios locales: MICM, semana 26 dic 2026–1 ene 2027.
 - **Notas:** La idea: el país no fija el precio, lo compra. Refidomsa cubre ~21%; el 79% restante llega ya refinado. El donut hace visible la dependencia; las cifras suben al entrar. Precios locales vigentes: 26 dic 2026–1 ene 2027.
 
-### 14 · No compramos barriles; compramos galones
+### 15 · No compramos barriles; compramos galones
 
 - **Tecla:** `i` · **Tipo:** `raw` · **Duración:** 55 s
 - **Objetivo:** Mostrar que RD importa producto refinado, no crudo, y separar la prima de refinación del precio del barril.
@@ -236,7 +249,7 @@
 - **Footnote:** WTI y gasolina refinada: promedios simples de los meses ene–oct 2026 (EIA); refinada = spot regular del Golfo × 42 galones/barril. Es el producto que RD importa, no el costo de Refidomsa. Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, semana 26 dic 2026–1 ene 2027). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.
 - **Notas:** La cadena se ilumina paso a paso: crudo, refinería exterior, transporte y distribuidor-surtidor. El barril es la materia prima; el galón es el producto. WTI 86.69 US$/bbl y refinada 127.30 US$/bbl: prima 46.8%. 127.30 US$/bbl ÷ 42 = 3.031 US$/gal × 60.21 = 182.50 RD$/gal: ese es el costo del producto importado, no el precio de surtidor. Precio local congelado hasta el 7 de enero de 2027.
 
-### 15 · El crudo no explica todo. La prima de refino se disparó
+### 16 · El crudo no explica todo. La prima de refino se disparó
 
 - **Tecla:** `e` · **Tipo:** `raw` · **Duración:** 45 s
 - **Objetivo:** Explicar por qué la gasolina refinada costó más que el crudo en 2026 y qué factores siguen tensos.
@@ -248,19 +261,6 @@
 - **Fuente:** `EIA-GULF-2026`, `EIA-WTI-2026`, `PRIMA-REFINADA-2026`, `EIA-HORMUZ-2026`, `EIA-WPSR-2026`
 - **Footnote:** Prima = gasolina regular spot del Golfo (EIA) × 42 ÷ WTI − 1, con promedios mensuales. Promedio 2026 ene–oct: 46.8% (media simple de las primas mensuales); 2017–2025: 27.2% (promedios anuales). Flujo por Hormuz: EIA, 2T2026 4.9 mb/d vs 4T2025 21.6. Utilización e inventarios: EIA, Weekly Petroleum Status Report, semana al 20 nov 2026 (97.5%; diésel 6% bajo el promedio de 5 años; gasolina 3% sobre). Cálculos propios.
 - **Notas:** La prima no es un impuesto ni un flete fijo: es margen de refinación y escasez de producto. En 2026 promedió 46.8% frente a 27.2% en 2017–2025. El gráfico muestra el pico de julio (71.1%) y el descenso de octubre (37.5%). En noviembre la gasolina afloja, pero el diésel sigue tenso: inventarios 6% bajo el promedio de 5 años y refinerías al 97.5%. No confundir la prima con el precio de surtidor.
-
-### 16 · ¿Por qué la gasolina no baja en República Dominicana?
-
-- **Tecla:** `v` · **Tipo:** `raw` · **Duración:** 55 s
-- **Objetivo:** Explicar el mecanismo semanal del congelamiento y el rezago entre el barril y el surtidor, con el caso del 24 sep 2026.
-- **Titular:** ¿Por qué la gasolina no baja en República Dominicana?
-- **Contexto:** El precio se fija cada semana y está congelado: si el costo sube, el Estado cubre; si baja, la brecha se reduce. El barril llega tarde.
-- **Datos:** Tope semanal RD$1,500M; semana 26 dic–1 ene 2027 RD$291.0M; acumulado observado+anunciado ~RD$48,323M* (al 18 dic >47,800 + 231.7 + 291.0). Esquema de tres vasos: costo, precio congelado y cuenta del Estado. Caso de rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), costo de refinar diésel +10%, galón local sin baja.
-- **Visual:** Dos paneles de tres vasos (costo alto vs bajo) con el precio congelado y el Estado que paga o repone; el rezago va en la bajada y el pie.
-- **Animación:** Los vasos se llenan escalonados; los niveles del Estado cambian entre paneles.
-- **Fuente:** `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-DIC-2026`, `DL-PRECIOS-19-25-DIC-2026`, `DINERO-COMBUSTIBLES-2026`, `LEY-112-00`, `MICM-PRECIOS-2026`
-- **Footnote:** MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 26). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.
-- **Notas:** El titular plantea la pregunta que el esquema responde: el precio está congelado; si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce y el surtidor no se mueve. No afirmar que existe un fondo de estabilización: el MICM no lo ha confirmado; es el efecto del congelamiento sobre la cuenta, no un fondo formal. La analogía de los vasos es didáctica, no contable. Rezago: entre contrato, buque e inventario pasan semanas; el 24 sep 2026 el WTI bajó de US$94 a US$91 (−3%), pero el costo de refinar diésel subió 10% y el galón local no bajó (Sanz Lovatón, MICM, 5 nov, vía elDinero).
 
 ## Acto · El mundo
 
@@ -277,7 +277,7 @@
 - **Animación:** Tabla entra como bloque; fila 2026 resaltada.
 - **Fuente:** `MICM-SERIE-2026`, `EIA-WTI-2026`, `BCRD-TC-2026`, `EIA-GULF-2026`, `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-DIC-2026`
 - **Footnote:** Precios: MICM, cierre de año y semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). WTI y Gulf Coast: EIA (2026, ene–oct). Tipo de cambio: BCRD. Costo importado = gasolina refinada del Golfo × 42 galones/barril × tipo de cambio; 2026: 3.031 × 60.21 = 182.50 RD$/gal. Cálculos propios.
-- **Notas:** La columna de costo reproduce el PPI oficial de 2026 (RD$178.99) con una diferencia de 2%: el spot promedio ene–oct no captura el repunte de noviembre. El costo (182.50) es el producto importado en RD$/galón; no es el precio de surtidor (regular 317.50, congelado hasta el 7 de enero de 2027). Se retiraron las columnas de refinada y prima refinada para aliviar la tabla; esa serie vive en la lámina 15.
+- **Notas:** La columna de costo reproduce el PPI oficial de 2026 (RD$178.99) con una diferencia de 2%: el spot promedio ene–oct no captura el repunte de noviembre. El costo (182.50) es el producto importado en RD$/galón; no es el precio de surtidor (regular 317.50, congelado hasta el 7 de enero de 2027). Se retiraron las columnas de refinada y prima refinada para aliviar la tabla; esa serie vive en la lámina 16.
 
 ### 18 · El mundo pasa por un estrecho
 

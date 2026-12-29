@@ -261,10 +261,10 @@ Todos los enlaces internos terminan en `index.html` para funcionar también con
 
 ### Cómo se enlaza una fuente con una lámina
 
-Cada lámina tiene `id="slide-N"`. El deck lee `#slide-N` al abrir y actualiza
-el hash al navegar. Una fuente puede enlazar a
-`../../decks/<carpeta>/<archivo>.html#slide-14` y abrir exactamente esa
-lámina.
+Cada lámina tiene `id="slide-N"`, pero el deck no restaura el hash al abrir:
+recargar siempre vuelve a la lámina 01. Para citar una lámina concreta, la
+ficha de fuente enlaza al deck y el lector navega con el teclado; no se usa
+`#slide-N` como enlace permanente.
 
 En decks generados, la ficha pública enlaza a las presentaciones que usan la
 fuente, sin chips de lámina. La relación por lámina se deriva de
@@ -374,7 +374,7 @@ generados. No hay que copiar nada aparte.
 - [ ] `document.documentElement.scrollWidth` no supera el viewport.
 - [ ] Una tabla ancha se recorre sin mover la lámina.
 - [ ] Un gráfico ancho conserva etiquetas legibles y se recorre.
-- [ ] Swipe avanza y retrocede; el hash `#slide-N` abre la lámina correcta.
+- [ ] Swipe avanza y retrocede; recargar siempre abre la lámina 01.
 - [ ] 390×844 y 360×800 por emulación o dispositivo real.
 
 ## Despliegue

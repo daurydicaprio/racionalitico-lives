@@ -10,6 +10,9 @@
       --accent: #E52421;
       --accent-text: #F04A47;
       --muted: #82828B;
+      --tour-up: #FF625C;
+      --tour-down: #2FD3A7;
+      --tour-flat: #F2C14E;
 
       /* Dark Mode */
       --bg: #111111;
@@ -48,6 +51,9 @@
     html[data-theme="light"] {
       --muted: #55555B;
       --accent-text: #D61F1C;
+      --tour-up: #C9201C;
+      --tour-down: #0A7A63;
+      --tour-flat: #8A5A00;
       --bg: #F9F9F9;
       --surface: #F2F2F2;
       --elevated: #EAEAEA;
@@ -1197,10 +1203,47 @@
     }
 
     /* Recorrido mensual (month): cursor y tarjetas avanzan mes a mes.
-       Lo controla JS; `A` pausa y reanuda, reduced motion deja diciembre. */
+       Cada mes pinta la cifra según su dirección (sube, baja o congelado)
+       y dispara un pulso breve; `A` pausa y reduced motion deja diciembre. */
     .idx-chart .idx-month { fill: var(--muted); font-weight: 400; }
-    .idx-chart .idx-month.is-current { fill: var(--text-sec); font-weight: 800; }
+    .idx-chart .idx-month.is-current { fill: var(--accent-text); font-weight: 800; }
     .idx-chart .kpi-sub { font-variant-numeric: tabular-nums; }
+    .idx-chart .kpi.is-up { --tick-color: var(--tour-up); }
+    .idx-chart .kpi.is-down { --tick-color: var(--tour-down); }
+    .idx-chart .kpi.is-flat { --tick-color: var(--tour-flat); }
+    .idx-chart .kpi.is-base { --tick-color: var(--text); }
+    .idx-chart .kpi.is-base.kpi--accent { --tick-color: var(--accent); }
+    .idx-chart .kpi.is-up .kpi-num,
+    .idx-chart .kpi.is-down .kpi-num,
+    .idx-chart .kpi.is-flat .kpi-num,
+    .idx-chart .kpi.is-base .kpi-num { color: var(--tick-color); }
+    .idx-chart .kpi.is-tick .kpi-num {
+      transform-origin: left center;
+      animation: monthTick 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .idx-chart .kpi.is-tick .kpi-sub {
+      animation: monthSubTick 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes monthTick {
+      0%   { transform: scale(1); opacity: 1; filter: brightness(1); }
+      15%  { transform: scale(1.14); opacity: 0.52; filter: brightness(1.5); }
+      30%  { transform: scale(1.02); opacity: 1; filter: brightness(1.12); }
+      45%  { transform: scale(1.08); opacity: 0.65; filter: brightness(1.35); }
+      60%  { transform: scale(1); opacity: 1; filter: brightness(1); }
+      100% { transform: scale(1); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes monthSubTick {
+      0%   { color: var(--tick-color); opacity: 1; }
+      18%  { opacity: 0.5; }
+      36%  { opacity: 1; }
+      54%  { opacity: 0.65; }
+      100% { color: var(--muted); opacity: 1; }
+    }
+    body.motion-paused .idx-chart .kpi.is-tick .kpi-num,
+    body.motion-paused .idx-chart .kpi.is-tick .kpi-sub { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .idx-chart .kpi-num, .idx-chart .kpi-sub { animation: none !important; }
+    }
 
     @keyframes dashFlow { to { stroke-dashoffset: -22; } }
     .slide.active .loop-dash,
@@ -7270,10 +7313,18 @@
         const monthLabel = state.monthsLower[i] || '';
         const mom = i > 0 ? monthPct(value, prev) : '—';
         const ytd = monthPct(value, first);
+        const pctValue = i > 0 && prev ? (value / prev - 1) * 100 : null;
+        const direction = pctValue === null
+          ? 'is-base'
+          : (Math.abs(pctValue) < 0.05 ? 'is-flat' : (pctValue > 0 ? 'is-up' : 'is-down'));
         const numEl = card.querySelector('[data-tour-value]');
         const subEl = card.querySelector('[data-tour-sub]');
         if (numEl) numEl.textContent = Number(value).toFixed(digits);
         if (subEl) subEl.textContent = `${monthLabel} · ${mom} mes · ${ytd} año`;
+        card.classList.remove('is-base', 'is-up', 'is-down', 'is-flat', 'is-tick');
+        card.classList.add(direction);
+        void card.offsetWidth;
+        card.classList.add('is-tick');
       });
       state.monthEls.forEach((el, mi) => el.classList.toggle('is-current', mi === i));
     }
@@ -7391,9 +7442,6 @@
       startSyncTour(slides[current]);
       startCircleTour(slides[current]);
       startMonthTour(slides[current]);
-      try {
-        history.replaceState(null, '', `#slide-${current + 1}`);
-      } catch (err) { /* file:// o navegador sin historial */ }
     }
 
     function goTo(idx, { scroll = true } = {}) {
@@ -7565,12 +7613,13 @@
     wrapWideTables();
     if (mobileReader.addEventListener) mobileReader.addEventListener('change', wrapWideTables);
 
-    // Estado inicial limpio: si alguna lámina quedó con `active` en el HTML,
-    // se apaga antes de abrir. Un hash `#slide-N` abre esa lámina; el resto,
-    // la portada. Así el archivo de fuentes puede enlazar una cifra concreta.
+    // Estado inicial limpio: al recargar o abrir el archivo, la presentación
+    // siempre vuelve a la portada (lámina 01), sin restaurar el hash previo.
     slides.forEach((s) => s.classList.remove('active'));
-    const hashSlide = /^#slide-(\d+)$/.exec(window.location.hash);
-    goTo(hashSlide ? Math.min(slides.length - 1, Math.max(0, Number(hashSlide[1]) - 1)) : 0);
+    try {
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (err) { /* file:// o navegador sin historial */ }
+    goTo(0);
   </script>
 </body>
 </html>

@@ -481,11 +481,15 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     recorrido mueve un cursor o un punto sobre una serie temporal, debe avanzar
     lo bastante lento para leerse (≥3 s por paso en una serie mensual) y
     actualizar en cada paso el valor visible y su variación (mes y acumulada),
-    no solo la posición del cursor. El HTML por defecto deja el corte final para
-    captura, impresión y `prefers-reduced-motion`; `A` pausa y reanuda sin
-    perder el paso. El detalle exacto de la serie va en una tabla inmediata con
-    la columna que el autor quiera destacar marcada en acento (`col.hi`) y el
-    resto en tinta neutra.
+    no solo la posición del cursor. Cada cambio de paso se acompaña con un
+    color distintivo según la dirección (sube, baja o congelado) y un pulso
+    breve, para que el presentador pueda comentarlo en vivo. El HTML por
+    defecto deja el corte final para captura, impresión y
+    `prefers-reduced-motion`; `A` pausa y reanuda sin perder el paso. El
+    detalle exacto de la serie va en una tabla inmediata con la columna que el
+    autor quiera destacar marcada en acento (`col.hi`) y el resto en tinta
+    neutra. Recargar la presentación siempre abre la lámina 01; no se restaura
+    el hash de la última visita.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 

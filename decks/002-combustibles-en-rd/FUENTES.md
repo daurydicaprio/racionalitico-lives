@@ -3,7 +3,7 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 002** · **En revisión** · **v0.13.0** · 35 láminas
+- **Deck 002** · **En revisión** · **v0.14.0** · 35 láminas
 - **Período:** 2019–2026 · **Actualizado:** 2026-12-29
 - **Emisión planeada 2026-12-28**
 
@@ -29,29 +29,29 @@
 | `NIETZSCHE-FRAGMENTOS` | Friedrich Nietzsche | Fragmentos póstumos (1886–1888) | 1886–1888 | 1888 | 6 dic 2026 | A | 04 |
 | `MIT-FALSEDAD-2018` | MIT / Science | Study: On Twitter, false news travels faster than true stories | 2018 | 8 mar 2018 | 1 dic 2026 | A | 07 |
 | `UNESCO-DESINFORMACION-2023` | UNESCO / Ipsos | Survey on the impact of online disinformation and hate speech | 2023 | nov 2023 | 1 dic 2026 | A | 07 |
-| `MICM-PRECIOS-2026` | MICM | Gobierno congela precios de principales combustibles (semana 28 nov–4 dic 2026) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 08, 09, 10, 12, 16, 21, 22 |
+| `MICM-PRECIOS-2026` | MICM | Gobierno congela precios de principales combustibles (semana 28 nov–4 dic 2026) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 08, 09, 10, 11, 13, 21, 22 |
 | `MICM-PRECIOS-FEB-2026` | MICM | Gobierno mantiene precios de combustibles esenciales con subsidio de RD$130 millones (semana 21–27 feb 2026) | 21–27 feb 2026 | 21 feb 2026 | 28 dic 2026 | A | 21 |
-| `MICM-AVISO-2026` | MICM | Aviso de precios — semana 28 nov–4 dic 2026 (PDF) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 11, 25 |
-| `EIA-WTI-2026` | EIA | Cushing WTI spot price, annual average | 2017–2026 | oct 2026 | 28 dic 2026 | A | 12, 14, 15, 17, 19 |
-| `BCRD-TC-2026` | BCRD | Tipo de cambio promedio anual y semanal | 2019–2026 | 27 nov 2026 | 30 nov 2026 | A | 12, 17, 30 |
-| `REFIDOMSA-2026` | Refidomsa / Infobae | República Dominicana consume hasta 145,000 barriles diarios y depende de las importaciones | nov 2026 | 5 nov 2026 | 30 nov 2026 | C | 14 |
-| `LISTIN-IMPUESTOS-2026` | Listín Diario | Precios de combustibles cargan alza del barril con más de US$100 en impuestos | oct 2026 | 27 oct 2026 | 30 nov 2026 | C | 11 |
-| `CREES-2026` | CREES | Petróleo al alza: el sacrificio lo sigue haciendo el contribuyente | mar 2026 | 24 mar 2026 | 30 nov 2026 | C | 11 |
+| `MICM-AVISO-2026` | MICM | Aviso de precios — semana 28 nov–4 dic 2026 (PDF) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 12, 25 |
+| `EIA-WTI-2026` | EIA | Cushing WTI spot price, annual average | 2017–2026 | oct 2026 | 28 dic 2026 | A | 13, 15, 16, 17, 19 |
+| `BCRD-TC-2026` | BCRD | Tipo de cambio promedio anual y semanal | 2019–2026 | 27 nov 2026 | 30 nov 2026 | A | 13, 17, 30 |
+| `REFIDOMSA-2026` | Refidomsa / Infobae | República Dominicana consume hasta 145,000 barriles diarios y depende de las importaciones | nov 2026 | 5 nov 2026 | 30 nov 2026 | C | 15 |
+| `LISTIN-IMPUESTOS-2026` | Listín Diario | Precios de combustibles cargan alza del barril con más de US$100 en impuestos | oct 2026 | 27 oct 2026 | 30 nov 2026 | C | 12 |
+| `CREES-2026` | CREES | Petróleo al alza: el sacrificio lo sigue haciendo el contribuyente | mar 2026 | 24 mar 2026 | 30 nov 2026 | C | 12 |
 | `MICM-SERIE-2026` | MICM | Comunicados semanales de precios de combustibles 2019–2026 | 2019–2026 | 27 nov 2026 | 30 nov 2026 | B | 08, 09, 10, 17 |
-| `EIA-GULF-2026` | EIA | U.S. Gulf Coast conventional gasoline regular spot price, anual y mensual | 2017–2026 | oct 2026 | 28 dic 2026 | A | 14, 15, 17 |
-| `PRIMA-REFINADA-2026` | Cálculo propio | Prima de la gasolina refinada sobre el crudo WTI, 2017–2026 | 2017–2026 | oct 2026 | 28 dic 2026 | B | 14, 15 |
+| `EIA-GULF-2026` | EIA | U.S. Gulf Coast conventional gasoline regular spot price, anual y mensual | 2017–2026 | oct 2026 | 28 dic 2026 | A | 15, 16, 17 |
+| `PRIMA-REFINADA-2026` | Cálculo propio | Prima de la gasolina refinada sobre el crudo WTI, 2017–2026 | 2017–2026 | oct 2026 | 28 dic 2026 | B | 15, 16 |
 | `EIA-CHOKEPOINTS-2026` | EIA | World Oil Transit Chokepoints | 2020–1S2025 | 3 mar 2026 | 1 dic 2026 | A | 18 |
-| `EIA-HORMUZ-2026` | EIA | Global Energy Security Data — flujos trimestrales por Hormuz | 4T2025–2T2026 | 12 ago 2026 | 1 dic 2026 | A | 15, 18 |
+| `EIA-HORMUZ-2026` | EIA | Global Energy Security Data — flujos trimestrales por Hormuz | 4T2025–2T2026 | 12 ago 2026 | 1 dic 2026 | A | 16, 18 |
 | `IEA-HORMUZ-2026` | IEA | Strait of Hormuz — factsheet | 2025–2026 | feb 2026 | 1 dic 2026 | A | 18 |
 | `CONFLICTO-2017-2026` | Reuters / Britannica / World Bank | Choques petroleros 2017–2026: OPEP, Irán, Aramco, COVID, Ucrania, Gaza, Mar Rojo e Irán–Hormuz | 2017–2026 | nov 2026 | 1 dic 2026 | B | 18, 19 |
 | `GPP-2026` | GlobalPetrolPrices / CarCostBreakdown | Fuel prices by country 2026: before and after the Iran war | 23 feb–12 oct 2026 | 12 oct 2026 | 28 dic 2026 | B | 21 |
-| `DINERO-COMBUSTIBLES-2026` | elDinero | El Gobierno aplicará “regla automática” a los precios de los combustibles | 5 nov 2026 | 5 nov 2026 | 1 dic 2026 | B | 14, 16 |
-| `LEY-112-00` | MICM / Congreso Nacional | Ley No. 112-00 sobre hidrocarburos, artículo 8 | 2000; vigente 2026 | 29 nov 2000 | 1 dic 2026 | A | 16 |
-| `REFIDOMSA-EXPANSION-2026` | Refidomsa / Periódico HOY | Refidomsa ampliará su capacidad de almacenamiento en 2027; invertirá US$20 MM | 2026 | 26 nov 2026 | 1 dic 2026 | A | 13 |
-| `EIA-WPSR-2026` | EIA | Weekly Petroleum Status Report | semana al 20 nov 2026 | 20 nov 2026 | 1 dic 2026 | A | 15 |
-| `MICM-PRECIOS-DIC-2026` | MICM | Aviso de precios de combustibles — semana 26 dic 2026–1 ene 2027 | 26 dic 2026–1 ene 2027 | 24 dic 2026 | 27 dic 2026 | A | 08, 09, 10, 13, 14, 16, 17, 21, 22, 25 |
-| `DL-PRECIOS-DIC-2026` | Diario Libre | Gobierno mantiene congelados los precios de los principales combustibles | 26 dic 2026–1 ene 2027 | 24 dic 2026 | 27 dic 2026 | B | 08, 09, 10, 13, 16, 17, 23, 25, 26, 30 |
-| `DL-PRECIOS-19-25-DIC-2026` | Diario Libre | Gobierno congela precios de combustibles y reduce el subsidio 37% | 19–25 dic 2026 | 18 dic 2026 | 27 dic 2026 | B | 16, 23, 26, 27, 28, 29, 30 |
+| `DINERO-COMBUSTIBLES-2026` | elDinero | El Gobierno aplicará “regla automática” a los precios de los combustibles | 5 nov 2026 | 5 nov 2026 | 1 dic 2026 | B | 11, 15 |
+| `LEY-112-00` | MICM / Congreso Nacional | Ley No. 112-00 sobre hidrocarburos, artículo 8 | 2000; vigente 2026 | 29 nov 2000 | 1 dic 2026 | A | 11 |
+| `REFIDOMSA-EXPANSION-2026` | Refidomsa / Periódico HOY | Refidomsa ampliará su capacidad de almacenamiento en 2027; invertirá US$20 MM | 2026 | 26 nov 2026 | 1 dic 2026 | A | 14 |
+| `EIA-WPSR-2026` | EIA | Weekly Petroleum Status Report | semana al 20 nov 2026 | 20 nov 2026 | 1 dic 2026 | A | 16 |
+| `MICM-PRECIOS-DIC-2026` | MICM | Aviso de precios de combustibles — semana 26 dic 2026–1 ene 2027 | 26 dic 2026–1 ene 2027 | 24 dic 2026 | 27 dic 2026 | A | 08, 09, 10, 11, 14, 15, 17, 21, 22, 25 |
+| `DL-PRECIOS-DIC-2026` | Diario Libre | Gobierno mantiene congelados los precios de los principales combustibles | 26 dic 2026–1 ene 2027 | 24 dic 2026 | 27 dic 2026 | B | 08, 09, 10, 11, 14, 17, 23, 25, 26, 30 |
+| `DL-PRECIOS-19-25-DIC-2026` | Diario Libre | Gobierno congela precios de combustibles y reduce el subsidio 37% | 19–25 dic 2026 | 18 dic 2026 | 27 dic 2026 | B | 11, 23, 26, 27, 28, 29, 30 |
 | `DL-ELECTRICO-2026` | Diario Libre / Digepres | Subsidio eléctrico consumiría US$2,020 millones durante el 2026 | 2026 | 7 dic 2026 | 27 dic 2026 | B | 23, 24, 25, 26, 27, 28, 29 |
 | `ACENTO-COMBUSTIBLES-2026` | Acento | Subsidio a los combustibles superó el techo de RD$1,500 millones en cuatro de las últimas seis semanas | ene–nov 2026 | 19 nov 2026 | 27 dic 2026 | B | 23, 26, 27, 28, 29, 30 |
 | `DIGEPRES-PRES-2026` | DIGEPRES / Ministerio de Hacienda y Economía | Informe explicativo del Proyecto de Ley de Presupuesto General del Estado 2027 | 2026–2027 | 22 dic 2026 | 27 dic 2026 | A | 23, 24, 25, 26, 27, 29, 32 |
@@ -128,7 +128,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Precios oficiales por galón; subsidio semanal y acumulado del año
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%; 09 · El crudo cayó 18% desde mayo; el surtidor no bajó; 10 · El crudo y EE.UU. cayeron en diciembre; RD no se movió; 12 · El crudo en pesos; 16 · ¿Por qué la gasolina no baja en República Dominicana?; 21 · La regular subió 17%; en EE.UU., 47%; 22 · La gasolina en RD cuesta más que en EE.UU., España y Chile
+- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%; 09 · El crudo cayó 18% desde mayo; el surtidor no bajó; 10 · El crudo y EE.UU. cayeron en diciembre; RD no se movió; 11 · ¿Por qué la gasolina no baja en República Dominicana?; 13 · El crudo en pesos; 21 · La regular subió 17%; en EE.UU., 47%; 22 · La gasolina en RD cuesta más que en EE.UU., España y Chile
 - **Notas:** Precios vigentes en la semana 28 nov–4 dic 2026: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Congelamiento hasta 7 ene 2027. Se usa para la serie mensual de las láminas 8 y 9 y para los precios de la semana 28 nov–4 dic; la semana más reciente se documenta en MICM-PRECIOS-DIC-2026.
 
 ### MICM-PRECIOS-FEB-2026 · MICM
@@ -156,7 +156,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** PPI + Ley 112-00 + Ley 495-06 + distribuidor + detallista + transporte − ajuste Res. 201-14
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 11 · Anatomía del galón; 25 · El congelamiento cubre cinco combustibles
+- **Láminas:** 12 · Anatomía del galón; 25 · El congelamiento cubre cinco combustibles
 - **Notas:** Premium: 210.70 + 71.85 + 33.71 + 16.59 + 28.07 + 6.68 − 5.50 = 362.10. Regular: 178.99 + 63.83 + 28.64 + 16.59 + 27.67 + 6.68 − 4.90 = 317.50. GLP: 83.71 + 0 + 13.40 + 11.71 + 18.90 + 6.68 + 0.80 = 135.20.
 
 ### EIA-WTI-2026 · EIA
@@ -170,7 +170,7 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Promedio anual del precio spot WTI
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 12 · El crudo en pesos; 14 · No compramos barriles; compramos galones; 15 · El crudo no explica todo. La prima de refino se disparó; 17 · El costo importado subió 109%; 19 · Seis años de choques
+- **Láminas:** 13 · El crudo en pesos; 15 · No compramos barriles; compramos galones; 16 · El crudo no explica todo. La prima de refino se disparó; 17 · El costo importado subió 109%; 19 · Seis años de choques
 - **Notas:** Promedios anuales: 2017 50.80; 2018 65.23; 2019 56.99; 2020 39.16; 2021 68.13; 2022 94.90; 2023 77.58; 2024 76.63; 2025 65.39; 2026 (ene–oct) 86.69 (promedio simple de los 10 promedios mensuales; el promedio diario de la EIA es 87.02). Serie mensual 2026 (ene–oct): 60.04, 64.51, 91.38, 100.32, 102.13, 84.81, 80.46, 83.90, 97.31, 102.07. La referencia del 27 nov es US$84.91. Para la serie mensual ene–dic 2026 y el cierre parcial de diciembre se usa EIA-WTI-DIARIO-2026.
 
 ### BCRD-TC-2026 · BCRD
@@ -184,7 +184,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Promedio de las publicaciones diarias del BCRD; 2026 = TC de la semana 28 nov–4 dic
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 12 · El crudo en pesos; 17 · El costo importado subió 109%; 30 · RD congeló el precio; Chile cambió los impuestos
+- **Láminas:** 13 · El crudo en pesos; 17 · El costo importado subió 109%; 30 · RD congeló el precio; Chile cambió los impuestos
 - **Notas:** Promedios anuales: 2019 51.25; 2020 56.47; 2021 57.20; 2022 55.09; 2023 56.15; 2024 59.57; 2025 61.99. 2026: 60.21 (MICM, con base en BCRD, semana 28 nov–4 dic).
 
 ### REFIDOMSA-2026 · Refidomsa / Infobae
@@ -198,7 +198,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Importado = 1 − refinación local ÷ consumo
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · No compramos barriles; compramos galones
+- **Láminas:** 15 · No compramos barriles; compramos galones
 - **Notas:** Refidomsa procesa ~30,000 bpd; consumo nacional 140,000–145,000 bpd; importación ~79%.
 
 ### LISTIN-IMPUESTOS-2026 · Listín Diario
@@ -212,7 +212,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Impuestos ÷ precio final
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 11 · Anatomía del galón
+- **Láminas:** 12 · Anatomía del galón
 - **Notas:** Premium: RD$105 de impuestos (~30%); regular: 29.15%.
 
 ### CREES-2026 · CREES
@@ -226,7 +226,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** De cada RD$1,000 de gasolina: costo, impuestos y márgenes
 - **Confianza:** C (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 11 · Anatomía del galón
+- **Láminas:** 12 · Anatomía del galón
 - **Notas:** RD$527 costo; RD$316 impuestos; RD$157 márgenes. Impuestos: 31.6% del precio.
 
 ### MICM-SERIE-2026 · MICM
@@ -254,7 +254,7 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Spot FOB regular; promedio anual (2026: promedio ene–oct)
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · No compramos barriles; compramos galones; 15 · El crudo no explica todo. La prima de refino se disparó; 17 · El costo importado subió 109%
+- **Láminas:** 15 · No compramos barriles; compramos galones; 16 · El crudo no explica todo. La prima de refino se disparó; 17 · El costo importado subió 109%
 - **Notas:** Promedios anuales: 2017 1.602; 2018 1.887; 2019 1.701; 2020 1.124; 2021 2.065; 2022 2.949; 2023 2.485; 2024 2.239; 2025 2.017. 2026 ene–oct: 2.050, 1.974, 2.869, 3.240, 3.491, 3.012, 3.277, 3.323, 3.732, 3.341; promedio simple 3.031. Release 25 nov 2026.
 
 ### PRIMA-REFINADA-2026 · Cálculo propio
@@ -268,7 +268,7 @@
 - **Geografía:** Mundo / Estados Unidos
 - **Fórmula / tabla:** Prima = (gasolina regular Gulf Coast US$/gal × 42 ÷ WTI US$/bbl) − 1
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · No compramos barriles; compramos galones; 15 · El crudo no explica todo. La prima de refino se disparó
+- **Láminas:** 15 · No compramos barriles; compramos galones; 16 · El crudo no explica todo. La prima de refino se disparó
 - **Notas:** Promedios anuales EIA. 2017 32.4%; 2018 21.5%; 2019 25.4%; 2020 20.6%; 2021 27.3%; 2022 30.5%; 2023 34.5%; 2024 22.7%; 2025 29.6%. 2026 (ene–oct): 46.8%, media simple de las primas mensuales calculadas con promedios mensuales EIA (WTI 86.69; refinada 3.031 × 42). Promedio 2017–2025: 27.2% (con promedios anuales). La prima incluye margen de refinación, fletes y estrechez de producto; no es un arancel ni un impuesto.
 
 ### EIA-CHOKEPOINTS-2026 · EIA
@@ -296,7 +296,7 @@
 - **Geografía:** Estrecho de Hormuz
 - **Fórmula / tabla:** Petróleo y productos que cruzan el estrecho, promedio trimestral
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 15 · El crudo no explica todo. La prima de refino se disparó; 18 · El mundo pasa por un estrecho
+- **Láminas:** 16 · El crudo no explica todo. La prima de refino se disparó; 18 · El mundo pasa por un estrecho
 - **Notas:** Hormuz: 4T2025 21.6; 1T2026 14.9; 2T2026 4.9 mb/d. El propio EIA advierte que el AIS es poco confiable desde finales de febrero de 2026.
 
 ### IEA-HORMUZ-2026 · IEA
@@ -352,7 +352,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Declaraciones de Sanz Lovatón y Pereyra; consumo, capacidad y margen de refinación
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · No compramos barriles; compramos galones; 16 · ¿Por qué la gasolina no baja en República Dominicana?
+- **Láminas:** 11 · ¿Por qué la gasolina no baja en República Dominicana?; 15 · No compramos barriles; compramos galones
 - **Notas:** 8 de cada 10 galones llegan refinados. Consumo 140,000–145,000 bpd; Refidomsa ~30,000 bpd (20.7–21.4%). Margen de refinación 36% → 123%. Caso 24 sep: barril US$94 → 91; costo de refinar diésel +10%; el galón no bajó.
 
 ### LEY-112-00 · MICM / Congreso Nacional
@@ -366,7 +366,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** El MICM fija semanalmente los precios de venta al público con referencia al mercado internacional y la tasa del BCRD
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 16 · ¿Por qué la gasolina no baja en República Dominicana?
+- **Láminas:** 11 · ¿Por qué la gasolina no baja en República Dominicana?
 - **Notas:** Art. 8: resoluciones semanales; los precios reflejan el mercado internacional y el tipo de cambio. La ley no crea un fondo de estabilización.
 
 ### REFIDOMSA-EXPANSION-2026 · Refidomsa / Periódico HOY
@@ -380,7 +380,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Declaraciones de Samuel Pereyra, presidente de Refidomsa
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · El país importa casi todo el combustible
+- **Láminas:** 14 · El país importa casi todo el combustible
 - **Notas:** Procesa 30,000 bpd; consumo nacional 140,000–145,000 bpd; una refinería nueva de 150,000 bpd costaría ~US$6,000M y no es factible ahora porque habría que importar el crudo. Consumo de 50 millones de barriles al año; Refidomsa refina 10.4 millones. US$20M en tanques para 2027; US$91M en esferas de GLP.
 
 ### EIA-WPSR-2026 · EIA
@@ -394,7 +394,7 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Utilización = insumos de crudo ÷ capacidad operable; inventarios vs promedio de 5 años
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 15 · El crudo no explica todo. La prima de refino se disparó
+- **Láminas:** 16 · El crudo no explica todo. La prima de refino se disparó
 - **Notas:** Semana al 20 nov 2026: utilización 97.5%; gasolina 3% sobre el promedio de 5 años; diésel 6% bajo. Semana al 4 sep 2026: utilización 97.8%; gasolina 5% bajo; diésel 13% bajo. La capacidad operable es 18.0 millones de b/d.
 
 ### MICM-PRECIOS-DIC-2026 · MICM
@@ -408,7 +408,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Precios oficiales semanales; subsidio semanal anunciado por el MICM
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%; 09 · El crudo cayó 18% desde mayo; el surtidor no bajó; 10 · El crudo y EE.UU. cayeron en diciembre; RD no se movió; 13 · El país importa casi todo el combustible; 14 · No compramos barriles; compramos galones; 16 · ¿Por qué la gasolina no baja en República Dominicana?; 17 · El costo importado subió 109%; 21 · La regular subió 17%; en EE.UU., 47%; 22 · La gasolina en RD cuesta más que en EE.UU., España y Chile; 25 · El congelamiento cubre cinco combustibles
+- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%; 09 · El crudo cayó 18% desde mayo; el surtidor no bajó; 10 · El crudo y EE.UU. cayeron en diciembre; RD no se movió; 11 · ¿Por qué la gasolina no baja en República Dominicana?; 14 · El país importa casi todo el combustible; 15 · No compramos barriles; compramos galones; 17 · El costo importado subió 109%; 21 · La regular subió 17%; en EE.UU., 47%; 22 · La gasolina en RD cuesta más que en EE.UU., España y Chile; 25 · El congelamiento cubre cinco combustibles
 - **Notas:** Precios sin cambio: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. Subsidio semanal RD$291.0M; congelamiento hasta 7 ene 2027. Aviso oficial publicado el 24 dic 2026; cifras corroboradas con Diario Libre (24 dic 2026). El acumulado de prensa del mismo día (“supera los 47.000 millones”) es rezagado y no se usa.
 
 ### DL-PRECIOS-DIC-2026 · Diario Libre
@@ -422,7 +422,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Reporte del aviso semanal del MICM; subsidio semanal anunciado
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%; 09 · El crudo cayó 18% desde mayo; el surtidor no bajó; 10 · El crudo y EE.UU. cayeron en diciembre; RD no se movió; 13 · El país importa casi todo el combustible; 16 · ¿Por qué la gasolina no baja en República Dominicana?; 17 · El costo importado subió 109%; 23 · El precio se congela; la cuenta no; 25 · El congelamiento cubre cinco combustibles; 26 · La cuenta de 2026 ronda RD$170,000 millones; 30 · RD congeló el precio; Chile cambió los impuestos
+- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%; 09 · El crudo cayó 18% desde mayo; el surtidor no bajó; 10 · El crudo y EE.UU. cayeron en diciembre; RD no se movió; 11 · ¿Por qué la gasolina no baja en República Dominicana?; 14 · El país importa casi todo el combustible; 17 · El costo importado subió 109%; 23 · El precio se congela; la cuenta no; 25 · El congelamiento cubre cinco combustibles; 26 · La cuenta de 2026 ronda RD$170,000 millones; 30 · RD congeló el precio; Chile cambió los impuestos
 - **Notas:** Semana 26 dic 2026–1 ene 2027: subsidio RD$291.0M; gasolina Premium 362.10; regular 317.50; gasoil regular 270.80; óptimo 322.10; GLP 135.20; avtur 244.92 (+0.48); kerosene 280.50 (+0.80); fuel oil #1 206.15 (+4.30); #6 163.87; gas natural 43.97/m³; TC RD$61.26; subsidio GLP RD$48.30/gal. Publicado 24 dic 2026 18:53 (UTC−4). El texto dice que el acumulado “supera los 47.000 millones”; es una cifra redondeada/rezagada y no se usa para el acumulado del deck.
 
 ### DL-PRECIOS-19-25-DIC-2026 · Diario Libre
@@ -436,7 +436,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Reporte del aviso semanal del MICM; variación vs semana anterior y acumulado
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 16 · ¿Por qué la gasolina no baja en República Dominicana?; 23 · El precio se congela; la cuenta no; 26 · La cuenta de 2026 ronda RD$170,000 millones; 27 · El subsidio equivale a 1.95% del PIB; 28 · El subsidio de un año equivale a 85–92% del Metro; 29 · El subsidio combinado es 51% del presupuesto de Educación; 30 · RD congeló el precio; Chile cambió los impuestos
+- **Láminas:** 11 · ¿Por qué la gasolina no baja en República Dominicana?; 23 · El precio se congela; la cuenta no; 26 · La cuenta de 2026 ronda RD$170,000 millones; 27 · El subsidio equivale a 1.95% del PIB; 28 · El subsidio de un año equivale a 85–92% del Metro; 29 · El subsidio combinado es 51% del presupuesto de Educación; 30 · RD congeló el precio; Chile cambió los impuestos
 - **Notas:** Semana 19–25 dic 2026: subsidio RD$231.7M, −RD$134.5M (−36.7%) frente a la semana previa; acumulado “supera los RD$47,800M”; Premium 362.10; regular 317.50; gasoil regular 270.80; gasoil óptimo 322.10. Publicado 18 dic 2026 16:49 (UTC−4).
 
 ### DL-ELECTRICO-2026 · Diario Libre / Digepres

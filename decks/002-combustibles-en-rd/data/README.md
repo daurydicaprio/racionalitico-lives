@@ -13,13 +13,13 @@ reconstruir cualquier número.
 
 | Archivo | Qué es | Fuente | Corte / período | Confianza | Láminas | SHA-256 |
 |---|---|---|---|---|---|---|
-| `processed/serie-anual-2019-2026.csv` | Gasolina regular y Premium, WTI, tipo de cambio, spot Gulf Coast, costo del producto, participación y prima refinada | MICM, EIA, BCRD | 2019–2026 | A/B | 12, 14, 15, 17 | `c5b4eaf3…` |
-| `processed/serie-mundial-2017-2026.csv` | WTI, gasolina refinada por barril equivalente, prima del producto y tipo de cambio | EIA, BCRD | 2017–2026 | A | 15, 17 | `7fda4dbd…` |
-| `processed/serie-mensual-2026.csv` | Serie mensual 2026: WTI, gasolina EE.UU., refinada del Golfo, regular y Premium RD, con índices enero 2026 = 100 y marca de diciembre parcial | EIA/FRED, MICM | ene–dic 2026 (dic parcial) | A/B | 8, 9, 10, 15 | `aae05d11…` |
-| `processed/precios-locales-2026.csv` | Precios oficiales de Premium y Regular al inicio de 2026, semana 28 nov–4 dic y semana 26 dic–1 ene 2027 | MICM | 2026 | A | 8–9, 11, 14, 16–17, 21, 23 | `edbd20fd…` |
-| `processed/premium-mensual-2026.csv` | Serie mensual de Premium y apoyo estimado por galón; diciembre oficial congelado y cierres reconstruidos de la serie semanal | MICM + estimación propia | ene–dic 2026 | B/C | 8–10, 15 | `97cc35a8…` |
+| `processed/serie-anual-2019-2026.csv` | Gasolina regular y Premium, WTI, tipo de cambio, spot Gulf Coast, costo del producto, participación y prima refinada | MICM, EIA, BCRD | 2019–2026 | A/B | 13, 15, 16, 17 | `c5b4eaf3…` |
+| `processed/serie-mundial-2017-2026.csv` | WTI, gasolina refinada por barril equivalente, prima del producto y tipo de cambio | EIA, BCRD | 2017–2026 | A | 16, 17 | `7fda4dbd…` |
+| `processed/serie-mensual-2026.csv` | Serie mensual 2026: WTI, gasolina EE.UU., refinada del Golfo, regular y Premium RD, con índices enero 2026 = 100 y marca de diciembre parcial | EIA/FRED, MICM | ene–dic 2026 (dic parcial) | A/B | 8, 9, 10, 16 | `aae05d11…` |
+| `processed/precios-locales-2026.csv` | Precios oficiales de Premium y Regular al inicio de 2026, semana 28 nov–4 dic y semana 26 dic–1 ene 2027 | MICM | 2026 | A | 8–9, 11–12, 15, 17, 21, 23 | `edbd20fd…` |
+| `processed/premium-mensual-2026.csv` | Serie mensual de Premium y apoyo estimado por galón; diciembre oficial congelado y cierres reconstruidos de la serie semanal | MICM + estimación propia | ene–dic 2026 | B/C | 8–10, 16 | `97cc35a8…` |
 | `processed/consumo-mensual-2026.csv` | Galones mensuales de hidrocarburos gravados; nov–dic proyectados | DGII | ene–oct observado; nov–dic proyección | A/B | — (soporte histórico) | `eb9fca6a…` |
-| `processed/subsidio-mensual-2026.csv` | Asignación mensual del subsidio a combustibles (todos los combustibles) y cierre observado+anunciado | MICM + cálculo propio | ene–dic 2026 | B | 16, 23, 26, 28–30 | `1cb2c5a1…` |
+| `processed/subsidio-mensual-2026.csv` | Asignación mensual del subsidio a combustibles (todos los combustibles) y cierre observado+anunciado | MICM + cálculo propio | ene–dic 2026 | B | 11, 23, 26, 28–30 | `1cb2c5a1…` |
 | `processed/subsidio-combinado-2026.csv` | Electricidad (cierre estimado) + combustibles (observado+anunciado); escenario con proyección separado | Digepres vía Diario Libre; MICM/Diario Libre; Acento | 2026 | B | 23, 26–30, 32 | `e9a9d34d…` |
 | `processed/costo-oportunidad-2026.csv` | Subsidio combinado base frente a presupuestos aprobados 2026 de MINERD, Salud y MOPC | PGE 2027, Tabla 40 (Ley 99-25) | 2026 aprobado | A/B | 29, 32 | `545f7ec9…` |
 | `processed/metro-constante-2026.csv` | Estimación provisional del costo del Metro en pesos de 2026 por tramo (4 líneas + ampliación L1) | Hacienda, OPRET, prensa y BCRD-IPC | 2005–2026 | B/C | 28 | `8199e27b…` |
@@ -30,9 +30,9 @@ reconstruir cualquier número.
 | `processed/subsidio-electrico-2020-2026.csv` | Subsidio eléctrico ejecutado 2020–2025 y cierre estimado 2026 | Digepres vía El Nacional; Digepres vía Diario Libre | 2020–2026 | A/B | 24 | `edd88274…` |
 | `processed/subsidio-pib-2026.csv` | Subsidio combinado y déficit como % del PIB nominal 2026; ratio subsidio ÷ déficit | PGE 2027, Tabla 19 / Ley 99-26; cálculo propio | 2026 | A/B | 27 | `2a69d7f2…` |
 | `processed/crecimiento-2026-chile-rd.csv` | Proyecciones 2026: RD total; Chile total, minería y PIB no minero | BCRD y BCCh, IPoM diciembre 2026 | proyección 2026 | A | 31 | `f949ebce…` |
-| `notes/notas-serie-anual.md` | Fórmulas, verificación y límites de las series, subsidio, costo de oportunidad, Metro y nuevas series 2026 | — | — | — | — | `2276baa5…` |
+| `notes/notas-serie-anual.md` | Fórmulas, verificación y límites de las series, subsidio, costo de oportunidad, Metro y nuevas series 2026 | — | — | — | — | `25a734f3…` |
 | `notes/subsidio-y-chile-2026.md` | Resumen metodológico de las láminas 23–32 | — | — | — | — | `528919d4…` |
-| `notes/refidomsa-ampliacion.md` | Capacidad, consumo y participación de Refidomsa (solo lámina 13) | — | — | — | — | `4eb43351…` |
+| `notes/refidomsa-ampliacion.md` | Capacidad, consumo y participación de Refidomsa (solo lámina 14) | — | — | — | — | `b3bb172d…` |
 | `processed/gobiernos-2000-2026-aportada.csv` | Comparativa por gobierno y mandato: WTI y USGC nominales y reales, picos mensuales | Material aportado en sesión (EIA, BLS) | 2000–2026 | D | — (exploratorio) | `3b16823d…` |
 | `processed/serie-anual-2000-2026-aportada.csv` | Serie anual 2000–2026 de WTI, USGC y precio en bomba RD nominal y real | Material aportado en sesión (EIA, BLS, MICM, BCRD) | 2000–2026 | D | — (exploratorio) | `83b12fbc…` |
 | `notes/serie-2000-2026-aportada.md` | Texto original y notas metodológicas de la serie ampliada aportada por el usuario | Material aportado en sesión | 2000–2026 | D | — (exploratorio) | `12f7cd15…` |
@@ -84,8 +84,9 @@ informe MEPCO del 24 dic 2026.
   discrepancias entre fuentes.
 - La lámina 8 usa un solo eje indexado (enero 2026 = 100) para comparar WTI,
   gasolina EE.UU., regular y Premium RD y anima mes a mes (nivel, variación del
-  mes y acumulada, 3.5 s por mes); diciembre es parcial (WTI al 22 dic;
-  gasolina EE.UU. al 21 dic) y se marca con asterisco y círculo hueco.
+  mes y acumulada, 3.5 s por mes) con color por dirección y pulso breve;
+  diciembre es parcial (WTI al 22 dic; gasolina EE.UU. al 21 dic) y se marca
+  con asterisco y círculo hueco.
 - La lámina 9 es la tabla mensual 2026 con el precio del crudo WTI destacado
   (precio, var. mes e índice), gasolina EE.UU. y precios oficiales de RD. La
   lámina 10 resume diciembre en cuatro indicadores con cambio del mes y desde
@@ -94,12 +95,16 @@ informe MEPCO del 24 dic 2026.
   para no dejar cifras atadas al acumulado anterior de RD$46,145M.
 - Los presupuestos de MINERD, Salud y MOPC son **aprobados** (Ley 99-25; PGE
   2027, Tabla 40), no ejecutados.
-- La edición 0.13.0 lleva el deck a 35 láminas: añade la tabla mensual (9) y
+- La edición 0.13.0 llevó el deck a 35 láminas: añade la tabla mensual (9) y
   la tabla breve de cuatro indicadores (10), y renombra las siguientes. Las
   series nuevas de la edición 0.12.0 quedan en crudo real por mandato (20),
   gasolina internacional (22), subsidio eléctrico 2020–2026 (24), subsidio como
   % del PIB (27) y crecimiento RD–Chile 2026 (31). La cronología (19) incorpora
   la guerra arancelaria y EE.UU.–Irán/Hormuz.
+- La edición 0.14.0 mantiene 35 láminas: mueve «¿Por qué la gasolina no baja en
+  República Dominicana?» de la 16 a la 11 (después de la tabla breve 10) y
+  renumera las antiguas 11–15 como 12–16. La lámina 8 añade color por dirección
+  y pulso mensual; al recargar, el deck siempre abre en la lámina 01.
 - WTI por mandato: fechas 16 ago–15 ago; último tramo parcial al 22 dic 2026;
   dólares de 2026 con IPC de EE.UU. de nov 2026 (337.196). Ver
   `processed/precio-crudo-mandatos-2004-2026.csv`.

@@ -1710,3 +1710,28 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `decks/002-combustibles-en-rd/`; canónico CSS/JS;
   `renderers.mjs`; `SKILL.md`; `design-system.md`; `chart-library.md`;
   `deck-spec.md`; esta bitácora.
+
+## 2026-12-29 — Deck 002: feedback visual mensual, reorden y recarga en portada (0.14.0)
+
+- **Deck:** 002 Combustibles RD.
+- **Cambio:** la lámina 08 pinta cada cifra según la dirección del mes
+  (`is-up` rojo `--tour-up`, `is-down` verde `--tour-down`, `is-flat` ámbar
+  `--tour-flat`, `is-base` tinta base) y dispara un pulso breve `monthTick` /
+  `monthSubTick` (1.15 s) en cada cambio, para que el presentador señale el
+  dato mientras la animación avanza. Se mueve la lámina «¿Por qué la gasolina
+  no baja en República Dominicana?» (clave `v`) de la posición 16 a la 11,
+  justo después de la tabla breve (10); las antiguas 11–15 pasan a 12–16. Al
+  recargar, el deck siempre abre la lámina 01: se eliminó la lectura y
+  escritura del hash `#slide-N`. Se corrigió la referencia interna del pie de
+  la lámina movida (lámina 24 → 26).
+- **Motivo:** los números que cambian sin transición ni color pasan
+  desapercibidos en vivo; la comparación visual entre EE.UU. y RD se refuerza
+  con rojo/verde/ámbar. La explicación de por qué no baja la gasolina va antes
+  de la composición del precio y después de ver la divergencia mensual. La
+  recarga debe reiniciar la presentación desde la portada.
+- **Regla:** `SKILL.md` regla 45; `design-system.md` §5.46 y validación móvil;
+  `docs/replicar-indice.md`; `data/README.md` y notas renumeradas.
+- **Consecuencia:** 35 láminas, 47 fuentes, versión 0.14.0; sin cambio de
+  portada. Sin pruebas ni capturas en esta iteración: el autor valida en vivo.
+- **Archivos:** `decks/002-combustibles-en-rd/`; canónico CSS/JS;
+  `SKILL.md`; `design-system.md`; `docs/replicar-indice.md`; esta bitácora.

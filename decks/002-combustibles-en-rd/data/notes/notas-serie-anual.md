@@ -60,7 +60,7 @@ La columna sirve para comparar la estructura del costo, no para sustituir el PPI
 ## Serie mundial 2017–2026 (barril vs producto refinado)
 
 Archivo: `serie-mundial-2017-2026.csv`. Alimenta la tabla anual de la lámina 17
-y la serie de primas de la lámina 15.
+y la serie de primas de la lámina 16.
 
 | Columna | Fuente | Regla |
 |---|---|---|
@@ -121,13 +121,15 @@ láminas 8–16, que abren la sección «El precio».
 - Premium RD: `362.10 ÷ 290.10 − 1 = 24.8%` (índice `124.82`); regular
   `317.50 ÷ 272.50 − 1 = 16.5%` (índice `116.51`).
 - La lámina 8 usa un solo eje (índice enero 2026 = 100) para comparar cuatro
-  series con unidades distintas; la animación recorre los 12 meses y actualiza
-  nivel, variación del mes y acumulada; diciembre se marca con círculo hueco y
-  un asterisco por ser parcial.
+  series con unidades distintas; la animación recorre los 12 meses, actualiza
+  nivel, variación del mes y acumulada, y pinta cada cifra según su dirección
+  (sube en rojo, baja en verde, congelado en ámbar) con un pulso breve;
+  diciembre se marca con círculo hueco y un asterisco por ser parcial.
 - La lámina 9 muestra la tabla mensual con el precio del crudo WTI destacado
   (precio, variación del mes e índice), la gasolina de EE.UU. y los precios
   oficiales de RD. La lámina 10 resume diciembre en cuatro indicadores con
-  cambio del mes y cambio desde enero.
+  cambio del mes y cambio desde enero. La lámina 11 explica por qué el surtidor
+  no baja cuando cae el costo internacional; las antiguas 11–15 pasan a 12–16.
 
 ### Límites
 

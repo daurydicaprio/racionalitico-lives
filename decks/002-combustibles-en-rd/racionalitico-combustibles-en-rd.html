@@ -12,6 +12,9 @@
       --accent: #E52421;
       --accent-text: #F04A47;
       --muted: #82828B;
+      --tour-up: #FF625C;
+      --tour-down: #2FD3A7;
+      --tour-flat: #F2C14E;
 
       /* Dark Mode */
       --bg: #111111;
@@ -50,6 +53,9 @@
     html[data-theme="light"] {
       --muted: #55555B;
       --accent-text: #D61F1C;
+      --tour-up: #C9201C;
+      --tour-down: #0A7A63;
+      --tour-flat: #8A5A00;
       --bg: #F9F9F9;
       --surface: #F2F2F2;
       --elevated: #EAEAEA;
@@ -1199,10 +1205,47 @@
     }
 
     /* Recorrido mensual (month): cursor y tarjetas avanzan mes a mes.
-       Lo controla JS; `A` pausa y reanuda, reduced motion deja diciembre. */
+       Cada mes pinta la cifra según su dirección (sube, baja o congelado)
+       y dispara un pulso breve; `A` pausa y reduced motion deja diciembre. */
     .idx-chart .idx-month { fill: var(--muted); font-weight: 400; }
-    .idx-chart .idx-month.is-current { fill: var(--text-sec); font-weight: 800; }
+    .idx-chart .idx-month.is-current { fill: var(--accent-text); font-weight: 800; }
     .idx-chart .kpi-sub { font-variant-numeric: tabular-nums; }
+    .idx-chart .kpi.is-up { --tick-color: var(--tour-up); }
+    .idx-chart .kpi.is-down { --tick-color: var(--tour-down); }
+    .idx-chart .kpi.is-flat { --tick-color: var(--tour-flat); }
+    .idx-chart .kpi.is-base { --tick-color: var(--text); }
+    .idx-chart .kpi.is-base.kpi--accent { --tick-color: var(--accent); }
+    .idx-chart .kpi.is-up .kpi-num,
+    .idx-chart .kpi.is-down .kpi-num,
+    .idx-chart .kpi.is-flat .kpi-num,
+    .idx-chart .kpi.is-base .kpi-num { color: var(--tick-color); }
+    .idx-chart .kpi.is-tick .kpi-num {
+      transform-origin: left center;
+      animation: monthTick 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .idx-chart .kpi.is-tick .kpi-sub {
+      animation: monthSubTick 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes monthTick {
+      0%   { transform: scale(1); opacity: 1; filter: brightness(1); }
+      15%  { transform: scale(1.14); opacity: 0.52; filter: brightness(1.5); }
+      30%  { transform: scale(1.02); opacity: 1; filter: brightness(1.12); }
+      45%  { transform: scale(1.08); opacity: 0.65; filter: brightness(1.35); }
+      60%  { transform: scale(1); opacity: 1; filter: brightness(1); }
+      100% { transform: scale(1); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes monthSubTick {
+      0%   { color: var(--tick-color); opacity: 1; }
+      18%  { opacity: 0.5; }
+      36%  { opacity: 1; }
+      54%  { opacity: 0.65; }
+      100% { color: var(--muted); opacity: 1; }
+    }
+    body.motion-paused .idx-chart .kpi.is-tick .kpi-num,
+    body.motion-paused .idx-chart .kpi.is-tick .kpi-sub { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .idx-chart .kpi-num, .idx-chart .kpi-sub { animation: none !important; }
+    }
 
     @keyframes dashFlow { to { stroke-dashoffset: -22; } }
     .slide.active .loop-dash,
@@ -4721,280 +4764,8 @@
       </div>
     </section>
 
-    <!-- 11 · Anatomía del galón -->
-    <section class="slide" id="slide-11" data-key="4" data-title="Anatomía del galón">
-      <div class="stage stage--data">
-        <h2 class="title anim">De cada RD$362.10, <span class="accent">RD$105.56 son impuestos</span>.</h2>
-        <p class="sub anim d1">Anatomía del galón de gasolina Premium; precios congelados hasta el 7 de enero de 2027.</p>
-        <div class="chart-wrap anim d1" style="max-width: 1060px;">
-          <svg viewBox="0 0 860 330" width="100%" height="auto" role="img" aria-label="De cada RD$362.10, **RD$105.56 son impuestos**.">
-            <line x1="64" y1="34.0" x2="834" y2="34.0" stroke="var(--border)" stroke-dasharray="3 6"/>
-            <text x="54" y="37.0" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">400</text>
-            <line x1="64" y1="151.0" x2="834" y2="151.0" stroke="var(--border)" stroke-dasharray="3 6"/>
-            <text x="54" y="154.0" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">200</text>
-            <line x1="64" y1="268.0" x2="834" y2="268.0" stroke="var(--border)" stroke-dasharray="3 6"/>
-            <text x="54" y="271.0" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">0</text>
-            <line x1="137.2" y1="144.7" x2="183.3" y2="144.7" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
-            <line x1="233.4" y1="102.7" x2="279.6" y2="102.7" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
-            <line x1="329.7" y1="83.0" x2="375.9" y2="83.0" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
-            <line x1="425.9" y1="73.3" x2="472.1" y2="73.3" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
-            <line x1="522.1" y1="56.9" x2="568.4" y2="56.9" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
-            <line x1="618.4" y1="53.0" x2="664.6" y2="53.0" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
-            <line x1="714.6" y1="56.2" x2="760.9" y2="56.2" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
-            <rect class="svg-bar" style="--d: 0.05s;" x="87.1" y="144.7" width="50.1" height="123.3" rx="3" fill="var(--text)"/>
-            <text x="112.1" y="137.7" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="900" class="mono">210.70</text>
-            <rect class="svg-bar" style="--d: 0.13s;" x="183.3" y="102.7" width="50.1" height="42.0" rx="3" fill="var(--muted)"/>
-            <text x="208.4" y="95.7" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="900" class="mono">+71.85</text>
-            <rect class="svg-bar" style="--d: 0.21s;" x="279.6" y="83.0" width="50.1" height="19.7" rx="3" fill="var(--muted)"/>
-            <text x="304.6" y="76.0" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="900" class="mono">+33.71</text>
-            <rect class="svg-bar" style="--d: 0.29s;" x="375.9" y="73.3" width="50.1" height="9.7" rx="3" fill="var(--muted)"/>
-            <text x="400.9" y="66.3" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="900" class="mono">+16.59</text>
-            <rect class="svg-bar" style="--d: 0.37s;" x="472.1" y="56.9" width="50.1" height="16.4" rx="3" fill="var(--muted)"/>
-            <text x="497.1" y="49.9" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="900" class="mono">+28.07</text>
-            <rect class="svg-bar" style="--d: 0.45s;" x="568.4" y="53.0" width="50.1" height="3.9" rx="3" fill="var(--muted)"/>
-            <text x="593.4" y="46.0" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="900" class="mono">+6.68</text>
-            <rect class="svg-bar" style="--d: 0.53s;" x="664.6" y="53.0" width="50.1" height="3.2" rx="3" fill="var(--accent)"/>
-            <text x="689.6" y="71.2" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="900" class="mono">−5.50</text>
-            <rect class="svg-bar" style="--d: 0.61s;" x="760.9" y="56.2" width="50.1" height="211.8" rx="3" fill="var(--accent)"/>
-            <text x="785.9" y="49.2" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="900" class="mono">362.10</text>
-            <text x="112.1" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Importación</text>
-            <text x="112.1" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">PPI</text>
-            <text x="208.4" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Ley 112-00</text>
-            <text x="208.4" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">impuesto</text>
-            <text x="304.6" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Ley 495-06</text>
-            <text x="304.6" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">ad valorem</text>
-            <text x="400.9" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Distribuidor</text>
-            <text x="400.9" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">margen</text>
-            <text x="497.1" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Detallista</text>
-            <text x="497.1" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">margen</text>
-            <text x="593.4" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Transporte</text>
-            <text x="593.4" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">comisión</text>
-            <text x="689.6" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Ajuste</text>
-            <text x="689.6" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">Res. 201-14</text>
-            <text x="785.9" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Precio final</text>
-            <text x="785.9" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">al público</text>
-            <line x1="64" y1="268.0" x2="834" y2="268.0" stroke="var(--text)" stroke-width="1.5"/>
-          </svg>
-        </div>
-        <p class="footnote anim d2">MICM, aviso de precios 28 nov–4 dic 2026, vigente hasta el 7 de enero de 2027. El ajuste de −RD$5.50 aplica por Resolución 201-14. Impuestos = Ley 112-00 + Ley 495-06.</p>
-      </div>
-    </section>
-
-    <!-- 12 · El crudo en pesos -->
-    <section class="slide" id="slide-12" data-key="5" data-title="El crudo en pesos">
-      <div class="stage stage--data">
-        <h2 class="title anim">El crudo en pesos subió <span class="accent">75%</span>, no 49%.</h2>
-        <p class="sub anim d1">El barril sube en dólares; el dólar también sube. En pesos, se suman.</p>
-        <div class="hbars anim d1">
-          <div class="hbar">
-            <div class="hbar-label">Crudo en dólares<small>US$57.00 → US$84.91</small></div>
-            <div class="hbar-track"><div class="hbar-fill" style="width: 61.25%; --d: 0.05s;"></div></div>
-            <div class="hbar-val">+49%</div>
-          </div>
-          <div class="hbar">
-            <div class="hbar-label">Dólar<small>RD$51.25 → RD$60.21</small></div>
-            <div class="hbar-track"><div class="hbar-fill" style="width: 21.25%; --d: 0.16999999999999998s;"></div></div>
-            <div class="hbar-val">+17%</div>
-          </div>
-          <div class="hbar">
-            <div class="hbar-label">Crudo en pesos<small>RD$2,921 → RD$5,113</small></div>
-            <div class="hbar-track"><div class="hbar-fill hbar-fill--accent loop-glow" style="width: 93.75%; --d: 0.29s; --delay: 1.6s;"></div></div>
-            <div class="hbar-val">+75%</div>
-          </div>
-        </div>
-        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .88rem;">El barril subió 49% en dólares; el dólar, 17% frente al peso. Juntos explican el 75%.</p>
-        <p class="footnote anim d2">WTI: EIA, promedio anual 2019 y referencia 2026 (US$84.91 al 27 nov). Tipo de cambio: BCRD; 2019 promedio 51.25; semana 28 nov–4 dic 2026: 60.21.</p>
-      </div>
-    </section>
-
-    <!-- 13 · El país importa casi todo el combustible -->
-    <section class="slide" id="slide-13" data-key="6" data-title="El país importa casi todo el combustible">
-      <div class="stage stage--data">
-        <h2 class="title anim" style="max-width: none;">El país importa <span class="accent">casi todo</span> el combustible.</h2>
-        <p class="sub anim d1" style="max-width: 92ch;">Refidomsa refina ~21%. El resto —8 de cada 10 galones— llega ya refinado y se paga al precio internacional.</p>
-        <div class="anim d1" style="display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: clamp(28px, 4vw, 64px); align-items: center; width: 100%; margin-top: clamp(24px, 3.6vh, 40px);">
-          <div class="import-donut" role="img" aria-label="79% del combustible que consume el país es importado">
-            <svg viewBox="0 0 200 200" aria-hidden="true">
-              <circle class="import-donut__track" cx="100" cy="100" r="78" pathLength="100" />
-              <circle class="import-donut__arc" cx="100" cy="100" r="78" pathLength="100" />
-            </svg>
-            <div class="import-donut__center">
-              <div class="import-donut__num"><span data-countup data-to="79" data-dur="1500">79</span>%</div>
-              <div class="import-donut__label">importado</div>
-            </div>
-          </div>
-          <div style="display: grid; gap: clamp(16px, 2.4vh, 26px);">
-            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
-              <div class="kpi-label">Consumo nacional</div>
-              <div class="kpi-num"><span data-countup data-to="142.5" data-decimals="1" data-dur="1500">142.5</span><span class="unit">mil bpd</span></div>
-              <div class="kpi-sub">Rango oficial: 140–145 mil barriles por día.</div>
-            </div>
-            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
-              <div class="kpi-label">Refidomsa procesa</div>
-              <div class="kpi-num"><span data-countup data-to="30" data-dur="1500">30</span><span class="unit">mil bpd</span></div>
-              <div class="kpi-sub">21% del consumo. Capacidad instalada: 34 mil bpd.</div>
-            </div>
-            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
-              <div class="kpi-label" style="color: var(--accent-text);">Importado</div>
-              <div class="kpi-num" style="color: var(--accent);"><span data-countup data-to="112.5" data-decimals="1" data-dur="1500">112.5</span><span class="unit">mil bpd</span></div>
-              <div class="kpi-sub">79% del consumo · 8 de cada 10 galones.</div>
-            </div>
-          </div>
-        </div>
-        <p class="footnote anim d2" style="margin-top: clamp(16px, 2.4vh, 24px);">Consumo y refinación local: Refidomsa (Samuel Pereyra, 26 nov 2026). Consumo de referencia: 142.5 mil bpd (punto medio de 140–145 mil). Importado: 142.5 − 30 = 112.5 mil bpd (79%). Precios locales: MICM, semana 26 dic 2026–1 ene 2027.</p>
-      </div>
-    </section>
-
-    <!-- 14 · No compramos barriles; compramos galones -->
-    <section class="slide" id="slide-14" data-key="i" data-title="No compramos barriles; compramos galones">
-      <div class="stage stage--data">
-        <h2 class="title anim" style="max-width: none;">No compramos barriles. <span class="accent">Compramos galones.</span></h2>
-        <p class="sub anim d1" style="max-width: 80ch;">Ocho de cada diez galones llegan ya refinados. El barril es la materia prima; el surtidor vende el producto terminado.</p>
-        <div class="anim d1" style="display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.54fr) minmax(0, 0.54fr); gap: clamp(16px, 2.2vw, 30px); align-items: center; margin-top: 20px; width: 100%;">
-          <div style="position: relative;">
-            <div style="position: absolute; left: 20px; top: 42px; bottom: 42px; width: 2px; background: var(--border);"></div>
-            <div class="chain-progress" style="position: absolute; left: 20px; top: 42px; bottom: 42px; width: 2px; background: var(--accent);"></div>
-            <div class="chain-row" style="--i: 0; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;">
-              <div class="chain-badge mono" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;">01</div>
-              <div>
-                <div style="font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;">Crudo</div>
-                <div class="sub" style="margin-top: 1px; font-size: .8rem; max-width: none;">Materia prima; se compra por barril.</div>
-              </div>
-              <div class="mono chain-num" style="text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap;">US$<span data-countup data-to="86.69" data-decimals="2" data-dur="1500">86.69</span><span style="display: block; color: var(--muted); font-size: .75rem; font-weight: 600;">/bbl</span></div>
-            </div>
-            <div class="chain-row" style="--i: 1; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;">
-              <div class="chain-badge mono" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;">02</div>
-              <div>
-                <div style="font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;">Refinería exterior</div>
-                <div class="sub" style="margin-top: 1px; font-size: .8rem; max-width: none;">La mayor parte se refina fuera.</div>
-              </div>
-              <div class="mono chain-num" style="text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap; color: var(--accent-text);">+<span data-countup data-to="46.8" data-decimals="1" data-dur="1500">46.8</span>%<span style="display: block; color: var(--muted); font-size: .75rem; font-weight: 600;">prima 2026</span></div>
-            </div>
-            <div class="chain-row" style="--i: 2; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;">
-              <div class="chain-badge mono" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;">03</div>
-              <div>
-                <div style="font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;">Transporte</div>
-                <div class="sub" style="margin-top: 1px; font-size: .8rem; max-width: none;">Buque, flete e inventario.</div>
-              </div>
-              <div class="mono chain-num" style="text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap;">semanas<span style="display: block; color: var(--muted); font-size: .75rem; font-weight: 600;">de tránsito</span></div>
-            </div>
-            <div class="chain-row" style="--i: 3; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;">
-              <div class="chain-badge mono" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); color: var(--accent-text); position: relative; z-index: 1;">04</div>
-              <div>
-                <div style="font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;">Distribuidor → surtidor</div>
-                <div class="sub" style="margin-top: 1px; font-size: .8rem; max-width: none;">Surte al detallista; precio final congelado.</div>
-              </div>
-              <div class="mono chain-num" style="text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap; color: var(--accent-text);">RD$<span data-countup data-to="317.50" data-decimals="2" data-dur="1500">317.50</span><span style="display: block; color: var(--muted); font-size: .75rem; font-weight: 600;">/galón regular</span></div>
-            </div>
-          </div>
-          <div style="text-align: center; border-left: 1px solid var(--border); padding-left: clamp(18px, 2.2vw, 32px);">
-            <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted);">ORIGEN DEL GALÓN</div>
-            <div style="font-size: clamp(2.9rem, 4.4vw, 4rem); font-weight: 900; letter-spacing: -.07em; line-height: .9; margin-top: 8px;">8<span style="font-size: .42em; color: var(--muted); letter-spacing: -.02em;">/10</span></div>
-            <div style="font-size: .88rem; font-weight: 750; color: var(--text-sec); margin-top: 2px;">llegan ya refinados</div>
-            <div style="display: flex; height: 16px; border-radius: 999px; overflow: hidden; margin-top: 18px; background: var(--elevated);">
-              <div style="width: 79%; background: var(--accent);"></div>
-              <div style="width: 21%; background: var(--muted); opacity: .5;"></div>
-            </div>
-            <div class="mono" style="display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: .75rem; color: var(--muted);">
-              <span><b style="color: var(--accent-text);">79%</b> importado</span>
-              <span><b style="color: var(--text-sec);">21%</b> local</span>
-            </div>
-            <div class="sub" style="font-size: .76rem; margin-top: 14px; text-align: left; max-width: none;">Consumo: <b>140–145 mil bpd</b>.<br />Refidomsa: <b>~30 mil bpd</b> (21%).</div>
-          </div>
-          <div style="text-align: center; border-left: 1px solid var(--border); padding-left: clamp(16px, 2vw, 28px);">
-            <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .07em; color: var(--accent-text);">GASOLINA IMPORTADA</div>
-            <div style="font-size: clamp(2.9rem, 4.4vw, 4rem); font-weight: 900; letter-spacing: -.06em; line-height: .95; margin-top: 8px; color: var(--accent-text);">+46.8%</div>
-            <div style="font-size: .88rem; font-weight: 750; color: var(--text-sec); margin-top: 2px;">prima sobre el WTI · spot Golfo EE.UU.</div>
-            <div style="display: grid; gap: 5px; margin-top: 16px; text-align: left;">
-              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: .75rem;"><span style="color: var(--muted);">Refinada importada</span><b class="mono" style="font-size: .75rem;">US$127.30</b></div>
-              <div style="height: 8px; border-radius: 999px; overflow: hidden; background: var(--elevated);"><div style="width: 100%; height: 100%; background: var(--accent);"></div></div>
-              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: .75rem; margin-top: 2px;"><span style="color: var(--muted);">WTI</span><b class="mono" style="font-size: .75rem;">US$86.69</b></div>
-              <div style="height: 8px; border-radius: 999px; overflow: hidden; background: var(--elevated);"><div style="width: 68.1%; height: 100%; background: var(--muted); opacity: .6;"></div></div>
-            </div>
-            <div class="mono" style="font-size: .75rem; color: var(--muted); margin-top: 7px;">+US$40.61 por barril</div>
-          </div>
-        </div>
-        <p class="footnote anim d2">Gasolina refinada: spot regular del Golfo de EE.UU. × 42 galones/barril (EIA, ene–oct 2026). Es el producto que RD importa, no el costo de Refidomsa. Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, semana 26 dic 2026–1 ene 2027). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.</p>
-      </div>
-    </section>
-
-    <!-- 15 · El crudo no explica todo. La prima de refino se disparó -->
-    <section class="slide" id="slide-15" data-key="e" data-title="El crudo no explica todo. La prima de refino se disparó">
-      <div class="stage stage--data">
-        <h2 class="title anim" style="max-width: none;">El crudo no explica todo. <span class="accent">La prima de refino se disparó.</span></h2>
-        <p class="sub anim d1" style="max-width: 94ch;">En 2026 la refinada promedió <b>47% más</b> que el WTI; en julio llegó a 71%. Pesan Hormuz y refinerías al límite: es margen, no impuesto.</p>
-        <div class="anim d1" style="display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(28px, 4vw, 56px); align-items: center; width: 100%; margin-top: clamp(18px, 2.8vh, 30px);">
-          <div>
-            <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted);">PRIMA DE LA GASOLINA REFINADA SOBRE EL WTI · 2026</div>
-            <svg viewBox="0 0 640 250" width="100%" height="auto" role="img" aria-label="Prima mensual de la gasolina refinada sobre el WTI en 2026: sube de 43.4% en enero a 71.1% en julio y baja a 37.5% en octubre; el promedio 2017-2025 fue 27.2%">
-              <line x1="46" y1="40" x2="620" y2="40" stroke="var(--border)"/>
-              <line x1="46" y1="80" x2="620" y2="80" stroke="var(--border)"/>
-              <line x1="46" y1="120" x2="620" y2="120" stroke="var(--border)"/>
-              <line x1="46" y1="160" x2="620" y2="160" stroke="var(--border)"/>
-              <line x1="46" y1="200" x2="620" y2="200" stroke="var(--border)"/>
-              <text x="38" y="44" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">80%</text>
-              <text x="38" y="84" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">60%</text>
-              <text x="38" y="124" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">40%</text>
-              <text x="38" y="164" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">20%</text>
-              <text x="38" y="204" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">0%</text>
-              <line x1="46" y1="145.6" x2="620" y2="145.6" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 5" opacity=".7"/>
-              <text x="52" y="159" fill="var(--muted)" font-size="12.5" font-weight="700" class="mono">promedio 2017–25: 27.2%</text>
-              <path d="M50,113.2 L110,143 L170,136.2 L230,128.8 L290,112.8 L350,101.6 L410,57.8 L470,67.4 L530,77.8 L590,125 L590,200 L50,200 Z" fill="var(--accent)" opacity=".08"/>
-              <path class="svg-line" d="M50,113.2 L110,143 L170,136.2 L230,128.8 L290,112.8 L350,101.6 L410,57.8 L470,67.4 L530,77.8 L590,125" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" style="--d: .05s;"/>
-              <circle cx="50" cy="113.2" r="3.5" fill="var(--accent)"/>
-              <circle cx="110" cy="143" r="3.5" fill="var(--accent)"/>
-              <circle cx="170" cy="136.2" r="3.5" fill="var(--accent)"/>
-              <circle cx="230" cy="128.8" r="3.5" fill="var(--accent)"/>
-              <circle cx="290" cy="112.8" r="3.5" fill="var(--accent)"/>
-              <circle cx="350" cy="101.6" r="3.5" fill="var(--accent)"/>
-              <circle cx="410" cy="57.8" r="4.5" fill="var(--accent)"/>
-              <circle cx="470" cy="67.4" r="3.5" fill="var(--accent)"/>
-              <circle cx="530" cy="77.8" r="3.5" fill="var(--accent)"/>
-              <circle cx="590" cy="125" r="4.5" fill="var(--accent)"/>
-              <text x="410" y="47" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="900" class="mono">71.1%</text>
-              <text x="586" y="116" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="900" class="mono">37.5%</text>
-              <text x="50" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Ene</text>
-              <text x="110" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Feb</text>
-              <text x="170" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Mar</text>
-              <text x="230" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Abr</text>
-              <text x="290" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">May</text>
-              <text x="350" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Jun</text>
-              <text x="410" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Jul</text>
-              <text x="470" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Ago</text>
-              <text x="530" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Sep</text>
-              <text x="590" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Oct</text>
-            </svg>
-          </div>
-          <div style="display: grid; gap: clamp(10px, 1.6vh, 16px);">
-            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
-              <div style="display: flex; align-items: baseline; gap: 10px;">
-                <div class="mono" style="font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 900; letter-spacing: -.04em; line-height: 1;">4.9</div>
-                <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-transform: uppercase;">mb/d · Hormuz</div>
-              </div>
-              <div style="font-size: .8rem; line-height: 1.4; color: var(--text-sec); margin-top: 4px;">Petróleo y productos en 2T2026, vs <b>21.6</b> en 4T2025: menos crudo y menos producto.</div>
-            </div>
-            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
-              <div style="display: flex; align-items: baseline; gap: 10px;">
-                <div class="mono" style="font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 900; letter-spacing: -.04em; line-height: 1;">97.5%</div>
-                <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-transform: uppercase;">refinerías EE.UU.</div>
-              </div>
-              <div style="font-size: .8rem; line-height: 1.4; color: var(--text-sec); margin-top: 4px;">Semana al 20 nov 2026. Sin holgura para producir más gasolina ni diésel.</div>
-            </div>
-            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
-              <div style="display: flex; align-items: baseline; gap: 10px;">
-                <div class="mono" style="font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 900; letter-spacing: -.04em; line-height: 1;">−6%</div>
-                <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-transform: uppercase;">diésel vs promedio</div>
-              </div>
-              <div style="font-size: .8rem; line-height: 1.4; color: var(--text-sec); margin-top: 4px;">Inventario de diésel 6% bajo el promedio de 5 años; la gasolina está 3% sobre. El diésel aprieta.</div>
-            </div>
-          </div>
-        </div>
-        <p class="footnote anim d2" style="margin-top: clamp(14px, 2vh, 20px);">Prima = gasolina regular spot del Golfo (EIA) × 42 ÷ WTI − 1, con promedios mensuales. Promedio 2026 ene–oct: 46.8% (media simple de las primas mensuales); 2017–2025: 27.2% (promedios anuales). Flujo por Hormuz: EIA, 2T2026 4.9 mb/d vs 4T2025 21.6. Utilización e inventarios: EIA, Weekly Petroleum Status Report, semana al 20 nov 2026. Cálculos propios.</p>
-      </div>
-    </section>
-
-    <!-- 16 · ¿Por qué la gasolina no baja en República Dominicana? -->
-    <section class="slide" id="slide-16" data-key="v" data-title="¿Por qué la gasolina no baja en República Dominicana?">
+    <!-- 11 · ¿Por qué la gasolina no baja en República Dominicana? -->
+    <section class="slide" id="slide-11" data-key="v" data-title="¿Por qué la gasolina no baja en República Dominicana?">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none;">¿Por qué la gasolina <span class="accent">no baja</span> en República Dominicana?</h2>
         <p class="sub anim d1" style="max-width: 86ch;">El precio se fija cada semana y está congelado: si el costo sube, el Estado cubre; si baja, la brecha se reduce. El barril llega tarde.</p>
@@ -5084,7 +4855,279 @@
             <div style="font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em; color: var(--accent-text);">RD$48,323M*</div>
           </div>
         </div>
-        <p class="footnote anim d2">MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 24). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.</p>
+        <p class="footnote anim d2">MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 26). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.</p>
+      </div>
+    </section>
+
+    <!-- 12 · Anatomía del galón -->
+    <section class="slide" id="slide-12" data-key="4" data-title="Anatomía del galón">
+      <div class="stage stage--data">
+        <h2 class="title anim">De cada RD$362.10, <span class="accent">RD$105.56 son impuestos</span>.</h2>
+        <p class="sub anim d1">Anatomía del galón de gasolina Premium; precios congelados hasta el 7 de enero de 2027.</p>
+        <div class="chart-wrap anim d1" style="max-width: 1060px;">
+          <svg viewBox="0 0 860 330" width="100%" height="auto" role="img" aria-label="De cada RD$362.10, **RD$105.56 son impuestos**.">
+            <line x1="64" y1="34.0" x2="834" y2="34.0" stroke="var(--border)" stroke-dasharray="3 6"/>
+            <text x="54" y="37.0" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">400</text>
+            <line x1="64" y1="151.0" x2="834" y2="151.0" stroke="var(--border)" stroke-dasharray="3 6"/>
+            <text x="54" y="154.0" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">200</text>
+            <line x1="64" y1="268.0" x2="834" y2="268.0" stroke="var(--border)" stroke-dasharray="3 6"/>
+            <text x="54" y="271.0" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">0</text>
+            <line x1="137.2" y1="144.7" x2="183.3" y2="144.7" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="233.4" y1="102.7" x2="279.6" y2="102.7" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="329.7" y1="83.0" x2="375.9" y2="83.0" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="425.9" y1="73.3" x2="472.1" y2="73.3" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="522.1" y1="56.9" x2="568.4" y2="56.9" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="618.4" y1="53.0" x2="664.6" y2="53.0" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+            <line x1="714.6" y1="56.2" x2="760.9" y2="56.2" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 4"/>
+            <rect class="svg-bar" style="--d: 0.05s;" x="87.1" y="144.7" width="50.1" height="123.3" rx="3" fill="var(--text)"/>
+            <text x="112.1" y="137.7" text-anchor="middle" fill="var(--text)" font-size="10.5" font-weight="900" class="mono">210.70</text>
+            <rect class="svg-bar" style="--d: 0.13s;" x="183.3" y="102.7" width="50.1" height="42.0" rx="3" fill="var(--muted)"/>
+            <text x="208.4" y="95.7" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="900" class="mono">+71.85</text>
+            <rect class="svg-bar" style="--d: 0.21s;" x="279.6" y="83.0" width="50.1" height="19.7" rx="3" fill="var(--muted)"/>
+            <text x="304.6" y="76.0" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="900" class="mono">+33.71</text>
+            <rect class="svg-bar" style="--d: 0.29s;" x="375.9" y="73.3" width="50.1" height="9.7" rx="3" fill="var(--muted)"/>
+            <text x="400.9" y="66.3" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="900" class="mono">+16.59</text>
+            <rect class="svg-bar" style="--d: 0.37s;" x="472.1" y="56.9" width="50.1" height="16.4" rx="3" fill="var(--muted)"/>
+            <text x="497.1" y="49.9" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="900" class="mono">+28.07</text>
+            <rect class="svg-bar" style="--d: 0.45s;" x="568.4" y="53.0" width="50.1" height="3.9" rx="3" fill="var(--muted)"/>
+            <text x="593.4" y="46.0" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="900" class="mono">+6.68</text>
+            <rect class="svg-bar" style="--d: 0.53s;" x="664.6" y="53.0" width="50.1" height="3.2" rx="3" fill="var(--accent)"/>
+            <text x="689.6" y="71.2" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="900" class="mono">−5.50</text>
+            <rect class="svg-bar" style="--d: 0.61s;" x="760.9" y="56.2" width="50.1" height="211.8" rx="3" fill="var(--accent)"/>
+            <text x="785.9" y="49.2" text-anchor="middle" fill="var(--accent)" font-size="10.5" font-weight="900" class="mono">362.10</text>
+            <text x="112.1" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Importación</text>
+            <text x="112.1" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">PPI</text>
+            <text x="208.4" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Ley 112-00</text>
+            <text x="208.4" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">impuesto</text>
+            <text x="304.6" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Ley 495-06</text>
+            <text x="304.6" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">ad valorem</text>
+            <text x="400.9" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Distribuidor</text>
+            <text x="400.9" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">margen</text>
+            <text x="497.1" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Detallista</text>
+            <text x="497.1" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">margen</text>
+            <text x="593.4" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Transporte</text>
+            <text x="593.4" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">comisión</text>
+            <text x="689.6" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Ajuste</text>
+            <text x="689.6" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">Res. 201-14</text>
+            <text x="785.9" y="304" text-anchor="middle" fill="var(--text-sec)" font-size="10" font-weight="700" class="mono">Precio final</text>
+            <text x="785.9" y="318" text-anchor="middle" fill="var(--muted)" font-size="10.5" class="mono">al público</text>
+            <line x1="64" y1="268.0" x2="834" y2="268.0" stroke="var(--text)" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <p class="footnote anim d2">MICM, aviso de precios 28 nov–4 dic 2026, vigente hasta el 7 de enero de 2027. El ajuste de −RD$5.50 aplica por Resolución 201-14. Impuestos = Ley 112-00 + Ley 495-06.</p>
+      </div>
+    </section>
+
+    <!-- 13 · El crudo en pesos -->
+    <section class="slide" id="slide-13" data-key="5" data-title="El crudo en pesos">
+      <div class="stage stage--data">
+        <h2 class="title anim">El crudo en pesos subió <span class="accent">75%</span>, no 49%.</h2>
+        <p class="sub anim d1">El barril sube en dólares; el dólar también sube. En pesos, se suman.</p>
+        <div class="hbars anim d1">
+          <div class="hbar">
+            <div class="hbar-label">Crudo en dólares<small>US$57.00 → US$84.91</small></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width: 61.25%; --d: 0.05s;"></div></div>
+            <div class="hbar-val">+49%</div>
+          </div>
+          <div class="hbar">
+            <div class="hbar-label">Dólar<small>RD$51.25 → RD$60.21</small></div>
+            <div class="hbar-track"><div class="hbar-fill" style="width: 21.25%; --d: 0.16999999999999998s;"></div></div>
+            <div class="hbar-val">+17%</div>
+          </div>
+          <div class="hbar">
+            <div class="hbar-label">Crudo en pesos<small>RD$2,921 → RD$5,113</small></div>
+            <div class="hbar-track"><div class="hbar-fill hbar-fill--accent loop-glow" style="width: 93.75%; --d: 0.29s; --delay: 1.6s;"></div></div>
+            <div class="hbar-val">+75%</div>
+          </div>
+        </div>
+        <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .88rem;">El barril subió 49% en dólares; el dólar, 17% frente al peso. Juntos explican el 75%.</p>
+        <p class="footnote anim d2">WTI: EIA, promedio anual 2019 y referencia 2026 (US$84.91 al 27 nov). Tipo de cambio: BCRD; 2019 promedio 51.25; semana 28 nov–4 dic 2026: 60.21.</p>
+      </div>
+    </section>
+
+    <!-- 14 · El país importa casi todo el combustible -->
+    <section class="slide" id="slide-14" data-key="6" data-title="El país importa casi todo el combustible">
+      <div class="stage stage--data">
+        <h2 class="title anim" style="max-width: none;">El país importa <span class="accent">casi todo</span> el combustible.</h2>
+        <p class="sub anim d1" style="max-width: 92ch;">Refidomsa refina ~21%. El resto —8 de cada 10 galones— llega ya refinado y se paga al precio internacional.</p>
+        <div class="anim d1" style="display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr); gap: clamp(28px, 4vw, 64px); align-items: center; width: 100%; margin-top: clamp(24px, 3.6vh, 40px);">
+          <div class="import-donut" role="img" aria-label="79% del combustible que consume el país es importado">
+            <svg viewBox="0 0 200 200" aria-hidden="true">
+              <circle class="import-donut__track" cx="100" cy="100" r="78" pathLength="100" />
+              <circle class="import-donut__arc" cx="100" cy="100" r="78" pathLength="100" />
+            </svg>
+            <div class="import-donut__center">
+              <div class="import-donut__num"><span data-countup data-to="79" data-dur="1500">79</span>%</div>
+              <div class="import-donut__label">importado</div>
+            </div>
+          </div>
+          <div style="display: grid; gap: clamp(16px, 2.4vh, 26px);">
+            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
+              <div class="kpi-label">Consumo nacional</div>
+              <div class="kpi-num"><span data-countup data-to="142.5" data-decimals="1" data-dur="1500">142.5</span><span class="unit">mil bpd</span></div>
+              <div class="kpi-sub">Rango oficial: 140–145 mil barriles por día.</div>
+            </div>
+            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
+              <div class="kpi-label">Refidomsa procesa</div>
+              <div class="kpi-num"><span data-countup data-to="30" data-dur="1500">30</span><span class="unit">mil bpd</span></div>
+              <div class="kpi-sub">21% del consumo. Capacidad instalada: 34 mil bpd.</div>
+            </div>
+            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
+              <div class="kpi-label" style="color: var(--accent-text);">Importado</div>
+              <div class="kpi-num" style="color: var(--accent);"><span data-countup data-to="112.5" data-decimals="1" data-dur="1500">112.5</span><span class="unit">mil bpd</span></div>
+              <div class="kpi-sub">79% del consumo · 8 de cada 10 galones.</div>
+            </div>
+          </div>
+        </div>
+        <p class="footnote anim d2" style="margin-top: clamp(16px, 2.4vh, 24px);">Consumo y refinación local: Refidomsa (Samuel Pereyra, 26 nov 2026). Consumo de referencia: 142.5 mil bpd (punto medio de 140–145 mil). Importado: 142.5 − 30 = 112.5 mil bpd (79%). Precios locales: MICM, semana 26 dic 2026–1 ene 2027.</p>
+      </div>
+    </section>
+
+    <!-- 15 · No compramos barriles; compramos galones -->
+    <section class="slide" id="slide-15" data-key="i" data-title="No compramos barriles; compramos galones">
+      <div class="stage stage--data">
+        <h2 class="title anim" style="max-width: none;">No compramos barriles. <span class="accent">Compramos galones.</span></h2>
+        <p class="sub anim d1" style="max-width: 80ch;">Ocho de cada diez galones llegan ya refinados. El barril es la materia prima; el surtidor vende el producto terminado.</p>
+        <div class="anim d1" style="display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.54fr) minmax(0, 0.54fr); gap: clamp(16px, 2.2vw, 30px); align-items: center; margin-top: 20px; width: 100%;">
+          <div style="position: relative;">
+            <div style="position: absolute; left: 20px; top: 42px; bottom: 42px; width: 2px; background: var(--border);"></div>
+            <div class="chain-progress" style="position: absolute; left: 20px; top: 42px; bottom: 42px; width: 2px; background: var(--accent);"></div>
+            <div class="chain-row" style="--i: 0; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;">
+              <div class="chain-badge mono" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;">01</div>
+              <div>
+                <div style="font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;">Crudo</div>
+                <div class="sub" style="margin-top: 1px; font-size: .8rem; max-width: none;">Materia prima; se compra por barril.</div>
+              </div>
+              <div class="mono chain-num" style="text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap;">US$<span data-countup data-to="86.69" data-decimals="2" data-dur="1500">86.69</span><span style="display: block; color: var(--muted); font-size: .75rem; font-weight: 600;">/bbl</span></div>
+            </div>
+            <div class="chain-row" style="--i: 1; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;">
+              <div class="chain-badge mono" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;">02</div>
+              <div>
+                <div style="font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;">Refinería exterior</div>
+                <div class="sub" style="margin-top: 1px; font-size: .8rem; max-width: none;">La mayor parte se refina fuera.</div>
+              </div>
+              <div class="mono chain-num" style="text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap; color: var(--accent-text);">+<span data-countup data-to="46.8" data-decimals="1" data-dur="1500">46.8</span>%<span style="display: block; color: var(--muted); font-size: .75rem; font-weight: 600;">prima 2026</span></div>
+            </div>
+            <div class="chain-row" style="--i: 2; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;">
+              <div class="chain-badge mono" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); position: relative; z-index: 1;">03</div>
+              <div>
+                <div style="font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;">Transporte</div>
+                <div class="sub" style="margin-top: 1px; font-size: .8rem; max-width: none;">Buque, flete e inventario.</div>
+              </div>
+              <div class="mono chain-num" style="text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap;">semanas<span style="display: block; color: var(--muted); font-size: .75rem; font-weight: 600;">de tránsito</span></div>
+            </div>
+            <div class="chain-row" style="--i: 3; display: grid; grid-template-columns: 42px 1fr auto; gap: 14px; align-items: center; padding: 10px 0; position: relative;">
+              <div class="chain-badge mono" style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 900; background: var(--bg); color: var(--accent-text); position: relative; z-index: 1;">04</div>
+              <div>
+                <div style="font-size: clamp(1rem, 1.2vw, 1.14rem); font-weight: 850; letter-spacing: -.02em;">Distribuidor → surtidor</div>
+                <div class="sub" style="margin-top: 1px; font-size: .8rem; max-width: none;">Surte al detallista; precio final congelado.</div>
+              </div>
+              <div class="mono chain-num" style="text-align: right; font-size: .8rem; font-weight: 800; white-space: nowrap; color: var(--accent-text);">RD$<span data-countup data-to="317.50" data-decimals="2" data-dur="1500">317.50</span><span style="display: block; color: var(--muted); font-size: .75rem; font-weight: 600;">/galón regular</span></div>
+            </div>
+          </div>
+          <div style="text-align: center; border-left: 1px solid var(--border); padding-left: clamp(18px, 2.2vw, 32px);">
+            <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted);">ORIGEN DEL GALÓN</div>
+            <div style="font-size: clamp(2.9rem, 4.4vw, 4rem); font-weight: 900; letter-spacing: -.07em; line-height: .9; margin-top: 8px;">8<span style="font-size: .42em; color: var(--muted); letter-spacing: -.02em;">/10</span></div>
+            <div style="font-size: .88rem; font-weight: 750; color: var(--text-sec); margin-top: 2px;">llegan ya refinados</div>
+            <div style="display: flex; height: 16px; border-radius: 999px; overflow: hidden; margin-top: 18px; background: var(--elevated);">
+              <div style="width: 79%; background: var(--accent);"></div>
+              <div style="width: 21%; background: var(--muted); opacity: .5;"></div>
+            </div>
+            <div class="mono" style="display: flex; justify-content: space-between; gap: 8px; margin-top: 7px; font-size: .75rem; color: var(--muted);">
+              <span><b style="color: var(--accent-text);">79%</b> importado</span>
+              <span><b style="color: var(--text-sec);">21%</b> local</span>
+            </div>
+            <div class="sub" style="font-size: .76rem; margin-top: 14px; text-align: left; max-width: none;">Consumo: <b>140–145 mil bpd</b>.<br />Refidomsa: <b>~30 mil bpd</b> (21%).</div>
+          </div>
+          <div style="text-align: center; border-left: 1px solid var(--border); padding-left: clamp(16px, 2vw, 28px);">
+            <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .07em; color: var(--accent-text);">GASOLINA IMPORTADA</div>
+            <div style="font-size: clamp(2.9rem, 4.4vw, 4rem); font-weight: 900; letter-spacing: -.06em; line-height: .95; margin-top: 8px; color: var(--accent-text);">+46.8%</div>
+            <div style="font-size: .88rem; font-weight: 750; color: var(--text-sec); margin-top: 2px;">prima sobre el WTI · spot Golfo EE.UU.</div>
+            <div style="display: grid; gap: 5px; margin-top: 16px; text-align: left;">
+              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: .75rem;"><span style="color: var(--muted);">Refinada importada</span><b class="mono" style="font-size: .75rem;">US$127.30</b></div>
+              <div style="height: 8px; border-radius: 999px; overflow: hidden; background: var(--elevated);"><div style="width: 100%; height: 100%; background: var(--accent);"></div></div>
+              <div style="display: flex; justify-content: space-between; gap: 8px; font-size: .75rem; margin-top: 2px;"><span style="color: var(--muted);">WTI</span><b class="mono" style="font-size: .75rem;">US$86.69</b></div>
+              <div style="height: 8px; border-radius: 999px; overflow: hidden; background: var(--elevated);"><div style="width: 68.1%; height: 100%; background: var(--muted); opacity: .6;"></div></div>
+            </div>
+            <div class="mono" style="font-size: .75rem; color: var(--muted); margin-top: 7px;">+US$40.61 por barril</div>
+          </div>
+        </div>
+        <p class="footnote anim d2">Gasolina refinada: spot regular del Golfo de EE.UU. × 42 galones/barril (EIA, ene–oct 2026). Es el producto que RD importa, no el costo de Refidomsa. Costo en pesos: 3.031 US$/gal × 60.21 = 182.50 RD$/gal (sin impuestos, márgenes ni subsidio). Surtidor regular: 317.50 RD$/gal (MICM, semana 26 dic 2026–1 ene 2027). Consumo y refinación local: Refidomsa/elDinero, 5 nov 2026.</p>
+      </div>
+    </section>
+
+    <!-- 16 · El crudo no explica todo. La prima de refino se disparó -->
+    <section class="slide" id="slide-16" data-key="e" data-title="El crudo no explica todo. La prima de refino se disparó">
+      <div class="stage stage--data">
+        <h2 class="title anim" style="max-width: none;">El crudo no explica todo. <span class="accent">La prima de refino se disparó.</span></h2>
+        <p class="sub anim d1" style="max-width: 94ch;">En 2026 la refinada promedió <b>47% más</b> que el WTI; en julio llegó a 71%. Pesan Hormuz y refinerías al límite: es margen, no impuesto.</p>
+        <div class="anim d1" style="display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: clamp(28px, 4vw, 56px); align-items: center; width: 100%; margin-top: clamp(18px, 2.8vh, 30px);">
+          <div>
+            <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted);">PRIMA DE LA GASOLINA REFINADA SOBRE EL WTI · 2026</div>
+            <svg viewBox="0 0 640 250" width="100%" height="auto" role="img" aria-label="Prima mensual de la gasolina refinada sobre el WTI en 2026: sube de 43.4% en enero a 71.1% en julio y baja a 37.5% en octubre; el promedio 2017-2025 fue 27.2%">
+              <line x1="46" y1="40" x2="620" y2="40" stroke="var(--border)"/>
+              <line x1="46" y1="80" x2="620" y2="80" stroke="var(--border)"/>
+              <line x1="46" y1="120" x2="620" y2="120" stroke="var(--border)"/>
+              <line x1="46" y1="160" x2="620" y2="160" stroke="var(--border)"/>
+              <line x1="46" y1="200" x2="620" y2="200" stroke="var(--border)"/>
+              <text x="38" y="44" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">80%</text>
+              <text x="38" y="84" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">60%</text>
+              <text x="38" y="124" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">40%</text>
+              <text x="38" y="164" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">20%</text>
+              <text x="38" y="204" text-anchor="end" fill="var(--muted)" font-size="12.5" class="mono">0%</text>
+              <line x1="46" y1="145.6" x2="620" y2="145.6" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="5 5" opacity=".7"/>
+              <text x="52" y="159" fill="var(--muted)" font-size="12.5" font-weight="700" class="mono">promedio 2017–25: 27.2%</text>
+              <path d="M50,113.2 L110,143 L170,136.2 L230,128.8 L290,112.8 L350,101.6 L410,57.8 L470,67.4 L530,77.8 L590,125 L590,200 L50,200 Z" fill="var(--accent)" opacity=".08"/>
+              <path class="svg-line" d="M50,113.2 L110,143 L170,136.2 L230,128.8 L290,112.8 L350,101.6 L410,57.8 L470,67.4 L530,77.8 L590,125" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" style="--d: .05s;"/>
+              <circle cx="50" cy="113.2" r="3.5" fill="var(--accent)"/>
+              <circle cx="110" cy="143" r="3.5" fill="var(--accent)"/>
+              <circle cx="170" cy="136.2" r="3.5" fill="var(--accent)"/>
+              <circle cx="230" cy="128.8" r="3.5" fill="var(--accent)"/>
+              <circle cx="290" cy="112.8" r="3.5" fill="var(--accent)"/>
+              <circle cx="350" cy="101.6" r="3.5" fill="var(--accent)"/>
+              <circle cx="410" cy="57.8" r="4.5" fill="var(--accent)"/>
+              <circle cx="470" cy="67.4" r="3.5" fill="var(--accent)"/>
+              <circle cx="530" cy="77.8" r="3.5" fill="var(--accent)"/>
+              <circle cx="590" cy="125" r="4.5" fill="var(--accent)"/>
+              <text x="410" y="47" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="900" class="mono">71.1%</text>
+              <text x="586" y="116" text-anchor="middle" fill="var(--accent)" font-size="12.5" font-weight="900" class="mono">37.5%</text>
+              <text x="50" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Ene</text>
+              <text x="110" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Feb</text>
+              <text x="170" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Mar</text>
+              <text x="230" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Abr</text>
+              <text x="290" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">May</text>
+              <text x="350" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Jun</text>
+              <text x="410" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Jul</text>
+              <text x="470" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Ago</text>
+              <text x="530" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Sep</text>
+              <text x="590" y="226" text-anchor="middle" fill="var(--muted)" font-size="12.5" class="mono">Oct</text>
+            </svg>
+          </div>
+          <div style="display: grid; gap: clamp(10px, 1.6vh, 16px);">
+            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
+              <div style="display: flex; align-items: baseline; gap: 10px;">
+                <div class="mono" style="font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 900; letter-spacing: -.04em; line-height: 1;">4.9</div>
+                <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-transform: uppercase;">mb/d · Hormuz</div>
+              </div>
+              <div style="font-size: .8rem; line-height: 1.4; color: var(--text-sec); margin-top: 4px;">Petróleo y productos en 2T2026, vs <b>21.6</b> en 4T2025: menos crudo y menos producto.</div>
+            </div>
+            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
+              <div style="display: flex; align-items: baseline; gap: 10px;">
+                <div class="mono" style="font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 900; letter-spacing: -.04em; line-height: 1;">97.5%</div>
+                <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-transform: uppercase;">refinerías EE.UU.</div>
+              </div>
+              <div style="font-size: .8rem; line-height: 1.4; color: var(--text-sec); margin-top: 4px;">Semana al 20 nov 2026. Sin holgura para producir más gasolina ni diésel.</div>
+            </div>
+            <div style="border-top: 1px solid var(--border); padding-top: 10px;">
+              <div style="display: flex; align-items: baseline; gap: 10px;">
+                <div class="mono" style="font-size: clamp(1.7rem, 2.4vw, 2.1rem); font-weight: 900; letter-spacing: -.04em; line-height: 1;">−6%</div>
+                <div class="mono" style="font-size: .75rem; font-weight: 800; letter-spacing: .08em; color: var(--muted); text-transform: uppercase;">diésel vs promedio</div>
+              </div>
+              <div style="font-size: .8rem; line-height: 1.4; color: var(--text-sec); margin-top: 4px;">Inventario de diésel 6% bajo el promedio de 5 años; la gasolina está 3% sobre. El diésel aprieta.</div>
+            </div>
+          </div>
+        </div>
+        <p class="footnote anim d2" style="margin-top: clamp(14px, 2vh, 20px);">Prima = gasolina regular spot del Golfo (EIA) × 42 ÷ WTI − 1, con promedios mensuales. Promedio 2026 ene–oct: 46.8% (media simple de las primas mensuales); 2017–2025: 27.2% (promedios anuales). Flujo por Hormuz: EIA, 2T2026 4.9 mb/d vs 4T2025 21.6. Utilización e inventarios: EIA, Weekly Petroleum Status Report, semana al 20 nov 2026. Cálculos propios.</p>
       </div>
     </section>
 
@@ -6089,7 +6132,7 @@
       <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">Atajos del deck (35 láminas)</h3>
       <div class="s-row"><span>Navegar</span><span><kbd>→</kbd> / <kbd>←</kbd></span></div>
       <div class="s-row"><span>Láminas 1 – 7</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>~</kbd> <kbd>¿</kbd> <kbd>¬</kbd> <kbd>§</kbd> <kbd>j</kbd></span></div>
-      <div class="s-row"><span>Láminas 8 – 16</span><span><kbd>%</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>i</kbd> <kbd>e</kbd> <kbd>v</kbd></span></div>
+      <div class="s-row"><span>Láminas 8 – 16</span><span><kbd>%</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>v</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>i</kbd> <kbd>e</kbd></span></div>
       <div class="s-row"><span>Láminas 17 – 22</span><span><kbd>s</kbd> <kbd>h</kbd> <kbd>g</kbd> <kbd>w</kbd> <kbd>c</kbd> <kbd>p</kbd></span></div>
       <div class="s-row"><span>Láminas 23 – 32</span><span><kbd>r</kbd> <kbd>l</kbd> <kbd>x</kbd> <kbd>n</kbd> <kbd>d</kbd> <kbd>3</kbd> <kbd>o</kbd> <kbd>k</kbd> <kbd>y</kbd> <kbd>z</kbd></span></div>
       <div class="s-row"><span>Láminas 33 – 35</span><span><kbd>0</kbd> <kbd>-</kbd> <kbd>=</kbd></span></div>
@@ -6567,10 +6610,18 @@
         const monthLabel = state.monthsLower[i] || '';
         const mom = i > 0 ? monthPct(value, prev) : '—';
         const ytd = monthPct(value, first);
+        const pctValue = i > 0 && prev ? (value / prev - 1) * 100 : null;
+        const direction = pctValue === null
+          ? 'is-base'
+          : (Math.abs(pctValue) < 0.05 ? 'is-flat' : (pctValue > 0 ? 'is-up' : 'is-down'));
         const numEl = card.querySelector('[data-tour-value]');
         const subEl = card.querySelector('[data-tour-sub]');
         if (numEl) numEl.textContent = Number(value).toFixed(digits);
         if (subEl) subEl.textContent = `${monthLabel} · ${mom} mes · ${ytd} año`;
+        card.classList.remove('is-base', 'is-up', 'is-down', 'is-flat', 'is-tick');
+        card.classList.add(direction);
+        void card.offsetWidth;
+        card.classList.add('is-tick');
       });
       state.monthEls.forEach((el, mi) => el.classList.toggle('is-current', mi === i));
     }
@@ -6688,9 +6739,6 @@
       startSyncTour(slides[current]);
       startCircleTour(slides[current]);
       startMonthTour(slides[current]);
-      try {
-        history.replaceState(null, '', `#slide-${current + 1}`);
-      } catch (err) { /* file:// o navegador sin historial */ }
     }
 
     function goTo(idx, { scroll = true } = {}) {
@@ -6862,12 +6910,13 @@
     wrapWideTables();
     if (mobileReader.addEventListener) mobileReader.addEventListener('change', wrapWideTables);
 
-    // Estado inicial limpio: si alguna lámina quedó con `active` en el HTML,
-    // se apaga antes de abrir. Un hash `#slide-N` abre esa lámina; el resto,
-    // la portada. Así el archivo de fuentes puede enlazar una cifra concreta.
+    // Estado inicial limpio: al recargar o abrir el archivo, la presentación
+    // siempre vuelve a la portada (lámina 01), sin restaurar el hash previo.
     slides.forEach((s) => s.classList.remove('active'));
-    const hashSlide = /^#slide-(\d+)$/.exec(window.location.hash);
-    goTo(hashSlide ? Math.min(slides.length - 1, Math.max(0, Number(hashSlide[1]) - 1)) : 0);
+    try {
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (err) { /* file:// o navegador sin historial */ }
+    goTo(0);
   </script>
 </body>
 </html>

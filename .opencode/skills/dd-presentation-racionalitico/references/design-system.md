@@ -1177,8 +1177,13 @@ La apertura de «El precio» compara cuatro series con unidades distintas —WTI
   `startMonthTour()` mueve el cursor `.idx-cursor` y los cuatro puntos
   `.idx-tour-dot`, actualiza las cuatro tarjetas (`[data-tour-value]`,
   `[data-tour-sub]`) y marca la etiqueta `.idx-month.is-current`. Cada mes
-  permanece 3.5 s (42.5 s por ciclo); `A` pausa y reanuda conservando el mes,
-  y `prefers-reduced-motion` deja diciembre sin mover el cursor.
+  permanece 3.5 s (42.5 s por ciclo). Al cambiar de mes, cada tarjeta recibe
+  `is-up`, `is-down`, `is-flat` o `is-base` y `is-tick`: la cifra se pinta con
+  `--tour-up` (rojo), `--tour-down` (verde), `--tour-flat` (ámbar) o el tono
+  base, y hace un pulso breve (`monthTick` / `monthSubTick`, 1.15 s) para
+  señalar el cambio mientras el presentador habla. `A` pausa y reanuda
+  conservando el mes; `prefers-reduced-motion` deja diciembre sin mover el
+  cursor y sin animación.
 - **Pie de una línea:** declara diciembre parcial, fuentes, base enero = 100 y
   que los precios RD son el precio oficial de cierre de mes, no promedios.
 
@@ -2072,13 +2077,13 @@ escritorio queda intacta; el modo lectura vive en un bloque `@media
 ```bash
 # Overflow y capturas con Chromium (mínimo 500 px de ancho en headless)
 chromium --headless=new --window-size=500,844 \
-  --screenshot=/tmp/deck.png "file://…/deck.html#slide-18"
+  --screenshot=/tmp/deck.png "file://…/deck.html"
 ```
 
 - [ ] `document.documentElement.scrollWidth` ≤ ancho del viewport.
 - [ ] Portada, tesis, método, verdad, noir, tabla, gráfico, regional y cierre
       revisadas a 500×844.
-- [ ] Hash `#slide-N` abre la lámina correcta y actualiza el contador.
+- [ ] Recargar la página siempre abre la lámina 01 (sin restaurar el hash previo).
 - [ ] Swipe avanza y retrocede; no dispara al hacer pan en tabla o gráfico.
 - [ ] Claro y oscuro sin solapamientos.
 - [ ] 390×844 y 360×800 validados por emulación o dispositivo; Chromium

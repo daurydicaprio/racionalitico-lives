@@ -5,7 +5,7 @@
 
 - **Deck:** 002
 - **Estado:** En revisión
-- **Versión:** 0.13.0
+- **Versión:** 0.14.0
 - **Emisión:** Emisión planeada 2026-12-28
 
 | Fecha | Tipo | Versión | Detalle | Láminas |
@@ -21,6 +21,7 @@
 | 2026-12-29 | correction | 0.11.0 | Nueva apertura con gráfico indexado de cuatro líneas (WTI, gasolina EE.UU., RD regular y Premium) ene–dic 2026, con diciembre parcial y cursor mensual pausable. Se simplifica la tabla anual y se añade lámina de cinco combustibles congelados, comparación provisional con el Metro (85–92%) y base combinada observado+anunciado (~RD$170,000M; ratios 51.1%/94.0%/229.9%). Chile pasa a ~US$803M observado+anunciado, con proyección ~US$830M. Se actualizan fuentes, datos y referencias. | 8, 15, 19, 20, 21, 22, 23, 24, 25 |
 | 2026-12-29 | correction | 0.12.0 | Amplía a 33 láminas con cinco gráficos: crudo real por mandato (2004–2026), precios internacionales de gasolina 95 frente al promedio mundial, serie histórica del subsidio eléctrico 2020–2026, subsidio como % del PIB y del déficit, y crecimiento RD–Chile 2026. Actualiza la cronología de choques con la guerra arancelaria y EE.UU.–Irán. Suma fuentes de GPP, FRED-IPC, BCRD, BCCh, El Nacional/Digepres y cronología arancelaria; total 47 fuentes. | 14, 17, 18, 20, 22, 25, 27, 28, 29 |
 | 2026-12-29 | correction | 0.13.0 | Lámina 08: la animación pasa a un recorrido lento mes a mes (3.5 s por mes) que mueve cursor y puntos y actualiza las cuatro tarjetas con nivel, variación del mes y acumulada. Se añaden dos láminas: 09, tabla mensual 2026 con el precio del crudo WTI destacado (precio, variación e índice); y 10, tabla breve de cuatro indicadores con precio de diciembre, cambio del mes y cambio desde enero. Total: 35 láminas. | 8, 9, 10 |
+| 2026-12-29 | correction | 0.14.0 | Lámina 08: cada mes pinta la cifra de las cuatro tarjetas según su dirección (sube en rojo, baja en verde, congelado en ámbar) y dispara un pulso breve para acompañar la explicación en vivo. Se mueve «¿Por qué la gasolina no baja en República Dominicana?» de la posición 16 a la 11, justo después de la tabla breve (10), y se renumeran las antiguas 11–15 como 12–16. La recarga de la página siempre abre la lámina 01. | 8, 11 |
 
 ## Convención de versiones
 

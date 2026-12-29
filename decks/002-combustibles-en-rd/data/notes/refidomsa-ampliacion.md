@@ -1,8 +1,8 @@
-# Notas — Refidomsa: capacidad y consumo (lámina 13)
+# Notas — Refidomsa: capacidad y consumo (lámina 14)
 
 > La comparación de costo y tiempo de ampliación de Refidomsa (inversión,
 > refinería nueva, años de subsidio) se retiró del deck en diciembre de 2026.
-> Este archivo conserva solo lo que respalda la lámina 13.
+> Este archivo conserva solo lo que respalda la lámina 14.
 
 ## Capacidad y consumo
 
