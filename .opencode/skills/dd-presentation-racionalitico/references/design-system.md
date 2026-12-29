@@ -1149,6 +1149,71 @@ el footnote y la metodología se remite a `FUENTES.md`. A 1920×1080 la tabla
 conserva 0.9rem y padding de 6 px, suficiente para que el titular no invada el
 topbar.
 
+### 5.46 Gráfico indexado de cuatro series y cursor mensual (deck 002, lámina 08)
+
+La apertura de «El precio» compara cuatro series con unidades distintas —WTI
+(US$/barril), gasolina regular de EE.UU. (US$/galón), regular RD y Premium RD
+(RD$/galón)— sin ejes duales.
+
+- **Una sola escala:** índice enero 2026 = 100; eje y 90–180 con guías
+  punteadas y etiquetas mono de 13 unidades en un `viewBox` de 1120 px (≥12 px
+  efectivos a 1366).
+- **Cuatro series, tres tonos:** WTI en `--accent` sólido; gasolina EE.UU. en
+  `--muted` sólido; regular RD en `--text` sólido; Premium RD en `--text` con
+  `stroke-dasharray="2 5"`. La leyenda va dentro del SVG y cada serie termina
+  en un marcador hueco.
+- **Diciembre parcial:** los valores de diciembre se marcan con círculo hueco,
+  la etiqueta `DIC*` en negrita y un asterisco en el título/pie que declara el
+  corte (WTI al 22 dic; gasolina EE.UU. al 21 dic). No se dibuja el mes parcial
+  como si fuera observación completa.
+- **Tarjetas de nivel:** arriba, `.kpi-strip--plain` con cuatro tarjetas; cada
+  una muestra nivel de cierre, cambio desde enero y pico cuando aplica. La
+  tarjeta de WTI lleva `kpi--accent`; las demás no compiten con el acento.
+- **Un solo bucle:** `animateMotion` sobre un `<g class="idx-cursor">` con
+  `begin="indefinite"`, `repeatCount="indefinite"`, `dur="16s"` y un `path`
+  horizontal de ida y vuelta; `restartMotion()` lo arranca al activar la
+  lámina. `A` pausa y reanuda los SVG (`svg.pauseAnimations()` /
+  `unpauseAnimations()`). El cursor se oculta con una regla acotada
+  `@media (prefers-reduced-motion: reduce) { .idx-chart .idx-cursor { display:none } }`
+  dentro del HTML crudo de la lámina.
+- **Pie de una línea:** declara diciembre parcial, fuentes, base enero = 100 y
+  que los precios RD son el precio oficial de cierre de mes, no promedios.
+
+### 5.47 Flujo anual frente a costo acumulado: Metro (deck 002, lámina 22)
+
+La comparación «un año de subsidio ≈ 85–92% del Metro» es una lámina `raw`
+con dos barras HTML y una tabla `.ed-table`.
+
+- **Barras de pista:** la pista gris es el costo estimado del Metro
+  (RD$200,061M total; RD$185,217M sin la ampliación de L1) y el relleno rojo es
+  el subsidio combinado observado+anunciado (RD$169,824.5M): 84.9% y 91.7%.
+  Los porcentajes van al extremo derecho, no dentro del relleno.
+- **Tabla al lado:** Tramo / Nominal (RD$M) / Pesos 2026 (RD$M), con subtotal
+  de cuatro líneas, ampliación L1 y total (`row-hi`). El pie de tabla recuerda
+  que es una estimación provisional, no una liquidación auditada.
+- **Caveats obligatorios en la lámina:** el subsidio es de un solo año; el
+  costo del Metro se acumuló durante varios años; la estimación en pesos de
+  2026 usa factores IPC aproximados (BCRD, nov 2026); excluye teleféricos y
+  otras extensiones en construcción; los nominales por línea provienen de
+  fuentes que no concilian entre sí (Hacienda, OPRET, prensa).
+- No se presenta como causalidad ni como «lo que se pudo construir con el
+  subsidio»: es una comparación de orden de magnitud con horizontes distintos.
+
+### 5.48 Fuentes densas: `compact` + `tight` (≥40 fuentes)
+
+Cuando la lista de fuentes supera ~40 entradas, la lámina `sources` usa
+`copy.compact: true`, `copy.tight: true` y `copy.cols: 6`.
+
+- `compact` mantiene la letra en **12 px** y reduce separación; `tight` baja el
+  interlineado a 1.1, el gap vertical a 2 px, el gap horizontal a 10 px y el
+  margen superior a 2 px. Nunca reduce la fuente por debajo de 12 px.
+- `tight` reparte las fuentes en **columnas CSS balanceadas por altura**
+  (`column-count`, `break-inside: avoid`) en vez de columnas secuenciales; así
+  una columna con títulos largos (DIPRES, BCN) no estira toda la lámina.
+- QA obligatorio a 1366×768: la lista debe quedar dentro del margen seguro
+  entre topbar y dots; si no cabe, se acorta el título de la fuente o se
+  reduce el número de fuentes redundantes, no la letra.
+
 ## 6. Recetas de gráficos
 
 ### 6.1 Regla de oro de escala

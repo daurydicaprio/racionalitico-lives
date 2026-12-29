@@ -1,0 +1,8 @@
+tramo,nominal_rd_m,pesos_2026_rd_m,factor_2026,fuente,nota
+Línea 1,25130,51778,2.0604,CDN; OPRET; prensa,Costo reportado de la línea completa; nominal redondeado
+Línea 2A,34619,57727,1.6675,CDN; OPRET; prensa,Costo reportado de la línea; nominal redondeado
+Línea 2B,21788,31446,1.4433,CDN; OPRET; prensa,Costo reportado; nominal redondeado
+Línea 2C,43404,44266,1.0199,LISTIN-HACIENDA-2026,Costo total citado por Listín/Hacienda; nominal redondeado
+Subtotal 4 líneas,124941,185217,,Cálculo propio,"Suma de L1, L2A, L2B y L2C"
+Ampliación L1,13925,14844,1.066,OPRET-METRO-2294; prensa,Cifra nominal reportada; OPRET declara ~US$260M; diferencia documentada
+Total,138866,200061,,Cálculo propio,Suma de 4 líneas + ampliación L1; excluye teleféricos y otras extensiones en construcción

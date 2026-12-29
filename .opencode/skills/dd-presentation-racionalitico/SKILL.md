@@ -453,7 +453,10 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     perímetro; el copy contrasta sin afirmar causalidad y deja la conclusión al
     espectador. `sync` no compite con bucles ni con `trace`/`tour` en la misma
     lámina, y todo su texto SVG debe medir ≥12 px efectivos con
-    `legibility:audit --include-svg`.
+    `legibility:audit --include-svg`. Si solo se compara la **evolución
+    relativa** de tres o cuatro series con unidades distintas, se indexan a una
+    base común (p. ej. enero 2026 = 100) en un solo eje, con la base declarada
+    en el gráfico y en el pie; el nivel absoluto va en tarjetas o etiquetas.
 43. **La misma ponderación y el mismo corte en ambos lados de una comparación.**
     No mezcles promedio diario de una serie con promedio simple mensual de otra,
     ni año parcial con año completo, ni una base posterior al choque. Si el año
@@ -462,6 +465,9 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     conserva el valor alternativo con su método. Lo reportado por un ejecutor no
     es una liquidación auditada: etiqueta «costo reportado» y cita aparte el
     registro oficial. Un total de causas no se atribuye a una sola subcategoría.
+    Un flujo de un solo año frente al costo acumulado de una obra de varios
+    años exige declarar ambos horizontes en la lámina y tratar la cifra
+    acumulada como estimación provisional, no como equivalencia de construcción.
 
 ### 3.1 Esqueleto obligatorio de todo deck
 

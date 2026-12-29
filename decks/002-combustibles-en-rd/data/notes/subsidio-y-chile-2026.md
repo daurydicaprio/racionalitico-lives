@@ -1,4 +1,4 @@
-# Notas — subsidio 2026, costo de oportunidad y Chile (láminas 20–25)
+# Notas — subsidio 2026, costo de oportunidad y Chile (láminas 19–25)
 
 Resumen metodológico de las láminas nuevas o reestructuradas. Las fórmulas
 completas están en `notas-serie-anual.md`.
@@ -16,35 +16,41 @@ completas están en `notas-serie-anual.md`.
   suma `48,323*`.
 - **Proyección de cierre:** ~RD$50,000M, atribuida a datos del MICM/Hacienda
   por Acento (19 nov 2026). Es una proyección de prensa, no ejecución oficial.
+  No es la base principal de la lámina 21 ni de la lámina 19.
 
-## 2. Cuenta combinada
+## 2. Cuenta combinada (lámina 21)
 
 | Partida | Monto (RD$M) | Tipo | Corte |
 |---|---:|---|---|
 | Electricidad (transferencias a EDE) | 121,501.5 | cierre estimado | 7 dic 2026 |
-| Combustibles | ~50,000 | proyección de cierre | 19 nov 2026 |
-| **Total** | **171,501.5** | mezcla de corte y fuente | — |
+| Combustibles | 48,323 | observado+anunciado | 18–24 dic 2026 |
+| **Total base** | **169,824.5** | mezcla de corte y fuente | — |
 
 - Electricidad: presupuesto inicial RD$92,475.8M (Ley 99-25), cierre estimado
   RD$121,501.5M (Digepres vía Diario Libre, 7 dic 2026); incremento RD$29,025.7M
   (+31.4%).
-- Participación: electricidad 70.8%; combustibles 29.2%.
-- No es una sola ejecución contable. El título redondea a RD$171,500M.
+- Participación base: electricidad `71.5%`; combustibles `28.5%`.
+- Escenario con proyección de combustibles (~RD$50,000M): total `171,501.5`
+  (electricidad `70.8%`; combustibles `29.2%`). Se muestra solo como nota.
+- No es una sola ejecución contable. El título redondea a RD$170,000 millones.
 
-## 3. Costo de oportunidad
+## 3. Costo de oportunidad (lámina 23)
 
 Denominadores: presupuestos aprobados 2026 (Ley 99-25), PGE 2027, Tabla 40.
+Numerador base: subsidio combinado observado+anunciado 169,824.5.
 
 | Rubro | Presupuesto aprobado 2026 (RD$M) | Subsidio combinado ÷ rubro |
 |---|---:|---:|
-| Educación (MINERD) | 332,030.6 | 51.7% |
-| Salud | 180,686.7 | 94.9% |
-| Obras Públicas (MOPC) | 73,881.7 | 232.1% (2.32×) |
+| Educación (MINERD) | 332,030.6 | 51.1% |
+| Salud | 180,686.7 | 94.0% |
+| Obras Públicas (MOPC) | 73,881.7 | 229.9% (2.30×) |
 
 - Son presupuestos aprobados, no ejecutados. El numerador mezcla cierre
-  estimado y proyección.
+  estimado (electricidad) y observado+anunciado (combustibles).
+- Con la proyección de combustibles (~RD$50,000M), el total sería 171,501.5 y
+  los ratios 51.7% / 94.9% / 232.1%; se documenta como escenario, no como base.
 
-## 4. Chile: instrumento y costo fiscal
+## 4. Chile: instrumento y costo fiscal (lámina 24)
 
 - **MEPCO (Ley 20.765):** componente variable del impuesto específico a
   gasolinas, diésel, GLP y GNC; banda de ±5% respecto de paridad; ajuste
@@ -58,17 +64,48 @@ Denominadores: presupuestos aprobados 2026 (Ley 99-25), PGE 2027, Tabla 40.
   `−278,827` en 2026; `−523,411` en 2027; `−18,349` en 2028.
 - Conversión con CLP$1,029.39/US$ (CNE, 24 dic 2026): ~US$797M en total;
   ~US$271M en 2026; ~US$508M en 2027; ~US$18M en 2028.
-- RD: ~RD$50,000M ÷ 60.21 = ~US$830M (solo combustibles, 2026, proyección).
+- RD: observado+anunciado `48,323 ÷ 60.21 = ~US$803M` (solo combustibles,
+  2026). Con proyección de cierre: `50,000 ÷ 60.21 = ~US$830M`.
 - La comparación es de instrumento y orden de magnitud. Chile también
   intervino; no se afirma que su mecanismo cause su evolución macroeconómica.
 
-## 5. Balance de plazo (lámina 25)
+## 5. Comparación con el Metro (lámina 22)
+
+Estimación provisional en pesos de 2026; no es una liquidación auditada.
+
+| Tramo | Nominal (RD$M) | Pesos 2026 (RD$M) |
+|---|---:|---:|
+| Línea 1 | 25,130 | 51,778 |
+| Línea 2A | 34,619 | 57,727 |
+| Línea 2B | 21,788 | 31,446 |
+| Línea 2C | 43,404 | 44,266 |
+| Subtotal 4 líneas | 124,941 | 185,217 |
+| Ampliación L1 | 13,925 | 14,844 |
+| **Total** | **138,866** | **200,061** |
+
+- Ratios con el subsidio combinado base: `169,824.5 ÷ 200,061 = 84.9%`;
+  `÷ 185,217 = 91.7%` (rango de lámina: 85–92%). Con la proyección de
+  combustibles (171,501.5): 85.7% y 92.6%.
+- El subsidio cubre **un solo año** (2026); el costo del Metro se acumuló
+  durante varios años. La comparación es de orden de magnitud.
+- La estimación usa factores aproximados de actualización por IPC a noviembre
+  de 2026 (BCRD: índice 142.74; +0.49% mensual; +4.91% interanual) aplicados a
+  nominales redondeados reportados. Excluye teleféricos y otras extensiones en
+  construcción.
+- Advertencias de fuente: CDN reporta L1 US$762M, L2A US$813M y L2B US$469M;
+  OPRET citó un total 2005–2018 de US$1,795.25M; la L2C aparece en
+  RD$43,403.6M (Listín/Hacienda); la ampliación de L1 se reportó en ~US$260M
+  por OPRET, frente al nominal de RD$13,925M usado en la tabla. Las cifras no
+  se presentan como una liquidación única oficial.
+
+## 6. Balance de plazo (lámina 25)
 
 - Crecimiento RD +5.1% interanual en noviembre de 2026 (BCRD); no es promedio
   anual.
 - Déficit 4.2% del PIB (Ley 99-26; RD$365,968.3M); 81.3% del gasto adicional
-  fueron subsidios.
+  fueron subsidios (≈RD$44,000M de RD$54,100M).
 - Deuda SPNF 46.5% del PIB al 30 nov 2026 (US$67,430.12M; DGCP, preliminar).
 - Lectura: alivio de corto plazo con costo fiscal y de oportunidad; el
   resultado neto depende del petróleo, la ejecución y las decisiones fiscales
-  de 2027.
+  de 2027. El subsidio combinado base (~RD$170,000M) equivale a ~51% del
+  presupuesto aprobado de Educación.

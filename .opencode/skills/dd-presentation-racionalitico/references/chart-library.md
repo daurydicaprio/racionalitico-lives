@@ -96,6 +96,7 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
 | Línea simple | `line` | `series` objeto o array, `pulse` | 4+ puntos; resalta el último; `pulse` añade el anillo del corte. |
 | Dos paneles sincronizados | `sync` | `labels`, `panels[2]` (`type`, `values`, `label`, `shortLabel`, `min`, `max`, `ticks`), `focus`, `stepMs` | Dos unidades distintas, mismo eje de años; barras arriba y línea abajo; recorrido único 2000→2025, `A` pausa; estado estático en `focus`. |
 | Línea multi-serie | `line` | `series[]`, `tone`, `dashed`, `endLabels` | Máximo 3 series; etiquetas al final. |
+| Línea multi-serie indexada | `raw` (SVG) | series[], base, partialLast, cursor | 4 series con unidades distintas en un solo eje (enero = 100); leyenda y extremos rotulados; diciembre parcial con círculo hueco y asterisco; cursor mensual SMIL opcional (único bucle; `A` pausa; oculto en movimiento reducido). |
 | Línea con umbral | `line` | `threshold` | Línea punteada roja; rótulo a la derecha. |
 | Línea con umbrales | `line` | `thresholds[].value`, `label` | Dos o tres umbrales; el rótulo va sobre el extremo izquierdo. |
 | Línea con extremos rotulados | `line` | `edgeLabels`, `startCaption`, `endCaption` | Solo los extremos en tamaño titular; el resto de los puntos se calla. |
@@ -196,7 +197,15 @@ arquetipo, verifica estas reglas.
 - **Dos unidades, dos paneles.** Si dos series tienen unidades o escalas
   distintas (crecimiento real % y deuda % del PIB), no comparten eje dual: usa
   `sync` con dos paneles apilados, escalas propias y el mismo eje de años. La
-  banda vertical marca el mismo año en ambos sin sugerir causalidad.
+  banda vertical marca el mismo año en ambos sin sugerir causalidad. Si lo que se
+  compara es la **evolución relativa** de tres o cuatro series, se indexan a una
+  base común (p. ej. enero 2026 = 100) en un solo eje y se declara la base; el
+  nivel absoluto va en tarjetas o etiquetas, no en un segundo eje.
+- **Flujo anual vs. stock acumulado.** Un gasto de un año no se compara con el
+  costo acumulado de una obra de varios años sin decirlo en la lámina y en el
+  pie. Si se hace, se etiqueta el horizonte («un solo año»), se declara que la
+  cifra acumulada es una estimación provisional y se evitan verbos de causalidad
+  o de «lo que se pudo construir».
 
 ### Magnitud, área y conteo
 
@@ -228,20 +237,26 @@ arquetipo, verifica estas reglas.
   clientes facturados (`3,033,945`), el título dice “3.03 millones de clientes
   facturados”, no “3.3 millones”.
 - **Un total para todo el deck.** Si el subsidio combinado es
-  `~RD$121B + ~RD$50B ≈ RD$171B`, se presenta como `~RD$170B` en todas las
-  láminas y el footnote muestra la suma. No conviven `160–170B`, `165B` y
-  `170B`.
+  `~RD$121.5B + ~RD$48.3B ≈ RD$169.8B`, se presenta como `~RD$170B` en todas
+  las láminas y el footnote muestra la suma. No conviven `160–170B`, `165B` y
+  `170B`. Si existe una proyección de cierre (`~RD$50B`), va como escenario
+  separado en notas y pies, no como base silenciosa.
 - **La suma se ve.** En un ledger o una comparación, las partes deben sumar el
   total declarado (o el footnote debe explicar el redondeo).
 
 ### Proyecciones y series
 
 - **Sólido = observado; punteado = proyectado.** La leyenda va visible, no solo
-  en un asterisco. El número proyectado se etiqueta como tal.
+  en un asterisco. El número proyectado se etiqueta como tal. En gráficos de
+  varias series, un trazo discontinuo puede distinguir una cuarta serie si la
+  leyenda lo declara explícitamente; el corte parcial o proyectado se marca
+  entonces con **marcador hueco + asterisco** y se explica en el pie.
 - **No mezclar ejecución parcial con cierre anual.** `RD$98,132.8 MM` al 23 de
   octubre no es el total del año; el cierre es `~RD$121B`.
 - **Períodos comparables.** No se compara un año completo con ocho meses sin
-  decirlo; se anualiza o se marca el corte.
+  decirlo; se anualiza o se marca el corte. Un mes parcial (diciembre al 22) se
+  rotula `DIC*` y se dibuja con marcador hueco; no se mezcla con meses completos
+  sin aviso.
 
 ### Unidades
 
@@ -291,6 +306,9 @@ arquetipo; el renderer lo produce con los tokens de la marca.
 - [ ] El título usa el mismo denominador y la misma base que la tasa.
 - [ ] Las partes suman el total declarado o el footnote explica el redondeo.
 - [ ] Proyección con leyenda sólido/punteado, no solo asterisco.
+- [ ] Series de distinta unidad indexadas a una base común (o en paneles separados), sin eje dual; la base está en el gráfico y en el pie.
+- [ ] El mes parcial se marca con círculo hueco, asterisco y corte en el pie; no se presenta como mes completo.
+- [ ] Flujo anual vs. costo acumulado: horizonte («un solo año») y carácter provisional declarados en la lámina.
 - [ ] Una sola unidad por bloque (`MM` o `B`), sin mezclar.
 - [ ] El acento señala una sola idea.
 - [ ] Cabe a 1366×768 y 1920×1080, light y dark.

@@ -1619,3 +1619,33 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   de 006 con hashes nuevos; sin cambio de portada; índice reconstruido.
 - **Archivos:** `decks/006-corrupcion-rd/`; `decks/009-educacion-antes-que-metro/`;
   `SKILL.md`; `investigacion-fuentes/SKILL.md`; esta bitácora.
+
+## 2026-12-29 — Deck 002: gráfico indexado, Metro provisional y fuentes densas (0.11.0)
+
+- **Deck:** 002 Combustibles RD.
+- **Cambio:** nueva lámina 08 con cuatro líneas (WTI, gasolina EE.UU., regular
+  y Premium RD) en un solo eje indexado enero 2026 = 100, diciembre parcial con
+  marcador hueco y asterisco, tarjetas de nivel y cursor SMIL de un solo bucle
+  que se pausa con `A` y se oculta con `prefers-reduced-motion`. Se añade
+  lámina 20 de cinco combustibles congelados y lámina 22 que compara el
+  subsidio combinado de un solo año con el costo estimado del Metro en pesos de
+  2026. La base combinada pasa a observado+anunciado (RD$169,824.5M ≈
+  RD$170,000M); la proyección de cierre (~RD$171.5B) queda como escenario en
+  notas. Chile pasa a ~US$803M observado+anunciado. Se agrega `tight` al
+  renderer de fuentes (12 px, interlineado 1.1, columnas CSS balanceadas).
+- **Motivo:** la apertura anterior no mostraba la divergencia entre el choque
+  internacional y el precio local congelado; comparar 51.7%/94.9%/232.1% usaba
+  la proyección como si fuera observada; la comparación con el Metro necesitaba
+  horizonte y carácter provisional explícitos; la lámina de 41 fuentes no cabía
+  a 1366×768 y no se podía reducir la letra.
+- **Regla:** `SKILL.md` reglas 42–43 (indexar evolución relativa y declarar
+  horizontes flujo vs. acumulado); `design-system.md` §5.46–5.48 y §6;
+  `chart-library.md` §4–5 (eje único indexado, mes parcial, flujo vs.
+  acumulado); `deck-spec.md` §3.14 (`compact`/`tight`/`cols`);
+  `legibilidad.md` (excepción de fuentes).
+- **Consecuencia:** 28 láminas, 41 fuentes; sin cambio de portada; índice
+  reconstruido. Documentación de datos y hashes actualizados; se retiran
+  `obras-equivalentes.csv` y fuentes redundantes.
+- **Archivos:** `decks/002-combustibles-en-rd/`; `SKILL.md`;
+  `design-system.md`; `chart-library.md`; `deck-spec.md`; `legibilidad.md`;
+  esta bitácora.

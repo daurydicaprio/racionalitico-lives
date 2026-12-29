@@ -5,7 +5,7 @@
 
 - **Deck:** 002
 - **Estado:** En revisión
-- **Versión:** 0.10.1
+- **Versión:** 0.11.0
 - **Emisión:** Emisión planeada 2026-12-28
 
 | Fecha | Tipo | Versión | Detalle | Láminas |
@@ -18,6 +18,7 @@
 | 2026-12-26 | correction | 0.9.4 | Láminas 20 y 21: diciembre pasa de proyección (~RD$370) a precio oficial final (Premium RD$362.10; regular RD$317.50), congelado hasta el 7 de enero de 2027. | 20, 21 |
 | 2026-12-27 | correction | 0.10.0 | Reestructura a 28 láminas: condensa el precio (8–15), fusiona el mecanismo semanal con el rezago, actualiza el cierre 2026 con electricidad (RD$121,501.5M) y combustibles (~RD$50,000M), añade costo de oportunidad, comparación con Chile y balance de plazo. Separa observado de proyección y retira láminas de Refidomsa, obras y series exploratorias no verificadas. | — |
 | 2026-12-28 | correction | 0.10.1 | Prima de refinación calculada con promedios mensuales consistentes (WTI 86.69; refinada 3.031; prima 46.8%) y aclarada su fórmula. Alza de RD a +16.5% regular y +24.8% Premium desde la semana 21–27 feb 2026; EE.UU. 2.94 vía AAA y 4.33 vía EIA. Se aclara la etiqueta de países del Golfo en el mapa y se actualizan fechas de acceso y notas de fuentes. | 1, 8, 12, 13, 16, 17, 19 |
+| 2026-12-29 | correction | 0.11.0 | Nueva apertura con gráfico indexado de cuatro líneas (WTI, gasolina EE.UU., RD regular y Premium) ene–dic 2026, con diciembre parcial y cursor mensual pausable. Se simplifica la tabla anual y se añade lámina de cinco combustibles congelados, comparación provisional con el Metro (85–92%) y base combinada observado+anunciado (~RD$170,000M; ratios 51.1%/94.0%/229.9%). Chile pasa a ~US$803M observado+anunciado, con proyección ~US$830M. Se actualizan fuentes, datos y referencias. | 8, 15, 19, 20, 21, 22, 23, 24, 25 |
 
 ## Convención de versiones
 

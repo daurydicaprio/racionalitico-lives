@@ -2198,13 +2198,17 @@ function sources(slide, ctx) {
   const per = Math.max(1, Math.ceil(list.length / cols));
   const groups = Array.from({ length: cols }, (_, i) => list.slice(i * per, (i + 1) * per));
   const compact = c.compact === true;
-  const orgStyle = compact ? 'font-size: .75rem; line-height: 1.2;' : 'font-size: .78rem;';
+  // `tight` mantiene el piso de 12 px y comprime interlineado y separación
+  // cuando la lista supera ~40 fuentes; nunca reduce la letra.
+  const tight = c.tight === true && compact;
+  const lineHeight = tight ? '1.1' : '1.2';
+  const orgStyle = compact ? `font-size: .75rem; line-height: ${lineHeight};` : 'font-size: .78rem;';
   const titleStyle = compact
-    ? 'margin-top: 1px; font-size: .75rem; line-height: 1.2;'
+    ? `margin-top: ${tight ? '0' : '1px'}; font-size: .75rem; line-height: ${lineHeight};`
     : 'margin-top: 2px; font-size: .84rem; line-height: 1.35;';
-  const gapY = compact ? (cols >= 4 ? 5 : 8) : (cols >= 5 ? 6 : cols === 4 ? 10 : cols === 3 ? 8 : 11);
-  const gapX = compact ? (cols >= 5 ? 16 : cols === 4 ? 20 : 30) : (cols >= 5 ? 18 : cols === 4 ? 22 : cols === 3 ? 30 : 48);
-  const marginTop = compact ? 10 : 16;
+  const gapY = compact ? (cols >= 4 ? (tight ? 2 : 5) : 8) : (cols >= 5 ? 6 : cols === 4 ? 10 : cols === 3 ? 8 : 11);
+  const gapX = compact ? (cols >= 5 ? (tight ? 10 : 16) : cols === 4 ? 20 : 30) : (cols >= 5 ? 18 : cols === 4 ? 22 : cols === 3 ? 30 : 48);
+  const marginTop = tight ? 2 : compact ? 10 : 16;
   const col = (items) => items.map((s) => `            <div>
               <div class="mono accent" style="${orgStyle} font-weight: 800;">${esc(s.org || s.id)}${s.period ? ` · ${esc(s.period)}` : ''}</div>
               <div class="sub" style="${titleStyle}">${esc(s.title || s.id)}${s.cut ? ` · corte ${esc(s.cut)}` : ''}</div>
@@ -2213,6 +2217,12 @@ function sources(slide, ctx) {
   const grid = groups.map((items, i) => `          <div${i ? ' class="split-line split-line--plain"' : ''} style="display: flex; flex-direction: column; gap: ${gapY}px;">
 ${col(items)}
           </div>`).join('\n');
+  // `tight` reparte las fuentes en columnas CSS balanceadas por altura;
+  // evita que una columna con títulos largos estire toda la lámina.
+  const tightGrid = list.map((s) => `            <div style="break-inside: avoid; -webkit-column-break-inside: avoid; margin-bottom: ${gapY + 2}px;">
+              <div class="mono accent" style="${orgStyle} font-weight: 800;">${esc(s.org || s.id)}${s.period ? ` · ${esc(s.period)}` : ''}</div>
+              <div class="sub" style="${titleStyle}">${esc(s.title || s.id)}${s.cut ? ` · corte ${esc(s.cut)}` : ''}</div>
+            </div>`).join('\n');
 
   const archiveFolder = `${ctx.spec.meta?.number || '000'}-${ctx.spec.slug}`;
   const archiveStatus = ctx.spec.meta?.status || 'draft';
@@ -2220,12 +2230,18 @@ ${col(items)}
     ? ` · <a href="${attr(`../../fuentes/${archiveFolder}/index.html`)}">Ver el archivo de fuentes</a>`
     : '';
 
+  const columns = tight
+    ? `        <div class="split anim d1" style="display: block; text-align: left; max-width: 1180px; margin-top: ${marginTop}px; column-count: ${cols}; column-gap: ${gapX}px;">
+${tightGrid}
+        </div>`
+    : `        <div class="split anim d1" style="text-align: left; max-width: 1180px; margin-top: ${marginTop}px; align-items: start; grid-template-columns: repeat(${cols}, minmax(0, 1fr)); gap: ${gapX}px;">
+${grid}
+        </div>`;
+
   return {
     body: `      <div class="stage stage--data">
         <h2 class="title anim">${rich(c.title || 'Fuentes oficiales')}</h2>
-${c.sub ? `        <p class="sub anim d1" style="max-width: 92ch;">${rich(c.sub)}</p>\n` : ''}        <div class="split anim d1" style="text-align: left; max-width: 1180px; margin-top: ${marginTop}px; align-items: start; grid-template-columns: repeat(${cols}, minmax(0, 1fr)); gap: ${gapX}px;">
-${grid}
-        </div>
+${c.sub ? `        <p class="sub anim d1" style="max-width: 92ch;">${rich(c.sub)}</p>\n` : ''}${columns}
 ${slide.footnote ? `        <p class="footnote anim d2">${rich(slide.footnote)}${archiveLink}</p>\n` : `        <p class="footnote anim d2">${rich(c.footnote || ctx.spec.footer)}${archiveLink}</p>\n`}      </div>
 `,
   };

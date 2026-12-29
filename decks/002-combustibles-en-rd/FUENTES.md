@@ -3,8 +3,8 @@
 > Generado por `build-deck.mjs` desde `deck.json` → `sources`.
 > Cada cifra publicada debe tener ficha aquí o footnote en su lámina.
 
-- **Deck 002** · **En revisión** · **v0.10.1** · 28 láminas
-- **Período:** 2019–2026 · **Actualizado:** 2026-12-28
+- **Deck 002** · **En revisión** · **v0.11.0** · 28 láminas
+- **Período:** 2019–2026 · **Actualizado:** 2026-12-29
 - **Emisión planeada 2026-12-28**
 
 ## Cobertura
@@ -29,40 +29,44 @@
 | `NIETZSCHE-FRAGMENTOS` | Friedrich Nietzsche | Fragmentos póstumos (1886–1888) | 1886–1888 | 1888 | 6 dic 2026 | A | 04 |
 | `MIT-FALSEDAD-2018` | MIT / Science | Study: On Twitter, false news travels faster than true stories | 2018 | 8 mar 2018 | 1 dic 2026 | A | 07 |
 | `UNESCO-DESINFORMACION-2023` | UNESCO / Ipsos | Survey on the impact of online disinformation and hate speech | 2023 | nov 2023 | 1 dic 2026 | A | 07 |
-| `MICM-PRECIOS-2026` | MICM | Gobierno congela precios de principales combustibles (semana 28 nov–4 dic 2026) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 10, 14, 15, 19 |
-| `MICM-PRECIOS-FEB-2026` | MICM | Gobierno mantiene precios de combustibles esenciales con subsidio de RD$130 millones (semana 21–27 feb 2026) | 21–27 feb 2026 | 21 feb 2026 | 28 dic 2026 | A | 15, 19 |
-| `MICM-AVISO-2026` | MICM | Aviso de precios — semana 28 nov–4 dic 2026 (PDF) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 09 |
-| `EIA-WTI-2026` | EIA | Cushing WTI spot price, annual average | 2017–2026 | oct 2026 | 28 dic 2026 | A | 08, 10, 12, 13, 16, 18 |
-| `BCRD-TC-2026` | BCRD | Tipo de cambio promedio anual y semanal | 2019–2026 | 27 nov 2026 | 30 nov 2026 | A | 10, 15, 16, 24 |
+| `MICM-PRECIOS-2026` | MICM | Gobierno congela precios de principales combustibles (semana 28 nov–4 dic 2026) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 08, 10, 14, 18 |
+| `MICM-PRECIOS-FEB-2026` | MICM | Gobierno mantiene precios de combustibles esenciales con subsidio de RD$130 millones (semana 21–27 feb 2026) | 21–27 feb 2026 | 21 feb 2026 | 28 dic 2026 | A | 18 |
+| `MICM-AVISO-2026` | MICM | Aviso de precios — semana 28 nov–4 dic 2026 (PDF) | 28 nov–4 dic 2026 | 27 nov 2026 | 30 nov 2026 | A | 09, 20 |
+| `EIA-WTI-2026` | EIA | Cushing WTI spot price, annual average | 2017–2026 | oct 2026 | 28 dic 2026 | A | 10, 12, 13, 15, 17 |
+| `BCRD-TC-2026` | BCRD | Tipo de cambio promedio anual y semanal | 2019–2026 | 27 nov 2026 | 30 nov 2026 | A | 10, 15, 24 |
 | `REFIDOMSA-2026` | Refidomsa / Infobae | República Dominicana consume hasta 145,000 barriles diarios y depende de las importaciones | nov 2026 | 5 nov 2026 | 30 nov 2026 | C | 12 |
 | `LISTIN-IMPUESTOS-2026` | Listín Diario | Precios de combustibles cargan alza del barril con más de US$100 en impuestos | oct 2026 | 27 oct 2026 | 30 nov 2026 | C | 09 |
 | `CREES-2026` | CREES | Petróleo al alza: el sacrificio lo sigue haciendo el contribuyente | mar 2026 | 24 mar 2026 | 30 nov 2026 | C | 09 |
-| `MICM-SERIE-2026` | MICM | Comunicados semanales de precios de combustibles 2019–2026 | 2019–2026 | 27 nov 2026 | 30 nov 2026 | B | 08, 16 |
-| `EIA-GULF-2026` | EIA | U.S. Gulf Coast conventional gasoline regular spot price, anual y mensual | 2017–2026 | oct 2026 | 28 dic 2026 | A | 08, 12, 13, 15, 16 |
+| `MICM-SERIE-2026` | MICM | Comunicados semanales de precios de combustibles 2019–2026 | 2019–2026 | 27 nov 2026 | 30 nov 2026 | B | 08, 15 |
+| `EIA-GULF-2026` | EIA | U.S. Gulf Coast conventional gasoline regular spot price, anual y mensual | 2017–2026 | oct 2026 | 28 dic 2026 | A | 12, 13, 15 |
 | `PRIMA-REFINADA-2026` | Cálculo propio | Prima de la gasolina refinada sobre el crudo WTI, 2017–2026 | 2017–2026 | oct 2026 | 28 dic 2026 | B | 12, 13 |
-| `EIA-CHOKEPOINTS-2026` | EIA | World Oil Transit Chokepoints | 2020–1S2025 | 3 mar 2026 | 1 dic 2026 | A | 17 |
-| `EIA-HORMUZ-2026` | EIA | Global Energy Security Data — flujos trimestrales por Hormuz | 4T2025–2T2026 | 12 ago 2026 | 1 dic 2026 | A | 13, 17 |
-| `IEA-HORMUZ-2026` | IEA | Strait of Hormuz — factsheet | 2025–2026 | feb 2026 | 1 dic 2026 | A | 17 |
-| `CONFLICTO-2017-2026` | Reuters / Britannica / World Bank | Choques petroleros 2017–2026: OPEP, Irán, Aramco, COVID, Ucrania, Gaza, Mar Rojo e Irán–Hormuz | 2017–2026 | nov 2026 | 1 dic 2026 | B | 17, 18 |
-| `GPP-2026` | GlobalPetrolPrices / CarCostBreakdown | Fuel prices by country 2026: before and after the Iran war | 23 feb–12 oct 2026 | 12 oct 2026 | 28 dic 2026 | B | 19 |
+| `EIA-CHOKEPOINTS-2026` | EIA | World Oil Transit Chokepoints | 2020–1S2025 | 3 mar 2026 | 1 dic 2026 | A | 16 |
+| `EIA-HORMUZ-2026` | EIA | Global Energy Security Data — flujos trimestrales por Hormuz | 4T2025–2T2026 | 12 ago 2026 | 1 dic 2026 | A | 13, 16 |
+| `IEA-HORMUZ-2026` | IEA | Strait of Hormuz — factsheet | 2025–2026 | feb 2026 | 1 dic 2026 | A | 16 |
+| `CONFLICTO-2017-2026` | Reuters / Britannica / World Bank | Choques petroleros 2017–2026: OPEP, Irán, Aramco, COVID, Ucrania, Gaza, Mar Rojo e Irán–Hormuz | 2017–2026 | nov 2026 | 1 dic 2026 | B | 16, 17 |
+| `GPP-2026` | GlobalPetrolPrices / CarCostBreakdown | Fuel prices by country 2026: before and after the Iran war | 23 feb–12 oct 2026 | 12 oct 2026 | 28 dic 2026 | B | 18 |
 | `DINERO-COMBUSTIBLES-2026` | elDinero | El Gobierno aplicará “regla automática” a los precios de los combustibles | 5 nov 2026 | 5 nov 2026 | 1 dic 2026 | B | 12, 14 |
 | `LEY-112-00` | MICM / Congreso Nacional | Ley No. 112-00 sobre hidrocarburos, artículo 8 | 2000; vigente 2026 | 29 nov 2000 | 1 dic 2026 | A | 14 |
 | `REFIDOMSA-EXPANSION-2026` | Refidomsa / Periódico HOY | Refidomsa ampliará su capacidad de almacenamiento en 2027; invertirá US$20 MM | 2026 | 26 nov 2026 | 1 dic 2026 | A | 11 |
 | `EIA-WPSR-2026` | EIA | Weekly Petroleum Status Report | semana al 20 nov 2026 | 20 nov 2026 | 1 dic 2026 | A | 13 |
-| `MICM-SUBSIDIO-2026` | MICM | Gobierno congela combustibles / avisos semanales de subsidio | ene–nov 2026 | 27 nov 2026 | 1 dic 2026 | B | 15 |
-| `DGII-HIDROCARBUROS-2026` | DGII | Volumen de hidrocarburos gravados, enero–octubre 2026 | ene–oct 2026 | oct 2026 | 2 dic 2026 | A | 15 |
-| `MICM-PRECIOS-DIC-2026` | MICM | Aviso de precios de combustibles — semana 26 dic 2026–1 ene 2027 | 26 dic 2026–1 ene 2027 | 24 dic 2026 | 27 dic 2026 | A | 08, 11, 12, 14, 15, 16, 19, 21 |
-| `DL-PRECIOS-DIC-2026` | Diario Libre | Gobierno mantiene congelados los precios de los principales combustibles | 26 dic 2026–1 ene 2027 | 24 dic 2026 | 27 dic 2026 | B | 08, 11, 14, 15, 16, 20, 21, 22 |
-| `DL-PRECIOS-19-25-DIC-2026` | Diario Libre | Gobierno congela precios de combustibles y reduce el subsidio 37% | 19–25 dic 2026 | 18 dic 2026 | 27 dic 2026 | B | 14, 15, 21, 22 |
-| `DL-ELECTRICO-2026` | Diario Libre / Digepres | Subsidio eléctrico consumiría US$2,020 millones durante el 2026 | 2026 | 7 dic 2026 | 27 dic 2026 | B | 20, 22, 23 |
-| `ACENTO-COMBUSTIBLES-2026` | Acento | Subsidio a los combustibles superó el techo de RD$1,500 millones en cuatro de las últimas seis semanas | ene–nov 2026 | 19 nov 2026 | 27 dic 2026 | B | 20, 21, 22, 23, 24 |
-| `DIGEPRES-PRES-2026` | DIGEPRES / Ministerio de Hacienda y Economía | Informe explicativo del Proyecto de Ley de Presupuesto General del Estado 2027 | 2026–2027 | 22 dic 2026 | 27 dic 2026 | A | 20, 22, 23, 25 |
+| `MICM-PRECIOS-DIC-2026` | MICM | Aviso de precios de combustibles — semana 26 dic 2026–1 ene 2027 | 26 dic 2026–1 ene 2027 | 24 dic 2026 | 27 dic 2026 | A | 08, 11, 12, 14, 15, 18, 20 |
+| `DL-PRECIOS-DIC-2026` | Diario Libre | Gobierno mantiene congelados los precios de los principales combustibles | 26 dic 2026–1 ene 2027 | 24 dic 2026 | 27 dic 2026 | B | 08, 11, 14, 15, 19, 20, 21, 24 |
+| `DL-PRECIOS-19-25-DIC-2026` | Diario Libre | Gobierno congela precios de combustibles y reduce el subsidio 37% | 19–25 dic 2026 | 18 dic 2026 | 27 dic 2026 | B | 14, 19, 21, 22, 23, 24 |
+| `DL-ELECTRICO-2026` | Diario Libre / Digepres | Subsidio eléctrico consumiría US$2,020 millones durante el 2026 | 2026 | 7 dic 2026 | 27 dic 2026 | B | 19, 20, 21, 22, 23 |
+| `ACENTO-COMBUSTIBLES-2026` | Acento | Subsidio a los combustibles superó el techo de RD$1,500 millones en cuatro de las últimas seis semanas | ene–nov 2026 | 19 nov 2026 | 27 dic 2026 | B | 19, 21, 22, 23, 24 |
+| `DIGEPRES-PRES-2026` | DIGEPRES / Ministerio de Hacienda y Economía | Informe explicativo del Proyecto de Ley de Presupuesto General del Estado 2027 | 2026–2027 | 22 dic 2026 | 27 dic 2026 | A | 19, 20, 21, 23, 25 |
 | `DGCP-SPNF-NOV-2026` | DGCP / Ministerio de Hacienda y Economía | Deuda del Sector Público No Financiero al 30 de noviembre de 2026 | nov 2026 | 30 nov 2026 | 27 dic 2026 | A | 25 |
 | `BCRD-NOV-2026` | Banco Central de la República Dominicana (BCRD) | BCRD informa que la economía dominicana registra expansión interanual de 5.1 % en noviembre de 2026 | nov 2026 | nov 2026 | 27 dic 2026 | A | 25 |
 | `DIPRES-LEY-21857-2026` | Dirección de Presupuestos (Dipres) / Ministerio de Hacienda de Chile | Informe Financiero Sustitutivo — Proyecto de Ley que establece medidas para contener las alzas de los precios de la gasolina automotriz y el petróleo diésel (Boletín N°18.885-05) | 2026–2028 | 16 nov 2026 | 27 dic 2026 | A | 24 |
-| `CNE-MEPCO-2026` | Comisión Nacional de Energía (CNE), Chile | Mecanismo de Estabilización de Precios de los Combustibles (MEPCO) 2026 | 2026 | 24 dic 2026 | 27 dic 2026 | A | 24 |
 | `CNE-MEPCO-DIC-2026` | Comisión Nacional de Energía (CNE), Chile | Informe MEPCO — Decreto Exento 314 (paridad desde el 24 de diciembre de 2026) | 24 dic 2026 | 24 dic 2026 | 27 dic 2026 | A | 24 |
 | `BCN-LEY-21857-2026` | Biblioteca del Congreso Nacional (BCN), Chile | Ley N° 21.857 — Establece medidas para contener las alzas de los precios de la gasolina automotriz y el petróleo diésel | nov 2026–abr 2027 | 17 nov 2026 | 27 dic 2026 | A | 24 |
+| `EIA-WTI-DIARIO-2026` | EIA / FRED (St. Louis Fed) | Crude Oil Prices: West Texas Intermediate (WTI), Cushing, Oklahoma (DCOILWTICO) | ene–dic 2026 | 22 dic 2026 | 29 dic 2026 | A | 08 |
+| `FRED-GASOLINA-EEUU-2026` | EIA / FRED (St. Louis Fed) | Regular Gasoline Retail Price, U.S. (GASREGW) | ene–dic 2026 | 21 dic 2026 | 29 dic 2026 | A | 08 |
+| `HACIENDA-INVERSION-S1-2026` | Ministerio de Hacienda y Economía | Inversión pública alcanza RD$60,644.1 millones durante el primer semestre de 2026 | 1S 2026 | 19 ago 2026 | 29 dic 2026 | B | 22 |
+| `LISTIN-HACIENDA-2026` | Listín Diario / Ministerio de Hacienda | Obras de transporte llevaron mayor volumen financiero en la inversión pública | 2026 | 1 sep 2026 | 29 dic 2026 | B | 22 |
+| `CDN-METRO-2025` | CDN | Metro 15 años después sostiene su promesa de modernidad | 2005–2025 | 14 sep 2025 | 29 dic 2026 | B | 22 |
+| `OPRET-METRO-2294` | OPRET | OPRET destaca avance de los trabajos de ampliación de la Línea 1 del Metro | 2025 | 8 oct 2025 | 29 dic 2026 | B | 22 |
+| `BCRD-IPC-NOV-2026` | Banco Central de la República Dominicana (BCRD) | Índice de Precios al Consumidor, noviembre 2026 | nov 2026 | nov 2026 | 29 dic 2026 | A | 22 |
 
 ## Fichas
 
@@ -118,8 +122,8 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Precios oficiales por galón; subsidio semanal y acumulado del año
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 10 · El crudo en pesos; 14 · ¿Por qué la gasolina no baja en República Dominicana?; 15 · La gasolina mes a mes. Lo que costó no pagarla; 19 · La regular subió 17%; en EE.UU., 47%
-- **Notas:** Precios vigentes en la semana 28 nov–4 dic 2026: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Congelamiento hasta 7 ene 2027. Se usa para la serie mensual y la tabla anual; la semana más reciente se documenta en MICM-PRECIOS-DIC-2026.
+- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%; 10 · El crudo en pesos; 14 · ¿Por qué la gasolina no baja en República Dominicana?; 18 · La regular subió 17%; en EE.UU., 47%
+- **Notas:** Precios vigentes en la semana 28 nov–4 dic 2026: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Congelamiento hasta 7 ene 2027. Se usa para la serie mensual de la lámina 8 y para los precios de la semana 28 nov–4 dic; la semana más reciente se documenta en MICM-PRECIOS-DIC-2026.
 
 ### MICM-PRECIOS-FEB-2026 · MICM
 
@@ -132,8 +136,8 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Precios oficiales por galón y subsidio semanal
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 15 · La gasolina mes a mes. Lo que costó no pagarla; 19 · La regular subió 17%; en EE.UU., 47%
-- **Notas:** Precios vigentes en la semana 21–27 feb 2026: Premium RD$290.10; regular RD$272.50; gasoil regular RD$224.80; gasoil óptimo RD$242.10; GLP RD$137.20. TC RD$62.22. Base para el alza de RD en la lámina 19 y la fila de febrero de la lámina 15.
+- **Láminas:** 18 · La regular subió 17%; en EE.UU., 47%
+- **Notas:** Precios vigentes en la semana 21–27 feb 2026: Premium RD$290.10; regular RD$272.50; gasoil regular RD$224.80; gasoil óptimo RD$242.10; GLP RD$137.20. TC RD$62.22. Base para el alza de RD en la lámina 18 y para el precio de febrero en la serie mensual de la lámina 8.
 
 ### MICM-AVISO-2026 · MICM
 
@@ -146,7 +150,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** PPI + Ley 112-00 + Ley 495-06 + distribuidor + detallista + transporte − ajuste Res. 201-14
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 09 · Anatomía del galón
+- **Láminas:** 09 · Anatomía del galón; 20 · El congelamiento cubre cinco combustibles
 - **Notas:** Premium: 210.70 + 71.85 + 33.71 + 16.59 + 28.07 + 6.68 − 5.50 = 362.10. Regular: 178.99 + 63.83 + 28.64 + 16.59 + 27.67 + 6.68 − 4.90 = 317.50. GLP: 83.71 + 0 + 13.40 + 11.71 + 18.90 + 6.68 + 0.80 = 135.20.
 
 ### EIA-WTI-2026 · EIA
@@ -160,8 +164,8 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Promedio anual del precio spot WTI
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · El barril subió 70%; el surtidor local, 17–25%; 10 · El crudo en pesos; 12 · No compramos barriles; compramos galones; 13 · El crudo no explica todo. La prima de refino se disparó; 16 · El costo importado subió 109%; 18 · Seis años de choques
-- **Notas:** Promedios anuales: 2017 50.80; 2018 65.23; 2019 56.99; 2020 39.16; 2021 68.13; 2022 94.90; 2023 77.58; 2024 76.63; 2025 65.39; 2026 (ene–oct) 86.69 (promedio simple de los 10 promedios mensuales; el promedio diario de la EIA es 87.02). Serie mensual 2026 (ene–oct): 60.04, 64.51, 91.38, 100.32, 102.13, 84.81, 80.46, 83.90, 97.31, 102.07. La referencia del 27 nov es US$84.91.
+- **Láminas:** 10 · El crudo en pesos; 12 · No compramos barriles; compramos galones; 13 · El crudo no explica todo. La prima de refino se disparó; 15 · El costo importado subió 109%; 17 · Seis años de choques
+- **Notas:** Promedios anuales: 2017 50.80; 2018 65.23; 2019 56.99; 2020 39.16; 2021 68.13; 2022 94.90; 2023 77.58; 2024 76.63; 2025 65.39; 2026 (ene–oct) 86.69 (promedio simple de los 10 promedios mensuales; el promedio diario de la EIA es 87.02). Serie mensual 2026 (ene–oct): 60.04, 64.51, 91.38, 100.32, 102.13, 84.81, 80.46, 83.90, 97.31, 102.07. La referencia del 27 nov es US$84.91. Para la serie mensual ene–dic 2026 y el cierre parcial de diciembre se usa EIA-WTI-DIARIO-2026.
 
 ### BCRD-TC-2026 · BCRD
 
@@ -174,7 +178,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Promedio de las publicaciones diarias del BCRD; 2026 = TC de la semana 28 nov–4 dic
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 10 · El crudo en pesos; 15 · La gasolina mes a mes. Lo que costó no pagarla; 16 · El costo importado subió 109%; 24 · RD congeló el precio; Chile cambió los impuestos
+- **Láminas:** 10 · El crudo en pesos; 15 · El costo importado subió 109%; 24 · RD congeló el precio; Chile cambió los impuestos
 - **Notas:** Promedios anuales: 2019 51.25; 2020 56.47; 2021 57.20; 2022 55.09; 2023 56.15; 2024 59.57; 2025 61.99. 2026: 60.21 (MICM, con base en BCRD, semana 28 nov–4 dic).
 
 ### REFIDOMSA-2026 · Refidomsa / Infobae
@@ -230,7 +234,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Precios oficiales de cierre de año y semana vigente
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · El barril subió 70%; el surtidor local, 17–25%; 16 · El costo importado subió 109%
+- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%; 15 · El costo importado subió 109%
 - **Notas:** Gasolina regular, cierre de año: 2019 216.30; 2020 203.90; 2021 255.50; 2022 274.50; 2023 272.50; 2024 272.50; 2025 272.50; 2026 317.50 (semana 28 nov–4 dic).
 
 ### EIA-GULF-2026 · EIA
@@ -244,13 +248,13 @@
 - **Geografía:** Estados Unidos
 - **Fórmula / tabla:** Spot FOB regular; promedio anual (2026: promedio ene–oct)
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · El barril subió 70%; el surtidor local, 17–25%; 12 · No compramos barriles; compramos galones; 13 · El crudo no explica todo. La prima de refino se disparó; 15 · La gasolina mes a mes. Lo que costó no pagarla; 16 · El costo importado subió 109%
+- **Láminas:** 12 · No compramos barriles; compramos galones; 13 · El crudo no explica todo. La prima de refino se disparó; 15 · El costo importado subió 109%
 - **Notas:** Promedios anuales: 2017 1.602; 2018 1.887; 2019 1.701; 2020 1.124; 2021 2.065; 2022 2.949; 2023 2.485; 2024 2.239; 2025 2.017. 2026 ene–oct: 2.050, 1.974, 2.869, 3.240, 3.491, 3.012, 3.277, 3.323, 3.732, 3.341; promedio simple 3.031. Release 25 nov 2026.
 
 ### PRIMA-REFINADA-2026 · Cálculo propio
 
 - **Qué mide:** Prima de la gasolina refinada sobre el crudo WTI, 2017–2026
-- **URL:** https://fred.stlouisfed.org/series/DCOILWTICO
+- **URL:** https://www.eia.gov/dnav/pet/pet_pri_spt_s1_m.htm
 - **Período:** 2017–2026
 - **Corte:** oct 2026
 - **Acceso:** 28 dic 2026
@@ -272,7 +276,7 @@
 - **Geografía:** Mundo
 - **Fórmula / tabla:** Flujo de petróleo y productos por cuello de botella; participación = flujo ÷ 79.8 mb/d de comercio marítimo
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 17 · El mundo pasa por un estrecho
+- **Láminas:** 16 · El mundo pasa por un estrecho
 - **Notas:** 1S2025: Malacca 23.2 (29.1%); Hormuz 20.9 (26.2%); Suez + SUMED 4.9 (6.1%); Bab el-Mandeb 4.2 (5.3%). Comercio marítimo mundial: 79.8 mb/d. 80% del crudo de Hormuz va a Asia; China e India reciben 44%.
 
 ### EIA-HORMUZ-2026 · EIA
@@ -286,7 +290,7 @@
 - **Geografía:** Estrecho de Hormuz
 - **Fórmula / tabla:** Petróleo y productos que cruzan el estrecho, promedio trimestral
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 13 · El crudo no explica todo. La prima de refino se disparó; 17 · El mundo pasa por un estrecho
+- **Láminas:** 13 · El crudo no explica todo. La prima de refino se disparó; 16 · El mundo pasa por un estrecho
 - **Notas:** Hormuz: 4T2025 21.6; 1T2026 14.9; 2T2026 4.9 mb/d. El propio EIA advierte que el AIS es poco confiable desde finales de febrero de 2026.
 
 ### IEA-HORMUZ-2026 · IEA
@@ -300,7 +304,7 @@
 - **Geografía:** Estrecho de Hormuz
 - **Fórmula / tabla:** Ancho mínimo y flujo normal
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 17 · El mundo pasa por un estrecho
+- **Láminas:** 16 · El mundo pasa por un estrecho
 - **Notas:** 21 millas náuticas = 39 km en el punto más angosto; dos carriles de 2 millas náuticas (3.7 km) y una zona de separación. ~20 mb/d, ~25% del comercio marítimo de petróleo; 3.5–5.5 mb/d de capacidad de desvío por tuberías.
 
 ### CONFLICTO-2017-2026 · Reuters / Britannica / World Bank
@@ -314,7 +318,7 @@
 - **Geografía:** Mundo / Medio Oriente
 - **Fórmula / tabla:** Hitos de conflicto y precio citado; no son promedios anuales
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 17 · El mundo pasa por un estrecho; 18 · Seis años de choques
+- **Láminas:** 16 · El mundo pasa por un estrecho; 17 · Seis años de choques
 - **Notas:** 2017: recortes OPEP+ (nov 2016, extendidos) sostienen la recuperación. 2018: sanciones de EE.UU. a Irán. 14 sep 2019: ataque a Abqaiq/Khurais; Brent +15% intradía. 20 abr 2020: WTI −US$37.63 (CME/EIA). 7 mar 2022: Brent US$139.13 intradía por Ucrania (Reuters). 7 oct 2023: ataque de Hamás; Brent ~US$88 (Reuters). Dic 2023: ataques hutíes en Bab el-Mandeb; tráfico por Suez −40% (Reuters/Bloomberg). 13 jun 2025: Israel ataca Irán; Brent US$78.50 intradía y US$81.40 el 23 jun (Reuters). 28 feb 2026: EE.UU. e Israel atacan Irán; Hormuz se cierra y Brent toca US$126 (Britannica). World Bank: mayor alza mensual de la historia en marzo 2026 (+65%, US$46/bbl).
 
 ### GPP-2026 · GlobalPetrolPrices / CarCostBreakdown
@@ -328,7 +332,7 @@
 - **Geografía:** Mundo
 - **Fórmula / tabla:** Precio del 12 oct 2026 vs 23 feb 2026 (último dato GPP antes de la guerra, iniciada el 28 feb), gasolina 95; EE.UU. regular (AAA → EIA)
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 19 · La regular subió 17%; en EE.UU., 47%
+- **Láminas:** 18 · La regular subió 17%; en EE.UU., 47%
 - **Notas:** Alzas desde el inicio de la guerra: Emiratos +84%; Nigeria +62.5%; EE.UU. +47.3% (regular, US$2.94 antes de la guerra vía AAA → US$4.33 EIA al 12 oct); Reino Unido +31.6%; Francia +29%; Alemania +22%; Japón +10%; India +7%; Brasil +4%. RD: MICM, 21–27 feb → 26 dic 2026: Premium +24.8%, regular +16.5% (precios congelados; ver MICM-PRECIOS-FEB-2026 y MICM-PRECIOS-DIC-2026).
 
 ### DINERO-COMBUSTIBLES-2026 · elDinero
@@ -387,34 +391,6 @@
 - **Láminas:** 13 · El crudo no explica todo. La prima de refino se disparó
 - **Notas:** Semana al 20 nov 2026: utilización 97.5%; gasolina 3% sobre el promedio de 5 años; diésel 6% bajo. Semana al 4 sep 2026: utilización 97.8%; gasolina 5% bajo; diésel 13% bajo. La capacidad operable es 18.0 millones de b/d.
 
-### MICM-SUBSIDIO-2026 · MICM
-
-- **Qué mide:** Gobierno congela combustibles / avisos semanales de subsidio
-- **URL:** https://micm.gob.do/gobierno-congela-combustibles-7
-- **Período:** ene–nov 2026
-- **Corte:** 27 nov 2026
-- **Acceso:** 1 dic 2026
-- **Unidad:** RD$ millones; RD$/galón
-- **Geografía:** República Dominicana
-- **Fórmula / tabla:** Subsidio acumulado = suma de asignaciones semanales; apoyo por galón = precio sin subsidio − precio oficial. Premium: subsidio regular − brecha premium-regular + diferencial impositivo (~RD$11.3/gal).
-- **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 15 · La gasolina mes a mes. Lo que costó no pagarla
-- **Notas:** Avisos y comunicados semanales de subsidio a combustibles; la serie mensual se estima con los acumulados publicados. Diciembre incorpora semanas anunciadas (ver DL-PRECIOS-19-25-DIC-2026 y DL-PRECIOS-DIC-2026).
-
-### DGII-HIDROCARBUROS-2026 · DGII
-
-- **Qué mide:** Volumen de hidrocarburos gravados, enero–octubre 2026
-- **URL:** https://dgii.gov.do/estadisticas/hidrocarburos/Paginas/default.aspx
-- **Período:** ene–oct 2026
-- **Corte:** oct 2026
-- **Acceso:** 2 dic 2026
-- **Unidad:** galones
-- **Geografía:** República Dominicana
-- **Fórmula / tabla:** Suma mensual de hidrocarburos gravados; total anual = ene–oct observado + nov–dic proyectado con la estacionalidad 2025
-- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 15 · La gasolina mes a mes. Lo que costó no pagarla
-- **Notas:** Archivo "Volumen HID Octubre 2026.xlsx" (DGII, actualizado 13 nov 2026). Totales mensuales: ene 185.9M; feb 151.3M; mar 160.2M; abr 188.6M; may 150.4M; jun 148.3M; jul 191.8M; ago 155.5M; sep 150.2M; oct 182.5M; ene–oct 1,664.8M. Nov–dic 2026 se proyectan con la participación de nov–dic 2025 (18.8% de ene–oct): 145.9M y 167.2M; total anual 1,977.9M. El archivo declara "miles de galones", pero los totales mensuales coinciden con los millones de galones publicados (enero 2026: 185.9M).
-
 ### MICM-PRECIOS-DIC-2026 · MICM
 
 - **Qué mide:** Aviso de precios de combustibles — semana 26 dic 2026–1 ene 2027
@@ -426,7 +402,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Precios oficiales semanales; subsidio semanal anunciado por el MICM
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · El barril subió 70%; el surtidor local, 17–25%; 11 · El país importa casi todo el combustible; 12 · No compramos barriles; compramos galones; 14 · ¿Por qué la gasolina no baja en República Dominicana?; 15 · La gasolina mes a mes. Lo que costó no pagarla; 16 · El costo importado subió 109%; 19 · La regular subió 17%; en EE.UU., 47%; 21 · El subsidio a combustibles ronda RD$50,000 millones
+- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%; 11 · El país importa casi todo el combustible; 12 · No compramos barriles; compramos galones; 14 · ¿Por qué la gasolina no baja en República Dominicana?; 15 · El costo importado subió 109%; 18 · La regular subió 17%; en EE.UU., 47%; 20 · El congelamiento cubre cinco combustibles
 - **Notas:** Precios sin cambio: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. Subsidio semanal RD$291.0M; congelamiento hasta 7 ene 2027. Aviso oficial publicado el 24 dic 2026; cifras corroboradas con Diario Libre (24 dic 2026). El acumulado de prensa del mismo día (“supera los 47.000 millones”) es rezagado y no se usa.
 
 ### DL-PRECIOS-DIC-2026 · Diario Libre
@@ -440,7 +416,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Reporte del aviso semanal del MICM; subsidio semanal anunciado
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 08 · El barril subió 70%; el surtidor local, 17–25%; 11 · El país importa casi todo el combustible; 14 · ¿Por qué la gasolina no baja en República Dominicana?; 15 · La gasolina mes a mes. Lo que costó no pagarla; 16 · El costo importado subió 109%; 20 · El precio se congela; la cuenta no; 21 · El subsidio a combustibles ronda RD$50,000 millones; 22 · La cuenta de 2026 ronda RD$171,500 millones
+- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%; 11 · El país importa casi todo el combustible; 14 · ¿Por qué la gasolina no baja en República Dominicana?; 15 · El costo importado subió 109%; 19 · El precio se congela; la cuenta no; 20 · El congelamiento cubre cinco combustibles; 21 · La cuenta de 2026 ronda RD$170,000 millones; 24 · RD congeló el precio; Chile cambió los impuestos
 - **Notas:** Semana 26 dic 2026–1 ene 2027: subsidio RD$291.0M; gasolina Premium 362.10; regular 317.50; gasoil regular 270.80; óptimo 322.10; GLP 135.20; avtur 244.92 (+0.48); kerosene 280.50 (+0.80); fuel oil #1 206.15 (+4.30); #6 163.87; gas natural 43.97/m³; TC RD$61.26; subsidio GLP RD$48.30/gal. Publicado 24 dic 2026 18:53 (UTC−4). El texto dice que el acumulado “supera los 47.000 millones”; es una cifra redondeada/rezagada y no se usa para el acumulado del deck.
 
 ### DL-PRECIOS-19-25-DIC-2026 · Diario Libre
@@ -454,7 +430,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Reporte del aviso semanal del MICM; variación vs semana anterior y acumulado
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 14 · ¿Por qué la gasolina no baja en República Dominicana?; 15 · La gasolina mes a mes. Lo que costó no pagarla; 21 · El subsidio a combustibles ronda RD$50,000 millones; 22 · La cuenta de 2026 ronda RD$171,500 millones
+- **Láminas:** 14 · ¿Por qué la gasolina no baja en República Dominicana?; 19 · El precio se congela; la cuenta no; 21 · La cuenta de 2026 ronda RD$170,000 millones; 22 · El subsidio de un año equivale a 85–92% del Metro; 23 · El subsidio combinado es 51% del presupuesto de Educación; 24 · RD congeló el precio; Chile cambió los impuestos
 - **Notas:** Semana 19–25 dic 2026: subsidio RD$231.7M, −RD$134.5M (−36.7%) frente a la semana previa; acumulado “supera los RD$47,800M”; Premium 362.10; regular 317.50; gasoil regular 270.80; gasoil óptimo 322.10. Publicado 18 dic 2026 16:49 (UTC−4).
 
 ### DL-ELECTRICO-2026 · Diario Libre / Digepres
@@ -468,7 +444,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Transferencia a las tres EDE: presupuesto inicial + incrementos de agosto, octubre y noviembre; cierre estimado
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 20 · El precio se congela; la cuenta no; 22 · La cuenta de 2026 ronda RD$171,500 millones; 23 · El subsidio combinado es 52% del presupuesto de Educación
+- **Láminas:** 19 · El precio se congela; la cuenta no; 20 · El congelamiento cubre cinco combustibles; 21 · La cuenta de 2026 ronda RD$170,000 millones; 22 · El subsidio de un año equivale a 85–92% del Metro; 23 · El subsidio combinado es 51% del presupuesto de Educación
 - **Notas:** Presupuesto inicial RD$92,475.8M; cierre estimado RD$121,501.5M (~US$2,020M con tipo de cambio promedio esperado); incremento RD$29,025.7M (+31.4%) entre julio y noviembre; mayor salto oct–nov RD$17,517.1M (+16.8%); citado a registros de Digepres. Es cierre estimado, no ejecución final auditada. Pérdidas EDE citadas: 44.1% / cerca de 40%.
 
 ### ACENTO-COMBUSTIBLES-2026 · Acento
@@ -482,7 +458,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Datos del MICM citados por prensa; proyección de cierre
 - **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 20 · El precio se congela; la cuenta no; 21 · El subsidio a combustibles ronda RD$50,000 millones; 22 · La cuenta de 2026 ronda RD$171,500 millones; 23 · El subsidio combinado es 52% del presupuesto de Educación; 24 · RD congeló el precio; Chile cambió los impuestos
+- **Láminas:** 19 · El precio se congela; la cuenta no; 21 · La cuenta de 2026 ronda RD$170,000 millones; 22 · El subsidio de un año equivale a 85–92% del Metro; 23 · El subsidio combinado es 51% del presupuesto de Educación; 24 · RD congeló el precio; Chile cambió los impuestos
 - **Notas:** Acumulado RD$45,253M a la semana 14–20 nov 2026; datos del MICM proyectan un cierre cercano a RD$50,000M; congelamiento hasta 7 ene 2027 condicionado a que el subsidio semanal no supere RD$1,500M. Publicado 19 nov 2026 06:00 (UTC−3). Es proyección de prensa, no documento primario de Hacienda/MICM.
 
 ### DIGEPRES-PRES-2026 · DIGEPRES / Ministerio de Hacienda y Economía
@@ -496,7 +472,7 @@
 - **Geografía:** República Dominicana
 - **Fórmula / tabla:** Presupuestos aprobados (Ley 99-25 para 2026; Ley 103-26 para 2027); déficit financiero y gasto adicional
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 20 · El precio se congela; la cuenta no; 22 · La cuenta de 2026 ronda RD$171,500 millones; 23 · El subsidio combinado es 52% del presupuesto de Educación; 25 · ¿Bueno o malo? Depende del plazo
+- **Láminas:** 19 · El precio se congela; la cuenta no; 20 · El congelamiento cubre cinco combustibles; 21 · La cuenta de 2026 ronda RD$170,000 millones; 23 · El subsidio combinado es 51% del presupuesto de Educación; 25 · ¿Bueno o malo? Depende del plazo
 - **Notas:** Tabla 40: gastos aprobados 2026 (Ley 99-25) y 2027: MINERD RD$332,030.6M → 365,570.5M; Salud RD$180,686.7M → 198,727.0M; MOPC RD$73,881.7M → 83,744.8M. Tabla 59 electricidad de fuentes termoeléctricas: ejecución 2025 RD$107,855.1M; aprobado 2026 RD$92,475.8M; aprobado 2027 RD$117,458.0M (1.2% PIB); devengado 1S2026 RD$58,851.3M. Ley 99-26 (25 nov 2026): déficit RD$365,968.3M (4.2% PIB), gasto adicional RD$54,100M (81.3% subsidios). Documento con última modificación 23 dic 2026.
 
 ### DGCP-SPNF-NOV-2026 · DGCP / Ministerio de Hacienda y Economía
@@ -541,20 +517,6 @@
 - **Láminas:** 24 · RD congeló el precio; Chile cambió los impuestos
 - **Notas:** Tabla 1 (millones de CLP de 2026): ingresos MEPCO −151.720 (2026), −328.688 (2027); reintegro IEC carga −63.233 (2027); reintegro peajes −8.332 (2027), −18.349 (2028); crédito IEC buses −9.310 (2027); gasto MEPCO −127.107 (2026), −113.848 (2027); total −278.827 (2026), −523.411 (2027), −18.349 (2028); paquete CLP$820.587 mil millones en 2026–2028. Estimaciones, no ejecución; supone vigencia del 19 nov 2026 y paridad proyectada; el impacto efectivo puede ser mayor o menor.
 
-### CNE-MEPCO-2026 · Comisión Nacional de Energía (CNE), Chile
-
-- **Qué mide:** Mecanismo de Estabilización de Precios de los Combustibles (MEPCO) 2026
-- **URL:** https://www.cne.cl/tarificacion/hidrocarburos/mecanismo-de-estabilizacion-de-precios-de-los-combustibles-mepco/2026-2/
-- **Período:** 2026
-- **Corte:** 24 dic 2026
-- **Acceso:** 27 dic 2026
-- **Unidad:** CLP/m³; impuesto específico
-- **Geografía:** Chile
-- **Fórmula / tabla:** MEPCO (Ley 20.765): componente variable del impuesto específico a gasolinas, diésel, GLP y GNC; banda ±5% respecto de paridad; ajuste semanal
-- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
-- **Láminas:** 24 · RD congeló el precio; Chile cambió los impuestos
-- **Notas:** Página oficial del MEPCO 2026: Ley 20.765 (9 jul 2014); el componente variable del impuesto específico varía semanalmente dentro de una banda de ±5% respecto del precio de paridad. Decreto Exento 103 (20 mar 2026) fija una ventana de paridad de 4 semanas. La Ley 21.857 suspende temporalmente el artículo 4 de la Ley 20.765 y fija topes hasta el 7 abr 2027.
-
 ### CNE-MEPCO-DIC-2026 · Comisión Nacional de Energía (CNE), Chile
 
 - **Qué mide:** Informe MEPCO — Decreto Exento 314 (paridad desde el 24 de diciembre de 2026)
@@ -567,7 +529,7 @@
 - **Fórmula / tabla:** Precios de paridad por combustible y tipo de cambio de referencia
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 24 · RD congeló el precio; Chile cambió los impuestos
-- **Notas:** Decreto Exento 314 (22 dic 2026, publicado 23 dic) fija precios de paridad desde el 24 dic: gasolina 93 776,029.6 CLP/m³; 97 877,429.4; diésel 1,021,978.4; GLP 444,588.4; cita la Ley 21.857; tipo de cambio de referencia 1,029.39 CLP/US$ (rango 1,028.38–1,030.25). Decreto 313 es la referencia de banda media.
+- **Notas:** Decreto Exento 314 (22 dic 2026, publicado 23 dic) fija precios de paridad desde el 24 dic: gasolina 93 776,029.6 CLP/m³; 97 877,429.4; diésel 1,021,978.4; GLP 444,588.4; cita la Ley 21.857; tipo de cambio de referencia 1,029.39 CLP/US$ (rango 1,028.38–1,030.25). Decreto 313 es la referencia de banda media. MEPCO (Ley 20.765): componente variable del impuesto específico a gasolinas, diésel, GLP y GNC; banda ±5% respecto de paridad; ajuste semanal.
 
 ### BCN-LEY-21857-2026 · Biblioteca del Congreso Nacional (BCN), Chile
 
@@ -582,6 +544,104 @@
 - **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
 - **Láminas:** 24 · RD congeló el precio; Chile cambió los impuestos
 - **Notas:** Publicada el 17 nov 2026. Topes desde el primer decreto posterior a la entrada en vigencia hasta el 7 abr 2027; el MEPCO normal retoma el 8 abr 2027; recuperación del IEC diésel para transporte de carga 90% (≤6.000 UF), 65% (>6.000–20.000 UF) y 50% (>20.000 UF) en 2027; reintegro de peajes sube de 35% a 70% en 2027; crédito tributario para transporte público de pasajeros. No elimina el MEPCO: suspende temporalmente su artículo 4 y agrega topes.
+
+### EIA-WTI-DIARIO-2026 · EIA / FRED (St. Louis Fed)
+
+- **Qué mide:** Crude Oil Prices: West Texas Intermediate (WTI), Cushing, Oklahoma (DCOILWTICO)
+- **URL:** https://fred.stlouisfed.org/series/DCOILWTICO
+- **Período:** ene–dic 2026
+- **Corte:** 22 dic 2026
+- **Acceso:** 29 dic 2026
+- **Unidad:** US$/barril
+- **Geografía:** Estados Unidos
+- **Fórmula / tabla:** Promedio mensual de cotizaciones diarias; diciembre promedio parcial al 22 dic
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%
+- **Notas:** Promedios mensuales 2026: ene 60.04; feb 64.51; mar 91.38; abr 100.32; may 102.13; jun 84.81; jul 80.46; ago 83.90; sep 97.31; oct 102.07; nov 89.38; dic parcial 83.37 (16 observaciones al 22 dic; último dato 86.64). Índice enero 2026 = 100: 100.00; 107.45; 152.20; 167.09; 170.10; 141.26; 134.01; 139.74; 162.08; 170.00; 148.87; 138.86. Pico may 170.10 y oct 170.00 (+70.0% vs enero).
+
+### FRED-GASOLINA-EEUU-2026 · EIA / FRED (St. Louis Fed)
+
+- **Qué mide:** Regular Gasoline Retail Price, U.S. (GASREGW)
+- **URL:** https://fred.stlouisfed.org/series/GASREGW
+- **Período:** ene–dic 2026
+- **Corte:** 21 dic 2026
+- **Acceso:** 29 dic 2026
+- **Unidad:** US$/galón
+- **Geografía:** Estados Unidos
+- **Fórmula / tabla:** Promedio mensual de medias semanales; diciembre parcial al 21 dic
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 08 · El crudo llegó a subir 70%; el surtidor local, 17–25%
+- **Notas:** Promedios mensuales 2026: ene 2.809; feb 2.908; mar 3.638; abr 4.103; may 4.479; jun 4.050; jul 3.932; ago 4.058; sep 4.355; oct 4.310; nov 3.820; dic parcial 3.394 (3 semanas al 21 dic; última 3.324). Índice enero 2026 = 100: 100.00; 103.52; 129.51; 146.07; 159.45; 144.18; 139.98; 144.46; 155.04; 153.44; 135.99; 120.83. Pico may +59.5% vs enero.
+
+### HACIENDA-INVERSION-S1-2026 · Ministerio de Hacienda y Economía
+
+- **Qué mide:** Inversión pública alcanza RD$60,644.1 millones durante el primer semestre de 2026
+- **URL:** https://www.hacienda.gob.do/inversion-publica-alcanza-rd60644-1-millones-durante-el-primer-semestre-de-2026/
+- **Período:** 1S 2026
+- **Corte:** 19 ago 2026
+- **Acceso:** 29 dic 2026
+- **Unidad:** RD$ millones
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** Resumen institucional de inversión pública ejecutada en el primer semestre
+- **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 22 · El subsidio de un año equivale a 85–92% del Metro
+- **Notas:** Página oficial publicada el 19 ago 2026. El HTML no expone el enlace directo al informe ni el detalle por línea del Metro; se cita como referencia del informe semestral. El costo por línea se reconstruye con OPRET, prensa y el registro de Hacienda citado por Listín; las cifras no constituyen liquidación auditada.
+
+### LISTIN-HACIENDA-2026 · Listín Diario / Ministerio de Hacienda
+
+- **Qué mide:** Obras de transporte llevaron mayor volumen financiero en la inversión pública
+- **URL:** https://listindiario.com/economia/20260901/obras-transporte-llevaron-mayor-volumen-financiero-inversion-publica_920362.html
+- **Período:** 2026
+- **Corte:** 1 sep 2026
+- **Acceso:** 29 dic 2026
+- **Unidad:** RD$ millones
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** Línea 2C: costo ejecutado RD$2,421.39M y costo total RD$43,403.6M, según el informe semestral de Hacienda.
+- **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 22 · El subsidio de un año equivale a 85–92% del Metro
+- **Notas:** La cifra de 43,403.6M aparece como costo total del proyecto; no se concilia con el costo presupuestario de 38,111.5M del informe anual 2025. Se usa el nominal redondeado de 43,404M en la estimación provisional de la lámina 22.
+
+### CDN-METRO-2025 · CDN
+
+- **Qué mide:** Metro 15 años después sostiene su promesa de modernidad
+- **URL:** https://cdn.com.do/investigacion/metro-15-anos-despues-sostiene-su-promesa-de-modernidad/
+- **Período:** 2005–2025
+- **Corte:** 14 sep 2025
+- **Acceso:** 29 dic 2026
+- **Unidad:** US$ millones
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** Costos reportados por línea
+- **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 22 · El subsidio de un año equivale a 85–92% del Metro
+- **Notas:** Publicado el 14 sep 2025. Reporta Línea 1 US$762M; Línea 2A US$813M; Línea 2B US$469M (suma US$2,044M). La cifra de L1 difiere del dato de Diario Libre usado en el deck 007 (US$699M) y la suma difiere del total OPRET 2005–2018 de US$1,795.25M; no se concilian alcance ni fecha. Se usa como referencia de orden de magnitud para la estimación provisional de la lámina 22.
+
+### OPRET-METRO-2294 · OPRET
+
+- **Qué mide:** OPRET destaca avance de los trabajos de ampliación de la Línea 1 del Metro
+- **URL:** https://www.opret.gob.do/Noticias/NoticiaDetalle?Id_Noticia=2294
+- **Período:** 2025
+- **Corte:** 8 oct 2025
+- **Acceso:** 29 dic 2026
+- **Unidad:** US$ millones
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** Inversión total declarada de la ampliación de la Línea 1
+- **Confianza:** B (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 22 · El subsidio de un año equivale a 85–92% del Metro
+- **Notas:** OPRET (8 oct 2025): inversión total de la ampliación de la Línea 1 ≈US$260M. La estimación provisional en pesos de 2026 de la lámina 22 usa una cifra nominal reportada de RD$13,925M y un factor IPC; no coincide con la conversión directa de US$260M y se presenta como estimación, no como liquidación.
+
+### BCRD-IPC-NOV-2026 · Banco Central de la República Dominicana (BCRD)
+
+- **Qué mide:** Índice de Precios al Consumidor, noviembre 2026
+- **URL:** https://www.bancentral.gov.do/
+- **Período:** nov 2026
+- **Corte:** nov 2026
+- **Acceso:** 29 dic 2026
+- **Unidad:** índice y %
+- **Geografía:** República Dominicana
+- **Fórmula / tabla:** IPC general nov 2026 142.74; oct 2026 142.04; variación mensual +0.49%; interanual +4.91%; núcleo +4.42%
+- **Confianza:** A (A = oficial verificable; B = oficial parcial; C = prensa seria; D = estimación)
+- **Láminas:** 22 · El subsidio de un año equivale a 85–92% del Metro
+- **Notas:** Factores aproximados usados en la estimación de la lámina 22: L1 2.0604; L2A 1.6675; L2B 1.4433; L2C 1.0199; ampliación L1 1.0660. Se derivan de la serie IPC del BCRD y de los años de inversión reportados; la estimación es propia y provisional, no una liquidación factura por factura.
 
 ## Reglas
 

@@ -652,10 +652,13 @@ y slogan. No se compone con isotipo ni con texto HTML.
 ### 3.14 `sources`
 
 Columnas generadas desde `sources`; no se escriben a mano. Con 18 fuentes o
-menos van dos columnas; con más, tres para no salir del área segura.
+menos van dos columnas; con más, tres, y con más de 28, cinco. Para listas
+densas se usa `compact: true` (12 px, menos gap) y, si supera ~40 entradas,
+`tight: true` (interlineado 1.1 y columnas CSS balanceadas por altura); `cols`
+fuerza el número de columnas. La letra nunca baja de 12 px.
 
 ```json
-{ "type": "sources", "copy": { "title": "Fuentes oficiales" } }
+{ "type": "sources", "copy": { "title": "Fuentes oficiales", "compact": true, "tight": true, "cols": 6 } }
 ```
 
 ### 3.15 `raw`

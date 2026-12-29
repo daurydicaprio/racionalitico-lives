@@ -11,6 +11,7 @@ Archivos:
 - `subsidio-mensual-2026.csv`
 - `subsidio-combinado-2026.csv`
 - `costo-oportunidad-2026.csv`
+- `metro-constante-2026.csv`
 - `chile-combustibles-2026-2028.csv`
 - `macro-2026.csv`
 
@@ -53,8 +54,8 @@ La columna sirve para comparar la estructura del costo, no para sustituir el PPI
 
 ## Serie mundial 2017–2026 (barril vs producto refinado)
 
-Archivo: `serie-mundial-2017-2026.csv`. Alimenta la tabla anual de la lámina 16
-y la serie de primas del acto «El precio».
+Archivo: `serie-mundial-2017-2026.csv`. Alimenta la tabla anual de la lámina 15
+y la serie de primas de la lámina 13.
 
 | Columna | Fuente | Regla |
 |---|---|---|
@@ -85,39 +86,54 @@ y la serie de primas del acto «El precio».
 - 2026 es parcial: WTI y gasolina, ene–oct. No se compara con el cierre de
   noviembre para no mezclar promedio con spot.
 
-## Serie mensual 2026 (apertura)
+## Serie mensual 2026 (apertura, lámina 8)
 
 Archivos: `serie-mensual-2026.csv` y `precios-locales-2026.csv`. Alimentan las
 láminas 8–14, que abren la sección «El precio».
 
 | Columna | Fuente | Regla |
 |---|---|---|
-| `wti_us_bbl` | EIA, Cushing WTI spot | Promedio mensual, enero–octubre 2026. |
+| `wti_us_bbl` | EIA / FRED `DCOILWTICO` | Promedio mensual de cotizaciones diarias, enero–noviembre 2026; diciembre parcial al 22 dic (16 observaciones; último dato 86.64). |
+| `wti_indice` | Cálculo propio | `wti_us_bbl ÷ 60.04 (enero 2026) × 100`. |
 | `refinada_us_gal` | EIA, U.S. Gulf Coast regular spot | Promedio mensual, enero–octubre 2026. |
 | `refinada_us_bbl` | Cálculo propio | `refinada_us_gal × 42`. |
 | `prima_pct` | Cálculo propio | `(refinada_us_bbl ÷ wti_us_bbl − 1) × 100`. |
-| `premium_rd_gal` / `regular_rd_gal` | MICM | Precio oficial al inicio de 2026 y en las semanas 28 nov–4 dic y 26 dic 2026–1 ene 2027. |
+| `gasolina_eeuu_us_gal` | EIA / FRED `GASREGW` | Promedio mensual de medias semanales, enero–noviembre 2026; diciembre parcial al 21 dic (3 semanas; última 3.324). |
+| `gasolina_eeuu_indice` | Cálculo propio | `gasolina_eeuu_us_gal ÷ 2.809 (enero 2026) × 100`. |
+| `regular_rd_gal` / `premium_rd_gal` | MICM | Precio oficial vigente al cierre de cada mes; diciembre: semana 26 dic 2026–1 ene 2027. |
+| `regular_rd_indice` / `premium_rd_indice` | Cálculo propio | `precio mensual ÷ precio de enero 2026 × 100` (regular 272.50; Premium 290.10). |
+| `estado_wti` / `estado_eeuu` / `estado_rd` | Cálculo propio | `observado` / `parcial` / `oficial`; diciembre marca el corte parcial de WTI y EE.UU. |
 
 ### Verificación
 
 - Enero: `2.050 × 42 = 86.10`; `86.10 ÷ 60.04 − 1 = 43.4%`.
 - Octubre: `3.341 × 42 = 140.32`; `140.32 ÷ 102.07 − 1 = 37.5%`.
-- Enero→octubre: WTI `102.07 ÷ 60.04 − 1 = 70.0%`; refinada
-  `140.32 ÷ 86.10 − 1 = 63.0%`.
-- Premium RD: `362.10 ÷ 290.10 − 1 = 24.8%`; regular
-  `317.50 ÷ 272.50 − 1 = 16.5%`.
+- Noviembre (WTI): `89.38`; índice `148.87`.
+- Diciembre parcial: WTI `83.37` (índice `138.86`, +38.9% vs enero); gasolina
+  EE.UU. `3.394` (índice `120.83`, +20.8%).
+- Picos: WTI mayo `170.10` y octubre `170.00` (+70.0% vs enero); gasolina EE.UU.
+  mayo `159.45` (+59.5%).
+- Premium RD: `362.10 ÷ 290.10 − 1 = 24.8%` (índice `124.82`); regular
+  `317.50 ÷ 272.50 − 1 = 16.5%` (índice `116.51`).
+- La lámina 8 usa un solo eje (índice enero 2026 = 100) para comparar cuatro
+  series con unidades distintas; diciembre se marca con círculo hueco y un
+  asterisco por ser parcial.
 
 ### Límites
 
 - Son promedios mensuales, no la cotización de una semana específica. El
   precio local es el precio oficial congelado, no un promedio mensual.
-- La comparación mezcla el promedio internacional enero–octubre con el precio
-  local de la semana del 26 de diciembre; sirve para mostrar la dirección y la
-  magnitud, no para calcular un subsidio exacto.
+- Diciembre es parcial: WTI al 22 dic y gasolina EE.UU. al 21 dic. El valor de
+  RD es el precio oficial de la semana 26 dic 2026–1 ene 2027, no un promedio.
+- La comparación mezcla promedios internacionales con el precio local de cierre
+  de mes; sirve para mostrar dirección y magnitud, no para calcular un subsidio
+  exacto.
 - La brecha entre el producto refinado y el precio local incluye impuestos,
   márgenes de comercialización y subsidio; no es toda subsidio.
+- `refinada_us_gal` y `prima_pct` solo se calculan ene–oct: no se mezclan los
+  promedios mensuales con el cierre parcial de noviembre–diciembre.
 
-## Subsidio, costo de oportunidad y Chile (láminas 20–25)
+## Subsidio, costo de oportunidad y Chile (láminas 19–25)
 
 ### Combustibles: observado, anunciado y proyección
 
@@ -132,15 +148,23 @@ láminas 8–14, que abren la sección «El precio».
 
 ### Cuenta combinada y costo de oportunidad
 
+Base principal: **observado+anunciado**, no la proyección.
+
 - Electricidad: cierre estimado **RD$121,501.5M** (Digepres vía Diario Libre, 7
   dic 2026); presupuesto inicial 2026 RD$92,475.8M (Ley 99-25).
-- Combustibles: proyección de cierre **~RD$50,000M**.
-- Combinado: `121,501.5 + 50,000 = 171,501.5` (redondeo de título: 171,500).
-- Participación: `121,501.5 ÷ 171,501.5 = 70.8%`; `50,000 ÷ 171,501.5 = 29.2%`.
+- Combustibles: observado+anunciado **RD$48,323M**.
+- Total base: `121,501.5 + 48,323 = 169,824.5` (redondeo de título: ~RD$170,000M).
+- Participación base: `121,501.5 ÷ 169,824.5 = 71.5%`;
+  `48,323 ÷ 169,824.5 = 28.5%`.
+- Escenario con proyección de combustibles (`~50,000`):
+  `121,501.5 + 50,000 = 171,501.5` (redondeo: ~RD$171,500M); participación
+  electricidad `70.8%`; combustibles `29.2%`.
 - Denominadores (presupuestos aprobados 2026, Ley 99-25, PGE 2027 Tabla 40):
   MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M.
-- Ratios: `171,501.5 ÷ 332,030.6 = 51.7%`; `÷ 180,686.7 = 94.9%`;
-  `÷ 73,881.7 = 232.1%` (2.32 veces).
+- Ratios base: `169,824.5 ÷ 332,030.6 = 51.1%` (Educación);
+  `÷ 180,686.7 = 94.0%` (Salud); `÷ 73,881.7 = 229.9%` (MOPC, 2.30 veces).
+- Ratios con proyección de combustibles: `171,501.5 ÷ 332,030.6 = 51.7%`;
+  `÷ 180,686.7 = 94.9%`; `÷ 73,881.7 = 232.1%` (2.32 veces).
 
 ### Chile (solo combustibles)
 
@@ -150,14 +174,47 @@ láminas 8–14, que abren la sección «El precio».
 - Conversión con CLP$1,029.39/US$ (CNE, 24 dic 2026): 2026
   `278,827 ÷ 1,029.39 = US$270.9M`; 2027 `US$508.5M`; 2028 `US$17.8M`; total
   `US$797.2M`.
-- RD combustibles: `50,000 ÷ 60.21 = US$830.4M` (tipo de cambio de referencia
-  de la semana, BCRD). La conversión de electricidad daría
-  `121,501.5 ÷ 60.21 = US$2,018.0M`, pero la lámina 24 compara solo
-  combustibles.
+- RD combustibles base: `48,323 ÷ 60.21 = US$802.6M ≈ US$803M` (tipo de cambio
+  de referencia de la semana, BCRD). Con proyección de cierre:
+  `50,000 ÷ 60.21 = US$830.4M ≈ US$830M`.
+- La lámina 24 compara solo combustibles; la conversión de electricidad daría
+  `121,501.5 ÷ 60.21 = US$2,018.0M`, pero no se usa en esa comparación.
 - Instrumentos: RD congela precios y compensa semanalmente (tope RD$1,500M;
   vigencia hasta 7 ene 2027). Chile varía el impuesto específico vía MEPCO
   (Ley 20.765) y, con la Ley 21.857 (17 nov 2026), topa gasolinas y rebaja el
   diésel CLP$100/L hasta el 7 abr 2027; el MEPCO normal retoma el 8 abr 2027.
+
+### Metro en pesos de 2026 (lámina 22)
+
+Archivo: `metro-constante-2026.csv`. Estimación provisional, no liquidación
+auditada.
+
+| Tramo | Nominal (RD$M) | Factor aprox. | Pesos 2026 (RD$M) |
+|---|---:|---:|---:|
+| Línea 1 | 25,130 | 2.0604 | 51,778 |
+| Línea 2A | 34,619 | 1.6675 | 57,727 |
+| Línea 2B | 21,788 | 1.4433 | 31,446 |
+| Línea 2C | 43,404 | 1.0199 | 44,266 |
+| Subtotal 4 líneas | 124,941 | — | 185,217 |
+| Ampliación Línea 1 | 13,925 | 1.0660 | 14,844 |
+| Total | 138,866 | — | 200,061 |
+
+- Ratios contra el subsidio combinado base (169,824.5):
+  `169,824.5 ÷ 200,061 = 84.9%`; `169,824.5 ÷ 185,217 = 91.7%`.
+- Con la proyección de combustibles (171,501.5): `85.7%` y `92.6%`
+  (redondeo de la lámina: 85–92%).
+- Factores aproximados usados: L1 2.0604; L2A 1.6675; L2B 1.4433; L2C 1.0199;
+  ampliación L1 1.0660. Se derivan de la actualización por IPC a noviembre de
+  2026 (BCRD: índice 142.74; variación mensual +0.49%; interanual +4.91%) y de
+  los años de inversión reportados. No son una liquidación factura por factura.
+- Las cifras nominales son redondeos de costos reportados en Hacienda, OPRET y
+  prensa (ver `deck.json → sources`). Los antecedentes no coinciden entre sí:
+  CDN reporta L1 US$762M, L2A US$813M y L2B US$469M; OPRET citó un total
+  2005–2018 de US$1,795.25M; la L2C aparece en RD$43,403.6M (Listín/Hacienda);
+  la ampliación de L1 se reportó en ~US$260M por OPRET, mientras la tabla usa
+  un nominal de RD$13,925M. Son referencias de orden de magnitud.
+- Excluye teleféricos y otras extensiones en construcción. El subsidio es de un
+  solo año (2026); el costo del Metro se acumuló durante varios años.
 
 ### Balance macro (lámina 25)
 
@@ -173,7 +230,8 @@ láminas 8–14, que abren la sección «El precio».
 ### Límites
 
 - La cuenta combinada no es un registro contable único: suma un cierre estimado
-  (electricidad) y una proyección (combustibles) con cortes y fuentes distintos.
+  (electricidad) y un piso observado+anunciado (combustibles) con cortes y
+  fuentes distintos; el escenario con proyección se declara aparte.
 - El piso observado+anunciado de combustibles es ~RD$48,323M; la proyección de
   prensa ~RD$50,000M supone un ritmo mayor y no se trata como observada.
 - Los presupuestos de Educación, Salud y MOPC son **aprobados**, no ejecutados.
@@ -181,11 +239,14 @@ láminas 8–14, que abren la sección «El precio».
   de la ley, la paridad proyectada y el tipo de cambio.
 - La comparación RD–Chile es de instrumento y orden de magnitud, no de tamaño
   de economía. Chile mide un paquete de tres años; RD, un año de combustibles.
+- La estimación del Metro en pesos de 2026 es provisional, con factores
+  aproximados y nominales redondeados; no es una liquidación auditada y no
+  incluye teleféricos ni otras extensiones en construcción.
 
-## Nota sobre la equivalencia con obras (retirada)
+## Nota sobre comparaciones retiradas y la comparación con el Metro
 
-La comparación con obras (Metro L1, túneles, escuelas) se retiró del deck en la
-reestructuración de diciembre de 2026. El archivo `obras-equivalentes.csv` se
-eliminó para evitar que siguiera circulando con el acumulado anterior de
-RD$46,145M. El costo de oportunidad vigente se calcula contra presupuestos
-aprobados en `costo-oportunidad-2026.csv`.
+La equivalencia con obras (túneles, escuelas y otras) se retiró en la
+reestructuración de diciembre de 2026; `obras-equivalentes.csv` se eliminó para
+no dejar cifras atadas al acumulado anterior de RD$46,145M. La única
+comparación de magnitud vigente es la del Metro en `metro-constante-2026.csv`,
+presentada con sus propios límites y como estimación provisional.
