@@ -1,4 +1,4 @@
-# Notas — subsidio 2026, costo de oportunidad y Chile (láminas 21–30)
+# Notas — subsidio 2026, costo de oportunidad y Chile (láminas 23–32)
 
 Resumen metodológico de las láminas nuevas o reestructuradas. Las fórmulas
 completas están en `notas-serie-anual.md`.
@@ -16,9 +16,9 @@ completas están en `notas-serie-anual.md`.
   suma `48,323*`.
 - **Proyección de cierre:** ~RD$50,000M, atribuida a datos del MICM/Hacienda
   por Acento (19 nov 2026). Es una proyección de prensa, no ejecución oficial.
-  No es la base principal de la lámina 24 ni de la lámina 21.
+  No es la base principal de la lámina 26 ni de la lámina 23.
 
-## 2. Cuenta combinada (lámina 24)
+## 2. Cuenta combinada (lámina 26)
 
 | Partida | Monto (RD$M) | Tipo | Corte |
 |---|---:|---|---|
@@ -34,7 +34,7 @@ completas están en `notas-serie-anual.md`.
   (electricidad `70.8%`; combustibles `29.2%`). Se muestra solo como nota.
 - No es una sola ejecución contable. El título redondea a RD$170,000 millones.
 
-## 3. Costo de oportunidad (lámina 27)
+## 3. Costo de oportunidad (lámina 29)
 
 Denominadores: presupuestos aprobados 2026 (Ley 99-25), PGE 2027, Tabla 40.
 Numerador base: subsidio combinado observado+anunciado 169,824.5.
@@ -50,7 +50,7 @@ Numerador base: subsidio combinado observado+anunciado 169,824.5.
 - Con la proyección de combustibles (~RD$50,000M), el total sería 171,501.5 y
   los ratios 51.7% / 94.9% / 232.1%; se documenta como escenario, no como base.
 
-## 4. Chile: instrumento y costo fiscal (lámina 28)
+## 4. Chile: instrumento y costo fiscal (lámina 30)
 
 - **MEPCO (Ley 20.765):** componente variable del impuesto específico a
   gasolinas, diésel, GLP y GNC; banda de ±5% respecto de paridad; ajuste
@@ -69,7 +69,7 @@ Numerador base: subsidio combinado observado+anunciado 169,824.5.
 - La comparación es de instrumento y orden de magnitud. Chile también
   intervino; no se afirma que su mecanismo cause su evolución macroeconómica.
 
-## 5. Comparación con el Metro (lámina 26)
+## 5. Comparación con el Metro (lámina 28)
 
 Estimación provisional en pesos de 2026; no es una liquidación auditada.
 
@@ -98,7 +98,7 @@ Estimación provisional en pesos de 2026; no es una liquidación auditada.
   por OPRET, frente al nominal de RD$13,925M usado en la tabla. Las cifras no
   se presentan como una liquidación única oficial.
 
-## 6. Balance de plazo (lámina 30)
+## 6. Balance de plazo (lámina 32)
 
 - Crecimiento RD +5.1% interanual en noviembre de 2026 (BCRD); no es promedio
   anual.
@@ -112,23 +112,36 @@ Estimación provisional en pesos de 2026; no es una liquidación auditada.
 
 ## 7. Nuevas láminas de la edición 0.12.0
 
-- **Lámina 18 — crudo real por mandato:** WTI real = nominal × IPC EE.UU. nov
+- **Lámina 20 — crudo real por mandato:** WTI real = nominal × IPC EE.UU. nov
   2026 (337.196) ÷ IPC promedio del mandato; 16 ago–15 ago; últimos datos
   parciales al 22 dic 2026. Ver `precio-crudo-mandatos-2004-2026.csv` y
   `notas-serie-anual.md`.
-- **Lámina 20 — gasolina internacional:** GPP, 21 dic 2026, US$/L; RD Premium
+- **Lámina 22 — gasolina internacional:** GPP, 21 dic 2026, US$/L; RD Premium
   1.57; promedio mundial 1.29; EE.UU. mid-grade 0.96. No se usa el porcentaje
   interno inconsistente de la página de RD. Ver
   `precios-gasolina-internacional-2026.csv`.
-- **Lámina 22 — subsidio eléctrico:** serie Digepres 2020–2025 (vía El Nacional)
+- **Lámina 24 — subsidio eléctrico:** serie Digepres 2020–2025 (vía El Nacional)
   y cierre estimado 2026 (vía Diario Libre); 3.54× desde 2020. La serie no
   cubre años previos a 2020 y 2020 mezcla dos gobiernos. Ver
   `subsidio-electrico-2020-2026.csv`.
-- **Lámina 25 — subsidio y PIB:** 169,824.5 ÷ 8,723,358.7 = 1.95% del PIB
+- **Lámina 27 — subsidio y PIB:** 169,824.5 ÷ 8,723,358.7 = 1.95% del PIB
   nominal 2026; déficit 4.2% del PIB; subsidio ÷ déficit = 46.4%. Ver
   `subsidio-pib-2026.csv`.
-- **Lámina 29 — RD y Chile 2026:** proyecciones BCRD (+4.7%) y BCCh (−0.5%;
+- **Lámina 31 — RD y Chile 2026:** proyecciones BCRD (+4.7%) y BCCh (−0.5%;
   minería −7.5%; no minero +0.5%). Sin atribución causal al instrumento de
   combustibles. Ver `crecimiento-2026-chile-rd.csv`.
-- **Lámina 17 — cronología:** se añaden la guerra arancelaria (feb 2025) y el
+- **Lámina 19 — cronología:** se añaden la guerra arancelaria (feb 2025) y el
   choque EE.UU.–Irán/Hormuz (feb 2026); Gaza y mar Rojo se agrupan en 2023.
+
+## 8. Láminas de la edición 0.13.0
+
+- **Lámina 8 — recorrido mensual:** la animación avanza 3.5 s por mes y
+  actualiza las cuatro tarjetas con nivel, variación del mes (vs mes anterior)
+  y variación acumulada (vs enero). El índice sigue siendo enero 2026 = 100.
+- **Lámina 9 — tabla mensual:** 12 filas y tres bloques (WTI con precio, var.
+  mes e índice; gasolina EE.UU. con precio y var. mes; RD oficial regular y
+  Premium). La columna de precio del WTI va destacada con `.col-hi`. La var.
+  del mes usa el mes anterior; el índice usa enero 2026 = 100.
+- **Lámina 10 — tabla breve:** cuatro indicadores (WTI, EE.UU., RD regular y
+  RD Premium) con precio de diciembre, cambio del mes y cambio ene→dic*. La fila
+  del WTI va resaltada. Diciembre es parcial en WTI y EE.UU. y oficial en RD.

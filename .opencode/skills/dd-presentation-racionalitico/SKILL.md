@@ -477,6 +477,16 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     vez de extrapolar. Las comparaciones entre países o períodos se presentan
     como resultado macro, no como causalidad de un instrumento de precios.
 
+45. **Una animación de datos dice el número; si no, es decoración.** Si un
+    recorrido mueve un cursor o un punto sobre una serie temporal, debe avanzar
+    lo bastante lento para leerse (≥3 s por paso en una serie mensual) y
+    actualizar en cada paso el valor visible y su variación (mes y acumulada),
+    no solo la posición del cursor. El HTML por defecto deja el corte final para
+    captura, impresión y `prefers-reduced-motion`; `A` pausa y reanuda sin
+    perder el paso. El detalle exacto de la serie va en una tabla inmediata con
+    la columna que el autor quiera destacar marcada en acento (`col.hi`) y el
+    resto en tinta neutra.
+
 ### 3.1 Esqueleto obligatorio de todo deck
 
 Ningún deck se considera completo si falta una de estas piezas. `new-deck.mjs`
@@ -869,6 +879,7 @@ costas); ver `plan.md`, Fase 9.
       `ranges`, `heatmap`, `stack`) caben y se leen en ambos tamaños.
 - [ ] La lámina `monthly` pasa sus `checks` (oficial + subsidio = sin subsidio),
       su `validation.vary` (el volumen no es un promedio fijo) y su total anual.
+- [ ] Toda animación temporal muestra el número y el porcentaje de cada paso; la tabla mensual inmediata destaca una sola columna en acento y el resumen breve no supera 4–5 filas.
 - [ ] Títulos y contenido de datos comparten eje (`.stage--data`).
 - [ ] Ninguna lámina supera ~120 palabras visibles; el detalle vive en el footnote.
 - [ ] Cada bucle es único, sutil y señala el dato correcto.

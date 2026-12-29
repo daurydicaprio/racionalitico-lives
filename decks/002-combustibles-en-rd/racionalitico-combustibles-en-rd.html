@@ -1198,6 +1198,12 @@
       font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
     }
 
+    /* Recorrido mensual (month): cursor y tarjetas avanzan mes a mes.
+       Lo controla JS; `A` pausa y reanuda, reduced motion deja diciembre. */
+    .idx-chart .idx-month { fill: var(--muted); font-weight: 400; }
+    .idx-chart .idx-month.is-current { fill: var(--text-sec); font-weight: 800; }
+    .idx-chart .kpi-sub { font-variant-numeric: tabular-nums; }
+
     @keyframes dashFlow { to { stroke-dashoffset: -22; } }
     .slide.active .loop-dash,
     .slide.active .loop-dash path {
@@ -3914,6 +3920,12 @@
     [data-theme="dark"] .fuel-table tr.is-total td { background: rgba(255, 255, 255, 0.06); }
     .fuel-table thead tr:first-child th { border-bottom: 1px solid var(--border); }
     .fuel-table thead tr:first-child th span { display: block; }
+    .fuel-table th.col-hi { color: var(--accent-text); }
+    .fuel-table td.col-hi {
+      color: var(--accent-text);
+      font-weight: 900;
+      background: rgba(229, 36, 33, 0.10);
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .slide.active .import-donut__arc { animation: none !important; stroke-dashoffset: 21; }
@@ -4393,7 +4405,7 @@
     </div>
     <div class="slide-meta">
       <a class="ui-btn ui-btn--home" href="../../index.html" title="Volver al índice de presentaciones" aria-label="Volver al índice de presentaciones">← INICIO</a>
-      <span id="slideCounter">01 / 33</span>
+      <span id="slideCounter">01 / 35</span>
       <button class="ui-btn" id="themeBtn">TEMA (T)</button>
       <button class="ui-btn" id="helpBtn">ATAJOS (M)</button>
       <a class="ui-btn ui-btn--sources" href="../../fuentes/002-combustibles-en-rd/index.html" title="Abrir el archivo de fuentes"><span class="ui-btn__long">VER </span>FUENTES</a>
@@ -4558,35 +4570,36 @@
 
     <!-- 08 · El crudo llegó a subir 70%; el surtidor local, 17–25% -->
     <section class="slide" id="slide-8" data-key="%" data-title="El crudo llegó a subir 70%; el surtidor local, 17–25%">
-      <div class="stage stage--ed idx-chart">
+      <div class="stage stage--ed idx-chart" data-month-tour data-step-ms="3500" data-hold-ms="4000">
         <style>
           @media (prefers-reduced-motion: reduce) { .idx-chart .idx-cursor { display: none; } }
         </style>
+        <script type="application/json" class="month-tour-data">{"months":["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic*"],"xs":[62.0,154.5,247.1,339.6,432.2,524.7,617.3,709.8,802.4,894.9,987.5,1080.0],"series":[{"key":"wti","digits":2,"ys":[215.1,199.5,106.1,75.0,68.7,128.9,144.1,132.1,85.4,68.9,113.0,133.9],"values":[60.04,64.51,91.38,100.32,102.13,84.81,80.46,83.9,97.31,102.07,89.38,83.37]},{"key":"us","digits":3,"ys":[215.1,207.8,153.5,118.9,90.9,122.8,131.6,122.2,100.1,103.5,139.9,171.6],"values":[2.809,2.908,3.638,4.103,4.479,4.05,3.932,4.058,4.355,4.31,3.82,3.394]},{"key":"regular","digits":2,"ys":[215.1,215.1,211.3,203.6,198.3,192.9,189.8,186.0,180.6,180.6,180.6,180.6],"values":[272.5,272.5,277.5,287.5,294.5,301.5,305.5,310.5,317.5,317.5,317.5,317.5]},{"key":"premium","digits":2,"ys":[215.1,215.1,204.3,197.8,185.6,178.4,180.5,178.4,169.7,166.1,163.3,163.3],"values":[290.1,290.1,305.1,314.1,331.1,341.1,338.1,341.1,353.1,358.1,362.1,362.1]}]}</script>
         <div class="ed">
           <div class="ed-head">
             <h2 class="ed-title anim" style="max-width: none;">El crudo llegó a subir <span class="accent">70%</span>. El surtidor local, <span class="accent">17–25%</span>.</h2>
             <p class="ed-context ed-context--plain anim d1">El WTI llegó a subir <strong>70%</strong> y la gasolina de EE.UU. <strong>59%</strong>; los precios locales, <strong>17–25%</strong>. La diferencia la compensó el Estado.</p>
           </div>
           <div class="kpi-strip kpi-strip--plain anim d1" style="margin-top: 2px; margin-bottom: 8px; column-gap: clamp(14px, 2vw, 28px);">
-            <div class="kpi kpi--accent">
+            <div class="kpi kpi--accent" data-tour-card="wti">
               <div class="kpi-label">WTI · US$/BARRIL</div>
-              <div class="kpi-num" style="font-size: clamp(1.35rem, 2vw, 1.85rem);">83.37</div>
-              <div class="kpi-sub">dic* · +39% ene→dic* · pico +70%</div>
+              <div class="kpi-num" data-tour-value style="font-size: clamp(1.35rem, 2vw, 1.85rem);">83.37</div>
+              <div class="kpi-sub" data-tour-sub>dic* · −6.7% mes · +38.9% año</div>
             </div>
-            <div class="kpi">
+            <div class="kpi" data-tour-card="us">
               <div class="kpi-label">GASOLINA EE.UU. · US$/GALÓN</div>
-              <div class="kpi-num" style="font-size: clamp(1.35rem, 2vw, 1.85rem);">3.394</div>
-              <div class="kpi-sub">dic* · +21% ene→dic* · pico +59%</div>
+              <div class="kpi-num" data-tour-value style="font-size: clamp(1.35rem, 2vw, 1.85rem);">3.394</div>
+              <div class="kpi-sub" data-tour-sub>dic* · −11.2% mes · +20.8% año</div>
             </div>
-            <div class="kpi">
+            <div class="kpi" data-tour-card="regular">
               <div class="kpi-label">RD REGULAR · RD$/GALÓN</div>
-              <div class="kpi-num" style="font-size: clamp(1.35rem, 2vw, 1.85rem);">317.50</div>
-              <div class="kpi-sub">26 dic · +16.5% desde enero</div>
+              <div class="kpi-num" data-tour-value style="font-size: clamp(1.35rem, 2vw, 1.85rem);">317.50</div>
+              <div class="kpi-sub" data-tour-sub>dic* · 0.0% mes · +16.5% año</div>
             </div>
-            <div class="kpi">
+            <div class="kpi" data-tour-card="premium">
               <div class="kpi-label">RD PREMIUM · RD$/GALÓN</div>
-              <div class="kpi-num" style="font-size: clamp(1.35rem, 2vw, 1.85rem);">362.10</div>
-              <div class="kpi-sub">26 dic · +24.8% desde enero</div>
+              <div class="kpi-num" data-tour-value style="font-size: clamp(1.35rem, 2vw, 1.85rem);">362.10</div>
+              <div class="kpi-sub" data-tour-sub>dic* · 0.0% mes · +24.8% año</div>
             </div>
           </div>
           <div style="margin-top: 4px;">
@@ -4610,18 +4623,18 @@
                 <text x="50" y="94.3" text-anchor="end" fill="var(--muted)" font-size="13" class="mono">160</text>
                 <line x1="62" y1="48.0" x2="1080" y2="48.0" stroke="var(--border)" stroke-dasharray="3 5"/>
                 <text x="50" y="52.5" text-anchor="end" fill="var(--muted)" font-size="13" class="mono">180</text>
-                <text x="62.0" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">ENE</text>
-                <text x="154.5" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">FEB</text>
-                <text x="247.1" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">MAR</text>
-                <text x="339.6" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">ABR</text>
-                <text x="432.2" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">MAY</text>
-                <text x="524.7" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">JUN</text>
-                <text x="617.3" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">JUL</text>
-                <text x="709.8" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">AGO</text>
-                <text x="802.4" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">SEP</text>
-                <text x="894.9" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">OCT</text>
-                <text x="987.5" y="260" text-anchor="middle" fill="var(--muted)" font-size="13" font-weight="400" class="mono">NOV</text>
-                <text x="1080.0" y="260" text-anchor="middle" fill="var(--text-sec)" font-size="13" font-weight="800" class="mono">DIC*</text>
+                <text x="62.0" y="260" text-anchor="middle" font-size="13" class="mono idx-month">ENE</text>
+                <text x="154.5" y="260" text-anchor="middle" font-size="13" class="mono idx-month">FEB</text>
+                <text x="247.1" y="260" text-anchor="middle" font-size="13" class="mono idx-month">MAR</text>
+                <text x="339.6" y="260" text-anchor="middle" font-size="13" class="mono idx-month">ABR</text>
+                <text x="432.2" y="260" text-anchor="middle" font-size="13" class="mono idx-month">MAY</text>
+                <text x="524.7" y="260" text-anchor="middle" font-size="13" class="mono idx-month">JUN</text>
+                <text x="617.3" y="260" text-anchor="middle" font-size="13" class="mono idx-month">JUL</text>
+                <text x="709.8" y="260" text-anchor="middle" font-size="13" class="mono idx-month">AGO</text>
+                <text x="802.4" y="260" text-anchor="middle" font-size="13" class="mono idx-month">SEP</text>
+                <text x="894.9" y="260" text-anchor="middle" font-size="13" class="mono idx-month">OCT</text>
+                <text x="987.5" y="260" text-anchor="middle" font-size="13" class="mono idx-month">NOV</text>
+                <text x="1080.0" y="260" text-anchor="middle" font-size="13" class="mono idx-month is-current">DIC*</text>
                 <polyline class="svg-line" style="--d: .10s;" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="62.0,215.1 154.5,199.5 247.1,106.1 339.6,75.0 432.2,68.7 524.7,128.9 617.3,144.1 709.8,132.1 802.4,85.4 894.9,68.9 987.5,113.0 1080.0,133.9" />
                 <polyline class="svg-line" style="--d: .24s;" fill="none" stroke="var(--muted)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="62.0,215.1 154.5,207.8 247.1,153.5 339.6,118.9 432.2,90.9 524.7,122.8 617.3,131.6 709.8,122.2 802.4,100.1 894.9,103.5 987.5,139.9 1080.0,171.6" />
                 <polyline class="svg-line" style="--d: .38s;" fill="none" stroke="var(--text)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="62.0,215.1 154.5,215.1 247.1,211.3 339.6,203.6 432.2,198.3 524.7,192.9 617.3,189.8 709.8,186.0 802.4,180.6 894.9,180.6 987.5,180.6 1080.0,180.6" />
@@ -4632,9 +4645,11 @@
                 <circle cx="1080.0" cy="180.6" r="4" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>
                 <circle cx="1080.0" cy="163.3" r="4" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>
                 <g class="idx-cursor" aria-hidden="true">
-                  <line x1="62" y1="48" x2="62" y2="236" stroke="var(--text)" stroke-width="1" stroke-dasharray="3 5" opacity="0.45"/>
-                  <circle cx="62" cy="48" r="4.2" fill="var(--bg)" stroke="var(--text)" stroke-width="1.5"/>
-                  <animateMotion dur="16s" begin="indefinite" repeatCount="indefinite" calcMode="linear" path="M0,0 L1018,0 L1018,0 L0,0"/>
+                  <line x1="1080.0" y1="48" x2="1080.0" y2="236" stroke="var(--text)" stroke-width="1" stroke-dasharray="3 5" opacity="0.45"/>
+                  <circle class="idx-tour-dot" cx="1080.0" cy="133.9" r="4.6" fill="var(--bg)" stroke="var(--accent)" stroke-width="2"/>
+                  <circle class="idx-tour-dot" cx="1080.0" cy="171.6" r="4.6" fill="var(--bg)" stroke="var(--muted)" stroke-width="2"/>
+                  <circle class="idx-tour-dot" cx="1080.0" cy="180.6" r="4.6" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>
+                  <circle class="idx-tour-dot" cx="1080.0" cy="163.3" r="4.6" fill="var(--bg)" stroke="var(--text)" stroke-width="2"/>
                 </g>
             </svg>
           </div>
@@ -4642,8 +4657,72 @@
         </div>
       </div>    </section>
 
-    <!-- 09 · Anatomía del galón -->
-    <section class="slide" id="slide-9" data-key="4" data-title="Anatomía del galón">
+    <!-- 09 · El crudo cayó 18% desde mayo; el surtidor no bajó -->
+    <section class="slide" id="slide-9" data-key="7" data-title="El crudo cayó 18% desde mayo; el surtidor no bajó">
+      <div class="stage stage--data fuel-monthly">
+        <h2 class="title anim">El crudo cayó <span class="accent">18%</span> desde mayo; el surtidor no bajó.</h2>
+        <p class="sub anim d1">Precio mensual del WTI, gasolina de EE.UU. y precios oficiales de RD; diciembre parcial.</p>
+        <div class="fuel-table-wrap anim d1">
+          <table class="fuel-table">
+            <thead>
+              <tr>
+                <th rowspan="2">Mes</th>
+                <th colspan="3" style="text-align:center;">Crudo WTI · US$/barril</th>
+                <th colspan="2" style="text-align:center;">Gasolina EE.UU. · US$/galón</th>
+                <th colspan="2" style="text-align:center;">RD oficial · RD$/galón</th>
+              </tr>
+              <tr>
+                <th class="col-hi">Precio</th>
+                <th>Var. mes</th>
+                <th>Índice</th>
+                <th>Precio</th>
+                <th>Var. mes</th>
+                <th>Regular</th>
+                <th>Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+          <tr><td>Ene</td><td class="col-hi">60.04</td><td>—</td><td>100.00</td><td>2.809</td><td>—</td><td>272.50</td><td>290.10</td></tr>
+          <tr><td>Feb</td><td class="col-hi">64.51</td><td>+7.4%</td><td>107.45</td><td>2.908</td><td>+3.5%</td><td>272.50</td><td>290.10</td></tr>
+          <tr><td>Mar</td><td class="col-hi">91.38</td><td>+41.7%</td><td>152.20</td><td>3.638</td><td>+25.1%</td><td>277.50</td><td>305.10</td></tr>
+          <tr><td>Abr</td><td class="col-hi">100.32</td><td>+9.8%</td><td>167.09</td><td>4.103</td><td>+12.8%</td><td>287.50</td><td>314.10</td></tr>
+          <tr><td>May</td><td class="col-hi">102.13</td><td>+1.8%</td><td>170.10</td><td>4.479</td><td>+9.2%</td><td>294.50</td><td>331.10</td></tr>
+          <tr><td>Jun</td><td class="col-hi">84.81</td><td>−17.0%</td><td>141.26</td><td>4.050</td><td>−9.6%</td><td>301.50</td><td>341.10</td></tr>
+          <tr><td>Jul</td><td class="col-hi">80.46</td><td>−5.1%</td><td>134.01</td><td>3.932</td><td>−2.9%</td><td>305.50</td><td>338.10</td></tr>
+          <tr><td>Ago</td><td class="col-hi">83.90</td><td>+4.3%</td><td>139.74</td><td>4.058</td><td>+3.2%</td><td>310.50</td><td>341.10</td></tr>
+          <tr><td>Sep</td><td class="col-hi">97.31</td><td>+16.0%</td><td>162.08</td><td>4.355</td><td>+7.3%</td><td>317.50</td><td>353.10</td></tr>
+          <tr><td>Oct</td><td class="col-hi">102.07</td><td>+4.9%</td><td>170.00</td><td>4.310</td><td>−1.0%</td><td>317.50</td><td>358.10</td></tr>
+          <tr><td>Nov</td><td class="col-hi">89.38</td><td>−12.4%</td><td>148.87</td><td>3.820</td><td>−11.4%</td><td>317.50</td><td>362.10</td></tr>
+          <tr><td>Dic*</td><td class="col-hi">83.37</td><td>−6.7%</td><td>138.86</td><td>3.394</td><td>−11.2%</td><td>317.50</td><td>362.10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote anim d2">* Diciembre parcial: WTI al 22 dic; gasolina EE.UU. al 21 dic. RD: semana 26 dic 2026–1 ene 2027. Variación del mes vs mes anterior; índice enero 2026 = 100. WTI y EE.UU.: EIA/FRED; RD: MICM. Cálculos propios.</p>
+      </div>
+    </section>
+
+    <!-- 10 · El crudo y EE.UU. cayeron en diciembre; RD no se movió -->
+    <section class="slide" id="slide-10" data-key="8" data-title="El crudo y EE.UU. cayeron en diciembre; RD no se movió">
+      <div class="stage stage--data">
+        <h2 class="title anim">El crudo y EE.UU. cayeron en diciembre; <span class="accent">RD no se movió</span>.</h2>
+        <p class="sub anim d1">Precio de diciembre, cambio del mes y cambio desde enero de 2026.</p>
+        <table class="data-table anim d1">
+          <thead>
+            <tr><th style="text-align: left">Indicador</th><th style="text-align: left">Unidad</th><th style="text-align: right">Precio dic*</th><th style="text-align: right">Cambio del mes</th><th style="text-align: right">Cambio ene→dic*</th></tr>
+          </thead>
+          <tbody>
+            <tr class="row-hi"><td style="text-align: left">Crudo WTI</td><td style="text-align: left">US$/barril</td><td style="text-align: right">83.37</td><td style="text-align: right">−6.7%</td><td style="text-align: right">+38.9%</td></tr>
+            <tr><td style="text-align: left">Gasolina EE.UU.</td><td style="text-align: left">US$/galón</td><td style="text-align: right">3.394</td><td style="text-align: right">−11.2%</td><td style="text-align: right">+20.8%</td></tr>
+            <tr><td style="text-align: left">RD regular</td><td style="text-align: left">RD$/galón</td><td style="text-align: right">317.50</td><td style="text-align: right">0.0%</td><td style="text-align: right">+16.5%</td></tr>
+            <tr><td style="text-align: left">RD Premium</td><td style="text-align: left">RD$/galón</td><td style="text-align: right">362.10</td><td style="text-align: right">0.0%</td><td style="text-align: right">+24.8%</td></tr>
+          </tbody>
+        </table>
+        <p class="footnote anim d2">* Diciembre parcial: WTI al 22 dic; gasolina EE.UU. al 21 dic. RD: semana 26 dic 2026–1 ene 2027. Cambio del mes = dic* vs nov; anual = dic* vs ene. Cálculos propios.</p>
+      </div>
+    </section>
+
+    <!-- 11 · Anatomía del galón -->
+    <section class="slide" id="slide-11" data-key="4" data-title="Anatomía del galón">
       <div class="stage stage--data">
         <h2 class="title anim">De cada RD$362.10, <span class="accent">RD$105.56 son impuestos</span>.</h2>
         <p class="sub anim d1">Anatomía del galón de gasolina Premium; precios congelados hasta el 7 de enero de 2027.</p>
@@ -4701,8 +4780,8 @@
       </div>
     </section>
 
-    <!-- 10 · El crudo en pesos -->
-    <section class="slide" id="slide-10" data-key="5" data-title="El crudo en pesos">
+    <!-- 12 · El crudo en pesos -->
+    <section class="slide" id="slide-12" data-key="5" data-title="El crudo en pesos">
       <div class="stage stage--data">
         <h2 class="title anim">El crudo en pesos subió <span class="accent">75%</span>, no 49%.</h2>
         <p class="sub anim d1">El barril sube en dólares; el dólar también sube. En pesos, se suman.</p>
@@ -4728,8 +4807,8 @@
       </div>
     </section>
 
-    <!-- 11 · El país importa casi todo el combustible -->
-    <section class="slide" id="slide-11" data-key="6" data-title="El país importa casi todo el combustible">
+    <!-- 13 · El país importa casi todo el combustible -->
+    <section class="slide" id="slide-13" data-key="6" data-title="El país importa casi todo el combustible">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none;">El país importa <span class="accent">casi todo</span> el combustible.</h2>
         <p class="sub anim d1" style="max-width: 92ch;">Refidomsa refina ~21%. El resto —8 de cada 10 galones— llega ya refinado y se paga al precio internacional.</p>
@@ -4766,8 +4845,8 @@
       </div>
     </section>
 
-    <!-- 12 · No compramos barriles; compramos galones -->
-    <section class="slide" id="slide-12" data-key="i" data-title="No compramos barriles; compramos galones">
+    <!-- 14 · No compramos barriles; compramos galones -->
+    <section class="slide" id="slide-14" data-key="i" data-title="No compramos barriles; compramos galones">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none;">No compramos barriles. <span class="accent">Compramos galones.</span></h2>
         <p class="sub anim d1" style="max-width: 80ch;">Ocho de cada diez galones llegan ya refinados. El barril es la materia prima; el surtidor vende el producto terminado.</p>
@@ -4839,8 +4918,8 @@
       </div>
     </section>
 
-    <!-- 13 · El crudo no explica todo. La prima de refino se disparó -->
-    <section class="slide" id="slide-13" data-key="e" data-title="El crudo no explica todo. La prima de refino se disparó">
+    <!-- 15 · El crudo no explica todo. La prima de refino se disparó -->
+    <section class="slide" id="slide-15" data-key="e" data-title="El crudo no explica todo. La prima de refino se disparó">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none;">El crudo no explica todo. <span class="accent">La prima de refino se disparó.</span></h2>
         <p class="sub anim d1" style="max-width: 94ch;">En 2026 la refinada promedió <b>47% más</b> que el WTI; en julio llegó a 71%. Pesan Hormuz y refinerías al límite: es margen, no impuesto.</p>
@@ -4914,8 +4993,8 @@
       </div>
     </section>
 
-    <!-- 14 · ¿Por qué la gasolina no baja en República Dominicana? -->
-    <section class="slide" id="slide-14" data-key="v" data-title="¿Por qué la gasolina no baja en República Dominicana?">
+    <!-- 16 · ¿Por qué la gasolina no baja en República Dominicana? -->
+    <section class="slide" id="slide-16" data-key="v" data-title="¿Por qué la gasolina no baja en República Dominicana?">
       <div class="stage stage--data">
         <h2 class="title anim" style="max-width: none;">¿Por qué la gasolina <span class="accent">no baja</span> en República Dominicana?</h2>
         <p class="sub anim d1" style="max-width: 86ch;">El precio se fija cada semana y está congelado: si el costo sube, el Estado cubre; si baja, la brecha se reduce. El barril llega tarde.</p>
@@ -5009,8 +5088,8 @@
       </div>
     </section>
 
-    <!-- 15 · El costo importado subió 109% -->
-    <section class="slide" id="slide-15" data-key="s" data-title="El costo importado subió 109%">
+    <!-- 17 · El costo importado subió 109% -->
+    <section class="slide" id="slide-17" data-key="s" data-title="El costo importado subió 109%">
       <div class="stage stage--data">
         <h2 class="title anim">El costo importado subió <span class="accent">109%</span>.</h2>
         <p class="sub anim d1">La Premium subió 57%; la regular, 47%. Precio por año, crudo, dólar y costo importado.</p>
@@ -5033,8 +5112,8 @@
       </div>
     </section>
 
-    <!-- 16 · El mundo pasa por un estrecho -->
-    <section class="slide" id="slide-16" data-key="h" data-title="El mundo pasa por un estrecho">
+    <!-- 18 · El mundo pasa por un estrecho -->
+    <section class="slide" id="slide-18" data-key="h" data-title="El mundo pasa por un estrecho">
       <div class="stage stage--data">
         <h2 class="title anim">Por un estrecho de <span class="accent">39 km</span> pasa <span class="accent">26%</span> del petróleo marítimo.</h2>
         <p class="sub anim d1">Estrecho de Hormuz, 2025. Países del conflicto y del Golfo, alrededor del crudo.</p>
@@ -5241,8 +5320,8 @@
       </div>
     </section>
 
-    <!-- 17 · Seis años de choques -->
-    <section class="slide" id="slide-17" data-key="g" data-title="Seis años de choques">
+    <!-- 19 · Seis años de choques -->
+    <section class="slide" id="slide-19" data-key="g" data-title="Seis años de choques">
       <div class="stage stage--data">
         <h2 class="title anim">Seis años de choques. <span class="accent">No todo se decide en RD.</span></h2>
         <p class="sub anim d1">Del COVID a la guerra comercial y Hormuz: seis hitos que movieron el crudo. RD importa el 79% del combustible que consume.</p>
@@ -5280,8 +5359,8 @@
       </div>
     </section>
 
-    <!-- 18 · Ajustado por inflación, el crudo de hoy es más barato -->
-    <section class="slide" id="slide-18" data-key="w" data-title="Ajustado por inflación, el crudo de hoy es más barato">
+    <!-- 20 · Ajustado por inflación, el crudo de hoy es más barato -->
+    <section class="slide" id="slide-20" data-key="w" data-title="Ajustado por inflación, el crudo de hoy es más barato">
       <div class="stage stage--data">
         <h2 class="title anim">Ajustado por inflación, el crudo de hoy es <span class="accent">más barato</span>.</h2>
         <p class="sub anim d1">WTI promedio por mandato, en dólares de 2026. El actual, parcial al 22 dic, promedia US$78; en 2004–2016 superó US$100.</p>
@@ -5321,8 +5400,8 @@
       </div>
     </section>
 
-    <!-- 19 · La regular subió 17%; en EE.UU., 47% -->
-    <section class="slide" id="slide-19" data-key="c" data-title="La regular subió 17%; en EE.UU., 47%">
+    <!-- 21 · La regular subió 17%; en EE.UU., 47% -->
+    <section class="slide" id="slide-21" data-key="c" data-title="La regular subió 17%; en EE.UU., 47%">
       <div class="stage stage--data">
         <h2 class="title anim">La regular subió <span class="accent">17%</span>; en EE.UU., <span class="accent">47%</span>.</h2>
         <p class="sub anim d1">Alza desde el último precio antes de la guerra. La premium subió 25%; RD congeló y pagó la diferencia.</p>
@@ -5372,8 +5451,8 @@
       </div>
     </section>
 
-    <!-- 20 · La gasolina en RD cuesta más que en EE.UU., España y Chile -->
-    <section class="slide" id="slide-20" data-key="p" data-title="La gasolina en RD cuesta más que en EE.UU., España y Chile">
+    <!-- 22 · La gasolina en RD cuesta más que en EE.UU., España y Chile -->
+    <section class="slide" id="slide-22" data-key="p" data-title="La gasolina en RD cuesta más que en EE.UU., España y Chile">
       <div class="stage stage--data">
         <h2 class="title anim">La gasolina en RD cuesta más que en <span class="accent">EE.UU., España y Chile</span>.</h2>
         <p class="sub anim d1">Precio por litro al 21 dic 2026. Aun con el congelamiento, RD supera el promedio mundial (US$1.29) y a la mayoría de Latinoamérica.</p>
@@ -5449,8 +5528,8 @@
       </div>
     </section>
 
-    <!-- 21 · El precio se congela; la cuenta no -->
-    <section class="slide slide--stmt" id="slide-21" data-key="r" data-title="El precio se congela; la cuenta no">
+    <!-- 23 · El precio se congela; la cuenta no -->
+    <section class="slide slide--stmt" id="slide-23" data-key="r" data-title="El precio se congela; la cuenta no">
       <div class="stmt">
         <div class="stmt-lines anim">
           <span>El precio se congela.</span>
@@ -5461,8 +5540,8 @@
       </div>
     </section>
 
-    <!-- 22 · El subsidio eléctrico se triplicó desde 2020 -->
-    <section class="slide" id="slide-22" data-key="l" data-title="El subsidio eléctrico se triplicó desde 2020">
+    <!-- 24 · El subsidio eléctrico se triplicó desde 2020 -->
+    <section class="slide" id="slide-24" data-key="l" data-title="El subsidio eléctrico se triplicó desde 2020">
       <div class="stage stage--data">
         <h2 class="title anim">El subsidio eléctrico se <span class="accent">triplicó</span> desde 2020.</h2>
         <p class="sub anim d1">Transferencias a las EDE, RD$ millones: de RD$34,287M en 2020 a RD$121,502M estimados en 2026.</p>
@@ -5507,8 +5586,8 @@
       </div>
     </section>
 
-    <!-- 23 · El congelamiento cubre cinco combustibles -->
-    <section class="slide" id="slide-23" data-key="x" data-title="El congelamiento cubre cinco combustibles">
+    <!-- 25 · El congelamiento cubre cinco combustibles -->
+    <section class="slide" id="slide-25" data-key="x" data-title="El congelamiento cubre cinco combustibles">
       <div class="stage stage--data">
         <h2 class="title anim">El congelamiento cubre <span class="accent">cinco combustibles</span>.</h2>
         <p class="sub anim d1">Gasolinas, gasoil y GLP: del surtidor a la cocina y a la generación térmica. Todos siguen con precio congelado hasta el 7 de enero de 2027.</p>
@@ -5544,8 +5623,8 @@
       </div>
     </section>
 
-    <!-- 24 · La cuenta de 2026 ronda RD$170,000 millones -->
-    <section class="slide" id="slide-24" data-key="n" data-title="La cuenta de 2026 ronda RD$170,000 millones">
+    <!-- 26 · La cuenta de 2026 ronda RD$170,000 millones -->
+    <section class="slide" id="slide-26" data-key="n" data-title="La cuenta de 2026 ronda RD$170,000 millones">
       <div class="stage stage--data">
         <h2 class="title anim">La cuenta de 2026 ronda <span class="accent">RD$170,000 millones</span>.</h2>
         <p class="sub anim d1">Electricidad y combustibles: dos partidas, dos cortes. La eléctrica pesa 71.5%; los combustibles, 28.5%.</p>
@@ -5566,8 +5645,8 @@
       </div>
     </section>
 
-    <!-- 25 · El subsidio equivale a 1.95% del PIB -->
-    <section class="slide" id="slide-25" data-key="d" data-title="El subsidio equivale a 1.95% del PIB">
+    <!-- 27 · El subsidio equivale a 1.95% del PIB -->
+    <section class="slide" id="slide-27" data-key="d" data-title="El subsidio equivale a 1.95% del PIB">
       <div class="stage stage--data">
         <h2 class="title anim">El subsidio equivale a <span class="accent">1.95% del PIB</span>.</h2>
         <p class="sub anim d1">Casi la mitad del déficit de 2026, que la Ley 99-26 sitúa en 4.2% del PIB (RD$365,968.3M).</p>
@@ -5584,12 +5663,12 @@
           </div>
         </div>
         <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .88rem;">El subsidio cubre <span class="accent">46.4%</span> del déficit: casi la mitad.</p>
-        <p class="footnote anim d2">PIB nominal 2026: RD$8,723,358.7M (Ley 99-26; PGE 2027, Tabla 19). Déficit financiero 2026: RD$365,968.3M = 4.2% del PIB. Subsidio combinado: RD$169,824.5M ÷ RD$8,723,358.7M = 1.95% del PIB; equivale a 46.4% del déficit (RD$169,824.5M ÷ RD$365,968.3M). Suma electricidad (cierre estimado) y combustibles (observado+anunciado); ver lámina 24.</p>
+        <p class="footnote anim d2">PIB nominal 2026: RD$8,723,358.7M (Ley 99-26; PGE 2027, Tabla 19). Déficit financiero 2026: RD$365,968.3M = 4.2% del PIB. Subsidio combinado: RD$169,824.5M ÷ RD$8,723,358.7M = 1.95% del PIB; equivale a 46.4% del déficit (RD$169,824.5M ÷ RD$365,968.3M). Suma electricidad (cierre estimado) y combustibles (observado+anunciado); ver lámina 26.</p>
       </div>
     </section>
 
-    <!-- 26 · El subsidio de un año equivale a 85–92% del Metro -->
-    <section class="slide" id="slide-26" data-key="3" data-title="El subsidio de un año equivale a 85–92% del Metro">
+    <!-- 28 · El subsidio de un año equivale a 85–92% del Metro -->
+    <section class="slide" id="slide-28" data-key="3" data-title="El subsidio de un año equivale a 85–92% del Metro">
       <div class="stage stage--ed">
         <div class="ed">
           <div class="ed-head">
@@ -5653,8 +5732,8 @@
         </div>
       </div>    </section>
 
-    <!-- 27 · El subsidio combinado es 51% del presupuesto de Educación -->
-    <section class="slide" id="slide-27" data-key="o" data-title="El subsidio combinado es 51% del presupuesto de Educación">
+    <!-- 29 · El subsidio combinado es 51% del presupuesto de Educación -->
+    <section class="slide" id="slide-29" data-key="o" data-title="El subsidio combinado es 51% del presupuesto de Educación">
       <div class="stage stage--data">
         <h2 class="title anim">El subsidio combinado es <span class="accent">51% del presupuesto de Educación</span>.</h2>
         <p class="sub anim d1">Frente a presupuestos aprobados de 2026, no ejecutados. También supera Salud y más que duplica Obras Públicas.</p>
@@ -5687,12 +5766,12 @@
           </div>
         </div>
         <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .88rem;">El subsidio combinado es 51.1% del presupuesto de Educación, 94.0% del de Salud y 2.30 veces el de Obras Públicas. Los denominadores son presupuestos aprobados, no gasto ejecutado.</p>
-        <p class="footnote anim d2">Subsidio combinado: electricidad RD$121,501.5M (cierre estimado, Digepres vía Diario Libre, 7 dic 2026) + RD$48,323M de combustibles (observado+anunciado; lámina 24); con la proyección de cierre (~RD$50,000M) la suma sería ~RD$171,501.5M. Denominadores: presupuestos aprobados 2026 (Ley 99-25) según PGE 2027, Tabla 40: MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M. Son presupuestos aprobados, no ejecución; el numerador mezcla cierre estimado y observado+anunciado.</p>
+        <p class="footnote anim d2">Subsidio combinado: electricidad RD$121,501.5M (cierre estimado, Digepres vía Diario Libre, 7 dic 2026) + RD$48,323M de combustibles (observado+anunciado; lámina 26); con la proyección de cierre (~RD$50,000M) la suma sería ~RD$171,501.5M. Denominadores: presupuestos aprobados 2026 (Ley 99-25) según PGE 2027, Tabla 40: MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M. Son presupuestos aprobados, no ejecución; el numerador mezcla cierre estimado y observado+anunciado.</p>
       </div>
     </section>
 
-    <!-- 28 · RD congeló el precio; Chile cambió los impuestos -->
-    <section class="slide" id="slide-28" data-key="k" data-title="RD congeló el precio; Chile cambió los impuestos">
+    <!-- 30 · RD congeló el precio; Chile cambió los impuestos -->
+    <section class="slide" id="slide-30" data-key="k" data-title="RD congeló el precio; Chile cambió los impuestos">
       <div class="stage stage--data">
         <h2 class="title anim">RD congeló el precio; Chile <span class="accent">cambió los impuestos</span>.</h2>
         <p class="sub anim d1">Ambos intervinieron: RD congeló precios y compensó; Chile varió impuestos y puso topes. Cambia el instrumento y el horizonte.</p>
@@ -5714,12 +5793,12 @@
           </div>
         </div>
         <p class="sub anim d2" style="margin-top: var(--space-3); font-size: .88rem;">Con la proyección de cierre de combustibles (~RD$50,000M), RD llegaría a ~US$830M. Chile: ~US$271M en 2026, ~US$508M en 2027 y ~US$18M en 2028; estimaciones de Dipres, no ejecución.</p>
-        <p class="footnote anim d2">RD: observado+anunciado ~RD$48,323M ÷ 60.21 = ~US$803M; con proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026), ~US$830M; ver lámina 24. Chile: Dipres, Informe Financiero Sustitutivo de la Ley 21.857 (16 nov 2026), CLP$820.587 mil millones de 2026 en 2026–2028 (CLP$278.827B; 523.411B; 18.349B) ÷ 1,029.39 = ~US$797M; estimaciones de Dipres, no ejecución. RD congela y compensa (tope RD$1,500M/semana hasta 7 ene 2027); Chile varía el impuesto específico vía MEPCO y, desde el 19 nov 2026, topa gasolinas y baja el diésel CLP$100/L hasta el 7 abr 2027 (Ley 21.857). Ambos intervinieron; la comparación no atribuye causalidad macroeconómica.</p>
+        <p class="footnote anim d2">RD: observado+anunciado ~RD$48,323M ÷ 60.21 = ~US$803M; con proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026), ~US$830M; ver lámina 26. Chile: Dipres, Informe Financiero Sustitutivo de la Ley 21.857 (16 nov 2026), CLP$820.587 mil millones de 2026 en 2026–2028 (CLP$278.827B; 523.411B; 18.349B) ÷ 1,029.39 = ~US$797M; estimaciones de Dipres, no ejecución. RD congela y compensa (tope RD$1,500M/semana hasta 7 ene 2027); Chile varía el impuesto específico vía MEPCO y, desde el 19 nov 2026, topa gasolinas y baja el diésel CLP$100/L hasta el 7 abr 2027 (Ley 21.857). Ambos intervinieron; la comparación no atribuye causalidad macroeconómica.</p>
       </div>
     </section>
 
-    <!-- 29 · RD crece 4.7% en 2026; Chile cae 0.5% -->
-    <section class="slide" id="slide-29" data-key="y" data-title="RD crece 4.7% en 2026; Chile cae 0.5%">
+    <!-- 31 · RD crece 4.7% en 2026; Chile cae 0.5% -->
+    <section class="slide" id="slide-31" data-key="y" data-title="RD crece 4.7% en 2026; Chile cae 0.5%">
       <div class="stage stage--data">
         <h2 class="title anim">RD crece <span class="accent">4.7%</span> en 2026; Chile cae <span class="accent">0.5%</span>.</h2>
         <p class="sub anim d1">Proyecciones 2026 de los bancos centrales. Chile cae por la minería (−7.5%); su PIB no minero sube 0.5%. RD crece por inversión privada.</p>
@@ -5751,8 +5830,8 @@
       </div>
     </section>
 
-    <!-- 30 · ¿Bueno o malo? Depende del plazo -->
-    <section class="slide slide--stmt slide--panel" id="slide-30" data-key="z" data-title="¿Bueno o malo? Depende del plazo">
+    <!-- 32 · ¿Bueno o malo? Depende del plazo -->
+    <section class="slide slide--stmt slide--panel" id="slide-32" data-key="z" data-title="¿Bueno o malo? Depende del plazo">
       <div class="stmt stmt--panel">
         <div class="stmt-lines anim">
           <span class="paper">¿Bueno o malo?</span>
@@ -5768,8 +5847,8 @@
       </div>
     </section>
 
-    <!-- 31 · Piensa, verifica, decide -->
-    <section class="slide slide--stmt" id="slide-31" data-key="0" data-title="Piensa, verifica, decide">
+    <!-- 33 · Piensa, verifica, decide -->
+    <section class="slide slide--stmt" id="slide-33" data-key="0" data-title="Piensa, verifica, decide">
       <div class="stmt">
         <div class="stmt-lines anim">
           <span>Piensa.</span>
@@ -5780,8 +5859,8 @@
       </div>
     </section>
 
-    <!-- 32 · Racionalítico -->
-    <section class="slide" id="slide-32" data-key="-" data-title="Racionalítico">
+    <!-- 34 · Racionalítico -->
+    <section class="slide" id="slide-34" data-key="-" data-title="Racionalítico">
       <div class="stage">
         <div id="brandLogoSlot" class="brand-closing anim">
           <img class="brand-closing__word brand-closing__word--dark" src="data:image/png;base64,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" alt="Racionalítico" />
@@ -5791,8 +5870,8 @@
       </div>
     </section>
 
-    <!-- 33 · Fuentes -->
-    <section class="slide" id="slide-33" data-key="=" data-title="Fuentes">
+    <!-- 35 · Fuentes -->
+    <section class="slide" id="slide-35" data-key="=" data-title="Fuentes">
       <div class="stage stage--data">
         <h2 class="title anim">Fuentes oficiales</h2>
         <div class="split anim d1" style="display: block; text-align: left; max-width: 1180px; margin-top: 2px; column-count: 6; column-gap: 10px;">
@@ -6007,13 +6086,13 @@
 
   <div class="modal" id="modal">
         <div class="modal-box">
-      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">Atajos del deck (33 láminas)</h3>
+      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 12px;">Atajos del deck (35 láminas)</h3>
       <div class="s-row"><span>Navegar</span><span><kbd>→</kbd> / <kbd>←</kbd></span></div>
       <div class="s-row"><span>Láminas 1 – 7</span><span><kbd>1</kbd> <kbd>2</kbd> <kbd>~</kbd> <kbd>¿</kbd> <kbd>¬</kbd> <kbd>§</kbd> <kbd>j</kbd></span></div>
-      <div class="s-row"><span>Láminas 8 – 14</span><span><kbd>%</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>i</kbd> <kbd>e</kbd> <kbd>v</kbd></span></div>
-      <div class="s-row"><span>Láminas 15 – 20</span><span><kbd>s</kbd> <kbd>h</kbd> <kbd>g</kbd> <kbd>w</kbd> <kbd>c</kbd> <kbd>p</kbd></span></div>
-      <div class="s-row"><span>Láminas 21 – 30</span><span><kbd>r</kbd> <kbd>l</kbd> <kbd>x</kbd> <kbd>n</kbd> <kbd>d</kbd> <kbd>3</kbd> <kbd>o</kbd> <kbd>k</kbd> <kbd>y</kbd> <kbd>z</kbd></span></div>
-      <div class="s-row"><span>Láminas 31 – 33</span><span><kbd>0</kbd> <kbd>-</kbd> <kbd>=</kbd></span></div>
+      <div class="s-row"><span>Láminas 8 – 16</span><span><kbd>%</kbd> <kbd>7</kbd> <kbd>8</kbd> <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> <kbd>i</kbd> <kbd>e</kbd> <kbd>v</kbd></span></div>
+      <div class="s-row"><span>Láminas 17 – 22</span><span><kbd>s</kbd> <kbd>h</kbd> <kbd>g</kbd> <kbd>w</kbd> <kbd>c</kbd> <kbd>p</kbd></span></div>
+      <div class="s-row"><span>Láminas 23 – 32</span><span><kbd>r</kbd> <kbd>l</kbd> <kbd>x</kbd> <kbd>n</kbd> <kbd>d</kbd> <kbd>3</kbd> <kbd>o</kbd> <kbd>k</kbd> <kbd>y</kbd> <kbd>z</kbd></span></div>
+      <div class="s-row"><span>Láminas 33 – 35</span><span><kbd>0</kbd> <kbd>-</kbd> <kbd>=</kbd></span></div>
       <div class="s-row"><span>Tema / Animación / Negro / Full</span><span><kbd>T</kbd> / <kbd>A</kbd> / <kbd>B</kbd> / <kbd>F</kbd></span></div>
       <div class="s-row"><span><kbd>A</kbd> pausa solo los bucles; la entrada sigue</span><span>WCAG 2.2.2</span></div>
     </div>
@@ -6440,6 +6519,150 @@
       });
     }
 
+    // Recorrido mensual (month): un cursor y puntos por serie avanzan mes a
+    // mes y actualizan cada tarjeta con nivel, variación del mes y acumulada.
+    // Un paso lento por mes; `A` pausa y reanuda; reduced motion deja diciembre.
+    let monthTourToken = 0;
+    let monthTourRaf = null;
+    let monthTourState = null;
+    function stopMonthTour() {
+      monthTourToken += 1;
+      if (monthTourRaf) cancelAnimationFrame(monthTourRaf);
+      monthTourRaf = null;
+      monthTourState = null;
+    }
+    function pauseMonthTour() {
+      if (!monthTourState) return;
+      monthTourState.paused = true;
+      if (monthTourRaf) cancelAnimationFrame(monthTourRaf);
+      monthTourRaf = null;
+    }
+    function monthPct(cur, base) {
+      if (!Number.isFinite(cur) || !Number.isFinite(base) || base === 0) return '—';
+      const pct = (cur / base - 1) * 100;
+      if (Math.abs(pct) < 0.05) return '0.0%';
+      return `${pct > 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}%`;
+    }
+    function applyMonthTour(state, index) {
+      const i = Math.max(0, Math.min(state.n - 1, index));
+      if (state.index === i) return;
+      state.index = i;
+      const x = state.xs[i];
+      if (state.line) {
+        state.line.setAttribute('x1', x.toFixed(1));
+        state.line.setAttribute('x2', x.toFixed(1));
+      }
+      state.series.forEach((serie, si) => {
+        const dot = state.dots[si];
+        if (dot) {
+          dot.setAttribute('cx', x.toFixed(1));
+          dot.setAttribute('cy', serie.ys[i].toFixed(1));
+        }
+        const card = state.cards[serie.key];
+        if (!card) return;
+        const value = serie.values[i];
+        const prev = i > 0 ? serie.values[i - 1] : null;
+        const first = serie.values[0];
+        const digits = Number.isInteger(serie.digits) ? serie.digits : 2;
+        const monthLabel = state.monthsLower[i] || '';
+        const mom = i > 0 ? monthPct(value, prev) : '—';
+        const ytd = monthPct(value, first);
+        const numEl = card.querySelector('[data-tour-value]');
+        const subEl = card.querySelector('[data-tour-sub]');
+        if (numEl) numEl.textContent = Number(value).toFixed(digits);
+        if (subEl) subEl.textContent = `${monthLabel} · ${mom} mes · ${ytd} año`;
+      });
+      state.monthEls.forEach((el, mi) => el.classList.toggle('is-current', mi === i));
+    }
+    function scheduleMonthTour(state) {
+      function frame(now) {
+        if (state.token !== monthTourToken || monthTourState !== state || state.paused) return;
+        const dt = now - state.last;
+        state.last = now;
+        state.elapsed += dt;
+        const cycle = (state.n - 1) * state.stepMs + state.holdMs;
+        if (state.elapsed >= cycle) {
+          state.elapsed = 0;
+          applyMonthTour(state, 0);
+        } else {
+          applyMonthTour(state, Math.min(state.n - 1, Math.floor(state.elapsed / state.stepMs)));
+        }
+        monthTourRaf = requestAnimationFrame(frame);
+      }
+      state.last = performance.now();
+      monthTourRaf = requestAnimationFrame(frame);
+    }
+    function startMonthTour(slide) {
+      stopMonthTour();
+      if (!slide || reduceMotion || qaStatic()) return;
+      const root = slide.querySelector('[data-month-tour]');
+      if (!root) return;
+      const dataEl = root.querySelector('.month-tour-data');
+      if (!dataEl) return;
+      let data;
+      try { data = JSON.parse(dataEl.textContent || '{}'); } catch (err) { return; }
+      const months = Array.isArray(data.months) ? data.months : [];
+      const xs = Array.isArray(data.xs) ? data.xs.map(Number) : [];
+      const rawSeries = Array.isArray(data.series) ? data.series : [];
+      const n = months.length;
+      if (n < 2 || xs.length !== n || rawSeries.length === 0) return;
+      const series = rawSeries.map((serie) => ({
+        key: serie.key,
+        digits: serie.digits,
+        ys: Array.isArray(serie.ys) ? serie.ys.map(Number) : [],
+        values: Array.isArray(serie.values) ? serie.values.map(Number) : [],
+      }));
+      if (series.some((serie) => serie.ys.length !== n || serie.values.length !== n)) return;
+      const cards = {};
+      root.querySelectorAll('[data-tour-card]').forEach((card) => {
+        cards[card.dataset.tourCard] = card;
+      });
+      const dots = Array.from(root.querySelectorAll('.idx-cursor .idx-tour-dot'));
+      if (series.some((serie) => !cards[serie.key])) return;
+      if (dots.length && dots.length !== series.length) return;
+      const base = {
+        n,
+        xs,
+        series,
+        cards,
+        line: root.querySelector('.idx-cursor line'),
+        dots,
+        monthsLower: months.map((m) => String(m).toLowerCase()),
+        monthEls: Array.from(root.querySelectorAll('.idx-month')),
+        index: -1,
+      };
+      if (document.body.classList.contains('motion-paused')) {
+        applyMonthTour(base, n - 1);
+        return;
+      }
+      const state = {
+        ...base,
+        root,
+        stepMs: Math.max(800, Number(root.dataset.stepMs) || 3500),
+        holdMs: Math.max(0, Number(root.dataset.holdMs) || 4000),
+        elapsed: 0,
+        last: 0,
+        token: monthTourToken,
+        paused: false,
+      };
+      monthTourState = state;
+      applyMonthTour(state, 0);
+      scheduleMonthTour(state);
+    }
+    function resumeMonthTour(slide) {
+      if (!slide || reduceMotion || qaStatic()) return;
+      const root = slide.querySelector('[data-month-tour]');
+      if (!root) return;
+      const state = monthTourState;
+      if (!state || state.root !== root) {
+        startMonthTour(slide);
+        return;
+      }
+      if (state.paused !== true) return;
+      state.paused = false;
+      scheduleMonthTour(state);
+    }
+
     slides.forEach((s, i) => {
       const d = document.createElement('button');
       d.className = 'dot' + (i === 0 ? ' active' : '');
@@ -6464,6 +6687,7 @@
       startLineTrace(slides[current]);
       startSyncTour(slides[current]);
       startCircleTour(slides[current]);
+      startMonthTour(slides[current]);
       try {
         history.replaceState(null, '', `#slide-${current + 1}`);
       } catch (err) { /* file:// o navegador sin historial */ }
@@ -6564,10 +6788,12 @@
           pauseSyncTour();
           stopCircleTour();
           finishCircleTour(slides[current]);
+          pauseMonthTour();
         } else {
           startLineTrace(slides[current]);
           resumeSyncTour(slides[current]);
           startCircleTour(slides[current]);
+          resumeMonthTour(slides[current]);
         }
         if (motionHint) motionHint.textContent = paused ? 'Reanudar' : 'Animación';
       } else if (k === 'b') {

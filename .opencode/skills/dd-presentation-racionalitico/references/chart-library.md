@@ -131,6 +131,8 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
 | Tabla | `table` | `columns`, `rows` | Solo cuando el detalle exacto es la idea. |
 | Barril vs refinado | `table` | `columns` con `align`, `rows` anuales, `highlight` | 5 columnas × 10 años; año, choque, crudo, producto y prima; fila de corte en acento. El precio del barril es referencia: el producto refinado es el que se importa. |
 | Tabla mensual de precio y subsidio | `monthly` | `groups[].columns`, `months[]`, `total`, `checks`, `validation` | 12 meses × 3 bloques (oficial, sin subsidio, subsidio) + cuenta fiscal. Una fila por mes; mes pico en acento; proyección en cursiva. Declara la aritmética en `checks` y exige variación en `validation.vary`. |
+| Tabla mensual de precio con columna destacada | `monthly` | `groups[].columns[].hi`, `months[]` | 12 meses × 3 bloques (crudo, referencia internacional, precio local). Marca con `hi: true` la columna que debe leerse primero (precio del crudo); el resto queda neutro. Sirve de detalle exacto debajo de un gráfico indexado animado. |
+| Resumen de cuatro indicadores | `table` | 4 filas, `rows[].highlight` | Precio de cierre, cambio del mes y cambio desde enero; una fila resaltada (crudo WTI). Emula una tira de KPI sin perder precisión ni unidad. |
 | Escalera de proceso | `steps` | `steps[].num`, `label`, `value`, `detail`, `accent` | 4–6 pasos; la altura es ordinal (decláralo en el pie); `value` es la cifra grande; el último paso en acento. |
 | Proyección por etapas | `plan` | `stages[].year`, `label`, `detail`, `allocation.segments` | 3–6 etapas; la altura es secuencia, no magnitud; la barra de asignación reparte el monto o el uso. |
 

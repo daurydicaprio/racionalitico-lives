@@ -59,8 +59,8 @@ La columna sirve para comparar la estructura del costo, no para sustituir el PPI
 
 ## Serie mundial 2017–2026 (barril vs producto refinado)
 
-Archivo: `serie-mundial-2017-2026.csv`. Alimenta la tabla anual de la lámina 15
-y la serie de primas de la lámina 13.
+Archivo: `serie-mundial-2017-2026.csv`. Alimenta la tabla anual de la lámina 17
+y la serie de primas de la lámina 15.
 
 | Columna | Fuente | Regla |
 |---|---|---|
@@ -91,10 +91,10 @@ y la serie de primas de la lámina 13.
 - 2026 es parcial: WTI y gasolina, ene–oct. No se compara con el cierre de
   noviembre para no mezclar promedio con spot.
 
-## Serie mensual 2026 (apertura, lámina 8)
+## Serie mensual 2026 (apertura, láminas 8–10)
 
 Archivos: `serie-mensual-2026.csv` y `precios-locales-2026.csv`. Alimentan las
-láminas 8–14, que abren la sección «El precio».
+láminas 8–16, que abren la sección «El precio».
 
 | Columna | Fuente | Regla |
 |---|---|---|
@@ -121,8 +121,13 @@ láminas 8–14, que abren la sección «El precio».
 - Premium RD: `362.10 ÷ 290.10 − 1 = 24.8%` (índice `124.82`); regular
   `317.50 ÷ 272.50 − 1 = 16.5%` (índice `116.51`).
 - La lámina 8 usa un solo eje (índice enero 2026 = 100) para comparar cuatro
-  series con unidades distintas; diciembre se marca con círculo hueco y un
-  asterisco por ser parcial.
+  series con unidades distintas; la animación recorre los 12 meses y actualiza
+  nivel, variación del mes y acumulada; diciembre se marca con círculo hueco y
+  un asterisco por ser parcial.
+- La lámina 9 muestra la tabla mensual con el precio del crudo WTI destacado
+  (precio, variación del mes e índice), la gasolina de EE.UU. y los precios
+  oficiales de RD. La lámina 10 resume diciembre en cuatro indicadores con
+  cambio del mes y cambio desde enero.
 
 ### Límites
 
@@ -138,7 +143,7 @@ láminas 8–14, que abren la sección «El precio».
 - `refinada_us_gal` y `prima_pct` solo se calculan ene–oct: no se mezclan los
   promedios mensuales con el cierre parcial de noviembre–diciembre.
 
-## Subsidio, costo de oportunidad y Chile (láminas 21–30)
+## Subsidio, costo de oportunidad y Chile (láminas 23–32)
 
 ### Combustibles: observado, anunciado y proyección
 
@@ -182,14 +187,14 @@ Base principal: **observado+anunciado**, no la proyección.
 - RD combustibles base: `48,323 ÷ 60.21 = US$802.6M ≈ US$803M` (tipo de cambio
   de referencia de la semana, BCRD). Con proyección de cierre:
   `50,000 ÷ 60.21 = US$830.4M ≈ US$830M`.
-- La lámina 28 compara solo combustibles; la conversión de electricidad daría
+- La lámina 30 compara solo combustibles; la conversión de electricidad daría
   `121,501.5 ÷ 60.21 = US$2,018.0M`, pero no se usa en esa comparación.
 - Instrumentos: RD congela precios y compensa semanalmente (tope RD$1,500M;
   vigencia hasta 7 ene 2027). Chile varía el impuesto específico vía MEPCO
   (Ley 20.765) y, con la Ley 21.857 (17 nov 2026), topa gasolinas y rebaja el
   diésel CLP$100/L hasta el 7 abr 2027; el MEPCO normal retoma el 8 abr 2027.
 
-### Metro en pesos de 2026 (lámina 26)
+### Metro en pesos de 2026 (lámina 28)
 
 Archivo: `metro-constante-2026.csv`. Estimación provisional, no liquidación
 auditada.
@@ -221,7 +226,7 @@ auditada.
 - Excluye teleféricos y otras extensiones en construcción. El subsidio es de un
   solo año (2026); el costo del Metro se acumuló durante varios años.
 
-### Balance macro (lámina 30)
+### Balance macro (lámina 32)
 
 - Crecimiento RD: **+5.1% interanual en noviembre de 2026** (BCRD); no es
   promedio anual.
@@ -256,7 +261,7 @@ no dejar cifras atadas al acumulado anterior de RD$46,145M. La única
 comparación de magnitud vigente es la del Metro en `metro-constante-2026.csv`,
 presentada con sus propios límites y como estimación provisional.
 
-## Crudo real por mandato (lámina 18)
+## Crudo real por mandato (lámina 20)
 
 Archivo: `precio-crudo-mandatos-2004-2026.csv`. Fuente: EIA/FRED `DCOILWTICO`
 (serie diaria) y BLS/FRED `CPIAUCSL` (IPC mensual de EE.UU., desestacionalizado).
@@ -280,7 +285,7 @@ Archivo: `precio-crudo-mandatos-2004-2026.csv`. Fuente: EIA/FRED `DCOILWTICO`
   inflación dominicana; no mide precios locales ni impuestos. El promedio por
   mandato no representa un año calendario.
 
-## Precios internacionales de gasolina 95 (lámina 20)
+## Precios internacionales de gasolina 95 (lámina 22)
 
 Archivo: `precios-gasolina-internacional-2026.csv`. Fuente: GlobalPetrolPrices,
 corte 21 dic 2026, precio por litro en USD.
@@ -299,7 +304,7 @@ corte 21 dic 2026, precio por litro en USD.
   porcentaje. El promedio mundial de 1.29 aparece en las páginas de país del
   mismo corte.
 
-## Subsidio eléctrico 2020–2026 (lámina 22)
+## Subsidio eléctrico 2020–2026 (lámina 24)
 
 Archivo: `subsidio-electrico-2020-2026.csv`. Fuente: Digepres, serie citada por
 El Nacional (22 jun 2026) para 2020–2025; cierre 2026 de Digepres vía Diario
@@ -317,7 +322,7 @@ Libre (7 dic 2026).
   Presupuesto inicial 2026: RD$92,475.8M; devengado 1S2026: RD$58,851.3M (PGE
   2027, Tabla 59).
 
-## Subsidio como porcentaje del PIB (lámina 25)
+## Subsidio como porcentaje del PIB (lámina 27)
 
 Archivo: `subsidio-pib-2026.csv`.
 
@@ -329,7 +334,7 @@ Archivo: `subsidio-pib-2026.csv`.
 - Límites: el numerador del subsidio mezcla cierre estimado de electricidad y
   observado+anunciado de combustibles; no es una ejecución auditada.
 
-## Crecimiento RD y Chile 2026 (lámina 29)
+## Crecimiento RD y Chile 2026 (lámina 31)
 
 Archivo: `crecimiento-2026-chile-rd.csv`. Fuentes: BCRD, IPoM diciembre 2026;
 BCCh, IPoM diciembre 2026 (nota de prensa y resumen oficial).

@@ -1166,18 +1166,43 @@ La apertura de «El precio» compara cuatro series con unidades distintas —WTI
   la etiqueta `DIC*` en negrita y un asterisco en el título/pie que declara el
   corte (WTI al 22 dic; gasolina EE.UU. al 21 dic). No se dibuja el mes parcial
   como si fuera observación completa.
-- **Tarjetas de nivel:** arriba, `.kpi-strip--plain` con cuatro tarjetas; cada
-  una muestra nivel de cierre, cambio desde enero y pico cuando aplica. La
-  tarjeta de WTI lleva `kpi--accent`; las demás no compiten con el acento.
-- **Un solo bucle:** `animateMotion` sobre un `<g class="idx-cursor">` con
-  `begin="indefinite"`, `repeatCount="indefinite"`, `dur="16s"` y un `path`
-  horizontal de ida y vuelta; `restartMotion()` lo arranca al activar la
-  lámina. `A` pausa y reanuda los SVG (`svg.pauseAnimations()` /
-  `unpauseAnimations()`). El cursor se oculta con una regla acotada
-  `@media (prefers-reduced-motion: reduce) { .idx-chart .idx-cursor { display:none } }`
-  dentro del HTML crudo de la lámina.
+- **Tarjetas de nivel, mes a mes:** arriba, `.kpi-strip--plain` con cuatro
+  tarjetas; cada una muestra el nivel del mes activo, la variación del mes
+  (`mes` vs mes anterior) y la acumulada (`año` vs enero). La tarjeta de WTI
+  lleva `kpi--accent`; las demás no compiten con el acento. El HTML por defecto
+  queda en diciembre para QA, impresión y movimiento reducido.
+- **Un solo bucle que informa:** `[data-month-tour]` con
+  `data-step-ms="3500"` y `data-hold-ms="4000"`; un JSON embebido
+  (`.month-tour-data`) guarda meses, coordenadas `x`, `ys` y valores. El JS
+  `startMonthTour()` mueve el cursor `.idx-cursor` y los cuatro puntos
+  `.idx-tour-dot`, actualiza las cuatro tarjetas (`[data-tour-value]`,
+  `[data-tour-sub]`) y marca la etiqueta `.idx-month.is-current`. Cada mes
+  permanece 3.5 s (42.5 s por ciclo); `A` pausa y reanuda conservando el mes,
+  y `prefers-reduced-motion` deja diciembre sin mover el cursor.
 - **Pie de una línea:** declara diciembre parcial, fuentes, base enero = 100 y
   que los precios RD son el precio oficial de cierre de mes, no promedios.
+
+### 5.46b Tabla mensual con columna destacada y resumen de cuatro filas (deck 002, láminas 09–10)
+
+Dos láminas inmediatamente después del gráfico indexado resuelven el detalle
+exacto sin competir con la animación:
+
+- **Tabla mensual (09):** `monthly` de 12 filas y tres bloques (crudo WTI con
+  precio, variación del mes e índice; gasolina EE.UU. con precio y variación;
+  RD oficial con regular y Premium). La columna de precio del crudo lleva
+  `hi: true` en su definición, que el renderer traduce a `.col-hi` en `th` y
+  `td`; el CSS del shell la pinta en `--accent-text`, peso 900 y fondo acento
+  al 10%. Una sola columna destacada por tabla; el resto de las cifras queda en
+  tinta neutra para que la vista caiga en el crudo.
+- **Resumen breve (10):** `table` de cuatro filas (WTI, gasolina EE.UU., RD
+  regular y RD Premium) × cinco columnas (indicador, unidad, precio de
+  diciembre, cambio del mes, cambio ene→dic*). La fila de WTI usa
+  `{ "cells": [...], "highlight": true }`. No añadir más filas ni columnas: es
+  la tira de cuatro indicadores de una referencia convertida en tabla legible.
+- **Regla de lectura:** la variación del mes se calcula contra el mes anterior
+  y la acumulada contra enero; diciembre parcial se marca con `*` en la tabla y
+  se explica en el footnote. Los precios RD son el precio oficial vigente al
+  cierre de cada mes, no promedios mensuales.
 
 ### 5.47 Flujo anual frente a costo acumulado: Metro (deck 002, lámina 26)
 

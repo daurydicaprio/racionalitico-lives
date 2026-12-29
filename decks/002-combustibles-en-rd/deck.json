@@ -14,7 +14,7 @@
     "series": "Racionalítico Lives",
     "number": "002",
     "status": "review",
-    "version": "0.12.0",
+    "version": "0.13.0",
     "created": "2026-12-01",
     "updated": "2026-12-29",
     "emission": {
@@ -134,6 +134,17 @@
           28,
           29
         ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-29",
+        "version": "0.13.0",
+        "note": "Lámina 08: la animación pasa a un recorrido lento mes a mes (3.5 s por mes) que mueve cursor y puntos y actualiza las cuatro tarjetas con nivel, variación del mes y acumulada. Se añaden dos láminas: 09, tabla mensual 2026 con el precio del crudo WTI destacado (precio, variación e índice); y 10, tabla breve de cuatro indicadores con precio de diciembre, cambio del mes y cambio desde enero. Total: 35 láminas.",
+        "slides": [
+          8,
+          9,
+          10
+        ]
       }
     ],
     "summary": "Del crudo al galón: precios, composición, importación y subsidio de los combustibles en República Dominicana.",
@@ -146,22 +157,22 @@
       {
         "name": "El precio",
         "from": 8,
-        "to": 14
+        "to": 16
       },
       {
         "name": "El mundo",
-        "from": 15,
-        "to": 18
+        "from": 17,
+        "to": 22
       },
       {
         "name": "El subsidio",
-        "from": 19,
-        "to": 25
+        "from": 23,
+        "to": 32
       },
       {
         "name": "Cierre",
-        "from": 26,
-        "to": 28
+        "from": 33,
+        "to": 35
       }
     ]
   },
@@ -174,22 +185,22 @@
     {
       "name": "El precio",
       "from": 8,
-      "to": 14
+      "to": 16
     },
     {
       "name": "El mundo",
-      "from": 15,
-      "to": 20
+      "from": 17,
+      "to": 22
     },
     {
       "name": "El subsidio",
-      "from": 21,
-      "to": 30
+      "from": 23,
+      "to": 32
     },
     {
       "name": "Cierre",
-      "from": 31,
-      "to": 33
+      "from": 33,
+      "to": 35
     }
   ],
   "sources": [
@@ -248,7 +259,7 @@
       "geography": "República Dominicana",
       "formula": "Precios oficiales por galón; subsidio semanal y acumulado del año",
       "confidence": "A",
-      "notes": "Precios vigentes en la semana 28 nov–4 dic 2026: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Congelamiento hasta 7 ene 2027. Se usa para la serie mensual de la lámina 8 y para los precios de la semana 28 nov–4 dic; la semana más reciente se documenta en MICM-PRECIOS-DIC-2026."
+      "notes": "Precios vigentes en la semana 28 nov–4 dic 2026: Premium RD$362.10; regular RD$317.50; gasoil regular RD$270.80; gasoil óptimo RD$322.10; GLP RD$135.20. WTI US$84.91; TC RD$60.21. Congelamiento hasta 7 ene 2027. Se usa para la serie mensual de las láminas 8 y 9 y para los precios de la semana 28 nov–4 dic; la semana más reciente se documenta en MICM-PRECIOS-DIC-2026."
     },
     {
       "id": "MICM-PRECIOS-FEB-2026",
@@ -262,7 +273,7 @@
       "geography": "República Dominicana",
       "formula": "Precios oficiales por galón y subsidio semanal",
       "confidence": "A",
-      "notes": "Precios vigentes en la semana 21–27 feb 2026: Premium RD$290.10; regular RD$272.50; gasoil regular RD$224.80; gasoil óptimo RD$242.10; GLP RD$137.20. TC RD$62.22. Base para el alza de RD en la lámina 19 y para el precio de febrero en la serie mensual de la lámina 8."
+      "notes": "Precios vigentes en la semana 21–27 feb 2026: Premium RD$290.10; regular RD$272.50; gasoil regular RD$224.80; gasoil óptimo RD$242.10; GLP RD$137.20. TC RD$62.22. Base para el alza de RD en la lámina 21 y para el precio de febrero en la serie mensual de las láminas 8 y 9."
     },
     {
       "id": "MICM-AVISO-2026",
@@ -724,7 +735,7 @@
       "geography": "República Dominicana",
       "formula": "Línea 2C: costo ejecutado RD$2,421.39M y costo total RD$43,403.6M, según el informe semestral de Hacienda.",
       "confidence": "B",
-      "notes": "La cifra de 43,403.6M aparece como costo total del proyecto; no se concilia con el costo presupuestario de 38,111.5M del informe anual 2025. Se usa el nominal redondeado de 43,404M en la estimación provisional de la lámina 26."
+      "notes": "La cifra de 43,403.6M aparece como costo total del proyecto; no se concilia con el costo presupuestario de 38,111.5M del informe anual 2025. Se usa el nominal redondeado de 43,404M en la estimación provisional de la lámina 28."
     },
     {
       "id": "CDN-METRO-2025",
@@ -738,7 +749,7 @@
       "geography": "República Dominicana",
       "formula": "Costos reportados por línea",
       "confidence": "B",
-      "notes": "Publicado el 14 sep 2025. Reporta Línea 1 US$762M; Línea 2A US$813M; Línea 2B US$469M (suma US$2,044M). La cifra de L1 difiere del dato de Diario Libre usado en el deck 007 (US$699M) y la suma difiere del total OPRET 2005–2018 de US$1,795.25M; no se concilian alcance ni fecha. Se usa como referencia de orden de magnitud para la estimación provisional de la lámina 26."
+      "notes": "Publicado el 14 sep 2025. Reporta Línea 1 US$762M; Línea 2A US$813M; Línea 2B US$469M (suma US$2,044M). La cifra de L1 difiere del dato de Diario Libre usado en el deck 007 (US$699M) y la suma difiere del total OPRET 2005–2018 de US$1,795.25M; no se concilian alcance ni fecha. Se usa como referencia de orden de magnitud para la estimación provisional de la lámina 28."
     },
     {
       "id": "OPRET-METRO-2294",
@@ -752,7 +763,7 @@
       "geography": "República Dominicana",
       "formula": "Inversión total declarada de la ampliación de la Línea 1",
       "confidence": "B",
-      "notes": "OPRET (8 oct 2025): inversión total de la ampliación de la Línea 1 ≈US$260M. La estimación provisional en pesos de 2026 de la lámina 26 usa una cifra nominal reportada de RD$13,925M y un factor IPC; no coincide con la conversión directa de US$260M y se presenta como estimación, no como liquidación."
+      "notes": "OPRET (8 oct 2025): inversión total de la ampliación de la Línea 1 ≈US$260M. La estimación provisional en pesos de 2026 de la lámina 28 usa una cifra nominal reportada de RD$13,925M y un factor IPC; no coincide con la conversión directa de US$260M y se presenta como estimación, no como liquidación."
     },
     {
       "id": "BCRD-IPC-NOV-2026",
@@ -766,7 +777,7 @@
       "geography": "República Dominicana",
       "formula": "IPC general nov 2026 142.74; oct 2026 142.04; variación mensual +0.49%; interanual +4.91%; núcleo +4.42%",
       "confidence": "A",
-      "notes": "Factores aproximados usados en la estimación de la lámina 26: L1 2.0604; L2A 1.6675; L2B 1.4433; L2C 1.0199; ampliación L1 1.0660. Se derivan de la serie IPC del BCRD y de los años de inversión reportados; la estimación es propia y provisional, no una liquidación factura por factura."
+      "notes": "Factores aproximados usados en la estimación de la lámina 28: L1 2.0604; L2A 1.6675; L2B 1.4433; L2C 1.0199; ampliación L1 1.0660. Se derivan de la serie IPC del BCRD y de los años de inversión reportados; la estimación es propia y provisional, no una liquidación factura por factura."
     },
     {
       "id": "GPP-DIC-2026",
@@ -1049,9 +1060,9 @@
       "act": "El precio",
       "objective": "Abrir con la brecha entre el costo internacional y el precio local; mostrar que el crudo y la gasolina de EE.UU. subieron más que el surtidor dominicano.",
       "duration": 55,
-      "data": "Índice enero 2026 = 100. WTI (US$/bbl, promedio mensual): ene 60.04 (100.00); feb 64.51 (107.45); mar 91.38 (152.20); abr 100.32 (167.09); may 102.13 (170.10); jun 84.81 (141.26); jul 80.46 (134.01); ago 83.90 (139.74); sep 97.31 (162.08); oct 102.07 (170.00); nov 89.38 (148.87); dic* 83.37 (138.86, al 22 dic). Pico may/oct +70.0%. Gasolina regular EE.UU. (US$/gal, promedio semanal): ene 2.809 (100.00); feb 2.908 (103.52); mar 3.638 (129.51); abr 4.103 (146.07); may 4.479 (159.45); jun 4.050 (144.18); jul 3.932 (139.98); ago 4.058 (144.46); sep 4.355 (155.04); oct 4.310 (153.44); nov 3.820 (135.99); dic* 3.394 (120.83, al 21 dic). Pico may +59.5%. RD regular (RD$/gal): 272.50; 272.50; 277.50; 287.50; 294.50; 301.50; 305.50; 310.50; 317.50; 317.50; 317.50; 317.50 (índice 100.00; 100.00; 101.83; 105.50; 108.07; 110.64; 112.11; 113.94; 116.51; 116.51; 116.51; 116.51). RD premium: 290.10; 290.10; 305.10; 314.10; 331.10; 341.10; 338.10; 341.10; 353.10; 358.10; 362.10; 362.10 (índice 100.00; 100.00; 105.17; 108.27; 114.13; 117.58; 116.55; 117.58; 121.72; 123.44; 124.82; 124.82).",
-      "visual": "Cuatro líneas indexadas a enero 2026 = 100 (WTI, gasolina EE.UU., RD regular y Premium), con tarjetas de niveles y un cursor mensual en bucle.",
-      "animation": "Las líneas se trazan; un cursor vertical recorre los meses en bucle lento (pausable con A; oculto con movimiento reducido).",
+      "data": "Índice enero 2026 = 100. WTI (US$/bbl, promedio mensual): ene 60.04 (100.00); feb 64.51 (107.45); mar 91.38 (152.20); abr 100.32 (167.09); may 102.13 (170.10); jun 84.81 (141.26); jul 80.46 (134.01); ago 83.90 (139.74); sep 97.31 (162.08); oct 102.07 (170.00); nov 89.38 (148.87); dic* 83.37 (138.86, al 22 dic). Pico may/oct +70.0%. Gasolina regular EE.UU. (US$/gal, promedio semanal): ene 2.809 (100.00); feb 2.908 (103.52); mar 3.638 (129.51); abr 4.103 (146.07); may 4.479 (159.45); jun 4.050 (144.18); jul 3.932 (139.98); ago 4.058 (144.46); sep 4.355 (155.04); oct 4.310 (153.44); nov 3.820 (135.99); dic* 3.394 (120.83, al 21 dic). Pico may +59.5%. RD regular (RD$/gal): 272.50; 272.50; 277.50; 287.50; 294.50; 301.50; 305.50; 310.50; 317.50; 317.50; 317.50; 317.50 (índice 100.00; 100.00; 101.83; 105.50; 108.07; 110.64; 112.11; 113.94; 116.51; 116.51; 116.51; 116.51). RD premium: 290.10; 290.10; 305.10; 314.10; 331.10; 341.10; 338.10; 341.10; 353.10; 358.10; 362.10; 362.10 (índice 100.00; 100.00; 105.17; 108.27; 114.13; 117.58; 116.55; 117.58; 121.72; 123.44; 124.82; 124.82). Variación del mes (vs mes anterior): WTI +7.4, +41.7, +9.8, +1.8, −17.0, −5.1, +4.3, +16.0, +4.9, −12.4, −6.7; EE.UU. +3.5, +25.1, +12.8, +9.2, −9.6, −2.9, +3.2, +7.3, −1.0, −11.4, −11.2 (feb–dic). Acumulada ene→dic*: WTI +38.9%; EE.UU. +20.8%; RD regular +16.5%; Premium +24.8%.",
+      "visual": "Cuatro líneas indexadas a enero 2026 = 100 (WTI, gasolina EE.UU., RD regular y Premium) y tarjetas que avanzan mes a mes con nivel, variación del mes y acumulada.",
+      "animation": "Las líneas se trazan; un cursor con puntos recorre los 12 meses en bucle lento (3.5 s por mes) y actualiza las cuatro tarjetas con el número y los porcentajes de cada mes. A pausa y reanuda; con movimiento reducido queda diciembre.",
       "source": [
         "EIA-WTI-DIARIO-2026",
         "FRED-GASOLINA-EEUU-2026",
@@ -1061,12 +1072,294 @@
         "MICM-SERIE-2026"
       ],
       "footnote": "* Diciembre parcial: WTI promedio diario al 22 dic (FRED/EIA); gasolina EE.UU. promedio semanal al 21 dic (FRED/EIA). Precios RD: MICM, semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). Índice enero 2026 = 100; WTI y gasolina EE.UU., promedios mensuales; RD, precio oficial vigente al cierre de cada mes. Cálculos propios.",
-      "notes": "La lámina abre con la brecha: el crudo llegó a subir 70% (may y oct) y la gasolina de EE.UU. 59% (may), pero el surtidor dominicano solo 17–25% desde enero. Se usa un solo eje y índice enero 2026 = 100 para comparar cuatro series con unidades distintas sin doble eje. WTI y gasolina EE.UU. son promedios mensuales; diciembre es parcial (WTI al 22 dic, gasolina EE.UU. al 21 dic). Los precios RD son el precio oficial vigente al cierre de cada mes; diciembre corresponde a la semana 26 dic 2026–1 ene 2027. El cursor SMIL recorre los meses en bucle; se pausa con A y se oculta con prefers-reduced-motion. La brecha entre costo internacional y surtidor incluye impuestos, márgenes y subsidio.",
+      "notes": "La lámina abre con la brecha: el crudo llegó a subir 70% (may y oct) y la gasolina de EE.UU. 59% (may), pero el surtidor dominicano solo 17–25% desde enero. Se usa un solo eje y índice enero 2026 = 100 para comparar cuatro series con unidades distintas sin doble eje. La animación no es un cursor vacío: recorre los meses uno por uno a 3.5 s por mes (42.5 s por ciclo con pausa en diciembre), mueve el cursor y los puntos sobre las cuatro líneas, y actualiza cada tarjeta con nivel, variación del mes (vs mes anterior) y variación acumulada (vs enero). WTI y gasolina EE.UU. son promedios mensuales; diciembre es parcial (WTI al 22 dic, gasolina EE.UU. al 21 dic). Los precios RD son el precio oficial vigente al cierre de cada mes; diciembre corresponde a la semana 26 dic 2026–1 ene 2027. Se pausa con A y con prefers-reduced-motion queda el estado de diciembre. La brecha entre costo internacional y surtidor incluye impuestos, márgenes y subsidio.",
       "copy": {
         "title": "El crudo llegó a subir 70%. El surtidor local, 17–25%.",
         "sub": "El WTI llegó a subir 70% y la gasolina de EE.UU. 59%; los precios locales, 17–25%. La diferencia la compensó el Estado."
       },
-      "html": "      <div class=\"stage stage--ed idx-chart\">\n        <style>\n          @media (prefers-reduced-motion: reduce) { .idx-chart .idx-cursor { display: none; } }\n        </style>\n        <div class=\"ed\">\n          <div class=\"ed-head\">\n            <h2 class=\"ed-title anim\" style=\"max-width: none;\">El crudo llegó a subir <span class=\"accent\">70%</span>. El surtidor local, <span class=\"accent\">17–25%</span>.</h2>\n            <p class=\"ed-context ed-context--plain anim d1\">El WTI llegó a subir <strong>70%</strong> y la gasolina de EE.UU. <strong>59%</strong>; los precios locales, <strong>17–25%</strong>. La diferencia la compensó el Estado.</p>\n          </div>\n          <div class=\"kpi-strip kpi-strip--plain anim d1\" style=\"margin-top: 2px; margin-bottom: 8px; column-gap: clamp(14px, 2vw, 28px);\">\n            <div class=\"kpi kpi--accent\">\n              <div class=\"kpi-label\">WTI · US$/BARRIL</div>\n              <div class=\"kpi-num\" style=\"font-size: clamp(1.35rem, 2vw, 1.85rem);\">83.37</div>\n              <div class=\"kpi-sub\">dic* · +39% ene→dic* · pico +70%</div>\n            </div>\n            <div class=\"kpi\">\n              <div class=\"kpi-label\">GASOLINA EE.UU. · US$/GALÓN</div>\n              <div class=\"kpi-num\" style=\"font-size: clamp(1.35rem, 2vw, 1.85rem);\">3.394</div>\n              <div class=\"kpi-sub\">dic* · +21% ene→dic* · pico +59%</div>\n            </div>\n            <div class=\"kpi\">\n              <div class=\"kpi-label\">RD REGULAR · RD$/GALÓN</div>\n              <div class=\"kpi-num\" style=\"font-size: clamp(1.35rem, 2vw, 1.85rem);\">317.50</div>\n              <div class=\"kpi-sub\">26 dic · +16.5% desde enero</div>\n            </div>\n            <div class=\"kpi\">\n              <div class=\"kpi-label\">RD PREMIUM · RD$/GALÓN</div>\n              <div class=\"kpi-num\" style=\"font-size: clamp(1.35rem, 2vw, 1.85rem);\">362.10</div>\n              <div class=\"kpi-sub\">26 dic · +24.8% desde enero</div>\n            </div>\n          </div>\n          <div style=\"margin-top: 4px;\">\n            <svg class=\"anim d1\" viewBox=\"0 0 1120 274\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"WTI, gasolina de EE.UU. y gasolinas regular y Premium de RD, índice enero 2026 = 100, enero a diciembre 2026\">\n                <line x1=\"62\" y1=\"16\" x2=\"88\" y2=\"16\" stroke=\"var(--accent)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n                <text x=\"95\" y=\"20.5\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">WTI</text>\n                <line x1=\"170\" y1=\"16\" x2=\"196\" y2=\"16\" stroke=\"var(--muted)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n                <text x=\"203\" y=\"20.5\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">GASOLINA EE.UU.</text>\n                <line x1=\"430\" y1=\"16\" x2=\"456\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n                <text x=\"463\" y=\"20.5\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">RD REGULAR</text>\n                <line x1=\"615\" y1=\"16\" x2=\"641\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-dasharray=\"2 5\"/>\n                <text x=\"648\" y=\"20.5\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">RD PREMIUM</text>\n                <text x=\"1080\" y=\"20.5\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">ÍNDICE ENE 2026 = 100</text>\n                <line x1=\"62\" y1=\"215.1\" x2=\"1080\" y2=\"215.1\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"50\" y=\"219.6\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">100</text>\n                <line x1=\"62\" y1=\"173.3\" x2=\"1080\" y2=\"173.3\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"50\" y=\"177.8\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">120</text>\n                <line x1=\"62\" y1=\"131.6\" x2=\"1080\" y2=\"131.6\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"50\" y=\"136.1\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">140</text>\n                <line x1=\"62\" y1=\"89.8\" x2=\"1080\" y2=\"89.8\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"50\" y=\"94.3\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">160</text>\n                <line x1=\"62\" y1=\"48.0\" x2=\"1080\" y2=\"48.0\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"50\" y=\"52.5\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">180</text>\n                <text x=\"62.0\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">ENE</text>\n                <text x=\"154.5\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">FEB</text>\n                <text x=\"247.1\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">MAR</text>\n                <text x=\"339.6\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">ABR</text>\n                <text x=\"432.2\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">MAY</text>\n                <text x=\"524.7\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">JUN</text>\n                <text x=\"617.3\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">JUL</text>\n                <text x=\"709.8\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">AGO</text>\n                <text x=\"802.4\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">SEP</text>\n                <text x=\"894.9\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">OCT</text>\n                <text x=\"987.5\" y=\"260\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"400\" class=\"mono\">NOV</text>\n                <text x=\"1080.0\" y=\"260\" text-anchor=\"middle\" fill=\"var(--text-sec)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">DIC*</text>\n                <polyline class=\"svg-line\" style=\"--d: .10s;\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"62.0,215.1 154.5,199.5 247.1,106.1 339.6,75.0 432.2,68.7 524.7,128.9 617.3,144.1 709.8,132.1 802.4,85.4 894.9,68.9 987.5,113.0 1080.0,133.9\" />\n                <polyline class=\"svg-line\" style=\"--d: .24s;\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"62.0,215.1 154.5,207.8 247.1,153.5 339.6,118.9 432.2,90.9 524.7,122.8 617.3,131.6 709.8,122.2 802.4,100.1 894.9,103.5 987.5,139.9 1080.0,171.6\" />\n                <polyline class=\"svg-line\" style=\"--d: .38s;\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"62.0,215.1 154.5,215.1 247.1,211.3 339.6,203.6 432.2,198.3 524.7,192.9 617.3,189.8 709.8,186.0 802.4,180.6 894.9,180.6 987.5,180.6 1080.0,180.6\" />\n                <polyline class=\"anim d3\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"2 5\" points=\"62.0,215.1 154.5,215.1 247.1,204.3 339.6,197.8 432.2,185.6 524.7,178.4 617.3,180.5 709.8,178.4 802.4,169.7 894.9,166.1 987.5,163.3 1080.0,163.3\" />\n                <circle cx=\"62\" cy=\"215.1\" r=\"3.2\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.5\"/>\n                <circle cx=\"1080.0\" cy=\"133.9\" r=\"4\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"2\"/>\n                <circle cx=\"1080.0\" cy=\"171.6\" r=\"4\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"2\"/>\n                <circle cx=\"1080.0\" cy=\"180.6\" r=\"4\" fill=\"var(--bg)\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n                <circle cx=\"1080.0\" cy=\"163.3\" r=\"4\" fill=\"var(--bg)\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n                <g class=\"idx-cursor\" aria-hidden=\"true\">\n                  <line x1=\"62\" y1=\"48\" x2=\"62\" y2=\"236\" stroke=\"var(--text)\" stroke-width=\"1\" stroke-dasharray=\"3 5\" opacity=\"0.45\"/>\n                  <circle cx=\"62\" cy=\"48\" r=\"4.2\" fill=\"var(--bg)\" stroke=\"var(--text)\" stroke-width=\"1.5\"/>\n                  <animateMotion dur=\"16s\" begin=\"indefinite\" repeatCount=\"indefinite\" calcMode=\"linear\" path=\"M0,0 L1018,0 L1018,0 L0,0\"/>\n                </g>\n            </svg>\n          </div>\n          <p class=\"ed-foot ed-foot--plain anim d2\">* Diciembre parcial: WTI promedio diario al 22 dic (FRED/EIA); gasolina EE.UU. promedio semanal al 21 dic (FRED/EIA). Precios RD: MICM, semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). Índice enero 2026 = 100; WTI y gasolina EE.UU., promedios mensuales; RD, precio oficial vigente al cierre de cada mes. Cálculos propios.</p>\n        </div>\n      </div>"
+      "html": "      <div class=\"stage stage--ed idx-chart\" data-month-tour data-step-ms=\"3500\" data-hold-ms=\"4000\">\n        <style>\n          @media (prefers-reduced-motion: reduce) { .idx-chart .idx-cursor { display: none; } }\n        </style>\n        <script type=\"application/json\" class=\"month-tour-data\">{\"months\":[\"ene\",\"feb\",\"mar\",\"abr\",\"may\",\"jun\",\"jul\",\"ago\",\"sep\",\"oct\",\"nov\",\"dic*\"],\"xs\":[62.0,154.5,247.1,339.6,432.2,524.7,617.3,709.8,802.4,894.9,987.5,1080.0],\"series\":[{\"key\":\"wti\",\"digits\":2,\"ys\":[215.1,199.5,106.1,75.0,68.7,128.9,144.1,132.1,85.4,68.9,113.0,133.9],\"values\":[60.04,64.51,91.38,100.32,102.13,84.81,80.46,83.9,97.31,102.07,89.38,83.37]},{\"key\":\"us\",\"digits\":3,\"ys\":[215.1,207.8,153.5,118.9,90.9,122.8,131.6,122.2,100.1,103.5,139.9,171.6],\"values\":[2.809,2.908,3.638,4.103,4.479,4.05,3.932,4.058,4.355,4.31,3.82,3.394]},{\"key\":\"regular\",\"digits\":2,\"ys\":[215.1,215.1,211.3,203.6,198.3,192.9,189.8,186.0,180.6,180.6,180.6,180.6],\"values\":[272.5,272.5,277.5,287.5,294.5,301.5,305.5,310.5,317.5,317.5,317.5,317.5]},{\"key\":\"premium\",\"digits\":2,\"ys\":[215.1,215.1,204.3,197.8,185.6,178.4,180.5,178.4,169.7,166.1,163.3,163.3],\"values\":[290.1,290.1,305.1,314.1,331.1,341.1,338.1,341.1,353.1,358.1,362.1,362.1]}]}</script>\n        <div class=\"ed\">\n          <div class=\"ed-head\">\n            <h2 class=\"ed-title anim\" style=\"max-width: none;\">El crudo llegó a subir <span class=\"accent\">70%</span>. El surtidor local, <span class=\"accent\">17–25%</span>.</h2>\n            <p class=\"ed-context ed-context--plain anim d1\">El WTI llegó a subir <strong>70%</strong> y la gasolina de EE.UU. <strong>59%</strong>; los precios locales, <strong>17–25%</strong>. La diferencia la compensó el Estado.</p>\n          </div>\n          <div class=\"kpi-strip kpi-strip--plain anim d1\" style=\"margin-top: 2px; margin-bottom: 8px; column-gap: clamp(14px, 2vw, 28px);\">\n            <div class=\"kpi kpi--accent\" data-tour-card=\"wti\">\n              <div class=\"kpi-label\">WTI · US$/BARRIL</div>\n              <div class=\"kpi-num\" data-tour-value style=\"font-size: clamp(1.35rem, 2vw, 1.85rem);\">83.37</div>\n              <div class=\"kpi-sub\" data-tour-sub>dic* · −6.7% mes · +38.9% año</div>\n            </div>\n            <div class=\"kpi\" data-tour-card=\"us\">\n              <div class=\"kpi-label\">GASOLINA EE.UU. · US$/GALÓN</div>\n              <div class=\"kpi-num\" data-tour-value style=\"font-size: clamp(1.35rem, 2vw, 1.85rem);\">3.394</div>\n              <div class=\"kpi-sub\" data-tour-sub>dic* · −11.2% mes · +20.8% año</div>\n            </div>\n            <div class=\"kpi\" data-tour-card=\"regular\">\n              <div class=\"kpi-label\">RD REGULAR · RD$/GALÓN</div>\n              <div class=\"kpi-num\" data-tour-value style=\"font-size: clamp(1.35rem, 2vw, 1.85rem);\">317.50</div>\n              <div class=\"kpi-sub\" data-tour-sub>dic* · 0.0% mes · +16.5% año</div>\n            </div>\n            <div class=\"kpi\" data-tour-card=\"premium\">\n              <div class=\"kpi-label\">RD PREMIUM · RD$/GALÓN</div>\n              <div class=\"kpi-num\" data-tour-value style=\"font-size: clamp(1.35rem, 2vw, 1.85rem);\">362.10</div>\n              <div class=\"kpi-sub\" data-tour-sub>dic* · 0.0% mes · +24.8% año</div>\n            </div>\n          </div>\n          <div style=\"margin-top: 4px;\">\n            <svg class=\"anim d1\" viewBox=\"0 0 1120 274\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"WTI, gasolina de EE.UU. y gasolinas regular y Premium de RD, índice enero 2026 = 100, enero a diciembre 2026\">\n                <line x1=\"62\" y1=\"16\" x2=\"88\" y2=\"16\" stroke=\"var(--accent)\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n                <text x=\"95\" y=\"20.5\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">WTI</text>\n                <line x1=\"170\" y1=\"16\" x2=\"196\" y2=\"16\" stroke=\"var(--muted)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n                <text x=\"203\" y=\"20.5\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">GASOLINA EE.UU.</text>\n                <line x1=\"430\" y1=\"16\" x2=\"456\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"2.6\" stroke-linecap=\"round\"/>\n                <text x=\"463\" y=\"20.5\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">RD REGULAR</text>\n                <line x1=\"615\" y1=\"16\" x2=\"641\" y2=\"16\" stroke=\"var(--text)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-dasharray=\"2 5\"/>\n                <text x=\"648\" y=\"20.5\" fill=\"var(--muted)\" font-size=\"13\" font-weight=\"800\" class=\"mono\">RD PREMIUM</text>\n                <text x=\"1080\" y=\"20.5\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">ÍNDICE ENE 2026 = 100</text>\n                <line x1=\"62\" y1=\"215.1\" x2=\"1080\" y2=\"215.1\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"50\" y=\"219.6\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">100</text>\n                <line x1=\"62\" y1=\"173.3\" x2=\"1080\" y2=\"173.3\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"50\" y=\"177.8\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">120</text>\n                <line x1=\"62\" y1=\"131.6\" x2=\"1080\" y2=\"131.6\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"50\" y=\"136.1\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">140</text>\n                <line x1=\"62\" y1=\"89.8\" x2=\"1080\" y2=\"89.8\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"50\" y=\"94.3\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">160</text>\n                <line x1=\"62\" y1=\"48.0\" x2=\"1080\" y2=\"48.0\" stroke=\"var(--border)\" stroke-dasharray=\"3 5\"/>\n                <text x=\"50\" y=\"52.5\" text-anchor=\"end\" fill=\"var(--muted)\" font-size=\"13\" class=\"mono\">180</text>\n                <text x=\"62.0\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">ENE</text>\n                <text x=\"154.5\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">FEB</text>\n                <text x=\"247.1\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">MAR</text>\n                <text x=\"339.6\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">ABR</text>\n                <text x=\"432.2\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">MAY</text>\n                <text x=\"524.7\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">JUN</text>\n                <text x=\"617.3\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">JUL</text>\n                <text x=\"709.8\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">AGO</text>\n                <text x=\"802.4\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">SEP</text>\n                <text x=\"894.9\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">OCT</text>\n                <text x=\"987.5\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month\">NOV</text>\n                <text x=\"1080.0\" y=\"260\" text-anchor=\"middle\" font-size=\"13\" class=\"mono idx-month is-current\">DIC*</text>\n                <polyline class=\"svg-line\" style=\"--d: .10s;\" fill=\"none\" stroke=\"var(--accent)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"62.0,215.1 154.5,199.5 247.1,106.1 339.6,75.0 432.2,68.7 524.7,128.9 617.3,144.1 709.8,132.1 802.4,85.4 894.9,68.9 987.5,113.0 1080.0,133.9\" />\n                <polyline class=\"svg-line\" style=\"--d: .24s;\" fill=\"none\" stroke=\"var(--muted)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"62.0,215.1 154.5,207.8 247.1,153.5 339.6,118.9 432.2,90.9 524.7,122.8 617.3,131.6 709.8,122.2 802.4,100.1 894.9,103.5 987.5,139.9 1080.0,171.6\" />\n                <polyline class=\"svg-line\" style=\"--d: .38s;\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" points=\"62.0,215.1 154.5,215.1 247.1,211.3 339.6,203.6 432.2,198.3 524.7,192.9 617.3,189.8 709.8,186.0 802.4,180.6 894.9,180.6 987.5,180.6 1080.0,180.6\" />\n                <polyline class=\"anim d3\" fill=\"none\" stroke=\"var(--text)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-dasharray=\"2 5\" points=\"62.0,215.1 154.5,215.1 247.1,204.3 339.6,197.8 432.2,185.6 524.7,178.4 617.3,180.5 709.8,178.4 802.4,169.7 894.9,166.1 987.5,163.3 1080.0,163.3\" />\n                <circle cx=\"62\" cy=\"215.1\" r=\"3.2\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"1.5\"/>\n                <circle cx=\"1080.0\" cy=\"133.9\" r=\"4\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"2\"/>\n                <circle cx=\"1080.0\" cy=\"171.6\" r=\"4\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"2\"/>\n                <circle cx=\"1080.0\" cy=\"180.6\" r=\"4\" fill=\"var(--bg)\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n                <circle cx=\"1080.0\" cy=\"163.3\" r=\"4\" fill=\"var(--bg)\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n                <g class=\"idx-cursor\" aria-hidden=\"true\">\n                  <line x1=\"1080.0\" y1=\"48\" x2=\"1080.0\" y2=\"236\" stroke=\"var(--text)\" stroke-width=\"1\" stroke-dasharray=\"3 5\" opacity=\"0.45\"/>\n                  <circle class=\"idx-tour-dot\" cx=\"1080.0\" cy=\"133.9\" r=\"4.6\" fill=\"var(--bg)\" stroke=\"var(--accent)\" stroke-width=\"2\"/>\n                  <circle class=\"idx-tour-dot\" cx=\"1080.0\" cy=\"171.6\" r=\"4.6\" fill=\"var(--bg)\" stroke=\"var(--muted)\" stroke-width=\"2\"/>\n                  <circle class=\"idx-tour-dot\" cx=\"1080.0\" cy=\"180.6\" r=\"4.6\" fill=\"var(--bg)\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n                  <circle class=\"idx-tour-dot\" cx=\"1080.0\" cy=\"163.3\" r=\"4.6\" fill=\"var(--bg)\" stroke=\"var(--text)\" stroke-width=\"2\"/>\n                </g>\n            </svg>\n          </div>\n          <p class=\"ed-foot ed-foot--plain anim d2\">* Diciembre parcial: WTI promedio diario al 22 dic (FRED/EIA); gasolina EE.UU. promedio semanal al 21 dic (FRED/EIA). Precios RD: MICM, semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). Índice enero 2026 = 100; WTI y gasolina EE.UU., promedios mensuales; RD, precio oficial vigente al cierre de cada mes. Cálculos propios.</p>\n        </div>\n      </div>"
+    },
+    {
+      "key": "7",
+      "title": "El crudo cayó 18% desde mayo; el surtidor no bajó",
+      "type": "monthly",
+      "act": "El precio",
+      "objective": "Mostrar mes a mes el precio del crudo WTI, la gasolina de EE.UU. y los precios oficiales de RD, con el precio del crudo destacado.",
+      "duration": 50,
+      "data": "WTI US$/bbl: ene 60.04; feb 64.51; mar 91.38; abr 100.32; may 102.13; jun 84.81; jul 80.46; ago 83.90; sep 97.31; oct 102.07; nov 89.38; dic* 83.37. Índice enero 2026 = 100: 100.00; 107.45; 152.20; 167.09; 170.10; 141.26; 134.01; 139.74; 162.08; 170.00; 148.87; 138.86. Var. mes WTI: —; +7.4; +41.7; +9.8; +1.8; −17.0; −5.1; +4.3; +16.0; +4.9; −12.4; −6.7 (%). Gasolina EE.UU. US$/gal: 2.809; 2.908; 3.638; 4.103; 4.479; 4.050; 3.932; 4.058; 4.355; 4.310; 3.820; 3.394. Var. mes EE.UU.: —; +3.5; +25.1; +12.8; +9.2; −9.6; −2.9; +3.2; +7.3; −1.0; −11.4; −11.2 (%). RD oficial RD$/gal: regular 272.50; 272.50; 277.50; 287.50; 294.50; 301.50; 305.50; 310.50; 317.50; 317.50; 317.50; 317.50; Premium 290.10; 290.10; 305.10; 314.10; 331.10; 341.10; 338.10; 341.10; 353.10; 358.10; 362.10; 362.10. Mayo→dic* WTI −18.4%; ene→dic* +38.9%.",
+      "visual": "Tabla mensual de 12 filas y tres bloques: crudo WTI (precio destacado, variación del mes e índice), gasolina EE.UU. y precios oficiales de RD.",
+      "animation": "La tabla entra como bloque; la columna de precio del crudo WTI queda destacada en acento y sin bucle.",
+      "source": [
+        "EIA-WTI-DIARIO-2026",
+        "FRED-GASOLINA-EEUU-2026",
+        "MICM-PRECIOS-2026",
+        "MICM-PRECIOS-DIC-2026",
+        "DL-PRECIOS-DIC-2026",
+        "MICM-SERIE-2026"
+      ],
+      "footnote": "* Diciembre parcial: WTI al 22 dic; gasolina EE.UU. al 21 dic. RD: semana 26 dic 2026–1 ene 2027. Variación del mes vs mes anterior; índice enero 2026 = 100. WTI y EE.UU.: EIA/FRED; RD: MICM. Cálculos propios.",
+      "notes": "Tabla mes a mes inmediatamente después del gráfico indexado. La columna de precio del WTI va destacada en acento; las variaciones mensuales se calculan contra el mes anterior y el índice usa enero 2026 = 100. Sirve para leer el detalle exacto detrás de la animación: el crudo sube hasta mayo (102.13) y cae 18.4% hasta diciembre (83.37), mientras la regular y la Premium de RD se mantienen congeladas desde septiembre en 317.50 y desde noviembre en 362.10. Diciembre es parcial para WTI y EE.UU.; RD usa la semana oficial 26 dic 2026–1 ene 2027.",
+      "copy": {
+        "title": "El crudo cayó **18%** desde mayo; el surtidor no bajó.",
+        "sub": "Precio mensual del WTI, gasolina de EE.UU. y precios oficiales de RD; diciembre parcial.",
+        "monthLabel": "Mes",
+        "groups": [
+          {
+            "label": "Crudo WTI",
+            "unit": "US$/barril",
+            "columns": [
+              {
+                "key": "wti",
+                "label": "Precio",
+                "hi": true
+              },
+              {
+                "key": "wti_mom",
+                "label": "Var. mes"
+              },
+              {
+                "key": "wti_idx",
+                "label": "Índice"
+              }
+            ]
+          },
+          {
+            "label": "Gasolina EE.UU.",
+            "unit": "US$/galón",
+            "columns": [
+              {
+                "key": "us",
+                "label": "Precio"
+              },
+              {
+                "key": "us_mom",
+                "label": "Var. mes"
+              }
+            ]
+          },
+          {
+            "label": "RD oficial",
+            "unit": "RD$/galón",
+            "columns": [
+              {
+                "key": "regular",
+                "label": "Regular"
+              },
+              {
+                "key": "premium",
+                "label": "Premium"
+              }
+            ]
+          }
+        ],
+        "months": [
+          {
+            "month": "Ene",
+            "wti": "60.04",
+            "wti_mom": "—",
+            "wti_idx": "100.00",
+            "us": "2.809",
+            "us_mom": "—",
+            "regular": "272.50",
+            "premium": "290.10"
+          },
+          {
+            "month": "Feb",
+            "wti": "64.51",
+            "wti_mom": "+7.4%",
+            "wti_idx": "107.45",
+            "us": "2.908",
+            "us_mom": "+3.5%",
+            "regular": "272.50",
+            "premium": "290.10"
+          },
+          {
+            "month": "Mar",
+            "wti": "91.38",
+            "wti_mom": "+41.7%",
+            "wti_idx": "152.20",
+            "us": "3.638",
+            "us_mom": "+25.1%",
+            "regular": "277.50",
+            "premium": "305.10"
+          },
+          {
+            "month": "Abr",
+            "wti": "100.32",
+            "wti_mom": "+9.8%",
+            "wti_idx": "167.09",
+            "us": "4.103",
+            "us_mom": "+12.8%",
+            "regular": "287.50",
+            "premium": "314.10"
+          },
+          {
+            "month": "May",
+            "wti": "102.13",
+            "wti_mom": "+1.8%",
+            "wti_idx": "170.10",
+            "us": "4.479",
+            "us_mom": "+9.2%",
+            "regular": "294.50",
+            "premium": "331.10"
+          },
+          {
+            "month": "Jun",
+            "wti": "84.81",
+            "wti_mom": "−17.0%",
+            "wti_idx": "141.26",
+            "us": "4.050",
+            "us_mom": "−9.6%",
+            "regular": "301.50",
+            "premium": "341.10"
+          },
+          {
+            "month": "Jul",
+            "wti": "80.46",
+            "wti_mom": "−5.1%",
+            "wti_idx": "134.01",
+            "us": "3.932",
+            "us_mom": "−2.9%",
+            "regular": "305.50",
+            "premium": "338.10"
+          },
+          {
+            "month": "Ago",
+            "wti": "83.90",
+            "wti_mom": "+4.3%",
+            "wti_idx": "139.74",
+            "us": "4.058",
+            "us_mom": "+3.2%",
+            "regular": "310.50",
+            "premium": "341.10"
+          },
+          {
+            "month": "Sep",
+            "wti": "97.31",
+            "wti_mom": "+16.0%",
+            "wti_idx": "162.08",
+            "us": "4.355",
+            "us_mom": "+7.3%",
+            "regular": "317.50",
+            "premium": "353.10"
+          },
+          {
+            "month": "Oct",
+            "wti": "102.07",
+            "wti_mom": "+4.9%",
+            "wti_idx": "170.00",
+            "us": "4.310",
+            "us_mom": "−1.0%",
+            "regular": "317.50",
+            "premium": "358.10"
+          },
+          {
+            "month": "Nov",
+            "wti": "89.38",
+            "wti_mom": "−12.4%",
+            "wti_idx": "148.87",
+            "us": "3.820",
+            "us_mom": "−11.4%",
+            "regular": "317.50",
+            "premium": "362.10"
+          },
+          {
+            "month": "Dic*",
+            "wti": "83.37",
+            "wti_mom": "−6.7%",
+            "wti_idx": "138.86",
+            "us": "3.394",
+            "us_mom": "−11.2%",
+            "regular": "317.50",
+            "premium": "362.10"
+          }
+        ]
+      },
+      "validation": {
+        "vary": [
+          "wti"
+        ]
+      }
+    },
+    {
+      "key": "8",
+      "title": "El crudo y EE.UU. cayeron en diciembre; RD no se movió",
+      "type": "table",
+      "act": "El precio",
+      "objective": "Cerrar la apertura con una tabla breve de cuatro indicadores: precio de diciembre, cambio del mes y cambio desde enero.",
+      "duration": 35,
+      "data": "WTI US$/bbl 83.37 (−6.7% mes; +38.9% ene→dic*). Gasolina EE.UU. US$/gal 3.394 (−11.2%; +20.8%). RD regular RD$/gal 317.50 (0.0%; +16.5%). RD Premium RD$/gal 362.10 (0.0%; +24.8%).",
+      "visual": "Tabla compacta de cuatro filas y cinco columnas (indicador, unidad, precio de diciembre, cambio del mes y cambio desde enero); fila de crudo WTI resaltada.",
+      "animation": "Entrada estándar de tabla; sin bucle.",
+      "source": [
+        "EIA-WTI-DIARIO-2026",
+        "FRED-GASOLINA-EEUU-2026",
+        "MICM-PRECIOS-2026",
+        "MICM-PRECIOS-DIC-2026",
+        "DL-PRECIOS-DIC-2026",
+        "MICM-SERIE-2026"
+      ],
+      "footnote": "* Diciembre parcial: WTI al 22 dic; gasolina EE.UU. al 21 dic. RD: semana 26 dic 2026–1 ene 2027. Cambio del mes = dic* vs nov; anual = dic* vs ene. Cálculos propios.",
+      "notes": "Tabla breve que emula la tira de cuatro indicadores de la referencia: crudo WTI, gasolina de EE.UU., RD regular y RD Premium. La fila del crudo va resaltada. Diciembre es parcial en WTI y EE.UU. y oficial en RD (semana 26 dic–1 ene); los cambios del mes comparan diciembre contra noviembre y los anuales contra enero de 2026.",
+      "copy": {
+        "title": "El crudo y EE.UU. cayeron en diciembre; **RD no se movió**.",
+        "sub": "Precio de diciembre, cambio del mes y cambio desde enero de 2026.",
+        "columns": [
+          {
+            "label": "Indicador",
+            "align": "left"
+          },
+          {
+            "label": "Unidad",
+            "align": "left"
+          },
+          {
+            "label": "Precio dic*",
+            "align": "right"
+          },
+          {
+            "label": "Cambio del mes",
+            "align": "right"
+          },
+          {
+            "label": "Cambio ene→dic*",
+            "align": "right"
+          }
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Crudo WTI",
+              "US$/barril",
+              "83.37",
+              "−6.7%",
+              "+38.9%"
+            ],
+            "highlight": true
+          },
+          [
+            "Gasolina EE.UU.",
+            "US$/galón",
+            "3.394",
+            "−11.2%",
+            "+20.8%"
+          ],
+          [
+            "RD regular",
+            "RD$/galón",
+            "317.50",
+            "0.0%",
+            "+16.5%"
+          ],
+          [
+            "RD Premium",
+            "RD$/galón",
+            "362.10",
+            "0.0%",
+            "+24.8%"
+          ]
+        ]
+      }
     },
     {
       "key": "4",
@@ -1283,7 +1576,7 @@
         "LEY-112-00",
         "MICM-PRECIOS-2026"
       ],
-      "footnote": "MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 24). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.",
+      "footnote": "MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 26). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.",
       "notes": "El titular plantea la pregunta que el esquema responde: el precio está congelado; si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce y el surtidor no se mueve. No afirmar que existe un fondo de estabilización: el MICM no lo ha confirmado; es el efecto del congelamiento sobre la cuenta, no un fondo formal. La analogía de los vasos es didáctica, no contable. Rezago: entre contrato, buque e inventario pasan semanas; el 24 sep 2026 el WTI bajó de US$94 a US$91 (−3%), pero el costo de refinar diésel subió 10% y el galón local no bajó (Sanz Lovatón, MICM, 5 nov, vía elDinero).",
       "copy": {
         "title": "¿Por qué la gasolina **no baja** en República Dominicana?",
@@ -1310,7 +1603,7 @@
         "DL-PRECIOS-DIC-2026"
       ],
       "footnote": "Precios: MICM, cierre de año y semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). WTI y Gulf Coast: EIA (2026, ene–oct). Tipo de cambio: BCRD. Costo importado = gasolina refinada del Golfo × 42 galones/barril × tipo de cambio; 2026: 3.031 × 60.21 = 182.50 RD$/gal. Cálculos propios.",
-      "notes": "La columna de costo reproduce el PPI oficial de 2026 (RD$178.99) con una diferencia de 2%: el spot promedio ene–oct no captura el repunte de noviembre. El costo (182.50) es el producto importado en RD$/galón; no es el precio de surtidor (regular 317.50, congelado hasta el 7 de enero de 2027). Se retiraron las columnas de refinada y prima refinada para aliviar la tabla; esa serie vive en la lámina 13.",
+      "notes": "La columna de costo reproduce el PPI oficial de 2026 (RD$178.99) con una diferencia de 2%: el spot promedio ene–oct no captura el repunte de noviembre. El costo (182.50) es el producto importado en RD$/galón; no es el precio de surtidor (regular 317.50, congelado hasta el 7 de enero de 2027). Se retiraron las columnas de refinada y prima refinada para aliviar la tabla; esa serie vive en la lámina 15.",
       "copy": {
         "title": "El costo importado subió **109%**.",
         "sub": "La Premium subió 57%; la regular, 47%. Precio por año, crudo, dólar y costo importado.",
@@ -1873,7 +2166,7 @@
         "DIGEPRES-PRES-2026"
       ],
       "footnote": "2020–2025: subsidio ejecutado, Digepres, serie citada por El Nacional (22 jun 2026). 2026: cierre estimado RD$121,501.5M (Digepres vía Diario Libre, 7 dic 2026); presupuesto inicial RD$92,475.8M y devengado 1S2026 RD$58,851.3M (PGE 2027, Tabla 59). 2020 abarca dos gobiernos (Danilo Medina hasta el 15 ago; Luis Abinader desde el 16 ago). La serie no cubre años anteriores a 2020.",
-      "notes": "El subsidio eléctrico pasó de RD$34,287M ejecutados en 2020 a RD$121,502M de cierre estimado en 2026: 3.54 veces. La serie no permite comparar gobiernos completos porque empieza en 2020 y ese año mezcla dos administraciones; además 2026 es cierre estimado, no ejecución auditada. La cifra alimenta la cuenta combinada de la lámina 24 y el 1.95% del PIB de la lámina 25.",
+      "notes": "El subsidio eléctrico pasó de RD$34,287M ejecutados en 2020 a RD$121,502M de cierre estimado en 2026: 3.54 veces. La serie no permite comparar gobiernos completos porque empieza en 2020 y ese año mezcla dos administraciones; además 2026 es cierre estimado, no ejecución auditada. La cifra alimenta la cuenta combinada de la lámina 26 y el 1.95% del PIB de la lámina 27.",
       "copy": {
         "title": "El subsidio eléctrico se **triplicó** desde 2020.",
         "sub": "Transferencias a las EDE, RD$ millones: de RD$34,287M en 2020 a RD$121,502M estimados en 2026.",
@@ -2038,7 +2331,7 @@
         "ACENTO-COMBUSTIBLES-2026",
         "DL-PRECIOS-19-25-DIC-2026"
       ],
-      "footnote": "PIB nominal 2026: RD$8,723,358.7M (Ley 99-26; PGE 2027, Tabla 19). Déficit financiero 2026: RD$365,968.3M = 4.2% del PIB. Subsidio combinado: RD$169,824.5M ÷ RD$8,723,358.7M = 1.95% del PIB; equivale a 46.4% del déficit (RD$169,824.5M ÷ RD$365,968.3M). Suma electricidad (cierre estimado) y combustibles (observado+anunciado); ver lámina 24.",
+      "footnote": "PIB nominal 2026: RD$8,723,358.7M (Ley 99-26; PGE 2027, Tabla 19). Déficit financiero 2026: RD$365,968.3M = 4.2% del PIB. Subsidio combinado: RD$169,824.5M ÷ RD$8,723,358.7M = 1.95% del PIB; equivale a 46.4% del déficit (RD$169,824.5M ÷ RD$365,968.3M). Suma electricidad (cierre estimado) y combustibles (observado+anunciado); ver lámina 26.",
       "notes": "El subsidio combinado observado+anunciado (RD$169,824.5M) es 1.95% del PIB nominal 2026 (RD$8,723,358.7M) y casi la mitad del déficit financiero de 4.2% del PIB (RD$365,968.3M): 46.4%. No es una ejecución auditada; mezcla cierre estimado de electricidad y observado+anunciado de combustibles.",
       "copy": {
         "title": "El subsidio equivale a **1.95% del PIB**.",
@@ -2107,7 +2400,7 @@
         "ACENTO-COMBUSTIBLES-2026",
         "DL-PRECIOS-19-25-DIC-2026"
       ],
-      "footnote": "Subsidio combinado: electricidad RD$121,501.5M (cierre estimado, Digepres vía Diario Libre, 7 dic 2026) + RD$48,323M de combustibles (observado+anunciado; lámina 24); con la proyección de cierre (~RD$50,000M) la suma sería ~RD$171,501.5M. Denominadores: presupuestos aprobados 2026 (Ley 99-25) según PGE 2027, Tabla 40: MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M. Son presupuestos aprobados, no ejecución; el numerador mezcla cierre estimado y observado+anunciado.",
+      "footnote": "Subsidio combinado: electricidad RD$121,501.5M (cierre estimado, Digepres vía Diario Libre, 7 dic 2026) + RD$48,323M de combustibles (observado+anunciado; lámina 26); con la proyección de cierre (~RD$50,000M) la suma sería ~RD$171,501.5M. Denominadores: presupuestos aprobados 2026 (Ley 99-25) según PGE 2027, Tabla 40: MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M. Son presupuestos aprobados, no ejecución; el numerador mezcla cierre estimado y observado+anunciado.",
       "notes": "No es un gasto que desaparece: compite con aulas, camas y obras. La comparación usa presupuestos aprobados de 2026 (Ley 99-25) según el PGE 2027 (Tabla 40), no ejecución. Ratios: 169,824.5 ÷ 332,030.6 = 51.1%; ÷ 180,686.7 = 94.0%; ÷ 73,881.7 = 229.9%. Con la proyección de combustibles (~50,000M), el total sería 171,501.5M y los ratios 51.7%/94.9%/232.1%. El numerador combina un cierre estimado de electricidad y observado+anunciado de combustibles; no es una ejecución auditada.",
       "copy": {
         "title": "El subsidio combinado es **51% del presupuesto de Educación**.",
@@ -2171,7 +2464,7 @@
         "CNE-MEPCO-DIC-2026",
         "BCN-LEY-21857-2026"
       ],
-      "footnote": "RD: observado+anunciado ~RD$48,323M ÷ 60.21 = ~US$803M; con proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026), ~US$830M; ver lámina 24. Chile: Dipres, Informe Financiero Sustitutivo de la Ley 21.857 (16 nov 2026), CLP$820.587 mil millones de 2026 en 2026–2028 (CLP$278.827B; 523.411B; 18.349B) ÷ 1,029.39 = ~US$797M; estimaciones de Dipres, no ejecución. RD congela y compensa (tope RD$1,500M/semana hasta 7 ene 2027); Chile varía el impuesto específico vía MEPCO y, desde el 19 nov 2026, topa gasolinas y baja el diésel CLP$100/L hasta el 7 abr 2027 (Ley 21.857). Ambos intervinieron; la comparación no atribuye causalidad macroeconómica.",
+      "footnote": "RD: observado+anunciado ~RD$48,323M ÷ 60.21 = ~US$803M; con proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026), ~US$830M; ver lámina 26. Chile: Dipres, Informe Financiero Sustitutivo de la Ley 21.857 (16 nov 2026), CLP$820.587 mil millones de 2026 en 2026–2028 (CLP$278.827B; 523.411B; 18.349B) ÷ 1,029.39 = ~US$797M; estimaciones de Dipres, no ejecución. RD congela y compensa (tope RD$1,500M/semana hasta 7 ene 2027); Chile varía el impuesto específico vía MEPCO y, desde el 19 nov 2026, topa gasolinas y baja el diésel CLP$100/L hasta el 7 abr 2027 (Ley 21.857). Ambos intervinieron; la comparación no atribuye causalidad macroeconómica.",
       "notes": "La premisa “Chile no subsidió” no resiste: Chile también intervino, con otro instrumento. MEPCO (Ley 20.765) varía el impuesto específico a gasolinas, diésel, GLP y GNC dentro de una banda de ±5%; la Ley 21.857 (17 nov 2026) añade topes: gasolinas al nivel del 5 nov 2026 y diésel CLP$100/L por debajo hasta el 7 abr 2027; el MEPCO normal retoma el 8 abr 2027. El paquete chileno incluye MEPCO, reintegro del IEC para transporte de carga, peajes y crédito tributario para buses; el Informe Financiero de Dipres estima CLP$820.587 mil millones en 2026–2028 (estimaciones, no ejecución). RD congela el precio y compensa semanalmente; su costo de combustibles observado+anunciado es ~RD$48,323M en 2026 (~US$803M), y con proyección de cierre ~RD$50,000M llegaría a ~US$830M. Chile es un paquete de tres años y RD es un año; la comparación es de orden de magnitud y de instrumento, no de tamaño de economía. No se afirma que el mecanismo chileno cause la evolución macroeconómica de Chile.",
       "copy": {
         "title": "RD congeló el precio; Chile **cambió los impuestos**.",

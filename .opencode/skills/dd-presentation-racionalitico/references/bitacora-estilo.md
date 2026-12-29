@@ -1680,3 +1680,33 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
   overflow; título, legibilidad y fuentes sin hallazgos. Índice reconstruido.
 - **Archivos:** `decks/002-combustibles-en-rd/`; `SKILL.md`;
   `design-system.md`; `chart-library.md`; `legibilidad.md`; esta bitácora.
+
+## 2026-12-29 — Deck 002: recorrido mensual legible y dos tablas de detalle (0.13.0)
+
+- **Deck:** 002 Combustibles RD.
+- **Cambio:** la lámina 08 deja el cursor SMIL de 16 s (que solo movía un punto
+  y dejaba las tarjetas fijas en diciembre) y pasa a un recorrido JS de 3.5 s
+  por mes (42.5 s por ciclo con 4 s en diciembre) que mueve el cursor y los
+  cuatro puntos y actualiza las cuatro tarjetas con nivel, variación del mes y
+  acumulada (`mes` y `año`). `A` pausa y reanuda en el mismo mes;
+  `prefers-reduced-motion` y QA dejan diciembre. Se añaden la lámina 09
+  (`monthly` de 12 meses con la columna de precio del WTI destacada mediante
+  `hi: true` → `.col-hi`) y la lámina 10 (`table` de cuatro filas con la fila
+  del WTI resaltada). El deck pasa de 33 a 35 láminas y de 0.12.0 a 0.13.0;
+  se renumeran las referencias internas de lámina y las actas (Apertura 1–7,
+  El precio 8–16, El mundo 17–22, El subsidio 23–32, Cierre 33–35).
+- **Motivo:** una animación que solo desplaza un cursor sin mostrar la cifra ni
+  el porcentaje de cada mes no comunica; el usuario necesita leer el dato
+  mientras avanza y comparar el crudo con el surtidor congelado. La tabla
+  mensual y el resumen breve dan el detalle exacto sin saturar el gráfico.
+- **Regla:** `SKILL.md` regla 45 y checklist; `design-system.md` §5.46 y
+  §5.46b; `chart-library.md` §2.4; `deck-spec.md` §3.6b (`hi`/`highlight`);
+  `renderers.mjs` (`monthly` emite `.col-hi`); CSS canónico `.fuel-table`
+  `.col-hi` y `.idx-chart .idx-month`.
+- **Consecuencia:** 35 láminas, 47 fuentes; sin cambio de portada (miniatura
+  intacta). QA 1366×768 y 1920×1080, claro y oscuro, sin overflow; título,
+  legibilidad y fuentes sin hallazgos; animación verificada en navegador real
+  (ene→feb→mar, pausa/reanudación y reinicio al volver). Índice reconstruido.
+- **Archivos:** `decks/002-combustibles-en-rd/`; canónico CSS/JS;
+  `renderers.mjs`; `SKILL.md`; `design-system.md`; `chart-library.md`;
+  `deck-spec.md`; esta bitácora.

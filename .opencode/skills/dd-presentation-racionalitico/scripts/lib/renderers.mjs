@@ -283,6 +283,8 @@ function monthly(slide) {
 
   const labelOf = (col) => (col && typeof col === 'object' ? col.label : col);
   const keyOf = (col) => (col && typeof col === 'object' ? col.key : col);
+  const hiOf = (col) =>
+    Boolean(col && typeof col === 'object' && (col.hi === true || col.highlight === true));
   const alignOf = (col) => {
     const value = col && typeof col === 'object' ? col.align : null;
     return ['left', 'center', 'right'].includes(value)
@@ -311,7 +313,8 @@ function monthly(slide) {
       const sub = col && typeof col === 'object' && col.sub
         ? ` · ${rich(col.sub)}`
         : '';
-      return `<th${alignOf(col)}>${rich(labelOf(col) || '')}${sub}</th>`;
+      const hi = hiOf(col) ? ' class="col-hi"' : '';
+      return `<th${hi}${alignOf(col)}>${rich(labelOf(col) || '')}${sub}</th>`;
     })
     .join('\n                ');
 
@@ -327,7 +330,8 @@ function monthly(slide) {
           const key = keyOf(col);
           const value =
             month[key] ?? (month.values && month.values[key]) ?? '—';
-          return `<td${alignOf(col)}>${rich(String(value))}</td>`;
+          const hi = hiOf(col) ? ' class="col-hi"' : '';
+          return `<td${hi}${alignOf(col)}>${rich(String(value))}</td>`;
         })
         .join('');
       const cls = classes.length ? ` class="${classes.join(' ')}"` : '';

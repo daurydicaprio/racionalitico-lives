@@ -412,7 +412,7 @@ genera el encabezado de dos niveles, la fila de total y el remate de lectura.
 |---|---|
 | `groups[].label` | Título del bloque; va en la primera fila del `thead`. |
 | `groups[].unit` | Unidad pequeña bajo el título del bloque. |
-| `groups[].columns[]` | Columnas del bloque: `key` (obligatorio), `label`, `sub`, `align`. |
+| `groups[].columns[]` | Columnas del bloque: `key` (obligatorio), `label`, `sub`, `align`, `hi` (o `highlight: true`) para destacar la columna en acento con `.col-hi`. |
 | `months[]` | Una fila por mes. `month` + una propiedad por `key`. |
 | `months[].peak` | Resalta el mes más caro o el punto de giro (`is-peak`). |
 | `months[].projected` | Marca el mes proyectado (`is-proj`, cursiva y gris). |
