@@ -77,8 +77,12 @@ Una lámina = una pregunta. Elige la fila de la pregunta y usa el tipo indicado.
 |---|---|---|---|
 | Ranking horizontal | `hbars` | `bars[].rank`, `display`, `delta`, `benchmark`, `loop`, `meta` | Ordena de mayor a menor; acento en el dato que se señala; `loop` opcional en una barra; `meta` añade una columna numérica (población, base, n). |
 | Ranking con contexto | `hbars` | `metaLabel`, `header`, `compact` | 12–15 filas; encabezados y columna secundaria sin perder la lectura de la barra. |
+| Ranking compacto con referencia | `hbars` | `compact`, `header`, `benchmark`, `benchmarkLabel`, `labelLabel`, `valueLabel` | 10–15 filas con línea de promedio mundial o meta; una sola barra en acento; el titular afirma solo lo que el orden sostiene. |
+| Serie en términos reales | `hbars` | `bars[].sub`, `display`, `loop` | Filas cronológicas (mandatos, años) deflactadas a una fecha de referencia; el footnote declara IPC, fechas y tramo parcial. |
+| Parte de un total fiscal | `hbars` | `max` porcentual, `bars[]` | Dos filas (partida y total) en % del PIB; el cociente va en `note` o bajada, no como barra adicional. |
 | Barras con referencia | `hbars` | `benchmark`, `benchmarkLabel`, `benchmarkPosition` | Línea vertical en el promedio o la meta; `benchmarkPosition: "top"` la convierte en leyenda. |
 | Barras agrupadas | `bars` | `items[].values`, `series`, `unit`, `zeroLabel`, `loop` | Máximo 3 series; base cero; negativos hacia abajo; `loop` opcional en el pico. |
+| Columnas con signo | `bars` | `items[].value`, `min`, `max`, `unit`, `loop` | 4–6 columnas positivas y negativas; piso y techo simétricos si el signo importa; el pie declara si son proyecciones. |
 | Participación 100% | `sharebar` | `segments[].value`, `tone`, `chartValue`, `barDisplay`, `loop` | 3–5 segmentos; el acento en la parte que importa; `barDisplay` separa el texto del segmento de la leyenda. |
 | Columnas apiladas | `stackbar` | `columns[].segments`, `max`, `total` | Totales arriba; segmentos de abajo hacia arriba; leyenda automática desde los segmentos. |
 | Cascada | `waterfall` | `items[].type` (`start`/`delta`/`total`), `items[].detail`, `loop` | Empieza y termina en totales; deltas en gris/acento; `detail` va bajo la etiqueta (`5,188 GWh · 12 meses`); `loop` opcional en el total. |

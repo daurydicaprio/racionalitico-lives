@@ -1,0 +1,5 @@
+concepto,monto_rd_m,porcentaje_pib,fuente,nota
+PIB nominal 2026,8723358.7,100.0,"PGE 2027, Tabla 19, nota 1 (Ley 99-26)","Marco macroeconómico revisado al 25 ago 2026"
+Déficit financiero 2026,365968.3,4.2,"PGE 2027, Tabla 19; Ley 99-26","Resultado financiero −365,968.3"
+Subsidio combinado 2026,169824.5,1.95,"DL-ELECTRICO-2026; ACENTO-COMBUSTIBLES-2026; DL-PRECIOS-19-25-DIC-2026","Electricidad 121,501.5 (cierre estimado) + combustibles 48,323 (observado+anunciado); 169,824.5 ÷ 8,723,358.7 = 1.9468%"
+Subsidio ÷ déficit,—,46.4,"Cálculo propio","169,824.5 ÷ 365,968.3 = 46.40%"

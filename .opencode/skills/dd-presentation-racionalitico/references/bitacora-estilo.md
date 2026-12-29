@@ -1649,3 +1649,34 @@ SVG. `deck:qa --no-shots` sin overflow en los cinco decks, 1366×768 y
 - **Archivos:** `decks/002-combustibles-en-rd/`; `SKILL.md`;
   `design-system.md`; `chart-library.md`; `deck-spec.md`; `legibilidad.md`;
   esta bitácora.
+
+## 2026-12-29 — Deck 002: precio internacional, crudo real y subsidio/PIB (0.12.0)
+
+- **Deck:** 002 Combustibles RD.
+- **Cambio:** pasa de 28 a 33 láminas y de 41 a 47 fuentes. Nuevas láminas:
+  18 crudo WTI real por mandato en dólares de 2026 (EIA/FRED + BLS/FRED IPC);
+  20 gasolina por litro en 12 países con línea de promedio mundial (GPP, 21 dic
+  2026); 22 subsidio eléctrico ejecutado 2020–2025 y cierre estimado 2026
+  (Digepres vía El Nacional y Diario Libre); 25 subsidio combinado como % del
+  PIB (1.95%) frente al déficit financiero (4.2% del PIB, 46.4% del déficit);
+  29 crecimiento 2026 RD (+4.7%, BCRD) frente a Chile (−0.5%; minería −7.5%,
+  no minería +0.5%, BCCh). La cronología (17) suma la guerra arancelaria
+  (feb 2025) y EE.UU.–Irán/Hormuz (feb 2026). Se actualizan las referencias
+  internas de lámina (21 → 24) y las actas: Apertura 1–7, El precio 8–14, El
+  mundo 15–20, El subsidio 21–30, Cierre 31–33.
+- **Motivo:** la tesis del malestar inducido necesita evidencia visible de que
+  RD no tiene gasolina barata en la región, de que el crudo real de hoy no es
+  excepcional frente a mandatos anteriores, de que el subsidio eléctrico se
+  triplicó y de que el subsidio combinado equivale a casi la mitad del déficit.
+  La serie eléctrica empieza en 2020 (año de transición), así que no se usa para
+  comparar gobiernos completos; para el pasado se usa el crudo real por mandato.
+- **Regla:** `SKILL.md` regla 44 (año de transición y comparaciones macro sin
+  causalidad); `design-system.md` §5.49–5.50 y §5.47 renumerada; `chart-library.md`
+  §2.1 (ranking compacto con referencia, serie real, parte de un total fiscal y
+  columnas con signo); `legibilidad.md` (fuentes densas hasta ~50 entradas).
+- **Consecuencia:** 33 láminas, 47 fuentes, versión 0.12.0; se añaden cinco CSV
+  procesados y series crudas de FRED/BCRD/El Nacional/Swissinfo/GPP; sin cambio
+  de portada (miniatura intacta). QA 1366×768 y 1920×1080, claro y oscuro, sin
+  overflow; título, legibilidad y fuentes sin hallazgos. Índice reconstruido.
+- **Archivos:** `decks/002-combustibles-en-rd/`; `SKILL.md`;
+  `design-system.md`; `chart-library.md`; `legibilidad.md`; esta bitácora.

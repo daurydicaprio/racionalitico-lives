@@ -469,6 +469,14 @@ Estas reglas vienen del autor y mandan sobre cualquier receta genérica:
     años exige declarar ambos horizontes en la lámina y tratar la cifra
     acumulada como estimación provisional, no como equivalencia de construcción.
 
+44. **Un año de transición no pertenece a un solo gobierno.** Si una serie anual
+    empieza o cambia de administración a mitad de año (2020 en RD: Danilo Medina
+    hasta el 15 de agosto, Luis Abinader desde el 16), dilo en el footnote y no
+    la uses para comparar gobiernos completos. Si faltan datos previos, elige
+    otra serie que sí cubra mandatos (por ejemplo, crudo real por mandato) en
+    vez de extrapolar. Las comparaciones entre países o períodos se presentan
+    como resultado macro, no como causalidad de un instrumento de precios.
+
 ### 3.1 Esqueleto obligatorio de todo deck
 
 Ningún deck se considera completo si falta una de estas piezas. `new-deck.mjs`

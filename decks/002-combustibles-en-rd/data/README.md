@@ -16,17 +16,22 @@ reconstruir cualquier número.
 | `processed/serie-anual-2019-2026.csv` | Gasolina regular y Premium, WTI, tipo de cambio, spot Gulf Coast, costo del producto, participación y prima refinada | MICM, EIA, BCRD | 2019–2026 | A/B | 10, 12, 13, 15 | `c5b4eaf3…` |
 | `processed/serie-mundial-2017-2026.csv` | WTI, gasolina refinada por barril equivalente, prima del producto y tipo de cambio | EIA, BCRD | 2017–2026 | A | 13, 15 | `7fda4dbd…` |
 | `processed/serie-mensual-2026.csv` | Serie mensual 2026: WTI, gasolina EE.UU., refinada del Golfo, regular y Premium RD, con índices enero 2026 = 100 y marca de diciembre parcial | EIA/FRED, MICM | ene–dic 2026 (dic parcial) | A/B | 8, 13 | `aae05d11…` |
-| `processed/precios-locales-2026.csv` | Precios oficiales de Premium y Regular al inicio de 2026, semana 28 nov–4 dic y semana 26 dic–1 ene 2027 | MICM | 2026 | A | 8, 9, 12, 14–15, 18–19 | `edbd20fd…` |
+| `processed/precios-locales-2026.csv` | Precios oficiales de Premium y Regular al inicio de 2026, semana 28 nov–4 dic y semana 26 dic–1 ene 2027 | MICM | 2026 | A | 8, 9, 12, 14–15, 19, 21 | `edbd20fd…` |
 | `processed/premium-mensual-2026.csv` | Serie mensual de Premium y apoyo estimado por galón; diciembre oficial congelado y cierres reconstruidos de la serie semanal | MICM + estimación propia | ene–dic 2026 | B/C | 8, 13 | `97cc35a8…` |
 | `processed/consumo-mensual-2026.csv` | Galones mensuales de hidrocarburos gravados; nov–dic proyectados | DGII | ene–oct observado; nov–dic proyección | A/B | — (soporte histórico) | `eb9fca6a…` |
-| `processed/subsidio-mensual-2026.csv` | Asignación mensual del subsidio a combustibles (todos los combustibles) y cierre observado+anunciado | MICM + cálculo propio | ene–dic 2026 | B | 14, 19, 21–24 | `1cb2c5a1…` |
-| `processed/subsidio-combinado-2026.csv` | Electricidad (cierre estimado) + combustibles (observado+anunciado); escenario con proyección separado | Digepres vía Diario Libre; MICM/Diario Libre; Acento | 2026 | B | 19, 21–23, 25 | `e9a9d34d…` |
-| `processed/costo-oportunidad-2026.csv` | Subsidio combinado base frente a presupuestos aprobados 2026 de MINERD, Salud y MOPC | PGE 2027, Tabla 40 (Ley 99-25) | 2026 aprobado | A/B | 23, 25 | `545f7ec9…` |
-| `processed/metro-constante-2026.csv` | Estimación provisional del costo del Metro en pesos de 2026 por tramo (4 líneas + ampliación L1) | Hacienda, OPRET, prensa y BCRD-IPC | 2005–2026 | B/C | 22 | `8199e27b…` |
-| `processed/chile-combustibles-2026-2028.csv` | Efecto fiscal estimado del paquete chileno (MEPCO + Ley 21.857) | Dipres, Informe Financiero Sustitutivo | 2026–2028 | A | 24 | `ebf09be7…` |
-| `processed/macro-2026.csv` | Crecimiento, déficit y deuda SPNF para el balance de plazo | BCRD, Ley 99-26, DGCP | nov 2026 / 2026 | A | 25 | `be3ee370…` |
-| `notes/notas-serie-anual.md` | Fórmulas, verificación y límites de las series, subsidio, costo de oportunidad y Metro | — | — | — | — | `1891d2ae…` |
-| `notes/subsidio-y-chile-2026.md` | Resumen metodológico de las láminas 19–25 | — | — | — | — | `39cfada5…` |
+| `processed/subsidio-mensual-2026.csv` | Asignación mensual del subsidio a combustibles (todos los combustibles) y cierre observado+anunciado | MICM + cálculo propio | ene–dic 2026 | B | 14, 21, 24, 26–28 | `1cb2c5a1…` |
+| `processed/subsidio-combinado-2026.csv` | Electricidad (cierre estimado) + combustibles (observado+anunciado); escenario con proyección separado | Digepres vía Diario Libre; MICM/Diario Libre; Acento | 2026 | B | 21, 24–28, 30 | `e9a9d34d…` |
+| `processed/costo-oportunidad-2026.csv` | Subsidio combinado base frente a presupuestos aprobados 2026 de MINERD, Salud y MOPC | PGE 2027, Tabla 40 (Ley 99-25) | 2026 aprobado | A/B | 27, 30 | `545f7ec9…` |
+| `processed/metro-constante-2026.csv` | Estimación provisional del costo del Metro en pesos de 2026 por tramo (4 líneas + ampliación L1) | Hacienda, OPRET, prensa y BCRD-IPC | 2005–2026 | B/C | 26 | `8199e27b…` |
+| `processed/chile-combustibles-2026-2028.csv` | Efecto fiscal estimado del paquete chileno (MEPCO + Ley 21.857) | Dipres, Informe Financiero Sustitutivo | 2026–2028 | A | 28 | `ebf09be7…` |
+| `processed/macro-2026.csv` | Crecimiento, déficit y deuda SPNF para el balance de plazo | BCRD, Ley 99-26, DGCP | nov 2026 / 2026 | A | 30 | `be3ee370…` |
+| `processed/precio-crudo-mandatos-2004-2026.csv` | WTI nominal y real en dólares de 2026 por mandato presidencial (16 ago–15 ago; actual parcial al 22 dic) | EIA/FRED `DCOILWTICO`, BLS/FRED `CPIAUCSL` | 2004–2026 | A/B | 18 | `e490ddb8…` |
+| `processed/precios-gasolina-internacional-2026.csv` | Gasolina 95 por litro en USD: 14 países, RD y promedio mundial | GlobalPetrolPrices / EIA | 21 dic 2026 | B | 20 | `856ce9bf…` |
+| `processed/subsidio-electrico-2020-2026.csv` | Subsidio eléctrico ejecutado 2020–2025 y cierre estimado 2026 | Digepres vía El Nacional; Digepres vía Diario Libre | 2020–2026 | A/B | 22 | `edd88274…` |
+| `processed/subsidio-pib-2026.csv` | Subsidio combinado y déficit como % del PIB nominal 2026; ratio subsidio ÷ déficit | PGE 2027, Tabla 19 / Ley 99-26; cálculo propio | 2026 | A/B | 25 | `2a69d7f2…` |
+| `processed/crecimiento-2026-chile-rd.csv` | Proyecciones 2026: RD total; Chile total, minería y PIB no minero | BCRD y BCCh, IPoM diciembre 2026 | proyección 2026 | A | 29 | `f949ebce…` |
+| `notes/notas-serie-anual.md` | Fórmulas, verificación y límites de las series, subsidio, costo de oportunidad, Metro y nuevas series 2026 | — | — | — | — | `769baf99…` |
+| `notes/subsidio-y-chile-2026.md` | Resumen metodológico de las láminas 21–30 | — | — | — | — | `ecd5b79f…` |
 | `notes/refidomsa-ampliacion.md` | Capacidad, consumo y participación de Refidomsa (solo lámina 11) | — | — | — | — | `1a2880c0…` |
 | `processed/gobiernos-2000-2026-aportada.csv` | Comparativa por gobierno y mandato: WTI y USGC nominales y reales, picos mensuales | Material aportado en sesión (EIA, BLS) | 2000–2026 | D | — (exploratorio) | `3b16823d…` |
 | `processed/serie-anual-2000-2026-aportada.csv` | Serie anual 2000–2026 de WTI, USGC y precio en bomba RD nominal y real | Material aportado en sesión (EIA, BLS, MICM, BCRD) | 2000–2026 | D | — (exploratorio) | `83b12fbc…` |
@@ -46,6 +51,13 @@ reconstruir cualquier número.
 | `opret-2294.html` | Nota de OPRET sobre la ampliación de la Línea 1 (8 oct 2025) | `https://www.opret.gob.do/Noticias/NoticiaDetalle?Id_Noticia=2294` | `6bddfbec…` |
 | `todoenelpunto.html` | Artículo que cita el total invertido de OPRET 2005–2018 | `https://todoenelpunto.com/opret-gobiernos-morados-gastaban-en-un-km-del-metro-us58-millones-ahora-us45/` | `dfd1e944…` |
 | `bcrd-nov2026.html` | Página del BCRD con el IPC de noviembre 2026 | `https://www.bancentral.gov.do/` | `c379320e…` |
+| `FRED-DCOILWTICO-full.csv` | Serie diaria completa de WTI de FRED/EIA (1986–22 dic 2026); base de promedios por mandato y mensuales | `https://fred.stlouisfed.org/graph/fredgraph.csv?id=DCOILWTICO` | `152a62af…` |
+| `FRED-CPIAUCSL-full.csv` | Serie mensual del IPC de EE.UU. (1947–nov 2026); base de la inflación a 2026 | `https://fred.stlouisfed.org/graph/fredgraph.csv?id=CPIAUCSL` | `4e5106a7…` |
+| `BCRD-IPoM-dic2026.pdf` | Informe de Política Monetaria del BCRD, diciembre 2026 (crecimiento 4.7% en 2026) | `https://www.bancentral.gov.do/a/d/6595-informe-de-politica-monetaria-dic-2026` | `3b847aa7…` |
+| `elnacional-subsidio-2026.html` | Artículo de El Nacional con la serie de subsidio eléctrico de Digepres (22 jun 2026) | `https://elnacional.com.do/economia/deficit-electrico-absorbio-medio-billon-pesos-ultimos-seis-anos-rd-547-514-55-millones_574016.html` | `61857bbc…` |
+| `aranceles-cronologia.html` | Cronología de la guerra arancelaria de EE.UU. (Swissinfo/EFE, 20 feb 2026) | `https://www.swissinfo.ch/spa/cronolog%C3%ADa-de-la-guerra-arancelaria-desde-que-trump-inici%C3%B3-su-segundo-mandato-presidencial/90975340` | `34030dc9…` |
+| `bcrd-ipom-dic2026.html` | Página oficial del IPoM diciembre 2026 del BCRD | `https://www.bancentral.gov.do/a/d/6595-informe-de-politica-monetaria-dic-2026` | `20d13ebe…` |
+| `gpp-*-gasoline_prices.html` | Páginas de GlobalPetrolPrices por país y promedio mundial (21 dic 2026); 17 archivos | `https://www.globalpetrolprices.com/gasoline_prices/` | — |
 
 También se guardan localmente, sin versionar, las capturas HTML de Diario Libre
 (7, 18 y 24 dic 2026), Acento (19 nov 2026), BCRD (nov 2026) y el texto del
@@ -64,7 +76,7 @@ informe MEPCO del 24 dic 2026.
 - La comparación con Chile es solo de combustibles y de instrumento; RD usa la
   base observado+anunciado (~US$803M) y menciona la proyección (~US$830M);
   las cifras de Dipres son estimaciones, no ejecución.
-- La comparación con el Metro (lámina 22) es una **estimación provisional en
+- La comparación con el Metro (lámina 26) es una **estimación provisional en
   pesos de 2026** (RD$200,061M total; RD$185,217M sin la ampliación de L1). No
   es una liquidación auditada; excluye teleféricos y otras extensiones en
   construcción. El subsidio es de un solo año; el costo del Metro se acumuló
@@ -77,6 +89,23 @@ informe MEPCO del 24 dic 2026.
   para no dejar cifras atadas al acumulado anterior de RD$46,145M.
 - Los presupuestos de MINERD, Salud y MOPC son **aprobados** (Ley 99-25; PGE
   2027, Tabla 40), no ejecutados.
+- La edición 0.12.0 amplía el deck a 33 láminas: crudo real por mandato (18),
+  gasolina internacional (20), subsidio eléctrico 2020–2026 (22), subsidio como
+  % del PIB (25) y crecimiento RD–Chile 2026 (29). La cronología (17) incorpora
+  la guerra arancelaria y EE.UU.–Irán/Hormuz.
+- WTI por mandato: fechas 16 ago–15 ago; último tramo parcial al 22 dic 2026;
+  dólares de 2026 con IPC de EE.UU. de nov 2026 (337.196). Ver
+  `processed/precio-crudo-mandatos-2004-2026.csv`.
+- Gasolina internacional: GPP al 21 dic 2026; RD Premium 1.57; promedio mundial
+  1.29; EE.UU. mid-grade 0.96. No se usa el porcentaje interno inconsistente
+  de la página de RD. Ver `processed/precios-gasolina-internacional-2026.csv`.
+- Subsidio eléctrico: serie Digepres 2020–2025 vía El Nacional y cierre
+  estimado 2026 vía Diario Libre; 3.54× desde 2020. No compara gobiernos
+  completos porque empieza en 2020. Ver `processed/subsidio-electrico-2020-2026.csv`.
+- Subsidio/PIB: 169,824.5 ÷ 8,723,358.7 = 1.95% del PIB; déficit 4.2% del PIB;
+  subsidio ÷ déficit = 46.4%. Ver `processed/subsidio-pib-2026.csv`.
+- Crecimiento RD–Chile: proyecciones BCRD (+4.7%) y BCCh (−0.5%; minería −7.5%;
+  no minero +0.5%), sin atribución causal al instrumento de combustibles.
 - La serie ampliada 2000–2026 sigue fuera de las láminas publicadas.
 
 ## Nota sobre la serie ampliada 2000–2026

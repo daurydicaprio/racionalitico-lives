@@ -1,0 +1,16 @@
+pais,precio_usd_l,porcentaje_promedio_mundial,fecha_corte,octanaje,fuente,url
+Uruguay,2.10,162.8,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/Uruguay/gasoline_prices/
+Francia,2.00,155.0,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/France/gasoline_prices/
+Perú,1.77,137.2,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/Peru/gasoline_prices/
+Costa Rica,1.76,136.4,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/Costa-Rica/gasoline_prices/
+República Dominicana,1.57,121.7,2026-12-21,95 (Premium),GlobalPetrolPrices / MICM,https://www.globalpetrolprices.com/Dominican-Republic/gasoline_prices/
+España,1.53,118.6,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/Spain/gasoline_prices/
+Chile,1.51,117.1,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/Chile/gasoline_prices/
+México,1.42,110.1,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/Mexico/gasoline_prices/
+Argentina,1.36,105.4,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/Argentina/gasoline_prices/
+El Salvador,1.31,101.6,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/El-Salvador/gasoline_prices/
+Colombia,1.22,94.6,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/Colombia/gasoline_prices/
+Brasil,1.14,88.4,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/Brazil/gasoline_prices/
+Guatemala,1.02,79.1,2026-12-21,95,GlobalPetrolPrices,https://www.globalpetrolprices.com/Guatemala/gasoline_prices/
+Estados Unidos,0.96,74.4,2026-12-21,mid-grade (EIA),GlobalPetrolPrices / EIA,https://www.globalpetrolprices.com/USA/gasoline_prices/
+Promedio mundial,1.29,100.0,2026-12-21,—,GlobalPetrolPrices,https://www.globalpetrolprices.com/gasoline_prices/

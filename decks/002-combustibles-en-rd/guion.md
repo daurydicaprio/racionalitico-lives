@@ -3,14 +3,14 @@
 > Generado por `build-deck.mjs` desde `deck.json`. No editar a mano:
 > cambia el spec y vuelve a construir.
 
-- **Deck 002** · **En revisión** · **v0.11.0** · 28 láminas
+- **Deck 002** · **En revisión** · **v0.12.0** · 33 láminas
 - **Período:** 2019–2026 · **Actualizado:** 2026-12-29
 - **Emisión planeada 2026-12-28**
 - **Slug:** `combustibles-en-rd`
-- **Láminas:** 28
+- **Láminas:** 33
 - **Tema por defecto:** dark
-- **Duración estimada:** 21 min (1285 s)
-- **Fuentes:** 41
+- **Duración estimada:** 26 min (1545 s)
+- **Fuentes:** 47
 
 ## Mapa de teclas
 
@@ -33,17 +33,22 @@
 | 15 | `s` | El costo importado subió 109% | table | El mundo | 60 |
 | 16 | `h` | El mundo pasa por un estrecho | map | El mundo | 55 |
 | 17 | `g` | Seis años de choques | timeline | El mundo | 60 |
-| 18 | `c` | La regular subió 17%; en EE.UU., 47% | hbars | El mundo | 55 |
-| 19 | `r` | El precio se congela; la cuenta no | statement | El subsidio | 35 |
-| 20 | `x` | El congelamiento cubre cinco combustibles | hbars | El subsidio | 45 |
-| 21 | `n` | La cuenta de 2026 ronda RD$170,000 millones | hbars | El subsidio | 55 |
-| 22 | `3` | El subsidio de un año equivale a 85–92% del Metro | raw | El subsidio | 55 |
-| 23 | `o` | El subsidio combinado es 51% del presupuesto de Educación | hbars | El subsidio | 55 |
-| 24 | `k` | RD congeló el precio; Chile cambió los impuestos | hbars | El subsidio | 60 |
-| 25 | `z` | ¿Bueno o malo? Depende del plazo | panel | El subsidio | 50 |
-| 26 | `0` | Piensa, verifica, decide | statement | Cierre | 25 |
-| 27 | `-` | Racionalítico | closing | Cierre | 25 |
-| 28 | `=` | Fuentes | sources | Cierre | 30 |
+| 18 | `w` | Ajustado por inflación, el crudo de hoy es más barato | hbars | El mundo | 55 |
+| 19 | `c` | La regular subió 17%; en EE.UU., 47% | hbars | El mundo | 55 |
+| 20 | `p` | La gasolina en RD cuesta más que en EE.UU., España y Chile | hbars | El mundo | 55 |
+| 21 | `r` | El precio se congela; la cuenta no | statement | El subsidio | 35 |
+| 22 | `l` | El subsidio eléctrico se triplicó desde 2020 | hbars | El subsidio | 50 |
+| 23 | `x` | El congelamiento cubre cinco combustibles | hbars | El subsidio | 45 |
+| 24 | `n` | La cuenta de 2026 ronda RD$170,000 millones | hbars | El subsidio | 55 |
+| 25 | `d` | El subsidio equivale a 1.95% del PIB | hbars | El subsidio | 45 |
+| 26 | `3` | El subsidio de un año equivale a 85–92% del Metro | raw | El subsidio | 55 |
+| 27 | `o` | El subsidio combinado es 51% del presupuesto de Educación | hbars | El subsidio | 55 |
+| 28 | `k` | RD congeló el precio; Chile cambió los impuestos | hbars | El subsidio | 60 |
+| 29 | `y` | RD crece 4.7% en 2026; Chile cae 0.5% | bars | El subsidio | 55 |
+| 30 | `z` | ¿Bueno o malo? Depende del plazo | panel | El subsidio | 50 |
+| 31 | `0` | Piensa, verifica, decide | statement | Cierre | 25 |
+| 32 | `-` | Racionalítico | closing | Cierre | 25 |
+| 33 | `=` | Fuentes | sources | Cierre | 30 |
 
 ## Acto · Apertura
 
@@ -222,7 +227,7 @@
 - **Visual:** Dos paneles de tres vasos (costo alto vs bajo) con el precio congelado y el Estado que paga o repone; el rezago va en la bajada y el pie.
 - **Animación:** Los vasos se llenan escalonados; los niveles del Estado cambian entre paneles.
 - **Fuente:** `MICM-PRECIOS-DIC-2026`, `DL-PRECIOS-DIC-2026`, `DL-PRECIOS-19-25-DIC-2026`, `DINERO-COMBUSTIBLES-2026`, `LEY-112-00`, `MICM-PRECIOS-2026`
-- **Footnote:** MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 21). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.
+- **Footnote:** MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 24). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.
 - **Notas:** El titular plantea la pregunta que el esquema responde: el precio está congelado; si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce y el surtidor no se mueve. No afirmar que existe un fondo de estabilización: el MICM no lo ha confirmado; es el efecto del congelamiento sobre la cuenta, no un fondo formal. La analogía de los vasos es didáctica, no contable. Rezago: entre contrato, buque e inventario pasan semanas; el 24 sep 2026 el WTI bajó de US$94 a US$91 (−3%), pero el costo de refinar diésel subió 10% y el galón local no bajó (Sanz Lovatón, MICM, 5 nov, vía elDinero).
 
 ## Acto · El mundo
@@ -259,18 +264,32 @@
 ### 17 · Seis años de choques
 
 - **Tecla:** `g` · **Tipo:** `timeline` · **Duración:** 60 s
-- **Objetivo:** Ordenar los conflictos que movieron el petróleo desde 2020.
+- **Objetivo:** Ordenar los choques que movieron el petróleo desde 2020, incluida la guerra arancelaria y el choque EE.UU.–Irán de 2026.
 - **Titular:** Seis años de choques. No todo se decide en RD.
-- **Contexto:** Del COVID a Hormuz: los hitos que movieron el crudo. RD importa el 79% del combustible que consume.
-- **Hitos:** ABR 2020 COVID · MAR 2022 Ucrania · OCT 2023 Gaza · DIC 2023 Bab el-Mandeb · JUN 2025 Israel–Irán · FEB 2026 Hormuz
-- **Datos:** Abr 2020 WTI −37.63; mar 2022 Brent 139; oct 2023 Brent 88; dic 2023 Suez −40%; jun 2025 Brent 81; feb 2026 Brent 126.
+- **Contexto:** Del COVID a la guerra comercial y Hormuz: seis hitos que movieron el crudo. RD importa el 79% del combustible que consume.
+- **Hitos:** ABR 2020 COVID · MAR 2022 Ucrania · OCT 2023 Gaza y mar Rojo · FEB 2025 Aranceles · JUN 2025 Israel–Irán · FEB 2026 EE.UU.–Irán
+- **Datos:** Abr 2020 WTI −37.63; mar 2022 Brent 139; oct–dic 2023 Gaza/mar Rojo (Brent ~88; Suez −40%); feb 2025 aranceles de EE.UU. (25% a México y Canadá; 10% a China); jun 2025 Israel–Irán (Brent 81); feb 2026 EE.UU.–Irán/Hormuz (Brent 126).
 - **Visual:** Timeline horizontal de seis hitos; el último en acento.
 - **Animación:** Puntos aparecen escalonados; el último pulsa.
-- **Fuente:** `CONFLICTO-2017-2026`, `EIA-WTI-2026`
-- **Footnote:** Hitos y precios citados: Reuters, Britannica, World Bank y EIA. Son máximos o cierres de referencia, no promedios anuales. COVID: WTI negativo el 20 abr 2020.
-- **Notas:** El mundo no es un adorno: cada choque llega a RD por la factura petrolera y el tipo de cambio.
+- **Fuente:** `CONFLICTO-2017-2026`, `EIA-WTI-2026`, `SWISSINFO-ARANCELES-2025`
+- **Footnote:** Hitos y precios citados: Reuters, Britannica, World Bank, EIA y Swissinfo/EFE. Son máximos o cierres de referencia, no promedios anuales. COVID: WTI negativo el 20 abr 2020. Gaza/mar Rojo: Brent ~US$88; tráfico por Suez −40% (dic 2023). Aranceles: 1 feb 2025, órdenes ejecutivas de EE.UU. (25% a México y Canadá; 10% a China). 28 feb 2026: EE.UU. e Israel atacan Irán; Hormuz se cierra y Brent toca US$126.
+- **Notas:** El mundo no es un adorno: cada choque llega a RD por la factura petrolera y el tipo de cambio. Se incluyen los cuatro choques pedidos: pandemia, Rusia–Ucrania, guerra arancelaria y EE.UU.–Irán. Gaza y el mar Rojo se agrupan en un hito de 2023; Israel–Irán 2025 se mantiene como antecedente del choque de 2026.
 
-### 18 · La regular subió 17%; en EE.UU., 47%
+### 18 · Ajustado por inflación, el crudo de hoy es más barato
+
+- **Tecla:** `w` · **Tipo:** `hbars` · **Duración:** 55 s
+- **Objetivo:** Comparar el precio real del crudo por mandato presidencial y mostrar que el WTI actual no es históricamente alto en dólares de 2026.
+- **Titular:** Ajustado por inflación, el crudo de hoy es más barato.
+- **Contexto:** WTI promedio por mandato, en dólares de 2026. El actual, parcial al 22 dic, promedia US$78; en 2004–2016 superó US$100.
+- **Barras:** Leonel 2.º US$120 · Leonel 3.º US$123 · Danilo 1.º US$107 · Danilo 2.º US$72 · Abinader 1.º US$89 · Abinader 2.º* US$78
+- **Datos:** WTI real en dólares de 2026 por mandato: Leonel 2.º (2004–2008) US$120.37; Leonel 3.º (2008–2012) US$123.00; Danilo 1.º (2012–2016) US$107.30; Danilo 2.º (2016–2020) US$72.01; Abinader 1.º (2020–2024) US$88.90; Abinader 2.º* (2024–22 dic 2026, parcial) US$78.11. Nominales: 72.31; 80.39; 74.99; 53.58; 76.53; 75.34.
+- **Visual:** Seis barras horizontales en orden cronológico, en dólares constantes de 2026; el mandato actual en acento.
+- **Animación:** Las barras crecen; la del mandato actual pulsa.
+- **Fuente:** `EIA-WTI-DIARIO-2026`, `FRED-CPI-2026`
+- **Footnote:** WTI Cushing (EIA/FRED, DCOILWTICO), promedio de cotizaciones diarias por mandato (16 ago–15 ago; último, 16 ago 2024–22 dic 2026, parcial). Dólares de 2026: WTI nominal × IPC de EE.UU. de nov 2026 (337.196) ÷ IPC promedio del mandato (BLS/FRED, CPIAUCSL). Valores reales: 120, 123, 107, 72, 89 y 78 US$/barril.
+- **Notas:** En dólares de 2026, el WTI de 2004–2016 (US$107–123) superó al de hoy (US$78 parcial); el primer mandato de Abinader (US$89) también. La comparación es por mandato, no por año calendario, y el actual está incompleto al 22 dic 2026. El crudo no explica por sí solo el precio local en pesos: pesan impuestos, márgenes, tipo de cambio y el congelamiento.
+
+### 19 · La regular subió 17%; en EE.UU., 47%
 
 - **Tecla:** `c` · **Tipo:** `hbars` · **Duración:** 55 s
 - **Objetivo:** Comparar el alza dominicana con otros países y atribuir la diferencia al congelamiento.
@@ -284,9 +303,23 @@
 - **Footnote:** Alza desde el 23 feb 2026 (último dato antes de la guerra, iniciada el 28 feb) hasta el 12 oct 2026 en el exterior y el 26 dic 2026 en RD. RD: MICM, semana 21–27 feb 2026 (290.10 y 272.50) → 26 dic 2026 (congelados hasta el 7 de enero de 2027). EE.UU.: regular, AAA → EIA (12 oct). Resto: GlobalPetrolPrices, gasolina 95. La base y el octanaje varían; compara dirección, no niveles.
 - **Notas:** Sin el congelamiento, la regular dominicana se habría acercado al alza de EE.UU. La diferencia es el subsidio. RD se mide desde la semana 21–27 feb 2026, previa a la guerra: 272.50 → 317.50 = +16.5%; Premium 290.10 → 362.10 = +24.8%. Coincide con la lámina 8. Los precios de RD al 26 dic siguen congelados.
 
+### 20 · La gasolina en RD cuesta más que en EE.UU., España y Chile
+
+- **Tecla:** `p` · **Tipo:** `hbars` · **Duración:** 55 s
+- **Objetivo:** Comparar el nivel del precio de la gasolina 95 en RD con países de Europa, América Latina y EE.UU., y con el promedio mundial.
+- **Titular:** La gasolina en RD cuesta más que en EE.UU., España y Chile.
+- **Contexto:** Precio por litro al 21 dic 2026. Aun con el congelamiento, RD supera el promedio mundial (US$1.29) y a la mayoría de Latinoamérica.
+- **Barras:** Uruguay US$2.10 · Francia US$2.00 · Perú US$1.77 · Costa Rica US$1.76 · República Dominicana US$1.57 · España US$1.53 · Chile US$1.51 · México US$1.42 · Argentina US$1.36 · Brasil US$1.14 · Guatemala US$1.02 · Estados Unidos US$0.96
+- **Datos:** GlobalPetrolPrices, 21 dic 2026, US$/L: Uruguay 2.10; Francia 2.00; Perú 1.77; Costa Rica 1.76; RD 1.57; España 1.53; Chile 1.51; México 1.42; Argentina 1.36; Brasil 1.14; Guatemala 1.02; EE.UU. 0.96; promedio mundial 1.29. Otros: El Salvador 1.31; Honduras 1.25; Colombia 1.22; Panamá 1.13.
+- **Visual:** Doce barras horizontales ordenadas de mayor a menor precio, con línea de referencia del promedio mundial; RD en acento.
+- **Animación:** Las barras crecen; la de RD pulsa.
+- **Fuente:** `GPP-DIC-2026`, `MICM-PRECIOS-DIC-2026`, `MICM-PRECIOS-2026`
+- **Footnote:** GlobalPetrolPrices, 21 dic 2026, gasolina 95 por litro (EE.UU., mid-grade EIA, el más cercano a 95). RD: Premium 95, precio congelado (MICM, semana 26 dic 2026–1 ene 2027). Promedio mundial: US$1.29/L. Otros países del mismo corte: El Salvador 1.31; Honduras 1.25; Colombia 1.22; Panamá 1.13. Los octanajes no son idénticos; compara niveles, no impuestos.
+- **Notas:** La premisa de que RD tiene gasolina relativamente barata en la región no resiste el dato de GPP: US$1.57/L supera el promedio mundial (US$1.29), a EE.UU., España y Chile, y a la mayoría de países latinoamericanos del corte. Solo Uruguay, Perú y Costa Rica están por encima en esta muestra; Francia también. El precio de RD está congelado por el subsidio hasta el 7 de enero de 2027. La página de RD de GPP muestra un porcentaje interno inconsistente (97.44% del promedio mundial); se usan los precios directos.
+
 ## Acto · El subsidio
 
-### 19 · El precio se congela; la cuenta no
+### 21 · El precio se congela; la cuenta no
 
 - **Tecla:** `r` · **Tipo:** `statement` · **Duración:** 35 s
 - **Objetivo:** Contrastar el precio congelado con la cuenta combinada de electricidad y combustibles en 2026.
@@ -298,7 +331,21 @@
 - **Footnote:** Electricidad: cierre estimado RD$121,501.5M (Digepres, vía Diario Libre, 7 dic 2026). Combustibles: observado+anunciado ~RD$48,323M; con proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026), la suma sería ~RD$171,500M. No es una sola ejecución contable: suma dos partidas con cortes y fuentes distintas. Precio congelado hasta el 7 de enero de 2027.
 - **Notas:** Puente al acto del subsidio: en redes se discute el precio; casi nadie mira la cuenta. La cifra combinada observada+anunciada es ~RD$170,000M (169,824.5M), pero no es un registro único: electricidad es cierre estimado y combustibles, observado+anunciado. Con la proyección de combustibles (~RD$50,000M) la suma sube a ~RD$171,500M. No presentar como gasto ejecutado.
 
-### 20 · El congelamiento cubre cinco combustibles
+### 22 · El subsidio eléctrico se triplicó desde 2020
+
+- **Tecla:** `l` · **Tipo:** `hbars` · **Duración:** 50 s
+- **Objetivo:** Mostrar la trayectoria del subsidio eléctrico ejecutado de 2020 a 2025 y el cierre estimado de 2026.
+- **Titular:** El subsidio eléctrico se triplicó desde 2020.
+- **Contexto:** Transferencias a las EDE, RD$ millones: de RD$34,287M en 2020 a RD$121,502M estimados en 2026.
+- **Barras:** 2020 RD$34,287M · 2021 RD$55,842M · 2022 RD$99,315M · 2023 RD$84,837M · 2024 RD$106,543M · 2025 RD$107,855M · 2026 RD$121,502M
+- **Datos:** Subsidio eléctrico, RD$ millones: 2020 34,286.7; 2021 55,842.15; 2022 99,315.25; 2023 84,836.73; 2024 106,542.59; 2025 107,855.07; 2026 121,501.5 (cierre estimado). Multiplicador 2026/2020: 3.54×. Suma 2020–2025: 488,678.49.
+- **Visual:** Siete barras horizontales por año; 2026 en acento.
+- **Animación:** Las barras crecen; la de 2026 pulsa.
+- **Fuente:** `ELNACIONAL-ELECTRICO-2026`, `DL-ELECTRICO-2026`, `DIGEPRES-PRES-2026`
+- **Footnote:** 2020–2025: subsidio ejecutado, Digepres, serie citada por El Nacional (22 jun 2026). 2026: cierre estimado RD$121,501.5M (Digepres vía Diario Libre, 7 dic 2026); presupuesto inicial RD$92,475.8M y devengado 1S2026 RD$58,851.3M (PGE 2027, Tabla 59). 2020 abarca dos gobiernos (Danilo Medina hasta el 15 ago; Luis Abinader desde el 16 ago). La serie no cubre años anteriores a 2020.
+- **Notas:** El subsidio eléctrico pasó de RD$34,287M ejecutados en 2020 a RD$121,502M de cierre estimado en 2026: 3.54 veces. La serie no permite comparar gobiernos completos porque empieza en 2020 y ese año mezcla dos administraciones; además 2026 es cierre estimado, no ejecución auditada. La cifra alimenta la cuenta combinada de la lámina 24 y el 1.95% del PIB de la lámina 25.
+
+### 23 · El congelamiento cubre cinco combustibles
 
 - **Tecla:** `x` · **Tipo:** `hbars` · **Duración:** 45 s
 - **Objetivo:** Mostrar que el congelamiento abarca cinco combustibles que cruzan transporte, cocina y generación térmica, no solo la gasolina.
@@ -313,7 +360,7 @@
 - **Footnote:** Precios: MICM, aviso de la semana 26 dic 2026–1 ene 2027 (congelados hasta el 7 de enero de 2027). El gasoil se usa en transporte y generación térmica; el GLP, en cocina y comercio. La transferencia eléctrica a fuentes termoeléctricas se estima en RD$121,501.5M al cierre (Digepres vía Diario Libre, 7 dic 2026).
 - **Notas:** El congelamiento no es solo gasolina: cubre cinco combustibles. El gasoil regular y el óptimo pesan en transporte y generación térmica; el GLP, en cocina y comercio. Se resalta el gasoil regular porque conecta con la cuenta eléctrica: la transferencia a fuentes termoeléctricas se estima en RD$121,501.5M al cierre de 2026 (Digepres vía Diario Libre). No se afirma que todo el gasoil vaya a generación; es un uso relevante.
 
-### 21 · La cuenta de 2026 ronda RD$170,000 millones
+### 24 · La cuenta de 2026 ronda RD$170,000 millones
 
 - **Tecla:** `n` · **Tipo:** `hbars` · **Duración:** 55 s
 - **Objetivo:** Sumar el subsidio eléctrico y el de combustibles de 2026 y mostrar el costo combinado con los cortes de cada cifra.
@@ -328,7 +375,22 @@
 - **Footnote:** Electricidad: cierre estimado RD$121,501.5M, Digepres vía Diario Libre (7 dic 2026); presupuesto inicial 2026 RD$92,475.8M (Ley 99-25). Combustibles: observado+anunciado ~RD$48,323M; con proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026). Total observado+anunciado 169,824.5M; con proyección, 171,501.5M. No es una ejecución contable única: mezcla partidas, cortes y fuentes; la cifra de combustibles observada+anunciada es un piso y la eléctrica, un cierre estimado.
 - **Notas:** La cifra combinada observada+anunciada es 169,824.5M: electricidad 121,501.5M (71.5%) y combustibles 48,323M (28.5%). Con la proyección de combustibles (~50,000M) sube a 171,501.5M (70.8%/29.2%). No presentarla como un solo registro contable: la electricidad es cierre estimado según Digepres vía prensa; los combustibles son observado+anunciado, un piso. El título redondea a 170,000M. La cifra de electricidad del PGE 2027 aprobada para 2026 era 92,475.8M; el cierre estimado es 121,501.5M.
 
-### 22 · El subsidio de un año equivale a 85–92% del Metro
+### 25 · El subsidio equivale a 1.95% del PIB
+
+- **Tecla:** `d` · **Tipo:** `hbars` · **Duración:** 45 s
+- **Objetivo:** Expresar el subsidio combinado de 2026 como porcentaje del PIB y compararlo con el déficit financiero.
+- **Titular:** El subsidio equivale a 1.95% del PIB.
+- **Contexto:** Casi la mitad del déficit de 2026, que la Ley 99-26 sitúa en 4.2% del PIB (RD$365,968.3M).
+- **Barras:** Subsidio combinado 2026 1.95% del PIB · Déficit financiero 2026 4.20% del PIB
+- **Nota:** El subsidio cubre 46.4% del déficit: casi la mitad.
+- **Datos:** PIB nominal 2026: RD$8,723,358.7M (Ley 99-26; PGE 2027, Tabla 19). Déficit financiero: RD$365,968.3M = 4.2% del PIB. Subsidio combinado: RD$169,824.5M ÷ 8,723,358.7 = 1.9468% ≈ 1.95% del PIB. Subsidio ÷ déficit = 46.4%.
+- **Visual:** Dos barras horizontales: subsidio (1.95% del PIB) y déficit (4.20% del PIB), con el subsidio en acento.
+- **Animación:** Las barras crecen; la del subsidio pulsa.
+- **Fuente:** `DIGEPRES-PRES-2026`, `DL-ELECTRICO-2026`, `ACENTO-COMBUSTIBLES-2026`, `DL-PRECIOS-19-25-DIC-2026`
+- **Footnote:** PIB nominal 2026: RD$8,723,358.7M (Ley 99-26; PGE 2027, Tabla 19). Déficit financiero 2026: RD$365,968.3M = 4.2% del PIB. Subsidio combinado: RD$169,824.5M ÷ RD$8,723,358.7M = 1.95% del PIB; equivale a 46.4% del déficit (RD$169,824.5M ÷ RD$365,968.3M). Suma electricidad (cierre estimado) y combustibles (observado+anunciado); ver lámina 24.
+- **Notas:** El subsidio combinado observado+anunciado (RD$169,824.5M) es 1.95% del PIB nominal 2026 (RD$8,723,358.7M) y casi la mitad del déficit financiero de 4.2% del PIB (RD$365,968.3M): 46.4%. No es una ejecución auditada; mezcla cierre estimado de electricidad y observado+anunciado de combustibles.
+
+### 26 · El subsidio de un año equivale a 85–92% del Metro
 
 - **Tecla:** `3` · **Tipo:** `raw` · **Duración:** 55 s
 - **Objetivo:** Comparar el subsidio combinado de 2026 con el costo histórico del Metro ajustado a pesos de 2026, aclarando que el subsidio es de un año y la estimación es provisional.
@@ -341,7 +403,7 @@
 - **Footnote:** Subsidio combinado 2026: RD$169,824.5M (electricidad 121,501.5M, cierre estimado; combustibles 48,323M, observado+anunciado). Metro: estimación provisional en pesos de 2026 a partir de costos reportados por línea (Hacienda, OPRET, prensa y BCRD-IPC); no es una liquidación auditada. Excluye teleféricos y otras extensiones en construcción. Ratios: 169,824.5 ÷ 200,061 = 84.9%; ÷ 185,217 = 91.7%.
 - **Notas:** La comparación es de orden de magnitud y de un año contra una obra de varios años. El subsidio es de un año (2026); el costo del Metro se acumuló a lo largo de varios años. La estimación del Metro es provisional en pesos de 2026: factores aproximados por año de inversión aplicados a cifras nominales reportadas; no es liquidación auditada. Excluye teleféricos y otras extensiones en construcción. Los nominales y factores están en data/processed/metro-constante-2026.csv. Las fuentes difieren en cifras (CDN vs OPRET; L1 US$762M vs US$699M); no se presentan como cifra única oficial. OPRET reportó un total 2005–2018 de US$1,795.25M que no concilia con la suma por línea de CDN.
 
-### 23 · El subsidio combinado es 51% del presupuesto de Educación
+### 27 · El subsidio combinado es 51% del presupuesto de Educación
 
 - **Tecla:** `o` · **Tipo:** `hbars` · **Duración:** 55 s
 - **Objetivo:** Comparar el subsidio combinado de 2026 con presupuestos aprobados de 2026, aclarando que el denominador es presupuesto y no ejecución.
@@ -353,10 +415,10 @@
 - **Visual:** Cuatro barras horizontales con la razón subsidio ÷ presupuesto aprobado.
 - **Animación:** Las barras crecen; el subsidio combinado en acento.
 - **Fuente:** `DIGEPRES-PRES-2026`, `DL-ELECTRICO-2026`, `ACENTO-COMBUSTIBLES-2026`, `DL-PRECIOS-19-25-DIC-2026`
-- **Footnote:** Subsidio combinado: electricidad RD$121,501.5M (cierre estimado, Digepres vía Diario Libre, 7 dic 2026) + RD$48,323M de combustibles (observado+anunciado; lámina 21); con la proyección de cierre (~RD$50,000M) la suma sería ~RD$171,501.5M. Denominadores: presupuestos aprobados 2026 (Ley 99-25) según PGE 2027, Tabla 40: MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M. Son presupuestos aprobados, no ejecución; el numerador mezcla cierre estimado y observado+anunciado.
+- **Footnote:** Subsidio combinado: electricidad RD$121,501.5M (cierre estimado, Digepres vía Diario Libre, 7 dic 2026) + RD$48,323M de combustibles (observado+anunciado; lámina 24); con la proyección de cierre (~RD$50,000M) la suma sería ~RD$171,501.5M. Denominadores: presupuestos aprobados 2026 (Ley 99-25) según PGE 2027, Tabla 40: MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M. Son presupuestos aprobados, no ejecución; el numerador mezcla cierre estimado y observado+anunciado.
 - **Notas:** No es un gasto que desaparece: compite con aulas, camas y obras. La comparación usa presupuestos aprobados de 2026 (Ley 99-25) según el PGE 2027 (Tabla 40), no ejecución. Ratios: 169,824.5 ÷ 332,030.6 = 51.1%; ÷ 180,686.7 = 94.0%; ÷ 73,881.7 = 229.9%. Con la proyección de combustibles (~50,000M), el total sería 171,501.5M y los ratios 51.7%/94.9%/232.1%. El numerador combina un cierre estimado de electricidad y observado+anunciado de combustibles; no es una ejecución auditada.
 
-### 24 · RD congeló el precio; Chile cambió los impuestos
+### 28 · RD congeló el precio; Chile cambió los impuestos
 
 - **Tecla:** `k` · **Tipo:** `hbars` · **Duración:** 60 s
 - **Objetivo:** Comparar el instrumento y el costo fiscal del subsidio a combustibles en RD y Chile, sin afirmar causalidad macroeconómica.
@@ -368,10 +430,24 @@
 - **Visual:** Tres barras horizontales: RD 2026 observado+anunciado, Chile 2026 y Chile 2026–2028.
 - **Animación:** Las barras crecen; RD en acento.
 - **Fuente:** `ACENTO-COMBUSTIBLES-2026`, `DL-PRECIOS-19-25-DIC-2026`, `DL-PRECIOS-DIC-2026`, `BCRD-TC-2026`, `DIPRES-LEY-21857-2026`, `CNE-MEPCO-DIC-2026`, `BCN-LEY-21857-2026`
-- **Footnote:** RD: observado+anunciado ~RD$48,323M ÷ 60.21 = ~US$803M; con proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026), ~US$830M; ver lámina 21. Chile: Dipres, Informe Financiero Sustitutivo de la Ley 21.857 (16 nov 2026), CLP$820.587 mil millones de 2026 en 2026–2028 (CLP$278.827B; 523.411B; 18.349B) ÷ 1,029.39 = ~US$797M; estimaciones de Dipres, no ejecución. RD congela y compensa (tope RD$1,500M/semana hasta 7 ene 2027); Chile varía el impuesto específico vía MEPCO y, desde el 19 nov 2026, topa gasolinas y baja el diésel CLP$100/L hasta el 7 abr 2027 (Ley 21.857). Ambos intervinieron; la comparación no atribuye causalidad macroeconómica.
+- **Footnote:** RD: observado+anunciado ~RD$48,323M ÷ 60.21 = ~US$803M; con proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026), ~US$830M; ver lámina 24. Chile: Dipres, Informe Financiero Sustitutivo de la Ley 21.857 (16 nov 2026), CLP$820.587 mil millones de 2026 en 2026–2028 (CLP$278.827B; 523.411B; 18.349B) ÷ 1,029.39 = ~US$797M; estimaciones de Dipres, no ejecución. RD congela y compensa (tope RD$1,500M/semana hasta 7 ene 2027); Chile varía el impuesto específico vía MEPCO y, desde el 19 nov 2026, topa gasolinas y baja el diésel CLP$100/L hasta el 7 abr 2027 (Ley 21.857). Ambos intervinieron; la comparación no atribuye causalidad macroeconómica.
 - **Notas:** La premisa “Chile no subsidió” no resiste: Chile también intervino, con otro instrumento. MEPCO (Ley 20.765) varía el impuesto específico a gasolinas, diésel, GLP y GNC dentro de una banda de ±5%; la Ley 21.857 (17 nov 2026) añade topes: gasolinas al nivel del 5 nov 2026 y diésel CLP$100/L por debajo hasta el 7 abr 2027; el MEPCO normal retoma el 8 abr 2027. El paquete chileno incluye MEPCO, reintegro del IEC para transporte de carga, peajes y crédito tributario para buses; el Informe Financiero de Dipres estima CLP$820.587 mil millones en 2026–2028 (estimaciones, no ejecución). RD congela el precio y compensa semanalmente; su costo de combustibles observado+anunciado es ~RD$48,323M en 2026 (~US$803M), y con proyección de cierre ~RD$50,000M llegaría a ~US$830M. Chile es un paquete de tres años y RD es un año; la comparación es de orden de magnitud y de instrumento, no de tamaño de economía. No se afirma que el mecanismo chileno cause la evolución macroeconómica de Chile.
 
-### 25 · ¿Bueno o malo? Depende del plazo
+### 29 · RD crece 4.7% en 2026; Chile cae 0.5%
+
+- **Tecla:** `y` · **Tipo:** `bars` · **Duración:** 55 s
+- **Objetivo:** Contrastar las proyecciones de crecimiento 2026 de RD y Chile, desagregando la caída chilena entre minería y resto de la economía, sin atribuir causalidad al instrumento de combustibles.
+- **Titular:** RD crece 4.7% en 2026; Chile cae 0.5%.
+- **Contexto:** Proyecciones 2026 de los bancos centrales. Chile cae por la minería (−7.5%); su PIB no minero sube 0.5%. RD crece por inversión privada.
+- **Series:** RD 4.7 · Chile -0.5 · Chile minería -7.5 · Chile no minería 0.5
+- **Datos:** Proyecciones 2026: RD PIB +4.7% (BCRD IPoM dic 2026); Chile PIB total −0.5%, minería −7.5%, PIB no minero +0.5% (BCCh IPoM dic 2026).
+- **Visual:** Cuatro barras verticales con signo: RD, Chile total, minería chilena y PIB no minero chileno; RD en acento.
+- **Animación:** Las barras crecen desde cero; la de RD pulsa.
+- **Fuente:** `BCRD-IPOM-DIC-2026`, `BCCH-IPOM-DIC-2026`
+- **Footnote:** Proyecciones de cierre de 2026: BCRD, Informe de Política Monetaria, diciembre 2026 (+4.7%, por recuperación de la inversión privada y resiliencia del sector externo); BCCh, IPoM diciembre 2026 (−0.5% total; minería −7.5%; PIB no minero +0.5%). Son proyecciones, no cifras observadas. La comparación no atribuye causalidad al instrumento de precios de combustibles.
+- **Notas:** Chile no cae por igual en toda su economía: la minería explica la contracción (−7.5%) mientras el PIB no minero crece 0.5%. RD crece 4.7% según el BCRD, impulsada por inversión privada y sector externo. La comparación con Chile es de resultado macro, no de causalidad del MEPCO o de la Ley 21.857; son proyecciones de cierre de 2026.
+
+### 30 · ¿Bueno o malo? Depende del plazo
 
 - **Tecla:** `z` · **Tipo:** `panel` · **Duración:** 50 s
 - **Objetivo:** Cerrar el acto con una lectura equilibrada: alivio de corto plazo, costo fiscal y oportunidad, sin monocausalidad.
@@ -386,7 +462,7 @@
 
 ## Acto · Cierre
 
-### 26 · Piensa, verifica, decide
+### 31 · Piensa, verifica, decide
 
 - **Tecla:** `0` · **Tipo:** `statement` · **Duración:** 25 s
 - **Objetivo:** Cerrar con la prescripción de marca.
@@ -398,7 +474,7 @@
 - **Footnote:** Racionalítico · Combustibles RD 2019–2026. Cada cifra de este deck se puede rastrear en el archivo de fuentes.
 - **Notas:** No cambiar el orden ni la última línea.
 
-### 27 · Racionalítico
+### 32 · Racionalítico
 
 - **Tecla:** `-` · **Tipo:** `closing` · **Duración:** 25 s
 - **Objetivo:** Cerrar con la marca y el slogan.
@@ -408,7 +484,7 @@
 - **Animación:** Entrada de marca.
 - **Fuente:** —
 
-### 28 · Fuentes
+### 33 · Fuentes
 
 - **Tecla:** `=` · **Tipo:** `sources` · **Duración:** 30 s
 - **Objetivo:** Mostrar el respaldo y remitir a FUENTES.md.

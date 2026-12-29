@@ -14,6 +14,11 @@ Archivos:
 - `metro-constante-2026.csv`
 - `chile-combustibles-2026-2028.csv`
 - `macro-2026.csv`
+- `precio-crudo-mandatos-2004-2026.csv`
+- `precios-gasolina-internacional-2026.csv`
+- `subsidio-electrico-2020-2026.csv`
+- `subsidio-pib-2026.csv`
+- `crecimiento-2026-chile-rd.csv`
 
 ## Serie anual
 
@@ -133,7 +138,7 @@ láminas 8–14, que abren la sección «El precio».
 - `refinada_us_gal` y `prima_pct` solo se calculan ene–oct: no se mezclan los
   promedios mensuales con el cierre parcial de noviembre–diciembre.
 
-## Subsidio, costo de oportunidad y Chile (láminas 19–25)
+## Subsidio, costo de oportunidad y Chile (láminas 21–30)
 
 ### Combustibles: observado, anunciado y proyección
 
@@ -177,14 +182,14 @@ Base principal: **observado+anunciado**, no la proyección.
 - RD combustibles base: `48,323 ÷ 60.21 = US$802.6M ≈ US$803M` (tipo de cambio
   de referencia de la semana, BCRD). Con proyección de cierre:
   `50,000 ÷ 60.21 = US$830.4M ≈ US$830M`.
-- La lámina 24 compara solo combustibles; la conversión de electricidad daría
+- La lámina 28 compara solo combustibles; la conversión de electricidad daría
   `121,501.5 ÷ 60.21 = US$2,018.0M`, pero no se usa en esa comparación.
 - Instrumentos: RD congela precios y compensa semanalmente (tope RD$1,500M;
   vigencia hasta 7 ene 2027). Chile varía el impuesto específico vía MEPCO
   (Ley 20.765) y, con la Ley 21.857 (17 nov 2026), topa gasolinas y rebaja el
   diésel CLP$100/L hasta el 7 abr 2027; el MEPCO normal retoma el 8 abr 2027.
 
-### Metro en pesos de 2026 (lámina 22)
+### Metro en pesos de 2026 (lámina 26)
 
 Archivo: `metro-constante-2026.csv`. Estimación provisional, no liquidación
 auditada.
@@ -216,7 +221,7 @@ auditada.
 - Excluye teleféricos y otras extensiones en construcción. El subsidio es de un
   solo año (2026); el costo del Metro se acumuló durante varios años.
 
-### Balance macro (lámina 25)
+### Balance macro (lámina 30)
 
 - Crecimiento RD: **+5.1% interanual en noviembre de 2026** (BCRD); no es
   promedio anual.
@@ -250,3 +255,87 @@ reestructuración de diciembre de 2026; `obras-equivalentes.csv` se eliminó par
 no dejar cifras atadas al acumulado anterior de RD$46,145M. La única
 comparación de magnitud vigente es la del Metro en `metro-constante-2026.csv`,
 presentada con sus propios límites y como estimación provisional.
+
+## Crudo real por mandato (lámina 18)
+
+Archivo: `precio-crudo-mandatos-2004-2026.csv`. Fuente: EIA/FRED `DCOILWTICO`
+(serie diaria) y BLS/FRED `CPIAUCSL` (IPC mensual de EE.UU., desestacionalizado).
+
+| Mandato | Inicio | Fin | Días WTI | WTI nominal (US$) | IPC promedio | WTI real 2026 (US$) |
+|---|---|---|---:|---:|---:|---:|
+| Leonel Fernández 2.º | 2004-08-16 | 2008-08-15 | 920 | 72.31 | 202.57 | 120.37 |
+| Leonel Fernández 3.º | 2008-08-16 | 2012-08-15 | 966 | 80.39 | 220.40 | 123.00 |
+| Danilo Medina 1.º | 2012-08-16 | 2016-08-15 | 993 | 74.99 | 235.66 | 107.30 |
+| Danilo Medina 2.º | 2016-08-16 | 2020-08-15 | 1002 | 53.58 | 250.89 | 72.01 |
+| Luis Abinader 1.º | 2020-08-16 | 2024-08-15 | 1002 | 76.53 | 290.25 | 88.90 |
+| Luis Abinader 2.º* | 2024-08-16 | 2026-12-22 | 586 | 75.34 | 325.24 | 78.11 |
+
+- Regla: WTI real = WTI nominal × 337.196 (IPC nov 2026) ÷ IPC promedio del
+  mandato. El promedio del IPC usa los meses con observaciones dentro del
+  mandato; el WTI usa cotizaciones diarias.
+- Fechas de inicio y fin: 16 de agosto a 15 de agosto, según las tomas de
+  posesión dominicanas. El último mandato es parcial al 22 dic 2026 y se marca
+  con asterisco en la lámina.
+- Límites: es una comparación de poder de compra en dólares de EE.UU., no de
+  inflación dominicana; no mide precios locales ni impuestos. El promedio por
+  mandato no representa un año calendario.
+
+## Precios internacionales de gasolina 95 (lámina 20)
+
+Archivo: `precios-gasolina-internacional-2026.csv`. Fuente: GlobalPetrolPrices,
+corte 21 dic 2026, precio por litro en USD.
+
+- Valores usados en la lámina: Uruguay 2.10; Francia 2.00; Perú 1.77; Costa
+  Rica 1.76; RD 1.57; España 1.53; Chile 1.51; México 1.42; Argentina 1.36;
+  Brasil 1.14; Guatemala 1.02; EE.UU. 0.96; promedio mundial 1.29.
+- Otros del mismo corte: El Salvador 1.31; Honduras 1.25; Colombia 1.22;
+  Panamá 1.13.
+- Octanaje: GPP usa gasolina 95 en la mayoría de países; EE.UU. publica
+  mid-grade (EIA), que GPP reporta como el grado más cercano a 95; RD es
+  Premium 95 con precio congelado por MICM. La comparación es de nivel, no de
+  impuestos ni de octanaje idéntico.
+- La página de RD muestra un porcentaje interno de 97.44% del promedio mundial
+  que no concuerda con el cociente directo 1.57 ÷ 1.29; no se usa ese
+  porcentaje. El promedio mundial de 1.29 aparece en las páginas de país del
+  mismo corte.
+
+## Subsidio eléctrico 2020–2026 (lámina 22)
+
+Archivo: `subsidio-electrico-2020-2026.csv`. Fuente: Digepres, serie citada por
+El Nacional (22 jun 2026) para 2020–2025; cierre 2026 de Digepres vía Diario
+Libre (7 dic 2026).
+
+- 2020 34,286.7; 2021 55,842.15; 2022 99,315.25; 2023 84,836.73; 2024
+  106,542.59; 2025 107,855.07; 2026 121,501.5 (cierre estimado), en RD$M.
+- Multiplicador 2026/2020: `121,501.5 ÷ 34,286.7 = 3.54×`.
+- Suma 2020–2025: `488,678.49`. El reportaje de El Nacional titula una suma de
+  RD$547,514.55M en seis años, pero incluye 2019 y no coincide con esta serie
+  2020–2025; no se usa ese total.
+- Límites: 2020 incluye a Danilo Medina hasta el 15 de agosto y a Luis Abinader
+  desde el 16 de agosto; la serie empieza en 2020 y no permite comparar
+  gobiernos completos. 2026 es cierre estimado, no ejecución final auditada.
+  Presupuesto inicial 2026: RD$92,475.8M; devengado 1S2026: RD$58,851.3M (PGE
+  2027, Tabla 59).
+
+## Subsidio como porcentaje del PIB (lámina 25)
+
+Archivo: `subsidio-pib-2026.csv`.
+
+- PIB nominal 2026: RD$8,723,358.7M (Ley 99-26; PGE 2027, Tabla 19, marco
+  revisado al 25 ago 2026).
+- Déficit financiero 2026: RD$365,968.3M = `365,968.3 ÷ 8,723,358.7 = 4.20%`.
+- Subsidio combinado: `169,824.5 ÷ 8,723,358.7 = 1.9468% ≈ 1.95%` del PIB.
+- Subsidio ÷ déficit: `169,824.5 ÷ 365,968.3 = 46.40%`.
+- Límites: el numerador del subsidio mezcla cierre estimado de electricidad y
+  observado+anunciado de combustibles; no es una ejecución auditada.
+
+## Crecimiento RD y Chile 2026 (lámina 29)
+
+Archivo: `crecimiento-2026-chile-rd.csv`. Fuentes: BCRD, IPoM diciembre 2026;
+BCCh, IPoM diciembre 2026 (nota de prensa y resumen oficial).
+
+- RD: +4.7% en 2026 (escenario central), impulsado por la recuperación de la
+  inversión privada y la resiliencia del sector externo.
+- Chile: −0.5% en 2026; minería −7.5%; PIB no minero +0.5%.
+- Son proyecciones de cierre, no cifras observadas. La comparación no atribuye
+  causalidad al MEPCO ni a la Ley 21.857; Chile cae principalmente por minería.

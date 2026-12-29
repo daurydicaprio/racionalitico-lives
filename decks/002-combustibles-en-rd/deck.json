@@ -14,7 +14,7 @@
     "series": "Racionalítico Lives",
     "number": "002",
     "status": "review",
-    "version": "0.11.0",
+    "version": "0.12.0",
     "created": "2026-12-01",
     "updated": "2026-12-29",
     "emission": {
@@ -117,6 +117,23 @@
           24,
           25
         ]
+      },
+      {
+        "type": "correction",
+        "date": "2026-12-29",
+        "version": "0.12.0",
+        "note": "Amplía a 33 láminas con cinco gráficos: crudo real por mandato (2004–2026), precios internacionales de gasolina 95 frente al promedio mundial, serie histórica del subsidio eléctrico 2020–2026, subsidio como % del PIB y del déficit, y crecimiento RD–Chile 2026. Actualiza la cronología de choques con la guerra arancelaria y EE.UU.–Irán. Suma fuentes de GPP, FRED-IPC, BCRD, BCCh, El Nacional/Digepres y cronología arancelaria; total 47 fuentes.",
+        "slides": [
+          14,
+          17,
+          18,
+          20,
+          22,
+          25,
+          27,
+          28,
+          29
+        ]
       }
     ],
     "summary": "Del crudo al galón: precios, composición, importación y subsidio de los combustibles en República Dominicana.",
@@ -162,17 +179,17 @@
     {
       "name": "El mundo",
       "from": 15,
-      "to": 18
+      "to": 20
     },
     {
       "name": "El subsidio",
-      "from": 19,
-      "to": 25
+      "from": 21,
+      "to": 30
     },
     {
       "name": "Cierre",
-      "from": 26,
-      "to": 28
+      "from": 31,
+      "to": 33
     }
   ],
   "sources": [
@@ -245,7 +262,7 @@
       "geography": "República Dominicana",
       "formula": "Precios oficiales por galón y subsidio semanal",
       "confidence": "A",
-      "notes": "Precios vigentes en la semana 21–27 feb 2026: Premium RD$290.10; regular RD$272.50; gasoil regular RD$224.80; gasoil óptimo RD$242.10; GLP RD$137.20. TC RD$62.22. Base para el alza de RD en la lámina 18 y para el precio de febrero en la serie mensual de la lámina 8."
+      "notes": "Precios vigentes en la semana 21–27 feb 2026: Premium RD$290.10; regular RD$272.50; gasoil regular RD$224.80; gasoil óptimo RD$242.10; GLP RD$137.20. TC RD$62.22. Base para el alza de RD en la lámina 19 y para el precio de febrero en la serie mensual de la lámina 8."
     },
     {
       "id": "MICM-AVISO-2026",
@@ -707,7 +724,7 @@
       "geography": "República Dominicana",
       "formula": "Línea 2C: costo ejecutado RD$2,421.39M y costo total RD$43,403.6M, según el informe semestral de Hacienda.",
       "confidence": "B",
-      "notes": "La cifra de 43,403.6M aparece como costo total del proyecto; no se concilia con el costo presupuestario de 38,111.5M del informe anual 2025. Se usa el nominal redondeado de 43,404M en la estimación provisional de la lámina 22."
+      "notes": "La cifra de 43,403.6M aparece como costo total del proyecto; no se concilia con el costo presupuestario de 38,111.5M del informe anual 2025. Se usa el nominal redondeado de 43,404M en la estimación provisional de la lámina 26."
     },
     {
       "id": "CDN-METRO-2025",
@@ -721,7 +738,7 @@
       "geography": "República Dominicana",
       "formula": "Costos reportados por línea",
       "confidence": "B",
-      "notes": "Publicado el 14 sep 2025. Reporta Línea 1 US$762M; Línea 2A US$813M; Línea 2B US$469M (suma US$2,044M). La cifra de L1 difiere del dato de Diario Libre usado en el deck 007 (US$699M) y la suma difiere del total OPRET 2005–2018 de US$1,795.25M; no se concilian alcance ni fecha. Se usa como referencia de orden de magnitud para la estimación provisional de la lámina 22."
+      "notes": "Publicado el 14 sep 2025. Reporta Línea 1 US$762M; Línea 2A US$813M; Línea 2B US$469M (suma US$2,044M). La cifra de L1 difiere del dato de Diario Libre usado en el deck 007 (US$699M) y la suma difiere del total OPRET 2005–2018 de US$1,795.25M; no se concilian alcance ni fecha. Se usa como referencia de orden de magnitud para la estimación provisional de la lámina 26."
     },
     {
       "id": "OPRET-METRO-2294",
@@ -735,7 +752,7 @@
       "geography": "República Dominicana",
       "formula": "Inversión total declarada de la ampliación de la Línea 1",
       "confidence": "B",
-      "notes": "OPRET (8 oct 2025): inversión total de la ampliación de la Línea 1 ≈US$260M. La estimación provisional en pesos de 2026 de la lámina 22 usa una cifra nominal reportada de RD$13,925M y un factor IPC; no coincide con la conversión directa de US$260M y se presenta como estimación, no como liquidación."
+      "notes": "OPRET (8 oct 2025): inversión total de la ampliación de la Línea 1 ≈US$260M. La estimación provisional en pesos de 2026 de la lámina 26 usa una cifra nominal reportada de RD$13,925M y un factor IPC; no coincide con la conversión directa de US$260M y se presenta como estimación, no como liquidación."
     },
     {
       "id": "BCRD-IPC-NOV-2026",
@@ -749,7 +766,91 @@
       "geography": "República Dominicana",
       "formula": "IPC general nov 2026 142.74; oct 2026 142.04; variación mensual +0.49%; interanual +4.91%; núcleo +4.42%",
       "confidence": "A",
-      "notes": "Factores aproximados usados en la estimación de la lámina 22: L1 2.0604; L2A 1.6675; L2B 1.4433; L2C 1.0199; ampliación L1 1.0660. Se derivan de la serie IPC del BCRD y de los años de inversión reportados; la estimación es propia y provisional, no una liquidación factura por factura."
+      "notes": "Factores aproximados usados en la estimación de la lámina 26: L1 2.0604; L2A 1.6675; L2B 1.4433; L2C 1.0199; ampliación L1 1.0660. Se derivan de la serie IPC del BCRD y de los años de inversión reportados; la estimación es propia y provisional, no una liquidación factura por factura."
+    },
+    {
+      "id": "GPP-DIC-2026",
+      "org": "GlobalPetrolPrices / EIA",
+      "title": "Gasoline prices by country — 21 diciembre 2026",
+      "url": "https://www.globalpetrolprices.com/gasoline_prices/",
+      "period": "21 dic 2026",
+      "cut": "21 dic 2026",
+      "accessed": "29 dic 2026",
+      "unit": "US$/litro",
+      "geography": "Mundo",
+      "formula": "Precio de gasolina 95 por litro en USD (EE.UU.: mid-grade EIA, el más cercano a 95) y promedio mundial simple; conversión de GPP",
+      "confidence": "B",
+      "notes": "Precios por litro al 21 dic 2026: Uruguay 2.10; Francia 2.00; Perú 1.77; Costa Rica 1.76; RD 1.57 (Premium 95, precio congelado); España 1.53; Chile 1.51; México 1.42; Argentina 1.36; El Salvador 1.31; Honduras 1.25; Colombia 1.22; Brasil 1.14; Panamá 1.13; Guatemala 1.02; EE.UU. 0.96; promedio mundial 1.29. Los octanajes no son idénticos (EE.UU. mid-grade; RD Premium). La página de RD muestra un porcentaje interno de 97.44% del promedio mundial que no concuerda con 1.57 ÷ 1.29; no se usa ese porcentaje. La comparación es de niveles, no de impuestos."
+    },
+    {
+      "id": "FRED-CPI-2026",
+      "org": "BLS / FRED (St. Louis Fed)",
+      "title": "Consumer Price Index for All Urban Consumers: All Items in U.S. City Average (CPIAUCSL)",
+      "url": "https://fred.stlouisfed.org/series/CPIAUCSL",
+      "period": "2004–nov 2026",
+      "cut": "nov 2026",
+      "accessed": "29 dic 2026",
+      "unit": "índice 1982–1984 = 100",
+      "geography": "Estados Unidos",
+      "formula": "IPC mensual desestacionalizado; dólares de 2026 = WTI nominal × IPC nov 2026 ÷ IPC promedio del mandato",
+      "confidence": "A",
+      "notes": "IPC nov 2026: 337.196. Promedios por mandato: 2004–2008 202.57; 2008–2012 220.40; 2012–2016 235.66; 2016–2020 250.89; 2020–2024 290.25; 2024–2026 parcial 325.24. La serie completa se descargó de FRED (960 observaciones)."
+    },
+    {
+      "id": "BCRD-IPOM-DIC-2026",
+      "org": "Banco Central de la República Dominicana (BCRD)",
+      "title": "Informe de Política Monetaria, diciembre 2026",
+      "url": "https://www.bancentral.gov.do/a/d/6595-informe-de-politica-monetaria-dic-2026",
+      "period": "dic 2026",
+      "cut": "dic 2026",
+      "accessed": "29 dic 2026",
+      "unit": "% crecimiento anual",
+      "geography": "República Dominicana",
+      "formula": "Proyección del escenario central para el crecimiento del PIB real en 2026 y 2027",
+      "confidence": "A",
+      "notes": "El IPoM proyecta un crecimiento en torno a 4.7% en 2026 y de 4.0–4.5% en 2027, por la recuperación de la inversión privada y la resiliencia del sector externo. PDF descargado y verificado (9 MB)."
+    },
+    {
+      "id": "BCCH-IPOM-DIC-2026",
+      "org": "Banco Central de Chile (BCCh)",
+      "title": "Banco Central publica el Informe de Política Monetaria (IPoM) de diciembre de 2026",
+      "url": "https://www.bcentral.cl/contenido/-/details/prensa/nota-de-prensa/banco-central-publica-el-informe-de-politica-monetaria-ipom-de-diciembre-de-2026",
+      "period": "dic 2026",
+      "cut": "dic 2026",
+      "accessed": "29 dic 2026",
+      "unit": "% crecimiento anual",
+      "geography": "Chile",
+      "formula": "Proyección del escenario central para el PIB total, la minería y el PIB no minero en 2026",
+      "confidence": "A",
+      "notes": "PIB total −0.5% en 2026, explicado principalmente por la minería (−7.5%); PIB no minero +0.5%. Cifras de la nota de prensa oficial y del resumen del IPoM indexados; la descarga directa del PDF fue bloqueada por Incapsula el 29 dic 2026. La comparación con RD no atribuye causalidad al instrumento de precios de combustibles."
+    },
+    {
+      "id": "ELNACIONAL-ELECTRICO-2026",
+      "org": "El Nacional / Digepres",
+      "title": "Déficit eléctrico absorbió más de medio billón de pesos en los últimos seis años",
+      "url": "https://elnacional.com.do/economia/deficit-electrico-absorbio-medio-billon-pesos-ultimos-seis-anos-rd-547-514-55-millones_574016.html",
+      "period": "2019–2025",
+      "cut": "22 jun 2026",
+      "accessed": "29 dic 2026",
+      "unit": "RD$ millones",
+      "geography": "República Dominicana",
+      "formula": "Subsidio ejecutado al déficit eléctrico (principalmente EDE), serie anual de Digepres citada por El Nacional",
+      "confidence": "B",
+      "notes": "Serie citada: 2020 RD$34,286.7M; 2021 55,842.15M; 2022 99,315.25M; 2023 84,836.73M; 2024 106,542.59M; 2025 107,855.07M. El titular suma RD$547,514.55M en seis años, pero esa suma incluye 2019 y no coincide con la serie 2020–2025 (RD$488,678.5M); esta lámina usa solo 2020–2026. 2026: cierre estimado RD$121,501.5M (DL-ELECTRICO-2026). La serie no permite comparar gobiernos completos ni años anteriores a 2020."
+    },
+    {
+      "id": "SWISSINFO-ARANCELES-2025",
+      "org": "SWI swissinfo.ch / EFE",
+      "title": "Cronología de la guerra arancelaria desde que Trump inició su segundo mandato presidencial",
+      "url": "https://www.swissinfo.ch/spa/cronolog%C3%ADa-de-la-guerra-arancelaria-desde-que-trump-inici%C3%B3-su-segundo-mandato-presidencial/90975340",
+      "period": "2025–2026",
+      "cut": "20 feb 2026",
+      "accessed": "29 dic 2026",
+      "unit": "fechas / aranceles",
+      "geography": "Estados Unidos / Mundo",
+      "formula": "Cronología de órdenes ejecutivas y medidas arancelarias",
+      "confidence": "B",
+      "notes": "1 feb 2025: órdenes ejecutivas de EE.UU. con aranceles de 25% a México y Canadá y 10% a China; 3 feb entra en vigor el 10% a China y se retrasa un mes México/Canadá; 10 feb: 25% a acero y aluminio; 13 feb: memorando de aranceles recíprocos. La cronología continúa durante 2025–2026."
     }
   ],
   "slides": [
@@ -1182,13 +1283,13 @@
         "LEY-112-00",
         "MICM-PRECIOS-2026"
       ],
-      "footnote": "MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 21). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.",
+      "footnote": "MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 24). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.",
       "notes": "El titular plantea la pregunta que el esquema responde: el precio está congelado; si el costo internacional sube, el Estado cubre la diferencia; si baja, la brecha se reduce y el surtidor no se mueve. No afirmar que existe un fondo de estabilización: el MICM no lo ha confirmado; es el efecto del congelamiento sobre la cuenta, no un fondo formal. La analogía de los vasos es didáctica, no contable. Rezago: entre contrato, buque e inventario pasan semanas; el 24 sep 2026 el WTI bajó de US$94 a US$91 (−3%), pero el costo de refinar diésel subió 10% y el galón local no bajó (Sanz Lovatón, MICM, 5 nov, vía elDinero).",
       "copy": {
         "title": "¿Por qué la gasolina **no baja** en República Dominicana?",
         "sub": "El precio se fija cada semana y está congelado: si el costo sube, el Estado cubre; si baja, la brecha se reduce. El barril llega tarde."
       },
-      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none;\">¿Por qué la gasolina <span class=\"accent\">no baja</span> en República Dominicana?</h2>\n        <p class=\"sub anim d1\" style=\"max-width: 86ch;\">El precio se fija cada semana y está congelado: si el costo sube, el Estado cubre; si baja, la brecha se reduce. El barril llega tarde.</p>\n        <div class=\"anim d1\" style=\"display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 3vw, 44px); width: 100%; margin-top: 16px;\">\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 900; letter-spacing: .08em; color: var(--accent-text);\">CUANDO EL COSTO SUBE</div>\n            <svg viewBox=\"0 0 460 260\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Tres vasos: costo alto, precio congelado y Estado que paga\" style=\"height:auto;aspect-ratio:460/260;display:block\">\n              <defs>\n                <clipPath id=\"vLc\"><path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\"/></clipPath>\n                <clipPath id=\"vLp\"><path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\"/></clipPath>\n                <clipPath id=\"vLs\"><path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\"/></clipPath>\n              </defs>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"var(--elevated)\"/>\n              <g class=\"glass-water\" style=\"--d: .12s;\">\n                <rect x=\"24\" y=\"93.2\" width=\"86\" height=\"116.8\" fill=\"var(--muted)\" opacity=\".55\" clip-path=\"url(#vLc)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.2s;\" x1=\"34\" y1=\"93.2\" x2=\"100\" y2=\"93.2\" stroke=\"var(--muted)\" stroke-width=\"2\" opacity=\".7\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .24s;\">\n                <rect x=\"187\" y=\"144.3\" width=\"86\" height=\"65.7\" fill=\"var(--text-sec)\" opacity=\".75\" clip-path=\"url(#vLp)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.5s;\" x1=\"197\" y1=\"144.3\" x2=\"263\" y2=\"144.3\" stroke=\"var(--text-sec)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .36s;\">\n                <rect x=\"350\" y=\"180.8\" width=\"86\" height=\"29.2\" fill=\"var(--accent)\" opacity=\".9\" clip-path=\"url(#vLs)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.8s;\" x1=\"360\" y1=\"180.8\" x2=\"426\" y2=\"180.8\" stroke=\"var(--accent)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <text x=\"67\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">COSTO</text>\n              <text x=\"230\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">PRECIO</text>\n              <text x=\"393\" y=\"50\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ESTADO</text>\n              <text x=\"67\" y=\"232\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ALTO</text>\n              <text x=\"230\" y=\"232\" text-anchor=\"middle\" fill=\"var(--text-sec)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">CONGELADO</text>\n              <text x=\"393\" y=\"232\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">↓ PAGA</text>\n            </svg>\n            <div style=\"font-size: .88rem; font-weight: 700; color: var(--text-sec); margin-top: 2px;\">El Estado pone la diferencia.</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 900; letter-spacing: .08em; color: var(--text-sec);\">CUANDO EL COSTO BAJA</div>\n            <svg viewBox=\"0 0 460 260\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Tres vasos: costo bajo, precio congelado y Estado que repone\" style=\"height:auto;aspect-ratio:460/260;display:block\">\n              <defs>\n                <clipPath id=\"vRc\"><path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\"/></clipPath>\n                <clipPath id=\"vRp\"><path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\"/></clipPath>\n                <clipPath id=\"vRs\"><path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\"/></clipPath>\n              </defs>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"var(--elevated)\"/>\n              <g class=\"glass-water\" style=\"--d: .12s;\">\n                <rect x=\"24\" y=\"129.7\" width=\"86\" height=\"80.3\" fill=\"var(--muted)\" opacity=\".55\" clip-path=\"url(#vRc)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.2s;\" x1=\"34\" y1=\"129.7\" x2=\"100\" y2=\"129.7\" stroke=\"var(--muted)\" stroke-width=\"2\" opacity=\".7\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .24s;\">\n                <rect x=\"187\" y=\"144.3\" width=\"86\" height=\"65.7\" fill=\"var(--text-sec)\" opacity=\".75\" clip-path=\"url(#vRp)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.5s;\" x1=\"197\" y1=\"144.3\" x2=\"263\" y2=\"144.3\" stroke=\"var(--text-sec)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .36s;\">\n                <rect x=\"350\" y=\"137\" width=\"86\" height=\"73\" fill=\"var(--accent)\" opacity=\".9\" clip-path=\"url(#vRs)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.8s;\" x1=\"360\" y1=\"137\" x2=\"426\" y2=\"137\" stroke=\"var(--accent)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <text x=\"67\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">COSTO</text>\n              <text x=\"230\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">PRECIO</text>\n              <text x=\"393\" y=\"50\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ESTADO</text>\n              <text x=\"67\" y=\"232\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">BAJO</text>\n              <text x=\"230\" y=\"232\" text-anchor=\"middle\" fill=\"var(--text-sec)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">CONGELADO</text>\n              <text x=\"393\" y=\"232\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">↑ REPONE</text>\n            </svg>\n            <div style=\"font-size: .88rem; font-weight: 700; color: var(--text-sec); margin-top: 2px;\">La diferencia se reduce; repone.</div>\n          </div>\n        </div>\n        <div class=\"anim d2\" style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;\">\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">TOPE SEMANAL</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em;\">RD$1,500M</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">SEMANA 26 DIC–1 ENE</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em;\">RD$291.0M</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">ACUMULADO 2026</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em; color: var(--accent-text);\">RD$48,323M*</div>\n          </div>\n        </div>\n        <p class=\"footnote anim d2\">MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 21). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.</p>\n      </div>\n"
+      "html": "      <div class=\"stage stage--data\">\n        <h2 class=\"title anim\" style=\"max-width: none;\">¿Por qué la gasolina <span class=\"accent\">no baja</span> en República Dominicana?</h2>\n        <p class=\"sub anim d1\" style=\"max-width: 86ch;\">El precio se fija cada semana y está congelado: si el costo sube, el Estado cubre; si baja, la brecha se reduce. El barril llega tarde.</p>\n        <div class=\"anim d1\" style=\"display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 3vw, 44px); width: 100%; margin-top: 16px;\">\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 900; letter-spacing: .08em; color: var(--accent-text);\">CUANDO EL COSTO SUBE</div>\n            <svg viewBox=\"0 0 460 260\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Tres vasos: costo alto, precio congelado y Estado que paga\" style=\"height:auto;aspect-ratio:460/260;display:block\">\n              <defs>\n                <clipPath id=\"vLc\"><path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\"/></clipPath>\n                <clipPath id=\"vLp\"><path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\"/></clipPath>\n                <clipPath id=\"vLs\"><path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\"/></clipPath>\n              </defs>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"var(--elevated)\"/>\n              <g class=\"glass-water\" style=\"--d: .12s;\">\n                <rect x=\"24\" y=\"93.2\" width=\"86\" height=\"116.8\" fill=\"var(--muted)\" opacity=\".55\" clip-path=\"url(#vLc)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.2s;\" x1=\"34\" y1=\"93.2\" x2=\"100\" y2=\"93.2\" stroke=\"var(--muted)\" stroke-width=\"2\" opacity=\".7\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .24s;\">\n                <rect x=\"187\" y=\"144.3\" width=\"86\" height=\"65.7\" fill=\"var(--text-sec)\" opacity=\".75\" clip-path=\"url(#vLp)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.5s;\" x1=\"197\" y1=\"144.3\" x2=\"263\" y2=\"144.3\" stroke=\"var(--text-sec)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .36s;\">\n                <rect x=\"350\" y=\"180.8\" width=\"86\" height=\"29.2\" fill=\"var(--accent)\" opacity=\".9\" clip-path=\"url(#vLs)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.8s;\" x1=\"360\" y1=\"180.8\" x2=\"426\" y2=\"180.8\" stroke=\"var(--accent)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <text x=\"67\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">COSTO</text>\n              <text x=\"230\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">PRECIO</text>\n              <text x=\"393\" y=\"50\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ESTADO</text>\n              <text x=\"67\" y=\"232\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ALTO</text>\n              <text x=\"230\" y=\"232\" text-anchor=\"middle\" fill=\"var(--text-sec)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">CONGELADO</text>\n              <text x=\"393\" y=\"232\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">↓ PAGA</text>\n            </svg>\n            <div style=\"font-size: .88rem; font-weight: 700; color: var(--text-sec); margin-top: 2px;\">El Estado pone la diferencia.</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 900; letter-spacing: .08em; color: var(--text-sec);\">CUANDO EL COSTO BAJA</div>\n            <svg viewBox=\"0 0 460 260\" width=\"100%\" height=\"auto\" role=\"img\" aria-label=\"Tres vasos: costo bajo, precio congelado y Estado que repone\" style=\"height:auto;aspect-ratio:460/260;display:block\">\n              <defs>\n                <clipPath id=\"vRc\"><path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\"/></clipPath>\n                <clipPath id=\"vRp\"><path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\"/></clipPath>\n                <clipPath id=\"vRs\"><path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\"/></clipPath>\n              </defs>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"var(--elevated)\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"var(--elevated)\"/>\n              <g class=\"glass-water\" style=\"--d: .12s;\">\n                <rect x=\"24\" y=\"129.7\" width=\"86\" height=\"80.3\" fill=\"var(--muted)\" opacity=\".55\" clip-path=\"url(#vRc)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.2s;\" x1=\"34\" y1=\"129.7\" x2=\"100\" y2=\"129.7\" stroke=\"var(--muted)\" stroke-width=\"2\" opacity=\".7\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .24s;\">\n                <rect x=\"187\" y=\"144.3\" width=\"86\" height=\"65.7\" fill=\"var(--text-sec)\" opacity=\".75\" clip-path=\"url(#vRp)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.5s;\" x1=\"197\" y1=\"144.3\" x2=\"263\" y2=\"144.3\" stroke=\"var(--text-sec)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <g class=\"glass-water\" style=\"--d: .36s;\">\n                <rect x=\"350\" y=\"137\" width=\"86\" height=\"73\" fill=\"var(--accent)\" opacity=\".9\" clip-path=\"url(#vRs)\"/>\n                <line class=\"glass-surface\" style=\"--delay: 1.8s;\" x1=\"360\" y1=\"137\" x2=\"426\" y2=\"137\" stroke=\"var(--accent)\" stroke-width=\"2\" opacity=\".8\"/>\n              </g>\n              <path d=\"M24,64 L110,64 L102,200 Q102,210 92,210 L42,210 Q32,210 32,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M187,64 L273,64 L265,200 Q265,210 255,210 L205,210 Q195,210 195,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <path d=\"M350,64 L436,64 L428,200 Q428,210 418,210 L368,210 Q358,210 358,200 Z\" fill=\"none\" stroke=\"var(--text-sec)\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n              <text x=\"67\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">COSTO</text>\n              <text x=\"230\" y=\"50\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">PRECIO</text>\n              <text x=\"393\" y=\"50\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">ESTADO</text>\n              <text x=\"67\" y=\"232\" text-anchor=\"middle\" fill=\"var(--muted)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">BAJO</text>\n              <text x=\"230\" y=\"232\" text-anchor=\"middle\" fill=\"var(--text-sec)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">CONGELADO</text>\n              <text x=\"393\" y=\"232\" text-anchor=\"middle\" fill=\"var(--accent-text)\" font-size=\"10\" font-weight=\"800\" class=\"mono\">↑ REPONE</text>\n            </svg>\n            <div style=\"font-size: .88rem; font-weight: 700; color: var(--text-sec); margin-top: 2px;\">La diferencia se reduce; repone.</div>\n          </div>\n        </div>\n        <div class=\"anim d2\" style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; width: 100%; margin-top: 14px; border-top: 1px solid var(--border); padding-top: 12px;\">\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">TOPE SEMANAL</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em;\">RD$1,500M</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">SEMANA 26 DIC–1 ENE</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em;\">RD$291.0M</div>\n          </div>\n          <div>\n            <div class=\"mono\" style=\"font-size: .75rem; font-weight: 800; letter-spacing: .06em; color: var(--muted);\">ACUMULADO 2026</div>\n            <div style=\"font-size: 1.12rem; font-weight: 900; letter-spacing: -.02em; color: var(--accent-text);\">RD$48,323M*</div>\n          </div>\n        </div>\n        <p class=\"footnote anim d2\">MICM, 24 dic 2026. Congelamiento hasta el 7 de enero de 2027 si el subsidio semanal ≤RD$1,500M. Acumulado 2026: ~RD$48,323M* (observado+anunciado; lámina 24). Rezago: 24 sep 2026, WTI US$94 → US$91 (−3%), refinar diésel +10%, galón local sin baja (Sanz Lovatón, MICM, 5 nov, vía elDinero). Precio semanal: Ley 112-00, art. 8. Esquema didáctico; no es un fondo formal.</p>\n      </div>\n"
     },
     {
       "key": "s",
@@ -1446,20 +1547,21 @@
       "title": "Seis años de choques",
       "type": "timeline",
       "act": "El mundo",
-      "objective": "Ordenar los conflictos que movieron el petróleo desde 2020.",
+      "objective": "Ordenar los choques que movieron el petróleo desde 2020, incluida la guerra arancelaria y el choque EE.UU.–Irán de 2026.",
       "duration": 60,
-      "data": "Abr 2020 WTI −37.63; mar 2022 Brent 139; oct 2023 Brent 88; dic 2023 Suez −40%; jun 2025 Brent 81; feb 2026 Brent 126.",
+      "data": "Abr 2020 WTI −37.63; mar 2022 Brent 139; oct–dic 2023 Gaza/mar Rojo (Brent ~88; Suez −40%); feb 2025 aranceles de EE.UU. (25% a México y Canadá; 10% a China); jun 2025 Israel–Irán (Brent 81); feb 2026 EE.UU.–Irán/Hormuz (Brent 126).",
       "visual": "Timeline horizontal de seis hitos; el último en acento.",
       "animation": "Puntos aparecen escalonados; el último pulsa.",
       "source": [
         "CONFLICTO-2017-2026",
-        "EIA-WTI-2026"
+        "EIA-WTI-2026",
+        "SWISSINFO-ARANCELES-2025"
       ],
-      "footnote": "Hitos y precios citados: Reuters, Britannica, World Bank y EIA. Son máximos o cierres de referencia, no promedios anuales. COVID: WTI negativo el 20 abr 2020.",
-      "notes": "El mundo no es un adorno: cada choque llega a RD por la factura petrolera y el tipo de cambio.",
+      "footnote": "Hitos y precios citados: Reuters, Britannica, World Bank, EIA y Swissinfo/EFE. Son máximos o cierres de referencia, no promedios anuales. COVID: WTI negativo el 20 abr 2020. Gaza/mar Rojo: Brent ~US$88; tráfico por Suez −40% (dic 2023). Aranceles: 1 feb 2025, órdenes ejecutivas de EE.UU. (25% a México y Canadá; 10% a China). 28 feb 2026: EE.UU. e Israel atacan Irán; Hormuz se cierra y Brent toca US$126.",
+      "notes": "El mundo no es un adorno: cada choque llega a RD por la factura petrolera y el tipo de cambio. Se incluyen los cuatro choques pedidos: pandemia, Rusia–Ucrania, guerra arancelaria y EE.UU.–Irán. Gaza y el mar Rojo se agrupan en un hito de 2023; Israel–Irán 2025 se mantiene como antecedente del choque de 2026.",
       "copy": {
         "title": "Seis años de choques. **No todo se decide en RD.**",
-        "sub": "Del COVID a Hormuz: los hitos que movieron el crudo. RD importa el 79% del combustible que consume.",
+        "sub": "Del COVID a la guerra comercial y Hormuz: seis hitos que movieron el crudo. RD importa el 79% del combustible que consume.",
         "events": [
           {
             "date": "ABR 2020",
@@ -1473,13 +1575,13 @@
           },
           {
             "date": "OCT 2023",
-            "label": "Gaza",
-            "detail": "Brent US$88"
+            "label": "Gaza y mar Rojo",
+            "detail": "Suez −40%"
           },
           {
-            "date": "DIC 2023",
-            "label": "Bab el-Mandeb",
-            "detail": "Suez −40%"
+            "date": "FEB 2025",
+            "label": "Aranceles",
+            "detail": "25% México y Canadá"
           },
           {
             "date": "JUN 2025",
@@ -1488,10 +1590,72 @@
           },
           {
             "date": "FEB 2026",
-            "label": "Hormuz",
+            "label": "EE.UU.–Irán",
             "detail": "Brent US$126",
             "accent": true,
             "ring": true
+          }
+        ]
+      }
+    },
+    {
+      "key": "w",
+      "title": "Ajustado por inflación, el crudo de hoy es más barato",
+      "type": "hbars",
+      "act": "El mundo",
+      "objective": "Comparar el precio real del crudo por mandato presidencial y mostrar que el WTI actual no es históricamente alto en dólares de 2026.",
+      "duration": 55,
+      "data": "WTI real en dólares de 2026 por mandato: Leonel 2.º (2004–2008) US$120.37; Leonel 3.º (2008–2012) US$123.00; Danilo 1.º (2012–2016) US$107.30; Danilo 2.º (2016–2020) US$72.01; Abinader 1.º (2020–2024) US$88.90; Abinader 2.º* (2024–22 dic 2026, parcial) US$78.11. Nominales: 72.31; 80.39; 74.99; 53.58; 76.53; 75.34.",
+      "visual": "Seis barras horizontales en orden cronológico, en dólares constantes de 2026; el mandato actual en acento.",
+      "animation": "Las barras crecen; la del mandato actual pulsa.",
+      "source": [
+        "EIA-WTI-DIARIO-2026",
+        "FRED-CPI-2026"
+      ],
+      "footnote": "WTI Cushing (EIA/FRED, DCOILWTICO), promedio de cotizaciones diarias por mandato (16 ago–15 ago; último, 16 ago 2024–22 dic 2026, parcial). Dólares de 2026: WTI nominal × IPC de EE.UU. de nov 2026 (337.196) ÷ IPC promedio del mandato (BLS/FRED, CPIAUCSL). Valores reales: 120, 123, 107, 72, 89 y 78 US$/barril.",
+      "notes": "En dólares de 2026, el WTI de 2004–2016 (US$107–123) superó al de hoy (US$78 parcial); el primer mandato de Abinader (US$89) también. La comparación es por mandato, no por año calendario, y el actual está incompleto al 22 dic 2026. El crudo no explica por sí solo el precio local en pesos: pesan impuestos, márgenes, tipo de cambio y el congelamiento.",
+      "copy": {
+        "title": "Ajustado por inflación, el crudo de hoy es **más barato**.",
+        "sub": "WTI promedio por mandato, en dólares de 2026. El actual, parcial al 22 dic, promedia US$78; en 2004–2016 superó US$100.",
+        "max": 130,
+        "bars": [
+          {
+            "label": "Leonel 2.º",
+            "sub": "2004–2008",
+            "value": 120.37,
+            "display": "US$120"
+          },
+          {
+            "label": "Leonel 3.º",
+            "sub": "2008–2012",
+            "value": 123.0,
+            "display": "US$123"
+          },
+          {
+            "label": "Danilo 1.º",
+            "sub": "2012–2016",
+            "value": 107.3,
+            "display": "US$107"
+          },
+          {
+            "label": "Danilo 2.º",
+            "sub": "2016–2020",
+            "value": 72.01,
+            "display": "US$72"
+          },
+          {
+            "label": "Abinader 1.º",
+            "sub": "2020–2024",
+            "value": 88.9,
+            "display": "US$89"
+          },
+          {
+            "label": "Abinader 2.º*",
+            "sub": "2024–2026 · parcial",
+            "value": 78.11,
+            "display": "US$78",
+            "accent": true,
+            "loop": true
           }
         ]
       }
@@ -1574,6 +1738,99 @@
       }
     },
     {
+      "key": "p",
+      "title": "La gasolina en RD cuesta más que en EE.UU., España y Chile",
+      "type": "hbars",
+      "act": "El mundo",
+      "objective": "Comparar el nivel del precio de la gasolina 95 en RD con países de Europa, América Latina y EE.UU., y con el promedio mundial.",
+      "duration": 55,
+      "data": "GlobalPetrolPrices, 21 dic 2026, US$/L: Uruguay 2.10; Francia 2.00; Perú 1.77; Costa Rica 1.76; RD 1.57; España 1.53; Chile 1.51; México 1.42; Argentina 1.36; Brasil 1.14; Guatemala 1.02; EE.UU. 0.96; promedio mundial 1.29. Otros: El Salvador 1.31; Honduras 1.25; Colombia 1.22; Panamá 1.13.",
+      "visual": "Doce barras horizontales ordenadas de mayor a menor precio, con línea de referencia del promedio mundial; RD en acento.",
+      "animation": "Las barras crecen; la de RD pulsa.",
+      "source": [
+        "GPP-DIC-2026",
+        "MICM-PRECIOS-DIC-2026",
+        "MICM-PRECIOS-2026"
+      ],
+      "footnote": "GlobalPetrolPrices, 21 dic 2026, gasolina 95 por litro (EE.UU., mid-grade EIA, el más cercano a 95). RD: Premium 95, precio congelado (MICM, semana 26 dic 2026–1 ene 2027). Promedio mundial: US$1.29/L. Otros países del mismo corte: El Salvador 1.31; Honduras 1.25; Colombia 1.22; Panamá 1.13. Los octanajes no son idénticos; compara niveles, no impuestos.",
+      "notes": "La premisa de que RD tiene gasolina relativamente barata en la región no resiste el dato de GPP: US$1.57/L supera el promedio mundial (US$1.29), a EE.UU., España y Chile, y a la mayoría de países latinoamericanos del corte. Solo Uruguay, Perú y Costa Rica están por encima en esta muestra; Francia también. El precio de RD está congelado por el subsidio hasta el 7 de enero de 2027. La página de RD de GPP muestra un porcentaje interno inconsistente (97.44% del promedio mundial); se usan los precios directos.",
+      "copy": {
+        "title": "La gasolina en RD cuesta más que en **EE.UU., España y Chile**.",
+        "sub": "Precio por litro al 21 dic 2026. Aun con el congelamiento, RD supera el promedio mundial (US$1.29) y a la mayoría de Latinoamérica.",
+        "max": 2.2,
+        "compact": true,
+        "header": true,
+        "labelLabel": "País",
+        "valueLabel": "US$/litro",
+        "benchmark": 1.29,
+        "benchmarkLabel": "Promedio mundial: US$1.29/L",
+        "bars": [
+          {
+            "label": "Uruguay",
+            "value": 2.1,
+            "display": "US$2.10"
+          },
+          {
+            "label": "Francia",
+            "value": 2.0,
+            "display": "US$2.00"
+          },
+          {
+            "label": "Perú",
+            "value": 1.77,
+            "display": "US$1.77"
+          },
+          {
+            "label": "Costa Rica",
+            "value": 1.76,
+            "display": "US$1.76"
+          },
+          {
+            "label": "República Dominicana",
+            "value": 1.57,
+            "display": "US$1.57",
+            "accent": true,
+            "loop": true
+          },
+          {
+            "label": "España",
+            "value": 1.53,
+            "display": "US$1.53"
+          },
+          {
+            "label": "Chile",
+            "value": 1.51,
+            "display": "US$1.51"
+          },
+          {
+            "label": "México",
+            "value": 1.42,
+            "display": "US$1.42"
+          },
+          {
+            "label": "Argentina",
+            "value": 1.36,
+            "display": "US$1.36"
+          },
+          {
+            "label": "Brasil",
+            "value": 1.14,
+            "display": "US$1.14"
+          },
+          {
+            "label": "Guatemala",
+            "value": 1.02,
+            "display": "US$1.02"
+          },
+          {
+            "label": "Estados Unidos",
+            "value": 0.96,
+            "display": "US$0.96"
+          }
+        ]
+      }
+    },
+    {
       "key": "r",
       "title": "El precio se congela; la cuenta no",
       "type": "statement",
@@ -1597,6 +1854,69 @@
           "El precio se congela.",
           "La cuenta no.",
           "**~RD$170,000M.**"
+        ]
+      }
+    },
+    {
+      "key": "l",
+      "title": "El subsidio eléctrico se triplicó desde 2020",
+      "type": "hbars",
+      "act": "El subsidio",
+      "objective": "Mostrar la trayectoria del subsidio eléctrico ejecutado de 2020 a 2025 y el cierre estimado de 2026.",
+      "duration": 50,
+      "data": "Subsidio eléctrico, RD$ millones: 2020 34,286.7; 2021 55,842.15; 2022 99,315.25; 2023 84,836.73; 2024 106,542.59; 2025 107,855.07; 2026 121,501.5 (cierre estimado). Multiplicador 2026/2020: 3.54×. Suma 2020–2025: 488,678.49.",
+      "visual": "Siete barras horizontales por año; 2026 en acento.",
+      "animation": "Las barras crecen; la de 2026 pulsa.",
+      "source": [
+        "ELNACIONAL-ELECTRICO-2026",
+        "DL-ELECTRICO-2026",
+        "DIGEPRES-PRES-2026"
+      ],
+      "footnote": "2020–2025: subsidio ejecutado, Digepres, serie citada por El Nacional (22 jun 2026). 2026: cierre estimado RD$121,501.5M (Digepres vía Diario Libre, 7 dic 2026); presupuesto inicial RD$92,475.8M y devengado 1S2026 RD$58,851.3M (PGE 2027, Tabla 59). 2020 abarca dos gobiernos (Danilo Medina hasta el 15 ago; Luis Abinader desde el 16 ago). La serie no cubre años anteriores a 2020.",
+      "notes": "El subsidio eléctrico pasó de RD$34,287M ejecutados en 2020 a RD$121,502M de cierre estimado en 2026: 3.54 veces. La serie no permite comparar gobiernos completos porque empieza en 2020 y ese año mezcla dos administraciones; además 2026 es cierre estimado, no ejecución auditada. La cifra alimenta la cuenta combinada de la lámina 24 y el 1.95% del PIB de la lámina 25.",
+      "copy": {
+        "title": "El subsidio eléctrico se **triplicó** desde 2020.",
+        "sub": "Transferencias a las EDE, RD$ millones: de RD$34,287M en 2020 a RD$121,502M estimados en 2026.",
+        "max": 130000,
+        "bars": [
+          {
+            "label": "2020",
+            "value": 34286.7,
+            "display": "RD$34,287M"
+          },
+          {
+            "label": "2021",
+            "value": 55842.15,
+            "display": "RD$55,842M"
+          },
+          {
+            "label": "2022",
+            "value": 99315.25,
+            "display": "RD$99,315M"
+          },
+          {
+            "label": "2023",
+            "value": 84836.73,
+            "display": "RD$84,837M"
+          },
+          {
+            "label": "2024",
+            "value": 106542.59,
+            "display": "RD$106,543M"
+          },
+          {
+            "label": "2025",
+            "value": 107855.07,
+            "display": "RD$107,855M"
+          },
+          {
+            "label": "2026",
+            "sub": "cierre estimado",
+            "value": 121501.5,
+            "display": "RD$121,502M",
+            "accent": true,
+            "loop": true
+          }
         ]
       }
     },
@@ -1703,6 +2023,47 @@
       }
     },
     {
+      "key": "d",
+      "title": "El subsidio equivale a 1.95% del PIB",
+      "type": "hbars",
+      "act": "El subsidio",
+      "objective": "Expresar el subsidio combinado de 2026 como porcentaje del PIB y compararlo con el déficit financiero.",
+      "duration": 45,
+      "data": "PIB nominal 2026: RD$8,723,358.7M (Ley 99-26; PGE 2027, Tabla 19). Déficit financiero: RD$365,968.3M = 4.2% del PIB. Subsidio combinado: RD$169,824.5M ÷ 8,723,358.7 = 1.9468% ≈ 1.95% del PIB. Subsidio ÷ déficit = 46.4%.",
+      "visual": "Dos barras horizontales: subsidio (1.95% del PIB) y déficit (4.20% del PIB), con el subsidio en acento.",
+      "animation": "Las barras crecen; la del subsidio pulsa.",
+      "source": [
+        "DIGEPRES-PRES-2026",
+        "DL-ELECTRICO-2026",
+        "ACENTO-COMBUSTIBLES-2026",
+        "DL-PRECIOS-19-25-DIC-2026"
+      ],
+      "footnote": "PIB nominal 2026: RD$8,723,358.7M (Ley 99-26; PGE 2027, Tabla 19). Déficit financiero 2026: RD$365,968.3M = 4.2% del PIB. Subsidio combinado: RD$169,824.5M ÷ RD$8,723,358.7M = 1.95% del PIB; equivale a 46.4% del déficit (RD$169,824.5M ÷ RD$365,968.3M). Suma electricidad (cierre estimado) y combustibles (observado+anunciado); ver lámina 24.",
+      "notes": "El subsidio combinado observado+anunciado (RD$169,824.5M) es 1.95% del PIB nominal 2026 (RD$8,723,358.7M) y casi la mitad del déficit financiero de 4.2% del PIB (RD$365,968.3M): 46.4%. No es una ejecución auditada; mezcla cierre estimado de electricidad y observado+anunciado de combustibles.",
+      "copy": {
+        "title": "El subsidio equivale a **1.95% del PIB**.",
+        "sub": "Casi la mitad del déficit de 2026, que la Ley 99-26 sitúa en 4.2% del PIB (RD$365,968.3M).",
+        "max": 5,
+        "bars": [
+          {
+            "label": "Subsidio combinado 2026",
+            "sub": "RD$169,824.5M · observado+anunciado",
+            "value": 1.9468,
+            "display": "1.95% del PIB",
+            "accent": true,
+            "loop": true
+          },
+          {
+            "label": "Déficit financiero 2026",
+            "sub": "RD$365,968.3M · Ley 99-26",
+            "value": 4.1953,
+            "display": "4.20% del PIB"
+          }
+        ],
+        "note": "El subsidio cubre **46.4%** del déficit: casi la mitad."
+      }
+    },
+    {
       "key": "3",
       "title": "El subsidio de un año equivale a 85–92% del Metro",
       "type": "raw",
@@ -1746,7 +2107,7 @@
         "ACENTO-COMBUSTIBLES-2026",
         "DL-PRECIOS-19-25-DIC-2026"
       ],
-      "footnote": "Subsidio combinado: electricidad RD$121,501.5M (cierre estimado, Digepres vía Diario Libre, 7 dic 2026) + RD$48,323M de combustibles (observado+anunciado; lámina 21); con la proyección de cierre (~RD$50,000M) la suma sería ~RD$171,501.5M. Denominadores: presupuestos aprobados 2026 (Ley 99-25) según PGE 2027, Tabla 40: MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M. Son presupuestos aprobados, no ejecución; el numerador mezcla cierre estimado y observado+anunciado.",
+      "footnote": "Subsidio combinado: electricidad RD$121,501.5M (cierre estimado, Digepres vía Diario Libre, 7 dic 2026) + RD$48,323M de combustibles (observado+anunciado; lámina 24); con la proyección de cierre (~RD$50,000M) la suma sería ~RD$171,501.5M. Denominadores: presupuestos aprobados 2026 (Ley 99-25) según PGE 2027, Tabla 40: MINERD RD$332,030.6M; Salud RD$180,686.7M; MOPC RD$73,881.7M. Son presupuestos aprobados, no ejecución; el numerador mezcla cierre estimado y observado+anunciado.",
       "notes": "No es un gasto que desaparece: compite con aulas, camas y obras. La comparación usa presupuestos aprobados de 2026 (Ley 99-25) según el PGE 2027 (Tabla 40), no ejecución. Ratios: 169,824.5 ÷ 332,030.6 = 51.1%; ÷ 180,686.7 = 94.0%; ÷ 73,881.7 = 229.9%. Con la proyección de combustibles (~50,000M), el total sería 171,501.5M y los ratios 51.7%/94.9%/232.1%. El numerador combina un cierre estimado de electricidad y observado+anunciado de combustibles; no es una ejecución auditada.",
       "copy": {
         "title": "El subsidio combinado es **51% del presupuesto de Educación**.",
@@ -1810,7 +2171,7 @@
         "CNE-MEPCO-DIC-2026",
         "BCN-LEY-21857-2026"
       ],
-      "footnote": "RD: observado+anunciado ~RD$48,323M ÷ 60.21 = ~US$803M; con proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026), ~US$830M; ver lámina 21. Chile: Dipres, Informe Financiero Sustitutivo de la Ley 21.857 (16 nov 2026), CLP$820.587 mil millones de 2026 en 2026–2028 (CLP$278.827B; 523.411B; 18.349B) ÷ 1,029.39 = ~US$797M; estimaciones de Dipres, no ejecución. RD congela y compensa (tope RD$1,500M/semana hasta 7 ene 2027); Chile varía el impuesto específico vía MEPCO y, desde el 19 nov 2026, topa gasolinas y baja el diésel CLP$100/L hasta el 7 abr 2027 (Ley 21.857). Ambos intervinieron; la comparación no atribuye causalidad macroeconómica.",
+      "footnote": "RD: observado+anunciado ~RD$48,323M ÷ 60.21 = ~US$803M; con proyección de cierre ~RD$50,000M (datos MICM citados por Acento, 19 nov 2026), ~US$830M; ver lámina 24. Chile: Dipres, Informe Financiero Sustitutivo de la Ley 21.857 (16 nov 2026), CLP$820.587 mil millones de 2026 en 2026–2028 (CLP$278.827B; 523.411B; 18.349B) ÷ 1,029.39 = ~US$797M; estimaciones de Dipres, no ejecución. RD congela y compensa (tope RD$1,500M/semana hasta 7 ene 2027); Chile varía el impuesto específico vía MEPCO y, desde el 19 nov 2026, topa gasolinas y baja el diésel CLP$100/L hasta el 7 abr 2027 (Ley 21.857). Ambos intervinieron; la comparación no atribuye causalidad macroeconómica.",
       "notes": "La premisa “Chile no subsidió” no resiste: Chile también intervino, con otro instrumento. MEPCO (Ley 20.765) varía el impuesto específico a gasolinas, diésel, GLP y GNC dentro de una banda de ±5%; la Ley 21.857 (17 nov 2026) añade topes: gasolinas al nivel del 5 nov 2026 y diésel CLP$100/L por debajo hasta el 7 abr 2027; el MEPCO normal retoma el 8 abr 2027. El paquete chileno incluye MEPCO, reintegro del IEC para transporte de carga, peajes y crédito tributario para buses; el Informe Financiero de Dipres estima CLP$820.587 mil millones en 2026–2028 (estimaciones, no ejecución). RD congela el precio y compensa semanalmente; su costo de combustibles observado+anunciado es ~RD$48,323M en 2026 (~US$803M), y con proyección de cierre ~RD$50,000M llegaría a ~US$830M. Chile es un paquete de tres años y RD es un año; la comparación es de orden de magnitud y de instrumento, no de tamaño de economía. No se afirma que el mecanismo chileno cause la evolución macroeconómica de Chile.",
       "copy": {
         "title": "RD congeló el precio; Chile **cambió los impuestos**.",
@@ -1839,6 +2200,50 @@
           }
         ],
         "note": "Con la proyección de cierre de combustibles (~RD$50,000M), RD llegaría a ~US$830M. Chile: ~US$271M en 2026, ~US$508M en 2027 y ~US$18M en 2028; estimaciones de Dipres, no ejecución."
+      }
+    },
+    {
+      "key": "y",
+      "title": "RD crece 4.7% en 2026; Chile cae 0.5%",
+      "type": "bars",
+      "act": "El subsidio",
+      "objective": "Contrastar las proyecciones de crecimiento 2026 de RD y Chile, desagregando la caída chilena entre minería y resto de la economía, sin atribuir causalidad al instrumento de combustibles.",
+      "duration": 55,
+      "data": "Proyecciones 2026: RD PIB +4.7% (BCRD IPoM dic 2026); Chile PIB total −0.5%, minería −7.5%, PIB no minero +0.5% (BCCh IPoM dic 2026).",
+      "visual": "Cuatro barras verticales con signo: RD, Chile total, minería chilena y PIB no minero chileno; RD en acento.",
+      "animation": "Las barras crecen desde cero; la de RD pulsa.",
+      "source": [
+        "BCRD-IPOM-DIC-2026",
+        "BCCH-IPOM-DIC-2026"
+      ],
+      "footnote": "Proyecciones de cierre de 2026: BCRD, Informe de Política Monetaria, diciembre 2026 (+4.7%, por recuperación de la inversión privada y resiliencia del sector externo); BCCh, IPoM diciembre 2026 (−0.5% total; minería −7.5%; PIB no minero +0.5%). Son proyecciones, no cifras observadas. La comparación no atribuye causalidad al instrumento de precios de combustibles.",
+      "notes": "Chile no cae por igual en toda su economía: la minería explica la contracción (−7.5%) mientras el PIB no minero crece 0.5%. RD crece 4.7% según el BCRD, impulsada por inversión privada y sector externo. La comparación con Chile es de resultado macro, no de causalidad del MEPCO o de la Ley 21.857; son proyecciones de cierre de 2026.",
+      "copy": {
+        "title": "RD crece **4.7%** en 2026; Chile cae **0.5%**.",
+        "sub": "Proyecciones 2026 de los bancos centrales. Chile cae por la minería (−7.5%); su PIB no minero sube 0.5%. RD crece por inversión privada.",
+        "min": -8,
+        "max": 8,
+        "unit": "%",
+        "items": [
+          {
+            "label": "RD",
+            "value": 4.7,
+            "accent": true,
+            "loop": true
+          },
+          {
+            "label": "Chile",
+            "value": -0.5
+          },
+          {
+            "label": "Chile minería",
+            "value": -7.5
+          },
+          {
+            "label": "Chile no minería",
+            "value": 0.5
+          }
+        ]
       }
     },
     {

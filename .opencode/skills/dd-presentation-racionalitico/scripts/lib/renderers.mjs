@@ -401,10 +401,10 @@ function hbars(slide) {
   const max = Number(c.max) > 0 ? Number(c.max) : 100;
   const minWidth = Number(c.minWidth) > 0 ? Number(c.minWidth) : 0;
   const benchmark = c.benchmark != null ? Math.max(0, Math.min(100, (Number(c.benchmark) / max) * 100)) : null;
+  const headerMeta = hasMeta ? `\n            <div class="hbar-meta">${rich(c.metaLabel || 'Población')}</div>` : '';
   const header = c.header
     ? `          <div class="hbar hbar--header">
-            <div class="hbar-label">${rich(c.labelLabel || 'País')}</div>
-            ${hasMeta ? `<div class="hbar-meta">${rich(c.metaLabel || 'Población')}</div>` : ''}
+            <div class="hbar-label">${rich(c.labelLabel || 'País')}</div>${headerMeta}
             <div class="hbar-track" aria-hidden="true"></div>
             <div class="hbar-val">${rich(c.valueLabel || 'Tasa')}</div>
           </div>

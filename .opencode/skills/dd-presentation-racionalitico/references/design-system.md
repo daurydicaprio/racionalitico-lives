@@ -1179,7 +1179,7 @@ La apertura de «El precio» compara cuatro series con unidades distintas —WTI
 - **Pie de una línea:** declara diciembre parcial, fuentes, base enero = 100 y
   que los precios RD son el precio oficial de cierre de mes, no promedios.
 
-### 5.47 Flujo anual frente a costo acumulado: Metro (deck 002, lámina 22)
+### 5.47 Flujo anual frente a costo acumulado: Metro (deck 002, lámina 26)
 
 La comparación «un año de subsidio ≈ 85–92% del Metro» es una lámina `raw`
 con dos barras HTML y una tabla `.ed-table`.
@@ -1213,6 +1213,46 @@ Cuando la lista de fuentes supera ~40 entradas, la lámina `sources` usa
 - QA obligatorio a 1366×768: la lista debe quedar dentro del margen seguro
   entre topbar y dots; si no cabe, se acorta el título de la fuente o se
   reduce el número de fuentes redundantes, no la letra.
+
+
+### 5.49 Ranking compacto con referencia mundial (deck 002, lámina 20)
+
+Doce países en `hbars` con `compact: true`, `header: true` y una línea vertical
+de referencia (no es decoración: marca el promedio mundial de US$1.29/L).
+
+- `compact` reduce alto y separación pero mantiene etiquetas y valores en
+  12–13 px; el ancho de la etiqueta admite «República Dominicana» sin partir ni
+  recortar. Si un país no cabe, se acorta el nombre, no la letra.
+- `benchmark` global + `benchmarkLabel` debajo de las barras; `benchmarkPosition`
+  por defecto. La barra de RD va en acento y con `loop`; el resto en `--text`.
+- Orden descendente; el titular solo puede afirmar lo que el orden demuestra
+  (aquí: RD supera el promedio mundial y a EE.UU., España y Chile). El footnote
+  declara octanaje, corte y países omitidos del gráfico.
+- Con 12 filas, los valores van alineados a la derecha (`US$1.57`) y el
+  encabezado de unidad reemplaza cualquier caption. No se añade una nota al
+  gráfico: la lectura ya está en bajada, titular y pie.
+
+### 5.50 Dólares reales, % del PIB y crecimiento con signo (deck 002, 18, 22, 25, 29)
+
+Cuatro variantes del mismo lenguaje de barras, sin ejes duales ni líneas
+decorativas:
+
+- **Serie real por mandato (`hbars`, lámina 18):** seis filas cronológicas con
+  `sub` para el período y `display` en dólares de 2026; el último tramo parcial
+  lleva `*`, `sub` «parcial» y `loop`. El footnote explica la deflactación
+  (IPC nov 2026 ÷ IPC promedio del mandato) y que el promedio no es un año
+  calendario.
+- **Serie anual de subsidio (`hbars`, lámina 22):** siete años en RD$ millones;
+  2026 en acento con `sub` «cierre estimado». La nota de método va solo en el
+  footnote, no como caption bajo las barras.
+- **Parte del déficit (`hbars`, lámina 25):** solo dos filas (subsidio y
+  déficit) con `max` común de 5 puntos porcentuales; el remate cuantifica la
+  proporción (46.4%) sobre una base declarada. No se dibuja una tercera barra
+  para el cociente: se dice en texto.
+- **Crecimiento con signo (`bars`, lámina 29):** cuatro columnas con `min: -8`,
+  `max: 8`, `unit: "%"`; la línea cero es del renderer y las barras negativas
+  bajan. El titular dice el signo y la bajada desagrega la causa (minería
+  −7.5%, no minería +0.5%) sin atribuir causalidad al instrumento de precios.
 
 ## 6. Recetas de gráficos
 

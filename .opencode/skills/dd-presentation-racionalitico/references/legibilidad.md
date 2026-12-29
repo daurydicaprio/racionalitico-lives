@@ -36,7 +36,7 @@ está calibrado. Si el texto no se lee sin acercarse, no es texto: es ruido.
   marca de agua). Si la etiqueta SVG lleva una cifra, un período o una unidad,
   no es decorativa: debe medir ≥12 px a escala final.
 - **Lámina de fuentes**: la lista completa puede usar 12 px compactos
-  (`compact` + `tight`, columnas balanceadas por altura) para meter hasta ~40
+  (`compact` + `tight`, columnas balanceadas por altura) para meter hasta ~50
   fuentes en 1366×768. Nunca se baja de 12 px; si no cabe, se acorta el título
   o se retira una fuente redundante, no la letra.
 
