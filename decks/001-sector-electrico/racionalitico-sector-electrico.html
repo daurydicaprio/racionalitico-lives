@@ -613,6 +613,9 @@
     }
     .circle-compare .anim-pop { transform-origin: center bottom; }
     .circle-compare { position: relative; }
+    .stage--center .circle-compare .circle {
+      font-size: clamp(1.18rem, 2.35vw, 2.25rem);
+    }
     .circle-tour-dot {
       position: absolute;
       width: 14px;
@@ -1040,6 +1043,7 @@
     }
     .reclamos-card__label { font-weight: 800; font-size: 0.95rem; margin-top: 4px; }
     .reclamos-card__note { font-size: 0.76rem; color: var(--muted); margin-top: 2px; text-align: center; }
+    .stage--center .reclamos-card { background: transparent; padding: 0; }
     .reclamos-insight { margin-top: clamp(28px, 4vh, 44px); }
 
     /* SVG Animations */
@@ -1110,6 +1114,12 @@
       transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.15s);
     }
     .slide.active .glass-water { transform: translateY(0); }
+    /* Variante que baja: el agua arranca arriba del nivel final y desciende
+       hasta él. Sirve para escenarios donde el nivel disminuye. */
+    .glass-water.glass-water--fall {
+      transform: translateY(calc(-1 * var(--fall, 44px)));
+    }
+    .slide.active .glass-water.glass-water--fall { transform: translateY(0); }
 
     /* Unidades: el balde se llena al entrar y las gotas respiran. */
     .unit-water {
@@ -1376,6 +1386,7 @@
       .slide .svg-line { stroke-dashoffset: 0; }
       .slide .donut-seg { stroke-dasharray: var(--len, 377) 377; }
       .slide .glass-water { transform: none; }
+      .slide.active .glass-water.glass-water--fall { transform: none; }
       .slide .unit-water { transform: none; opacity: 1; }
       .slide .battery-fill { transform: none; }
       .slide.active .pulse-ring,
@@ -1614,6 +1625,13 @@
     }
     .kpi--accent .kpi-num { color: var(--accent); }
     .kpi--accent .kpi-label { color: var(--accent-text); }
+    .slide--metrics-live .kpi { container-type: inline-size; }
+    .slide--metrics-live .kpi-num {
+      font-size: clamp(1.5rem, 13cqi, 5.5rem);
+      overflow-wrap: anywhere;
+    }
+    .slide--metrics-live .kpi-label,
+    .slide--metrics-live .kpi-sub { font-size: 1rem; }
     .kpi-delta {
       display: inline-block;
       font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -3343,6 +3361,10 @@
       font-weight: 600; margin-top: 2px;
     }
     .rc-sharebar-label--accent b { color: var(--accent); }
+    .slide--share-live .rc-sharebar-track { height: clamp(52px, 8vh, 84px); }
+    .slide--share-live .rc-sharebar-seg,
+    .slide--share-live .rc-sharebar-label b { font-size: clamp(1.125rem, 1.75vw, 1.65rem); }
+    .slide--share-live .rc-sharebar-label span { font-size: 1rem; }
     .rc-sharebar-labels--aligned {
       gap: 0;
       align-items: start;
@@ -3375,6 +3397,13 @@
       border-radius: 50%;
       background: var(--border);
       transform: translateX(-50%);
+    }
+    .slide--share-live .rc-sharebar-label span { white-space: normal; }
+    .slide--share-live .rc-sharebar-label::before,
+    .slide--share-live .rc-sharebar-label::after { content: none; }
+    .slide--table-live .data-table td {
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+      padding-block: clamp(10px, 1.8vh, 20px);
     }
 
     /* --- Columnas apiladas --- */
@@ -4431,6 +4460,188 @@
       .slide-meta { gap: 6px; }
       .slide-meta .ui-btn--home { padding: 6px 8px; }
       .footnote { font-size: 0.75rem; }
+    }
+
+    /* --- Tabla mensual con más aire (pocas columnas) --- */
+    .fuel-table--roomy td {
+      font-size: clamp(0.84rem, 0.96vw, 0.96rem);
+      padding-top: clamp(5px, 0.78vh, 9px);
+      padding-bottom: clamp(5px, 0.78vh, 9px);
+    }
+    .fuel-table--roomy th { font-size: clamp(0.76rem, 0.86vw, 0.86rem); }
+    .fuel-monthly.stage--center .fuel-table-wrap { width: 100%; }
+
+    /* --- Bajada en una línea y pie despegado del contenido --- */
+    .sub--wide { max-width: none; }
+    .footnote--airy { margin-top: clamp(24px, 3.6vh, 38px); }
+    .ed-foot--airy { margin-top: clamp(22px, 3.4vh, 36px); }
+
+    /* --- Dos escenarios con vasos: dos áreas separadas --- */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 42px);
+      width: 100%;
+      margin-top: clamp(10px, 1.6vh, 18px);
+    }
+    .scenario-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      background: var(--surface);
+      border-radius: var(--radius-panel);
+      padding: clamp(12px, 1.8vh, 20px) clamp(12px, 1.8vw, 24px);
+    }
+    .scenario-title {
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .scenario-title--up { color: var(--accent-text); }
+    .scenario-panel svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+      margin-top: 2px;
+    }
+    .scenario-caption {
+      font-size: clamp(0.9rem, 1.05vw, 1rem);
+      font-weight: 650;
+      color: var(--text-sec);
+      line-height: 1.35;
+      max-width: 38ch;
+      text-wrap: balance;
+    }
+
+    /* --- Tira de cifras centrada, sin reglas --- */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 3vw, 44px);
+      width: 100%;
+      align-items: start;
+      text-align: center;
+    }
+    .stat-row__item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .stat-row__value {
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-row__value small {
+      font-size: 0.62em;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      margin-left: 0.18em;
+    }
+    .stat-row__value.is-accent { color: var(--accent-text); }
+    .stat-row__label {
+      font-size: clamp(0.82rem, 0.92vw, 0.9rem);
+      font-weight: 650;
+      color: var(--muted);
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+
+    /* --- Dona protagonista, centrada --- */
+    .import-donut--hero { width: clamp(250px, 28vw, 360px); }
+    .import-donut--hero .import-donut__num { font-size: clamp(3.4rem, 5.6vw, 5rem); }
+
+    /* --- Ecuación de factores (efecto cambiario) --- */
+    .fx-equation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.1fr);
+      align-items: stretch;
+      gap: clamp(10px, 1.4vw, 20px);
+      width: 100%;
+      margin-top: clamp(18px, 3vh, 34px);
+    }
+    .fx-factor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      background: var(--surface);
+      border-radius: var(--radius-panel);
+      padding: clamp(14px, 2.2vh, 24px) clamp(10px, 1.4vw, 20px);
+      min-width: 0;
+    }
+    .fx-factor__label {
+      font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+      font-weight: 800;
+      color: var(--text-sec);
+      line-height: 1.2;
+    }
+    .fx-factor__series {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .fx-factor__year {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .fx-factor__year span {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(0.75rem, 0.82vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .fx-factor__year b {
+      font-size: clamp(1.06rem, 1.55vw, 1.55rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .fx-factor__pct {
+      font-size: clamp(2rem, 3.3vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      color: var(--accent-text);
+      font-variant-numeric: tabular-nums;
+      margin-top: clamp(6px, 1vh, 12px);
+    }
+    .fx-op {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+      font-weight: 800;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .fx-factor--result { background: var(--elevated); }
+    .fx-factor--result .fx-factor__pct { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .scenario-grid { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr; }
+      .fx-equation { grid-template-columns: 1fr; }
+      .fx-op { font-size: 1.4rem; }
     }
 
   </style>

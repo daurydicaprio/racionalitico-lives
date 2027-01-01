@@ -1,0 +1,19 @@
+geografia,indicador,valor,unidad,periodo,fuente
+RD,demanda_de_combustibles_maxima_aprox,145000,barriles/dia,nov 2026,REFIDOMSA-EXPANSION-2026
+RD,refinacion_local_aprox,30000,barriles/dia,nov 2026,REFIDOMSA-EXPANSION-2026
+RD,cuota_refidomsa,51.19,%,ene–nov 2026,REFIDOMSA-VENTAS-NOV-2026
+RD,cuota_resto_mercado,48.81,%,ene–nov 2026,100 menos cuota Refidomsa
+RD,barriles_comercializados_refidomsa,24097128,barriles,ene–nov 2026,REFIDOMSA-VENTAS-NOV-2026
+RD,importacion_combustibles,4845.4,US$ millones,ene–sep 2026,DGA-FACTURA-SEP-2026
+RD,matriz_electrica_fosil_aprox,78,%,jun 2025–may 2026,RD-MATRIZ-2025-2026
+RD,matriz_electrica_baja_en_carbono_aprox,22,%,jun 2025–may 2026,RD-MATRIZ-2025-2026
+Costa Rica,generacion_renovable,98.65,%,2025,MINAE-BALANCE-2025
+Costa Rica,generacion_hidroelectrica,75.68,%,2025,MINAE-BALANCE-2025
+Costa Rica,generacion_eolica,11.50,%,2025,MINAE-BALANCE-2025
+Costa Rica,generacion_geotermica,10.61,%,2025,MINAE-BALANCE-2025
+Costa Rica,generacion_solar,0.44,%,2025,MINAE-BALANCE-2025
+Costa Rica,generacion_biomasa,0.42,%,2025,MINAE-BALANCE-2025
+Costa Rica,generacion_termica,1.35,%,2025,MINAE-BALANCE-2025
+Costa Rica,cuota_eeuu_importacion_combustibles,92,%,ene–sep 2026,RECOPE-ORIGEN-SEP-2026
+Costa Rica,regular_antes_rebaja,807,colones/litro,dic 2026,ARESEP-REBAJA-DIC-2026
+Costa Rica,regular_despues_rebaja,704,colones/litro,dic 2026,ARESEP-REBAJA-DIC-2026

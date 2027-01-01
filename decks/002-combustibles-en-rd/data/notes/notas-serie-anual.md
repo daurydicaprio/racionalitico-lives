@@ -145,7 +145,48 @@ láminas 8–16, que abren la sección «El precio».
 - `refinada_us_gal` y `prima_pct` solo se calculan ene–oct: no se mezclan los
   promedios mensuales con el cierre parcial de noviembre–diciembre.
 
-## Subsidio, costo de oportunidad y Chile (láminas 23–32)
+## Regular por mandato en pesos de noviembre de 2026 (lámina 21)
+
+`gasolina-regular-real-mandatos-2012-2026.csv` combina los avisos semanales
+del MICM con el IPC mensual general de la serie empalmada oficial del BCRD.
+Se usan los cuatro mandatos con registros desde su inicio (16 de agosto de
+2012 en adelante). El corte parcial es el 30 de noviembre de 2026, último
+mes disponible en ambos insumos.
+
+- Se reconstruyen los intervalos inclusivos de los avisos con sus días de
+  inicio y fin. Cuando la etiqueta mensual cae en un cruce de mes, se
+  prioriza el intervalo de siete días y el comienzo en sábado. En duplicados
+  del mismo inicio se conserva la última fila; en solapes, el aviso más
+  reciente. No se rellenan los días sin precio.
+- Cada precio diario se multiplica por `142.7402 ÷ IPC del mes del día`,
+  y se promedian los mismos días observados en nominal y real. El mandato
+  2020–2024 tiene 1,447 de 1,461 días; los otros tres tienen cobertura completa
+  hasta sus respectivos cortes. Se mantiene la precisión del archivo del MICM.
+
+## Regular en pesos y dólares, 2010–2026 (serie de respaldo)
+
+`gasolina-regular-2010-2026.csv` usa medias simples de precios semanales de
+regular en el CSV del MICM. Ante una fecha etiquetada dos veces se conserva
+la última fila; para 2026 se añaden las semanas del 5, 12, 19 y 26 de diciembre
+a RD$317.50/galón. Se conserva la precisión publicada en el CSV, que no siempre
+incluye centavos. Son medias de observaciones disponibles, no de días
+ponderados por volumen.
+
+- RD en US$/galón = media RD$/galón ÷ tasa media. Tasas de 2010–2018: Banco
+  Mundial/FMI; 2019–2025: serie BCRD del deck; 2026: tasa de venta acumulada
+  del BCRD vía dolar.do (60.44, consulta 29 dic).
+- WTI y gasolina de la Costa del Golfo: promedios de cotizaciones diarias
+  no vacías (EIA/FRED `DCOILWTICO` y `DGASUSGULF`). Para 2026 ambas tienen
+  245 observaciones al 22 dic. WTI ÷ 42 expresa el costo equivalente por
+  galón de crudo, no el costo de producir un galón de gasolina.
+- Brecha = `100 × (regular en US$/galón ÷ spot refinado del Golfo − 1)`,
+  calculada antes de redondear. No equivale al subsidio: se contrasta un
+  precio minorista local con un precio mayorista FOB.
+- El subtotal de 2026 combina el corte conocido de cada serie; no es un
+  promedio definitivo de año cerrado. El precio de cierre de RD$317.50
+  no se trata como promedio anual.
+
+## Subsidio, costo de oportunidad y Chile (edición 0.15.0, láminas 26–36)
 
 ### Combustibles: observado, anunciado y proyección
 
@@ -263,7 +304,7 @@ no dejar cifras atadas al acumulado anterior de RD$46,145M. La única
 comparación de magnitud vigente es la del Metro en `metro-constante-2026.csv`,
 presentada con sus propios límites y como estimación provisional.
 
-## Crudo real por mandato (lámina 20)
+## Crudo real por mandato (lámina 18)
 
 Archivo: `precio-crudo-mandatos-2004-2026.csv`. Fuente: EIA/FRED `DCOILWTICO`
 (serie diaria) y BLS/FRED `CPIAUCSL` (IPC mensual de EE.UU., desestacionalizado).
@@ -286,6 +327,11 @@ Archivo: `precio-crudo-mandatos-2004-2026.csv`. Fuente: EIA/FRED `DCOILWTICO`
 - Límites: es una comparación de poder de compra en dólares de EE.UU., no de
   inflación dominicana; no mide precios locales ni impuestos. El promedio por
   mandato no representa un año calendario.
+- Contexto anual, en dólares de nov 2026: US$68.25 en 2025 y US$87.94 en
+  2026 hasta el 22 dic. Para estos dos valores se deflacta cada observación
+  diaria por el CPI-U desestacionalizado de su mes y luego se promedia.
+  Diciembre de 2026 usa el IPC de noviembre, último dato disponible en la
+  copia local. El máximo diario real de 2026 en ese corte es US$116.23.
 
 ## Precios internacionales de gasolina 95 (lámina 22)
 

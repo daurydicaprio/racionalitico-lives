@@ -16,6 +16,89 @@ Formato de cada entrada:
 
 ---
 
+## 2026-12-30 — Deck 002: bloques de lectura para el live (0.18.2)
+
+- Para rankings cortos, `hbars` admite `copy.large: true`, que aplica la
+  variante de barra gruesa y etiquetas grandes ya usada en el canónico.
+- En el bloque fiscal, cada formato responde a una pregunta distinta:
+  línea para la evolución anual, franja para la composición de un total,
+  anillo para una proporción y dos cifras grandes para comparar costos.
+
+## 2026-12-30 — Deck 002: edición para transmisión (0.18.0)
+
+- Se conservan la animación de precios y la tabla mensual como pareja:
+  la primera muestra el recorrido; la segunda permite leer precios y variaciones.
+- Las láminas de explicación conservan un mecanismo o una comparación. El
+  detalle semanal, los cálculos y las variantes de una misma comparación pasan
+  al guion o a los datos de respaldo.
+- Se reducen las tablas históricas y los rankings a los casos que sostienen
+  el titular. Se retiran bucles de las barras que solo comparan magnitudes.
+
+## 2026-12-30 — Deck 002: comparación visual y una serie protagonista (0.17.2)
+
+- La 12 usa dos círculos centrados con área proporcional al precio por
+  barril y las cifras dentro. El año más reciente lleva el acento.
+- La 15 deja una sola serie mensual y dos rótulos directos. La referencia
+  histórica va en la bajada para que su etiqueta no se cruce con la línea.
+- En la 16 se centran el titular y la bajada; la tabla mantiene su alineación.
+
+## 2026-12-30 — Deck 002: porcentajes por mes y dos barras en pesos (0.17.1)
+
+- La 09 muestra precios y variación frente a enero para cada mes, en dos
+  grupos de columnas. Diciembre se destaca en la misma tabla.
+- En la 12, la comparación principal usa dos barras con la misma unidad
+  (RD$ por barril). La bajada explica qué cambió en el WTI y en el dólar;
+  el guion conserva la multiplicación.
+
+## 2026-12-30 — Deck 002: precios visibles y citas breves (0.17.0)
+
+- La 09 conserva los niveles de las cuatro series y reserva los porcentajes
+  para la última fila. Se centra el bloque completo, al igual que la línea
+  de tiempo de la 18. Las tablas anchas y las barras conservan el eje izquierdo.
+- La bajada puede ocupar el ancho útil y la cita breve se separa con espacio
+  superior. Ver `design-system.md` §5.46b.
+
+## 2026-12-30 — Deck 002: ritmo y claridad desde la lámina 08 (0.16.0)
+
+- **Deck:** 002 Combustibles RD.
+- **Cambio:** la lámina 08 se conserva intacta. La 09 pasa a `monthly` de
+  variación acumulada desde enero (12 meses × 4 series: WTI con `hi: true`,
+  gasolina EE.UU., RD regular y RD Premium) con `roomy: true`; se elimina la
+  lámina 10 (resumen de cuatro filas) porque el presentador ya lo explica. La
+  antigua 11 pasa a `raw` con dos paneles separados (costo que sube / costo que
+  baja), vasos grandes y tira de tres cifras centrada; la cascada de 12 se
+  centra con `center: true`; la 13 pasa a ecuación de factores grande y
+  centrada (crudo en dólares +49% × dólar +17% = crudo en pesos +75%, con
+  2019→2026); la dona de 14 se centra en variante hero sin líneas laterales; la
+  cadena de 15 usa todo el ancho sin paneles laterales. Se corrigen además los
+  cuatro hallazgos previos de `title:audit` (19, 20, 22 y 33).
+- **Motivo:** los gráficos de las láminas 09–15 tenían columnas, leyendas y
+  elementos laterales que competían con la idea; el párrafo y el centrado no
+  acompañaban la lectura en vivo. La 09 debía ser una tabla clara mes a mes de
+  variación acumulada, no una tabla densa con bloques redundantes; los vasos
+  necesitaban separar los dos escenarios y mostrar el subsidio subiendo y
+  bajando; la ecuación cambiaria requería cifras legibles; dona y cadena
+  desperdiciaban aire o cargaban datos accesorios.
+- **Regla:** `design-system.md` §5.5b (`roomy`), §5.44 (`scenario-*`,
+  `stat-row`, `fx-equation`, `import-donut--hero`, cadena a ancho completo),
+  §5.46b (tabla acumulada); `deck-spec.md` §3.6b y §3.19; `renderers.mjs`
+  (`roomy`, `center`); CSS canónico del 001.
+- **Consecuencia:** el deck queda en 38 láminas y 68 fuentes, versión 0.16.0,
+  emisión prevista 30 dic 2026; sin cambio de portada (miniatura intacta). QA
+  1366×768 y 1920×1080, claro y oscuro, sin overflow; `legibility:audit --include-svg`
+  sin textos <12 px; `title:audit`, `sources:audit`, `deck:check` y
+  `repo:check` sin errores; índice reconstruido.
+- **Archivos:** `decks/002-combustibles-en-rd/`;
+  `decks/001-sector-electrico/racionalitico-sector-electrico.html`;
+  `renderers.mjs`; `design-system.md`; `deck-spec.md`; esta bitácora.
+
+## 2026-12-29 — Fuentes principales en el cierre
+
+- **Deck:** 002.
+- **Cambio:** el cierre muestra una selección y mantiene el enlace al listado completo.
+- **Motivo:** las 68 fichas juntas excedían el área útil en 1366×768.
+- **Regla:** `references/deck-spec.md` §3.14 permite seleccionar los IDs en `slide.source` sin bajar de 12 px.
+
 ## 2026-12-03 — Piso de legibilidad de 12 px
 
 - **Decks:** 001–005.

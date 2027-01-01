@@ -329,6 +329,7 @@ genera el encabezado de dos niveles, la fila de total y el remate de lectura.
     "sub": "Precio oficial, precio sin subsidio y subsidio por galón.",
     "titleStyle": "max-width: none;",
     "subStyle": "max-width: 96ch;",
+    "roomy": true,
     "monthLabel": "Mes",
     "groups": [
       {
@@ -419,6 +420,7 @@ genera el encabezado de dos niveles, la fila de total y el remate de lectura.
 | `months[].now` | Marca el mes de corte (`is-now`). |
 | `total.label` | Texto de la fila de total; ocupa las columnas que no tienen valor. |
 | `total.values` | Objeto `key → valor` para las últimas columnas, o array posicional. |
+| `roomy` | `true` añade `.fuel-table--roomy` para dar más aire a tablas de pocas columnas (≤4 series). No cambia el modelo de datos. |
 | `insight` | Remate de lectura; acepta `**` y `***`. |
 | `checks[]` | Aritmética declarada: `left` suma y debe igualar `right`. |
 | `validation.vary[]` | Columnas que deben variar entre meses (evita promedios fijos). |
@@ -661,6 +663,10 @@ fuerza el número de columnas. La letra nunca baja de 12 px.
 { "type": "sources", "copy": { "title": "Fuentes oficiales", "compact": true, "tight": true, "cols": 6 } }
 ```
 
+Si el listado completo no cabe a 12 px, declara los IDs principales en
+`slide.source`. El cierre muestra esa selección y enlaza al archivo completo;
+sin selección muestra todas las fuentes.
+
 ### 3.15 `raw`
 
 Escotilla para una lámina que el sistema todavía no cubre. El HTML se inserta
@@ -772,6 +778,7 @@ en glaseado; normalmente el total.
   "type": "waterfall",
   "copy": {
     "title": "De dónde sale la diferencia.",
+    "center": true,
     "unit": " pp",
     "items": [
       { "label": "2019", "value": 12.8, "type": "start" },
@@ -783,6 +790,11 @@ en glaseado; normalmente el total.
   }
 }
 ```
+
+`copy.center: true` usa `.stage--center` y libera el ancho del titular
+(`titleStyle: max-width: none;`): titular, bajada, gráfico y footnote quedan
+centrados. Se usa cuando la cascada es el gráfico protagonista; sin la bandera
+la lámina conserva la alineación izquierda de datos.
 
 ### 3.20 `dots`
 

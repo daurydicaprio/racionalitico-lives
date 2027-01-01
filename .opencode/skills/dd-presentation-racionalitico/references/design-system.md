@@ -227,6 +227,10 @@ Variante compacta de tabla para 12 meses × varios bloques. El renderer
 - Filas: `is-peak` (mes pico, fondo de acento al 12% y barra interior),
   `is-now` (corte), `is-proj` (proyección, gris e itálica).
 - Total: `is-total`, borde superior de 2 px, fondo tenue y 900.
+- `copy.roomy: true` añade `.fuel-table--roomy`: más aire vertical y
+  tipografía mayor para tablas de pocas columnas (p. ej. 12 meses × 4 series).
+  Se usa cuando la tabla es la única protagonista de la lámina; no sustituye la
+  compactación de una tabla densa.
 - Ancho: 10 columnas caben a 1366×768; si añades una, reduce el `sub` o parte
   la tabla antes de bajar la letra.
 
@@ -1071,7 +1075,45 @@ leyenda cuando el gráfico es la idea (dona, barra única, equivalencia). Para
 tablas, muchas series o columnas de datos se mantiene `.stage--data` /
 `.stage--ed`. No mezclar un titular centrado con una tabla alineada a la
 izquierda. `.title--wide` elimina el ancho máximo del titular; `.statement--one-line`
-mantiene el remate en una línea y se libera en móvil.
+mantiene el remate en una línea y se libera en móvil. El renderer `waterfall`
+acepta `copy.center: true` para aplicar `.stage--center` y liberar el titular.
+
+**Dos escenarios con vasos (`.scenario-grid` / `.scenario-panel`).** Dos
+paneles separados en `.surface` con título grande (`.scenario-title`, variante
+`--up` en acento) y un SVG de tres vasos con etiquetas de ≥15 unidades en un
+`viewBox` de ~480 px. Cada vaso usa `.glass-water` (llenado al activar) y
+`.glass-surface`; el nivel de precio queda congelado en ambos escenarios y el
+subsidio sube o baja según el costo. La frase de cierre va en
+`.scenario-caption`, nunca como rótulo diminuto. Debajo, `.stat-row` centra
+tres cifras esenciales sin reglas ni tarjetas.
+
+**Tira de cifras centrada (`.stat-row`).** Tres columnas centradas con
+`.stat-row__item`, valor grande `.stat-row__value` (variante `.is-accent`) y
+`.stat-row__label`; sin bordes ni líneas divisorias. Se usa debajo de una dona
+o un gráfico protagonista para retirar datos laterales que competían con la
+figura. En pantallas estrechas pasa a una columna.
+
+**Ecuación de factores (`.fx-equation` / `.fx-factor` / `.fx-op`).** Tres
+tarjetas centradas unidas por operadores `×` e `=` para explicar un efecto
+compuesto (por ejemplo, crudo en dólares × tipo de cambio = crudo en pesos).
+Cada tarjeta lleva `.fx-factor__label`, una serie de dos filas
+`.fx-factor__series` / `.fx-factor__year` (año mono a la izquierda, valor
+grande a la derecha) y `.fx-factor__pct` en acento para la variación. La
+tarjeta resultado usa `.fx-factor--result` con fondo elevado. Sustituye a
+barras pequeñas cuando la idea es la multiplicación de dos alzas.
+
+**Dona protagonista (`.import-donut--hero`).** Variante centrada y grande de
+`.import-donut` (hasta ~360 px, número central hasta 5rem) cuando la proporción
+es la única idea de la lámina. Se acompaña de `.stat-row` y un footnote
+centrado; no se añaden leyendas laterales ni líneas conectoras.
+
+**Cadena a ancho completo (`.chain-row` / `.chain-badge` / `.chain-num` /
+`.chain-progress`).** Cadena vertical de pasos con un eje de 3 px, badge
+circular numerado, título y explicación a la izquierda, y cifra/unidad a la
+derecha. Sin paneles laterales ni micro-etiquetas decorativas: ocupa el ancho
+útil con tipografía grande y se centra con `.stage--center`. Conserva la
+animación secuencial (`--i` 0–3) y el relleno del eje con `.chain-progress`;
+`A` pausa y `prefers-reduced-motion` deja el estado final.
 
 **Comparación de pérdida y choques (`.blame-grid`).** Dos columnas: a la
 izquierda, filas `.loss-row` con año, gobierno, barra `.loss-track > i` y cifra;
@@ -1187,27 +1229,27 @@ La apertura de «El precio» compara cuatro series con unidades distintas —WTI
 - **Pie de una línea:** declara diciembre parcial, fuentes, base enero = 100 y
   que los precios RD son el precio oficial de cierre de mes, no promedios.
 
-### 5.46b Tabla mensual con columna destacada y resumen de cuatro filas (deck 002, láminas 09–10)
+### 5.46b Precios mensuales y variación acumulada (deck 002, lámina 09)
 
-Dos láminas inmediatamente después del gráfico indexado resuelven el detalle
-exacto sin competir con la animación:
+Después del gráfico indexado, una sola tabla resuelve el detalle exacto sin
+competir con la animación; la antigua tabla resumen de cuatro filas se eliminó
+al simplificar el ritmo:
 
-- **Tabla mensual (09):** `monthly` de 12 filas y tres bloques (crudo WTI con
-  precio, variación del mes e índice; gasolina EE.UU. con precio y variación;
-  RD oficial con regular y Premium). La columna de precio del crudo lleva
-  `hi: true` en su definición, que el renderer traduce a `.col-hi` en `th` y
-  `td`; el CSS del shell la pinta en `--accent-text`, peso 900 y fondo acento
-  al 10%. Una sola columna destacada por tabla; el resto de las cifras queda en
-  tinta neutra para que la vista caiga en el crudo.
-- **Resumen breve (10):** `table` de cuatro filas (WTI, gasolina EE.UU., RD
-  regular y RD Premium) × cinco columnas (indicador, unidad, precio de
-  diciembre, cambio del mes, cambio ene→dic*). La fila de WTI usa
-  `{ "cells": [...], "highlight": true }`. No añadir más filas ni columnas: es
-  la tira de cuatro indicadores de una referencia convertida en tabla legible.
-- **Regla de lectura:** la variación del mes se calcula contra el mes anterior
-  y la acumulada contra enero; diciembre parcial se marca con `*` en la tabla y
-  se explica en el footnote. Los precios RD son el precio oficial vigente al
-  cierre de cada mes, no promedios mensuales.
+- **Tabla mensual (09):** `monthly` de 12 filas con dos grupos: precios y
+  variación frente a enero. Cada grupo conserva el orden de la lámina 08:
+  Crudo WTI, Gasolina EE.UU., RD regular y RD Premium.
+  Usa `copy.roomy: true` (`.fuel-table--roomy`) para ganar aire en una tabla de
+  cuatro columnas. La columna de crudo lleva `hi: true`, que el renderer
+  traduce a `.col-hi` en `th` y `td`; el CSS del shell la pinta en
+  `--accent-text`, peso 900 y fondo acento al 10%. Una sola columna destacada
+  por tabla; el resto de las cifras queda en tinta neutra.
+- **Regla de lectura:** las unidades de precio van en los encabezados. Cada
+  fila muestra sus porcentajes con enero como base. `Dic*` remite al pie
+  con los cortes por serie. RD muestra el precio oficial vigente al cierre
+  de cada mes. `copy.center: true` centra el bloque completo.
+- **Bajada y fuente:** `.sub--wide` permite usar el ancho disponible sin
+  forzar una sola línea en pantallas estrechas. `.footnote--airy` y
+  `.ed-foot--airy` separan la cita breve de los datos.
 
 ### 5.47 Flujo anual frente a costo acumulado: Metro (deck 002, lámina 26)
 

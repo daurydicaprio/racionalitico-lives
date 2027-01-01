@@ -74,19 +74,21 @@ function niceBounds(min, max, ticks = 8) {
 
 function footnote(slide, extraClass = 'd2') {
   if (!slide.footnote) return '';
-  return `        <p class="footnote anim ${extraClass}">${rich(slide.footnote)}</p>\n`;
+  return `        <p class="footnote footnote--airy anim ${extraClass}">${rich(slide.footnote)}</p>\n`;
 }
 
 function titleBlock(copy, opts = {}) {
   // Sin kicker/eyebrow: el estilo del autor es minimalista. La jerarquía
   // empieza en el titular; una micro-etiqueta mono sobre él es ruido (AI slop).
   const parts = [];
+  const titleStyle = opts.titleStyle ?? copy.titleStyle;
+  const subStyle = opts.subStyle ?? copy.subStyle;
   if (copy.title) {
-    const style = opts.titleStyle ? ` style="${opts.titleStyle}"` : '';
+    const style = titleStyle ? ` style="${titleStyle}"` : '';
     parts.push(`        <h2 class="title anim"${style}>${rich(copy.title)}</h2>`);
   }
   if (copy.sub) {
-    const style = opts.subStyle ? ` style="${opts.subStyle}"` : '';
+    const style = subStyle ? ` style="${subStyle}"` : '';
     parts.push(`        <p class="sub anim d1"${style}>${rich(copy.sub)}</p>`);
   }
   return parts.length ? parts.join('\n') + '\n' : '';
@@ -214,7 +216,7 @@ function metrics(slide) {
   const c = slide.copy;
   const items = Array.isArray(c.items) ? c.items : [];
   const strip = items.length
-    ? `        <div class="kpi-strip">
+    ? `        <div class="kpi-strip${c.plain ? ' kpi-strip--plain' : ''}">
 ${items.map((item, i) => `          <div class="kpi anim${d(i)}${item.accent ? ' kpi--accent' : ''}">
             <div class="kpi-label">${rich(item.label)}</div>
             <div class="kpi-num">${rich(item.value)}${item.unit ? `<span class="unit">${rich(item.unit)}</span>` : ''}</div>
@@ -370,10 +372,15 @@ function monthly(slide) {
       }><div>${rich(c.insight)}</div></div>\n`
     : '';
 
+  const centered = c.center === true;
+  const titleOpts = centered
+    ? { titleStyle: c.titleStyle ?? 'max-width: none;', subStyle: c.subStyle ?? 'max-width: none;' }
+    : { titleStyle: c.titleStyle, subStyle: c.subStyle };
+
   return {
-    body: `      <div class="stage stage--data fuel-monthly">
-${titleBlock(c, { titleStyle: c.titleStyle, subStyle: c.subStyle })}        <div class="fuel-table-wrap anim d1">
-          <table class="fuel-table">
+    body: `      <div class="stage ${centered ? 'stage--center' : 'stage--data'} fuel-monthly">
+${titleBlock(c, titleOpts)}        <div class="fuel-table-wrap anim d1">
+          <table class="fuel-table${c.roomy ? ' fuel-table--roomy' : ''}">
             <thead>
               <tr>
                 <th rowspan="2">${rich(c.monthLabel || 'Mes')}</th>
@@ -402,6 +409,7 @@ function hbars(slide) {
   const bars = Array.isArray(c.bars) ? c.bars : [];
   const hasMeta = bars.some((bar) => bar.meta != null) || c.metaLabel != null;
   const compact = c.compact ? ' hbars--compact' : '';
+  const rowSize = c.large === true ? ' hbar--lg' : '';
   const max = Number(c.max) > 0 ? Number(c.max) : 100;
   const minWidth = Number(c.minWidth) > 0 ? Number(c.minWidth) : 0;
   const benchmark = c.benchmark != null ? Math.max(0, Math.min(100, (Number(c.benchmark) / max) * 100)) : null;
@@ -426,7 +434,7 @@ function hbars(slide) {
     const mark = benchmark != null && bar.benchmark !== false
       ? `<span class="hbar-benchmark" style="left: ${benchmark.toFixed(2)}%;"></span>`
       : '';
-    return `          <div class="hbar">
+    return `          <div class="hbar${rowSize}">
             <div class="hbar-label">${rank}${icon}${rich(bar.label)}${bar.sub ? `<small>${rich(bar.sub)}</small>` : ''}</div>
             ${meta}<div class="hbar-track"><div class="hbar-fill${fillClass}${loop}" style="width: ${width.toFixed(2)}%; --d: ${delay}s;${bar.loop ? ' --delay: 1.6s;' : ''}"></div>${mark}</div>
             <div class="hbar-val">${rich(bar.display ?? bar.value)}${bar.delta ? `<span class="delta${bar.up ? ' up' : ''}">${rich(bar.delta)}</span>` : ''}</div>
@@ -876,9 +884,13 @@ function waterfall(slide) {
             <text x="${left - 10}" y="${(gy + 3).toFixed(1)}" text-anchor="end" fill="var(--muted)" font-size="10.5" class="mono">${esc(formatNum(gv))}</text>`;
   }).join('\n');
 
+  const centered = c.center === true;
+  const centeredTitle = centered
+    ? { titleStyle: c.titleStyle ?? 'max-width: none;', subStyle: c.subStyle ?? 'max-width: none;' }
+    : { titleStyle: c.titleStyle, subStyle: c.subStyle };
   return {
-    body: `      <div class="stage stage--data">
-${titleBlock(c)}        <div class="chart-wrap anim d1" style="max-width: 1060px;">
+    body: `      <div class="stage ${centered ? 'stage--center' : 'stage--data'}">
+${titleBlock(c, centeredTitle)}        <div class="chart-wrap anim d1" style="max-width: 1060px;">
           <svg viewBox="0 0 ${W} ${H}" width="100%" height="auto" role="img" aria-label="${attr(c.title || slide.title)}">
 ${grid}
 ${connectors.join('\n')}
@@ -1190,7 +1202,7 @@ function timeline(slide) {
   };
 
   return {
-    body: `      <div class="stage stage--data">
+    body: `      <div class="stage ${c.center === true ? 'stage--center' : 'stage--data'}">
 ${titleBlock(c)}        <div class="chart-wrap anim d1">
           <svg viewBox="0 0 800 165" width="100%" height="auto" role="img" aria-label="${attr(c.title || slide.title)}">
             <line x1="${startX}" y1="${y}" x2="${endX}" y2="${y}" stroke="var(--border)" stroke-width="3"/>
@@ -1786,8 +1798,8 @@ function donutSvg(item, i) {
               <circle class="donut-seg" style="--len: ${len.toFixed(1)}; --d: ${(0.15 + i * 0.15).toFixed(2)}s;" cx="75" cy="75" r="60" fill="none" stroke="${color}" stroke-width="14" stroke-linecap="round" transform="rotate(-90 75 75)"/>
               <text x="75" y="82" text-anchor="middle" fill="${color}" font-size="26" font-weight="900" class="mono">${esc(display)}</text>
             </svg>
-            <div class="reclamos-card__label">${rich(item.label || '')}</div>
-            ${item.note ? `<div class="reclamos-card__note">${rich(item.note)}</div>` : ''}
+            <div class="reclamos-card__label">${rich(item.label || '')}</div>${item.note ? `
+            <div class="reclamos-card__note">${rich(item.note)}</div>` : ''}
           </div>`;
 }
 
@@ -1802,7 +1814,7 @@ function donut(slide) {
     : `        <div class="reclamos-donuts anim d2">\n${items.map(donutSvg).join('\n')}\n        </div>`;
 
   return {
-    body: `      <div class="stage stage--data">
+    body: `      <div class="stage ${c.center === true ? 'stage--center' : 'stage--data'}">
 ${titleBlock(c)}${grid}
 ${c.insight ? `        <div class="reclamos-insight anim d2"><div style="font-size: clamp(1.2rem, 2vw, 1.6rem); font-weight: 800; line-height: 1.25;">${rich(c.insight)}</div></div>\n` : ''}${footnote(slide)}      </div>
 `,
@@ -1914,7 +1926,7 @@ ${c.note ? `        <p class="sub anim d3" style="margin-top: var(--space-3); fo
   const html = items.map((item, i) => itemHtml(item, i, true)).join('\n');
   const tourAttr = c.tour ? ' data-circle-tour="true"' : '';
   return {
-    body: `      <div class="stage stage--data">
+    body: `      <div class="stage ${c.center === true ? 'stage--center' : 'stage--data'}">
 ${titleBlock(c)}        <div class="circle-compare anim d2"${tourAttr}>
 ${html}
         </div>
@@ -2192,7 +2204,9 @@ ${footnote(slide)}      </div>
 
 function sources(slide, ctx) {
   const c = slide.copy;
-  const list = ctx.spec.sources.slice();
+  const list = slide.source?.length
+    ? ctx.spec.sources.filter((source) => slide.source.includes(source.id))
+    : ctx.spec.sources;
   // Con muchas fuentes, más columnas mantienen la lámina dentro del área
   // segura; con pocas, dos columnas leen mejor.
   const forcedCols = Number(c.cols);

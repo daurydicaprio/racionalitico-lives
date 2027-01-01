@@ -1,7 +1,15 @@
 # Notas — subsidio 2026, costo de oportunidad y Chile (láminas 23–32)
 
-Resumen metodológico de las láminas nuevas o reestructuradas. Las fórmulas
+Resumen metodológico de las láminas nuevas o reestructuradas. La numeración
+de las secciones históricas corresponde a sus respectivas ediciones. Las fórmulas
 completas están en `notas-serie-anual.md`.
+
+En la edición 0.19.1, la lámina 27 compara RD y Costa Rica. Usa generación
+de 2025 (CNE e ICE), consumo de petróleo y otros líquidos de 2024 (EIA),
+población de 2024 (Banco Mundial) y precios minoristas del 21 dic de 2026
+(GlobalPetrolPrices). El consumo diario por persona se calcula como
+`barriles diarios × 42 ÷ población`. El 70.09% del MINAE corresponde a
+hidrocarburos como proporción del consumo final de energía de Costa Rica.
 
 ## 1. Combustibles: lo observado, lo anunciado y la proyección
 
@@ -145,3 +153,26 @@ Estimación provisional en pesos de 2026; no es una liquidación auditada.
 - **Lámina 10 — tabla breve:** cuatro indicadores (WTI, EE.UU., RD regular y
   RD Premium) con precio de diciembre, cambio del mes y cambio ene→dic*. La fila
   del WTI va resaltada. Diciembre es parcial en WTI y EE.UU. y oficial en RD.
+
+## 9. Precio de paridad y comparación con Costa Rica (edición 0.15.0)
+
+- **Lámina 22:** aviso MICM del 28 nov–4 dic: impuesto específico RD$63.83
+  y ad valorem RD$28.64 suman **RD$92.47** por galón de regular (29.1% de
+  RD$317.50). Se usa la suma del aviso, no RD$92.44. El ad valorem es
+  16% del PPI. RD$61.26/US$ refiere a la última semana de diciembre, no a
+  la semana del ejemplo tributario (RD$60.21/US$).
+- El plan de marzo de 2022 cubre alzas sobre los precios fijados. El gasto
+  anual del subsidio no prueba una devolución legal de lo recaudado por
+  impuestos a los combustibles. Se usa el mismo piso observado más
+  anunciado de RD$48,323M que en el resto del deck.
+- **Lámina 34:** la barra de RD usa los doce meses hasta mayo de 2026
+  (~78% fósil); Costa Rica usa la generación anual 2025 (98.65% renovable
+  según MINAE). MINAE reporta 10.61% de geotermia, no 13–14%; el respaldo
+  térmico de 2026 es capacidad disponible frente a El Niño, no generación
+  imputada a 2025. Los cortes y el perímetro aparecen junto a los datos.
+- ARESEP aprobó en diciembre una rebaja de ₡103/L en regular: de ₡807 a
+  ₡704 (`704 ÷ 807 − 1 ≈ −12.8%`), con aplicación tras la publicación en
+  La Gaceta. Se compara con el congelamiento dominicano, sin atribuir el
+  precio de bomba únicamente a la matriz eléctrica. RECOPE importó todo
+  el combustible que abastece y reportó que 92% de sus compras en volumen
+  vino de EE. UU. a septiembre.
