@@ -12,6 +12,9 @@
       --accent: #E52421;
       --accent-text: #F04A47;
       --muted: #82828B;
+      --tour-up: #FF625C;
+      --tour-down: #2FD3A7;
+      --tour-flat: #F2C14E;
 
       /* Dark Mode */
       --bg: #111111;
@@ -50,6 +53,9 @@
     html[data-theme="light"] {
       --muted: #55555B;
       --accent-text: #D61F1C;
+      --tour-up: #C9201C;
+      --tour-down: #0A7A63;
+      --tour-flat: #8A5A00;
       --bg: #F9F9F9;
       --surface: #F2F2F2;
       --elevated: #EAEAEA;
@@ -609,6 +615,9 @@
     }
     .circle-compare .anim-pop { transform-origin: center bottom; }
     .circle-compare { position: relative; }
+    .stage--center .circle-compare .circle {
+      font-size: clamp(1.18rem, 2.35vw, 2.25rem);
+    }
     .circle-tour-dot {
       position: absolute;
       width: 14px;
@@ -1036,6 +1045,7 @@
     }
     .reclamos-card__label { font-weight: 800; font-size: 0.95rem; margin-top: 4px; }
     .reclamos-card__note { font-size: 0.76rem; color: var(--muted); margin-top: 2px; text-align: center; }
+    .stage--center .reclamos-card { background: transparent; padding: 0; }
     .reclamos-insight { margin-top: clamp(28px, 4vh, 44px); }
 
     /* SVG Animations */
@@ -1106,6 +1116,12 @@
       transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0.15s);
     }
     .slide.active .glass-water { transform: translateY(0); }
+    /* Variante que baja: el agua arranca arriba del nivel final y desciende
+       hasta él. Sirve para escenarios donde el nivel disminuye. */
+    .glass-water.glass-water--fall {
+      transform: translateY(calc(-1 * var(--fall, 44px)));
+    }
+    .slide.active .glass-water.glass-water--fall { transform: translateY(0); }
 
     /* Unidades: el balde se llena al entrar y las gotas respiran. */
     .unit-water {
@@ -1196,6 +1212,49 @@
     .sync-readout-year,
     .sync-readout-value {
       font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+
+    /* Recorrido mensual (month): cursor y tarjetas avanzan mes a mes.
+       Cada mes pinta la cifra según su dirección (sube, baja o congelado)
+       y dispara un pulso breve; `A` pausa y reduced motion deja diciembre. */
+    .idx-chart .idx-month { fill: var(--muted); font-weight: 400; }
+    .idx-chart .idx-month.is-current { fill: var(--accent-text); font-weight: 800; }
+    .idx-chart .kpi-sub { font-variant-numeric: tabular-nums; }
+    .idx-chart .kpi.is-up { --tick-color: var(--tour-up); }
+    .idx-chart .kpi.is-down { --tick-color: var(--tour-down); }
+    .idx-chart .kpi.is-flat { --tick-color: var(--tour-flat); }
+    .idx-chart .kpi.is-base { --tick-color: var(--text); }
+    .idx-chart .kpi.is-base.kpi--accent { --tick-color: var(--accent); }
+    .idx-chart .kpi.is-up .kpi-num,
+    .idx-chart .kpi.is-down .kpi-num,
+    .idx-chart .kpi.is-flat .kpi-num,
+    .idx-chart .kpi.is-base .kpi-num { color: var(--tick-color); }
+    .idx-chart .kpi.is-tick .kpi-num {
+      transform-origin: left center;
+      animation: monthTick 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .idx-chart .kpi.is-tick .kpi-sub {
+      animation: monthSubTick 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    @keyframes monthTick {
+      0%   { transform: scale(1); opacity: 1; filter: brightness(1); }
+      15%  { transform: scale(1.14); opacity: 0.52; filter: brightness(1.5); }
+      30%  { transform: scale(1.02); opacity: 1; filter: brightness(1.12); }
+      45%  { transform: scale(1.08); opacity: 0.65; filter: brightness(1.35); }
+      60%  { transform: scale(1); opacity: 1; filter: brightness(1); }
+      100% { transform: scale(1); opacity: 1; filter: brightness(1); }
+    }
+    @keyframes monthSubTick {
+      0%   { color: var(--tick-color); opacity: 1; }
+      18%  { opacity: 0.5; }
+      36%  { opacity: 1; }
+      54%  { opacity: 0.65; }
+      100% { color: var(--muted); opacity: 1; }
+    }
+    body.motion-paused .idx-chart .kpi.is-tick .kpi-num,
+    body.motion-paused .idx-chart .kpi.is-tick .kpi-sub { animation-play-state: paused; }
+    @media (prefers-reduced-motion: reduce) {
+      .idx-chart .kpi-num, .idx-chart .kpi-sub { animation: none !important; }
     }
 
     @keyframes dashFlow { to { stroke-dashoffset: -22; } }
@@ -1329,6 +1388,7 @@
       .slide .svg-line { stroke-dashoffset: 0; }
       .slide .donut-seg { stroke-dasharray: var(--len, 377) 377; }
       .slide .glass-water { transform: none; }
+      .slide.active .glass-water.glass-water--fall { transform: none; }
       .slide .unit-water { transform: none; opacity: 1; }
       .slide .battery-fill { transform: none; }
       .slide.active .pulse-ring,
@@ -1567,6 +1627,13 @@
     }
     .kpi--accent .kpi-num { color: var(--accent); }
     .kpi--accent .kpi-label { color: var(--accent-text); }
+    .slide--metrics-live .kpi { container-type: inline-size; }
+    .slide--metrics-live .kpi-num {
+      font-size: clamp(1.5rem, 13cqi, 5.5rem);
+      overflow-wrap: anywhere;
+    }
+    .slide--metrics-live .kpi-label,
+    .slide--metrics-live .kpi-sub { font-size: 1rem; }
     .kpi-delta {
       display: inline-block;
       font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
@@ -3296,6 +3363,10 @@
       font-weight: 600; margin-top: 2px;
     }
     .rc-sharebar-label--accent b { color: var(--accent); }
+    .slide--share-live .rc-sharebar-track { height: clamp(52px, 8vh, 84px); }
+    .slide--share-live .rc-sharebar-seg,
+    .slide--share-live .rc-sharebar-label b { font-size: clamp(1.125rem, 1.75vw, 1.65rem); }
+    .slide--share-live .rc-sharebar-label span { font-size: 1rem; }
     .rc-sharebar-labels--aligned {
       gap: 0;
       align-items: start;
@@ -3328,6 +3399,13 @@
       border-radius: 50%;
       background: var(--border);
       transform: translateX(-50%);
+    }
+    .slide--share-live .rc-sharebar-label span { white-space: normal; }
+    .slide--share-live .rc-sharebar-label::before,
+    .slide--share-live .rc-sharebar-label::after { content: none; }
+    .slide--table-live .data-table td {
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
+      padding-block: clamp(10px, 1.8vh, 20px);
     }
 
     /* --- Columnas apiladas --- */
@@ -3914,6 +3992,12 @@
     [data-theme="dark"] .fuel-table tr.is-total td { background: rgba(255, 255, 255, 0.06); }
     .fuel-table thead tr:first-child th { border-bottom: 1px solid var(--border); }
     .fuel-table thead tr:first-child th span { display: block; }
+    .fuel-table th.col-hi { color: var(--accent-text); }
+    .fuel-table td.col-hi {
+      color: var(--accent-text);
+      font-weight: 900;
+      background: rgba(229, 36, 33, 0.10);
+    }
 
     @media (prefers-reduced-motion: reduce) {
       .slide.active .import-donut__arc { animation: none !important; stroke-dashoffset: 21; }
@@ -4380,6 +4464,188 @@
       .footnote { font-size: 0.75rem; }
     }
 
+    /* --- Tabla mensual con más aire (pocas columnas) --- */
+    .fuel-table--roomy td {
+      font-size: clamp(0.84rem, 0.96vw, 0.96rem);
+      padding-top: clamp(5px, 0.78vh, 9px);
+      padding-bottom: clamp(5px, 0.78vh, 9px);
+    }
+    .fuel-table--roomy th { font-size: clamp(0.76rem, 0.86vw, 0.86rem); }
+    .fuel-monthly.stage--center .fuel-table-wrap { width: 100%; }
+
+    /* --- Bajada en una línea y pie despegado del contenido --- */
+    .sub--wide { max-width: none; }
+    .footnote--airy { margin-top: clamp(24px, 3.6vh, 38px); }
+    .ed-foot--airy { margin-top: clamp(22px, 3.4vh, 36px); }
+
+    /* --- Dos escenarios con vasos: dos áreas separadas --- */
+    .scenario-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(20px, 3vw, 42px);
+      width: 100%;
+      margin-top: clamp(10px, 1.6vh, 18px);
+    }
+    .scenario-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+      background: var(--surface);
+      border-radius: var(--radius-panel);
+      padding: clamp(12px, 1.8vh, 20px) clamp(12px, 1.8vw, 24px);
+    }
+    .scenario-title {
+      font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+      font-weight: 850;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .scenario-title--up { color: var(--accent-text); }
+    .scenario-panel svg {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      display: block;
+      margin-top: 2px;
+    }
+    .scenario-caption {
+      font-size: clamp(0.9rem, 1.05vw, 1rem);
+      font-weight: 650;
+      color: var(--text-sec);
+      line-height: 1.35;
+      max-width: 38ch;
+      text-wrap: balance;
+    }
+
+    /* --- Tira de cifras centrada, sin reglas --- */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(16px, 3vw, 44px);
+      width: 100%;
+      align-items: start;
+      text-align: center;
+    }
+    .stat-row__item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .stat-row__value {
+      font-size: clamp(1.3rem, 2vw, 1.65rem);
+      font-weight: 900;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-row__value small {
+      font-size: 0.62em;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+      margin-left: 0.18em;
+    }
+    .stat-row__value.is-accent { color: var(--accent-text); }
+    .stat-row__label {
+      font-size: clamp(0.82rem, 0.92vw, 0.9rem);
+      font-weight: 650;
+      color: var(--muted);
+      line-height: 1.35;
+      text-wrap: balance;
+    }
+
+    /* --- Dona protagonista, centrada --- */
+    .import-donut--hero { width: clamp(250px, 28vw, 360px); }
+    .import-donut--hero .import-donut__num { font-size: clamp(3.4rem, 5.6vw, 5rem); }
+
+    /* --- Ecuación de factores (efecto cambiario) --- */
+    .fx-equation {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1.1fr);
+      align-items: stretch;
+      gap: clamp(10px, 1.4vw, 20px);
+      width: 100%;
+      margin-top: clamp(18px, 3vh, 34px);
+    }
+    .fx-factor {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      background: var(--surface);
+      border-radius: var(--radius-panel);
+      padding: clamp(14px, 2.2vh, 24px) clamp(10px, 1.4vw, 20px);
+      min-width: 0;
+    }
+    .fx-factor__label {
+      font-size: clamp(0.95rem, 1.15vw, 1.12rem);
+      font-weight: 800;
+      color: var(--text-sec);
+      line-height: 1.2;
+    }
+    .fx-factor__series {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      width: 100%;
+      margin-top: 8px;
+    }
+    .fx-factor__year {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+    .fx-factor__year span {
+      font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      font-size: clamp(0.75rem, 0.82vw, 0.82rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+    .fx-factor__year b {
+      font-size: clamp(1.06rem, 1.55vw, 1.55rem);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .fx-factor__pct {
+      font-size: clamp(2rem, 3.3vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 1;
+      color: var(--accent-text);
+      font-variant-numeric: tabular-nums;
+      margin-top: clamp(6px, 1vh, 12px);
+    }
+    .fx-op {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(1.7rem, 2.5vw, 2.3rem);
+      font-weight: 800;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .fx-factor--result { background: var(--elevated); }
+    .fx-factor--result .fx-factor__pct { color: var(--accent); }
+
+    @media (max-width: 900px) {
+      .scenario-grid { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr; }
+      .fx-equation { grid-template-columns: 1fr; }
+      .fx-op { font-size: 1.4rem; }
+    }
+
   </style>
 </head>
 <body class="show-ui">
@@ -4596,7 +4862,7 @@
           </div>
           <div class="rc-range-scale"><span>2000</span><span>2013</span><span>2026</span></div>
         </div>
-        <p class="footnote anim d2">Tramos PGR, MEPyD, ONE y PN; 2022–24 más amplio y 2026 parcial. Cambio: Amnistía 2011.</p>
+        <p class="footnote footnote--airy anim d2">Tramos PGR, MEPyD, ONE y PN; 2022–24 más amplio y 2026 parcial. Cambio: Amnistía 2011.</p>
       </div>
     </section>
 
@@ -4627,7 +4893,7 @@
             <div class="kpi-sub">muertes · mínimo del año</div>
           </div>
         </div>
-        <p class="footnote anim d2">PN al 20 nov 2026, citado por Diario Libre; cierre 2025: El Día. 284 parcial supera en 52% a 187.</p>
+        <p class="footnote footnote--airy anim d2">PN al 20 nov 2026, citado por Diario Libre; cierre 2025: El Día. 284 parcial supera en 52% a 187.</p>
       </div>
     </section>
 
@@ -4681,7 +4947,7 @@
             <text x="739.5" y="238" text-anchor="middle" fill="var(--text-sec)" font-size="10.5" class="mono">Nov*</text>
           </svg>
         </div>
-        <p class="footnote anim d2">PN, cierre al 20 nov 2026; nov* = 1–20. Suma: 19+17+20+25+35+26+4+11+55+41+31 = 284.</p>
+        <p class="footnote footnote--airy anim d2">PN, cierre al 20 nov 2026; nov* = 1–20. Suma: 19+17+20+25+35+26+4+11+55+41+31 = 284.</p>
       </div>
     </section>
 
@@ -4712,7 +4978,7 @@
             <div class="hbar-val">5</div>
           </div>
         </div>
-        <p class="footnote anim d2">Recuento de prensa sobre partes de la PN, 1–20 nov 2026; no sustituye el dato oficial.</p>
+        <p class="footnote footnote--airy anim d2">Recuento de prensa sobre partes de la PN, 1–20 nov 2026; no sustituye el dato oficial.</p>
       </div>
     </section>
 
@@ -4743,7 +5009,7 @@
             <div class="hbar-val">6</div>
           </div>
         </div>
-        <p class="footnote anim d2">Diario Libre sobre 26 de 31 casos oficiales; 14 de 17 robos con propiedad como única causa.</p>
+        <p class="footnote footnote--airy anim d2">Diario Libre sobre 26 de 31 casos oficiales; 14 de 17 robos con propiedad como única causa.</p>
       </div>
     </section>
 
@@ -4769,7 +5035,7 @@
             <div class="kpi-sub">ni nombre, ni lugar, ni circunstancia</div>
           </div>
         </div>
-        <p class="footnote anim d2">PN y Diario Libre; en varios casos la familia contradice la versión policial.</p>
+        <p class="footnote footnote--airy anim d2">PN y Diario Libre; en varios casos la familia contradice la versión policial.</p>
       </div>
     </section>
 
@@ -4796,7 +5062,7 @@
             <tr class="row-hi"><td style="text-align: left">2026*</td><td>382</td><td>7.0</td><td>625</td><td style="text-align: left"><span class="accent">S1 · parcial</span></td></tr>
           </tbody>
         </table>
-        <p class="footnote anim d2">CADSECI 2025 y S1 2026; 2018–23 UNODC/BM; 2024–26 PN. 2016–17 solo generales; 2026 parcial.</p>
+        <p class="footnote footnote--airy anim d2">CADSECI 2025 y S1 2026; 2018–23 UNODC/BM; 2024–26 PN. 2016–17 solo generales; 2026 parcial.</p>
       </div>
     </section>
 
@@ -4843,7 +5109,7 @@
             <text x="828.0" y="206.0" text-anchor="end" fill="var(--muted)" font-size="10.5" font-weight="700">S1 anualizada</text>
           </svg>
         </div>
-        <p class="footnote anim d2">2018–23 UNODC/BM; 2024–25 PN/CADSECI; 2026 anualizada (382 casos S1); PN reporta 7.26.</p>
+        <p class="footnote footnote--airy anim d2">2018–23 UNODC/BM; 2024–25 PN/CADSECI; 2026 anualizada (382 casos S1); PN reporta 7.26.</p>
       </div>
     </section>
 
@@ -4855,7 +5121,6 @@
         <div class="hbars hbars--compact anim d1">
           <div class="hbar hbar--header">
             <div class="hbar-label">País</div>
-            
             <div class="hbar-track" aria-hidden="true"></div>
             <div class="hbar-val">Tasa 2025</div>
           </div>
@@ -4925,7 +5190,7 @@
             <div class="hbar-val">1.3</div>
           </div>
         </div>
-        <p class="footnote anim d2">InSight Crime 2025. Mediana 17.6; El Salvador usa una definición más estrecha.</p>
+        <p class="footnote footnote--airy anim d2">InSight Crime 2025. Mediana 17.6; El Salvador usa una definición más estrecha.</p>
       </div>
     </section>
 
@@ -4961,7 +5226,7 @@
             <div class="rc-legend-item"><span class="rc-legend-swatch rc-legend-swatch--muted"></span>Otros</div>
           </div>
         </div>
-        <p class="footnote anim d2">CADSECI S1 2025–26 (provisional): 695→625 generales; 478→382 intencionales; 126→144 legal.</p>
+        <p class="footnote footnote--airy anim d2">CADSECI S1 2025–26 (provisional): 695→625 generales; 478→382 intencionales; 126→144 legal.</p>
       </div>
     </section>
 
@@ -5047,7 +5312,7 @@
           <g class="line-trace-layer" aria-hidden="true"></g>
           </svg>
         </div>
-        <p class="footnote anim d2">Serie anual; 2000–04 con asterisco por compilación; 2026 al 20 nov. Suma: 6,340.</p>
+        <p class="footnote footnote--airy anim d2">Serie anual; 2000–04 con asterisco por compilación; 2026 al 20 nov. Suma: 6,340.</p>
       </div>
     </section>
 
@@ -5077,7 +5342,7 @@
             <tr><td style="text-align: left">2013</td><td>169</td><td style="text-align: left">PGR / MEPyD</td><td style="text-align: left"><span class="accent">Total</span></td><td><span class="accent">6,340</span></td><td style="text-align: left"><span class="accent">2000–2026</span></td></tr>
           </tbody>
         </table>
-        <p class="footnote anim d2">PGR/MEPyD/ONE/PN por tramo; 2000–04* prensa/CNDH/CIDH. Total: 6,340; 2026 al 20 nov.</p>
+        <p class="footnote footnote--airy anim d2">PGR/MEPyD/ONE/PN por tramo; 2000–04* prensa/CNDH/CIDH. Total: 6,340; 2026 al 20 nov.</p>
       </div>
     </section>
 
@@ -5116,7 +5381,7 @@
             <div class="circle-label">Abinader II<small>2024–26*</small></div>
           </div>
         </div>
-        <p class="footnote anim d2">Bloques 2000–03 a 2024–26*; transiciones al gobierno entrante. * Al 20 nov.</p>
+        <p class="footnote footnote--airy anim d2">Bloques 2000–03 a 2024–26*; transiciones al gobierno entrante. * Al 20 nov.</p>
       </div>
     </section>
 
@@ -5153,7 +5418,7 @@
             </div>
           </div>
         </div>
-        <p class="footnote anim d2">Fuente: PGR/MEPyD/ONE/PN, serie 2000–2026; bloques por toma de posesión.</p>
+        <p class="footnote footnote--airy anim d2">Fuente: PGR/MEPyD/ONE/PN, serie 2000–2026; bloques por toma de posesión.</p>
       </div>
     </section>
 
@@ -5179,7 +5444,7 @@
             <div class="hbar-val">162</div>
           </div>
         </div>
-        <p class="footnote anim d2">Promedios sobre 2,427; 1,144 y 808. Serie citada por Diario Libre (28 sep 2026).</p>
+        <p class="footnote footnote--airy anim d2">Promedios sobre 2,427; 1,144 y 808. Serie citada por Diario Libre (28 sep 2026).</p>
       </div>
     </section>
 
@@ -5230,7 +5495,7 @@
             <line x1="64" y1="268.0" x2="834" y2="268.0" stroke="var(--text)" stroke-width="1.5"/>
           </svg>
         </div>
-        <p class="footnote anim d2">Suma: 1,361+2,427+1,380+157+544+187+284 = 6,340.</p>
+        <p class="footnote footnote--airy anim d2">Suma: 1,361+2,427+1,380+157+544+187+284 = 6,340.</p>
       </div>
     </section>
 
@@ -5264,7 +5529,7 @@
             <text x="724.0" y="126" text-anchor="middle" fill="var(--text-sec)" font-size="12">Máximo desde 2011</text>
           </svg>
         </div>
-        <p class="footnote anim d2">2008 PGR; 2021 PGR/MEPyD; 2022 ONE; 2026 PN. Categoría: Amnistía 2011, desde 2009.</p>
+        <p class="footnote footnote--airy anim d2">2008 PGR; 2021 PGR/MEPyD; 2022 ONE; 2026 PN. Categoría: Amnistía 2011, desde 2009.</p>
       </div>
     </section>
 
@@ -5900,6 +6165,158 @@
       });
     }
 
+    // Recorrido mensual (month): un cursor y puntos por serie avanzan mes a
+    // mes y actualizan cada tarjeta con nivel, variación del mes y acumulada.
+    // Un paso lento por mes; `A` pausa y reanuda; reduced motion deja diciembre.
+    let monthTourToken = 0;
+    let monthTourRaf = null;
+    let monthTourState = null;
+    function stopMonthTour() {
+      monthTourToken += 1;
+      if (monthTourRaf) cancelAnimationFrame(monthTourRaf);
+      monthTourRaf = null;
+      monthTourState = null;
+    }
+    function pauseMonthTour() {
+      if (!monthTourState) return;
+      monthTourState.paused = true;
+      if (monthTourRaf) cancelAnimationFrame(monthTourRaf);
+      monthTourRaf = null;
+    }
+    function monthPct(cur, base) {
+      if (!Number.isFinite(cur) || !Number.isFinite(base) || base === 0) return '—';
+      const pct = (cur / base - 1) * 100;
+      if (Math.abs(pct) < 0.05) return '0.0%';
+      return `${pct > 0 ? '+' : '−'}${Math.abs(pct).toFixed(1)}%`;
+    }
+    function applyMonthTour(state, index) {
+      const i = Math.max(0, Math.min(state.n - 1, index));
+      if (state.index === i) return;
+      state.index = i;
+      const x = state.xs[i];
+      if (state.line) {
+        state.line.setAttribute('x1', x.toFixed(1));
+        state.line.setAttribute('x2', x.toFixed(1));
+      }
+      state.series.forEach((serie, si) => {
+        const dot = state.dots[si];
+        if (dot) {
+          dot.setAttribute('cx', x.toFixed(1));
+          dot.setAttribute('cy', serie.ys[i].toFixed(1));
+        }
+        const card = state.cards[serie.key];
+        if (!card) return;
+        const value = serie.values[i];
+        const prev = i > 0 ? serie.values[i - 1] : null;
+        const first = serie.values[0];
+        const digits = Number.isInteger(serie.digits) ? serie.digits : 2;
+        const monthLabel = state.monthsLower[i] || '';
+        const mom = i > 0 ? monthPct(value, prev) : '—';
+        const ytd = monthPct(value, first);
+        const pctValue = i > 0 && prev ? (value / prev - 1) * 100 : null;
+        const direction = pctValue === null
+          ? 'is-base'
+          : (Math.abs(pctValue) < 0.05 ? 'is-flat' : (pctValue > 0 ? 'is-up' : 'is-down'));
+        const numEl = card.querySelector('[data-tour-value]');
+        const subEl = card.querySelector('[data-tour-sub]');
+        if (numEl) numEl.textContent = Number(value).toFixed(digits);
+        if (subEl) subEl.textContent = `${monthLabel} · ${mom} mes · ${ytd} año`;
+        card.classList.remove('is-base', 'is-up', 'is-down', 'is-flat', 'is-tick');
+        card.classList.add(direction);
+        void card.offsetWidth;
+        card.classList.add('is-tick');
+      });
+      state.monthEls.forEach((el, mi) => el.classList.toggle('is-current', mi === i));
+    }
+    function scheduleMonthTour(state) {
+      function frame(now) {
+        if (state.token !== monthTourToken || monthTourState !== state || state.paused) return;
+        const dt = now - state.last;
+        state.last = now;
+        state.elapsed += dt;
+        const cycle = (state.n - 1) * state.stepMs + state.holdMs;
+        if (state.elapsed >= cycle) {
+          state.elapsed = 0;
+          applyMonthTour(state, 0);
+        } else {
+          applyMonthTour(state, Math.min(state.n - 1, Math.floor(state.elapsed / state.stepMs)));
+        }
+        monthTourRaf = requestAnimationFrame(frame);
+      }
+      state.last = performance.now();
+      monthTourRaf = requestAnimationFrame(frame);
+    }
+    function startMonthTour(slide) {
+      stopMonthTour();
+      if (!slide || reduceMotion || qaStatic()) return;
+      const root = slide.querySelector('[data-month-tour]');
+      if (!root) return;
+      const dataEl = root.querySelector('.month-tour-data');
+      if (!dataEl) return;
+      let data;
+      try { data = JSON.parse(dataEl.textContent || '{}'); } catch (err) { return; }
+      const months = Array.isArray(data.months) ? data.months : [];
+      const xs = Array.isArray(data.xs) ? data.xs.map(Number) : [];
+      const rawSeries = Array.isArray(data.series) ? data.series : [];
+      const n = months.length;
+      if (n < 2 || xs.length !== n || rawSeries.length === 0) return;
+      const series = rawSeries.map((serie) => ({
+        key: serie.key,
+        digits: serie.digits,
+        ys: Array.isArray(serie.ys) ? serie.ys.map(Number) : [],
+        values: Array.isArray(serie.values) ? serie.values.map(Number) : [],
+      }));
+      if (series.some((serie) => serie.ys.length !== n || serie.values.length !== n)) return;
+      const cards = {};
+      root.querySelectorAll('[data-tour-card]').forEach((card) => {
+        cards[card.dataset.tourCard] = card;
+      });
+      const dots = Array.from(root.querySelectorAll('.idx-cursor .idx-tour-dot'));
+      if (series.some((serie) => !cards[serie.key])) return;
+      if (dots.length && dots.length !== series.length) return;
+      const base = {
+        n,
+        xs,
+        series,
+        cards,
+        line: root.querySelector('.idx-cursor line'),
+        dots,
+        monthsLower: months.map((m) => String(m).toLowerCase()),
+        monthEls: Array.from(root.querySelectorAll('.idx-month')),
+        index: -1,
+      };
+      if (document.body.classList.contains('motion-paused')) {
+        applyMonthTour(base, n - 1);
+        return;
+      }
+      const state = {
+        ...base,
+        root,
+        stepMs: Math.max(800, Number(root.dataset.stepMs) || 3500),
+        holdMs: Math.max(0, Number(root.dataset.holdMs) || 4000),
+        elapsed: 0,
+        last: 0,
+        token: monthTourToken,
+        paused: false,
+      };
+      monthTourState = state;
+      applyMonthTour(state, 0);
+      scheduleMonthTour(state);
+    }
+    function resumeMonthTour(slide) {
+      if (!slide || reduceMotion || qaStatic()) return;
+      const root = slide.querySelector('[data-month-tour]');
+      if (!root) return;
+      const state = monthTourState;
+      if (!state || state.root !== root) {
+        startMonthTour(slide);
+        return;
+      }
+      if (state.paused !== true) return;
+      state.paused = false;
+      scheduleMonthTour(state);
+    }
+
     slides.forEach((s, i) => {
       const d = document.createElement('button');
       d.className = 'dot' + (i === 0 ? ' active' : '');
@@ -5924,9 +6341,7 @@
       startLineTrace(slides[current]);
       startSyncTour(slides[current]);
       startCircleTour(slides[current]);
-      try {
-        history.replaceState(null, '', `#slide-${current + 1}`);
-      } catch (err) { /* file:// o navegador sin historial */ }
+      startMonthTour(slides[current]);
     }
 
     function goTo(idx, { scroll = true } = {}) {
@@ -6024,10 +6439,12 @@
           pauseSyncTour();
           stopCircleTour();
           finishCircleTour(slides[current]);
+          pauseMonthTour();
         } else {
           startLineTrace(slides[current]);
           resumeSyncTour(slides[current]);
           startCircleTour(slides[current]);
+          resumeMonthTour(slides[current]);
         }
         if (motionHint) motionHint.textContent = paused ? 'Reanudar' : 'Animación';
       } else if (k === 'b') {
@@ -6096,12 +6513,13 @@
     wrapWideTables();
     if (mobileReader.addEventListener) mobileReader.addEventListener('change', wrapWideTables);
 
-    // Estado inicial limpio: si alguna lámina quedó con `active` en el HTML,
-    // se apaga antes de abrir. Un hash `#slide-N` abre esa lámina; el resto,
-    // la portada. Así el archivo de fuentes puede enlazar una cifra concreta.
+    // Estado inicial limpio: al recargar o abrir el archivo, la presentación
+    // siempre vuelve a la portada (lámina 01), sin restaurar el hash previo.
     slides.forEach((s) => s.classList.remove('active'));
-    const hashSlide = /^#slide-(\d+)$/.exec(window.location.hash);
-    goTo(hashSlide ? Math.min(slides.length - 1, Math.max(0, Number(hashSlide[1]) - 1)) : 0);
+    try {
+      if (window.location.hash) history.replaceState(null, '', window.location.pathname + window.location.search);
+    } catch (err) { /* file:// o navegador sin historial */ }
+    goTo(0);
   </script>
 </body>
 </html>
